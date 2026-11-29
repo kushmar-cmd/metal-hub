@@ -186,7 +186,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <script>
 let gActiveCat='הכל';
 let GLOSSARY=[];
-fetch('glossary.json?v=7').then(r=>r.json()).then(d=>{
+fetch('glossary.json?v=8').then(r=>r.json()).then(d=>{
   GLOSSARY=d;
   GLOSSARY.sort((a,b)=>a.he.localeCompare(b.he,'he'));
   filterG();
