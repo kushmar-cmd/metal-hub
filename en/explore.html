@@ -10,11 +10,11 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Smart Search — Materials, Terms &amp; Links | METAL HUB</title>
-<meta name="description" content="Bilingual smart search across 362 engineering materials and 1,000 terms, with standard equivalents, linked concepts and a learning trail.">
+<meta name="description" content="Bilingual smart search across 362 engineering materials, 1,000 terms and 1,217 items from the site pages, with standard equivalents, linked concepts and a learning trail.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://metal.kushmar.com/en/explore.html">
 <meta property="og:title" content="Smart Search — Materials, Terms &amp; Links | METAL HUB">
-<meta property="og:description" content="Bilingual smart search across 362 engineering materials and 1,000 terms, with standard equivalents, linked concepts and a learning trail.">
+<meta property="og:description" content="Bilingual smart search across 362 engineering materials, 1,000 terms and 1,217 items from the site pages, with standard equivalents, linked concepts and a learning trail.">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="he_IL">
 <meta property="og:site_name" content="METAL HUB">
@@ -166,6 +166,26 @@ table.xcmp td.xhi{font-weight:800;color:var(--green)}
 .xlh{font-weight:800;color:var(--green);margin-bottom:4px}
 .xlr{margin:7px 0;line-height:1.75}.xlr b{display:block;font-size:12px;color:var(--muted);margin-bottom:1px}
 
+.xdos{margin-top:12px}
+.xsec{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin:10px 0}
+.xsec>h3{margin:0 0 6px;font-size:15px;color:var(--text)}
+details.xmini{border-top:1px solid var(--border);padding:8px 2px}
+.xsec>h3+details.xmini{border-top:0}
+details.xmini>summary{cursor:pointer;list-style:none}
+details.xmini>summary::-webkit-details-marker{display:none}
+details.xmini>summary::before{content:'\25B8';display:inline-block;width:16px;color:var(--muted)}
+details.xmini[open]>summary::before{content:'\25BE'}
+.xmt{font-weight:700;color:var(--blue)}
+.xmd{display:block;color:var(--text);font-size:14px;line-height:1.7;margin:2px 0 0 0;padding-inline-start:16px}
+details.xmini .xexp{padding-inline-start:16px;margin:6px 0 8px}
+details.xmini .xchips{padding-inline-start:16px}
+.xitem{display:flex;gap:10px;padding:8px 2px;border-top:1px solid var(--border);line-height:1.6}
+.xsec>h3+.xitem{border-top:0}
+.xlink{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--blue);cursor:pointer;text-align:start}
+.xlink:hover{text-decoration:underline}
+.xitem a.xnote{text-decoration:none}.xitem a.xnote:hover{color:var(--blue)}
+details.xcatall>summary{cursor:pointer;color:var(--muted);font-size:13px;margin-bottom:6px}
+
 </style>
 
 </head>
@@ -189,14 +209,14 @@ table.xcmp td.xhi{font-weight:800;color:var(--green)}
 
 <div class="card">
 <h1 style="font-size:28px;font-weight:800;color:var(--text);margin-bottom:8px">Smart Search &amp; Concept Links</h1>
-<p style="font-size:14px;line-height:1.9;color:var(--muted)">Search across <b>362 engineering materials</b> and <b>1,000 terms</b>, with standard equivalents and links between concepts.</p>
+<p style="font-size:14px;line-height:1.9;color:var(--muted)">Search across <b>362 engineering materials</b>, <b>1,000 terms</b> and <b>1,217 items from the site pages</b>. Every result opens as a topic file: definition, what to know first, related concepts, data from the pages, materials, calculators and videos.</p>
 </div>
 
 <div id="xroot">
 <details class="xhow" open><summary>How to use</summary>
 <ol>
 <li>Type a material, a term or a standard designation, in English or Hebrew.</li>
-<li>Open a result and follow the links in its card to go deeper.</li>
+<li>Open a result to get a topic file. Click any related concept to read its definition and expansion on the same screen.</li>
 <li>Concepts marked with 💡 include a learning card.</li>
 </ol></details>
 <div class="xsearch"><label for="xq" class="xsr">Smart search</label><input id="xq" type="search" autocomplete="off" placeholder="Search a material, term or topic..."></div>
@@ -219,10 +239,10 @@ function toggleTheme(){
   localStorage.setItem('mh-theme', isLight ? 'light' : 'dark');
 }
 </script>
-<script src="/en/explore-data.js?v=28" defer></script>
-<script src="/en/explore-learn.js?v=1" defer></script>
+<script src="/en/explore-data.js?v=29" defer></script>
+<script src="/en/explore-learn.js?v=2" defer></script>
 <script src="/mat-pages.js?v=1" defer></script>
-<script src="/explore.js?v=6" defer></script>
+<script src="/explore.js?v=7" defer></script>
 <script src="/analytics.js" defer></script>
 <script src="/menu.js?v=3" defer></script>
 <script src="/a11y.js?v=2" defer></script>

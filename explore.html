@@ -10,11 +10,11 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>חיפוש חכם — חומרים, מונחים וקשרים | METAL HUB</title>
-<meta name="description" content="חיפוש חכם בעברית ובאנגלית: 362 חומרים ו-1,000 מונחים הנדסיים, עם שקילויות בתקנים, קשרים בין מושגים ונתיב לימוד.">
+<meta name="description" content="חיפוש חכם בעברית ובאנגלית: 362 חומרים, 1,000 מונחים הנדסיים ו-1,217 פריטים מעמודי האתר, עם שקילויות בתקנים, קשרים בין מושגים ונתיב לימוד.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://metal.kushmar.com/explore.html">
 <meta property="og:title" content="חיפוש חכם — חומרים, מונחים וקשרים | METAL HUB">
-<meta property="og:description" content="חיפוש חכם בעברית ובאנגלית: 362 חומרים ו-1,000 מונחים הנדסיים, עם שקילויות בתקנים, קשרים בין מושגים ונתיב לימוד.">
+<meta property="og:description" content="חיפוש חכם בעברית ובאנגלית: 362 חומרים, 1,000 מונחים הנדסיים ו-1,217 פריטים מעמודי האתר, עם שקילויות בתקנים, קשרים בין מושגים ונתיב לימוד.">
 <meta property="og:locale" content="he_IL">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="METAL HUB">
@@ -172,6 +172,26 @@ table.xcmp td.xhi{font-weight:800;color:var(--green)}
 .xlh{font-weight:800;color:var(--green);margin-bottom:4px}
 .xlr{margin:7px 0;line-height:1.75}.xlr b{display:block;font-size:12px;color:var(--muted);margin-bottom:1px}
 
+.xdos{margin-top:12px}
+.xsec{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin:10px 0}
+.xsec>h3{margin:0 0 6px;font-size:15px;color:var(--text)}
+details.xmini{border-top:1px solid var(--border);padding:8px 2px}
+.xsec>h3+details.xmini{border-top:0}
+details.xmini>summary{cursor:pointer;list-style:none}
+details.xmini>summary::-webkit-details-marker{display:none}
+details.xmini>summary::before{content:'\25B8';display:inline-block;width:16px;color:var(--muted)}
+details.xmini[open]>summary::before{content:'\25BE'}
+.xmt{font-weight:700;color:var(--blue)}
+.xmd{display:block;color:var(--text);font-size:14px;line-height:1.7;margin:2px 0 0 0;padding-inline-start:16px}
+details.xmini .xexp{padding-inline-start:16px;margin:6px 0 8px}
+details.xmini .xchips{padding-inline-start:16px}
+.xitem{display:flex;gap:10px;padding:8px 2px;border-top:1px solid var(--border);line-height:1.6}
+.xsec>h3+.xitem{border-top:0}
+.xlink{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--blue);cursor:pointer;text-align:start}
+.xlink:hover{text-decoration:underline}
+.xitem a.xnote{text-decoration:none}.xitem a.xnote:hover{color:var(--blue)}
+details.xcatall>summary{cursor:pointer;color:var(--muted);font-size:13px;margin-bottom:6px}
+
 </style>
 
 </head>
@@ -196,14 +216,14 @@ table.xcmp td.xhi{font-weight:800;color:var(--green)}
 
 <div class="card">
 <h1 style="font-size:28px;font-weight:800;color:var(--text);margin-bottom:8px">חיפוש חכם וקשרים בין מושגים</h1>
-<p style="font-size:14px;line-height:1.9;color:var(--muted)">חיפוש בין <b>362 חומרים</b> ו-<b>1,000 מונחים הנדסיים</b>, עם שקילויות בתקנים וקשרים בין מושגים.</p>
+<p style="font-size:14px;line-height:1.9;color:var(--muted)">חיפוש בין <b>362 חומרים</b>, <b>1,000 מונחים הנדסיים</b> ו-<b>1,217 פריטים מעמודי האתר</b>. כל תוצאה נפתחת כתיק נושא: הגדרה, מה כדאי להכיר קודם, מושגים קשורים, נתונים מהעמודים, חומרים, מחשבונים וסרטונים.</p>
 </div>
 
 <div id="xroot">
 <details class="xhow" open><summary>איך משתמשים</summary>
 <ol>
 <li>הקלד חומר, מונח או סימון תקן, בעברית או באנגלית.</li>
-<li>פתח תוצאה ועבור בין הקשרים שבכרטיס כדי להעמיק.</li>
+<li>פתח תוצאה כדי לקבל תיק נושא. לחץ על כל מושג קשור כדי לקרוא את ההגדרה וההרחבה שלו באותו מסך.</li>
 <li>מושגים המסומנים ב-💡 כוללים כרטיס לימוד.</li>
 </ol></details>
 <div class="xsearch"><label for="xq" class="xsr">חיפוש חכם</label><input id="xq" type="search" autocomplete="off" placeholder="חפש חומר, מונח או נושא..."></div>
@@ -226,10 +246,10 @@ function toggleTheme(){
   localStorage.setItem('mh-theme', isLight ? 'light' : 'dark');
 }
 </script>
-<script src="/explore-data.js?v=28" defer></script>
-<script src="/explore-learn.js?v=1" defer></script>
+<script src="/explore-data.js?v=29" defer></script>
+<script src="/explore-learn.js?v=2" defer></script>
 <script src="/mat-pages.js?v=1" defer></script>
-<script src="/explore.js?v=6" defer></script>
+<script src="/explore.js?v=7" defer></script>
 <script src="/analytics.js" defer></script>
 <script src="/menu.js?v=3" defer></script>
 <script src="/a11y.js?v=2" defer></script>

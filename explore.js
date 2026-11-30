@@ -1,4 +1,4 @@
-/*! METAL HUB - smart search and concept links (explore.js) - search engine v2.
+/*! METAL HUB - smart search and concept links (explore.js) - search engine v3 (site page items, topic files).
  *  Loaded by /explore.html and /en/explore.html together with the data file (explore-data.js). Self-contained.
  *  Language comes from <html lang>. Every link between concepts is computed here from the existing texts. */
 (function () {
@@ -11,7 +11,8 @@
   function init() {
     var D = window.MH_EXPLORE, root = document.getElementById('xroot');
     if (!D || !root) { return; }
-    var MATS = D.mats, GLOS = D.glos, CALCS = D.calcs || [], CTABS = D.ctabs || {}, LEARN = window.MH_LEARN || {}, lastRandom = -1;
+    var MATS = D.mats, GLOS = D.glos, CALCS = D.calcs || [], CTABS = D.ctabs || {}, LEARN = window.MH_LEARN || {}, lastRandom = -1, ITEMS = D.items || [], REL = D.rel || { t: [], i: [], m: [] };
+    function learnOf(i) { var g = GLOS[i]; return g ? LEARN[g.he] : null; }
     var HE = (document.documentElement.getAttribute('lang') || 'he').toLowerCase().indexOf('he') === 0;
     var P = HE ? '/' : '/en/';
     var L = HE ? {
@@ -41,6 +42,20 @@
       mach2: 'Machinability', weld2: 'Weldability', fullp: 'Full material page \u2192', ph: 'Search a material, term or topic... (e.g. C45, bearing, 4140 welding)',
       pl: { RM: 'Tensile strength', Rp0: 'Yield strength', HB: 'Hardness HB', E: 'Modulus E', A: 'Elongation', rho: 'Density', '\u03c1': 'Density' }
     };
+    var L2 = HE ? {
+      gItem: 'בעמודי האתר', openDos: 'פתח תיק נושא', inGloss: 'פתח במילון', expandAll: 'הצג את כל ההרחבות', collapseAll: 'סגור את כל ההרחבות',
+      dPre: 'כדאי להכיר קודם', dPreS: 'מושגים שההגדרה נשענת עליהם', dSim: 'מושגים קשורים', dSimS: 'לחץ על מושג כדי לקרוא עליו כאן',
+      dNext: 'הצעד הבא', dNextS: 'מושגים שנשענים על המושג הזה', dItems: 'בעמודי האתר', dItemsS: 'טבלאות, ערכים ופרטים מהעמודים המקצועיים',
+      dMats: 'חומרים קשורים', dMatsS: '', dTools: 'כלים, עמודים וסרטונים', dCat: 'עוד בקטגוריה: ', dCatS: function (n) { return '(' + n + ' מושגים)'; },
+      dTerms: 'מושגים מהמילון', dTermsS: 'ההגדרות שמסבירות את הפריט', dSame: 'עוד באותו נושא', openPage: 'פתח בעמוד באתר', quick: 'תשובה מהירה'
+    } : {
+      gItem: 'On the site pages', openDos: 'Open topic file', inGloss: 'Open in glossary', expandAll: 'Show all expansions', collapseAll: 'Hide all expansions',
+      dPre: 'Good to know first', dPreS: 'concepts the definition relies on', dSim: 'Related concepts', dSimS: 'click a concept to read about it here',
+      dNext: 'Next step', dNextS: 'concepts that build on this one', dItems: 'On the site pages', dItemsS: 'tables, values and details from the topic pages',
+      dMats: 'Related materials', dMatsS: '', dTools: 'Tools, pages and videos', dCat: 'More in category: ', dCatS: function (n) { return '(' + n + ' concepts)'; },
+      dTerms: 'Glossary concepts', dTermsS: 'definitions that explain this item', dSame: 'More on the same topic', openPage: 'Open on the site page', quick: 'Quick answer'
+    };
+    (function () { var k; for (k in L2) { if (L2.hasOwnProperty(k)) { L[k] = L2[k]; } } })();
     var CATS = [
       ['mfgtech', '\ud83c\udfed', '\u05d8\u05db\u05e0\u05d5\u05dc\u05d5\u05d2\u05d9\u05d5\u05ea \u05d9\u05d9\u05e6\u05d5\u05e8', 'Manufacturing Technologies', 'cnc \u05d9\u05e6\u05d9\u05e7\u05d4 \u05d7\u05d9\u05e9\u05d5\u05dc \u05d7\u05d9\u05ea\u05d5\u05da \u05db\u05d9\u05e4\u05d5\u05e3 edm \u05ea\u05dc\u05ea\u05de\u05d9\u05de\u05d3 casting forging'],
       ['machining', '\ud83d\udd27', '\u05e2\u05d9\u05d1\u05d5\u05d3 \u05de\u05db\u05e0\u05d9', 'Machining', '\u05d7\u05e8\u05d9\u05d8\u05d4 \u05db\u05e8\u05e1\u05d5\u05dd \u05de\u05d4\u05d9\u05e8\u05d5\u05ea turning milling cutting feed rpm'],
@@ -132,6 +147,7 @@
     });
     GLOS.forEach(function (g, i) { addDoc({ type: 'term', ref: i, aliases: [g.he, g.en, g.abbr], secondary: g.cat, text: (g.def || '') + ' ' + (g.expand || '') }); });
     CATS.forEach(function (c, i) { addDoc({ type: 'cat', ref: i, aliases: [c.he, c.en].concat(c.kw.split(' ')), secondary: '', text: '' }); });
+    ITEMS.forEach(function (it, i) { addDoc({ type: 'item', ref: i, aliases: [it.he, it.en], secondary: it.cat, text: (it.def || '') + ' ' + (it.kw || '') }); });
     CALCS.forEach(function (c, i) { addDoc({ type: 'calc', ref: i, aliases: [c.t], secondary: CTABS[c.s] || '', text: c.d || '' }); });
     VIDS.forEach(function (v, i) { addDoc({ type: 'vid', ref: i, aliases: [v.he, v.en].concat(v.kw.split(' ')), secondary: '', text: '' }); });
 
@@ -410,7 +426,7 @@
 
     /* ---------- rendering ---------- */
     var trail = [];
-    function chipOpen(type, ref, label, cls) { return '<button type="button" class="xchip ' + (cls || type) + '" data-act="open" data-type="' + type + '" data-ref="' + ref + '">' + (type === 'mat' ? '\ud83d\udd29 ' : '\ud83d\udcd6 ') + esc(label) + '</button>'; }
+    function chipOpen(type, ref, label, cls) { return '<button type="button" class="xchip ' + (cls || type) + '" data-act="open" data-type="' + type + '" data-ref="' + ref + '">' + (type === 'mat' ? '\ud83d\udd29 ' : type === 'item' ? '\ud83d\uddc2\ufe0f ' : '\ud83d\udcd6 ') + esc(label) + '</button>'; }
     function chipSearch(q, label) { return '<button type="button" class="xchip mat" data-act="search" data-q="' + esc(q) + '">' + esc(label || q) + '</button>'; }
     function chipLink(url, label, cls) { return '<a class="xchip ' + (cls || 'cat') + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + label + '</a>'; }
     function group(title, html, note) { if (!html) { return ''; } return '<div class="xrelg"><h4>' + title + (note ? ' <span class="xnote">' + note + '</span>' : '') + '</h4><div class="xchips">' + html + '</div></div>'; }
@@ -437,6 +453,7 @@
           '<div class="xcalc" data-vc="1">Vc <input class="vc" type="number" value="' + vc.mid + '" aria-label="Vc"> m/min &nbsp; \u2300 <input class="dia" type="number" value="50" aria-label="diameter"> mm &nbsp;=&nbsp; <output>\u2014</output> RPM ' +
           '<a class="xchip cat" href="' + pageUrl('machining') + '" target="_blank" rel="noopener">\ud83d\udd17 ' + L.calcFull + '</a></div></div>';
       }
+      g += group(L.dItems, ((REL.m[mi] && REL.m[mi].i) || []).map(function (k) { count++; return chipOpen('item', k, itemTitle(ITEMS[k])); }).join(''));
       return { html: g, count: count };
     }
     function relTerm(i) {
@@ -462,19 +479,67 @@
       return '<div class="xcard"><h2>\ud83d\udd29 ' + esc(m.name) + '</h2><div class="xsub">' + esc(m.group) + (m.forms ? ' \u00b7 ' + esc(m.forms) : '') + '</div><div class="xprops">' + rows + '</div><div class="xdet">' + m.det + '</div>' + ((window.MH_MAT_URL && m.id && MH_MAT_URL(m.id, HE ? 'he' : 'en')) ? '<p style="margin:10px 0 0"><a href="' + MH_MAT_URL(m.id, HE ? 'he' : 'en') + '" style="font-weight:700">\ud83d\udcc4 ' + L.fullp + '</a></p>' : '') + panel(relMat(mi)) + '</div>';
     }
     function learnBlock(i) {
-      var c = LEARN[i]; if (!c) { return ''; }
+      var c = learnOf(i); if (!c) { return ''; }
       return '<div class="xlearn"><div class="xlh">\ud83d\udca1 ' + L.learn + '</div>' +
         '<div class="xlr"><b>' + L.lWhy + '</b>' + esc(c.w) + '</div><div class="xlr"><b>' + L.lEx + '</b>' + esc(c.e) + '</div><div class="xlr"><b>' + L.lMis + '</b>' + esc(c.m) + '</div>' +
         '<div class="xchips" style="margin-top:8px"><button type="button" class="xchip" data-act="random">' + L.lRand + '</button></div><div class="xnote">' + L.lNote + '</div></div>';
     }
-    function renderTerm(i) {
-      var t = GLOS[i], main = HE ? t.he : t.en, other = HE ? t.en : t.he;
-      return '<div class="xcard"><h2>\ud83d\udcd6 ' + esc(main) + ' <span class="xalt">\u00b7 ' + esc(other) + (t.abbr ? ' (' + esc(t.abbr) + ')' : '') + '</span></h2><div class="xsub">' + esc(t.cat) + '</div><div class="xdef">' + esc(t.def) + '</div>' + (t.expand ? '<div class="xexp">' + esc(t.expand) + '</div>' : '') + learnBlock(i) + panel(relTerm(i)) + '</div>';
+    function itemTitle(it) { return HE ? it.he : (it.en || it.he); }
+    function itemUrl(it) { return pageUrl(it.tab) + (it.sub ? '#sub=' + encodeURIComponent(it.sub) : ''); }
+    function pageLabel(tab) { var c = byKey(tab); return c ? c.i + ' ' + esc(cname(c)) : ''; }
+    function termCard(j) {
+      var t = GLOS[j], a = HE ? t.he : t.en, b = HE ? t.en : t.he;
+      return '<details class="xmini"><summary><span class="xmt"><bdi>' + esc(a) + '</bdi>' + (learnOf(j) ? ' 💡' : '') + '</span> <span class="xalt">· <bdi>' + esc(b) + (t.abbr ? ' (' + esc(t.abbr) + ')' : '') + '</bdi></span><span class="xmd">' + esc(t.def) + '</span></summary>' +
+        (t.expand ? '<div class="xexp">' + esc(t.expand) + '</div>' : '') +
+        '<div class="xchips"><button type="button" class="xchip term" data-act="open" data-type="term" data-ref="' + j + '">📚 ' + L.openDos + '</button></div></details>';
     }
-    function labelOf(type, ref) { return type === 'mat' ? MATS[ref].name : (HE ? GLOS[ref].he : GLOS[ref].en); }
+    function itemCard(k) {
+      var it = ITEMS[k];
+      return '<div class="xitem"><span class="xic">' + esc(it.icon || '📄') + '</span><span><button type="button" class="xlink" data-act="open" data-type="item" data-ref="' + k + '">' + esc(itemTitle(it)) + '</button>' +
+        (it.def ? '<br><span class="xs">' + esc(it.def) + '</span>' : '') + '<br><a class="xnote" href="' + esc(itemUrl(it)) + '" target="_blank" rel="noopener">' + pageLabel(it.tab) + ' ↗</a></span></div>';
+    }
+    function sect(title, sub, body, cls) { if (!body) { return ''; } return '<section class="xsec' + (cls ? ' ' + cls : '') + '"><h3>' + title + (sub ? ' <span class="xnote">' + sub + '</span>' : '') + '</h3>' + body + '</section>'; }
+    function vidChips(pages) { return videosFor(pages, 2).map(function (v) { return chipLink(v.u[HE ? 0 : 1], '🎬 ' + esc(HE ? v.he : v.en), 'vid'); }).join(''); }
+    function renderItem(k) {
+      var it = ITEMS[k], r = REL.i[k] || {}, h = '', tools = '';
+      h += '<div class="xcard"><h2>' + esc(it.icon || '📄') + ' ' + esc(itemTitle(it)) + '</h2><div class="xsub">' + pageLabel(it.tab) + (it.cat ? ' · ' + esc(it.cat) : '') + '</div>' +
+        (it.def ? '<div class="xdef">' + esc(it.def) + '</div>' : '') +
+        '<div class="xchips" style="margin-top:10px"><a class="xchip cat" href="' + esc(itemUrl(it)) + '" target="_blank" rel="noopener">↗ ' + L.openPage + '</a>' +
+        ((r.t || []).length ? '<button type="button" class="xchip" data-act="expandall">' + L.expandAll + '</button>' : '') + '</div></div><div class="xdos">';
+      h += sect('📖 ' + L.dTerms, L.dTermsS, (r.t || []).map(termCard).join(''));
+      h += sect('🗂️ ' + L.dSame, '', (r.i || []).map(itemCard).join(''));
+      tools = chipLink(pageUrl(it.tab), pageLabel(it.tab) + L.pageOf, 'cat') + vidChips([it.tab]);
+      h += sect('🧰 ' + L.dTools, '', '<div class="xchips">' + tools + '</div>');
+      return h + '</div>';
+    }
+    function quickAnswer(i) {
+      var t = GLOS[i];
+      return '<div class="xans"><div class="xnote">' + L.quick + '</div><h3 class="xcmph">📖 ' + esc(HE ? t.he : t.en) + ' <span class="xalt">· ' + esc(HE ? t.en : t.he) + '</span></h3><div class="xansl">' + esc(t.def) + '</div>' +
+        '<div class="xchips" style="margin-top:8px"><button type="button" class="xchip term" data-act="open" data-type="term" data-ref="' + i + '">📚 ' + L.openDos + '</button></div></div>';
+    }
+    function renderTerm(i) {
+      var t = GLOS[i], r = REL.t[i] || {}, main = HE ? t.he : t.en, other = HE ? t.en : t.he, h = '', tools = '', any = (r.p || []).length + (r.s || []).length + (r.n || []).length;
+      h += '<div class="xcard"><h2>📖 ' + esc(main) + ' <span class="xalt">· ' + esc(other) + (t.abbr ? ' (' + esc(t.abbr) + ')' : '') + '</span></h2><div class="xsub">' + esc(t.cat) + '</div><div class="xdef">' + esc(t.def) + '</div>' +
+        (t.expand ? '<div class="xexp">' + esc(t.expand) + '</div>' : '') + learnBlock(i) +
+        '<div class="xchips" style="margin-top:10px"><a class="xchip term" href="' + P + 'glossary.html#term=' + encodeURIComponent(t.he) + '" target="_blank" rel="noopener">📖 ' + L.inGloss + '</a>' +
+        (any ? '<button type="button" class="xchip" data-act="expandall">' + L.expandAll + '</button>' : '') + '</div></div><div class="xdos">';
+      h += sect('🧱 ' + L.dPre, L.dPreS, (r.p || []).map(termCard).join(''));
+      h += sect('🔗 ' + L.dSim, L.dSimS, (r.s || []).map(termCard).join(''));
+      h += sect('➡️ ' + L.dNext, L.dNextS, (r.n || []).map(termCard).join(''));
+      h += sect('🗂️ ' + L.dItems, L.dItemsS, (r.i || []).map(itemCard).join(''));
+      var mc = (r.m || []).map(function (j) { return chipOpen('mat', j, MATS[j].name); }).join('');
+      h += sect('🔩 ' + L.dMats, L.dMatsS, mc ? '<div class="xchips">' + mc + '</div>' : '');
+      (r.c || []).forEach(function (k) { var c = CALCS[k]; tools += chipLink(calcUrl(c), '🧮 ' + esc(c.t), 'cat'); });
+      if (t.pk && byKey(t.pk)) { tools += chipLink(pageUrl(t.pk), pageLabel(t.pk) + L.pageOf, 'cat') + vidChips([t.pk]); }
+      h += sect('🧰 ' + L.dTools, '', tools ? '<div class="xchips">' + tools + '</div>' : '');
+      var sib = []; GLOS.forEach(function (g, j) { if (j !== i && g.cat === t.cat) { sib.push(j); } });
+      h += sect('📚 ' + L.dCat + esc(t.cat), L.dCatS(sib.length), sib.length ? '<details class="xcatall"><summary>' + L.more(sib.length) + '</summary><div class="xchips">' + sib.map(function (j) { return chipOpen('term', j, HE ? GLOS[j].he : GLOS[j].en); }).join('') + '</div></details>' : '');
+      return h + '</div>';
+    }
+    function labelOf(type, ref) { return type === 'mat' ? MATS[ref].name : type === 'item' ? itemTitle(ITEMS[ref]) : (HE ? GLOS[ref].he : GLOS[ref].en); }
     function renderTrail() {
       var h = ''; trail.forEach(function (s, i) {
-        h += (i ? '<span class="xsep">\u2039</span>' : '<span>' + L.trail + '</span>') + '<button type="button" class="xchip ' + (s.type === 'mat' ? 'mat' : 'term') + (i === trail.length - 1 ? ' xcur' : '') + '" data-act="trail" data-i="' + i + '">' + esc(labelOf(s.type, s.ref)) + '</button>';
+        h += (i ? '<span class="xsep">\u2039</span>' : '<span>' + L.trail + '</span>') + '<button type="button" class="xchip ' + (s.type === 'mat' ? 'mat' : s.type === 'item' ? 'cat' : 'term') + (i === trail.length - 1 ? ' xcur' : '') + '" data-act="trail" data-i="' + i + '">' + esc(labelOf(s.type, s.ref)) + '</button>';
       });
       $('xtrail').innerHTML = h;
     }
@@ -486,7 +551,7 @@
     function openItem(type, ref, fromTrail) {
       build();
       if (fromTrail === undefined) { trail.push({ type: type, ref: ref }); if (trail.length > 9) { trail.shift(); } } else { trail = trail.slice(0, fromTrail + 1); }
-      $('xdetail').innerHTML = type === 'mat' ? renderMat(ref) : renderTerm(ref);
+      $('xdetail').innerHTML = type === 'mat' ? renderMat(ref) : type === 'item' ? renderItem(ref) : renderTerm(ref);
       $('xresults').innerHTML = ''; $('xstatus').textContent = '';
       renderTrail(); calcAll();
       var d = $('xdetail'); if (d.scrollIntoView) { d.scrollIntoView({ block: 'nearest' }); }
@@ -524,7 +589,7 @@
     }
     function calcUrl(c) { return HE ? P + 'calc.html#sub=' + c.s : P + 'calc.html'; }
 
-    function learnIds() { return Object.keys(LEARN).map(Number).filter(function (i) { return GLOS[i]; }); }
+    function learnIds() { var out = []; GLOS.forEach(function (g, i) { if (learnOf(i)) { out.push(i); } }); return out; }
     function showGallery() {
       var ids = learnIds(), by = {}, order = [], html;
       ids.forEach(function (i) { var c = GLOS[i].cat; if (!by[c]) { by[c] = []; order.push(c); } by[c].push(i); });
@@ -545,12 +610,15 @@
       WEAK = showWeak;
       var R = searchFull(q), box = $('xresults'), st = $('xstatus');
       if (R === null) { box.innerHTML = ''; st.textContent = ''; return; }
-      var html = '', idx = 0, by = { mat: [], term: [], cat: [], calc: [], vid: [] };
+      var html = '', idx = 0, by = { mat: [], term: [], item: [], cat: [], calc: [], vid: [] };
       if (R.answer) { html += R.answer; }
       if (R.mode === 'compare') { html += renderCompare(R.compare.a, R.compare.b); }
       else if (R.mode === 'filter') { html += renderFilter(R.filter); }
       else {
-        R.results.forEach(function (r) { by[r.d.type].push(r); });
+        R.results.forEach(function (r) { (by[r.d.type] || (by[r.d.type] = [])).push(r); });
+        var nq = norm(q).trim(), qa = -1;
+        by.term.forEach(function (r) { var g = GLOS[r.d.ref]; if (qa < 0 && nq && [g.he, g.en, g.abbr].some(function (x) { return x && norm(x).trim() === nq; })) { qa = r.d.ref; } });
+        if (qa >= 0) { html += quickAnswer(qa); }
         var section = function (title, arr, lim, render) {
           if (!arr.length) { return; }
           html += '<div class="xgrp"><h3>' + title + ' <span class="xnote">(' + arr.length + ')</span></h3>';
@@ -559,7 +627,8 @@
           html += '</div>';
         };
         section(L.gMat, by.mat, 6, function (d, ix, hid) { var m = MATS[d.ref]; return '<button type="button" class="xrow' + (hid ? ' xhid' : '') + '" data-act="open" data-type="mat" data-ref="' + d.ref + '" data-idx="' + ix + '"><span class="xic" style="color:' + esc(m.color || '#adb5bd') + '">\u25cf</span><span><span class="xt">' + hl(m.name, q) + '</span><br><span class="xs">' + esc(m.group) + ' \u00b7 <bdi>' + esc((m.props && m.props.RM) || '') + '</bdi></span></span></button>'; });
-        section(L.gTerm, by.term, 6, function (d, ix, hid) { var g = GLOS[d.ref], a = HE ? g.he : g.en, b = HE ? g.en : g.he; return '<button type="button" class="xrow' + (hid ? ' xhid' : '') + '" data-act="open" data-type="term" data-ref="' + d.ref + '" data-idx="' + ix + '"><span class="xic">\ud83d\udcd6</span><span><span class="xt">' + hl(a, q) + (LEARN[d.ref] ? ' \ud83d\udca1' : '') + ' <span class="xalt">\u00b7 ' + hl(b, q) + (g.abbr ? ' (' + hl(g.abbr, q) + ')' : '') + '</span></span><br><span class="xs">' + esc(g.cat) + ' \u00b7 ' + esc((g.def || '').slice(0, 70)) + '\u2026</span></span></button>'; });
+        section(L.gTerm, by.term, 6, function (d, ix, hid) { var g = GLOS[d.ref], a = HE ? g.he : g.en, b = HE ? g.en : g.he; return '<button type="button" class="xrow' + (hid ? ' xhid' : '') + '" data-act="open" data-type="term" data-ref="' + d.ref + '" data-idx="' + ix + '"><span class="xic">\ud83d\udcd6</span><span><span class="xt">' + hl(a, q) + (learnOf(d.ref) ? ' \ud83d\udca1' : '') + ' <span class="xalt">\u00b7 ' + hl(b, q) + (g.abbr ? ' (' + hl(g.abbr, q) + ')' : '') + '</span></span><br><span class="xs">' + esc(g.cat) + ' \u00b7 ' + esc((g.def || '').slice(0, 70)) + '\u2026</span></span></button>'; });
+        section(L.gItem, by.item, 6, function (d, ix, hid) { var it = ITEMS[d.ref]; return '<button type="button" class="xrow' + (hid ? ' xhid' : '') + '" data-act="open" data-type="item" data-ref="' + d.ref + '" data-idx="' + ix + '"><span class="xic">' + esc(it.icon || '\ud83d\udcc4') + '</span><span><span class="xt">' + hl(itemTitle(it), q) + '</span><br><span class="xs">' + pageLabel(it.tab) + (it.def ? ' \u00b7 ' + esc(it.def.slice(0, 90)) : '') + '</span></span></button>'; });
         section(L.gCalc, by.calc, 4, function (d, ix, hid) { var c = CALCS[d.ref]; return '<a class="xrow' + (hid ? ' xhid' : '') + '" data-idx="' + ix + '" href="' + calcUrl(c) + '" target="_blank" rel="noopener"><span class="xic">\ud83e\uddee</span><span><span class="xt">' + hl(c.t, q) + '</span><br><span class="xs">' + esc(CTABS[c.s] || '') + (c.d ? ' \u00b7 ' + esc(c.d) : '') + '</span></span></a>'; });
         section(L.gVid, by.vid, 3, function (d, ix, hid) { var v = VIDS[d.ref]; return '<a class="xrow' + (hid ? ' xhid' : '') + '" data-idx="' + ix + '" href="' + v.u[HE ? 0 : 1] + '" target="_blank" rel="noopener"><span class="xic">\ud83c\udfac</span><span><span class="xt">' + esc(HE ? v.he : v.en) + '</span><br><span class="xs">' + L.vidSub + '</span></span></a>'; });
         section(L.gCat, by.cat, 3, function (d, ix, hid) { var c = CATS[d.ref]; return '<a class="xrow' + (hid ? ' xhid' : '') + '" data-idx="' + ix + '" href="' + pageUrl(c.k) + '" target="_blank" rel="noopener"><span class="xic">' + c.i + '</span><span><span class="xt">' + esc(cname(c)) + '</span><br><span class="xs">' + L.catSub + '</span></span></a>'; });
@@ -594,6 +663,7 @@
       else if (a === 'search') { q.value = el.getAttribute('data-q'); runSearch(q.value); q.focus(); window.scrollTo(0, 0); }
       else if (a === 'more') { var grp = el.parentNode, hid = grp.querySelectorAll('.xhid'), k; for (k = 0; k < hid.length && k < 20; k++) { hid[k].classList.remove('xhid'); } var left = grp.querySelectorAll('.xhid').length; if (left) { el.textContent = L.more(left); } else { grp.removeChild(el); } }
       else if (a === 'weak') { showWeak = true; runSearch(q.value, true); }
+      else if (a === 'expandall') { var ds = $('xdetail').querySelectorAll('details.xmini'), open = false, k; for (k = 0; k < ds.length; k++) { if (!ds[k].open) { open = true; break; } } for (k = 0; k < ds.length; k++) { ds[k].open = open; } el.textContent = open ? L.collapseAll : L.expandAll; }
       else if (a === 'gallery') { showGallery(); }
       else if (a === 'random') { openRandom(); }
       else if (a === 'trail') { var s = trail[+el.getAttribute('data-i')]; if (s) { openItem(s.type, s.ref, +el.getAttribute('data-i')); } }
@@ -611,6 +681,6 @@
       exEl.parentNode.insertBefore(bar, exEl.nextSibling); bar.addEventListener('click', onAct);
     }
     setTimeout(build, 50);
-    window.__mhExploreApi = { LEARN: LEARN, learnIds: learnIds, CALCS: CALCS, VIDS: VIDS, CATS: CATS, search: search, searchFull: searchFull, parseQuery: parseQuery, openItem: openItem, build: build, MATS: MATS, GLOS: GLOS, mentionsOf: mentionsOf, isGeneric: isGeneric, similar: similar, vcOf: vcOf };
+    window.__mhExploreApi = { ITEMS: ITEMS, REL: REL, learnOf: learnOf, renderItem: renderItem, LEARN: LEARN, learnIds: learnIds, CALCS: CALCS, VIDS: VIDS, CATS: CATS, search: search, searchFull: searchFull, parseQuery: parseQuery, openItem: openItem, build: build, MATS: MATS, GLOS: GLOS, mentionsOf: mentionsOf, isGeneric: isGeneric, similar: similar, vcOf: vcOf };
   }
 })();
