@@ -756,10 +756,10 @@ html.light-mode .hero p{color:var(--muted)}
 
 <script>
 const GDT_DATA=[
-  {sym:"—",name:"ישרות",en:"Straightness",cat:"צורה",anim:"straightness",detail:"מגדיר את חריגת קו/ציר מקו ישר מדויק. ללא Datum. נמדד במד גלגולים.\n\nשימוש: ציר מוט, שפה של כיסוי לחיץ.\n\nטיפ: ישרות על ציר מגבילה את כפיפת הציר תחת עומס."},
-  {sym:"□",name:"שטחיות",en:"Flatness",cat:"צורה",anim:"flatness",detail:"כל נקודות המשטח חייבות להיות בין שני מישורים מקבילים. ללא Datum.\n\nשימוש: משטחי אבנית, דלתות הרמטיות, פלנגים.\n\nנמדד עם: CMM, מד גלגולים על מישור גרניט."},
+  {sym:"⏤",name:"ישרות",en:"Straightness",cat:"צורה",anim:"straightness",detail:"מגדיר את חריגת קו/ציר מקו ישר מדויק. ללא Datum. נמדד במד גלגולים.\n\nשימוש: ציר מוט, שפה של כיסוי לחיץ.\n\nטיפ: ישרות על ציר מגבילה את כפיפת הציר תחת עומס."},
+  {sym:"⏥",name:"שטחיות",en:"Flatness",cat:"צורה",anim:"flatness",detail:"כל נקודות המשטח חייבות להיות בין שני מישורים מקבילים. ללא Datum.\n\nשימוש: משטחי אבנית, דלתות הרמטיות, פלנגים.\n\nנמדד עם: CMM, מד גלגולים על מישור גרניט."},
   {sym:"○",name:"עגוליות",en:"Circularity",cat:"צורה",anim:"circularity",detail:"כל נקודות חתך עגול חייבות להיות בין שני עיגולים מרוכזים. ללא Datum.\n\nשימוש: אטמי O-ring, גלגול ציר, אטימה בלחץ.\n\nלא מגדיר ישרות — גל יכול להיות עקום אך עגול בחתך!"},
-  {sym:"⌀",name:"גלילות",en:"Cylindricity",cat:"צורה",anim:"cylindricity",detail:"שילוב של ישרות + עגוליות + מקביליות — מגדיר תחום גלילי מושלם. הנדיר ביותר.\n\nשימוש: גלילי הידראוליקה מדויקים, ציר כנן.\n\nנמדד עם CMM בלבד — יקר למדידה!"},
+  {sym:"⌭",name:"גליליות",en:"Cylindricity",cat:"צורה",anim:"cylindricity",detail:"שילוב של ישרות + עגוליות + מקביליות — מגדיר תחום גלילי מושלם. הנדיר ביותר.\n\nשימוש: גלילי הידראוליקה מדויקים, ציר כנן.\n\nנמדד עם CMM בלבד — יקר למדידה!"},
   {sym:"∥",name:"מקביליות",en:"Parallelism",cat:"כיוון",anim:"parallelism",detail:"מגדיר טיית משטח/ציר ביחס ל-Datum מקביל. Datum חובה!\n\nשימוש: שולי חלק מקבילים לבסיס, ציר ביחס למישור.\n\nשים לב: לא מגדיר מיקום — רק כיוון!"},
   {sym:"⊥",name:"ניצבות",en:"Perpendicularity",cat:"כיוון",anim:"perpendicularity",detail:"מגדיר סטייה מ-90° ביחס ל-Datum. Datum חובה!\n\nשימוש: חורים ניצבים לבסיס, כנפיים, תמכים.\n\nנמדד עם: זווית מדויקת + מד גלגולים, או CMM."},
   {sym:"∠",name:"זוויתיות",en:"Angularity",cat:"כיוון",anim:"angularity",detail:"מגדיר סטייה מזווית נומינלית (לא 0° ולא 90°). Datum חובה.\n\nשימוש: משטחים משופעים, זרועות בזווית, צלעות פרפר.\n\nמגדיר אזור סובלנות מקביל לזווית הנדרשת."},
@@ -772,7 +772,7 @@ const GDT_DATA=[
   {sym:"↗",name:"זריקה",en:"Runout",cat:"זריקה",anim:"runout",detail:"מגדיר נדנוד מרבי בחתך יחיד בסיבוב. Datum חובה.\n\nשימוש: גל מנוע, ציר כנן, גלגל שיניים.\n\nמדידה פשוטה: מד גלגולים על ציר המסתובב."},
 ];
 let GLOSSARY=[];
-fetch('data/glossary.json?v=8').then(r=>r.json()).then(d=>{GLOSSARY=d;if(document.getElementById('sec-glossary')&&document.getElementById('sec-glossary').classList.contains('active')){filterG();}}).catch(e=>console.error('glossary load failed',e));
+fetch('data/glossary.json?v=9').then(r=>r.json()).then(d=>{GLOSSARY=d;if(document.getElementById('sec-glossary')&&document.getElementById('sec-glossary').classList.contains('active')){filterG();}}).catch(e=>console.error('glossary load failed',e));
 GLOSSARY.sort((a,b)=>a.he.localeCompare(b.he,'he'));
 const PITCHES={3:.5,4:.7,5:.8,6:1,8:1.25,10:1.5,12:1.75,14:2,16:2,20:2.5,24:3,27:3,30:3.5,33:3.5,36:4,39:4,42:4.5,45:4.5,48:5,52:5,56:5.5,60:5.5,64:6};
 const MATS=[
@@ -2612,7 +2612,7 @@ function toggleTheme(){
 /* ============ GD&T INTERACTIVE WIDGETS (replaces static gdtAnimSVG) ============ */
 
 var GDT_WCFG = {
-  position:        {tpl:'A', label:'מרכז חור',  fcf:'⊕0.44 A|B|C', datum:true,
+  position:        {tpl:'A', label:'מרכז חור',  fcf:'⌖0.44 A|B|C', datum:true,
     explain:'מיקום מרכז החור נבדק ביחס למסגרת ייחוס (Datum A|B|C) — לא ביחס לחלק עצמו! הבדיקה המעשית: פין שיוצר במידה מדויקת חייב להיכנס דרך שני החורים המיושרים. ✛ = איפה שהחור אמור להיות, ● = איפה שהוא בפועל.'},
   concentricity:   {tpl:'A', label:'מרכז חתך',  fcf:'◎0.44 A',     datum:true,
     explain:'שונה ממיקום: כאן בודקים אם ציר קוטר קטן נשאר קואקסיאלי (על אותו ציר) עם קוטר גדול יותר שמגדיר את ה-Datum — לא התאמת הרכבה של שני חורים.'},
@@ -2629,7 +2629,7 @@ var GDT_WCFG = {
   angularity:      {tpl:'B', label:'זוויתיות', mode:'tilt', nomAngle:30,
     explain:'זהה בעקרון לניצבות, אך הזווית הנומינלית הנדרשת אינה 90° אלא זווית אחרת (כאן 30°) ביחס ל-Datum.'},
   circularity:     {tpl:'C', label:'עגוליות',   sweep:false, datum:false},
-  cylindricity:    {tpl:'C', label:'גלילות',    sweep:true,  datum:false},
+  cylindricity:    {tpl:'C', label:'גליליות',    sweep:true,  datum:false},
   runout:          {tpl:'C', label:'זריקה',     sweep:false, datum:true,
     note:'שים לב: החלק מסתובב סביב ציר ה-Datum (לא סביב מרכזו האמיתי!) — לכן גם חתך עגול לחלוטין ייכשל אם הוא לא ממורכז על הציר.'},
   totalrunout:     {tpl:'C', label:'זריקה כוללת', sweep:true, datum:true,
@@ -3674,7 +3674,7 @@ const STATIC_INDEX = [
 {icon:'📏',cat:'סובלנויות',he:'IT6 — דרגת דיוק IT Grade 6',en:'IT Grade 6',tab:'tol',def:'ציר מנוע, כוננות H7/f6. 8-9μm.'},
 {icon:'📏',cat:'סובלנויות',he:'IT7 ★ — דרגת דיוק IT Grade 7',en:'IT Grade 7',tab:'tol',def:'הנפוץ ביותר! כוננות ממוצגות. 12-15μm ל-3-10mm.'},
 {icon:'📏',cat:'סובלנויות',he:'IT8 — דרגת דיוק IT Grade 8',en:'IT Grade 8',tab:'tol',def:'כוננות כלליות. 18-22μm.'},
-{icon:'📏',cat:'סובלנויות',he:'H7/f6 — כוננת הזזה',en:'H7/f6 Running Fit',tab:'tol',def:'כוננת הזזה רגילה. הנפוצה ביותר. רווח +25 עד +75μm (⌀50mm). ציר ב-bush, ליבות.'},
+{icon:'📏',cat:'סובלנויות',he:'H7/f6 — כוננת הזזה',en:'H7/f6 Running Fit',tab:'tol',def:'כוננת הזזה רגילה. הנפוצה ביותר. רווח +25 עד +66μm (⌀50mm). ציר ב-bush, ליבות.'},
 {icon:'📏',cat:'סובלנויות',he:'H7/g6 — כוננת הזזה דקה',en:'H7/g6 Close Running',tab:'tol',def:'רווח +9 עד +50μm. ביד בנזהרות. בורגי כוונון.'},
 {icon:'📏',cat:'סובלנויות',he:'H7/h6 — כוננת מחליקה',en:'H7/h6 Sliding Fit',tab:'tol',def:'רווח 0 עד +41μm. ביד בדיוק. חלפים, כיסויים.'},
 {icon:'📏',cat:'סובלנויות',he:'H7/k6 — כוננת מעבר',en:'H7/k6 Transition',tab:'tol',def:'פטיש גומי. גלגלי שיניים, פולי, שרשרת.'},
@@ -3705,7 +3705,7 @@ const STATIC_INDEX = [
 {icon:'⚡',cat:'ריתוך',he:'תפר U-Groove',en:'U-Groove Weld',tab:'welding',def:'עובי >20mm. פחות חומר ריתוך מ-V. חדירה מלאה.',sub:'symbols'},
 {icon:'⚡',cat:'ריתוך',he:'תפר Square/Butt',en:'Square Butt Weld',tab:'welding',def:'לוחות דקים עד 4mm. ללא הכנת קצה.',sub:'prep'},
 {icon:'⚡',cat:'ריתוך',he:'Preheat — חימום מוקדם 4140',en:'Preheat Temperature',tab:'welding',def:'4140: 150-200°C. 4340: 200-260°C. Cast Iron: 200-300°C. A36: ללא preheat.',sub:'preheat'},
-{icon:'⚡',cat:'ריתוך',he:'E7018 — אלקטרוד פלדה',en:'Welding Electrode E7018',tab:'welding',def:'RM=480MPa. RP לחות נמוך. שימוש: 4140, 4340, SS, פלדה מבנה.',sub:'stick'},
+{icon:'⚡',cat:'ריתוך',he:'E7018 — אלקטרוד פלדה',en:'Welding Electrode E7018',tab:'welding',def:'RM=480MPa. מימן נמוך (Low-H). שימוש: פלדת פחמן ופלדה מבנה. ב-4140/4340 רק עם חימום מוקדם, כשמותר תפר חלש מחומר הבסיס. לא לנירוסטה — לה E308L/E316L.',sub:'stick'},
 {icon:'⚡',cat:'ריתוך',he:'ER308L — חוט ריתוך 304',en:'ER308L Welding Wire',tab:'welding',def:'לריתוך SS 304/304L. TIG/MIG. C נמוך למניעת IGC.',sub:'mig'},
 {icon:'⚡',cat:'ריתוך',he:'ER316L — חוט ריתוך 316',en:'ER316L Welding Wire',tab:'welding',def:'לריתוך SS 316/316L. TIG/MIG.',sub:'mig'},
 {icon:'⚡',cat:'ריתוך',he:'ER4043 — חוט ריתוך אלומיניום',en:'ER4043 Aluminum Wire',tab:'welding',def:'לריתוך Al 6061, 6063. TIG/MIG. הנפוץ ביותר.',sub:'materials'},
@@ -3720,7 +3720,7 @@ const STATIC_INDEX = [
 {icon:'⚡',cat:'ריתוך',he:'סדק מימן HIC',en:'Hydrogen Induced Cracking',tab:'welding',def:'פגם ריתוך קריטי. מניעה: preheat + חומרי ריתוך יבשים + PWHT.',sub:'preheat'},
 {icon:'⚡',cat:'ריתוך',he:'חיתוך Undercut',en:'Weld Undercut Defect',tab:'welding',def:'פגם ריתוך. גורם: זרם גבוה מדי. מניעה: הפחתת זרם.',sub:'defects'},
 // ── טיפולי חום ──
-{icon:'🔥',cat:'טיפולי חום',he:'Annealing — הזנה',en:'Annealing',tab:'heat',def:'חימום + קירור איטי בתנור. 830-900°C. תוצאה: רך, גמיש. לפני עיבוד.',sub:'anneal'},
+{icon:'🔥',cat:'טיפולי חום',he:'Annealing — ריכוך',en:'Annealing',tab:'heat',def:'חימום + קירור איטי בתנור. 830-900°C. תוצאה: רך, גמיש. לפני עיבוד.',sub:'anneal'},
 {icon:'🔥',cat:'טיפולי חום',he:'Normalizing — נרמול',en:'Normalizing',tab:'heat',def:'חימום 870-940°C + קירור באוויר. גרגר אחיד, RM טוב.',sub:'anneal'},
 {icon:'🔥',cat:'טיפולי חום',he:'Quenching — הקשחה',en:'Quenching',tab:'heat',def:'חימום + קירור מהיר מים/שמן. קשיות מרבית. שביר לפני Tempering!',sub:'harden'},
 {icon:'🔥',cat:'טיפולי חום',he:'Tempering — הרפיה',en:'Tempering',tab:'heat',def:'150-650°C אחרי Quench. קשיות+קשיחות. תמיד אחרי Quenching!',sub:'harden'},
@@ -3737,7 +3737,7 @@ const STATIC_INDEX = [
 {icon:'🎨',cat:'ציפויים',he:'Electroless Nickel — ניקל ללא זרם',en:'Electroless Nickel EN',tab:'coatings',def:'MIL-C-26074. 12-50μm. HV 500-700. אחיד על צורות מורכבות!',sub:'elplate'},
 {icon:'🎨',cat:'ציפויים',he:'Zinc Plating — ציפוי אבץ',en:'Zinc Electroplating',tab:'coatings',def:'ASTM B633. 5-25μm. פלדה. זול, קרבני. לא לתנאים קשים.',sub:'elplate'},
 {icon:'🎨',cat:'ציפויים',he:'Cadmium Plating — ציפוי קדמיום',en:'Cadmium Plating QQ-P-416',tab:'coatings',def:'QQ-P-416. 8-25μm. ביטחון, תעופה. רעיל! הגבלות RoHS.',sub:'elplate'},
-{icon:'🎨',cat:'ציפויים',he:'Hard Chrome — כרום קשה',en:'Hard Chrome MIL-STF-868',tab:'coatings',def:'MIL-STF-868. 25-500μm. HV 900-1100. מוטות הידראוליקה, תבניות.',sub:'pvd'},
+{icon:'🎨',cat:'ציפויים',he:'Hard Chrome — כרום קשה',en:'Hard Chrome AMS 2406',tab:'coatings',def:'AMS 2406. 25-500μm. HV 900-1100. מוטות הידראוליקה, תבניות.',sub:'pvd'},
 {icon:'🎨',cat:'ציפויים',he:'Black Oxide — חמצון שחור',en:'Black Oxide MIL-DTL-13924',tab:'coatings',def:'MIL-DTL-13924. 1-2μm. פלדה. כלים, ↓השתקפות. הגנה חלשה!',sub:'conv2'},
 {icon:'🎨',cat:'ציפויים',he:'Passivation — פסיבציה SS',en:'Passivation AMS 2700',tab:'coatings',def:'AMS 2700. אל-חלד. הסרת Fe חופשי. שיפור עמידות לאחר עיבוד.',sub:'conv2'},
 {icon:'🎨',cat:'ציפויים',he:'TiN — ניטריד טיטניום PVD',en:'TiN PVD Coating',tab:'coatings',def:'PVD. 2-5μm. HV 2300. Tmax 500°C. כלי חיתוך כלל שימוש (זהב).',sub:'pvd'},
@@ -3793,7 +3793,7 @@ const STATIC_INDEX = [
 {icon:'⚙️',cat:'מסבים',he:'Needle Roller NA/NK — מסב מחט',en:'Needle Roller Bearing',tab:'bearings',def:'קוטר חיצוני קטן מאוד! ארכובה, צמד אוניברסלי. L/D גבוה. NA4905, NK25/20.'},
 {icon:'⚙️',cat:'מסבים',he:'Thrust Ball 51xxx — מסב כדורים צירי',en:'Thrust Ball Bearing',tab:'bearings',def:'צירי בלבד! ווינג בנאי, שסתומים. לא לרדיאל. 51105, 51206.'},
 {icon:'⚙️',cat:'מסבים',he:'Self-Aligning Ball 1xxx/2xxx',en:'Self-Aligning Ball Bearing',tab:'bearings',def:'מפצה עד 2-3° אי-קו. חקלאות, מנגנונים עם שגיאות יישור.'},
-{icon:'⚙️',cat:'מסבים',he:'L10 — חיי מסב',en:'Bearing L10 Life Hours',tab:'bearings',def:'L10 = (C/P)^p × 10⁶ / (60×n). C=עומס דינמי (kN). P=עומס שקול (N). p=3 כדורים, 10/3 גלגורת.'},
+{icon:'⚙️',cat:'מסבים',he:'L10 — חיי מסב',en:'Bearing L10 Life Hours',tab:'bearings',def:'L10h = (C/P)^p × 10⁶ / (60×n) [שעות]. C=עומס דינמי, P=עומס שקול — באותן יחידות (kN). p=3 כדורים, 10/3 גלגורת.'},
 {icon:'⚙️',cat:'מסבים',he:'C/P — יחס עומסים',en:'Load Ratio C/P',tab:'bearings',def:'C=עומס דינמי ב-catalog. P=X×Fr+Y×Fa. C/P>3 = חיים ארוכים. C/P<1.5 = בעיה!'},
 {icon:'⚙️',cat:'מסבים',he:'C3 — לוז פנימי גדול',en:'Bearing Clearance C3',tab:'bearings',def:'Clearance C3 = גדול מ-CN (רגיל). מומלץ לטמפ\' גבוהה, הרכבה עם אינטרפרנס.'},
 {icon:'⚙️',cat:'מסבים',he:'6205-2RS-C3 — מינוח מסב',en:'Bearing Designation Example',tab:'bearings',def:'6=Deep Groove · 2=סדרה בינונית · 05=⌀25mm bore · 2RS=שני אטמי גומי · C3=לוז גדול'},
@@ -4027,7 +4027,7 @@ const STATIC_INDEX = [
 {icon:'&#128293;',cat:'טיפולי חום',he:'Normalizing — נורמליזציה',en:'normalizing steel heat treatment air cool fine pearlite',tab:'heat',def:'870-940C. קירור אוויר. HB 160-220. Fine Pearlite. לחישולים ויציקות.',sub:'anneal'},
 {icon:'&#128293;',cat:'טיפולי חום',he:'Quench Hardening — הקשחה+כיבוי',en:'quench hardening steel martensite oil water',tab:'heat',def:'800-900C. Martensite. HRC 55-65. Temper חובה! %C קובע HRC מרבי.',sub:'harden'},
 {icon:'&#128293;',cat:'טיפולי חום',he:'Tempering — טמפרינג',en:'tempering steel martensite toughness hardness',tab:'heat',def:'150-700C. ↑קשיחות ↓קשיות. Double Temper לפלדת כלים! Temper Embrittlement 350-570C.',sub:'temper'},
-{icon:'&#128293;',cat:'טיפולי חום',he:'Carburizing — כרבוריזציה',en:'carburizing gas pack vacuum steel case hardening gear',tab:'heat',def:'900-960C. NH3→C חדיר. Case HRC62. Core HRC30. 8620, 9310. AMS 2759/7.',sub:'case'},
+{icon:'&#128293;',cat:'טיפולי חום',he:'Carburizing — כרבוריזציה',en:'carburizing gas pack vacuum steel case hardening gear',tab:'heat',def:'900-960C. פחמן חודר מאטמוספרה מבוקרת (Endogas/CO). Case HRC62. Core HRC30. 8620, 9310. AMS 2759/7.',sub:'case'},
 {icon:'&#128293;',cat:'טיפולי חום',he:'Vacuum Carburizing — LPC',en:'vacuum carburizing low pressure acetylene aerospace',tab:'heat',def:'Vacuum+Acetylene. 880-1050C. ↓↓Distortion. ↑אחידות. AMS 2759/7. תעופה.',sub:'case'},
 {icon:'&#128293;',cat:'טיפולי חום',he:'Nitriding — ניטריד גז',en:'gas nitriding ammonia steel white layer HV hardness',tab:'heat',def:'490-530C. NH3. HV 700-1100. ↓↓Distortion. White Layer שביר. AMS 2759/6.',sub:'case'},
 {icon:'&#128293;',cat:'טיפולי חום',he:'Plasma Nitriding — פלזמה',en:'plasma ion nitriding glow discharge stainless',tab:'heat',def:'400-570C. Glow Discharge. ↓White Layer. SS+Alloy. AMS 2759/6.',sub:'nitride'},
@@ -4912,7 +4912,7 @@ const STATIC_INDEX = [
   {icon:'⊕',cat:'GD&T',he:'ישרות',en:'Straightness',tab:'glossary',def:'מאפיין צורה — סטיית קו/ציר מקו ישר. ללא Datum.'},
   {icon:'⊕',cat:'GD&T',he:'שטחיות',en:'Flatness',tab:'glossary',def:'מאפיין צורה — סטיית משטח ממישור. ללא Datum.'},
   {icon:'⊕',cat:'GD&T',he:'עגוליות',en:'Circularity',tab:'glossary',def:'מאפיין צורה — סטיית חתך עגול ממעגל מושלם. ללא Datum.'},
-  {icon:'⊕',cat:'GD&T',he:'גלילות',en:'Cylindricity',tab:'glossary',def:'מאפיין צורה — שילוב ישרות+עגוליות+מקביליות לתחום גלילי שלם.'},
+  {icon:'⊕',cat:'GD&T',he:'גליליות',en:'Cylindricity',tab:'glossary',def:'מאפיין צורה — שילוב ישרות+עגוליות+מקביליות לתחום גלילי שלם.'},
   {icon:'⊕',cat:'GD&T',he:'מקביליות',en:'Parallelism',tab:'glossary',def:'מאפיין כיוון — סטיית משטח/ציר ממקביל ל-Datum. Datum חובה.'},
   {icon:'⊕',cat:'GD&T',he:'ניצבות',en:'Perpendicularity',tab:'glossary',def:'מאפיין כיוון — סטייה מ-90° ביחס ל-Datum. Datum חובה.'},
   {icon:'⊕',cat:'GD&T',he:'זוויתיות',en:'Angularity',tab:'glossary',def:'מאפיין כיוון — סטייה מזווית נומינלית שאינה 0°/90°. Datum חובה.'},
@@ -4953,7 +4953,7 @@ const STATIC_INDEX = [
   {icon:'🧲',cat:'טיפול בחומר',he:'ניטרוד',en:'Nitriding',tab:'glossary',def:'טיפול חום המחדיר חנקן למשטח לקשיות גבוהה ללא עיוות.'},
   {icon:'🧲',cat:'טיפול בחומר',he:'אנודיזציה',en:'Anodizing',tab:'glossary',def:'ציפוי חמצני חשמלי לאלומיניום, להגנה מקורוזיה.'},
   {icon:'🧲',cat:'טיפול בחומר',he:'ציפוי קדמיום',en:'Cadmium Plating',tab:'glossary',def:'ציפוי הגנה נפוץ בתעשיית הביטחון/תעופה מפני קורוזיה.'},
-  {icon:'🧲',cat:'טיפול בחומר',he:'הזנה (אנילינג)',en:'Annealing',tab:'glossary',def:'חימום ואיטי קירור להפחתת קשיות ומתחים פנימיים, הגמשת החומר לעיבוד.'},
+  {icon:'🧲',cat:'טיפול בחומר',he:'ריכוך (אנילינג)',en:'Annealing',tab:'glossary',def:'חימום ואיטי קירור להפחתת קשיות ומתחים פנימיים, הגמשת החומר לעיבוד.'},
   {icon:'🧲',cat:'טיפול בחומר',he:'הרפיה (טמפרינג)',en:'Tempering',tab:'glossary',def:'חימום חוזר לאחר הקשחה, להפחתת שבריריות תוך שמירה על קשיות.'},
   {icon:'🧲',cat:'טיפול בחומר',he:'הפגת מתחים',en:'Stress Relieving',tab:'glossary',def:'חימום מתון להפחתת מתחים פנימיים שנוצרו בעיבוד/ריתוך, ללא שינוי קשיות משמעותי.'},
   {icon:'🧲',cat:'טיפול בחומר',he:'הקשחת משטח',en:'Case Hardening',tab:'glossary',def:'הקשחת שכבה דקה חיצונית בלבד, תוך שמירת ליבה רכה וגמישה.'},
@@ -5026,11 +5026,11 @@ const STATIC_INDEX = [
   {icon:'⊕',cat:'GD&T',he:'ישרות',en:'Straightness',abbr:'—',tab:'glossary',def:'מאפיין גיאומטרי — מגדיר כמה ציר/קו סוטה מקו ישר. FCF: ⏤. ללא Datum.'},
   {icon:'⊕',cat:'GD&T',he:'שטחיות',en:'Flatness',abbr:'—',tab:'glossary',def:'מאפיין גיאומטרי — סטייה של משטח מישור אידיאלי. FCF: □. ללא Datum.'},
   {icon:'⊕',cat:'GD&T',he:'עגוליות',en:'Circularity (Roundness)',abbr:'—',tab:'glossary',def:'מאפיין גיאומטרי — סטייה של חתך עגול מעיגול מושלם. FCF: ○. ללא Datum.'},
-  {icon:'⊕',cat:'GD&T',he:'גלילות',en:'Cylindricity',abbr:'—',tab:'glossary',def:'מאפיין גיאומטרי — משלב עגוליות+ישרות+מקביליות על גליל. FCF: ⌭. ללא Datum.'},
+  {icon:'⊕',cat:'GD&T',he:'גליליות',en:'Cylindricity',abbr:'—',tab:'glossary',def:'מאפיין גיאומטרי — משלב עגוליות+ישרות+מקביליות על גליל. FCF: ⌭. ללא Datum.'},
   {icon:'⊕',cat:'GD&T',he:'מקביליות',en:'Parallelism',abbr:'—',tab:'glossary',def:'מאפיין כיוון — פני השטח/הציר מקבילים ל-Datum בתוך אזור. Datum חובה.'},
   {icon:'⊕',cat:'GD&T',he:'ניצבות',en:'Perpendicularity',abbr:'⊥',tab:'glossary',def:'מאפיין כיוון — ניצב ל-Datum ב-90°. Datum חובה. FCF: ⊥.'},
   {icon:'⊕',cat:'GD&T',he:'זוויתיות',en:'Angularity',abbr:'∠',tab:'glossary',def:'מאפיין כיוון — זווית מוגדרת (לא 0° ולא 90°) מ-Datum. Datum חובה.'},
-  {icon:'⊕',cat:'GD&T',he:'מיקום',en:'Position',abbr:'⊕',tab:'glossary',def:'מאפיין מיקום — הכי חשוב! מגדיר מיקום נקודה/ציר/פני שטח. ⌀ = אזור גלילי. Datum חובה.'},
+  {icon:'⊕',cat:'GD&T',he:'מיקום',en:'Position',abbr:'⌖',tab:'glossary',def:'מאפיין מיקום — הכי חשוב! מגדיר מיקום נקודה/ציר/פני שטח. ⌀ = אזור גלילי. Datum חובה.'},
   {icon:'⊕',cat:'GD&T',he:'ריכוזיות',en:'Concentricity',abbr:'◎',tab:'glossary',def:'מיקום ציר/מרכז ביחס ל-Datum. בוטל ב-ASME 2018 → Position במקום.'},
   {icon:'⊕',cat:'GD&T',he:'סימטריה',en:'Symmetry',abbr:'≡',tab:'glossary',def:'מיקום מישור חציוני ביחס ל-Datum. בוטל ב-ASME 2018 → Position במקום.'},
   {icon:'⊕',cat:'GD&T',he:'פרופיל קו',en:'Line Profile',abbr:'⌒',tab:'glossary',def:'מאפיין פרופיל — סטייה של קו 2D מפרופיל תיאורטי. עם/בלי Datum.'},
@@ -5049,7 +5049,7 @@ const STATIC_INDEX = [
   {icon:'📏',cat:'סובלנויות',he:'כוננת הזזה',en:'Clearance Fit',abbr:'—',tab:'glossary',def:'תמיד רווח בין ציר לחור. H7/f6, H7/g6, H7/h6. ניתן להרכבה ביד.'},
   {icon:'📏',cat:'סובלנויות',he:'כוננת מעבר',en:'Transition Fit',abbr:'—',tab:'glossary',def:'ייתכן רווח או חפיפה. H7/js6, H7/k6, H7/m6. הרכבה בפטיש קל.'},
   {icon:'📏',cat:'סובלנויות',he:'כוננת לחץ',en:'Interference Fit',abbr:'—',tab:'glossary',def:'תמיד חפיפה — ציר גדול מחור. H7/p6, H7/s6. נדרש פרס/חימום.'},
-  {icon:'📏',cat:'סובלנויות',he:'H7/f6 — כוננת הזזה רגילה',en:'H7/f6 Running Fit',abbr:'—',tab:'glossary',def:'כוננת הזזה נפוצה. רווח +25 עד +75μm (⌀50mm). ציר ב-bush.'},
+  {icon:'📏',cat:'סובלנויות',he:'H7/f6 — כוננת הזזה רגילה',en:'H7/f6 Running Fit',abbr:'—',tab:'glossary',def:'כוננת הזזה נפוצה. רווח +25 עד +66μm (⌀50mm). ציר ב-bush.'},
   {icon:'📏',cat:'סובלנויות',he:'עצמאות — Independence Principle',en:'Independence Principle',abbr:'—',tab:'glossary',def:'ISO 8015. גודל וגיאומטריה עצמאיים. ברירת מחדל ISO. ASME: Envelope Principle.'},
   {icon:'📏',cat:'סובלנויות',he:'Envelope Principle',en:'Envelope Principle',abbr:'—',tab:'glossary',def:'ASME Rule #1. פריט ממדי חייב להיות בתוך מעטפת ב-MMC. לא חל ב-ISO ללא ⓔ.'},
   {icon:'✨',cat:'גימור משטח',he:'Rt — גובה מרבי',en:'Total Height Rt',abbr:'Rt',tab:'glossary',def:'מרחק בין הפסגה הגבוהה ביותר לשקע העמוק ביותר. Rt ≈ 6-8×Ra.'},
@@ -5697,7 +5697,7 @@ const STATIC_INDEX = [
   {icon:'🎨',cat:'ציפויים',he:'Thermal Spray — ריסוס תרמי',en:'Thermal Spray Coating Overview',tab:'glossary',def:'משפחת ציפויים: Plasma, HVOF, Arc, Flame. עובי 0.1-2mm, כל חומר על כל מצע.'},
   {icon:'🧪',cat:'קורוזיה',he:'Corrosion Rate — קצב קורוזיה',en:'Corrosion Rate mm/year mpy',tab:'glossary',def:'מ"מ/שנה (מטרי) או mpy (אינצ`י). <0.05 מצוין, 0.05-0.5 טוב, >1.0 לא מקובל.'},
   {icon:'🧪',cat:'קורוזיה',he:'Cathodic Protection — הגנה קתודית',en:'Cathodic Protection CP',abbr:'CP',tab:'glossary',def:'שתי שיטות: SACP (אנודות מקריבות Zn/Mg/Al) או ICCP (זרם מוטבע). מגנה צנרת ומבנים.'},
-  {icon:'⊕',cat:'GD&T',he:'GD&T Symbols Chart',en:'GD&T 14 Symbols Reference',tab:'glossary',def:'14 סמלים: 4 צורה (⏤□○⌭), 3 כיוון (∥⊥∠), 2 מיקום (⊕◎), 2 פרופיל (⌒⌓), 2 זריקה (↗⇗), 1 סימטריה.'},
+  {icon:'⊕',cat:'GD&T',he:'GD&T Symbols Chart',en:'GD&T 14 Symbols Reference',tab:'glossary',def:'14 סמלים: 4 צורה (⏤⏥○⌭), 3 כיוון (∥⊥∠), 2 מיקום (⌖◎), 2 פרופיל (⌒⌓), 2 זריקה (↗⇗), 1 סימטריה.'},
   {icon:'⊕',cat:'GD&T',he:'Composite FCF',en:'Composite Feature Control Frame',tab:'glossary',def:'שתי שורות FCF: עליונה = מיקום Pattern מול Datums, תחתונה = יחס בין חורים בלבד.'},
   {icon:'🏭',cat:'תהליכי ייצור',he:'Powder Metallurgy — מתכת אבקה',en:'Powder Metallurgy PM Sintering',abbr:'PM',tab:'glossary',def:'אבקת מתכת נלחצת בתבנית + Sinter. Near Net Shape, צפיפות 85-95%. גירים, בושים, פילטרים.'},
   {icon:'🏭',cat:'תהליכי ייצור',he:'Electroforming — אלקטרופורמינג',en:'Electroforming',tab:'glossary',def:'בניית חלק מתכתי שלם בציפוי על מנדרל ← הסרת המנדרל. ללא כלים! Ni, Cu.'},

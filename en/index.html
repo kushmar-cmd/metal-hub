@@ -767,10 +767,10 @@ html.light-mode .hero p{color:var(--muted)}
 
 <script>
 const GDT_DATA=[
-  {sym:"—",name:"Straightness",en:"Straightness",cat:"Form",anim:"straightness",detail:"Defines the deviation of a line/axis from a perfectly straight line. No Datum. Measured with a dial indicator.\n\nUse: a shaft axis, the edge of a pressure cover.\n\nTip: straightness on an axis limits shaft bending under load."},
-  {sym:"□",name:"Flatness",en:"Flatness",cat:"Form",anim:"flatness",detail:"Every point on the surface must lie between two parallel planes. No Datum.\n\nUse: sealing surfaces, hermetic doors, flanges.\n\nMeasured with: a CMM, a dial indicator on a granite plate."},
+  {sym:"⏤",name:"Straightness",en:"Straightness",cat:"Form",anim:"straightness",detail:"Defines the deviation of a line/axis from a perfectly straight line. No Datum. Measured with a dial indicator.\n\nUse: a shaft axis, the edge of a pressure cover.\n\nTip: straightness on an axis limits shaft bending under load."},
+  {sym:"⏥",name:"Flatness",en:"Flatness",cat:"Form",anim:"flatness",detail:"Every point on the surface must lie between two parallel planes. No Datum.\n\nUse: sealing surfaces, hermetic doors, flanges.\n\nMeasured with: a CMM, a dial indicator on a granite plate."},
   {sym:"○",name:"Circularity",en:"Circularity",cat:"Form",anim:"circularity",detail:"Every point on a round cross-section must lie between two concentric circles. No Datum.\n\nUse: O-ring seals, shaft rolling, pressure sealing.\n\nDoesn't define straightness — a cylinder can be bowed but round in cross-section!"},
-  {sym:"⌀",name:"Cylindricity",en:"Cylindricity",cat:"Form",anim:"cylindricity",detail:"A combination of straightness + circularity + parallelism — defines a perfect cylindrical zone. The rarest.\n\nUse: precision hydraulic cylinders, spindle shafts.\n\nMeasured with a CMM only — expensive to measure!"},
+  {sym:"⌭",name:"Cylindricity",en:"Cylindricity",cat:"Form",anim:"cylindricity",detail:"A combination of straightness + circularity + parallelism — defines a perfect cylindrical zone. The rarest.\n\nUse: precision hydraulic cylinders, spindle shafts.\n\nMeasured with a CMM only — expensive to measure!"},
   {sym:"∥",name:"Parallelism",en:"Parallelism",cat:"Orientation",anim:"parallelism",detail:"Defines the tilt of a surface/axis relative to a parallel Datum. Datum mandatory!\n\nUse: part edges parallel to a base, an axis relative to a plane.\n\nNote: doesn't define location — only orientation!"},
   {sym:"⊥",name:"Perpendicularity",en:"Perpendicularity",cat:"Orientation",anim:"perpendicularity",detail:"Defines deviation from 90° relative to a Datum. Datum mandatory!\n\nUse: holes perpendicular to a base, flanges, supports.\n\nMeasured with: a precision angle + a dial indicator, or a CMM."},
   {sym:"∠",name:"Angularity",en:"Angularity",cat:"Orientation",anim:"angularity",detail:"Defines deviation from a nominal angle (not 0° or 90°). Datum mandatory.\n\nUse: sloped surfaces, angled arms, butterfly ribs.\n\nDefines a tolerance zone parallel to the required angle."},
@@ -783,7 +783,7 @@ const GDT_DATA=[
   {sym:"↗",name:"Runout",en:"Runout",cat:"Runout",anim:"runout",detail:"Defines maximum wobble in a single cross-section during rotation. Datum mandatory.\n\nUse: an engine shaft, a spindle axis, a gear.\n\nSimple measurement: a dial indicator on the rotating axis."},
 ];
 let GLOSSARY=[];
-fetch('/en/glossary_en.json?v=8').then(r=>r.json()).then(d=>{GLOSSARY=d;if(document.getElementById('sec-glossary')&&document.getElementById('sec-glossary').classList.contains('active')){filterG();}}).catch(e=>console.error('glossary load failed',e));
+fetch('/en/glossary_en.json?v=9').then(r=>r.json()).then(d=>{GLOSSARY=d;if(document.getElementById('sec-glossary')&&document.getElementById('sec-glossary').classList.contains('active')){filterG();}}).catch(e=>console.error('glossary load failed',e));
 GLOSSARY.sort((a,b)=>a.he.localeCompare(b.he,'he'));
 const PITCHES={3:.5,4:.7,5:.8,6:1,8:1.25,10:1.5,12:1.75,14:2,16:2,20:2.5,24:3,27:3,30:3.5,33:3.5,36:4,39:4,42:4.5,45:4.5,48:5,52:5,56:5.5,60:5.5,64:6};
 const MATS=[
@@ -2621,7 +2621,7 @@ function toggleTheme(){
 /* ============ GD&T INTERACTIVE WIDGETS (replaces static gdtAnimSVG) ============ */
 
 var GDT_WCFG = {
-  position:        {tpl:'A', label:'Hole Center',  fcf:'⊕0.44 A|B|C', datum:true,
+  position:        {tpl:'A', label:'Hole Center',  fcf:'⌖0.44 A|B|C', datum:true,
     explain:'The hole center location is checked against the datum reference frame (Datum A|B|C) — not against the part itself! The practical test: a precisely-made pin must pass through both aligned holes. ✛ = where the hole should be, ● = where it actually is.'},
   concentricity:   {tpl:'A', label:'Cross-Section Center',  fcf:'◎0.44 A',     datum:true,
     explain:'Different from Position: here you check whether the axis of a small diameter stays coaxial (on the same axis) with a larger diameter defining the Datum — not an assembly fit between two holes.'},
@@ -3683,7 +3683,7 @@ const STATIC_INDEX = [
 {icon:'📏',cat:'Tolerances',he:'IT6 — דרגת דיוק IT Grade 6',en:'IT Grade 6',tab:'tol',def:'Engine shafts, H7/f6 fits. 8-9μm.'},
 {icon:'📏',cat:'Tolerances',he:'IT7 ★ — דרגת דיוק IT Grade 7',en:'IT Grade 7',tab:'tol',def:'The most common! Standard fits. 12-15μm for 3-10mm.'},
 {icon:'📏',cat:'Tolerances',he:'IT8 — דרגת דיוק IT Grade 8',en:'IT Grade 8',tab:'tol',def:'General fits. 18-22μm.'},
-{icon:'📏',cat:'Tolerances',he:'H7/f6 — כוננת הזזה',en:'H7/f6 Running Fit',tab:'tol',def:'A standard running fit. The most common. Clearance +25 to +75μm (⌀50mm). A shaft in a bushing, guides.'},
+{icon:'📏',cat:'Tolerances',he:'H7/f6 — כוננת הזזה',en:'H7/f6 Running Fit',tab:'tol',def:'A standard running fit. The most common. Clearance +25 to +66μm (⌀50mm). A shaft in a bushing, guides.'},
 {icon:'📏',cat:'Tolerances',he:'H7/g6 — כוננת הזזה דקה',en:'H7/g6 Close Running',tab:'tol',def:'Clearance +9 to +50μm. Hand-fits with care. Adjustment screws.'},
 {icon:'📏',cat:'Tolerances',he:'H7/h6 — כוננת מחליקה',en:'H7/h6 Sliding Fit',tab:'tol',def:'Clearance 0 to +41μm. A precise hand fit. Spare parts, covers.'},
 {icon:'📏',cat:'Tolerances',he:'H7/k6 — כוננת מעבר',en:'H7/k6 Transition',tab:'tol',def:'A rubber mallet. Gears, pulleys, sprockets.'},
@@ -3714,7 +3714,7 @@ const STATIC_INDEX = [
 {icon:'⚡',cat:'Welding',he:'תפר U-Groove',en:'U-Groove Weld',tab:'welding',def:'Thickness >20mm. Less filler than V. Full penetration.',sub:'symbols'},
 {icon:'⚡',cat:'Welding',he:'תפר Square/Butt',en:'Square Butt Weld',tab:'welding',def:'Thin plates up to 4mm. No edge prep.',sub:'prep'},
 {icon:'⚡',cat:'Welding',he:'Preheat — חימום מוקדם 4140',en:'Preheat Temperature',tab:'welding',def:'4140: 150-200°C. 4340: 200-260°C. Cast Iron: 200-300°C. A36: no preheat.',sub:'preheat'},
-{icon:'⚡',cat:'Welding',he:'E7018 — אלקטרוד פלדה',en:'Welding Electrode E7018',tab:'welding',def:'RM=480MPa. Low hydrogen. Use: 4140, 4340, SS, structural steel.',sub:'stick'},
+{icon:'⚡',cat:'Welding',he:'E7018 — אלקטרוד פלדה',en:'Welding Electrode E7018',tab:'welding',def:'RM=480MPa. Low hydrogen. Use: carbon and structural steel. On 4140/4340 only with preheat, where a weld weaker than the base metal is acceptable. Not for stainless — use E308L/E316L.',sub:'stick'},
 {icon:'⚡',cat:'Welding',he:'ER308L — חוט ריתוך 304',en:'ER308L Welding Wire',tab:'welding',def:'For welding SS 304/304L. TIG/MIG. Low carbon to prevent IGC.',sub:'mig'},
 {icon:'⚡',cat:'Welding',he:'ER316L — חוט ריתוך 316',en:'ER316L Welding Wire',tab:'welding',def:'For welding SS 316/316L. TIG/MIG.',sub:'mig'},
 {icon:'⚡',cat:'Welding',he:'ER4043 — חוט ריתוך אלומיניום',en:'ER4043 Aluminum Wire',tab:'welding',def:'For welding Al 6061, 6063. TIG/MIG. The most common.',sub:'materials'},
@@ -3729,7 +3729,7 @@ const STATIC_INDEX = [
 {icon:'⚡',cat:'Welding',he:'סדק מימן HIC',en:'Hydrogen Induced Cracking',tab:'welding',def:'A critical welding defect. Prevention: preheat + dry welding materials + PWHT.',sub:'preheat'},
 {icon:'⚡',cat:'Welding',he:'חיתוך Undercut',en:'Weld Undercut Defect',tab:'welding',def:'A welding defect. Cause: current too high. Prevention: reduce current.',sub:'defects'},
 // ── טיפולי חום ──
-{icon:'🔥',cat:'Heat Treatment',he:'Annealing — הזנה',en:'Annealing',tab:'heat',def:'Heating + slow furnace cooling. 830-900°C. Result: soft, ductile. Before machining.',sub:'anneal'},
+{icon:'🔥',cat:'Heat Treatment',he:'Annealing — ריכוך',en:'Annealing',tab:'heat',def:'Heating + slow furnace cooling. 830-900°C. Result: soft, ductile. Before machining.',sub:'anneal'},
 {icon:'🔥',cat:'Heat Treatment',he:'Normalizing — נרמול',en:'Normalizing',tab:'heat',def:'Heating 870-940°C + air cooling. Uniform grain, good RM.',sub:'anneal'},
 {icon:'🔥',cat:'Heat Treatment',he:'Quenching — הקשחה',en:'Quenching',tab:'heat',def:'Heating + fast water/oil cooling. Maximum hardness. Brittle before tempering!',sub:'harden'},
 {icon:'🔥',cat:'Heat Treatment',he:'Tempering — הרפיה',en:'Tempering',tab:'heat',def:'150-650°C after quenching. Hardness+toughness. Always after quenching!',sub:'harden'},
@@ -3746,7 +3746,7 @@ const STATIC_INDEX = [
 {icon:'🎨',cat:'Coatings',he:'Electroless Nickel — ניקל ללא זרם',en:'Electroless Nickel EN',tab:'coatings',def:'MIL-C-26074. 12-50μm. HV 500-700. Uniform on complex shapes!',sub:'elplate'},
 {icon:'🎨',cat:'Coatings',he:'Zinc Plating — ציפוי אבץ',en:'Zinc Electroplating',tab:'coatings',def:'ASTM B633. 5-25μm. Steel. Cheap, sacrificial. Not for harsh conditions.',sub:'elplate'},
 {icon:'🎨',cat:'Coatings',he:'Cadmium Plating — ציפוי קדמיום',en:'Cadmium Plating QQ-P-416',tab:'coatings',def:'QQ-P-416. 8-25μm. Defense, aerospace. Toxic! RoHS restrictions.',sub:'elplate'},
-{icon:'🎨',cat:'Coatings',he:'Hard Chrome — כרום קשה',en:'Hard Chrome MIL-STF-868',tab:'coatings',def:'MIL-STF-868. 25-500μm. HV 900-1100. Hydraulic rods, molds.',sub:'pvd'},
+{icon:'🎨',cat:'Coatings',he:'Hard Chrome — כרום קשה',en:'Hard Chrome AMS 2406',tab:'coatings',def:'AMS 2406. 25-500μm. HV 900-1100. Hydraulic rods, molds.',sub:'pvd'},
 {icon:'🎨',cat:'Coatings',he:'Black Oxide — חמצון שחור',en:'Black Oxide MIL-DTL-13924',tab:'coatings',def:'MIL-DTL-13924. 1-2μm. Steel. Tools, glare reduction. Weak protection!',sub:'conv2'},
 {icon:'🎨',cat:'Coatings',he:'Passivation — פסיבציה SS',en:'Passivation AMS 2700',tab:'coatings',def:'AMS 2700. Stainless steel. Removes free iron. Improves resistance after machining.',sub:'conv2'},
 {icon:'🎨',cat:'Coatings',he:'TiN — ניטריד טיטניום PVD',en:'TiN PVD Coating',tab:'coatings',def:'PVD. 2-5μm. HV 2300. Tmax 500°C. A general-use cutting tool coating (gold).',sub:'pvd'},
@@ -3802,7 +3802,7 @@ const STATIC_INDEX = [
 {icon:'⚙️',cat:'Bearings',he:'Needle Roller NA/NK — מסב מחט',en:'Needle Roller Bearing',tab:'bearings',def:'Very small OD! Connecting rods, universal joints. High L/D. NA4905, NK25/20.'},
 {icon:'⚙️',cat:'Bearings',he:'Thrust Ball 51xxx — מסב כדורים צירי',en:'Thrust Ball Bearing',tab:'bearings',def:'Axial only! Jack screws, valves. Not for radial. 51105, 51206.'},
 {icon:'⚙️',cat:'Bearings',he:'Self-Aligning Ball 1xxx/2xxx',en:'Self-Aligning Ball Bearing',tab:'bearings',def:'Compensates up to 2-3° misalignment. Agriculture, mechanisms with alignment error.'},
-{icon:'⚙️',cat:'Bearings',he:'L10 — חיי מסב',en:'Bearing L10 Life Hours',tab:'bearings',def:'L10 = (C/P)^p × 10⁶ / (60×n). C=dynamic load (kN). P=equivalent load (N). p=3 for balls, 10/3 for rollers.'},
+{icon:'⚙️',cat:'Bearings',he:'L10 — חיי מסב',en:'Bearing L10 Life Hours',tab:'bearings',def:'L10h = (C/P)^p × 10⁶ / (60×n) [hours]. C=dynamic load, P=equivalent load — in the same units (kN). p=3 for balls, 10/3 for rollers.'},
 {icon:'⚙️',cat:'Bearings',he:'C/P — יחס עומסים',en:'Load Ratio C/P',tab:'bearings',def:'C=catalog dynamic load. P=X×Fr+Y×Fa. C/P>3 = long life. C/P<1.5 = a problem!'},
 {icon:'⚙️',cat:'Bearings',he:'C3 — לוז פנימי גדול',en:'Bearing Clearance C3',tab:'bearings',def:'Clearance C3 = larger than CN (standard). Recommended for high temp, interference-fit mounting.'},
 {icon:'⚙️',cat:'Bearings',he:'6205-2RS-C3 — מינוח מסב',en:'Bearing Designation Example',tab:'bearings',def:'6=Deep Groove · 2=medium series · 05=⌀25mm bore · 2RS=two rubber seals · C3=large clearance'},
@@ -4036,7 +4036,7 @@ const STATIC_INDEX = [
 {icon:'&#128293;',cat:'Heat Treatment',he:'Normalizing — נורמליזציה',en:'normalizing steel heat treatment air cool fine pearlite',tab:'heat',def:'870-940°C. Air cooling. HB 160-220. Fine pearlite. For forgings and castings.',sub:'anneal'},
 {icon:'&#128293;',cat:'Heat Treatment',he:'Quench Hardening — הקשחה+כיבוי',en:'quench hardening steel martensite oil water',tab:'heat',def:'800-900°C. Martensite. HRC 55-65. Temper mandatory! %C determines maximum HRC.',sub:'harden'},
 {icon:'&#128293;',cat:'Heat Treatment',he:'Tempering — טמפרינג',en:'tempering steel martensite toughness hardness',tab:'heat',def:'150-700°C. Higher toughness, lower hardness. Double Temper for tool steel! Temper embrittlement 350-570°C.',sub:'temper'},
-{icon:'&#128293;',cat:'Heat Treatment',he:'Carburizing — כרבוריזציה',en:'carburizing gas pack vacuum steel case hardening gear',tab:'heat',def:'900-960°C. NH3→C diffuses in. Case HRC62. Core HRC30. 8620, 9310. AMS 2759/7.',sub:'case'},
+{icon:'&#128293;',cat:'Heat Treatment',he:'Carburizing — כרבוריזציה',en:'carburizing gas pack vacuum steel case hardening gear',tab:'heat',def:'900-960°C. Carbon diffuses in from a controlled atmosphere (endogas/CO). Case HRC62. Core HRC30. 8620, 9310. AMS 2759/7.',sub:'case'},
 {icon:'&#128293;',cat:'Heat Treatment',he:'Vacuum Carburizing — LPC',en:'vacuum carburizing low pressure acetylene aerospace',tab:'heat',def:'Vacuum+acetylene. 880-1050°C. Very low distortion. Higher uniformity. AMS 2759/7. Aerospace.',sub:'case'},
 {icon:'&#128293;',cat:'Heat Treatment',he:'Nitriding — ניטריד גז',en:'gas nitriding ammonia steel white layer HV hardness',tab:'heat',def:'490-530°C. NH3. HV 700-1100. Very low distortion. A brittle white layer. AMS 2759/6.',sub:'case'},
 {icon:'&#128293;',cat:'Heat Treatment',he:'Plasma Nitriding — פלזמה',en:'plasma ion nitriding glow discharge stainless',tab:'heat',def:'400-570C. Glow Discharge. ↓White Layer. SS+Alloy. AMS 2759/6.',sub:'nitride'},
@@ -4921,7 +4921,7 @@ const STATIC_INDEX = [
   {icon:'⊕',cat:'GD&T',he:'ישרות',en:'Straightness',tab:'glossary',def:'A form characteristic — deviation of a line/axis from a straight line. No Datum.'},
   {icon:'⊕',cat:'GD&T',he:'שטחיות',en:'Flatness',tab:'glossary',def:'A form characteristic — deviation of a surface from a plane. No Datum.'},
   {icon:'⊕',cat:'GD&T',he:'עגוליות',en:'Circularity',tab:'glossary',def:'A form characteristic — deviation of a round cross-section from a perfect circle. No Datum.'},
-  {icon:'⊕',cat:'GD&T',he:'גלילות',en:'Cylindricity',tab:'glossary',def:'A form characteristic — combines straightness+circularity+parallelism over a whole cylindrical zone.'},
+  {icon:'⊕',cat:'GD&T',he:'גליליות',en:'Cylindricity',tab:'glossary',def:'A form characteristic — combines straightness+circularity+parallelism over a whole cylindrical zone.'},
   {icon:'⊕',cat:'GD&T',he:'מקביליות',en:'Parallelism',tab:'glossary',def:'An orientation characteristic — deviation of a surface/axis from parallel to a Datum. Datum mandatory.'},
   {icon:'⊕',cat:'GD&T',he:'ניצבות',en:'Perpendicularity',tab:'glossary',def:'An orientation characteristic — deviation from 90 degrees relative to a Datum. Datum mandatory.'},
   {icon:'⊕',cat:'GD&T',he:'זוויתיות',en:'Angularity',tab:'glossary',def:'An orientation characteristic — deviation from a nominal angle other than 0/90 degrees. Datum mandatory.'},
@@ -4962,7 +4962,7 @@ const STATIC_INDEX = [
   {icon:'🧲',cat:'Material Handling',he:'ניטרוד',en:'Nitriding',tab:'glossary',def:'A heat treatment that diffuses nitrogen into a surface for high hardness without distortion.'},
   {icon:'🧲',cat:'Material Handling',he:'אנודיזציה',en:'Anodizing',tab:'glossary',def:'An electrolytic oxide coating for aluminum, protecting against corrosion.'},
   {icon:'🧲',cat:'Material Handling',he:'ציפוי קדמיום',en:'Cadmium Plating',tab:'glossary',def:'A protective coating common in the defense/aerospace industry against corrosion.'},
-  {icon:'🧲',cat:'Material Handling',he:'הזנה (אנילינג)',en:'Annealing',tab:'glossary',def:'Heating and slow cooling to reduce hardness and internal stress, softening the material for machining.'},
+  {icon:'🧲',cat:'Material Handling',he:'ריכוך (אנילינג)',en:'Annealing',tab:'glossary',def:'Heating and slow cooling to reduce hardness and internal stress, softening the material for machining.'},
   {icon:'🧲',cat:'Material Handling',he:'הרפיה (טמפרינג)',en:'Tempering',tab:'glossary',def:'Reheating after quenching, to reduce brittleness while retaining hardness.'},
   {icon:'🧲',cat:'Material Handling',he:'הפגת מתחים',en:'Stress Relieving',tab:'glossary',def:'Moderate heating to reduce internal stresses from machining/welding, without significant hardness change.'},
   {icon:'🧲',cat:'Material Handling',he:'הקשחת משטח',en:'Case Hardening',tab:'glossary',def:'Hardening only a thin outer layer, while keeping the core soft and tough.'},
@@ -5035,11 +5035,11 @@ const STATIC_INDEX = [
   {icon:'⊕',cat:'GD&T',he:'ישרות',en:'Straightness',abbr:'—',tab:'glossary',def:'A geometric characteristic — defines how much an axis/line deviates from a straight line. FCF: line symbol. No Datum.'},
   {icon:'⊕',cat:'GD&T',he:'שטחיות',en:'Flatness',abbr:'—',tab:'glossary',def:'A geometric characteristic — deviation of a surface from an ideal plane. FCF: square symbol. No Datum.'},
   {icon:'⊕',cat:'GD&T',he:'עגוליות',en:'Circularity (Roundness)',abbr:'—',tab:'glossary',def:'A geometric characteristic — deviation of a round cross-section from a perfect circle. FCF: circle symbol. No Datum.'},
-  {icon:'⊕',cat:'GD&T',he:'גלילות',en:'Cylindricity',abbr:'—',tab:'glossary',def:'A geometric characteristic — combines circularity, straightness, and parallelism over a cylinder. No Datum.'},
+  {icon:'⊕',cat:'GD&T',he:'גליליות',en:'Cylindricity',abbr:'—',tab:'glossary',def:'A geometric characteristic — combines circularity, straightness, and parallelism over a cylinder. No Datum.'},
   {icon:'⊕',cat:'GD&T',he:'מקביליות',en:'Parallelism',abbr:'—',tab:'glossary',def:'An orientation control — the surface/axis is parallel to a Datum within a zone. Datum mandatory.'},
   {icon:'⊕',cat:'GD&T',he:'ניצבות',en:'Perpendicularity',abbr:'⊥',tab:'glossary',def:'An orientation control — perpendicular to a Datum at 90 degrees. Datum mandatory.'},
   {icon:'⊕',cat:'GD&T',he:'זוויתיות',en:'Angularity',abbr:'∠',tab:'glossary',def:'An orientation control — a defined angle (not 0 or 90 degrees) from a Datum. Datum mandatory.'},
-  {icon:'⊕',cat:'GD&T',he:'מיקום',en:'Position',abbr:'⊕',tab:'glossary',def:'A location control, the most important! Defines the location of a point, axis, or surface. Uses a cylindrical zone. Datum mandatory.'},
+  {icon:'⊕',cat:'GD&T',he:'מיקום',en:'Position',abbr:'⌖',tab:'glossary',def:'A location control, the most important! Defines the location of a point, axis, or surface. Uses a cylindrical zone. Datum mandatory.'},
   {icon:'⊕',cat:'GD&T',he:'ריכוזיות',en:'Concentricity',abbr:'◎',tab:'glossary',def:'The location of an axis/center relative to a Datum. Removed in ASME 2018, replaced by Position.'},
   {icon:'⊕',cat:'GD&T',he:'סימטריה',en:'Symmetry',abbr:'≡',tab:'glossary',def:'The location of a median plane relative to a Datum. Removed in ASME 2018 → Position used instead.'},
   {icon:'⊕',cat:'GD&T',he:'פרופיל קו',en:'Line Profile',abbr:'⌒',tab:'glossary',def:'A profile control — deviation of a 2D line from a theoretical profile. With or without a Datum.'},
@@ -5058,7 +5058,7 @@ const STATIC_INDEX = [
   {icon:'📏',cat:'Tolerances',he:'כוננת הזזה',en:'Clearance Fit',abbr:'—',tab:'glossary',def:'Always a gap between shaft and hole. H7/f6, H7/g6, H7/h6. Assembles by hand.'},
   {icon:'📏',cat:'Tolerances',he:'כוננת מעבר',en:'Transition Fit',abbr:'—',tab:'glossary',def:'May be a gap or overlap. H7/js6, H7/k6, H7/m6. Assembled with a light mallet.'},
   {icon:'📏',cat:'Tolerances',he:'כוננת לחץ',en:'Interference Fit',abbr:'—',tab:'glossary',def:'Always an overlap; the shaft is larger than the hole. H7/p6, H7/s6. Requires a press or heat.'},
-  {icon:'📏',cat:'Tolerances',he:'H7/f6 — כוננת הזזה רגילה',en:'H7/f6 Running Fit',abbr:'—',tab:'glossary',def:'A common clearance fit. Clearance +25 to +75μm (⌀50mm). A shaft in a bush.'},
+  {icon:'📏',cat:'Tolerances',he:'H7/f6 — כוננת הזזה רגילה',en:'H7/f6 Running Fit',abbr:'—',tab:'glossary',def:'A common clearance fit. Clearance +25 to +66μm (⌀50mm). A shaft in a bush.'},
   {icon:'📏',cat:'Tolerances',he:'עצמאות — Independence Principle',en:'Independence Principle',abbr:'—',tab:'glossary',def:'ISO 8015. Size and geometry are independent. The ISO default. ASME: the Envelope Principle.'},
   {icon:'📏',cat:'Tolerances',he:'Envelope Principle',en:'Envelope Principle',abbr:'—',tab:'glossary',def:'ASME Rule #1. A sized feature must stay within an envelope at MMC. Doesn\'t apply in ISO without ⓔ.'},
   {icon:'✨',cat:'Surface Finish',he:'Rt — גובה מרבי',en:'Total Height Rt',abbr:'Rt',tab:'glossary',def:'The distance between the highest peak and the deepest valley. Rt ≈ 6-8×Ra.'},
@@ -5706,7 +5706,7 @@ const STATIC_INDEX = [
   {icon:'🎨',cat:'Coatings',he:'Thermal Spray — ריסוס תרמי',en:'Thermal Spray Coating Overview',tab:'glossary',def:'A family of coatings: plasma, HVOF, arc, flame. Thickness 0.1-2mm, any material on any substrate.'},
   {icon:'🧪',cat:'Corrosion',he:'Corrosion Rate — קצב קורוזיה',en:'Corrosion Rate mm/year mpy',tab:'glossary',def:'mm/year (metric) or mpy (inch). <0.05 excellent, 0.05-0.5 good, >1.0 unacceptable.'},
   {icon:'🧪',cat:'Corrosion',he:'Cathodic Protection — הגנה קתודית',en:'Cathodic Protection CP',abbr:'CP',tab:'glossary',def:'Two methods: SACP (sacrificial Zn/Mg/Al anodes) or ICCP (impressed current). Protects piping and structures.'},
-  {icon:'⊕',cat:'GD&T',he:'GD&T Symbols Chart',en:'GD&T 14 Symbols Reference',tab:'glossary',def:'14 symbols: 4 form (⏤□○⌭), 3 orientation (∥⊥∠), 2 location (⊕◎), 2 profile (⌒⌓), 2 runout (↗⇗), 1 symmetry.'},
+  {icon:'⊕',cat:'GD&T',he:'GD&T Symbols Chart',en:'GD&T 14 Symbols Reference',tab:'glossary',def:'14 symbols: 4 form (⏤⏥○⌭), 3 orientation (∥⊥∠), 2 location (⌖◎), 2 profile (⌒⌓), 2 runout (↗⇗), 1 symmetry.'},
   {icon:'⊕',cat:'GD&T',he:'Composite FCF',en:'Composite Feature Control Frame',tab:'glossary',def:'A two-row FCF: the top row = pattern location against datums, the bottom row = relation between holes only.'},
   {icon:'🏭',cat:'Manufacturing Processes',he:'Powder Metallurgy — מתכת אבקה',en:'Powder Metallurgy PM Sintering',abbr:'PM',tab:'glossary',def:'Metal powder pressed in a die + sintered. Near net shape, density 85-95%. Gears, bushings, filters.'},
   {icon:'🏭',cat:'Manufacturing Processes',he:'Electroforming — אלקטרופורמינג',en:'Electroforming',tab:'glossary',def:'Building a whole metal part by plating onto a mandrel ← removing the mandrel. No tooling! Ni, Cu.'},
