@@ -735,6 +735,54 @@ $('mcStart').onclick=()=>openCh(0);refresh();
 
 (function(){const m=location.hash.match(/sub=([a-z]+)/);if(!m)return;const id=m[1];const btn=[...document.querySelectorAll('.met-tab')].find(b=>(b.getAttribute('onclick')||'').includes("'"+id+"'"));if(document.getElementById('met-'+id))showMet(id,btn);})();
 </script>
+<script>
+const PAGE_FOR_TAB = {mfgtech:'mfgtech.html',materials:'materials.html',coatings:'coatings.html',heat:'heat.html',gdt:'gdt.html',inspection:'inspection.html',pricing:'pricing.html',tol:'tol.html',surface:'surface.html',threads:'threads.html',welding:'welding.html',machining:'machining.html',fasteners:'fasteners.html',inserts:'inserts.html',standards:'standards.html',bearings:'bearings.html',gears:'gears.html',seals:'seals.html',springs:'springs.html',corrosion:'corrosion.html',hydraulics:'hydraulics.html',stress:'stress.html',fmea:'fmea.html',changes:'changes.html',chem:'chem.html',dfm:'dfm.html',pressure:'pressure.html',calc:'calc.html',glossary:'glossary.html'};
+
+let SEARCH_INDEX = [];
+fetch('search-index.json').then(r=>r.json()).then(d=>{SEARCH_INDEX=d;}).catch(e=>console.error('search index load failed',e));
+
+document.getElementById('gsearch').addEventListener('input', function(){
+  const q = this.value.trim().toLowerCase();
+  const ov = document.getElementById('soverlay');
+  if(!q){ov.classList.remove('active');return;}
+  ov.classList.add('active');
+
+  const results = SEARCH_INDEX.filter(item=>{
+    const full=(item.he+' '+(item.en||'')+' '+(item.def||'')+' '+(item.cat||'')).toLowerCase();
+    return full.includes(q);
+  }).slice(0,40);
+
+  if(!results.length){
+    ov.innerHTML='<div style="color:var(--muted);text-align:center;padding:40px;font-size:15px">לא נמצאו תוצאות עבור "<b style="color:var(--text)">'+this.value+'</b>"<br><span style="font-size:12px">נסה מונח אחר</span></div>';
+    return;
+  }
+
+  ov.innerHTML='<div style="margin-bottom:12px;font-size:12px;color:var(--muted)">נמצאו '+results.length+' תוצאות עבור "<b style="color:var(--text)">'+this.value+'</b>" — לחץ על תוצאה לניווט</div>'+
+    '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px">'+
+    results.map(r=>{
+      const page = PAGE_FOR_TAB[r.tab] || '';
+      let href = page;
+      if(r.matId) href += '#mat=' + r.matId;
+      else if(r.tab === 'glossary') href += '#term=' + encodeURIComponent(r.he);
+      else if(r.sub) href += '#sub=' + encodeURIComponent(r.sub);
+      return '<a class="sri" style="display:block;text-decoration:none;color:inherit" href="'+href+'">'+
+        '<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">'+
+        '<span style="font-size:15px">'+r.icon+'</span>'+
+        '<span style="font-size:10px;color:var(--blue)">'+r.cat+'</span></div>'+
+        '<div style="font-weight:700;font-size:13px">'+r.he+'</div>'+
+        (r.en?'<div style="font-size:11px;color:var(--muted)">'+r.en+'</div>':'')+
+        '<div style="font-size:11px;color:var(--muted);margin-top:4px">'+(r.def||'').slice(0,100)+'</div>'+
+        '</a>';
+    }).join('') + '</div>';
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    document.getElementById('soverlay').classList.remove('active');
+    document.getElementById('gsearch').value = '';
+  }
+});
+</script>
 <script src="/analytics.js" defer></script>
 <script src="/menu.js?v=3" defer></script>
 <script src="/a11y.js?v=2" defer></script>
