@@ -57,10 +57,10 @@ jobs:
             echo "::error::Site folder not found. Top level:"; ls_dir "" "$OPT"; echo "--- public_html:"; ls_dir "public_html/" "$OPT"; exit 1; fi
           [ "$FOUND" = "" ] && FOUND="./"
           echo "Site folder: $FOUND"
-          RS=$(curl -sI --max-time 40 $OPT "ftp://$H/${FOUND#./}materials.html" --user "$FTP_USERNAME:$FTP_PASSWORD" | tr -d '\r' | awk -F': ' 'tolower($1)=="content-length"{print $2}')
-          LS=$(stat -c %s materials.html)
-          echo "materials.html size: server $RS, repo $LS"
-          if [ "$RS" != "$LS" ]; then echo "::error::materials.html on the server differs from the repo; stopping so nothing is uploaded to the wrong place"; exit 1; fi
+          if ls_dir "${FOUND#./}" "$OPT" | tr -d '\r' | grep -qx ".ftp-deploy-sync-state.json"; then
+            echo "Deploy state file found in $FOUND"
+          else
+            echo "::error::No .ftp-deploy-sync-state.json in $FOUND; stopping so nothing is uploaded to the wrong place"; exit 1; fi
           echo "dir=$FOUND" >> "$GITHUB_OUTPUT"
 
       - name: Upload changed files
