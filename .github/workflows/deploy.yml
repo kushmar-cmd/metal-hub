@@ -38,10 +38,14 @@ jobs:
           H="${FTP_SERVER#ftp://}"; H="${H#ftps://}"; H="${H%/}"; H="${H%%:*}"
           echo "host=$H" >> "$GITHUB_OUTPUT"
           ls_dir() { curl -s --max-time 40 $2 --list-only "ftp://$H/$1" --user "$FTP_USERNAME:$FTP_PASSWORD"; }
+          diag() { curl -sS --max-time 40 $1 --list-only "ftp://$H/" --user "$FTP_USERNAME:$FTP_PASSWORD" -o /dev/null -w 'FTP reply code: %{response_code}\n' 2>&1 || true; }
+          echo "Server value: length ${#FTP_SERVER}, has spaces: $(echo "$FTP_SERVER" | grep -c ' ')"
+          echo "Username value: length ${#FTP_USERNAME}, has spaces: $(echo "$FTP_USERNAME" | grep -c ' ')"
+          if timeout 15 bash -c "</dev/tcp/$H/21" 2>/dev/null; then echo "Port 21 reachable"; else echo "::warning::Port 21 not reachable (wrong server address, or blocked)"; fi
           PROTO=ftp; OPT=""
           if ls_dir "" "--ssl-reqd -k" >/dev/null; then PROTO=ftps; OPT="--ssl-reqd -k"; echo "Encrypted FTP (FTPS) works";
           elif ls_dir "" "" >/dev/null; then echo "::warning::FTPS failed, plain FTP works";
-          else echo "::error::Cannot log in to the FTP server"; exit 1; fi
+          else echo "::error::Cannot log in to the FTP server"; echo "FTPS attempt:"; diag "--ssl-reqd -k"; echo "Plain FTP attempt:"; diag ""; exit 1; fi
           echo "protocol=$PROTO" >> "$GITHUB_OUTPUT"
           FOUND=""
           for d in "" "public_html/" "domains/metal.kushmar.com/public_html/" "public_html/metal/" "domains/kushmar.com/public_html/metal/"; do
