@@ -1,0 +1,73 @@
+# METAL HUB: deploy to Hostinger over FTP, uploading only files changed since the last deploy.
+# Videos (*.mp4) are excluded; they are still deployed through Hostinger when a course is added.
+name: Deploy to Hostinger (changed files only)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout (without videos)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*.mp4
+
+      - name: Check FTP connection and find the site folder
+        id: pre
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -u
+          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "::error::Missing secrets: FTP_SERVER / FTP_USERNAME / FTP_PASSWORD"; exit 1; fi
+          H="${FTP_SERVER#ftp://}"; H="${H#ftps://}"; H="${H%/}"; H="${H%%:*}"
+          echo "host=$H" >> "$GITHUB_OUTPUT"
+          ls_dir() { curl -s --max-time 40 $2 --list-only "ftp://$H/$1" --user "$FTP_USERNAME:$FTP_PASSWORD"; }
+          PROTO=ftp; OPT=""
+          if ls_dir "" "--ssl-reqd -k" >/dev/null; then PROTO=ftps; OPT="--ssl-reqd -k"; echo "Encrypted FTP (FTPS) works";
+          elif ls_dir "" "" >/dev/null; then echo "::warning::FTPS failed, plain FTP works";
+          else echo "::error::Cannot log in to the FTP server"; exit 1; fi
+          echo "protocol=$PROTO" >> "$GITHUB_OUTPUT"
+          FOUND=""
+          for d in "" "public_html/" "domains/metal.kushmar.com/public_html/" "public_html/metal/" "domains/kushmar.com/public_html/metal/"; do
+            L="$(ls_dir "$d" "$OPT" | tr -d '\r')"
+            if echo "$L" | grep -qx "explore-data.js" && echo "$L" | grep -qx "materials.html" && echo "$L" | grep -qx "robots.txt"; then FOUND="$d"; break; fi
+          done
+          if [ -z "$FOUND" ] && [ "$(ls_dir "" "$OPT" | tr -d '\r' | grep -cx 'explore-data.js')" = "1" ]; then FOUND="./"; fi
+          if [ -z "$FOUND" ]; then
+            echo "::error::Site folder not found. Top level:"; ls_dir "" "$OPT"; echo "--- public_html:"; ls_dir "public_html/" "$OPT"; exit 1; fi
+          [ "$FOUND" = "" ] && FOUND="./"
+          echo "Site folder: $FOUND"
+          echo "dir=$FOUND" >> "$GITHUB_OUTPUT"
+
+      - name: Upload changed files
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ steps.pre.outputs.host }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ steps.pre.outputs.protocol }}
+          security: loose
+          server-dir: ${{ steps.pre.outputs.dir }}
+          timeout: 120000
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            **/*.mp4
+            **/node_modules/**
