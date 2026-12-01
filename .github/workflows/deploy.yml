@@ -48,7 +48,7 @@ jobs:
           else echo "::error::Cannot log in to the FTP server"; echo "FTPS attempt:"; diag "--ssl-reqd -k"; echo "Plain FTP attempt:"; diag ""; exit 1; fi
           echo "protocol=$PROTO" >> "$GITHUB_OUTPUT"
           FOUND=""
-          for d in "" "public_html/" "domains/metal.kushmar.com/public_html/" "public_html/metal/" "domains/kushmar.com/public_html/metal/"; do
+          for d in "" "metal/" "public_html/" "domains/metal.kushmar.com/public_html/" "public_html/metal/" "domains/kushmar.com/public_html/metal/"; do
             L="$(ls_dir "$d" "$OPT" | tr -d '\r')"
             if echo "$L" | grep -qx "explore-data.js" && echo "$L" | grep -qx "materials.html" && echo "$L" | grep -qx "robots.txt"; then FOUND="$d"; break; fi
           done
@@ -57,6 +57,10 @@ jobs:
             echo "::error::Site folder not found. Top level:"; ls_dir "" "$OPT"; echo "--- public_html:"; ls_dir "public_html/" "$OPT"; exit 1; fi
           [ "$FOUND" = "" ] && FOUND="./"
           echo "Site folder: $FOUND"
+          RS=$(curl -sI --max-time 40 $OPT "ftp://$H/${FOUND#./}materials.html" --user "$FTP_USERNAME:$FTP_PASSWORD" | tr -d '\r' | awk -F': ' 'tolower($1)=="content-length"{print $2}')
+          LS=$(stat -c %s materials.html)
+          echo "materials.html size: server $RS, repo $LS"
+          if [ "$RS" != "$LS" ]; then echo "::error::materials.html on the server differs from the repo; stopping so nothing is uploaded to the wrong place"; exit 1; fi
           echo "dir=$FOUND" >> "$GITHUB_OUTPUT"
 
       - name: Upload changed files
