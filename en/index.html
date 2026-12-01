@@ -15,14 +15,14 @@
 <link rel="apple-touch-icon" href="/favicon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>METAL HUB — Engineering Portal: GD&amp;T, Materials, Calculators</title>
-<meta name="description" content="Mechanical engineering knowledge hub: 407 materials, interactive GD&amp;T, ISO tolerances, 53 calculators, a 1000-term glossary, FMEA and change management.">
+<meta name="description" content="Mechanical engineering knowledge hub: 422 materials, interactive GD&amp;T, ISO tolerances, 53 calculators, a 1000-term glossary, FMEA and change management.">
 <meta name="keywords" content="GD&T, ISO tolerances, engineering materials, machining calculator, engineering glossary, FMEA, fit tables, manufacturing engineer">
 <meta name="author" content="METAL HUB">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://metal.kushmar.com/en/">
 <meta property="og:title" content="METAL HUB — Mechanical Engineering Portal">
-<meta property="og:description" content="407 materials, interactive GD&T, 53 engineering calculators, 1000 terms and more — all in English, in one place.">
+<meta property="og:description" content="422 materials, interactive GD&T, 53 engineering calculators, 1000 terms and more — all in English, in one place.">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="METAL HUB">
 <meta property="og:image" content="https://metal.kushmar.com/og-image.png">
@@ -32,7 +32,7 @@
 <meta name="twitter:image" content="https://metal.kushmar.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="METAL HUB — Mechanical Engineering Portal">
-<meta name="twitter:description" content="407 materials, interactive GD&T, 53 engineering calculators, 1000 terms — all in English.">
+<meta name="twitter:description" content="422 materials, interactive GD&T, 53 engineering calculators, 1000 terms — all in English.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2502,6 +2502,66 @@ det:'<b>Composition:</b> cast nylon 6 with molybdenum disulfide (MoS₂)<br><b>U
 mach:'Diamond turning, grinding and polishing',weld:'Not possible',
 equiv:{Type:"single- or polycrystalline germanium, n-type"},stds:'Resistivity grades 5–40 Ω·cm (n-type)',forms:'lens blanks · window blanks · special shapes',makers:'Umicore · Goodfellow',
 det:'<b>Material:</b> single- or polycrystalline germanium, n-type<br><b>Use:</b> lenses and windows in uncooled thermal cameras at 8–12 µm, and also 3–5 µm.<br><b>Advantage:</b> refractive index 4.0 — one germanium lens can replace two ZnSe lenses; machines well, including diamond-turned aspheres.<br><b>⚠️</b> Transmission drops as it heats (from around 70–100 °C), and the index changes with temperature — focus shifts.'},
+{id:'m50',name:'M50 (High-Temperature Bearing Steel)',group:'High-Temperature Bearing Steel',color:'#d29922',props:{HRC:'62–64 (hardened)',HB:'≤229 (annealed)',E:'203 GPa',ρ:'7.97',Tmax:'≈371°C'},
+mach:'65% of 1095 (annealed)',weld:'Not recommended',
+equiv:{UNS:"K88165",DIN:"1.3551",AMS:"6490 · 6491"},stds:'AMS 6490 / AMS 6491 (VIM-VAR) · ASTM A600',forms:'bar · forgings · rings',makers:'Carpenter · Righton Blackburns · Smiths',
+det:'<b>Composition:</b> 0.80–0.85%C · 4.0–4.25%Cr · 4.0–4.5%Mo · 0.9–1.1%V<br><b>Use:</b> jet-engine and gas-turbine bearings, helicopter rotor bearings and racing engines.<br><b>Advantage:</b> keeps 62–64 HRC when hot — service up to about 371 °C.<br><b>⚠️</b> Only 4% chromium: not stainless, needs lubrication and corrosion protection.'},
+{id:'hadfield',name:'Hadfield Manganese Steel (ASTM A128)',group:'Work-Hardening Austenitic Manganese Steel',color:'#6c757d',props:{RM:'965 MPa',Rp0:'345–415 MPa',HB:'190 → ≈500 after impact',A:'50%'},
+mach:'Very difficult — work hardens under the tool',weld:'Possible with low heat input',
+equiv:{ASTM:"A128 (Grade A)",Structure:"austenitic"},stds:'ASTM A128/A128M (castings)',forms:'castings',makers:'wear-part foundries',
+det:'<b>Composition (Grade A):</b> 1.05–1.35%C · at least 11% Mn<br><b>Use:</b> railway crossings, crawler treads and impact hammers.<br><b>Advantage:</b> work hardens under impact from about 190 HB to about 500 HB at the surface, while the core stays tough (50% elongation).<br><b>⚠️</b> Under abrasion without impact it does not harden, and wears like a soft steel.'},
+{id:'alloy20',name:'Alloy 20 (20Cb-3, N08020)',group:'Ni-Fe-Cr Alloy for Sulfuric Acid',color:'#c0c0ff',props:{RM:'≥552 MPa (annealed)',Rp0:'≥241 MPa',HB:'≤217',E:'193 GPa',A:'≥30%',ρ:'8.08'},
+mach:'As austenitic stainless — work hardens',weld:'Good — nickel fillers (625 · 622)',
+equiv:{UNS:"N08020",EN:"2.4660",Trade:"Carpenter 20Cb-3 · Incoloy 020"},stds:'ASTM B463 / B464 / B473 / B366 · ASTM A240',forms:'plate · sheet · bar · pipe · fittings',makers:'Rolled Alloys · Special Metals · Carpenter · VDM',
+det:'<b>Composition:</b> 32.5–35%Ni · 19–21%Cr · 2–3%Mo · 3–4%Cu · Nb stabilized<br><b>Use:</b> sulfuric-acid pickling tanks, heat exchangers, distillation columns and chemical process equipment.<br><b>Advantage:</b> designed specifically for hot sulfuric acid; at 33% nickel it has practical immunity to chloride stress corrosion cracking.<br><b>⚠️</b> Niobium stabilized — resists intergranular corrosion in the as-welded condition.'},
+{id:'alloy42',name:'Alloy 42 (FeNi42)',group:'Controlled-Expansion Alloy',color:'#8957e5',props:{RM:'490–517 MPa (annealed)',Rp0:'248–276 MPa',E:'148 GPa',ρ:'8.12',CTE:'4.0–5.3 ppm/K',Tc:'380°C'},
+mach:'Similar to Invar 36',weld:'Good',
+equiv:{UNS:"K94100",EN:"1.3917",ASTM:"F30"},stds:'ASTM F30 / B753 · DIN 17744',forms:'strip · sheet · bar · wire',makers:'NeoNickel · Ulbrich · HPM',
+det:'<b>Composition:</b> about 41–42%Ni · Fe balance<br><b>Use:</b> glass-to-metal and ceramic-to-metal seals, semiconductor lead frames and bimetal temperature switches.<br><b>Advantage:</b> low expansion (about 4–5 ppm/K) up to about 300 °C, matching glasses and ceramics.<br><b>⚠️</b> Above the inflection point (343 °C) expansion rises fast.'},
+{id:'inconel601',name:'Inconel 601',group:'Ni-Cr-Al Oxidation-Resistant Alloy',color:'#c0c0ff',props:{RM:'741 MPa (annealed rod)',Rp0:'290 MPa',A:'47%',E:'206.5 GPa',ρ:'8.11',Tmax:'1200°C (oxidation)'},
+mach:'As nickel alloys — work hardens',weld:'Good — ERNiCrFe-11',
+equiv:{UNS:"N06601",EN:"2.4851"},stds:'ASTM B166 / B167 / B168',forms:'plate · sheet · strip · bar · tube · wire',makers:'Special Metals · VDM',
+det:'<b>Composition:</b> 58–63%Ni · 21–25%Cr · 1.0–1.7%Al · Fe balance<br><b>Use:</b> heat-treating equipment, furnace radiant tubes, muffles and retorts, and thermocouple protection tubes.<br><b>Advantage:</b> oxidation resistance up to 1,200 °C; aluminum helps the oxide scale stay attached through repeated heating and cooling.<br><b>⚠️</b> Hot strength is lower than age-hardened alloys — it is chosen for oxidation resistance.'},
+{id:'ti662',name:'Ti-6Al-6V-2Sn (Ti-662)',group:'High-Strength Alpha-Beta Titanium',color:'#80bfff',props:{RM:'1050–1280 MPa (annealed/STA)',Rp0:'980–1210 MPa',A:'10–14%',E:'110.3 GPa',ρ:'4.54',Tmax:'315°C'},
+mach:'As Ti-6Al-4V',weld:'Generally not recommended',
+equiv:{UNS:"R56620",AMS:"4971 · 4978"},stds:'AMS 4971 / AMS 4978',forms:'bar · forgings',makers:'ATI · Aerospace Metals',
+det:'<b>Composition:</b> 6%Al · 6%V · 2%Sn with small Fe and Cu additions<br><b>Use:</b> airframe parts, jet-engine parts, rocket-engine cases and ordnance.<br><b>Advantage:</b> stronger than Ti-6Al-4V: up to 1,280 MPa after STA.<br><b>⚠️</b> After STA fracture toughness drops to 24 MPa√m (60 annealed), and welding is generally not recommended.'},
+{id:'al2519',name:'Al 2519-T87 (Armor Aluminum)',group:'Weldable Al-Cu Armor Alloy',color:'#f59f00',props:{RM:'470–485 MPa',Rp0:'415–440 MPa',A:'12–16%',ρ:'2.82'},
+mach:'Good',weld:'Good — ER2319',
+equiv:{MIL:"MIL-DTL-46192"},stds:'MIL-DTL-46192 (armor plate 12.7–102 mm)',forms:'plate',makers:'aluminum armor plate producers',
+det:'<b>Composition:</b> 5.3–6.4%Cu with Mn, Mg, Ti, V and Zr<br><b>Use:</b> welded armor for combat vehicles and aircraft, including the Advanced Amphibious Assault Vehicle (AAAV).<br><b>Advantage:</b> a weldable aluminum armor with ballistic performance like 7039.<br><b>⚠️</b> Sources disagree on stress corrosion cracking; Light Metal Age reports very poor resistance because of the high copper.'},
+{id:'c18000',name:'C18000 (Cu-Ni-Si-Cr)',group:'Beryllium-Free Age-Hardened Copper',color:'#f59f00',props:{RM:'620–862 MPa',Rp0:'483–793 MPa',A:'8–25%',IACS:'≥45%'},
+mach:'Good',weld:'Not for fusion welding — loses aging',
+equiv:{UNS:"C18000",RWMA:"Class 3"},stds:'RWMA Class 3',forms:'bar · plate · forgings',makers:'CMW',
+det:'<b>Composition:</b> 1.8–3.0%Ni · 0.4–0.8%Si · 0.1–0.8%Cr · Cu balance<br><b>Use:</b> resistance-welding electrodes and wheels for stainless steel, Inconel and Monel, and mold components.<br><b>Advantage:</b> a beryllium-free alternative to C17500 and C17510 in RWMA Class 3.<br><b>⚠️</b> Conductivity at least 45% IACS — lower than pure copper and CuCrZr.'},
+{id:'sgi_65_45_12',name:'Ductile Iron 65-45-12',group:'Ductile Cast Iron',color:'#8b949e',props:{RM:'≥448 MPa',Rp0:'≥310 MPa',HB:'156-217',E:'≈170 GPa',A:'≥12%',ρ:'7.10'},
+mach:'Very good — ferritic matrix',weld:'Difficult — preheat, nickel rod',
+equiv:{ASTM:"A536 65-45-12",EN:"EN-GJS-450-10",UNS:"F33100",SAE:"J434 D4512"},stds:'ASTM A536 · SAE J434 (D4512)',forms:'castings · continuous-cast bar',makers:'Dura-Bar · foundries',
+det:'<b>Structure:</b> nodular graphite in a ferritic matrix with a little pearlite<br><b>Use:</b> shafts, bearing caps, gears, sprockets, couplings and bushings.<br><b>Advantage:</b> strength about that of as-rolled 1020 steel, 12% elongation, and among the best machinability of ferrous materials.<br><b>⚠️</b> Welding is difficult — as with other cast irons.'},
+{id:'peek_hpv',name:'PEEK HPV (Bearing Grade)',group:'PEEK with Carbon Fiber, PTFE and Graphite',color:'#f59f00',props:{RM:'76 MPa',E:'5.9 GPa',A:'2%',ρ:'1.44 g/cm³',Tmax:'250°C',HDT:'195°C'},
+mach:'Good — carbon fiber wears tools',weld:'—',
+equiv:{Trade:"Ketron HPV PEEK"},stds:'ASTM D638 / D790 / D648',forms:'rod · plate · tube',makers:'Mitsubishi Chemical Advanced Materials · Boedeker · Interstate Plastics',
+det:'<b>Composition:</b> PEEK with carbon fiber, PTFE and graphite<br><b>Use:</b> bearings, bushings and thrust washers that run hot and without lubrication.<br><b>Advantage:</b> friction coefficient 0.21 (dry against steel) and a limiting PV of 1.2 MPa·m/s, up to 250 °C continuous.<br><b>⚠️</b> Only 2% elongation — more brittle than unfilled PEEK.'},
+{id:'delrin_af',name:'Delrin AF (POM + PTFE)',group:'PTFE-Filled Acetal Homopolymer',color:'#f59f00',props:{RM:'42.7 MPa',E:'2.48 GPa',A:'10%',ρ:'1.54 g/cm³',Tmax:'82°C',HDT:'118°C'},
+mach:'Excellent',weld:'—',
+equiv:{Trade:"Delrin 100AF · Delrin AF Blend",Equivalents:"Acetron AF Blend · TECAFORM AD AF"},stds:'ASTM D638 / D790 / D648',forms:'rod · plate',makers:'Mitsubishi Chemical Advanced Materials · Ensinger · Professional Plastics',
+det:'<b>Composition:</b> acetal homopolymer (Delrin) with PTFE fibers — 20% in 100AF, 13% in AF Blend<br><b>Use:</b> bearings, bushings, wear strips and moving parts that need low friction.<br><b>Advantage:</b> friction coefficient 0.15 (dynamic, dry against steel) and low wear, with acetal machinability.<br><b>⚠️</b> Lower strength than plain acetal (42.7 versus about 70 MPa) and continuous service only up to 82 °C.'},
+{id:'cpvc',name:'CPVC (Chlorinated PVC)',group:'Heat- and Chemical-Resistant Vinyl',color:'#bc8cff',props:{RM:'42–50 MPa',E:'1.8–2.7 GPa',A:'12%',ρ:'1.47–1.56 g/cm³',Tmax:'93°C',HDT:'90°C'},
+mach:'Medium',weld:'Hot-air welding',
+equiv:{ASTM:"D1784 (Corzan: 24446)",Trade:"Corzan"},stds:'ASTM D1784 · UL 94 V-0',forms:'sheet · rod · pipe',makers:'Lubrizol (Corzan) · Plaskolite Vycom · Mitsubishi Chemical Advanced Materials',
+det:'<b>Material:</b> PVC with additional chlorination<br><b>Use:</b> plating and stripping tanks, scrubbers, ducts and fume hoods, wastewater treatment and electrical cabinets.<br><b>Advantage:</b> PVC chemical resistance with a higher service temperature (up to about 93 °C) and high fire resistance (LOI 58–62%).<br><b>⚠️</b> High thermal expansion (about 68 µm/m·K) — design for it in ducts and tanks.'},
+{id:'znse',name:'Zinc Selenide (ZnSe) for IR Optics',group:'Infrared Optical Material',color:'#8957e5',props:{n:'2.40 (at 10.6 µm)',Transmission:'0.6–21 µm',HK:'120',E:'67.2 GPa',ρ:'5.27',k:'18 W/m·K'},
+mach:'Grinding, polishing and diamond turning — soft, scratches easily',weld:'Not possible',
+equiv:{Type:"polycrystalline ZnSe grown from zinc vapor and H₂Se"},stds:'CVD ZnSe · CO₂ laser optics at 10.6 µm',forms:'windows · lenses · ATR prisms',makers:'Crystran · Coherent · Tydex',
+det:'<b>Material:</b> polycrystalline zinc selenide grown from zinc vapor and H₂Se gas<br><b>Use:</b> CO₂ laser optics at 10.6 µm, IR windows and lenses, and ATR prisms for spectroscopy.<br><b>Advantage:</b> transmits from 0.6 to 21 µm — both visible red and long-wave IR, with low absorption at 10.6 µm.<br><b>⚠️</b> Soft (Knoop 120) and scratches easily; not used above 250 °C in air.'},
+{id:'si_ir',name:'Silicon (Si) for IR Optics',group:'Infrared Optical Material',color:'#8957e5',props:{n:'3.42 (at 5 µm)',Transmission:'1.2–15 µm',HK:'1150',E:'131 GPa',ρ:'2.33',k:'163 W/m·K'},
+mach:'Grinding and polishing — hard and brittle',weld:'Not possible',
+equiv:{Type:"single-crystal silicon, CZ or FZ grown"},stds:'CZ (Czochralski) · FZ (Float Zone)',forms:'windows · lenses · filter substrates',makers:'Crystran · Edmund Optics',
+det:'<b>Material:</b> single-crystal silicon, CZ or FZ grown<br><b>Use:</b> windows and lenses for mid-wave IR (3–5 µm) and substrates for optical filters.<br><b>Advantage:</b> light (2.33 g/cm³), hard (Knoop 1150), an excellent heat conductor (163 W/m·K) and low expansion.<br><b>⚠️</b> CZ silicon has an oxygen absorption band at 9 µm — not suited to 8–12 µm.'},
+{id:'fvmq',name:'FVMQ (Fluorosilicone)',group:'Elastomer',color:'#2f9e44',props:{RM:'≈6.2 MPa',E:'—',A:'≈170%',ρ:'1.53',Tmax:'177–204°C',Tmin:'−59 to −73°C'},
+mach:'Molded',weld:'—',
+equiv:{ASTM:"D1418: FVMQ / D2000: FK",AMS:"R-25988"},stds:'ASTM D1418 (FVMQ) · ASTM D2000 / SAE J200 (FK) · AMS-R-25988',forms:'O-rings · molded seals',makers:'Shin-Etsu · Wacker · Dow · Momentive',
+det:'<b>Material:</b> silicone with trifluoropropyl groups<br><b>Use:</b> seals in aircraft fuel systems and automotive fuel-emission systems.<br><b>Advantage:</b> resistance to fuels and oils, with the wide temperature range of silicone — from about −59 °C to 177–204 °C depending on the compound.<br><b>⚠️</b> Low strength, poor abrasion resistance and high friction — mainly for static seals. Not for brake fluids, hydrazine or ketones.'},
 
 ];
 
@@ -6053,27 +6113,27 @@ function initMaterials(){
   const catMap={
   'Carbon Steel':['1018','1020','1040','1045','1060','1080','1095','1144','12l14','1010','1050','1215'],
   'Alloy Steel':['4130','4140','4340','8620','9310','4150','6150','300m','4330v','4620','4142','16mncr5','20mncr5','18crnimo76','31crmov9','nitralloy135m'],
-  'Tool Steel':['o1','a2','d2','h13','m2','p20','maraging300','s7tool','steel52100','steel8620','steel5160','aermet100','hy80','h11','m42','cpm_s30v','w1','t15','cpm10v','h21','maraging250','maraging350','d3','a7','s1','m7','cpm3v','asp2023','asp2030','stavax_esr'],
-  'Structural Steel':['a36','s355','s275','s355j2','s420','s690','api5l_x65','a516_70','a387_gr22','hardox400','a572_50','a514','armox500t'],
+  'Tool Steel':['o1','a2','d2','h13','m2','p20','maraging300','s7tool','steel52100','steel8620','steel5160','aermet100','hy80','h11','m42','cpm_s30v','w1','t15','cpm10v','h21','maraging250','maraging350','d3','a7','s1','m7','cpm3v','asp2023','asp2030','stavax_esr','m50'],
+  'Structural Steel':['a36','s355','s275','s355j2','s420','s690','api5l_x65','a516_70','a387_gr22','hardox400','a572_50','a514','armox500t','hadfield'],
   'Austenitic SS':['302','201','301','303','304','304h','309','310','316','316ti','317l','321','347','ss254smo','nitronic60','nitronic50'],
   'Martensitic SS':['410','431','416','420','440a','440c'],
   'PH SS':['174ph','155ph','138ph','ph157mo','a286','ph177','custom465','custom455'],
   'Duplex SS':['2205','2507','904l','duplex2205','duplex2304'],
   'Ferritic SS':['aisi430','aisi409','aisi434','aisi439','aisi444'],
-  'Nickel Alloys':['monelk500','hastelloyC276','inconel625','inconel718','hast','monel','waspaloy','haynes282','hastelloyX','invar36','kovar','nitinol','elgiloy','stellite6','inconel600','rene41','hastb3','nickel200','incoloy800','incoloy825','hastelloyC22','inconelX750','haynes230','nimonic80a','incoloy909','inconel617'],
-  'Titanium':['ti1','ti2','ti64','ti64eli','ti325','ti5553','ti3alv','ti15v3cr','ti6242','ti10_2_3','ticp4','tigr7','tigr12','ti67nb','ti6246','tibetac','ti811'],
-  'Aluminum':['al1100','al1050','al1350','al2011','al2014','al2017','al2024','al2025','al2195','al2219','al2618','al3003','al3004','al3105','al4043','al4047','al5005','al5052','al5083','al5086','al5182','al5657','al5754','al6005','al6013','al6061','al6063','al6082','al6101','al7050','al7068','al7075','al7085','al7150','al7175','al8090','alclad2024','scalmalloy','al5356','al5454','al5456','al6060','al6262','al6351','al7005','al7010','al7020','al7049','al7055','al7449','al2055','al2060','al2099','al2196','al1060','al1145','al1200','al3005','al3104','al4032','al4004','al5251','al5059','al6009','al6111','al6016','al7003','al8006','al8079','al7475','al2124','al2050'],
+  'Nickel Alloys':['monelk500','hastelloyC276','inconel625','inconel718','hast','monel','waspaloy','haynes282','hastelloyX','invar36','kovar','nitinol','elgiloy','stellite6','inconel600','rene41','hastb3','nickel200','incoloy800','incoloy825','hastelloyC22','inconelX750','haynes230','nimonic80a','incoloy909','inconel617','alloy20','alloy42','inconel601'],
+  'Titanium':['ti1','ti2','ti64','ti64eli','ti325','ti5553','ti3alv','ti15v3cr','ti6242','ti10_2_3','ticp4','tigr7','tigr12','ti67nb','ti6246','tibetac','ti811','ti662'],
+  'Aluminum':['al1100','al1050','al1350','al2011','al2014','al2017','al2024','al2025','al2195','al2219','al2618','al3003','al3004','al3105','al4043','al4047','al5005','al5052','al5083','al5086','al5182','al5657','al5754','al6005','al6013','al6061','al6063','al6082','al6101','al7050','al7068','al7075','al7085','al7150','al7175','al8090','alclad2024','scalmalloy','al5356','al5454','al5456','al6060','al6262','al6351','al7005','al7010','al7020','al7049','al7055','al7449','al2055','al2060','al2099','al2196','al1060','al1145','al1200','al3005','al3104','al4032','al4004','al5251','al5059','al6009','al6111','al6016','al7003','al8006','al8079','al7475','al2124','al2050','al2519'],
   'Cast Aluminum':['acast380','acast356','acast319','acast413','acast201','acast242','acast390','acast360','mic6','acast357'],
-  'Copper & Brass':['c110','c220','c260','c280','c360','c464','glidcop','berylco25','c101','c706','c353','cuzn39pb3','cucrzr','c102','c145','c377','c715','c752','c17510','c836'],
+  'Copper & Brass':['c110','c220','c260','c280','c360','c464','glidcop','berylco25','c101','c706','c353','cuzn39pb3','cucrzr','c102','c145','c377','c715','c752','c17510','c836','c18000'],
   'Bronze':['c510','c521','c614','c630','c655','c932','c954','c863','c544','c955','c958','toughmet3'],
   'Cast Iron':['gci','dci','wci','malleable_ci','adi','cgi','ni_resist','ni_hard','a48_class20','a48_class30','a48_class40','a48_class50'],
-  'Ductile Cast Iron':['sgi_60_40_18','sgi_80_55_06','sgi_100_70_03'],
+  'Ductile Cast Iron':['sgi_60_40_18','sgi_80_55_06','sgi_100_70_03','sgi_65_45_12'],
   'Magnesium':['az31','az91','az61','az80','zk60','we43','am60','ez33','elektron21','ze41'],
-  'Specialty Metals':['molybdenum','tantalum','za8','babbitt','tungsten','zirconium','beryllium','l605','niobium','zamak3','zamak5','wha','cuw','hiperco50','mumetal','ni48','pureiron','elecsteel','ndfeb_n42','smco_2_17','alnico5','tzm','c103','germanium'],
+  'Specialty Metals':['molybdenum','tantalum','za8','babbitt','tungsten','zirconium','beryllium','l605','niobium','zamak3','zamak5','wha','cuw','hiperco50','mumetal','ni48','pureiron','elecsteel','ndfeb_n42','smco_2_17','alnico5','tzm','c103','germanium','znse','si_ir'],
   'Cobalt Alloys':['stellite21','mp35n','haynes188'],
-  'Elastomers':['nbr','epdm','fkm','silicone','hnbr','ffkm','cr'],
+  'Elastomers':['nbr','epdm','fkm','silicone','hnbr','ffkm','cr','fvmq'],
   'Additive Manufacturing':['am_ti64','am_316l','am_inconel718','am_maraging300','am_alsi10mg'],
-  'Polymers':['peek','pom','pa6','ptfe','pc','abs','uhmwpe','pvdf','pei','psu','pmma','hdpe','pp','torlon','pps','vespel','tpu','lcp','pvc_ind','pa66','pa12','pbt','peek_cf30','pekk','ppsu','pfa','fep','pctfe','etfe','pet','pa46','ppa','pa6_cast','ptfe_gf25','ptfe_bronze','peek_gf30','ptfe_carbon','pbi','pa66_gf30','pps_gf40','nylatron_gsm'],
+  'Polymers':['peek','pom','pa6','ptfe','pc','abs','uhmwpe','pvdf','pei','psu','pmma','hdpe','pp','torlon','pps','vespel','tpu','lcp','pvc_ind','pa66','pa12','pbt','peek_cf30','pekk','ppsu','pfa','fep','pctfe','etfe','pet','pa46','ppa','pa6_cast','ptfe_gf25','ptfe_bronze','peek_gf30','ptfe_carbon','pbi','pa66_gf30','pps_gf40','nylatron_gsm','peek_hpv','delrin_af','cpvc'],
   'Ceramics & Carbide':['wc_co','sic','alumina','si3n4','zro2','pcd','pcbn','b4c','macor','sapphire','aln','hbn','fusedsilica','borosilicate','cermet','edm3_graphite','zerodur'],
   'Composites':['cfrp-ud','cfrp-qi','gfrp-ud','gfrp-woven','aramid','ccarbon','honeycomb-al','honeycomb-nomex','mmc-alsic','basalt','cmc','kevlar_km2','g10fr4','phenolic','dyneema_hb','quartz_ce','rohacell_pmi'],
 };
