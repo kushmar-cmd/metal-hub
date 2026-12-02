@@ -2249,7 +2249,7 @@ function buildMats(){
     show.forEach(m=>{
       const d=document.createElement('div');d.className='mat-card';
       d.setAttribute('data-id',m.id);
-      d.innerHTML=`<button class="mat-compare-btn" data-cid="${m.id}" onclick="toggleCompare('${m.id}',event)">+ Compare</button><div style="font-size:13px;font-weight:700;padding-right:60px">${m.name}</div><div style="font-size:10px;color:${m.color};margin-top:2px">${m.group}</div>${(window.MH_MAT_URL&&MH_MAT_URL(m.id,'en'))?`<a class="mat-page-link" href="${MH_MAT_URL(m.id,'en')}" onclick="event.stopPropagation()">&#128196; Full page</a>`:''}<div style="font-size:10px;color:var(--muted);margin-top:3px;opacity:0.7">&#9660; Click for details</div>`;
+      d.innerHTML=`<button class="mat-compare-btn" data-cid="${m.id}" onclick="toggleCompare('${m.id}',event)">+ Compare</button><div style="font-size:13px;font-weight:700;padding-right:60px">${m.name.replace(/\d+(?:-\d+)+/g,'<span style="white-space:nowrap">$&</span>')}</div><div style="font-size:10px;color:${m.color};margin-top:2px">${m.group}</div>${(window.MH_MAT_URL&&MH_MAT_URL(m.id,'en'))?`<a class="mat-page-link" href="${MH_MAT_URL(m.id,'en')}" onclick="event.stopPropagation()">&#128196; Full page</a>`:''}<div style="font-size:10px;color:var(--muted);margin-top:3px;opacity:0.7">&#9660; Click for details</div>`;
       d.onclick=()=>{
         // Remove any existing inline panel
         const existing=g.querySelector('.mat-inline-det');
