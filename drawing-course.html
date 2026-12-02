@@ -132,6 +132,7 @@ footer a{color:var(--blue);text-decoration:none}
 (function(){
 var DC=[{"p": "א׳", "name": "ייצוג וחשיבה מרחבית", "ch": [{"n": 0, "t": "השרטוט כחוזה", "d": 402}, {"n": 1, "t": "מערכות היטל", "d": 439}, {"n": 2, "t": "חתכים מתקדמים", "d": 381}, {"n": 3, "t": "מוסכמות ופישוטים", "d": 478}]}, {"p": "ב׳", "name": "מידות וסבולות, שפת ההגדרה", "ch": [{"n": 4, "t": "פילוסופיית המידות", "d": 432}, {"n": 5, "t": "סבולות ברירת מחדל", "d": 444}, {"n": 6, "t": "עקרון המעטפת מול עקרון העצמאות", "d": 448}, {"n": 7, "t": "התאמות ISO 286", "d": 512}, {"n": 8, "t": "שרשרת סבולות", "d": 435}]}, {"p": "ג׳", "name": "GD&T בתוך השרטוט", "ch": [{"n": 9, "t": "מערכת המשטחים", "d": 434}, {"n": 10, "t": "גאומטריה ומידות יחד", "d": 487}]}, {"p": "ד׳", "name": "פני שטח, חומר ומפרטים", "ch": [{"n": 11, "t": "מרקם פני שטח", "d": 433}, {"n": 12, "t": "סימוני ריתוך", "d": 468}, {"n": 13, "t": "חומר, טיפול חום וציפוי", "d": 446}, {"n": 14, "t": "הברגות לעומק", "d": 455}, {"n": 15, "t": "אלמנטים מיוחדים", "d": 414}]}, {"p": "ה׳", "name": "השרטוט כמסמך", "ch": [{"n": 16, "t": "אזור הכותרת וההערות", "d": 376}, {"n": 17, "t": "שרטוטי הרכבה", "d": 472}, {"n": 18, "t": "יציקה, חישול, פח ופלסטיק", "d": 491}, {"n": 19, "t": "מאפיינים קריטיים ובדיקה", "d": 466}, {"n": 20, "t": "הגדרה מבוססת מודל · MBD", "d": 438}, {"n": 21, "t": "ניהול שינויים", "d": 434}]}, {"p": "ו׳", "name": "סינתזה", "ch": [{"n": 22, "t": "קריאה מעיני היצרן", "d": 414}, {"n": 23, "t": "סדנת אבחון", "d": 384}, {"n": 24, "t": "פרוטוקול קריאה מלא", "d": 354}]}];
 var CH=[];DC.forEach(function(p){p.ch.forEach(function(c){CH.push({n:c.n,t:c.t,d:c.d,p:p.p})})});
+var one=false;function chFromHash(){var m=/^#ch=(\d+)$/.exec(location.hash);if(!m)return null;for(var i=0;i<CH.length;i++)if(CH[i].n===+m[1])return +m[1];return null}
 var KW='mh-dc-watched',KL='mh-dc-last',cur=-1;
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -155,7 +156,7 @@ function render(){
 }
 function idx(n){for(var i=0;i<CH.length;i++)if(CH[i].n===n)return i;return 0}
 function open(n){
-  cur=idx(n);var c=CH[cur],v=document.getElementById('dcVideo');
+  one=false;cur=idx(n);var c=CH[cur],v=document.getElementById('dcVideo');
   v.src=src(c.n);
   document.getElementById('dcTitle').innerHTML='פרק '+c.n+' · '+c.t.replace(/&/g,'&amp;')+'<small>חלק '+c.p+' · '+fmt(c.d)+' דקות</small>';
   document.getElementById('dcPrev').disabled=(cur===0);
@@ -164,7 +165,7 @@ function open(n){
   lsSet(KL,c.n);
   var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
 }
-function close(){var v=document.getElementById('dcVideo');v.pause();document.getElementById('dcModal').classList.remove('open');render()}
+function close(){var v=document.getElementById('dcVideo');v.pause();document.getElementById('dcModal').classList.remove('open');if(chFromHash()!==null)history.replaceState(null,'',location.pathname+location.search);render()}
 function mark(n){var w=lsGet(KW,[]);if(w.indexOf(n)<0){w.push(n);lsSet(KW,w)}}
 document.addEventListener('click',function(e){
   var card=e.target.closest&&e.target.closest('.dc-card');if(card){open(+card.dataset.n);return}
@@ -176,8 +177,10 @@ document.addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('dcModal').classList.contains('open'))close()});
 var vid=document.getElementById('dcVideo');
 vid.addEventListener('timeupdate',function(){if(cur>=0&&vid.duration&&vid.currentTime/vid.duration>0.9)mark(CH[cur].n)});
-vid.addEventListener('ended',function(){mark(CH[cur].n);if(cur<CH.length-1){var nx=CH[cur+1].n;lsSet(KL,nx);open(nx)}else render()});
+vid.addEventListener('ended',function(){mark(CH[cur].n);if(one){render();return}if(cur<CH.length-1){var nx=CH[cur+1].n;lsSet(KL,nx);open(nx)}else render()});
 render();
+function deep(){var n=chFromHash();if(n!==null){open(n);one=true}}
+window.addEventListener('hashchange',deep);deep();
 })();
 
 function toggleTheme(){

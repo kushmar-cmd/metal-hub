@@ -280,7 +280,10 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-open
 document.getElementById("pl-x").onclick = () => dlg.close();
 document.getElementById("pl-prev").onclick = () => cur > 0 && openCh(cur - 1);
 document.getElementById("pl-next").onclick = () => cur < CH.length - 1 && openCh(cur + 1);
-dlg.addEventListener("close", () => { vid.pause(); vid.removeAttribute("src"); vid.load(); });
+const chFromHash = () => { const m = /^#ch=(\d+)$/.exec(location.hash); return m && +m[1] < CH.length ? +m[1] : null; };
+dlg.addEventListener("close", () => { vid.pause(); vid.removeAttribute("src"); vid.load(); if (chFromHash() !== null) history.replaceState(null, "", location.pathname + location.search); });
+const deep = () => { const n = chFromHash(); if (n !== null) openCh(n); };
+addEventListener("hashchange", deep); deep();
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 </script>
 <script src="/a11y-fix.js?v=1" defer></script>

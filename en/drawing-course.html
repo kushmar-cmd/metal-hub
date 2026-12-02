@@ -132,6 +132,7 @@ footer a{color:var(--blue);text-decoration:none}
 (function(){
 var DC=[{"p": "1", "name": "Representation and spatial thinking", "ch": [{"n": 0, "t": "The Drawing as a Contract", "d": 402}, {"n": 1, "t": "Projection Systems", "d": 439}, {"n": 2, "t": "Advanced Sections", "d": 381}, {"n": 3, "t": "Conventions and Simplifications", "d": 478}]}, {"p": "2", "name": "Dimensions and tolerances", "ch": [{"n": 4, "t": "Dimensioning Philosophy", "d": 432}, {"n": 5, "t": "Default Tolerances", "d": 444}, {"n": 6, "t": "Envelope versus Independency", "d": 448}, {"n": 7, "t": "Fits · ISO 286", "d": 512}, {"n": 8, "t": "Tolerance Stack-ups", "d": 435}]}, {"p": "3", "name": "Geometric tolerances on the drawing", "ch": [{"n": 9, "t": "The Datum Reference Frame", "d": 434}, {"n": 10, "t": "Geometric Tolerances and Dimensions Together", "d": 487}]}, {"p": "4", "name": "Surface, material and specifications", "ch": [{"n": 11, "t": "Surface Texture", "d": 433}, {"n": 12, "t": "Welding Symbols", "d": 468}, {"n": 13, "t": "Material, Heat Treatment and Coating", "d": 446}, {"n": 14, "t": "Threads in Depth", "d": 455}, {"n": 15, "t": "Special Features", "d": 414}]}, {"p": "5", "name": "The drawing as a document", "ch": [{"n": 16, "t": "The Title Block and the Notes", "d": 376}, {"n": 17, "t": "Assembly Drawings", "d": 472}, {"n": 18, "t": "Casting, Forging, Sheet Metal, Plastics", "d": 491}, {"n": 19, "t": "Critical Characteristics and Inspection", "d": 466}, {"n": 20, "t": "Model-Based Definition · MBD", "d": 438}, {"n": 21, "t": "Change Management", "d": 434}]}, {"p": "6", "name": "Synthesis", "ch": [{"n": 22, "t": "Reading Through the Manufacturer's Eyes", "d": 414}, {"n": 23, "t": "Diagnostic Workshop", "d": 384}, {"n": 24, "t": "A Complete Reading Protocol", "d": 354}]}];
 var CH=[];DC.forEach(function(p){p.ch.forEach(function(c){CH.push({n:c.n,t:c.t,d:c.d,p:p.p})})});
+var one=false;function chFromHash(){var m=/^#ch=(\d+)$/.exec(location.hash);if(!m)return null;for(var i=0;i<CH.length;i++)if(CH[i].n===+m[1])return +m[1];return null}
 var KW='mh-dc-en-watched',KL='mh-dc-en-last',cur=-1;
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -155,7 +156,7 @@ function render(){
 }
 function idx(n){for(var i=0;i<CH.length;i++)if(CH[i].n===n)return i;return 0}
 function open(n){
-  cur=idx(n);var c=CH[cur],v=document.getElementById('dcVideo');
+  one=false;cur=idx(n);var c=CH[cur],v=document.getElementById('dcVideo');
   v.src=src(c.n);
   document.getElementById('dcTitle').innerHTML='Chapter '+c.n+' · '+c.t.replace(/&/g,'&amp;')+'<small>Part '+c.p+' · '+fmt(c.d)+' min</small>';
   document.getElementById('dcPrev').disabled=(cur===0);
@@ -164,7 +165,7 @@ function open(n){
   lsSet(KL,c.n);
   var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
 }
-function close(){var v=document.getElementById('dcVideo');v.pause();document.getElementById('dcModal').classList.remove('open');render()}
+function close(){var v=document.getElementById('dcVideo');v.pause();document.getElementById('dcModal').classList.remove('open');if(chFromHash()!==null)history.replaceState(null,'',location.pathname+location.search);render()}
 function mark(n){var w=lsGet(KW,[]);if(w.indexOf(n)<0){w.push(n);lsSet(KW,w)}}
 document.addEventListener('click',function(e){
   var card=e.target.closest&&e.target.closest('.dc-card');if(card){open(+card.dataset.n);return}
@@ -176,8 +177,10 @@ document.addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('dcModal').classList.contains('open'))close()});
 var vid=document.getElementById('dcVideo');
 vid.addEventListener('timeupdate',function(){if(cur>=0&&vid.duration&&vid.currentTime/vid.duration>0.9)mark(CH[cur].n)});
-vid.addEventListener('ended',function(){mark(CH[cur].n);if(cur<CH.length-1){var nx=CH[cur+1].n;lsSet(KL,nx);open(nx)}else render()});
+vid.addEventListener('ended',function(){mark(CH[cur].n);if(one){render();return}if(cur<CH.length-1){var nx=CH[cur+1].n;lsSet(KL,nx);open(nx)}else render()});
 render();
+function deep(){var n=chFromHash();if(n!==null){open(n);one=true}}
+window.addEventListener('hashchange',deep);deep();
 })();
 
 function toggleTheme(){
