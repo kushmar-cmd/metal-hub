@@ -328,9 +328,10 @@ html.light-mode #coat-course,body.light-mode #coat-course{--g0:#5d708a;--g1:#c95
   document.getElementById("cc-list").innerHTML=list;
   paint();
 
-  var dlg=document.getElementById("cc-dlg"), v=document.getElementById("cc-v"), err=document.getElementById("cc-err"), cur=0;
+  var dlg=document.getElementById("cc-dlg"), v=document.getElementById("cc-v"), err=document.getElementById("cc-err"), cur=0, one=false;
+  function chFromHash(){var m=/^#ch=(\d+)$/.exec(location.hash);return m&&+m[1]<CH.length?+m[1]:null;}
   function open(n){
-    cur=n; dlg.style.setProperty("--c","var("+grp(n).c+")");
+    cur=n; one=false; dlg.style.setProperty("--c","var("+grp(n).c+")");
     document.getElementById("cc-n").textContent=n;
     document.getElementById("cc-title").innerHTML=bidi(CH[n][0]);
     err.hidden=true; v.hidden=false;
@@ -344,7 +345,7 @@ html.light-mode #coat-course,body.light-mode #coat-course{--g0:#5d708a;--g1:#c95
   }
   v.addEventListener("error",function(){if(v.getAttribute("src")){v.hidden=true;err.hidden=false;}});
   v.addEventListener("timeupdate",function(){if(v.duration&&v.currentTime/v.duration>.9&&!seen[cur])mark(cur);});
-  v.addEventListener("ended",function(){mark(cur); if(cur<CH.length-1) open(cur+1);});
+  v.addEventListener("ended",function(){mark(cur); if(!one && cur<CH.length-1) open(cur+1);});
   document.getElementById("coat-course").addEventListener("click",function(e){
     var g=e.target.closest("[data-ccg]"); if(g){var t=document.getElementById("cc-g"+g.getAttribute("data-ccg")); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); return;}
     var b=e.target.closest("[data-cc]"); if(b) open(+b.getAttribute("data-cc"));
@@ -352,7 +353,9 @@ html.light-mode #coat-course,body.light-mode #coat-course{--g0:#5d708a;--g1:#c95
   document.getElementById("cc-x").onclick=function(){dlg.close();};
   document.getElementById("cc-prev").onclick=function(){if(cur>0)open(cur-1);};
   document.getElementById("cc-next").onclick=function(){if(cur<CH.length-1)open(cur+1);};
-  dlg.addEventListener("close",function(){v.pause();v.removeAttribute("src");v.removeAttribute("poster");v.load();});
+  dlg.addEventListener("close",function(){v.pause();v.removeAttribute("src");v.removeAttribute("poster");v.load();if(chFromHash()!==null)history.replaceState(null,"",location.pathname+location.search);});
+  function deep(){var n=chFromHash(); if(n!==null){open(n); one=true;}}
+  window.addEventListener("hashchange",deep); deep();
   dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close();});
 })();
 </script>

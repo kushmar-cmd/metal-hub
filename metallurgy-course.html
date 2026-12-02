@@ -225,16 +225,16 @@ MC_GR.forEach((g,gi)=>{const id='mcg'+gi;
 function refresh(){document.querySelectorAll('.mc-card').forEach(b=>b.classList.toggle('seen',seen.includes(+b.dataset.n)));
  const P=$('mcProg'),R=$('mcResume');if(seen.length){P.textContent='צפית ב-'+seen.length+' מתוך '+MC_CH.length+' פרקים';
   const nx=MC_CH.find(c=>!seen.includes(c.n));if(nx){R.hidden=false;R.textContent='להמשיך מפרק '+nx.n;R.onclick=()=>openCh(nx.n)}else{R.hidden=true}}else{P.textContent='';R.hidden=true}}
-let cur=0;const V=$('mcVideo'),M=$('mcModal');
-function openCh(n){cur=n;const c=MC_CH[n];V.src=VD+encodeURIComponent(c.f);$('mcPTitle').textContent='פרק '+n+': '+c.t;
+let cur=0,one=false;const V=$('mcVideo'),M=$('mcModal');const chFromHash=()=>{const m=/^#ch=(\d+)$/.exec(location.hash);return m&&+m[1]<MC_CH.length?+m[1]:null};
+function openCh(n){cur=n;one=false;const c=MC_CH[n];V.src=VD+encodeURIComponent(c.f);$('mcPTitle').textContent='פרק '+n+': '+c.t;
  $('mcPrev').disabled=n===0;$('mcNext').disabled=n===MC_CH.length-1;M.classList.add('open');try{localStorage.setItem(KL,String(n))}catch(e){}
  const p=V.play();if(p&&p.catch)p.catch(()=>{});$('mcClose').focus()}
-function close(){V.pause();M.classList.remove('open');refresh()}
+function close(){V.pause();M.classList.remove('open');if(chFromHash()!==null)history.replaceState(null,'',location.pathname+location.search);refresh()}
 V.addEventListener('timeupdate',()=>{if(V.duration&&V.currentTime>V.duration*0.9&&!seen.includes(cur)){seen.push(cur);save()}});
-V.addEventListener('ended',()=>{if(!seen.includes(cur)){seen.push(cur);save()}if(cur<MC_CH.length-1)openCh(cur+1);else close()});
+V.addEventListener('ended',()=>{if(!seen.includes(cur)){seen.push(cur);save()}if(one)return;if(cur<MC_CH.length-1)openCh(cur+1);else close()});
 $('mcPrev').onclick=()=>{if(cur>0)openCh(cur-1)};$('mcNext').onclick=()=>{if(cur<MC_CH.length-1)openCh(cur+1)};$('mcClose').onclick=close;
 M.addEventListener('click',e=>{if(e.target===M)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('open'))close()});
-$('mcStart').onclick=()=>openCh(0);refresh();
+$('mcStart').onclick=()=>openCh(0);refresh();const deep=()=>{const n=chFromHash();if(n!==null){openCh(n);one=true}};window.addEventListener('hashchange',deep);deep();
 })();
 </script>
 <script src="/a11y-fix.js?v=1" defer></script>
