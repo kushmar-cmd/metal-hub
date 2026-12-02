@@ -1,0 +1,72 @@
+# METAL HUB: daily check that the live site matches the repo, and that the deploy state file is in place.
+# Fails (and GitHub reports the failure) when any file differs, is missing, or the state file is gone.
+name: Live site check
+
+on:
+  schedule:
+    - cron: '23 4 * * *'   # every day, 04:23 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostinger   # wait for a running deploy to finish first
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout (without videos)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*.mp4
+
+      - name: Compare the live site with the repo
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, re, subprocess, sys, time, urllib.parse, urllib.request, urllib.error
+          from concurrent.futures import ThreadPoolExecutor
+          BASE = 'https://metal.kushmar.com/'
+          SKIP = re.compile(r'\.(png|jpe?g|webp|gif|ico|php|mp4)$', re.I)
+          FORBIDDEN = {'data/.htaccess', 'en/data/.htaccess'}   # served as 403 on purpose
+          files = [p for p in subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0')
+                   if p and not p.startswith(('.github/', '.git')) and p != '.htaccess' and not SKIP.search(p)]
+          nc = str(int(time.time()))
+          def get(path):
+              url = BASE + urllib.parse.quote(path) + '?nc=' + nc
+              req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (METAL HUB site check)', 'Cache-Control': 'no-cache'})
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(req, timeout=60) as r:
+                          return r.status, r.read()
+                  except urllib.error.HTTPError as e:
+                      return e.code, b''
+                  except Exception as e:
+                      err = str(e); time.sleep(5)
+              return 'ERR ' + err, b''
+          def check(path):
+              status, body = get(path)
+              if path in FORBIDDEN:
+                  return None if status == 403 else f'{path}: expected 403, got {status}'
+              if status != 200:
+                  return f'{path}: HTTP {status}'
+              local = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+              return None if hashlib.sha256(body).hexdigest() == local else f'{path}: content differs from the repo'
+          with ThreadPoolExecutor(12) as ex:
+              problems = [p for p in ex.map(check, files) if p]
+          st, _ = get('.ftp-deploy-sync-state.json')
+          if st != 200:
+              problems.insert(0, f'.ftp-deploy-sync-state.json: HTTP {st} (the deploy state file is missing — the next deploy will stop)')
+          head = subprocess.check_output(['git', 'rev-parse', '--short', 'HEAD']).decode().strip()
+          lines = [f'## Live site check — {head}', f'Checked {len(files)} files and the deploy state file.', '']
+          lines += ['**All files match the repo.**'] if not problems else [f'**{len(problems)} problem(s):**'] + ['- ' + p for p in problems[:200]]
+          summary = os.environ.get('GITHUB_STEP_SUMMARY')
+          if summary:
+              open(summary, 'a', encoding='utf-8').write('\n'.join(lines) + '\n')
+          print('\n'.join(lines))
+          sys.exit(1 if problems else 0)
+          PY
