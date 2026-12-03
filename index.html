@@ -15,14 +15,14 @@
 <link rel="apple-touch-icon" href="/favicon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>METAL HUB — פורטל הנדסת ייצור: GD&amp;T, חומרים, מחשבונים</title>
-<meta name="description" content="מרכז ידע הנדסי בעברית: 464 חומרי גלם, GD&amp;T אינטראקטיבי, טבלאות סובלנויות ISO, 53 מחשבוני הנדסה, 1000 מונחי מילון, FMEA וניהול שינויים.">
+<meta name="description" content="מרכז ידע הנדסי בעברית: 465 חומרי גלם, GD&amp;T אינטראקטיבי, טבלאות סובלנויות ISO, 53 מחשבוני הנדסה, 1000 מונחי מילון, FMEA וניהול שינויים.">
 <meta name="keywords" content="GD&T עברית, סובלנויות ISO, חומרי גלם הנדסה, מחשבון עיבוד שבבי, מילון מונחים הנדסי, FMEA, טבלת התאמות, מהנדס ייצור">
 <meta name="author" content="METAL HUB">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://metal.kushmar.com/">
 <meta property="og:title" content="METAL HUB — פורטל הנדסת ייצור מכנית">
-<meta property="og:description" content="464 חומרי גלם, GD&T אינטראקטיבי, 53 מחשבוני הנדסה, 1000 מונחים ועוד — הכל בעברית, במקום אחד.">
+<meta property="og:description" content="465 חומרי גלם, GD&T אינטראקטיבי, 53 מחשבוני הנדסה, 1000 מונחים ועוד — הכל בעברית, במקום אחד.">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="METAL HUB">
 <meta property="og:image" content="https://metal.kushmar.com/og-image.png">
@@ -32,7 +32,7 @@
 <meta name="twitter:image" content="https://metal.kushmar.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="METAL HUB — פורטל הנדסת ייצור מכנית">
-<meta name="twitter:description" content="464 חומרי גלם, GD&T אינטראקטיבי, 53 מחשבוני הנדסה, 1000 מונחים — הכל בעברית.">
+<meta name="twitter:description" content="465 חומרי גלם, GD&T אינטראקטיבי, 53 מחשבוני הנדסה, 1000 מונחים — הכל בעברית.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2721,6 +2721,10 @@ det:'<b>חומר:</b> פוליאוריתן שנוצק בתבנית ומתקשה 
 mach:'השחזה וליטוש ביהלום',weld:'לא ניתן',
 equiv:{'מבנה':"ספינל קובי רב-גבישי",'יצרן':"Surmet"},stds:'מפרט יצרן',forms:'חלונות · כיפות · עדשות · לוחות',makers:'Surmet',
 det:'<b>חומר:</b> אלומיניום אוקסיניטריד רב-גבישי, מכבישה וסינטור של אבקה<br><b>שימוש:</b> שריון שקוף, כיפות טילים, חלונות FLIR, חלונות סורקים, רכיבים לציוד מוליכים למחצה.<br><b>יתרון:</b> שקוף מ-UV עד IR בינוני (0.22–6 µm), קשה מאוד (Knoop ‏1850), ואפשר לייצר חלונות גדולים בשיטות אבקה — חלופה זולה לספיר.<br><b>⚠️</b> עיבוד רק בהשחזה ובליטוש ביהלום; לא שקוף ב-IR התרמי (8–14 µm).'},
+{id:'silica_phenolic',name:'סיליקה פנול (MX 2600, מרוכב אבלטיבי)',group:'מרוכב אבלטיבי לזרנוקי רקטות',color:'#495057',props:{'σ_F':'≈62 MPa (כפיפה)',E:'14–21 GPa',ρ:'≈1.72 g/cm³',k:'0.59–0.71 W/m·K'},
+mach:'קרביד או יהלום, שחיקה גבוהה, שאיבת אבק',weld:'לא ניתן',
+equiv:{'דרגה':"MX 2600",'שרף':"MIL-R-9299 Type II"},stds:'MIL-R-9299 Type II (שרף)',forms:'חומר יצוק קצוץ · למינט',makers:'Syensqo (MX 2600)',
+det:'<b>הרכב:</b> בד סיליקה בשרף פנולי; ב-MX 2600 כ-59–63% בד, כ-8% אבקת סיליקה וכ-29–33% שרף<br><b>שימוש:</b> בטנות וגרונות של זרנוקי מנועי רקטה על דלק מוצק, שכבות הגנה תרמית.<br><b>עיקרון:</b> החום הופך את השרף לפחם והשכבה החיצונית נשחקת ולוקחת חום איתה.<br><b>⚠️</b> החוזק יורד פי כ-2.5 ב-700 K; גרסאות בצפיפות נמוכה נשחקות הרבה יותר.'},
 
 ];
 
@@ -3661,7 +3665,7 @@ async function _loadTab(id) {
   const url = _lazyTabs[id];
   if (!url) return;
   try {
-    const r = await fetch(url + '?v=10');
+    const r = await fetch(url + '?v=11');
     if (!r.ok) throw new Error(r.status);
     const html = await r.text();
     // Regex-based extraction: get everything between outer div tags
@@ -6302,7 +6306,7 @@ function initMaterials(){
   'ייצור תוסף (AM)':['am_ti64','am_316l','am_inconel718','am_maraging300','am_alsi10mg'],
   'פולימרים':['peek','pom','pa6','ptfe','pc','abs','uhmwpe','pvdf','pei','psu','pmma','hdpe','pp','torlon','pps','vespel','tpu','lcp','pvc_ind','pa66','pa12','pbt','peek_cf30','pekk','ppsu','pfa','fep','pctfe','etfe','pet','pa46','ppa','pa6_cast','ptfe_gf25','ptfe_bronze','peek_gf30','ptfe_carbon','pbi','pa66_gf30','pps_gf40','nylatron_gsm','peek_hpv','delrin_af','cpvc','noryl','ectfe','pes','pei_gf30'],
   'קרמיקה וקרביד':['wc_co','sic','alumina','si3n4','zro2','pcd','pcbn','b4c','macor','sapphire','aln','hbn','fusedsilica','borosilicate','cermet','edm3_graphite','zerodur','spinel','alon'],
-  'חומרים מורכבים':['cfrp-ud','cfrp-qi','gfrp-ud','gfrp-woven','aramid','ccarbon','honeycomb-al','honeycomb-nomex','mmc-alsic','basalt','cmc','kevlar_km2','g10fr4','phenolic','dyneema_hb','quartz_ce','rohacell_pmi'],
+  'חומרים מורכבים':['cfrp-ud','cfrp-qi','gfrp-ud','gfrp-woven','aramid','ccarbon','honeycomb-al','honeycomb-nomex','mmc-alsic','basalt','cmc','kevlar_km2','g10fr4','phenolic','dyneema_hb','quartz_ce','rohacell_pmi','silica_phenolic'],
 };
   let matActiveCat='הכל';
   catCats=catBar;

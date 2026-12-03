@@ -15,14 +15,14 @@
 <link rel="apple-touch-icon" href="/favicon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>METAL HUB — Engineering Portal: GD&amp;T, Materials, Calculators</title>
-<meta name="description" content="Mechanical engineering knowledge hub: 464 materials, interactive GD&amp;T, ISO tolerances, 53 calculators, a 1000-term glossary, FMEA and change management.">
+<meta name="description" content="Mechanical engineering knowledge hub: 465 materials, interactive GD&amp;T, ISO tolerances, 53 calculators, a 1000-term glossary, FMEA and change management.">
 <meta name="keywords" content="GD&T, ISO tolerances, engineering materials, machining calculator, engineering glossary, FMEA, fit tables, manufacturing engineer">
 <meta name="author" content="METAL HUB">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://metal.kushmar.com/en/">
 <meta property="og:title" content="METAL HUB — Mechanical Engineering Portal">
-<meta property="og:description" content="464 materials, interactive GD&T, 53 engineering calculators, 1000 terms and more — all in English, in one place.">
+<meta property="og:description" content="465 materials, interactive GD&T, 53 engineering calculators, 1000 terms and more — all in English, in one place.">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="METAL HUB">
 <meta property="og:image" content="https://metal.kushmar.com/og-image.png">
@@ -32,7 +32,7 @@
 <meta name="twitter:image" content="https://metal.kushmar.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="METAL HUB — Mechanical Engineering Portal">
-<meta name="twitter:description" content="464 materials, interactive GD&T, 53 engineering calculators, 1000 terms — all in English.">
+<meta name="twitter:description" content="465 materials, interactive GD&T, 53 engineering calculators, 1000 terms — all in English.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2730,6 +2730,10 @@ det:'<b>Material:</b> polyurethane poured into a mold and cured in it<br><b>Use:
 mach:'Diamond grinding and polishing',weld:'Not possible',
 equiv:{Structure:"polycrystalline cubic spinel",Producer:"Surmet"},stds:'producer specification',forms:'windows · domes · lenses · plates',makers:'Surmet',
 det:'<b>Material:</b> polycrystalline aluminum oxynitride, pressed and sintered from powder<br><b>Use:</b> transparent armor, missile domes, FLIR windows, scanner windows, semiconductor equipment parts.<br><b>Advantage:</b> transparent from UV to mid-IR (0.22–6 µm), very hard (Knoop 1850), and large windows can be made by powder processing — a lower-cost alternative to sapphire.<br><b>⚠️</b> Machined only by diamond grinding and polishing; not transparent in the thermal IR (8–14 µm).'},
+{id:'silica_phenolic',name:'Silica Phenolic (MX 2600, Ablative Composite)',group:'Ablative Composite for Rocket Nozzles',color:'#495057',props:{'σ_F':'≈62 MPa (flexural)',E:'14–21 GPa',ρ:'≈1.72 g/cm³',k:'0.59–0.71 W/m·K'},
+mach:'Carbide or diamond, high wear, dust extraction',weld:'Not possible',
+equiv:{Grade:"MX 2600",Resin:"MIL-R-9299 Type II"},stds:'MIL-R-9299 Type II (resin)',forms:'molding compound · laminate',makers:'Syensqo (MX 2600)',
+det:'<b>Composition:</b> silica fabric in phenolic resin; MX 2600 is about 59–63% fabric, about 8% silica powder and 29–33% resin<br><b>Use:</b> liners and throats of solid rocket motor nozzles, thermal protection layers.<br><b>Principle:</b> heat turns the resin into char and the outer layer erodes, carrying heat away.<br><b>⚠️</b> Strength drops about 2.5 times at 700 K; low-density versions erode much faster.'},
 
 ];
 
@@ -3670,7 +3674,7 @@ async function _loadTab(id) {
   const url = _lazyTabs[id];
   if (!url) return;
   try {
-    const r = await fetch(url + '?v=9');
+    const r = await fetch(url + '?v=10');
     if (!r.ok) throw new Error(r.status);
     const html = await r.text();
     // Regex-based extraction: get everything between outer div tags
@@ -6310,7 +6314,7 @@ function initMaterials(){
   'Additive Manufacturing':['am_ti64','am_316l','am_inconel718','am_maraging300','am_alsi10mg'],
   'Polymers':['peek','pom','pa6','ptfe','pc','abs','uhmwpe','pvdf','pei','psu','pmma','hdpe','pp','torlon','pps','vespel','tpu','lcp','pvc_ind','pa66','pa12','pbt','peek_cf30','pekk','ppsu','pfa','fep','pctfe','etfe','pet','pa46','ppa','pa6_cast','ptfe_gf25','ptfe_bronze','peek_gf30','ptfe_carbon','pbi','pa66_gf30','pps_gf40','nylatron_gsm','peek_hpv','delrin_af','cpvc','noryl','ectfe','pes','pei_gf30'],
   'Ceramics & Carbide':['wc_co','sic','alumina','si3n4','zro2','pcd','pcbn','b4c','macor','sapphire','aln','hbn','fusedsilica','borosilicate','cermet','edm3_graphite','zerodur','spinel','alon'],
-  'Composites':['cfrp-ud','cfrp-qi','gfrp-ud','gfrp-woven','aramid','ccarbon','honeycomb-al','honeycomb-nomex','mmc-alsic','basalt','cmc','kevlar_km2','g10fr4','phenolic','dyneema_hb','quartz_ce','rohacell_pmi'],
+  'Composites':['cfrp-ud','cfrp-qi','gfrp-ud','gfrp-woven','aramid','ccarbon','honeycomb-al','honeycomb-nomex','mmc-alsic','basalt','cmc','kevlar_km2','g10fr4','phenolic','dyneema_hb','quartz_ce','rohacell_pmi','silica_phenolic'],
 };
   let matActiveCat='All';
   catCats=catBar;
