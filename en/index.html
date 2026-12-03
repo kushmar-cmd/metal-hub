@@ -3670,7 +3670,7 @@ async function _loadTab(id) {
   const url = _lazyTabs[id];
   if (!url) return;
   try {
-    const r = await fetch(url + '?v=8');
+    const r = await fetch(url + '?v=9');
     if (!r.ok) throw new Error(r.status);
     const html = await r.text();
     // Regex-based extraction: get everything between outer div tags
@@ -4036,6 +4036,13 @@ function decodeBearingNum(num,targetId){
   el.innerHTML=out.join('<br>');
 }
 
+function showCorr(id,btn){
+  document.querySelectorAll('#sec-corrosion .corr-sec').forEach(function(s){s.classList.remove('active');});
+  document.querySelectorAll('#sec-corrosion .corr-tab').forEach(function(t){t.classList.remove('active');});
+  var el=document.getElementById('corr-'+id);
+  if(el)el.classList.add('active');
+  if(btn)btn.classList.add('active');
+}
 function showTab(id,btn,_silent){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   const bb=document.getElementById('back-home-btn');if(bb)bb.style.display=id==='home'?'none':'inline-block';
