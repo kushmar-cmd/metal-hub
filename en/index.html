@@ -15,14 +15,14 @@
 <link rel="apple-touch-icon" href="/favicon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>METAL HUB — Engineering Portal: GD&amp;T, Materials, Calculators</title>
-<meta name="description" content="Mechanical engineering knowledge hub: 499 materials, interactive GD&amp;T, ISO tolerances, 53 calculators, a 1000-term glossary, FMEA and change management.">
+<meta name="description" content="Mechanical engineering knowledge hub: 500 materials, interactive GD&amp;T, ISO tolerances, 53 calculators, a 1000-term glossary, FMEA and change management.">
 <meta name="keywords" content="GD&T, ISO tolerances, engineering materials, machining calculator, engineering glossary, FMEA, fit tables, manufacturing engineer">
 <meta name="author" content="METAL HUB">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://metal.kushmar.com/en/">
 <meta property="og:title" content="METAL HUB — Mechanical Engineering Portal">
-<meta property="og:description" content="499 materials, interactive GD&T, 53 engineering calculators, 1000 terms and more — all in English, in one place.">
+<meta property="og:description" content="500 materials, interactive GD&T, 53 engineering calculators, 1000 terms and more — all in English, in one place.">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="METAL HUB">
 <meta property="og:image" content="https://metal.kushmar.com/og-image.png">
@@ -32,7 +32,7 @@
 <meta name="twitter:image" content="https://metal.kushmar.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="METAL HUB — Mechanical Engineering Portal">
-<meta name="twitter:description" content="499 materials, interactive GD&T, 53 engineering calculators, 1000 terms — all in English.">
+<meta name="twitter:description" content="500 materials, interactive GD&T, 53 engineering calculators, 1000 terms — all in English.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2866,6 +2866,10 @@ det:'<b>Composition:</b> Cr 11.5–13.5%, Ni 1.3–2.5%, C up to 0.15%, Mn and S
 mach:'Not stated',weld:'Not stated',
 equiv:{ASTM:"F75 · F1537 · F799",ISO:"5832-4 · 5832-12"},stds:'ASTM F75 · F1537 · F799 · ISO 5832-4 · 5832-12 (composition)',forms:'powder 15–45 µm',makers:'EOS',
 det:'<b>Powder composition:</b> Co 60–65%, Cr 27–30%, Mo 5–7%, W up to 0.2%, Ni up to 0.1%, Fe up to 0.75%, Mn and Si up to 1.0%, C up to 0.14%.<br><b>Example (EOS M 290, 40 µm layer):</b> heat treated, tensile 1130–1140 MPa, yield 630–640 MPa and elongation 28–32%; as built, horizontal: 1350 MPa and 1060 MPa.<br><b>Heat treatment:</b> 1150 °C for 6 hours in argon, then immediate water quench.<br><b>⚠️</b> EOS states that the data are not a sufficient basis for part design and do not guarantee part properties.'},
+{id:'uns_s32950',name:'UNS S32950 (Duplex)',group:'Duplex Stainless Steel with 26–29% Chromium, Annealed',color:'#1f6feb',props:{Rm:'780 MPa (annealed)',Rp0:'550 MPa (annealed)',A:'17%',HB:'260',ρ:'7.7 g/cm³'},
+mach:'Not stated',weld:'Not stated',
+equiv:{UNS:"S32950",ASTM:"A240 · A182 · A473 · A479"},stds:'UNS S32950',forms:'wrought products',makers:'Not stated',
+det:'<b>Composition:</b> Cr 26–29%, Ni 3.5–5.2%, Mo 1.0–2.5%, N 0.15–0.35%, Mn up to 2.0%, Si up to 0.6%, C up to 0.030%.<br><b>Temperature:</b> mechanical service to 1100 °C, corrosion service to 460 °C.<br><b>⚠️</b> Applications, welding and machining are not stated in the source.'},
 
 ];
 
@@ -6429,7 +6433,7 @@ function initMaterials(){
   'Austenitic SS':['302','201','301','303','304','304h','309','310','316','316ti','317l','321','347','ss254smo','nitronic60','nitronic50','ss316lvm','cf8m','al6xn'],
   'Martensitic SS':['410','431','416','420','440a','440c','ss14418','ca6nm','aisi422','aisi403','aisi440b','aisi414'],
   'PH SS':['174ph','155ph','138ph','ph157mo','a286','ph177','custom465','custom455','custom450'],
-  'Duplex SS':['2205','2507','904l','duplex2304','zeron100','cd3mn','ldx2101','f255'],
+  'Duplex SS':['2205','2507','904l','duplex2304','zeron100','cd3mn','ldx2101','f255','uns_s32950'],
   'Ferritic SS':['aisi430','aisi409','aisi434','aisi439','aisi444','aisi446','aisi405','aisi441','aisi442','aisi445'],
   'Nickel Alloys':['monelk500','inconel625','inconel718','hast','monel','waspaloy','haynes282','hastelloyX','invar36','kovar','nitinol','elgiloy','stellite6','inconel600','rene41','hastb3','nickel200','incoloy800','incoloy825','hastelloyC22','inconelX750','haynes230','nimonic80a','incoloy909','inconel617','alloy20','alloy42','inconel601','inconel713c','monel_r405','inconel725','marm247'],
   'Titanium':['ti1','ti2','ti64','ti64eli','ti325','ti5553','ti15v3cr','ti6242','ti10_2_3','ticp4','tigr7','tigr12','ti67nb','ti6246','tibetac','ti811','ti662','tial4822','ti_gr6','ti17'],
