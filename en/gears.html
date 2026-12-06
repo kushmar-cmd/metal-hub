@@ -194,7 +194,8 @@ A complete engineering reference for gears: <b>gear geometry</b>, a gear pair (r
 </div>
 
 <div style="display:flex;flex-wrap:wrap;gap:6px;margin:14px 0">
-  <button class="gear-tab active" onclick="showGear('types',this)">⚙️ Gear Types</button>
+  <button class="gear-tab active" onclick="showGear('course',this)">🎬 Video Course</button>
+  <button class="gear-tab" onclick="showGear('types',this)">⚙️ Gear Types</button>
   <button class="gear-tab" onclick="showGear('geometry',this)">📐 Geometry</button>
   <button class="gear-tab" onclick="showGear('strength',this)">💪 Tooth Strength</button>
   <button class="gear-tab" onclick="showGear('materials',this)">🔩 Materials</button>
@@ -206,8 +207,198 @@ A complete engineering reference for gears: <b>gear geometry</b>, a gear pair (r
   <button class="gear-tab" onclick="showGear('calc_gear',this)">🧮 Calculators</button>
 </div>
 
+<div id="gear-course" class="gear-sec active">
+<style>
+#gear-course{--g0:#9fb3cc;--g1:#ff8a5c;--g2:#35c6f4;--g3:#ffd166;--g4:#7fd1b9;--g5:#c59bff;--g6:#ff6b8a}
+html.light-mode #gear-course,body.light-mode #gear-course{--g0:#5d708a;--g1:#c9541f;--g2:#0b7fb0;--g3:#a87708;--g4:#23866b;--g5:#7444c9;--g6:#c2304f}
+.cc-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--card),var(--surface));border:1px solid var(--border);border-radius:14px;padding:26px 24px 22px;margin-bottom:14px}
+.cc-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 15% 0%,color-mix(in srgb,var(--orange) 22%,transparent),transparent 60%),radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--g2) 16%,transparent),transparent 55%);pointer-events:none}
+.cc-hero>*{position:relative}
+.cc-kick{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.3px;color:var(--orange);border:1px solid var(--orange);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.cc-hero h2{font-size:30px;font-weight:900;color:var(--text);margin:0 0 10px;line-height:1.2}
+.cc-hero p{color:var(--muted);font-size:15.5px;line-height:1.7;max-width:720px;margin:0 0 16px}
+.cc-facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.cc-facts span{font-size:13px;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:5px 12px}
+.cc-facts b{color:var(--text);font-weight:900}
+.cc-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cc-btn{appearance:none;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:15px;padding:11px 22px;border-radius:999px;background:var(--orange);color:#120800;display:inline-flex;align-items:center;gap:9px;box-shadow:0 6px 18px color-mix(in srgb,var(--orange) 35%,transparent)}
+.cc-btn:hover{filter:brightness(1.08)}
+.cc-btn2{appearance:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;background:transparent;color:var(--text);border:1px solid var(--border)}
+.cc-btn2:hover{border-color:var(--orange)}
+.cc-tri{width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid currentColor}
+.cc-prog{font-size:13px;color:var(--muted)}
+.cc-prog b{color:var(--orange)}
+.cc-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.cc-nav button{appearance:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--c);background:var(--bg);border:1px solid var(--c);border-radius:999px;padding:5px 12px}
+.cc-nav button:hover{background:var(--c);color:var(--bg)}
+.cc-two{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
+.cc-two .card{margin-bottom:0}
+.cc-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:s}
+.cc-steps li{counter-increment:s;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px}
+.cc-steps li::before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--orange);color:var(--orange);font-weight:900;font-size:13px;margin-bottom:6px}
+.cc-steps b{display:block;font-size:13.5px;color:var(--text);margin-bottom:3px}
+.cc-steps span{font-size:12px;color:var(--muted);line-height:1.5}
+.cc-who{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cc-who li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--text);line-height:1.5}
+.cc-who li::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--orange);margin-top:7px}
+.cc-who small{display:block;color:var(--muted);font-size:12px}
+.cc-group{margin:6px 0 22px;scroll-margin-top:70px}
+.cc-gh{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;border-bottom:2px solid var(--c);padding-bottom:6px;margin-bottom:12px}
+.cc-gh h3{margin:0;font-size:18px;font-weight:900;color:var(--c)}
+.cc-gh span{font-size:12.5px;color:var(--muted)}
+.cc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cc-card{appearance:none;font-family:inherit;text-align:left;cursor:pointer;padding:0;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;color:var(--text);transition:transform .15s,border-color .15s,box-shadow .15s}
+.cc-card:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.cc-th{position:relative;aspect-ratio:768/312;background:#0d1420 center/cover no-repeat;border-bottom:3px solid var(--c)}
+.cc-th img{width:100%;height:100%;object-fit:cover;display:block}
+.cc-th .num{position:absolute;bottom:8px;left:8px;background:var(--c);color:#0b0f16;font-weight:900;font-size:13px;border-radius:7px;padding:2px 8px}
+.cc-th .dur{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-variant-numeric:tabular-nums;border-radius:6px;padding:2px 7px}
+.cc-th .pl{position:absolute;inset:0;margin:auto;width:50px;height:50px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid #fff;display:grid;place-items:center;color:#fff;opacity:0;transition:opacity .15s}
+.cc-th .pl .cc-tri{margin-left:4px;border-top-width:9px;border-bottom-width:9px;border-left-width:14px}
+.cc-card:hover .pl,.cc-card:focus-visible .pl{opacity:1}
+.cc-body{padding:10px 12px 12px}
+.cc-body h4{margin:0 0 4px;font-size:15px;font-weight:800;color:var(--text)}
+.cc-body p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.cc-card.seen .cc-body h4::after{content:"Watched";font-size:10.5px;font-weight:700;margin-inline-start:8px;padding:1px 7px;border-radius:999px;border:1px solid var(--c);color:var(--c);vertical-align:middle}
+#cc-dlg{border:1px solid var(--border);padding:0;background:var(--bg);color:var(--text);width:min(1100px,96vw);border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+#cc-dlg::backdrop{background:rgba(4,8,14,.82)}
+.cc-pt{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border)}
+.cc-pt .n{font-weight:900;color:var(--c);font-size:19px}.cc-pt h3{margin:0;flex:1;font-size:16px;font-weight:800}
+.cc-x{appearance:none;border:0;background:transparent;color:var(--muted);font-size:26px;cursor:pointer;width:40px;height:40px;border-radius:50%}
+.cc-x:hover{color:var(--text);background:var(--card)}
+#cc-v{display:block;width:100%;aspect-ratio:16/9;background:#000}
+#cc-v[hidden],#cc-err[hidden]{display:none}
+#cc-err{padding:20px 14px;color:var(--orange);font-size:14px}
+.cc-pb{display:flex;justify-content:space-between;gap:10px;padding:10px 14px}
+.cc-pb button{appearance:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:13px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 16px}
+.cc-pb button:disabled{opacity:.35;cursor:default}
+#gear-course :focus-visible,#cc-dlg :focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+@media (max-width:1000px){.cc-steps{grid-template-columns:1fr 1fr}.cc-two{grid-template-columns:1fr}}
+@media (max-width:620px){.cc-who{grid-template-columns:1fr}.cc-hero{padding:20px 16px}.cc-hero h2{font-size:23px}.cc-steps{grid-template-columns:1fr}.cc-grid{grid-template-columns:1fr}}
+</style>
+
+<div class="card" style="padding:0;overflow:hidden"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;font-size:13px;color:var(--muted)"><span>An 18-chapter video course, from what a gear does to what drives its cost</span><a href="gears-course.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;white-space:nowrap">Open in full window</a></div></div>
+<div class="cc-hero">
+  <span class="cc-kick">Video course · METAL HUB</span>
+  <h2>Gears</h2>
+  <p>An animated course on gears: what a gear does and the types of gears, the language of the tooth and profile shift, through failures, strength calculation and lubrication, materials, cutting methods, heat treatment and finishing, to accuracy grades, measurement, the drawing and what drives the cost. Each chapter explains what happens, what matters, what goes wrong and what drives the cost.</p>
+  <div class="cc-facts"><span><b>18</b> chapters</span><span><b>About 1.7 hours</b> of viewing</span><span><b>5</b> parts</span><span>English narration and subtitles</span></div>
+  <div class="cc-cta"><button class="cc-btn" type="button" data-cc="0"><span class="cc-tri" aria-hidden="true"></span>Start with the introduction</button><button class="cc-btn2" type="button" id="cc-resume" hidden></button><span class="cc-prog" id="cc-prog"></span></div>
+  <nav class="cc-nav" id="cc-nav" aria-label="Course groups"></nav>
+</div>
+
+<div class="cc-two">
+  <div class="card">
+    <div class="ctitle">Every chapter follows the same order</div>
+    <ol class="cc-steps">
+      <li><b>How it works</b><span>Motion and geometry, animated and in 3D.</span></li>
+      <li><b>The key numbers</b><span>Module, angles, tolerances and standards.</span></li>
+      <li><b>In the shop</b><span>Machines, tools and the sequence of operations.</span></li>
+      <li><b>What goes wrong</b><span>Failures, distortion and noise, and why.</span></li>
+      <li><b>What drives the cost</b><span>What really sets the price.</span></li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="ctitle">Who the course is for</div>
+    <ul class="cc-who">
+      <li><div>Production staff and machine operators<small>Understand what is cut, what is measured and why it matters</small></div></li>
+      <li><div>Engineers and designers<small>Choose a gear type, material and accuracy grade, and define it on the drawing</small></div></li>
+      <li><div>Quality, purchasing and cost estimating<small>Read a gear drawing, understand inspection and know what drives the cost</small></div></li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="ctitle">All chapters</div>
+  <div id="cc-list"></div>
+</div>
+
+<dialog id="cc-dlg" aria-labelledby="cc-title">
+  <div class="cc-pt"><span class="n" id="cc-n"></span><h3 id="cc-title"></h3><button class="cc-x" type="button" id="cc-x" aria-label="Close">×</button></div>
+  <video id="cc-v" controls playsinline preload="metadata"></video>
+  <div id="cc-err" hidden>Video not found. Make sure the video file was uploaded to the en/videos/gears folder on the site.</div>
+  <div class="cc-pb"><button type="button" id="cc-prev">Previous chapter</button><button type="button" id="cc-next">Next chapter</button></div>
+</dialog>
+
+<script>
+(function(){
+  /* video and thumbnail folders, relative to this page */
+  var VIDEO_DIR = "videos/gears/";
+  var THUMB_DIR = "videos/gears/thumbs/";
+  var GROUPS = [
+    {name:"Fundamentals", sub:"Types, the language of the tooth, profile shift and planetary systems", c:"--g0", ch:[0, 1, 2, 3, 4]},
+    {name:"Load and service life", sub:"Failures, strength calculation and lubrication", c:"--g1", ch:[5, 6, 7]},
+    {name:"Material and manufacturing", sub:"Materials, cutting methods, heat treatment and finishing", c:"--g2", ch:[8, 9, 10, 11, 12, 13]},
+    {name:"Accuracy", sub:"Accuracy grades, standards and measurement", c:"--g3", ch:[14, 15]},
+    {name:"Definition and cost", sub:"The drawing, cost drivers and summary", c:"--g6", ch:[16, 17]}
+  ];
+  var CH = [["What a Gear Does", "Why teeth and not friction, gear ratio and torque, and the course map.", "ch00.mp4", 374], ["Types of Gears", "Sorted by shaft arrangement: spur, helical, internal, bevel, worm and planetary.", "ch01.mp4", 391], ["The Language of the Tooth", "Pitch circle, module, pressure angle, the involute profile, center distance and backlash.", "ch02.mp4", 334], ["Profile Shift", "Undercut on small tooth counts, shifting the tool, balancing strength and adjusting center distance.", "ch03.mp4", 314], ["Planetary Systems", "Sun, planets, ring and carrier: ratios, load sharing and what drives the cost.", "ch04.mp4", 347], ["Gear Failures", "Root fracture, pitting, spalling, scuffing and wear, and what each failure calls for.", "ch05.mp4", 383], ["Tooth Strength", "Bending strength and contact pressure per ISO 6336 and AGMA, at the level of the principle.", "ch06.mp4", 375], ["Lubrication", "The oil film, viscosity, EP additives and lubrication methods: splash, forced and grease.", "ch07.mp4", 325], ["Materials and Raw Stock", "Hard flank and tough core: steels, bronze, cast iron, plastic and the raw stock.", "ch08.mp4", 344], ["Hobbing", "Generating cut: the tool, the motions, accuracy, limits and cost estimating.", "ch09.mp4", 333], ["Other Cutting Methods", "Shaping, power skiving, milling, broaching and wire cutting, and when to choose each.", "ch10.mp4", 320], ["Bevel and Worm Gears", "Cutting straight and spiral bevel gears, the worm and the worm wheel, and why they cost more.", "ch11.mp4", 337], ["Heat Treatment", "Quench and temper, carburizing, nitriding and induction: hardness, case depth and distortion.", "ch12.mp4", 321], ["Tooth Finishing", "Shaving before heat treatment, grinding after it, honing and superfinishing.", "ch13.mp4", 362], ["Accuracy Grades and Standards", "What the accuracy grade limits, how the standards define it, and how it sets method and price.", "ch14.mp4", 330], ["Measurement and Inspection", "Gear measuring machine, span and over pins measurement, master gear check and the inspection plan.", "ch15.mp4", 331], ["The Gear Drawing", "The conventions, body dimensions and datum, the gear data table, material and heat notes, and common mistakes.", "ch16.mp4", 350], ["What Drives Gear Cost", "Accuracy, heat treatment, size, quantity, tool and gear type, an estimator checklist, and a course summary.", "ch17.mp4", 349]];
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function bidi(s){return esc(s).replace(/([A-Za-z0-9][A-Za-z0-9+\-./ ]*[A-Za-z0-9%]|[A-Za-z0-9])/g,'<bdi>$1</bdi>');}
+  function mmss(s){s=Math.round(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+  function grp(n){for(var i=0;i<GROUPS.length;i++){if(GROUPS[i].ch.indexOf(n)>=0)return GROUPS[i];}return GROUPS[0];}
+  var KEY="mh-gear-course-en-seen", LAST="mh-gear-course-en-last";
+  var seen={}; try{seen=JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){seen={};}
+  function progress(){
+    var k=0; for(var i=0;i<CH.length;i++) if(seen[i]) k++;
+    document.getElementById("cc-prog").innerHTML = k ? 'Watched <b>'+k+'</b> of '+CH.length+' chapters' : '';
+    var r=document.getElementById("cc-resume"), last=-1;
+    try{ last=parseInt(localStorage.getItem(LAST),10); }catch(e){}
+    var nxt=-1; for(var j=0;j<CH.length;j++){ if(!seen[j]){nxt=j;break;} }
+    if(k && nxt>0){ r.hidden=false; r.setAttribute("data-cc",nxt); r.textContent="Continue with chapter "+nxt+": "+CH[nxt][0]; }
+    else r.hidden=true;
+  }
+  function paint(){var els=document.querySelectorAll("#gear-course [data-ccn]");for(var i=0;i<els.length;i++){els[i].classList.toggle("seen",!!seen[els[i].getAttribute("data-ccn")]);}progress();}
+  function mark(n){seen[n]=1;try{localStorage.setItem(KEY,JSON.stringify(seen));}catch(e){}paint();}
+
+  var nav="", list="";
+  GROUPS.forEach(function(g,gi){
+    var tot=0; g.ch.forEach(function(n){tot+=CH[n][3];});
+    nav+='<button type="button" style="--c:var('+g.c+')" data-ccg="'+gi+'">'+esc(g.name)+'</button>';
+    list+='<section class="cc-group" id="cc-g'+gi+'" style="--c:var('+g.c+')"><div class="cc-gh"><h3>'+esc(g.name)+'</h3><span>'+esc(g.sub)+' · '+(g.ch.length===1?'1 chapter':g.ch.length+' chapters')+' · '+Math.round(tot/60)+' min</span></div><div class="cc-grid">';
+    g.ch.forEach(function(n){
+      var nn=(n<10?"0":"")+n;
+      list+='<button class="cc-card" type="button" data-cc="'+n+'" data-ccn="'+n+'" aria-label="Watch chapter '+n+': '+esc(CH[n][0])+'">'+
+        '<div class="cc-th"><img src="'+THUMB_DIR+'ch'+nn+'.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="num">Chapter '+n+'</span><span class="dur">'+mmss(CH[n][3])+'</span><span class="pl"><span class="cc-tri"></span></span></div>'+
+        '<div class="cc-body"><h4>'+bidi(CH[n][0])+'</h4><p>'+bidi(CH[n][1])+'</p></div></button>';
+    });
+    list+='</div></section>';
+  });
+  document.getElementById("cc-nav").innerHTML=nav;
+  document.getElementById("cc-list").innerHTML=list;
+  paint();
+
+  var dlg=document.getElementById("cc-dlg"), v=document.getElementById("cc-v"), err=document.getElementById("cc-err"), cur=0;
+  function open(n){
+    cur=n; dlg.style.setProperty("--c","var("+grp(n).c+")");
+    document.getElementById("cc-n").textContent=n;
+    document.getElementById("cc-title").innerHTML=bidi(CH[n][0]);
+    err.hidden=true; v.hidden=false;
+    var nn=(n<10?"0":"")+n; v.poster=THUMB_DIR+"ch"+nn+".jpg";
+    v.src=VIDEO_DIR+encodeURIComponent(CH[n][2]);
+    document.getElementById("cc-prev").disabled=(n===0);
+    document.getElementById("cc-next").disabled=(n===CH.length-1);
+    try{localStorage.setItem(LAST,String(n));}catch(e){}
+    if(!dlg.open){ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); }
+    var p=v.play(); if(p&&p.catch) p.catch(function(){});
+  }
+  v.addEventListener("error",function(){if(v.getAttribute("src")){v.hidden=true;err.hidden=false;}});
+  v.addEventListener("timeupdate",function(){if(v.duration&&v.currentTime/v.duration>.9&&!seen[cur])mark(cur);});
+  v.addEventListener("ended",function(){mark(cur); if(cur<CH.length-1) open(cur+1);});
+  document.getElementById("gear-course").addEventListener("click",function(e){
+    var g=e.target.closest("[data-ccg]"); if(g){var t=document.getElementById("cc-g"+g.getAttribute("data-ccg")); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); return;}
+    var b=e.target.closest("[data-cc]"); if(b) open(+b.getAttribute("data-cc"));
+  });
+  document.getElementById("cc-x").onclick=function(){dlg.close();};
+  document.getElementById("cc-prev").onclick=function(){if(cur>0)open(cur-1);};
+  document.getElementById("cc-next").onclick=function(){if(cur<CH.length-1)open(cur+1);};
+  dlg.addEventListener("close",function(){v.pause();v.removeAttribute("src");v.removeAttribute("poster");v.load();});
+  dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close();});
+})();
+</script>
+</div>
 <!-- ===== TYPES ===== -->
-<div id="gear-types" class="gear-sec active">
+<div id="gear-types" class="gear-sec">
 <div class="card"><div class="ctitle">⚙️ Gear Types</div>
 <div class="machine-grid">
 
@@ -1005,5 +1196,6 @@ function toggleTheme(){
 <script src="/menu.js?v=3" defer></script>
 <script src="/a11y.js?v=2" defer></script>
 <script src="/a11y-fix.js?v=1" defer></script>
+<script src="/course-transcript.js?v=1" data-tr="/en/transcripts/gears.js?v=1" data-page="/en/transcripts/gears.html" defer></script>
 </body>
 </html>
