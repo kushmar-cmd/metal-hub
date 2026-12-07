@@ -1,0 +1,12 @@
+name: diag cache
+on: push
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in / /index.html /heat.html /en/ /menu.js?v=5 /menu.js?v=3 /menu.js; do
+            echo "===== $u"; curl -s -D h.txt -o b.txt -A "Mozilla/5.0" "https://metal.kushmar.com$u"
+            grep -i -E "^(HTTP|cache|x-|age|last-mod|platform|server|cf-)" h.txt
+            echo "menu ref: $(grep -o 'menu\.js?v=[0-9]*' b.txt | sort -u | tr '\n' ' ')  gears-course count: $(grep -c gears-course b.txt)"
+          done
