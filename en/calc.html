@@ -10,14 +10,14 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Engineering Calculators — 58 Live Tools | METAL HUB</title>
-<meta name="description" content="58 live engineering calculators: machining, tolerances and GD&amp;T, mechanics, gears, bearings, springs, hydraulics, pricing and units.">
+<title>Engineering Calculators — 65 Live Tools | METAL HUB</title>
+<meta name="description" content="65 live engineering calculators: machining, tolerances and GD&amp;T, mechanics, gears, bearings, springs, hydraulics, pricing and units.">
 <meta name="keywords" content="engineering calculator, GD&T calculator, gear ratio calculator, bearing life calculator, Cpk calculator, machining RPM calculator, unit converter engineering, spring rate calculator">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://metal.kushmar.com/en/calc.html">
-<meta property="og:title" content="Engineering Calculators — 58 Live Tools | METAL HUB">
-<meta property="og:description" content="58 live engineering calculators: machining, GD&T, mechanics, gears, bearings, springs, quality, pricing, fluids, and units.">
+<meta property="og:title" content="Engineering Calculators — 65 Live Tools | METAL HUB">
+<meta property="og:description" content="65 live engineering calculators: machining, GD&T, mechanics, gears, bearings, springs, quality, pricing, fluids, and units.">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="he_IL">
 <meta property="og:site_name" content="METAL HUB">
@@ -31,8 +31,8 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Engineering Calculators — 58 Live Tools",
-  "description": "58 live engineering calculators: machining, tolerances/GD&T, mechanics, gears, bearings, springs, quality/SPC, pricing, fluids, bonding, inserts, and units",
+  "headline": "Engineering Calculators — 65 Live Tools",
+  "description": "65 live engineering calculators: machining, tolerances/GD&T, mechanics, gears, bearings, springs, quality/SPC, pricing, fluids, bonding, inserts, and units",
   "about": ["Engineering Calculators", "GD&T Calculator", "Gear Calculator", "Bearing Life Calculator", "Cpk Calculator", "Machining Calculator"],
   "url": "https://metal.kushmar.com/en/calc.html",
   "inLanguage": "en",
@@ -167,7 +167,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="card">
 <h1 style="font-size:28px;font-weight:800;color:var(--text);margin-bottom:10px">Engineering Calculators</h1>
 <p style="font-size:13px;line-height:1.9;color:var(--muted)">
-58 live engineering calculators in one place: <b>machining</b>, tolerances and GD&amp;T, mechanics, gears, bearings, springs, quality/SPC, pricing, fluids, bonding, and inserts — with <b>linked workflows</b> that pass values between calculators.
+65 live engineering calculators in one place: <b>machining</b>, tolerances and GD&amp;T, mechanics, gears, bearings, springs, quality/SPC, pricing, fluids, bonding, and inserts — with <b>linked workflows</b> that pass values between calculators.
 </p>
 </div>
 
@@ -376,6 +376,22 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 <div class="res" id="tl-result">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=Taylor%20tool%20life%20equation%20machining%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<div class="machine-card">
+<div class="mc-title" style="color:var(--yellow,#fde047)">10 · Chip Thinning in Milling</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:6px">Feed per tooth corrected for small radial engagement, table feed and removal rate</div>
+<div class="cg">
+  <div><label>Tool diameter D (mm)</label><input id="ct-d" type="number" value="16" oninput="mhCalcChip()"></div>
+  <div><label>Number of teeth z</label><input id="ct-z" type="number" value="4" oninput="mhCalcChip()"></div>
+  <div><label>Radial engagement ae (mm)</label><input id="ct-ae" type="number" value="2" step="0.5" oninput="mhCalcChip()"></div>
+  <div><label>Depth ap (mm)</label><input id="ct-ap" type="number" value="10" oninput="mhCalcChip()"></div>
+  <div><label>Cutting speed Vc (m/min)</label><input id="ct-vc" type="number" value="150" step="5" oninput="mhCalcChip()"></div>
+  <div><label>Catalog feed per tooth (mm)</label><input id="ct-hex" type="number" value="0.08" step="0.01" oninput="mhCalcChip()"></div>
+  <div><label>Lead angle κr</label><select id="ct-k" style="max-width:100%" onchange="mhCalcChip()"><option value="90" selected>90°</option><option value="75">75°</option><option value="60">60°</option><option value="45">45°</option></select></div>
+</div>
+<div class="res" id="ct-res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=radial%20chip%20thinning%20milling%20feed%20compensation" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
 </div></div>
@@ -650,6 +666,74 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 <div class="res" id="hc-res">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=hardness%20conversion%20HRC%20HV%20HB%20tensile%20strength" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<div class="machine-card">
+<div class="mc-title" style="color:var(--yellow,#fde047)">14 · Carbon Equivalent and Preheat</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:6px">CE, CET and preheat temperature per EN 1011-2</div>
+<div class="cg">
+  <div><label>C (%)</label><input id="ph-c" type="number" value="0.18" step="0.01" oninput="mhCalcPreheat()"></div>
+  <div><label>Mn (%)</label><input id="ph-mn" type="number" value="1.40" step="0.01" oninput="mhCalcPreheat()"></div>
+  <div><label>Cr (%)</label><input id="ph-cr" type="number" value="0.10" step="0.01" oninput="mhCalcPreheat()"></div>
+  <div><label>Mo (%)</label><input id="ph-mo" type="number" value="0.03" step="0.01" oninput="mhCalcPreheat()"></div>
+  <div><label>Ni (%)</label><input id="ph-ni" type="number" value="0.10" step="0.01" oninput="mhCalcPreheat()"></div>
+  <div><label>Cu (%)</label><input id="ph-cu" type="number" value="0.10" step="0.01" oninput="mhCalcPreheat()"></div>
+  <div><label>V (%)</label><input id="ph-v" type="number" value="0.01" step="0.01" oninput="mhCalcPreheat()"></div>
+  <div><label>Thickness (mm)</label><input id="ph-d" type="number" value="25" oninput="mhCalcPreheat()"></div>
+  <div><label>Weld hydrogen HD (ml/100g)</label><select id="ph-hd" style="max-width:100%" onchange="mhCalcPreheat()"><option value="3">3 · TIG, MIG/MAG</option><option value="5" selected>5 · H5</option><option value="10">10 · H10</option><option value="15">15 · H15</option><option value="20">20 · H20</option></select></div>
+  <div><label>Heat input Q (kJ/mm)</label><input id="ph-q" type="number" value="1.5" step="0.1" oninput="mhCalcPreheat()"></div>
+</div>
+<div class="res" id="ph-res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=preheat%20temperature%20calculation%20carbon%20equivalent%20CET%20EN%201011-2" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<div class="machine-card">
+<div class="mc-title" style="color:var(--yellow,#fde047)">15 · Parallel Key: Pressure and Shear</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:6px">Key size from shaft diameter (DIN 6885), pressure check and maximum torque</div>
+<div class="cg">
+  <div><label>Shaft diameter d (mm)</label><input id="ky-d" type="number" value="40" oninput="mhCalcKey()"></div>
+  <div><label>Torque T (N·m)</label><input id="ky-t" type="number" value="300" step="10" oninput="mhCalcKey()"></div>
+  <div><label>Key length L (mm)</label><input id="ky-l" type="number" value="50" oninput="mhCalcKey()"></div>
+  <div><label>End form</label><select id="ky-form" style="max-width:100%" onchange="mhCalcKey()"><option value="A" selected>A: round at both ends</option><option value="B">B: square</option></select></div>
+  <div><label>Allowable hub pressure (MPa)</label><input id="ky-pa" type="number" value="100" step="5" oninput="mhCalcKey()"></div>
+</div>
+<div class="res" id="ky-res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=parallel%20key%20calculation%20surface%20pressure%20shear%20DIN%206885" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<div class="machine-card">
+<div class="mc-title" style="color:var(--yellow,#fde047)">16 · Sheet Metal Bending</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:6px">Bend allowance, deduction, flat length and press brake force</div>
+<div class="cg">
+  <div><label>Thickness t (mm)</label><input id="bn-t" type="number" value="2" step="0.5" oninput="mhCalcBend()"></div>
+  <div><label>Inside radius R (mm)</label><input id="bn-r" type="number" value="3" step="0.5" oninput="mhCalcBend()"></div>
+  <div><label>Bend angle (°)</label><input id="bn-a" type="number" value="90" step="5" oninput="mhCalcBend()"></div>
+  <div><label>K factor (empty: auto)</label><input id="bn-k" type="number" value="" step="0.01" oninput="mhCalcBend()"></div>
+  <div><label>Flange 1 outside (mm)</label><input id="bn-l1" type="number" value="50" oninput="mhCalcBend()"></div>
+  <div><label>Flange 2 outside (mm)</label><input id="bn-l2" type="number" value="30" oninput="mhCalcBend()"></div>
+  <div><label>Tensile strength Rm (MPa)</label><input id="bn-rm" type="number" value="450" step="10" oninput="mhCalcBend()"></div>
+  <div><label>Die opening V (mm, empty: 8t)</label><input id="bn-v" type="number" value="" oninput="mhCalcBend()"></div>
+  <div><label>Bend length (mm)</label><input id="bn-lb" type="number" value="1000" step="50" oninput="mhCalcBend()"></div>
+</div>
+<div class="res" id="bn-res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=sheet%20metal%20bend%20allowance%20K%20factor%20press%20brake%20tonnage" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<div class="machine-card">
+<div class="mc-title" style="color:var(--yellow,#fde047)">17 · Punching Force</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:6px">Force to punch a hole or shape in sheet</div>
+<div class="cg">
+  <div><label>Shape</label><select id="pu-shape" style="max-width:100%" onchange="mhPunchShape()"><option value="c" selected>Round</option><option value="r">Rectangle</option><option value="p">Known perimeter</option></select></div>
+  <div id="pu-gd"><label>Diameter (mm)</label><input id="pu-d" type="number" value="10" oninput="mhCalcPunch()"></div>
+  <div id="pu-ga" style="display:none"><label>Side a (mm)</label><input id="pu-a" type="number" value="20" oninput="mhCalcPunch()"></div>
+  <div id="pu-gb" style="display:none"><label>Side b (mm)</label><input id="pu-b" type="number" value="10" oninput="mhCalcPunch()"></div>
+  <div id="pu-gp" style="display:none"><label>Perimeter (mm)</label><input id="pu-p" type="number" value="100" oninput="mhCalcPunch()"></div>
+  <div><label>Thickness (mm)</label><input id="pu-t" type="number" value="2" step="0.5" oninput="mhCalcPunch()"></div>
+  <div><label>Tensile strength Rm (MPa)</label><input id="pu-rm" type="number" value="450" step="10" oninput="mhCalcPunch()"></div>
+  <div><label>Shear to tensile ratio</label><input id="pu-k" type="number" value="0.8" step="0.05" oninput="mhCalcPunch()"></div>
+</div>
+<div class="res" id="pu-res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=punching%20force%20calculation%20sheet%20metal%20shear%20strength" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
 </div></div>
@@ -1209,6 +1293,20 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=Faraday%20law%20electroplating%20thickness%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
+<div class="machine-card">
+<div class="mc-title" style="color:var(--yellow,#fde047)">Pipe Wall and Pressure (Barlow)</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:6px">Allowable working pressure and required wall thickness</div>
+<div class="cg">
+  <div><label>Outside diameter D (mm)</label><input id="bp-d" type="number" value="60.3" step="0.1" oninput="mhCalcPipe()"></div>
+  <div><label>Wall thickness t (mm)</label><input id="bp-t" type="number" value="3.91" step="0.01" oninput="mhCalcPipe()"></div>
+  <div><label>Yield strength Re (MPa)</label><input id="bp-re" type="number" value="240" step="10" oninput="mhCalcPipe()"></div>
+  <div><label>Safety factor</label><input id="bp-sf" type="number" value="3" step="0.5" oninput="mhCalcPipe()"></div>
+  <div><label>Pressure for thickness (bar, optional)</label><input id="bp-p" type="number" value="" oninput="mhCalcPipe()"></div>
+</div>
+<div class="res" id="bp-res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Barlow%20formula%20pipe%20wall%20thickness%20pressure" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
 </div></div>
 
 <!-- ====================== ADHESIVES ====================== -->
@@ -1304,6 +1402,18 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 <div class="res" id="ins-res2">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=rivet%20nut%20hole%20size%20installation%20guide" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<div class="machine-card">
+<div class="mc-title" style="color:var(--yellow,#fde047)">Galvanic Corrosion: Metal Compatibility</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:6px">Can two metals be joined, and which one will corrode</div>
+<div class="cg">
+  <div><label>Metal 1</label><select id="ga-a" style="max-width:100%" onchange="mhCalcGalv()"><option value="0.00">Gold</option><option value="0.15">Silver, Monel</option><option value="0.30">Nickel, titanium</option><option value="0.35">Copper, bronze</option><option value="0.40">Brass and bronze</option><option value="0.45">High brass</option><option value="0.50" selected>300 stainless (18% Cr)</option><option value="0.60">Chrome or tin, 400 stainless</option><option value="0.65">Tin, tin lead solder</option><option value="0.70">Lead</option><option value="0.75">Aluminum 2000 series</option><option value="0.85">Steel, cast iron</option><option value="0.90">Wrought aluminum (not 2000)</option><option value="0.95">Cast aluminum, cadmium</option><option value="1.20">Hot dip galvanized</option><option value="1.25">Zinc, zinc plating</option><option value="1.75">Magnesium</option></select></div>
+  <div><label>Metal 2</label><select id="ga-b" style="max-width:100%" onchange="mhCalcGalv()"><option value="0.00">Gold</option><option value="0.15">Silver, Monel</option><option value="0.30">Nickel, titanium</option><option value="0.35">Copper, bronze</option><option value="0.40">Brass and bronze</option><option value="0.45">High brass</option><option value="0.50">300 stainless (18% Cr)</option><option value="0.60">Chrome or tin, 400 stainless</option><option value="0.65">Tin, tin lead solder</option><option value="0.70">Lead</option><option value="0.75">Aluminum 2000 series</option><option value="0.85">Steel, cast iron</option><option value="0.90" selected>Wrought aluminum (not 2000)</option><option value="0.95">Cast aluminum, cadmium</option><option value="1.20">Hot dip galvanized</option><option value="1.25">Zinc, zinc plating</option><option value="1.75">Magnesium</option></select></div>
+  <div><label>Environment</label><select id="ga-env" style="max-width:100%" onchange="mhCalcGalv()"><option value="0.15">Harsh: outdoor, humidity, salt</option><option value="0.25" selected>Normal: warehouse, no climate control</option><option value="0.50">Controlled: air conditioning and humidity control</option></select></div>
+</div>
+<div class="res" id="ga-res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=galvanic%20corrosion%20anodic%20index%20dissimilar%20metals" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
 </div></div>
@@ -2416,6 +2526,127 @@ window.mhCalcStock=function(){
    '<br><b>'+T.util+':</b> '+f(fW/(sW+kerfW)*100,0)+'% · <b>'+T.cost+':</b> <span style="'+G+'">'+f((sW+kerfW)*pr,2)+' ₪</span>';
 };
 function init(){['mhCalcSpan','mhCalcPins','mhCalcHard','mhCalcRate','mhStockShape'].forEach(function(n){try{window[n]();}catch(e){}});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script>
+/* ===== METAL HUB: calculators round 2 (chip thinning, preheat, key, sheet bend, punching, galvanic, pipe wall) ===== */
+(function(){
+var LANG=(document.documentElement.lang||'he').slice(0,2)==='en'?'en':'he';
+var T={he:{
+ noConv:'לא הצלחתי לחשב: בדוק את הנתונים',mm:'מ"מ',
+ phi:'זווית אחיזה',fac:'מקדם הצטמצמות',fzc:'הזנה לשן מתוקנת fz',hex:'עובי שבב בפועל',n:'סיבובים',vf:'הזנת שולחן vf',mrr:'קצב הסרת חומר Q',noThin:'כניסה של חצי קוטר ומעלה: אין הצטמצמות רדיאלית',
+ thinHint:'כשהכניסה הרדיאלית קטנה, השבב דק יותר מההזנה לשן. מגדילים את fz כדי לשמור על עובי השבב שהקטלוג ממליץ עליו.',big:'ההזנה המתוקנת גבוהה מאוד: בדוק את חוזק הכלי ואת המכונה',
+ ce:'פחמן שקול CE (IIW)',cet:'פחמן שקול CET',tp:'חימום מקדים מינימלי',noPre:'לפי הנוסחה לא נדרש חימום מקדים',out:'מחוץ לתחום התקף של הנוסחה',
+ valid:'תחום תקף: CET 0.2 עד 0.5, עובי 10 עד 90 מ"מ, מימן 1 עד 20, Q בין 0.5 ל 4.0',preHint:'לפי <span style="white-space:nowrap" dir="ltr">EN 1011-2</span> שיטה B (נספח C). לא לפלדות עם בור. Q הוא קלט החום בפועל, כמו בכרטיס 12. H5: אלקטרודה בסיסית אפויה או תת אבקתי.',
+ key:'שגם לפי DIN 6885',leff:'אורך נושא',p:'לחץ שטח ברכזת',tau:'מאמץ גזירה בשגם',tmax:'מומנט מרבי לפי לחץ השטח',ok:'תקין',bad:'חורג: הארך את השגם, הוסף שגם שני (בערך 1.5 מהמומנט) או הגדל את הקוטר',
+ keyHint:'בשגם סטנדרטי לחץ השטח קובע כמעט תמיד, לא הגזירה. גובה המגע ברכזת h פחות t1.',noKey:'קוטר מחוץ לטבלה (6 עד 150 מ"מ)',
+ K:'מקדם K',ba:'הקצבת כיפוף BA',ossb:'נסיגה חיצונית OSSB',bd:'ניכוי כיפוף BD',flat:'אורך פריסה',F:'כוח כיפוף',ri:'רדיוס פנימי טבעי בכיפוף אוויר',
+ bendHint:'כיפוף אוויר עם מטריצת V. מידות השפות נמדדות מבחוץ עד נקודת החיתוך הדמיונית.',autoK:'אוטומטי לפי R/t',riWarn:'הרדיוס שהזנת קטן מהרדיוס הטבעי: בכיפוף אוויר הוא ייצא בערך',ton:'טון',vAuto:'(אוטומטי: 8 עובי)',
+ per:'היקף החיתוך',shear:'חוזק גזירה',pF:'כוח ניקוב',strip:'כוח שחרור משוער (10%)',holeWarn:'קוטר החור קטן מעובי הפח: סכנת שבירת המנקב',punchHint:'הערכה לחיתוך ישר, בלי שיפוע במנקב. חוזק גזירה בערך 0.8 מחוזק המתיחה.',
+ diff:'הפרש פוטנציאל',lim:'מותר בסביבה הזו',anode:'המתכת שתיפגע (אנודה)',same:'אותה קבוצה: אין סיכון גלווני',gOk:'זוג תואם',gBad:'זוג לא תואם: נדרש בידוד, ציפוי או אטימה',
+ galvHint:'לפי טבלת Anodic Index בתקן <span style="white-space:nowrap" dir="ltr">MIL-STD-889</span>. הימנע מאנודה קטנה מול קתודה גדולה, למשל בורג פלדה בלוח נירוסטה. אם מצפים, מצפים את הקתודה.',
+ pAllow:'לחץ עבודה מותר',pY:'לחץ כניעה',tReq:'עובי דופן נדרש',dt:'יחס D/t',thick:'דופן עבה (D/t קטן מ 10): Barlow לא מדויק, השתמש ב Lamé',bar:'בר',
+ pipeHint:'נוסחת Barlow לצינור ישר בדופן דקה. לא כולל תוספת קורוזיה, יעילות ריתוך או מחברים.'},
+en:{
+ noConv:'Could not calculate: check the inputs',mm:'mm',
+ phi:'Engagement angle',fac:'Thinning factor',fzc:'Compensated feed per tooth fz',hex:'Actual chip thickness',n:'Spindle speed',vf:'Table feed vf',mrr:'Metal removal rate Q',noThin:'Radial engagement of half the diameter or more: no radial thinning',
+ thinHint:'With a small radial engagement the chip is thinner than the feed per tooth. Raise fz to keep the chip thickness the catalog recommends.',big:'The compensated feed is very high: check tool strength and machine',
+ ce:'Carbon equivalent CE (IIW)',cet:'Carbon equivalent CET',tp:'Minimum preheat',noPre:'No preheat required by the formula',out:'outside the valid range of the formula',
+ valid:'Valid range: CET 0.2 to 0.5, thickness 10 to 90 mm, hydrogen 1 to 20, Q 0.5 to 4.0',preHint:'Per <span style="white-space:nowrap" dir="ltr">EN 1011-2</span> method B (Annex C). Not for boron steels. Q is the actual heat input, as in card 12. H5: baked basic electrode or SAW.',
+ key:'Key per DIN 6885',leff:'Bearing length',p:'Surface pressure on hub',tau:'Key shear stress',tmax:'Maximum torque by surface pressure',ok:'OK',bad:'Exceeded: lengthen the key, add a second key (about 1.5 times the torque) or enlarge the shaft',
+ keyHint:'With standard keys the surface pressure almost always governs, not shear. Hub contact height is h minus t1.',noKey:'Diameter outside the table (6 to 150 mm)',
+ K:'K factor',ba:'Bend allowance BA',ossb:'Outside setback OSSB',bd:'Bend deduction BD',flat:'Flat length',F:'Bending force',ri:'Natural inside radius in air bending',
+ bendHint:'Air bending in a V die. Flange lengths are measured outside, to the virtual sharp.',autoK:'auto from R/t',riWarn:'The radius you entered is below the natural radius: in air bending it will come out at about',ton:'t',vAuto:'(auto: 8 × thickness)',
+ per:'Cut perimeter',shear:'Shear strength',pF:'Punching force',strip:'Estimated stripping force (10%)',holeWarn:'Hole diameter is smaller than the sheet thickness: risk of punch breakage',punchHint:'Estimate for a flat cut, no shear on the punch. Shear strength is about 0.8 of tensile strength.',
+ diff:'Potential difference',lim:'Allowed in this environment',anode:'Metal that will corrode (anode)',same:'Same group: no galvanic risk',gOk:'Compatible pair',gBad:'Incompatible pair: insulate, coat or seal',
+ galvHint:'Per the Anodic Index table in <span style="white-space:nowrap" dir="ltr">MIL-STD-889</span>. Avoid a small anode against a large cathode, such as a steel screw in a stainless plate. If you coat, coat the cathode.',
+ pAllow:'Allowable working pressure',pY:'Yield pressure',tReq:'Required wall thickness',dt:'D/t ratio',thick:'Thick wall (D/t below 10): Barlow is not accurate, use Lamé',bar:'bar',
+ pipeHint:'Barlow formula for a straight thin-walled pipe. Excludes corrosion allowance, weld efficiency and fittings.'}}[LANG];
+function v(id){var e=document.getElementById(id);return e?parseFloat(e.value):NaN;}
+function sv(id){var e=document.getElementById(id);return e?e.value:'';}
+function f(x,n){return isFinite(x)?x.toFixed(n):'—';}
+function o(id){return document.getElementById(id);}
+var G='color:var(--green);font-weight:800',R='color:var(--red,#f87171);font-weight:700',M='font-size:11px;color:var(--muted)';
+function okS(b,txt){return '<span style="'+(b?'color:var(--green);font-weight:700':R)+'">'+txt+'</span>';}
+/* machining 10 · chip thinning */
+window.mhCalcChip=function(){
+  var D=v('ct-d'),z=Math.round(v('ct-z')),ae=v('ct-ae'),ap=v('ct-ap'),vc=v('ct-vc'),h=v('ct-hex'),k=v('ct-k')*Math.PI/180,out=o('ct-res');
+  if(!(D>0&&z>=1&&ae>0&&ae<=D&&ap>0&&vc>0&&h>0&&k>0)){out.innerHTML=T.noConv;return;}
+  var phi=Math.acos(1-2*ae/D), rf=(ae<D/2)?2*Math.sqrt(ae/D*(1-ae/D)):1, fac=rf*Math.sin(k), fz=h/fac;
+  var n=1000*vc/(Math.PI*D), vf=fz*z*n, q=ap*ae*vf/1000;
+  out.innerHTML='<b>'+T.fzc+':</b> <span style="'+G+'">'+f(fz,3)+' '+T.mm+'</span><br><b>'+T.fac+':</b> '+f(fac,3)+(ae>=D/2?' · '+T.noThin:'')+
+   '<br><b>'+T.phi+':</b> '+f(phi*180/Math.PI,1)+'°<br><b>'+T.n+':</b> '+f(n,0)+' RPM · <b>'+T.vf+':</b> '+f(vf,0)+' mm/min<br><b>'+T.mrr+':</b> '+f(q,1)+' cm³/min'+
+   (fz>3*h?'<br>'+okS(false,T.big):'')+'<br><span style="'+M+'">'+T.thinHint+'</span>';
+};
+/* mechanics 14 · CE / CET / preheat EN 1011-2 method B */
+window.mhCalcPreheat=function(){
+  var C=v('ph-c'),Mn=v('ph-mn'),Cr=v('ph-cr')||0,Mo=v('ph-mo')||0,Ni=v('ph-ni')||0,Cu=v('ph-cu')||0,V=v('ph-v')||0,d=v('ph-d'),HD=v('ph-hd'),Q=v('ph-q'),out=o('ph-res');
+  if(!(C>=0&&Mn>=0&&d>0&&HD>0&&Q>0)){out.innerHTML=T.noConv;return;}
+  var ce=C+Mn/6+(Cr+Mo+V)/5+(Ni+Cu)/15, cet=C+(Mn+Mo)/10+(Cr+Cu)/20+Ni/40;
+  var tp=697*cet+160*Math.tanh(d/35)+62*Math.pow(HD,0.35)+(53*cet-32)*Q-330;
+  var inR=cet>=0.2&&cet<=0.5&&d>=10&&d<=90&&HD>=1&&HD<=20&&Q>=0.5&&Q<=4;
+  out.innerHTML='<b>'+T.tp+':</b> '+(tp>0?'<span style="'+G+'">'+f(Math.ceil(tp/5)*5,0)+' °C</span>':'<span style="'+G+'">'+T.noPre+'</span>')+
+   '<br><b>'+T.cet+':</b> '+f(cet,3)+' · <b>'+T.ce+':</b> '+f(ce,3)+
+   (inR?'':'<br>'+okS(false,T.out)+'<br><span style="'+M+'">'+T.valid+'</span>')+'<br><span style="'+M+'">'+T.preHint+'</span>';
+};
+/* mechanics 15 · parallel key DIN 6885-1 */
+var KT=[[6,8,2,2,1.2],[8,10,3,3,1.8],[10,12,4,4,2.5],[12,17,5,5,3],[17,22,6,6,3.5],[22,30,8,7,4],[30,38,10,8,5],[38,44,12,8,5],[44,50,14,9,5.5],[50,58,16,10,6],[58,65,18,11,7],[65,75,20,12,7.5],[75,85,22,14,9],[85,95,25,14,9],[95,110,28,16,10],[110,130,32,18,11],[130,150,36,20,12]];
+window.mhCalcKey=function(){
+  var d=v('ky-d'),Tq=v('ky-t'),L=v('ky-l'),form=sv('ky-form'),pa=v('ky-pa'),out=o('ky-res');
+  if(!(d>0&&Tq>0&&L>0&&pa>0)){out.innerHTML=T.noConv;return;}
+  var r=null;for(var i=0;i<KT.length;i++){if(d>KT[i][0]&&d<=KT[i][1]){r=KT[i];break;}}
+  if(!r&&d===6)r=KT[0];
+  if(!r){out.innerHTML=okS(false,T.noKey);return;}
+  var b=r[2],h=r[3],t1=r[4],le=form==='A'?L-b:L;
+  if(!(le>0)){out.innerHTML=T.noConv;return;}
+  var Tn=Tq*1000, p=2*Tn/(d*(h-t1)*le), tau=2*Tn/(d*b*le), tm=pa*d*(h-t1)*le/2/1000;
+  out.innerHTML='<b>'+T.key+':</b> '+b+' × '+h+' · t1 = '+t1+' '+T.mm+'<br><b>'+T.leff+':</b> '+f(le,1)+' '+T.mm+
+   '<br><b>'+T.p+':</b> <span style="'+G+'">'+f(p,0)+' MPa</span> · '+okS(p<=pa,p<=pa?T.ok:T.bad)+
+   '<br><b>'+T.tau+':</b> '+f(tau,0)+' MPa<br><b>'+T.tmax+':</b> '+f(tm,0)+' N·m<br><span style="'+M+'">'+T.keyHint+'</span>';
+};
+/* mechanics 16 · sheet metal bend */
+window.mhCalcBend=function(){
+  var t=v('bn-t'),Ri=v('bn-r'),A=v('bn-a'),kIn=v('bn-k'),L1=v('bn-l1'),L2=v('bn-l2'),Rm=v('bn-rm'),Vin=v('bn-v'),Lb=v('bn-lb'),out=o('bn-res');
+  if(!(t>0&&Ri>=0&&A>0&&A<180&&Rm>0&&Lb>0)){out.innerHTML=T.noConv;return;}
+  var rt=Ri/t, K=(kIn>0&&kIn<=0.5)?kIn:(rt>=5?0.5:Math.max(0.2,(0.65+0.5*Math.log10(Math.max(rt,0.1)))/2));
+  var a=A*Math.PI/180, BA=a*(Ri+K*t), OS=Math.tan(a/2)*(Ri+t), BD=2*OS-BA;
+  var V=(Vin>0)?Vin:8*t, F=1.42*Rm*t*t*Lb/(1000*V), rn=5*V/32;
+  var s='<b>'+T.K+':</b> '+f(K,3)+(kIn>0?'':' ('+T.autoK+')')+'<br><b>'+T.ba+':</b> '+f(BA,2)+' '+T.mm+' · <b>'+T.ossb+':</b> '+f(OS,2)+' '+T.mm+' · <b>'+T.bd+':</b> '+f(BD,2)+' '+T.mm;
+  if(L1>0&&L2>0)s+='<br><b>'+T.flat+':</b> <span style="'+G+'">'+f(L1+L2-BD,2)+' '+T.mm+'</span>';
+  s+='<br><b>'+T.F+':</b> <span style="'+G+'">'+f(F,0)+' kN</span> ('+f(F/9.81,1)+' '+T.ton+') · V = '+f(V,1)+' '+T.mm+(Vin>0?'':' '+T.vAuto)+
+    '<br><b>'+T.ri+':</b> '+f(rn,1)+' '+T.mm+(Ri<rn*0.9?'<br>'+okS(false,T.riWarn+' '+f(rn,1)+' '+T.mm):'')+'<br><span style="'+M+'">'+T.bendHint+'</span>';
+  out.innerHTML=s;
+};
+window.mhPunchShape=function(){var s=sv('pu-shape');o('pu-gd').style.display=s==='c'?'':'none';o('pu-ga').style.display=s==='r'?'':'none';o('pu-gb').style.display=s==='r'?'':'none';o('pu-gp').style.display=s==='p'?'':'none';mhCalcPunch();};
+/* mechanics 17 · punching force */
+window.mhCalcPunch=function(){
+  var s=sv('pu-shape'),t=v('pu-t'),Rm=v('pu-rm'),k=v('pu-k'),Lp,out=o('pu-res');
+  if(s==='c')Lp=Math.PI*v('pu-d');else if(s==='r')Lp=2*(v('pu-a')+v('pu-b'));else Lp=v('pu-p');
+  if(!(Lp>0&&t>0&&Rm>0&&k>0)){out.innerHTML=T.noConv;return;}
+  var tau=k*Rm, F=Lp*t*tau/1000;
+  out.innerHTML='<b>'+T.pF+':</b> <span style="'+G+'">'+f(F,1)+' kN</span> ('+f(F/9.81,2)+' '+T.ton+')<br><b>'+T.per+':</b> '+f(Lp,1)+' '+T.mm+' · <b>'+T.shear+':</b> '+f(tau,0)+' MPa'+
+   '<br><b>'+T.strip+':</b> '+f(F*0.1,1)+' kN'+(s==='c'&&v('pu-d')<t?'<br>'+okS(false,T.holeWarn):'')+'<br><span style="'+M+'">'+T.punchHint+'</span>';
+};
+/* inserts · galvanic risk */
+window.mhCalcGalv=function(){
+  var a=o('ga-a'),b=o('ga-b'),lim=v('ga-env'),out=o('ga-res'); if(!a||!b)return;
+  var va=parseFloat(a.value),vb=parseFloat(b.value),d=Math.abs(va-vb);
+  var an=va>vb?a.options[a.selectedIndex].text:b.options[b.selectedIndex].text;
+  out.innerHTML='<b>'+T.diff+':</b> <span style="'+G+'">'+f(d,2)+' V</span> · <b>'+T.lim+':</b> '+f(lim,2)+' V<br>'+okS(d<=lim+1e-9,d<=lim+1e-9?T.gOk:T.gBad)+
+   (d<1e-9?'<br>'+T.same:'<br><b>'+T.anode+':</b> '+an)+'<br><span style="'+M+'">'+T.galvHint+'</span>';
+};
+/* fluids · pipe wall Barlow */
+window.mhCalcPipe=function(){
+  var D=v('bp-d'),t=v('bp-t'),Re=v('bp-re'),S=v('bp-sf'),P=v('bp-p'),out=o('bp-res');
+  if(!(D>0&&t>0&&t<D/2&&Re>0&&S>0)){out.innerHTML=T.noConv;return;}
+  var py=2*Re*t/D, pa=py/S, dt=D/t;
+  var s='<b>'+T.pAllow+':</b> <span style="'+G+'">'+f(pa*10,1)+' '+T.bar+'</span> ('+f(pa,2)+' MPa)<br><b>'+T.pY+':</b> '+f(py*10,0)+' '+T.bar+' · <b>'+T.dt+':</b> '+f(dt,1);
+  if(P>0)s+='<br><b>'+T.tReq+':</b> '+f(P/10*D*S/(2*Re),2)+' '+T.mm;
+  if(dt<10)s+='<br>'+okS(false,T.thick);
+  out.innerHTML=s+'<br><span style="'+M+'">'+T.pipeHint+'</span>';
+};
+function init(){['mhCalcChip','mhCalcPreheat','mhCalcKey','mhCalcBend','mhCalcPunch','mhCalcGalv','mhCalcPipe'].forEach(function(n){try{window[n]();}catch(e){}});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
