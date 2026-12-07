@@ -60,7 +60,7 @@ jobs:
               problems = [p for p in ex.map(check, files) if p]
           st, _ = get('.ftp-deploy-sync-state.json')
           if st != 200:
-              problems.insert(0, f'.ftp-deploy-sync-state.json: HTTP {st} (the deploy state file is missing — the next deploy will stop)')
+              problems.insert(0, f'.ftp-deploy-sync-state.json: HTTP {st} (the deploy state file is missing — the next deploy will upload every file once and recreate it)')
           head = subprocess.check_output(['git', 'rev-parse', '--short', 'HEAD']).decode().strip()
           lines = [f'## Live site check — {head}', f'Checked {len(files)} files and the deploy state file.', '']
           lines += ['**All files match the repo.**'] if not problems else [f'**{len(problems)} problem(s):**'] + ['- ' + p for p in problems[:200]]

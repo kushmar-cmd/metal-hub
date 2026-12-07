@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       full_upload:
-        description: 'Upload every file once (use only when the deploy state file is missing from the site folder)'
+        description: 'Upload every file once (no longer needed: a missing deploy state file now triggers this automatically)'
         type: boolean
         default: false
 
@@ -65,16 +65,17 @@ jobs:
           echo "Site folder: $FOUND"
           if ls_dir "${FOUND#./}" "$OPT" | tr -d '\r' | grep -qx ".ftp-deploy-sync-state.json"; then
             echo "Deploy state file found in $FOUND"
-          elif [ "$FULL_UPLOAD" = "true" ]; then
-            echo "::warning::No .ftp-deploy-sync-state.json in $FOUND; full upload requested, so every file is uploaded once and the state file is recreated"
+          else
+            # The state file is missing (a manual Hostinger Git deploy replaces the folder and removes it).
+            # The site folder was identified above by its own files, so upload every file once and recreate the state file.
+            echo "::warning::No .ftp-deploy-sync-state.json in $FOUND (full upload requested: $FULL_UPLOAD); every file is uploaded once and the state file is recreated"
             # The deploy action crashes (ECONNRESET on the data socket) when it tries to download a missing state file,
             # so first put an empty state file there: it lists no files, so every file is still uploaded.
             printf '{"description":"DO NOT DELETE THIS FILE. This file is used to keep track of which files have been synced in the most recent deployment.","version":"1.0.0","generatedTime":%s,"data":[]}' "$(date +%s000)" > /tmp/empty-state.json
             curl -sS --max-time 60 $OPT -T /tmp/empty-state.json "ftp://$H/${FOUND#./}.ftp-deploy-sync-state.json" --user "$FTP_USERNAME:$FTP_PASSWORD"
             if ls_dir "${FOUND#./}" "$OPT" | tr -d '\r' | grep -qx ".ftp-deploy-sync-state.json"; then echo "Empty state file placed in $FOUND";
             else echo "::error::Could not place an empty state file in $FOUND"; exit 1; fi
-          else
-            echo "::error::No .ftp-deploy-sync-state.json in $FOUND; stopping so nothing is uploaded to the wrong place"; exit 1; fi
+          fi
           echo "dir=$FOUND" >> "$GITHUB_OUTPUT"
 
       - name: Upload changed files
