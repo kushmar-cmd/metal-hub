@@ -322,6 +322,16 @@ body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px
 .ws-plate .cn-stage svg { overflow: hidden; }
 .cn .ws-plate .iso-plate-corners { z-index: 3; }
 .cn .ws-plate .iso-plate-corner { padding: 3px 6px; margin: -3px -6px; border-radius: 5px; background: color-mix(in srgb, var(--anatomy-card) 82%, transparent); }
+/* spindle section: the figure sized to the screen so its controls sit beside it */
+.sx-grid { grid-template-columns: min(440px, calc((100vh - 170px) * 0.78 + 20px)) minmax(0, 1fr); align-items: start; }
+.sx .iso-plate { padding: 30px 6px 34px; }
+.sx-stage svg { display: block; width: 100%; height: auto; max-height: calc(100vh - 240px); }
+@media (max-width: 980px) {
+  .sx-grid { display: flex; flex-direction: column; gap: 10px; }
+  .sx-grid > .iso-figure { position: sticky; top: 0; z-index: 5; width: 100%; background: var(--anatomy-page); padding-bottom: 6px; }
+  .sx-stage svg { max-height: 44vh; }
+  .sx-side { margin-top: 0; }
+}
 </style><div class="cn" dir="rtl" data-lang="he"><nav class="cn-site" dir="ltr"><a class="cn-logo" href="/">METAL <img src="/img/logo-k.png" alt="" width="128" height="128"> <span>HUB</span></a><a href="/machines.html">מכונות אינטראקטיביות</a><span class="cn-spacer"></span><a href="/en/machine-cnc-5axis.html" hreflang="en">English</a></nav><header class="cn-top cn-head"><h1>מרכז עיבוד CNC בחמישה צירים</h1><p>מכונת כרסום אנכית עם עמוד נע (X, Y, Z) ועריסה מתהפכת עם שולחן סיבובי (A, C). המכונה מריצה תוכנית עיבוד מלאה, מודדת בגשש, מחליפה כלים בזרוע כפולה ומתפרקת להרכבות. לחיצה על כל חלק מסבירה מה הוא עושה.</p></header>
 <div class="ws">
 <div class="ws-main">
