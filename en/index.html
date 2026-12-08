@@ -3810,7 +3810,7 @@ async function _loadTab(id) {
   const url = _lazyTabs[id];
   if (!url) return;
   try {
-    const r = await fetch(url + '?v=16');
+    const r = await fetch(url + '?v=17');
     if (!r.ok) throw new Error(r.status);
     const html = await r.text();
     // Regex-based extraction: get everything between outer div tags
@@ -5921,10 +5921,10 @@ const STATIC_INDEX = [
   {t:"Set Screw DIN 913-916",icon:'🔩',cat:'Fasteners',he:'Set Screw — בורג כיוון DIN 913-916',en:'Set Screw Grub Screw',tab:'fasteners',sub:'bolts',def:'No head. Locks a part onto a shaft. Cup/Cone/Dog/Flat point.'},
   {t:"Hi-Lok — Aerospace Fastener MS21250",icon:'🔩',cat:'Fasteners',he:'Hi-Lok — חיבור תעופתי MS21250',en:'Hi-Lok Aerospace Fastener',tab:'fasteners',sub:'bolts',def:'A pin+collar that shears off — built-in torque control. Millions of units in every aircraft.'},
   {t:"Hex Nut ISO 4032 / DIN 934",icon:'⬡',cat:'Fasteners',he:'אום משושה ISO 4032 / DIN 934',en:'Hex Nut Standard',tab:'fasteners',sub:'nuts',def:'The basic one. Grade 8/10/12 — must match the bolt!'},
-  {t:"Nyloc Nut DIN 985",icon:'⬡',cat:'Fasteners',he:'אום Nyloc DIN 985',en:'Nyloc Prevailing Torque Nut',tab:'fasteners',sub:'nuts',def:'A nylon ring — self-locking. Up to 120°C! 2-3 uses max.'},
+  {t:"Nyloc Nut DIN 985",icon:'⬡',cat:'Fasteners',he:'אום Nyloc DIN 985',en:'Nyloc Prevailing Torque Nut',tab:'fasteners',sub:'nuts',def:'A nylon ring — self-locking. Up to about 121°C (250°F). Reusable as long as the prevailing torque is retained.'},
   {t:"Flange Nut DIN 6923",icon:'⬡',cat:'Fasteners',he:'אום אוגן DIN 6923',en:'Flange Nut Serrated',tab:'fasteners',sub:'nuts',def:'A built-in disc replaces a washer. Serrated=locking. Automotive standard.'},
   {t:"Castle Nut DIN 935 + Cotter Pin",icon:'⬡',cat:'Fasteners',he:'אום Castle DIN 935 + Cotter Pin',en:'Castle Slotted Nut',tab:'fasteners',sub:'nuts',def:'Slots + a safety pin = positive locking. Bearings, wheels.'},
-  {t:"All-Metal Lock Nut DIN 980V Stover",icon:'⬡',cat:'Fasteners',he:'אום מתכתית נועלת DIN 980V Stover',en:'All Metal Locking Nut',tab:'fasteners',sub:'nuts',def:'A distorted crown. For high temp (above 120°C — Nyloc melts!).'},
+  {t:"All-Metal Lock Nut DIN 980V Stover",icon:'⬡',cat:'Fasteners',he:'אום מתכתית נועלת DIN 980V Stover',en:'All Metal Locking Nut',tab:'fasteners',sub:'nuts',def:'A distorted crown. For high temperature, instead of Nyloc above about 121°C (250°F).'},
   {t:"A194 2H Nut — Flanges and Pressure",icon:'⬡',cat:'Fasteners',he:'אום A194 2H — אוגנים ולחץ',en:'ASTM A194 Heavy Hex Nut',tab:'fasteners',sub:'nuts',def:'Paired with A193 B7. Heavy and hardened. Pressure vessels.'},
   {t:"Flat Washer ISO 7089/7090",icon:'◎',cat:'Fasteners',he:'שייבה שטוחה ISO 7089/7090',en:'Flat Washer Standard Hardened',tab:'fasteners',sub:'washers',def:'7089=soft, 7090=hardened (200HV). 7090 is preferred for engineering!'},
   {t:"★ Nord-Lock — Wedge Washer DIN 25201",icon:'◎',cat:'Fasteners',he:'★ Nord-Lock — שייבת טריז DIN 25201',en:'Nord-Lock Wedge Locking Washer',tab:'fasteners',sub:'washers',def:'Guaranteed locking, Junker Test. Reusable. Works with 12.9!'},
@@ -5941,9 +5941,9 @@ const STATIC_INDEX = [
   {t:"Loctite 271 Red — Strong Locking",icon:'🔒',cat:'Fasteners',he:'Loctite 271 אדום — נעילה חזקה',en:'Threadlocker High Strength',tab:'fasteners',sub:'locking',def:'Permanent! Removable only with heating to 250°C. For bolts that must never open.'},
   {t:"Safety Wire — MS33540",icon:'🔒',cat:'Fasteners',he:'Safety Wire — חיווט בטיחות MS33540',en:'Safety Wire Lockwire',tab:'fasteners',sub:'locking',def:'0.8mm SS wire. Positive locking. Aerospace standard. Direction matters!'},
   {t:"Nord-Lock — Wedge Locking",icon:'🔒',cat:'Fasteners',he:'Nord-Lock — נעילת טריז',en:'Nord-Lock Wedge Lock',tab:'fasteners',sub:'locking',def:'Junker Test approved. Reusable. 10.9/12.9 OK. The replacement for DIN 127.'},
-  {t:"Tightening Torque Table M4-M24",icon:'🔧',cat:'Fasteners',he:'טבלת מומנטי הידוק M4-M24',en:'Torque Table Metric Bolts',tab:'fasteners',sub:'torque',def:'T=K×F×d. K=0.2 dry, 0.15 lubricated. M8-8.8=25Nm, M10=49, M12=86.'},
-  {t:"Star Pattern Tightening Sequence",icon:'🔧',cat:'Fasteners',he:'סדר הידוק כוכב Star Pattern',en:'Bolt Tightening Sequence',tab:'fasteners',sub:'torque',def:'A star pattern in 3 stages: 30%→70%→100%. Not sequential! Re-torque after 24h.'},
-  {t:"K-Factor — Thread Friction Factor",icon:'🔧',cat:'Fasteners',he:'K-Factor — מקדם חיכוך הברגה',en:'Nut Factor K Torque Coefficient',tab:'fasteners',sub:'torque',def:'K=0.2 dry, 0.15 lubricated, 0.12 moly. The same torque, lubricated = preload +60%!'},
+  {t:"Tightening Torque Table M4-M24",icon:'🔧',cat:'Fasteners',he:'טבלת מומנטי הידוק M4-M24',en:'Torque Table Metric Bolts',tab:'fasteners',sub:'torque',def:'T=K·Fi·d, Fi=0.75·As·Sp (Shigley). K=0.20 zinc, 0.18 lubricated. M8-8.8=25Nm, M10=50, M12=88.'},
+  {t:"Star Pattern Tightening Sequence",icon:'🔧',cat:'Fasteners',he:'סדר הידוק כוכב Star Pattern',en:'Bolt Tightening Sequence',tab:'fasteners',sub:'torque',def:'Cross pattern in 3 passes per ASME PCC-1: 20-30%, 50-70%, 100%, then a circular pass. Not sequential!'},
+  {t:"K-Factor — Thread Friction Factor",icon:'🔧',cat:'Fasteners',he:'K-Factor — מקדם חיכוך הברגה',en:'Nut Factor K Torque Coefficient',tab:'fasteners',sub:'torque',def:'K=0.30 black, 0.20 zinc, 0.18 lubricated (Shigley). Lubricating at the same torque raises the preload.'},
   {t:"Preload — Initial Clamp Force",icon:'📐',cat:'Fasteners',he:'Preload — כוח הידוק ראשוני',en:'Bolt Preload Clamping Force',tab:'fasteners',sub:'preload',def:'Per Shigley: 0.75·Fp for a joint that is disassembled, 0.90·Fp for a permanent joint. Without preload the bolt carries every load cycle in full.'},
   {t:"Torque-Angle — Precise Tightening",icon:'📐',cat:'Fasteners',he:'Torque-Angle — הידוק מדויק',en:'Torque Angle Tightening Method',tab:'fasteners',sub:'preload',def:'Snug torque, then angle. Per VDI 2230: αA 1.2 – 1.4 (±9% to ±17%). More accurate than a torque wrench (±25% per NASA).'},
   {t:"TTY — Torque to Yield",icon:'📐',cat:'Fasteners',he:'TTY — Torque to Yield',en:'Torque to Yield Bolt',tab:'fasteners',sub:'preload',def:'Tightened beyond yield — maximum preload. A single-use bolt! Cylinder heads.'},

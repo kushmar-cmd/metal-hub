@@ -3801,7 +3801,7 @@ async function _loadTab(id) {
   const url = _lazyTabs[id];
   if (!url) return;
   try {
-    const r = await fetch(url + '?v=16');
+    const r = await fetch(url + '?v=17');
     if (!r.ok) throw new Error(r.status);
     const html = await r.text();
     // Regex-based extraction: get everything between outer div tags
@@ -5912,10 +5912,10 @@ const STATIC_INDEX = [
   {icon:'🔩',cat:'חיבורים',he:'Set Screw — בורג כיוון DIN 913-916',en:'Set Screw Grub Screw',tab:'fasteners',sub:'bolts',def:'ללא ראש. נועל חלק על ציר. Cup/Cone/Dog/Flat Point.'},
   {icon:'🔩',cat:'חיבורים',he:'Hi-Lok — חיבור תעופתי MS21250',en:'Hi-Lok Aerospace Fastener',tab:'fasteners',sub:'bolts',def:'פין+Collar נתלש — מומנט מובנה. מיליוני יחידות בכל מטוס.'},
   {icon:'⬡',cat:'חיבורים',he:'אום משושה ISO 4032 / DIN 934',en:'Hex Nut Standard',tab:'fasteners',sub:'nuts',def:'הבסיסית. דרגה 8/10/12 — התאמה לבורג!'},
-  {icon:'⬡',cat:'חיבורים',he:'אום Nyloc DIN 985',en:'Nyloc Prevailing Torque Nut',tab:'fasteners',sub:'nuts',def:'טבעת ניילון — נעילה עצמית. עד 120°C! 2-3 שימושים מקס.'},
+  {icon:'⬡',cat:'חיבורים',he:'אום Nyloc DIN 985',en:'Nyloc Prevailing Torque Nut',tab:'fasteners',sub:'nuts',def:'טבעת ניילון — נעילה עצמית. עד כ-121°C (250°F). שימוש חוזר כל עוד נשמר מומנט הגרר.'},
   {icon:'⬡',cat:'חיבורים',he:'אום אוגן DIN 6923',en:'Flange Nut Serrated',tab:'fasteners',sub:'nuts',def:'דיסק מובנה מחליף שייבה. Serrated=נעילה. סטנדרט ברכב.'},
   {icon:'⬡',cat:'חיבורים',he:'אום Castle DIN 935 + Cotter Pin',en:'Castle Slotted Nut',tab:'fasteners',sub:'nuts',def:'חריצים+סיכת ביטחון = נעילה חיובית. מסבים, גלגלים.'},
-  {icon:'⬡',cat:'חיבורים',he:'אום מתכתית נועלת DIN 980V Stover',en:'All Metal Locking Nut',tab:'fasteners',sub:'nuts',def:'כתר מעוות. לטמפ גבוהה (מעל 120°C — Nyloc נמס!).'},
+  {icon:'⬡',cat:'חיבורים',he:'אום מתכתית נועלת DIN 980V Stover',en:'All Metal Locking Nut',tab:'fasteners',sub:'nuts',def:'כתר מעוות. לטמפ גבוהה, במקום Nyloc מעל כ-121°C (250°F).'},
   {icon:'⬡',cat:'חיבורים',he:'אום A194 2H — אוגנים ולחץ',en:'ASTM A194 Heavy Hex Nut',tab:'fasteners',sub:'nuts',def:'צמד עם A193 B7. כבדה ומוקשית. מכלי לחץ.'},
   {icon:'◎',cat:'חיבורים',he:'שייבה שטוחה ISO 7089/7090',en:'Flat Washer Standard Hardened',tab:'fasteners',sub:'washers',def:'7089=רכה, 7090=קשיחה (200HV). ★ 7090 להנדסה!'},
   {icon:'◎',cat:'חיבורים',he:'★ Nord-Lock — שייבת טריז DIN 25201',en:'Nord-Lock Wedge Locking Washer',tab:'fasteners',sub:'washers',def:'נעילה מובטחת Junker Test. רב-פעמית. עובדת עם 12.9!'},
@@ -5932,9 +5932,9 @@ const STATIC_INDEX = [
   {icon:'🔒',cat:'חיבורים',he:'Loctite 271 אדום — נעילה חזקה',en:'Threadlocker High Strength',tab:'fasteners',sub:'locking',def:'קבוע! פתיח רק בחימום 250°C. לברגים שלא נפתחים.'},
   {icon:'🔒',cat:'חיבורים',he:'Safety Wire — חיווט בטיחות MS33540',en:'Safety Wire Lockwire',tab:'fasteners',sub:'locking',def:'תיל SS 0.8mm. נעילה חיובית. תעופה סטנדרט. כיוון סגירה!'},
   {icon:'🔒',cat:'חיבורים',he:'Nord-Lock — נעילת טריז',en:'Nord-Lock Wedge Lock',tab:'fasteners',sub:'locking',def:'Junker Test מאושר. רב-פעמי. 10.9/12.9 OK. המחליף ל-DIN 127.'},
-  {icon:'🔧',cat:'חיבורים',he:'טבלת מומנטי הידוק M4-M24',en:'Torque Table Metric Bolts',tab:'fasteners',sub:'torque',def:'T=K×F×d. K=0.2 יבש, 0.15 שמן. M8-8.8=25Nm, M10=49, M12=86.'},
-  {icon:'🔧',cat:'חיבורים',he:'סדר הידוק כוכב Star Pattern',en:'Bolt Tightening Sequence',tab:'fasteners',sub:'torque',def:'הצלבה ב-3 שלבים: 30%→70%→100%. לא סדרתי! Re-Torque אחרי 24h.'},
-  {icon:'🔧',cat:'חיבורים',he:'K-Factor — מקדם חיכוך הברגה',en:'Nut Factor K Torque Coefficient',tab:'fasteners',sub:'torque',def:'K=0.2 יבש, 0.15 שמן, 0.12 Moly. אותו מומנט משומן = Preload +60%!'},
+  {icon:'🔧',cat:'חיבורים',he:'טבלת מומנטי הידוק M4-M24',en:'Torque Table Metric Bolts',tab:'fasteners',sub:'torque',def:'T=K·Fi·d, Fi=0.75·As·Sp (Shigley). K=0.20 אבץ, 0.18 משומן. M8-8.8=25Nm, M10=50, M12=88.'},
+  {icon:'🔧',cat:'חיבורים',he:'סדר הידוק כוכב Star Pattern',en:'Bolt Tightening Sequence',tab:'fasteners',sub:'torque',def:'הצלבה ב-3 מעברים לפי ASME PCC-1: 20-30%, 50-70%, 100%, ואז מעבר היקפי. לא סדרתי!'},
+  {icon:'🔧',cat:'חיבורים',he:'K-Factor — מקדם חיכוך הברגה',en:'Nut Factor K Torque Coefficient',tab:'fasteners',sub:'torque',def:'K=0.30 שחור, 0.20 אבץ, 0.18 משומן (Shigley). שימון באותו מומנט מעלה את ה-Preload.'},
   {icon:'📐',cat:'חיבורים',he:'Preload — כוח הידוק ראשוני',en:'Bolt Preload Clamping Force',tab:'fasteners',sub:'preload',def:'לפי Shigley: 0.75·Fp לחיבור שמפרקים, 0.90·Fp לחיבור קבוע. בלי Preload הבורג נושא כל מחזור עומס במלואו.'},
   {icon:'📐',cat:'חיבורים',he:'Torque-Angle — הידוק מדויק',en:'Torque Angle Tightening Method',tab:'fasteners',sub:'preload',def:'מומנט התחלתי ואז זווית. לפי VDI 2230: αA 1.2 – 1.4 (±9% עד ±17%). מדויק ממפתח מומנט (±25% לפי NASA).'},
   {icon:'📐',cat:'חיבורים',he:'TTY — Torque to Yield',en:'Torque to Yield Bolt',tab:'fasteners',sub:'preload',def:'הידוק מעבר לזרימה — Preload מקסימלי. בורג חד-פעמי! ראשי מנוע.'},
