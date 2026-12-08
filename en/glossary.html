@@ -237,6 +237,45 @@ function setGCat(btn){
   filterG();
 }
 
+function showSingleTerm(term){
+  const norm = s => (s||'').trim().toLowerCase();
+  const match = GLOSSARY.find(t => norm(t.en) === norm(term));
+  if(!match){ return false; }
+  const gl = document.getElementById('glist');
+  const gc = document.getElementById('gcount');
+  if(gc) gc.textContent = 'Result for "' + match.en + '"';
+  const expDiv = match.expand ? '<div class="gi-expand" id="gx-single" style="display:block">'+escH(match.expand)+'</div>' : '';
+  gl.innerHTML = '<div class="gi" style="border-color:var(--blue)">'+
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start">'+
+    '<div><div class="gi-he">'+escH(match.en)+'</div>'+
+    (match.abbr?'<div class="gi-en"><span class="gi-abbr">'+escH(match.abbr)+'</span></div>':'')+'</div></div>'+
+    '<div class="gi-def">'+escH(match.def)+'</div>'+
+    expDiv+
+    '<div style="margin-top:12px"><a href="glossary.html" style="font-size:11px;color:var(--blue);text-decoration:none">← Back to the full glossary</a></div>'+
+    '</div>';
+  return true;
+}
+
+(function(){
+  const hash = location.hash.slice(1);
+  if(!hash) return;
+  const params = new URLSearchParams(hash);
+  const term = params.get('term');
+  if(term){
+    const tryApply = function(){
+      if(!GLOSSARY || !GLOSSARY.length){ setTimeout(tryApply, 100); return; }
+      const gcDiv = document.getElementById('gcats');
+      if(gcDiv) gcDiv.style.display = 'none';
+      const gs = document.getElementById('gs');
+      if(gs) gs.value = term;
+      const ok = showSingleTerm(term);
+      if(!ok){ filterG(); }
+      window.scrollTo({top:0, behavior:'smooth'});
+    };
+    tryApply();
+  }
+})();
+
 function escH(s){if(!s)return '';return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 
 function toggleGlossExpand(idx, el){
@@ -267,6 +306,7 @@ function toggleTheme(){
 </script>
 <script src="/analytics.js" defer></script>
 <script src="/menu.js?v=6" defer></script>
+<script src="/en/search.js?v=1" defer></script>
 <script src="/a11y.js?v=2" defer></script>
 <script src="/a11y-fix.js?v=1" defer></script>
 </body>
