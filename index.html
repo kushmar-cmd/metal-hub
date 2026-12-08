@@ -3801,7 +3801,7 @@ async function _loadTab(id) {
   const url = _lazyTabs[id];
   if (!url) return;
   try {
-    const r = await fetch(url + '?v=15');
+    const r = await fetch(url + '?v=16');
     if (!r.ok) throw new Error(r.status);
     const html = await r.text();
     // Regex-based extraction: get everything between outer div tags
@@ -5935,12 +5935,12 @@ const STATIC_INDEX = [
   {icon:'🔧',cat:'חיבורים',he:'טבלת מומנטי הידוק M4-M24',en:'Torque Table Metric Bolts',tab:'fasteners',sub:'torque',def:'T=K×F×d. K=0.2 יבש, 0.15 שמן. M8-8.8=25Nm, M10=49, M12=86.'},
   {icon:'🔧',cat:'חיבורים',he:'סדר הידוק כוכב Star Pattern',en:'Bolt Tightening Sequence',tab:'fasteners',sub:'torque',def:'הצלבה ב-3 שלבים: 30%→70%→100%. לא סדרתי! Re-Torque אחרי 24h.'},
   {icon:'🔧',cat:'חיבורים',he:'K-Factor — מקדם חיכוך הברגה',en:'Nut Factor K Torque Coefficient',tab:'fasteners',sub:'torque',def:'K=0.2 יבש, 0.15 שמן, 0.12 Moly. אותו מומנט משומן = Preload +60%!'},
-  {icon:'📐',cat:'חיבורים',he:'Preload — כוח הידוק ראשוני',en:'Bolt Preload Clamping Force',tab:'fasteners',sub:'preload',def:'70-90% מSy×As. בלי Preload = בורג סופג עייפות = שבר!'},
-  {icon:'📐',cat:'חיבורים',he:'Torque-Angle — הידוק מדויק',en:'Torque Angle Tightening Method',tab:'fasteners',sub:'preload',def:'Snug Torque + זווית = ±5% Preload. מדויק מTorque-Only (±25%).'},
+  {icon:'📐',cat:'חיבורים',he:'Preload — כוח הידוק ראשוני',en:'Bolt Preload Clamping Force',tab:'fasteners',sub:'preload',def:'לפי Shigley: 0.75·Fp לחיבור שמפרקים, 0.90·Fp לחיבור קבוע. בלי Preload הבורג נושא כל מחזור עומס במלואו.'},
+  {icon:'📐',cat:'חיבורים',he:'Torque-Angle — הידוק מדויק',en:'Torque Angle Tightening Method',tab:'fasteners',sub:'preload',def:'מומנט התחלתי ואז זווית. לפי VDI 2230: αA 1.2 – 1.4 (±9% עד ±17%). מדויק ממפתח מומנט (±25% לפי NASA).'},
   {icon:'📐',cat:'חיבורים',he:'TTY — Torque to Yield',en:'Torque to Yield Bolt',tab:'fasteners',sub:'preload',def:'הידוק מעבר לזרימה — Preload מקסימלי. בורג חד-פעמי! ראשי מנוע.'},
   {icon:'💪',cat:'חיבורים',he:'דרגה 8.8 ★ — הסטנדרט המבני',en:'Property Class 8.8',tab:'fasteners',sub:'grades',def:'UTS 800 · Sy 640 MPa. מוטבע 8.8 על ראש. מקבילה: SAE Grade 5.'},
   {icon:'💪',cat:'חיבורים',he:'דרגה 10.9 — מוקשה',en:'Property Class 10.9',tab:'fasteners',sub:'grades',def:'UTS 1040 · Sy 940 MPa. מכונות כבדות. מקבילה: SAE Grade 8.'},
-  {icon:'💪',cat:'חיבורים',he:'דרגה 12.9 — מקסימום',en:'Property Class 12.9',tab:'fasteners',sub:'grades',def:'UTS 1220 · Sy 1080 MPa. ⚠️ סיכון Hydrogen Embrittlement! Bake חובה.'},
+  {icon:'💪',cat:'חיבורים',he:'דרגה 12.9 — מקסימום',en:'Property Class 12.9',tab:'fasteners',sub:'grades',def:'UTS 1220 · Sy 1100 MPa (מינימום, ISO 898-1). ⚠️ סיכון Hydrogen Embrittlement: מועדף ציפוי פתיתי אבץ.'},
   {icon:'💪',cat:'חיבורים',he:'A2-70 / A4-80 — נירוסטה',en:'Stainless Steel Bolt Grades',tab:'fasteners',sub:'grades',def:'A2=304, A4=316. 70/80=UTS. חלש מ-8.8 — אל תחליף 1:1!'},
   {icon:'💪',cat:'חיבורים',he:'ASTM A193 B7 + A194 2H — לחץ',en:'Pressure Vessel Studs',tab:'fasteners',sub:'grades',def:'4140 Q&T. הצמד לאוגנים ומכלי לחץ. B7M ל-Sour Service (HRC≤22).'},
 // FX-SEARCH:start
