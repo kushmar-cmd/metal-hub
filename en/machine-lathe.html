@@ -2634,11 +2634,16 @@ function makeTurret(k, G, P, D, M) {
   // the bar: after parting, the finished piece drops away from the stub left in the chuck
   function work(c, w, lit) {
     const F = M.frameC(D.main.x0 + w.off, c);
-    if (w.fall === null) return M.part(F, w, lit, -9, 99);
-    const F2 = G.frameOf([F.o[0] + w.fall * 0.25, F.o[1] + w.fall * 0.5, F.o[2] - w.fall], F.a, F.u, F.v);
-    return M.part(F, w, lit, -9, D.part.cut[0]) + (w.fall < 40 ? M.part(F2, w, lit, D.part.cut[1], 99) : "");
+    return w.fall === null ? M.part(F, w, lit, -9, 99) : M.part(F, w, lit, -9, D.part.cut[0]);
   }
-  return { turret, work };
+  // the piece that was parted off: it comes forward off the bar, drops a little and fades out
+  function falling(c, w) {
+    if (w.fall === null || w.fall >= 30) return "";
+    const o = M.frameC(D.main.x0 + w.off, c);
+    const F2 = G.frameOf([o.o[0] + w.fall * 0.2, o.o[1] + w.fall * 0.3, o.o[2] - w.fall * 0.45], o.a, o.u, o.v);
+    return `<g opacity="${(1 - w.fall / 30).toFixed(2)}">${M.part(F2, w, true, D.part.cut[1], 99)}</g>`;
+  }
+  return { turret, work, falling };
 }
 // Half-section of the main spindle with its power chuck and clamping cylinder.
 // The cut plane holds the turning axis and faces the viewer. Plane coordinates are
@@ -2977,6 +2982,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · T01 · G71","Roughing: facing and G71 p
       const n = k.iso(world(q.cx + 6, q.cr - T.R + 2, 6), P);
       fx += '<path class="iso-line cn-jet" data-flow d="M' + f1(n[0]) + " " + f1(n[1]) + "L" + f1(tip[0]) + " " + f1(tip[1]) + '"/>';
     }
+    if (w.fall !== null) fx += TU.falling(f1(mod(q.c)), w);
     for (const ch of chips) {
       const s = k.iso(ch.p, P);
       fx += '<circle class="cn-chip" cx="' + f1(s[0]) + '" cy="' + f1(s[1]) + '" r="' + ch.r + '" opacity="' + f2(Math.min(1, ch.life * 3)) + '"/>';
@@ -3156,7 +3162,8 @@ const DATA = {"PROGTEXT":{"N10":["N10 · T01 · G71","Roughing: facing and G71 p
     cut = null;
     w.fall = 0; q.fall = 0; wv++;
     SND.hit("clunk");
-    yield* move({ fall: 44 }, 0.55, { linear: true, on: () => { w.fall = q.fall * q.fall / 44; } });
+    yield* move({ fall: 30 }, 0.7, { linear: true, on: () => { w.fall = q.fall * q.fall / 30; } });
+    w.fall = 30;
     yield* move(pose(u, 5.8, "T7"), 0.3);
     yield* stopAll();
     yield* retract();
