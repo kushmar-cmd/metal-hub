@@ -209,6 +209,36 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 
 <!-- ====================== MACHINING ====================== -->
+<!-- CX:start css -->
+<style>
+.cx-h{font-size:12px;color:var(--muted);margin:22px 0 10px;padding-top:12px;border-top:1px dashed var(--border)}
+.cx-h a{color:var(--blue)}
+.cx-blk{margin-bottom:12px}
+.cx-intro{font-size:12px;color:var(--muted);margin:18px 0 0}
+.yt-btn{display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700}
+.tip-box{background:rgba(253,224,71,0.08);border:1px solid var(--yellow,#fde047);border-radius:6px;padding:8px 12px;margin-top:8px;font-size:11px;line-height:1.8}
+.fx-m{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
+.fx-cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.fx-cg label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.fx-cg select,.fx-cg input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:7px 8px;font-size:13px;font-family:inherit}
+.fx-res{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:13px;line-height:1.9;margin-bottom:10px}
+.fx-src{font-size:11.5px;color:var(--muted);border-top:1px dashed var(--border);padding-top:8px;margin-top:8px}
+.fx-src span{display:inline-block;max-width:100%}
+.fx-note,.fx-warn{border-radius:8px;padding:10px 12px;margin:0 0 10px;font-size:12.5px}
+.fx-note{background:var(--surface);border:1px solid var(--border);color:var(--muted)}
+.mc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+.mc-item{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px}
+.pt-res{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:10px;font-size:13px}
+.mc-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;margin:1px 2px;unicode-bidi:plaintext}
+.b-green{background:#2ea44f;color:#fff}
+.b-blue{background:#1f6feb;color:#fff}
+.b-orange{background:#d97706;color:#000}
+.b-red{background:#cf222e;color:#fff}
+.note{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6;padding:8px;background:var(--surface);border-left:2px solid var(--blue);border-radius:5px 0 0 5px}
+.prc-tab{padding:6px 12px;border:1px solid var(--border);border-radius:16px;background:var(--bg);color:var(--muted);cursor:pointer;font-size:11px;font-family:inherit;transition:all .15s;white-space:nowrap}
+.prc-tab:hover,.prc-tab.active{background:var(--orange,#fb923c);color:#000;border-color:var(--orange,#fb923c);font-weight:700}
+</style>
+<!-- CX:end -->
 <div id="calc-machining" class="calc-sec active">
 
 <div class="flow-bar">
@@ -394,7 +424,86 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=radial%20chip%20thinning%20milling%20feed%20compensation" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
-</div></div>
+</div><!-- CX:start machining -->
+<div class="cx-wrap">
+<div class="cx-h">New surface finish calculators</div>
+<div class="machine-grid">
+<div class="machine-card">
+<div class="mc-title">Theoretical turning finish: Ra and Rz</div>
+<div style="font-size:12px;color:var(--muted);margin-bottom:8px"><span dir="ltr" style="white-space:nowrap">Ra = fn² / (32·rε)</span> and <span dir="ltr" style="white-space:nowrap">Rz = fn² / (8·rε)</span>. Geometric value only: no tool wear, vibration or built-up edge.</div>
+<div class="cg"><div><label>fn — feed per rev (mm/rev)</label><input id="cxn-ra-fn" type="number" value="0.15" step="0.01" min="0" oninput="cxnRa()"></div><div><label>rε — nose radius (mm)</label><input id="cxn-ra-r" type="number" value="0.8" step="0.1" min="0" oninput="cxnRa()"></div></div>
+<div class="res" id="cxn-ra-res">—</div>
+<div style="font-size:11px;color:var(--muted);margin-top:8px"><b>Sources:</b> <a href="https://www.firgelliauto.com/blogs/engineering-calculators/surface-finish-calculator-theoretical-ra" target="_blank" rel="noopener" style="color:var(--blue)">Firgelli, Theoretical Ra</a> · Childs et al., Surface finishes from turning and facing with round nosed tools (CIRP Annals)</div>
+</div>
+<div class="machine-card">
+<div class="mc-title">Maximum feed for a required Ra in turning</div>
+<div style="font-size:12px;color:var(--muted);margin-bottom:8px">The inverse calculation: <span dir="ltr" style="white-space:nowrap">fn = √(32·rε·Ra)</span>. This is the theoretical maximum feed; in practice choose lower.</div>
+<div class="cg"><div><label>Required Ra (μm)</label><input id="cxn-fd-ra" type="number" value="1.6" step="0.1" min="0" oninput="cxnFeed()"></div><div><label>rε — nose radius (mm)</label><input id="cxn-fd-r" type="number" value="0.8" step="0.1" min="0" oninput="cxnFeed()"></div></div>
+<div class="res" id="cxn-fd-res">—</div>
+<div style="font-size:11px;color:var(--muted);margin-top:8px"><b>Sources:</b> <a href="https://www.firgelliauto.com/blogs/engineering-calculators/surface-finish-calculator-theoretical-ra" target="_blank" rel="noopener" style="color:var(--blue)">Firgelli, Theoretical Ra</a></div>
+</div>
+<div class="machine-card">
+<div class="mc-title">Ball-nose milling: scallop height</div>
+<div style="font-size:12px;color:var(--muted);margin-bottom:8px">Height of the cusp left between adjacent passes on a flat surface: <span dir="ltr" style="white-space:nowrap">h = R − √(R² − (ae/2)²)</span>.</div>
+<div class="cg"><div><label>D — tool diameter (mm)</label><input id="cxn-sc-d" type="number" value="10" step="1" min="0" oninput="cxnScallop()"></div><div><label>ae — stepover (mm)</label><input id="cxn-sc-ae" type="number" value="0.5" step="0.05" min="0" oninput="cxnScallop()"></div><div><label>Required h (μm), for the inverse</label><input id="cxn-sc-h" type="number" value="5" step="1" min="0" oninput="cxnScallop()"></div></div>
+<div class="res" id="cxn-sc-res">—</div>
+<div style="font-size:11px;color:var(--muted);margin-top:8px">Geometric calculation. Scallop height is not Ra: it is the peak-to-valley distance.</div>
+</div>
+</div>
+<div class="cx-h">From <a href="machining.html">Machining</a></div>
+<div class="cx-blk" data-cx-s="machining" data-cx-init="calcMchSpeedFeed()">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">Live Calculation</div>
+<div class="cg">
+  <div><label>Cutting Speed Vc (m/min)</label><input id="cx-mc-vc" type="number" value="150" step="1" data-cx-input="calcMchSpeedFeed()" oninput="cxR(this,event)"></div>
+  <div><label>Tool Diameter D (mm)</label><input id="cx-mc-d" type="number" value="10" step="0.5" data-cx-input="calcMchSpeedFeed()" oninput="cxR(this,event)"></div>
+  <div><label>Feed per Tooth fz (mm)</label><input id="cx-mc-fz" type="number" value="0.08" step="0.01" data-cx-input="calcMchSpeedFeed()" oninput="cxR(this,event)"></div>
+  <div><label>Number of Teeth z</label><input id="cx-mc-z" type="number" value="4" step="1" data-cx-input="calcMchSpeedFeed()" oninput="cxR(this,event)"></div>
+  <div><label>Axial Depth ap (mm)</label><input id="cx-mc-ap" type="number" value="3" step="0.5" data-cx-input="calcMchSpeedFeed()" oninput="cxR(this,event)"></div>
+  <div><label>Radial Depth ae (mm)</label><input id="cx-mc-ae" type="number" value="5" step="0.5" data-cx-input="calcMchSpeedFeed()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-mc-result" class="res" style="margin-top:10px">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20cutting%20parameters%20calculation%20speeds%20and%20feeds%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-h">From <a href="surface.html">Surface Finish</a></div>
+<div class="cx-blk" data-cx-s="surface" data-cx-init="scUpdateInput();;calcSurfConv()">
+<div class="card"><div class="ctitle">🔄 Surface Finish Converter — All Parameters at Once</div>
+<p style="font-size:12px;color:var(--muted);margin-bottom:10px">Enter a value in any one parameter — all others are calculated automatically. Relationships are based on standard engineering approximations (see ratio table below).</p>
+
+<div class="machine-grid">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--yellow,#fde047)">Input</div>
+<div class="cg">
+  <div><label>Convert From</label><select id="cx-sc-from" data-cx-change="scUpdateInput()" onchange="cxR(this,event)">
+    <option value="ra_um" selected>Ra — Micrometers (μm)</option>
+    <option value="ra_uin">Ra — Microinches (μin)</option>
+    <option value="rz">Rz — Roughness Depth (μm)</option>
+    <option value="rq">Rq / RMS (μm)</option>
+    <option value="ngrade">N-Grade (N1-N12)</option>
+  </select></div>
+  <div id="cx-sc-input-wrap"><label>Value</label><input id="cx-sc-value" type="number" value="1.6" step="0.05" data-cx-input="calcSurfConv()" oninput="cxR(this,event)"></div>
+  <div><label>Rz/Ra Ratio (by process)</label><select id="cx-sc-ratio" data-cx-change="calcSurfConv()" onchange="cxR(this,event)">
+    <option value="4">Grinding / Lapping (×4)</option>
+    <option value="5.5" selected>Milling / Drilling (×5.5, default)</option>
+    <option value="7">Turning (×7)</option>
+  </select></div>
+</div>
+</div>
+
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--green)">Results — All Equivalent Parameters</div>
+<div class="res" id="cx-sc-result" style="font-size:13px">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=surface%20roughness%20Ra%20Rz%20Rq%20equivalent%20parameters%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+
+<div class="tip-box" style="margin-top:10px">▸ The Rz/Ra ratio varies from 4 (grinding/lapping, uniform profile) to 7 (turning/milling, prominent tool marks) — select by actual process for best accuracy<br>▸ Rq (RMS) is always slightly higher than Ra (ratio ~1.11) — because RMS emphasizes extreme deviations more than the arithmetic mean<br>▸ N-Grade (N1-N12) is an ISO 1302 classification that groups Ra ranges — not an exact conversion, just the nearest "bucket"</div>
+</div>
+</div>
+</div>
+<!-- CX:end -->
+</div>
 
 <!-- ====================== MECHANICS ====================== -->
 <div id="calc-mechanics" class="calc-sec">
@@ -736,7 +845,147 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=punching%20force%20calculation%20sheet%20metal%20shear%20strength" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
-</div></div>
+</div><!-- CX:start mechanics -->
+<div class="cx-wrap">
+<div class="cx-h">From <a href="stress.html">Stress Analysis</a></div>
+<div class="cx-blk" data-cx-s="stress" data-cx-init="calcBeam()">
+<div class="card"><div class="ctitle">🧮 Beam Bending Calculator</div>
+<div class="cg">
+<div><label>Beam Type</label><select id="cx-bm-type" data-cx-change="calcBeam()" onchange="cxR(this,event)">
+<option value="ss">Simple — center load (PL/4)</option>
+<option value="cant">Cantilever — end load (PL)</option>
+<option value="fix">Both ends fixed — center load (PL/8)</option>
+</select></div>
+<div><label>P — Force (N)</label><input id="cx-bm-p" type="number" value="1000" data-cx-input="calcBeam()" oninput="cxR(this,event)"></div>
+<div><label>L — Length (mm)</label><input id="cx-bm-l" type="number" value="500" data-cx-input="calcBeam()" oninput="cxR(this,event)"></div>
+<div><label>Cross-Section Shape</label><select id="cx-bm-sec" data-cx-change="calcBeam()" onchange="cxR(this,event)">
+<option value="rect">Rectangular b×h</option>
+<option value="circle">Round ⌀D</option>
+<option value="hollow">Tube D/d</option>
+</select></div>
+<div><label>b / D (mm)</label><input id="cx-bm-b" type="number" value="30" data-cx-input="calcBeam()" oninput="cxR(this,event)"></div>
+<div><label>h / inner d (mm)</label><input id="cx-bm-h" type="number" value="50" data-cx-input="calcBeam()" oninput="cxR(this,event)"></div>
+</div>
+<div class="res" id="cx-bm-result">—</div></div>
+</div>
+<div class="cx-blk" data-cx-s="stress" data-cx-init="calcShaft()">
+<div class="card"><div class="ctitle">🧮 Shaft Torsion Calculator</div>
+<div class="cg">
+<div><label>T — Torque (N·m)</label><input id="cx-sh-t" type="number" value="100" data-cx-input="calcShaft()" oninput="cxR(this,event)"></div>
+<div><label>D — Shaft Diameter (mm)</label><input id="cx-sh-d" type="number" value="40" data-cx-input="calcShaft()" oninput="cxR(this,event)"></div>
+<div><label>d — Inner Diameter (mm, 0=solid)</label><input id="cx-sh-di" type="number" value="0" data-cx-input="calcShaft()" oninput="cxR(this,event)"></div>
+<div><label>M — Bending Moment (N·m)</label><input id="cx-sh-m" type="number" value="50" data-cx-input="calcShaft()" oninput="cxR(this,event)"></div>
+</div>
+<div class="res" id="cx-sh-result">—</div></div>
+</div>
+<div class="cx-blk fx" data-cx-s="stress" data-cx-init="sxCalcS()">
+<div class="card"><div class="ctitle">1 · Section properties</div><p>Area, moment of inertia, section modulus and radius of gyration about the horizontal centroidal axis. All dimensions in <span dir="ltr" class="fx-m">mm</span>.</p><div class="fx-cg"><div><label>Section</label><select id="cx-sx1-sh" data-cx-change="sxCalcS()" onchange="cxR(this,event)"><option value="rect" selected>Rectangle b × h</option><option value="circ">Solid circle d</option><option value="tube">Tube D, d</option><option value="rtube">Rectangular tube</option><option value="ibeam">Symmetric I-section</option></select></div><div><label><span id="cx-sx1-l1">b</span></label><input id="cx-sx1-a" type="number" value="20" step="1" min="0" data-cx-input="sxCalcS()" oninput="cxR(this,event)"></div><div><label><span id="cx-sx1-l2">h</span></label><input id="cx-sx1-b" type="number" value="40" step="1" min="0" data-cx-input="sxCalcS()" oninput="cxR(this,event)"></div><div id="cx-sx1-w3"><label><span id="cx-sx1-l3">—</span></label><input id="cx-sx1-c" type="number" value="4" step="0.5" min="0" data-cx-input="sxCalcS()" oninput="cxR(this,event)"></div><div id="cx-sx1-w4"><label><span id="cx-sx1-l4">—</span></label><input id="cx-sx1-d" type="number" value="6" step="0.5" min="0" data-cx-input="sxCalcS()" oninput="cxR(this,event)"></div></div><div class="fx-res" id="cx-sx1-res">—</div><div class="fx-src"><b>Sources:</b> <span dir="ltr">Budynas &amp; Nisbett, Shigley's Mechanical Engineering Design, Appendix A, Table A-18</span></div></div>
+</div>
+<div class="cx-blk fx" data-cx-s="stress" data-cx-init="sxCalcF()">
+<div class="card"><div class="ctitle">2 · Fatigue: Marin and Goodman (steel)</div><p>Calculates <span dir="ltr" class="fx-m">Se</span> of the part from the Marin equation and the Goodman safety factor. Enter <span dir="ltr" class="fx-m">σa</span> already multiplied by <span dir="ltr" class="fx-m">Kf</span>.</p><div class="fx-cg"><div><label>Sut [MPa]</label><input id="cx-sx2-sut" type="number" value="600" step="10" min="0" data-cx-input="sxCalcF()" oninput="cxR(this,event)"></div><div><label>Surface finish</label><select id="cx-sx2-fin" data-cx-change="sxCalcF()" onchange="cxR(this,event)"><option value="g">Ground</option><option value="m" selected>Machined / cold-drawn</option><option value="h">Hot-rolled</option><option value="f">As-forged</option></select></div><div><label>Diameter d [mm]</label><input id="cx-sx2-d" type="number" value="30" step="1" min="0" data-cx-input="sxCalcF()" oninput="cxR(this,event)"></div><div><label>Load type</label><select id="cx-sx2-ld" data-cx-change="sxCalcF()" onchange="cxR(this,event)"><option value="b" selected>Bending (rotating shaft)</option><option value="a">Axial</option><option value="t">Torsion</option></select></div><div><label>Reliability</label><select id="cx-sx2-rel" data-cx-change="sxCalcF()" onchange="cxR(this,event)"><option value="1.000">50%</option><option value="0.897">90%</option><option value="0.814" selected>99%</option><option value="0.753">99.9%</option></select></div><div><label>σa [MPa]</label><input id="cx-sx2-sa" type="number" value="60" step="5" min="0" data-cx-input="sxCalcF()" oninput="cxR(this,event)"></div><div><label>σm [MPa]</label><input id="cx-sx2-sm" type="number" value="0" step="5" min="0" data-cx-input="sxCalcF()" oninput="cxR(this,event)"></div></div><div class="fx-res" id="cx-sx2-res">—</div><div class="fx-note">Valid for steel, at temperature up to <span dir="ltr" class="fx-m">450°C</span> (<span dir="ltr" class="fx-m">kd = 1</span>), and for <span dir="ltr" class="fx-m">2.79 – 254 mm</span> diameter. For axial load <span dir="ltr" class="fx-m">kb = 1</span>. This is an estimate for preliminary design, not a substitute for material fatigue data.</div><div class="fx-src"><b>Sources:</b> <span dir="ltr">Budynas &amp; Nisbett, Shigley's Mechanical Engineering Design, chapter 6</span> · <span dir="ltr"><a href="https://engineersedge.com/calculators/marin_endurance_limit_15637.htm" target="_blank" rel="noopener">Shigley, Marin factor table as given by Engineers Edge</a></span> · <span dir="ltr"><a href="https://www.engineering.iastate.edu/~gkstarns/me325/fatigue_2.pdf" target="_blank" rel="noopener">Iowa State University, ME 325, Fatigue (temperature and reliability factors)</a></span></div></div>
+</div>
+<div class="cx-blk fx" data-cx-s="stress" data-cx-init="sxCalcP()">
+<div class="card"><div class="ctitle">3 · Pin and lug joint</div><p>The four stresses in a pin joint: pin shear, bearing, net-section tension and tear-out.</p><div class="fx-cg"><div><label>Force F [N]</label><input id="cx-sx3-f" type="number" value="10000" step="500" min="0" data-cx-input="sxCalcP()" oninput="cxR(this,event)"></div><div><label>Pin diameter d [mm]</label><input id="cx-sx3-d" type="number" value="12" step="1" min="0" data-cx-input="sxCalcP()" oninput="cxR(this,event)"></div><div><label>Lug thickness t [mm]</label><input id="cx-sx3-t" type="number" value="10" step="1" min="0" data-cx-input="sxCalcP()" oninput="cxR(this,event)"></div><div><label>Lug width w [mm]</label><input id="cx-sx3-w" type="number" value="30" step="1" min="0" data-cx-input="sxCalcP()" oninput="cxR(this,event)"></div><div><label>Hole edge to end a [mm]</label><input id="cx-sx3-a" type="number" value="12" step="1" min="0" data-cx-input="sxCalcP()" oninput="cxR(this,event)"></div><div><label>Shear planes in the pin</label><select id="cx-sx3-n" data-cx-change="sxCalcP()" onchange="cxR(this,event)"><option value="1">1</option><option value="2" selected>2</option></select></div></div><div class="fx-res" id="cx-sx3-res">—</div><div class="fx-note">The stresses are nominal averages, with no stress concentration and no bending of the pin. Compare each with the allowable stress of the relevant material (pin or lug).</div><div class="fx-src"><b>Sources:</b> <span dir="ltr">Budynas &amp; Nisbett, Shigley's Mechanical Engineering Design, chapters 3 and 8</span></div></div>
+</div>
+<div class="cx-blk" data-cx-s="stress" data-cx-init="calcStrBuckling()">
+<div class="machine-card">
+<div class="cg">
+  <div><label>E — Elastic Modulus (GPa)</label><input id="cx-bk-e" type="number" value="200" step="1" data-cx-input="calcStrBuckling()" oninput="cxR(this,event)"></div>
+  <div><label>⌀D — Column Diameter (mm)</label><input id="cx-bk-d" type="number" value="20" step="1" data-cx-input="calcStrBuckling()" oninput="cxR(this,event)"></div>
+  <div><label>L — Length (mm)</label><input id="cx-bk-l" type="number" value="800" step="10" data-cx-input="calcStrBuckling()" oninput="cxR(this,event)"></div>
+  <div><label>End Condition</label><select id="cx-bk-k" data-cx-change="calcStrBuckling()" onchange="cxR(this,event)">
+    <option value="1">Pinned-Pinned (K=1.0)</option>
+    <option value="0.5">Fixed-Fixed (K=0.5)</option>
+    <option value="0.7">Fixed-Pinned (K=0.7)</option>
+    <option value="2">Cantilever (K=2.0)</option>
+  </select></div>
+</div>
+<div id="cx-bk-result" class="res" style="margin-top:10px">—</div>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="stress" data-cx-init="calcVonMises()">
+<div class="machine-card">
+<div class="cg">
+  <div><label>σ — Normal Stress (MPa)</label><input id="cx-vm-s" type="number" value="150" step="5" data-cx-input="calcVonMises()" oninput="cxR(this,event)"></div>
+  <div><label>τ — Shear Stress (MPa)</label><input id="cx-vm-t" type="number" value="60" step="5" data-cx-input="calcVonMises()" oninput="cxR(this,event)"></div>
+  <div><label>Sy — Yield Strength (MPa)</label><input id="cx-vm-sy" type="number" value="350" step="10" data-cx-input="calcVonMises()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-vm-result" class="res" style="margin-top:10px">—</div>
+</div>
+</div>
+<div class="cx-h">From <a href="fasteners.html">Fasteners</a></div>
+<div class="cx-blk fx" data-cx-s="fasteners" data-cx-init="fxCalcT()">
+<div class="card"><div class="ctitle">1 · Tightening torque from preload</div><p>Pick a bolt, a class and a percentage of the proof load. The calculator gives the torque from <span dir="ltr" class="fx-m">T = K·Fi·d</span> and the preload range to expect in practice for the tightening method.</p><div class="fx-cg"><div><label>Size (coarse thread)</label><select id="cx-fx1-size" data-cx-change="fxCalcT()" onchange="cxR(this,event)"><option value="3,0.5">M3 × 0.5</option><option value="4,0.7">M4 × 0.7</option><option value="5,0.8">M5 × 0.8</option><option value="6,1">M6 × 1</option><option value="8,1.25">M8 × 1.25</option><option value="10,1.5" selected>M10 × 1.5</option><option value="12,1.75">M12 × 1.75</option><option value="14,2">M14 × 2</option><option value="16,2">M16 × 2</option><option value="20,2.5">M20 × 2.5</option><option value="24,3">M24 × 3</option><option value="30,3.5">M30 × 3.5</option></select></div><div><label>Property class</label><select id="cx-fx1-cls" data-cx-change="fxCalcT()" onchange="cxR(this,event)"><option value="4.6">4.6</option><option value="5.8">5.8</option><option value="8.8" selected>8.8</option><option value="10.9">10.9</option><option value="12.9">12.9</option></select></div><div><label>Preload, % of proof load</label><input id="cx-fx1-pct" type="number" value="75" min="1" max="100" step="5" data-cx-input="fxCalcT()" oninput="cxR(this,event)"></div><div><label>Nut factor K</label><select id="cx-fx1-k" data-cx-change="fxCalcT()" onchange="cxR(this,event)"><option value="0.30">0.30 · nonplated, black</option><option value="0.20" selected>0.20 · zinc-plated / unknown</option><option value="0.18">0.18 · lubricated</option><option value="0.16">0.16 · cadmium-plated</option><option value="0.12">0.12 · anti-seize</option><option value="c">Custom value</option></select></div><div id="cx-fx1-kc-wrap" style="display:none"><label>Custom K</label><input id="cx-fx1-kc" type="number" value="0.15" min="0.05" max="0.5" step="0.01" data-cx-input="fxCalcT()" oninput="cxR(this,event)"></div><div><label>Tightening method</label><select id="cx-fx1-m" data-cx-change="fxCalcT()" onchange="cxR(this,event)"><option value="25" selected>Torque wrench ±25%</option><option value="15">Turn of the nut ±15%</option><option value="10">Load-indicating washers ±10%</option><option value="5">Elongation measurement ±5%</option><option value="1">Strain gages ±1%</option><option value="35">Feel ±35%</option></select></div></div><div class="fx-res" id="cx-fx1-res">—</div><div class="fx-note">The 75% default is the Shigley recommendation for a joint that is taken apart and reused. For a permanent joint: 90%. The result is a starting point: on a critical joint, <span dir="ltr" class="fx-m">K</span> is found by test.</div><div class="fx-src"><b>Sources:</b> <span dir="ltr"><a href="https://optimas.com/technical-resources/mechanical-physical-properties-steel-fasteners/" target="_blank" rel="noopener">ISO 898-1, values as tabulated by Optimas</a></span> · <span dir="ltr">Budynas &amp; Nisbett, Shigley's Mechanical Engineering Design, ch. 8</span> · <span dir="ltr"><a href="https://ntrs.nasa.gov/citations/19900009424" target="_blank" rel="noopener">NASA RP-1228, Fastener Design Manual (Barrett, 1990)</a></span></div></div>
+</div>
+<div class="cx-blk fx" data-cx-s="fasteners" data-cx-init="fxCalcC()">
+<div class="card"><div class="ctitle">2 · Allowable load in tension and shear</div><p>Proof load and breaking load per ISO 898-1, and the static design resistance of a single bolt per EN 1993-1-8: <span dir="ltr" class="fx-m">Ft,Rd = 0.9·fub·As / γM2</span> and <span dir="ltr" class="fx-m">Fv,Rd = αv·fub·A / γM2</span>, with <span dir="ltr" class="fx-m">γM2 = 1.25</span>.</p><div class="fx-cg"><div><label>Size (coarse thread)</label><select id="cx-fx2-size" data-cx-change="fxCalcC()" onchange="cxR(this,event)"><option value="3,0.5">M3 × 0.5</option><option value="4,0.7">M4 × 0.7</option><option value="5,0.8">M5 × 0.8</option><option value="6,1">M6 × 1</option><option value="8,1.25">M8 × 1.25</option><option value="10,1.5" selected>M10 × 1.5</option><option value="12,1.75">M12 × 1.75</option><option value="14,2">M14 × 2</option><option value="16,2">M16 × 2</option><option value="20,2.5">M20 × 2.5</option><option value="24,3">M24 × 3</option><option value="30,3.5">M30 × 3.5</option></select></div><div><label>Property class</label><select id="cx-fx2-cls" data-cx-change="fxCalcC()" onchange="cxR(this,event)"><option value="4.6">4.6</option><option value="5.8">5.8</option><option value="8.8" selected>8.8</option><option value="10.9">10.9</option><option value="12.9">12.9</option></select></div><div><label>Number of shear planes</label><input id="cx-fx2-n" type="number" value="1" min="1" max="4" step="1" data-cx-input="fxCalcC()" oninput="cxR(this,event)"></div><div><label>Shear plane passes through</label><select id="cx-fx2-pl" data-cx-change="fxCalcC()" onchange="cxR(this,event)"><option value="t">the thread</option><option value="s">the plain shank</option></select></div></div><div class="fx-res" id="cx-fx2-res">—</div><div class="fx-note"><span dir="ltr" class="fx-m">αv</span> is <span dir="ltr" class="fx-m">0.6</span> for classes 4.6 and 8.8 and <span dir="ltr" class="fx-m">0.5</span> for 5.8 and 10.9 when shear is in the thread, and <span dir="ltr" class="fx-m">0.6</span> when shear is in the plain shank. The calculation is static and for a single bolt: it does not check the connected parts (bearing, tear-out), fatigue, or combined tension and shear.</div><div class="fx-src"><b>Sources:</b> <span dir="ltr"><a href="https://optimas.com/technical-resources/mechanical-physical-properties-steel-fasteners/" target="_blank" rel="noopener">ISO 898-1, values as tabulated by Optimas</a></span> · <span dir="ltr"><a href="https://eurocodeapplied.com/design/en1993/bolt-design-properties" target="_blank" rel="noopener">EN 1993-1-8, Tables 3.1 and 3.4</a></span></div></div>
+</div>
+<div class="cx-blk fx" data-cx-s="fasteners" data-cx-init="fxCalcE();;fxCalcE(1)">
+<div class="card"><div class="ctitle">3 · Minimum thread engagement</div><p>The length at which the thread is as strong as the bolt. For equal-strength materials: <span dir="ltr" class="fx-m">Le0 = 2·As / (0.5·π·d2)</span>, with <span dir="ltr" class="fx-m">d2 = d − 0.64952·P</span>. When the internal-thread material is weaker than the bolt, multiply by the strength ratio <span dir="ltr" class="fx-m">J</span>.</p><div class="fx-cg"><div><label>Size (coarse thread)</label><select id="cx-fx3-size" data-cx-change="fxCalcE()" onchange="cxR(this,event)"><option value="3,0.5">M3 × 0.5</option><option value="4,0.7">M4 × 0.7</option><option value="5,0.8">M5 × 0.8</option><option value="6,1">M6 × 1</option><option value="8,1.25">M8 × 1.25</option><option value="10,1.5" selected>M10 × 1.5</option><option value="12,1.75">M12 × 1.75</option><option value="14,2">M14 × 2</option><option value="16,2">M16 × 2</option><option value="20,2.5">M20 × 2.5</option><option value="24,3">M24 × 3</option><option value="30,3.5">M30 × 3.5</option></select></div><div><label>Bolt class</label><select id="cx-fx3-cls" data-cx-change="fxCalcE()" onchange="cxR(this,event)"><option value="4.6">4.6</option><option value="5.8">5.8</option><option value="8.8">8.8</option><option value="10.9" selected>10.9</option><option value="12.9">12.9</option></select></div><div><label>Internal-thread material</label><select id="cx-fx3-pre" data-cx-change="fxCalcE(1)" onchange="cxR(this,event)"><option value="360" selected>Steel S235 and similar (Rm > 360)</option><option value="500">C35-type steel (Rm > 500)</option><option value="800">Heat-treated steel C45V / 42CrMo4V (Rm > 800)</option><option value="220">Grey cast iron GJL-250 (Rm > 220)</option><option value="c">Other material: enter Rm</option></select></div><div><label>Material Rm [MPa]</label><input id="cx-fx3-rm" type="number" value="360" min="50" max="2000" step="10" data-cx-input="fxCalcE()" oninput="cxR(this,event)"></div></div><div class="fx-res" id="cx-fx3-res">—</div><div class="fx-note">This is a first estimate by a simplified method. Add the chamfer length and the incomplete threads at the bottom of a blind hole. For cast iron and brittle materials, and for any critical joint, calculate per VDI 2230 or verify by test. The <span dir="ltr" class="fx-m">Rm</span> values in the list are the threshold values from the Bossard table.</div><div class="fx-src"><b>Sources:</b> <span dir="ltr"><a href="https://engineersedge.com/thread_strength/thread_minimum_length_engagement.htm" target="_blank" rel="noopener">FED-STD-H28/2B, simplified form as given by Engineers Edge</a></span> · <span dir="ltr"><a href="https://www.bossard.com/ie-en/knowledge-hub/resources/technical-information/length-of-engaged-thread/" target="_blank" rel="noopener">Bossard, Length of engaged thread</a></span> · <span dir="ltr"><a href="https://optimas.com/technical-resources/mechanical-physical-properties-steel-fasteners/" target="_blank" rel="noopener">ISO 898-1, values as tabulated by Optimas</a></span></div></div>
+</div>
+<div class="cx-h">From <a href="threads.html">Threads</a></div>
+<div class="cx-blk" data-cx-s="threads" data-cx-init="calcTh()">
+<div class="card"><div class="ctitle">&#128297; Quick Thread Calculator</div>
+<div class="cg">
+<div><label>Diameter D (mm)</label><input id="cx-th-d" type="number" value="10" min="1" data-cx-input="calcTh()" oninput="cxR(this,event)"></div>
+<div><label>Pitch P (mm, blank=coarse)</label><input id="cx-th-p" type="number" placeholder="Automatic" step="0.25" data-cx-input="calcTh()" oninput="cxR(this,event)"></div>
+</div>
+<div class="res" id="cx-th-r">—</div></div>
+</div>
+<div class="cx-h">From <a href="powertrans.html">Power Transmission</a></div>
+<div class="cx-blk" data-cx-s="powertrans" data-cx-init="calcPTRatio();;calcPTPower();;calcPTKey();;calcPTEnergy()">
+<div class="card"><div class="ctitle">🧮 Power Transmission Calculators</div>
+
+<div class="mc-grid">
+<div class="mc-item">
+<div class="mc-title">Belt/Chain Speed Ratio</div>
+<div class="cg">
+<div><label>Driver diameter/teeth (D1)</label><input id="cx-pt-d1" type="number" value="100" data-cx-input="calcPTRatio()" oninput="cxR(this,event)"></div>
+<div><label>Driven diameter/teeth (D2)</label><input id="cx-pt-d2" type="number" value="250" data-cx-input="calcPTRatio()" oninput="cxR(this,event)"></div>
+<div><label>Driver RPM (N1)</label><input id="cx-pt-n1" type="number" value="1450" data-cx-input="calcPTRatio()" oninput="cxR(this,event)"></div>
+</div>
+<div class="pt-res" id="cx-pt-ratio-r">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=belt%20chain%20speed%20ratio%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<div class="mc-item">
+<div class="mc-title">Power / Torque / RPM</div>
+<div class="cg">
+<div><label>Power (kW)</label><input id="cx-pt-p" type="number" value="5.5" data-cx-input="calcPTPower()" oninput="cxR(this,event)"></div>
+<div><label>RPM</label><input id="cx-pt-rpm" type="number" value="1450" data-cx-input="calcPTPower()" oninput="cxR(this,event)"></div>
+</div>
+<div class="pt-res" id="cx-pt-power-r">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=power%20torque%20RPM%20relationship%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<div class="mc-item">
+<div class="mc-title">Key Shear &amp; Bearing Stress</div>
+<div class="cg">
+<div><label>Torque (N·m)</label><input id="cx-pt-t" type="number" value="50" data-cx-input="calcPTKey()" oninput="cxR(this,event)"></div>
+<div><label>Shaft ⌀ (mm)</label><input id="cx-pt-sd" type="number" value="25" data-cx-input="calcPTKey()" oninput="cxR(this,event)"></div>
+<div><label>Key width (mm)</label><input id="cx-pt-kw" type="number" value="8" data-cx-input="calcPTKey()" oninput="cxR(this,event)"></div>
+<div><label>Key height (mm)</label><input id="cx-pt-kh" type="number" value="7" data-cx-input="calcPTKey()" oninput="cxR(this,event)"></div>
+<div><label>Key length (mm)</label><input id="cx-pt-kl" type="number" value="30" data-cx-input="calcPTKey()" oninput="cxR(this,event)"></div>
+</div>
+<div class="pt-res" id="cx-pt-key-r">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=key%20shear%20bearing%20stress%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<div class="mc-item">
+<div class="mc-title">Clutch/Brake Kinetic Energy</div>
+<div class="cg">
+<div><label>Moment of Inertia (kg·m²)</label><input id="cx-pt-i" type="number" value="0.05" step="0.001" data-cx-input="calcPTEnergy()" oninput="cxR(this,event)"></div>
+<div><label>RPM</label><input id="cx-pt-erpm" type="number" value="1450" data-cx-input="calcPTEnergy()" oninput="cxR(this,event)"></div>
+</div>
+<div class="pt-res" id="cx-pt-energy-r">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=clutch%20brake%20kinetic%20energy%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- CX:end -->
+</div>
 
 <!-- ====================== GEARS ====================== -->
 <div id="calc-gears" class="calc-sec">
@@ -878,7 +1127,108 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20measurement%20over%20pins%20balls%20tooth%20thickness" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
-</div></div>
+</div><!-- CX:start gears -->
+<div class="cx-wrap">
+<div class="cx-h">From <a href="gears.html">Gears</a></div>
+<div class="cx-blk" data-cx-s="gears" data-cx-init="calcGear()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--green)">Gear Geometry Calculator</div>
+<div class="cg">
+<div><label>Module m</label>
+<select id="cx-gr-m" data-cx-change="calcGear()" onchange="cxR(this,event)">
+<option value="0.5">0.5</option><option value="0.8">0.8</option><option value="1">1</option>
+<option value="1.25">1.25</option><option value="1.5">1.5</option><option value="2" selected>2</option>
+<option value="2.5">2.5</option><option value="3">3</option><option value="4">4</option>
+<option value="5">5</option><option value="6">6</option><option value="8">8</option><option value="10">10</option>
+</select></div>
+<div><label>z — Number of Teeth</label><input id="cx-gr-z" type="number" value="20" min="6" data-cx-input="calcGear()" oninput="cxR(this,event)"></div>
+<div><label>Pressure Angle α</label>
+<select id="cx-gr-a" data-cx-change="calcGear()" onchange="cxR(this,event)">
+<option value="20" selected>20° (Standard)</option>
+<option value="14.5">14.5° (Old)</option>
+<option value="25">25° (Heavy)</option>
+</select></div>
+<div><label>Tooth Width b (mm)</label><input id="cx-gr-b" type="number" value="30" data-cx-input="calcGear()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-gr-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20geometry%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="gears" data-cx-init="calcGearPair()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--green)">Gear Pair Calculator</div>
+<div class="cg">
+<div><label>Module m</label>
+<select id="cx-gp-m" data-cx-change="calcGearPair()" onchange="cxR(this,event)">
+<option value="1">1</option><option value="1.5">1.5</option><option value="2" selected>2</option>
+<option value="2.5">2.5</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+</select></div>
+<div><label>z₁ — Pinion</label><input id="cx-gp-z1" type="number" value="18" min="6" data-cx-input="calcGearPair()" oninput="cxR(this,event)"></div>
+<div><label>z₂ — Gear</label><input id="cx-gp-z2" type="number" value="54" min="6" data-cx-input="calcGearPair()" oninput="cxR(this,event)"></div>
+<div><label>n₁ — Input RPM</label><input id="cx-gp-n1" type="number" value="1450" data-cx-input="calcGearPair()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-gp-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20pair%20calculation%20center%20distance%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="gears" data-cx-init="calcGearLewis()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--green)">Tooth Strength Calculator — Lewis</div>
+<div class="cg">
+<div><label>Module m</label><input id="cx-gl-m" type="number" value="2" step="0.5" data-cx-input="calcGearLewis()" oninput="cxR(this,event)"></div>
+<div><label>Tooth Width b (mm)</label><input id="cx-gl-b" type="number" value="30" data-cx-input="calcGearLewis()" oninput="cxR(this,event)"></div>
+<div><label>Tangential Force Ft (N)</label><input id="cx-gl-ft" type="number" value="2000" data-cx-input="calcGearLewis()" oninput="cxR(this,event)"></div>
+<div><label>Form Factor Y</label>
+<select id="cx-gl-y" data-cx-change="calcGearLewis()" onchange="cxR(this,event)">
+<option value="0.245">z=12 → Y=0.245</option><option value="0.261">z=14 → Y=0.261</option>
+<option value="0.277">z=16 → Y=0.277</option><option value="0.290">z=18 → Y=0.290</option>
+<option value="0.308" selected>z=20 → Y=0.308</option><option value="0.322">z=25 → Y=0.322</option>
+<option value="0.340">z=30 → Y=0.340</option><option value="0.355">z=35 → Y=0.355</option>
+<option value="0.369">z=40 → Y=0.369</option><option value="0.390">z=50 → Y=0.390</option>
+<option value="0.408">z=75 → Y=0.408</option><option value="0.422">z=∞ → Y=0.422</option>
+</select></div>
+<div><label>Dynamic Factor Kv</label>
+<select id="cx-gl-kv" data-cx-change="calcGearLewis()" onchange="cxR(this,event)">
+<option value="1.1">1.1 — fast, high precision</option>
+<option value="1.3" selected>1.3 — medium</option>
+<option value="1.5">1.5 — slow, coarse</option>
+</select></div>
+</div>
+<div id="cx-gl-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Lewis%20gear%20tooth%20strength%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="gears" data-cx-init="calcRack()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--green)">Rack &amp; Pinion Calculator</div>
+<div class="cg">
+<div><label>Module m</label>
+<select id="cx-rp-m" data-cx-change="calcRack()" onchange="cxR(this,event)">
+<option value="1">1</option><option value="2" selected>2</option><option value="3">3</option>
+<option value="4">4</option><option value="5">5</option>
+</select></div>
+<div><label>z — Pinion Teeth</label><input id="cx-rp-z" type="number" value="20" data-cx-input="calcRack()" oninput="cxR(this,event)"></div>
+<div><label>n — RPM</label><input id="cx-rp-n" type="number" value="100" data-cx-input="calcRack()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-rp-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=rack%20and%20pinion%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="gears" data-cx-init="calcPlanetary()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--green)">Planetary Gearbox Calculator</div>
+<div class="cg">
+<div><label>zS — Sun Teeth</label><input id="cx-pl-zs" type="number" value="20" data-cx-input="calcPlanetary()" oninput="cxR(this,event)"></div>
+<div><label>zP — Planet Teeth</label><input id="cx-pl-zp" type="number" value="20" data-cx-input="calcPlanetary()" oninput="cxR(this,event)"></div>
+<div><label>n1 — Input RPM (Sun)</label><input id="cx-pl-n" type="number" value="1450" data-cx-input="calcPlanetary()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-pl-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=planetary%20gearbox%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+</div>
+<!-- CX:end -->
+</div>
 
 <!-- ====================== BEARINGS ====================== -->
 <div id="calc-bearings" class="calc-sec">
@@ -936,7 +1286,81 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20designation%20decoder%20number%20meaning" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
-</div></div>
+</div><!-- CX:start bearings -->
+<div class="cx-wrap">
+<div class="cx-h">From <a href="bearings.html">Bearings</a></div>
+<div class="cx-blk" data-cx-s="bearings" data-cx-init="decodeBearing()">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--orange)">Bearing Number Decoder</div>
+<div><span class="mc-badge b-green">Quick Tool</span></div>
+<div class="cg">
+<div><label>Bearing Number</label><input type="text" id="cx-br-num" value="6205" placeholder="6205 / 7310B / NU208" data-cx-input="decodeBearing()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-br-decode" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:8px;font-size:12px;line-height:2;color:var(--muted)">Enter a bearing number to decode</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20number%20decoder%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="bearings" data-cx-init="calcBearing()">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--orange)">L10h Calculator</div>
+<div class="cg">
+<div><label>C — Dynamic Load (kN)</label><input id="cx-br-c" type="number" value="25.5" step="0.1" data-cx-input="calcBearing()" oninput="cxR(this,event)"></div>
+<div><label>Fr — Radial (N)</label><input id="cx-br-fr" type="number" value="5000" data-cx-input="calcBearing()" oninput="cxR(this,event)"></div>
+<div><label>Fa — Axial (N)</label><input id="cx-br-fa" type="number" value="1000" data-cx-input="calcBearing()" oninput="cxR(this,event)"></div>
+<div><label>e (from catalog)</label><input id="cx-br-e" type="number" value="0.30" step="0.01" data-cx-input="calcBearing()" oninput="cxR(this,event)"></div>
+<div><label>Y (from catalog)</label><input id="cx-br-y" type="number" value="1.8" step="0.1" data-cx-input="calcBearing()" oninput="cxR(this,event)"></div>
+<div><label>n — Speed (RPM)</label><input id="cx-br-n" type="number" value="1450" data-cx-input="calcBearing()" oninput="cxR(this,event)"></div>
+<div><label>Type</label><select id="cx-br-type" data-cx-change="calcBearing()" onchange="cxR(this,event)"><option value="3">Ball (p=3)</option><option value="3.333">Roller (p=10/3)</option></select></div>
+</div>
+<div class="res" id="cx-br-result">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20life%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="bearings" data-cx-init="calcBearFull()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--orange)">L10h Calculator — Bearing Life</div>
+<div class="cg">
+<div><label>C — Dynamic Load (kN)</label><input id="cx-bc-c" type="number" value="25.5" step="0.1" data-cx-input="calcBearFull()" oninput="cxR(this,event)"></div>
+<div><label>Fr — Radial Load (N)</label><input id="cx-bc-fr" type="number" value="5000" data-cx-input="calcBearFull()" oninput="cxR(this,event)"></div>
+<div><label>Fa — Axial Load (N)</label><input id="cx-bc-fa" type="number" value="1000" data-cx-input="calcBearFull()" oninput="cxR(this,event)"></div>
+<div><label>e (from catalog, 0.22-0.44)</label><input id="cx-bc-e" type="number" value="0.30" step="0.01" data-cx-input="calcBearFull()" oninput="cxR(this,event)"></div>
+<div><label>Y (from catalog, 1.4-2.5)</label><input id="cx-bc-y" type="number" value="1.8" step="0.1" data-cx-input="calcBearFull()" oninput="cxR(this,event)"></div>
+<div><label>n — Speed (RPM)</label><input id="cx-bc-n" type="number" value="1450" data-cx-input="calcBearFull()" oninput="cxR(this,event)"></div>
+<div><label>Bearing Type</label>
+<select id="cx-bc-type" data-cx-change="calcBearFull()" onchange="cxR(this,event)">
+<option value="3">Ball (p=3)</option>
+<option value="3.333">Roller (p=10/3)</option>
+</select></div>
+</div>
+<div id="cx-bc-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20life%20calculator%20L10h%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="bearings" data-cx-init="calcNdm()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--orange)">ndm Calculator — Maximum Speed</div>
+<div class="cg">
+<div><label>d — Bore Diameter (mm)</label><input id="cx-ndm-d" type="number" value="25" data-cx-input="calcNdm()" oninput="cxR(this,event)"></div>
+<div><label>D — Outer Diameter (mm)</label><input id="cx-ndm-D" type="number" value="52" data-cx-input="calcNdm()" oninput="cxR(this,event)"></div>
+<div><label>n — Speed (RPM)</label><input id="cx-ndm-n" type="number" value="12000" data-cx-input="calcNdm()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-ndm-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20speed%20limit%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="bearings" data-cx-init="decodeBearFull()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--orange)">Bearing Number Decoder</div>
+<div class="cg">
+<div><label>Bearing Number (e.g.: 6205-2RS-C3)</label>
+<input id="cx-bc-num" type="text" value="6205" placeholder="6205 / 7310B / NU208" data-cx-input="decodeBearFull()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-bc-decode" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:8px;font-size:12px;line-height:2;color:var(--muted)">Enter a bearing number to decode</div>
+</div>
+</div>
+</div>
+<!-- CX:end -->
+</div>
 
 <!-- ====================== SPRINGS ====================== -->
 <div id="calc-springs" class="calc-sec">
@@ -1008,7 +1432,48 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=Belleville%20washer%20disc%20spring%20design%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
-</div></div>
+</div><!-- CX:start springs -->
+<div class="cx-wrap">
+<div class="cx-h">From <a href="springs.html">Springs</a></div>
+<div class="cx-blk" data-cx-s="springs" data-cx-init="calcSpringFull()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--blue)">Compression / Extension Spring Calculator</div>
+<div class="cg">
+<div><label>d — Wire Diameter (mm)</label><input id="cx-sp-d" type="number" value="3" step="0.1" data-cx-input="calcSpringFull()" oninput="cxR(this,event)"></div>
+<div><label>D — Mean Diameter (mm)</label><input id="cx-sp-D" type="number" value="25" data-cx-input="calcSpringFull()" oninput="cxR(this,event)"></div>
+<div><label>n — Active Coils</label><input id="cx-sp-n" type="number" value="8" data-cx-input="calcSpringFull()" oninput="cxR(this,event)"></div>
+<div><label>G — Shear Modulus (GPa)</label>
+<select id="cx-sp-G" data-cx-change="calcSpringFull()" onchange="cxR(this,event)">
+<option value="80">C Steel / Cr-V / Cr-Si (80)</option>
+<option value="69">SS 302/304 (69)</option>
+<option value="72">SS 17-7PH (72)</option>
+<option value="77">Inconel 718 (77)</option>
+<option value="44">Phosphor Bronze (44)</option>
+<option value="48">Beryllium Cu (48)</option>
+</select></div>
+<div><label>F — Load (N)</label><input id="cx-sp-f" type="number" value="100" data-cx-input="calcSpringFull()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-sp-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=compression%20spring%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="springs" data-cx-init="calcTorsionSpr()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--blue)">Torsion Spring Calculator</div>
+<div class="cg">
+<div><label>d — Wire Diameter (mm)</label><input id="cx-st-d" type="number" value="3" step="0.1" data-cx-input="calcTorsionSpr()" oninput="cxR(this,event)"></div>
+<div><label>D — Mean Diameter (mm)</label><input id="cx-st-D" type="number" value="25" data-cx-input="calcTorsionSpr()" oninput="cxR(this,event)"></div>
+<div><label>n — Active Coils</label><input id="cx-st-n" type="number" value="8" data-cx-input="calcTorsionSpr()" oninput="cxR(this,event)"></div>
+<div><label>E — Elastic Modulus (GPa)</label><input id="cx-st-E" type="number" value="207" data-cx-input="calcTorsionSpr()" oninput="cxR(this,event)"></div>
+<div><label>T — Moment (N·mm)</label><input id="cx-st-T" type="number" value="500" data-cx-input="calcTorsionSpr()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-st-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=torsion%20spring%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+</div>
+<!-- CX:end -->
+</div>
 
 <!-- ====================== QUALITY ====================== -->
 <div id="calc-quality" class="calc-sec">
@@ -1108,7 +1573,206 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=FMEA%20RPN%20risk%20priority%20number%20explained" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
-</div></div>
+</div><!-- CX:start quality -->
+<div class="cx-wrap">
+<div class="cx-h">From <a href="inspection.html">Inspection & Quality</a></div>
+<div class="cx-blk" data-cx-s="inspection" data-cx-init="calcAQL()">
+<div class="card"><div class="ctitle">🎯 AQL &amp; Acceptance Sampling Plans</div>
+<div class="machine-grid">
+
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">AQL — Acceptable Quality Level</div>
+<div><span class="mc-badge b-blue">ISO 2859-1</span><span class="mc-badge b-orange">MIL-STD-1916</span></div>
+<div class="spec-row"><span class="spec-key">AQL 0.065</span><span class="spec-val">defense/aerospace — critical</span></div>
+<div class="spec-row"><span class="spec-key">AQL 0.25</span><span class="spec-val">medical/critical — minimum</span></div>
+<div class="spec-row"><span class="spec-key">AQL 1.0</span><span class="spec-val">most common — general industry</span></div>
+<div class="spec-row"><span class="spec-key">AQL 4.0</span><span class="spec-val">mass production — lower quality</span></div>
+<div class="spec-row"><span class="spec-key">Inspection Levels</span><span class="spec-val">I=reduced · II=normal · III=tightened</span></div>
+<a href="https://www.youtube.com/results?search_query=AQL%20acceptable%20quality%20level%20sampling%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">&#9654; YouTube</a></div>
+
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">Letter Code + Sample Size</div>
+<div><span class="mc-badge b-blue">ISO 2859-1 Table</span></div>
+<div class="spec-row"><span class="spec-key">N 2-8 → Code A</span><span class="spec-val">n=2</span></div>
+<div class="spec-row"><span class="spec-key">N 9-15 → Code B</span><span class="spec-val">n=3</span></div>
+<div class="spec-row"><span class="spec-key">N 51-90 → Code E</span><span class="spec-val">n=13</span></div>
+<div class="spec-row"><span class="spec-key">N 281-500 → Code H</span><span class="spec-val">n=50</span></div>
+<div class="spec-row"><span class="spec-key">N 1201-3200 → Code K</span><span class="spec-val">n=125</span></div>
+<div class="spec-row"><span class="spec-key">N &gt;500,000 → Code R</span><span class="spec-val">n=2000</span></div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=AQL%20sampling%20code%20letter%20sample%20size%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">Switching Rules</div>
+<div><span class="mc-badge b-green">Normal → Tightened → Reduced</span></div>
+<div class="spec-row"><span class="spec-key">Normal → Tightened</span><span class="spec-val">2 of 5 lots rejected</span></div>
+<div class="spec-row"><span class="spec-key">Tightened → Normal</span><span class="spec-val">5 consecutive lots passed</span></div>
+<div class="spec-row"><span class="spec-key">Normal → Reduced</span><span class="spec-val">10 consecutive lots passed</span></div>
+<div class="spec-row"><span class="spec-key">Reduced → Normal</span><span class="spec-val">rejection / out-of-bounds score</span></div>
+<div style="font-size:11px;margin-top:6px;color:var(--muted)">Tightened = larger n ← ↑inspection cost!</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=AQL%20switching%20rules%20normal%20tightened%20reduced%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+
+<div style="margin-top:14px">
+<div class="ctitle" style="font-size:14px">🧮 Quick AQL Calculator</div>
+<div class="cg">
+<div><label>Lot Size N</label><input type="number" id="cx-aql-n" value="500" data-cx-input="calcAQL()" oninput="cxR(this,event)"></div>
+<div><label>AQL</label>
+<select id="cx-aql-val" data-cx-change="calcAQL()" onchange="cxR(this,event)">
+<option value="0.065">0.065 — defense/aerospace</option>
+<option value="0.25">0.25 — critical</option>
+<option value="1.0" selected>1.0 — general</option>
+<option value="2.5">2.5 — standard</option>
+<option value="4.0">4.0 — mass production</option>
+</select></div>
+<div><label>Inspection Level</label>
+<select id="cx-aql-level" data-cx-change="calcAQL()" onchange="cxR(this,event)">
+<option value="I">Level I — reduced</option>
+<option value="II" selected>Level II — normal</option>
+<option value="III">Level III — tightened</option>
+</select></div>
+</div>
+<div id="cx-aql-result" class="res">—</div>
+</div>
+
+<div style="margin-top:16px"><div class="ctitle" style="font-size:14px">🎯 Advanced Sampling Methods</div>
+<div class="machine-grid">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">Variables Sampling — ISO 3951</div>
+<div><span class="mc-badge b-blue">Quantitative vs. Attribute</span><span class="mc-badge b-green">Smaller n!</span></div>
+<div class="spec-row"><span class="spec-key">Principle</span><span class="spec-val">quantitative measurement → smaller n than Attribute</span></div>
+<div class="spec-row"><span class="spec-key">Example</span><span class="spec-val">AQL 1.0 N=500: Attribute n=50 · Variables n=18!</span></div>
+<div class="spec-row"><span class="spec-key">Standard</span><span class="spec-val">ISO 3951-1/2/3 / MIL-STD-414</span></div>
+<div class="spec-row"><span class="spec-key">Condition</span><span class="spec-val">σ known (Z formula) or unknown (S formula)</span></div>
+<div class="spec-row"><span class="spec-key">Limitation</span><span class="spec-val">normality is mandatory!</span></div>
+<div style="font-size:11px;margin-top:6px;color:var(--muted)">↓significant inspection cost for measurable parameters</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=ISO%203951%20variables%20sampling%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">Zero Acceptance (c=0) — ANSI/ASQ Z1.4</div>
+<div><span class="mc-badge b-red">c=0</span><span class="mc-badge b-orange">↑↑Consumer Protection</span></div>
+<div class="spec-row"><span class="spec-key">Principle</span><span class="spec-val">0 defects acceptable — reject on the first one!</span></div>
+<div class="spec-row"><span class="spec-key">n for c=0</span><span class="spec-val">larger than standard AQL</span></div>
+<div class="spec-row"><span class="spec-key">Advantage</span><span class="spec-val">↑protection · simple · no Tightened switching</span></div>
+<div class="spec-row"><span class="spec-key">Use</span><span class="spec-val">medical · defense · life-safety risk</span></div>
+<div style="font-size:11px;margin-top:6px;color:var(--muted)">Standard ISO 2859-1: c=1 · Zero Acceptance: c=0 (stricter)</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=zero%20acceptance%20sampling%20c%3D0%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">Skip-Lot Sampling</div>
+<div><span class="mc-badge b-green">↓Inspection Cost</span><span class="mc-badge b-blue">Approved Supplier</span></div>
+<div class="spec-row"><span class="spec-key">ANSI/ASQ S1</span><span class="spec-val">inspect 1 of k lots</span></div>
+<div class="spec-row"><span class="spec-key">Entry</span><span class="spec-val">4 consecutive defect-free lots</span></div>
+<div class="spec-row"><span class="spec-key">k=2</span><span class="spec-val">inspect 50% of lots</span></div>
+<div class="spec-row"><span class="spec-key">Cancellation</span><span class="spec-val">1 defect → return to standard inspection</span></div>
+<div style="font-size:11px;margin-top:6px;color:var(--muted)">Requires: approved AVL + clean history + ISO 9001</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=skip-lot%20sampling%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">OC Curve — Plan Performance Curve</div>
+<div><span class="mc-badge b-purple">Producer/Consumer Risk</span></div>
+<div class="spec-row"><span class="spec-key">OC Curve</span><span class="spec-val">P(accept) vs. lot defect rate</span></div>
+<div class="spec-row"><span class="spec-key">α (Producer's Risk)</span><span class="spec-val">P(reject AQL lot) = 0.05 (5%)</span></div>
+<div class="spec-row"><span class="spec-key">β (Consumer's Risk)</span><span class="spec-val">P(accept LTPD lot) = 0.10 (10%)</span></div>
+<div class="spec-row"><span class="spec-key">LTPD</span><span class="spec-val">Lot Tolerance Percent Defective</span></div>
+<div style="font-size:11px;margin-top:6px;color:var(--muted)">↑n → sharper OC Curve → ↑protection · ↑cost<br>Always: ↑n = ↓β (consumer's risk)</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=OC%20curve%20operating%20characteristic%20sampling%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div></div></div>
+</div>
+<div class="cx-blk" data-cx-s="inspection" data-cx-init="calcCpk()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--blue)">Cpk Calculator — Process Capability</div>
+<div class="cg">
+<div><label>USL (upper limit)</label><input type="number" id="cx-cpk-usl" value="10.05" step="0.001" data-cx-input="calcCpk()" oninput="cxR(this,event)"></div>
+<div><label>LSL (lower limit)</label><input type="number" id="cx-cpk-lsl" value="9.95" step="0.001" data-cx-input="calcCpk()" oninput="cxR(this,event)"></div>
+<div><label>Process Mean μ</label><input type="number" id="cx-cpk-mean" value="10.01" step="0.001" data-cx-input="calcCpk()" oninput="cxR(this,event)"></div>
+<div><label>Standard Deviation σ</label><input type="number" id="cx-cpk-sigma" value="0.008" step="0.001" data-cx-input="calcCpk()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-cpk-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Cpk%20process%20capability%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="inspection" data-cx-init="calcGRR()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--blue)">Quick Gage R&amp;R Calculator</div>
+<div class="cg">
+<div><label>Part Tolerance (Tol)</label><input type="number" id="cx-grr-tol" value="0.1" step="0.01" data-cx-input="calcGRR()" oninput="cxR(this,event)"></div>
+<div><label>R&amp;R Std. Dev. (σ_rr)</label><input type="number" id="cx-grr-sigma" value="0.006" step="0.001" data-cx-input="calcGRR()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-grr-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=gauge%20R%26R%20quick%20method%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="inspection" data-cx-init="calcTUR()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--blue)">TUR Calculator — Test Uncertainty Ratio</div>
+<div class="cg">
+<div><label>Part Tolerance T (mm)</label><input type="number" id="cx-tur-tol" value="0.1" step="0.001" data-cx-input="calcTUR()" oninput="cxR(this,event)"></div>
+<div><label>Calibration Uncertainty U (mm)</label><input type="number" id="cx-tur-u" value="0.008" step="0.001" data-cx-input="calcTUR()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-tur-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=TUR%20test%20uncertainty%20ratio%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="inspection" data-cx-init="calcDPMO()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--blue)">DPMO &amp; Sigma Level Calculator</div>
+<div class="cg">
+<div><label>Total Units Inspected</label><input type="number" id="cx-dpm-total" value="1000" data-cx-input="calcDPMO()" oninput="cxR(this,event)"></div>
+<div><label>Defects Found</label><input type="number" id="cx-dpm-def" value="5" data-cx-input="calcDPMO()" oninput="cxR(this,event)"></div>
+<div><label>Opportunities per Unit</label><input type="number" id="cx-dpm-opp" value="1" data-cx-input="calcDPMO()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-dpm-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=sigma%20level%20DPMO%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="inspection" data-cx-init="calcSineBar()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--blue)">Sine Bar Calculator — Precise Angle</div>
+<div class="cg">
+<div><label>Sine Bar Length L (mm)</label>
+<select id="cx-sb-l" data-cx-change="calcSineBar()" onchange="cxR(this,event)">
+<option value="100">100mm</option>
+<option value="200" selected>200mm</option>
+<option value="300">300mm</option>
+</select></div>
+<div><label>Desired Angle θ (°)</label><input type="number" id="cx-sb-angle" value="15" step="0.5" data-cx-input="calcSineBar()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-sb-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=sine%20bar%20calculation%20angle%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-h">From <a href="fmea.html">FMEA</a></div>
+<div class="cx-blk" data-cx-s="fmea" data-cx-init="calcFMEA()">
+<div class="card"><div class="ctitle">🧮 RPN Calculator</div>
+<div class="cg">
+<div><label>S — Severity (1-10)</label><select id="cx-fm-s" data-cx-change="calcFMEA()" onchange="cxR(this,event)">
+<option value="1">1 — No effect</option><option value="2">2 — Minimal</option><option value="3">3 — Slight</option>
+<option value="4">4 — Mild-moderate</option><option value="5" selected>5 — Moderate</option><option value="6">6 — Significant</option>
+<option value="7">7 — High</option><option value="8">8 — Very high</option><option value="9">9 — Critical</option>
+<option value="10">10 — Hazardous, life-threatening</option></select></div>
+<div><label>O — Occurrence (1-10)</label><select id="cx-fm-o" data-cx-change="calcFMEA()" onchange="cxR(this,event)">
+<option value="1">1 — Almost impossible</option><option value="2">2 — Very rare</option><option value="3" selected>3 — Rare</option>
+<option value="4">4 — Occasional</option><option value="5">5 — Low</option><option value="6">6 — Moderate</option>
+<option value="7">7 — Moderately high</option><option value="8">8 — High</option><option value="9">9 — Very high</option>
+<option value="10">10 — Almost certain</option></select></div>
+<div><label>D — Detection (1-10)</label><select id="cx-fm-d" data-cx-change="calcFMEA()" onchange="cxR(this,event)">
+<option value="1">1 — Certain detection</option><option value="2">2 — Almost certain</option><option value="3">3 — High</option>
+<option value="4" selected>4 — Moderately high</option><option value="5">5 — Moderate</option><option value="6">6 — Low-moderate</option>
+<option value="7">7 — Low</option><option value="8">8 — Very low</option><option value="9">9 — Remote</option>
+<option value="10">10 — Almost impossible to detect</option></select></div>
+</div>
+<div id="cx-fm-result" class="res">—</div>
+<div class="note">RPN = S × O × D · Maximum = 1000 · Action threshold: RPN&gt;100 (general) / &gt;50 (safety)</div></div>
+</div>
+</div>
+<!-- CX:end -->
+</div>
 
 <!-- ====================== COSTS ====================== -->
 <div id="calc-costs" class="calc-sec">
@@ -1233,7 +1897,226 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=raw%20material%20stock%20size%20machining%20allowance%20cost" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
+</div><!-- CX:start costs -->
+<div class="cx-wrap">
+<div class="cx-h">From <a href="pricing.html">Pricing</a></div>
+<div class="cx-blk" data-cx-s="pricing" data-cx-init="calcFullPrice()">
+<div class="card"><div class="ctitle">🧮 Cost Calculator — Machined Part</div>
+
+<div class="tip-box" style="margin-bottom:14px">
+<b>How to use:</b> Fill in the 4 cards from top to bottom. The result updates automatically.<br>
+<b>Not sure what to enter?</b> Click one of the examples below — the calculator will populate with realistic values for a typical part.
+</div>
+
+<!-- PRESETS -->
+<div style="margin-bottom:14px">
+<div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--orange,#fb923c)">⚡ Ready-made examples — click to load:</div>
+<div style="display:flex;flex-wrap:wrap;gap:5px">
+  <div style="width:100%;font-size:10px;color:var(--muted);margin-bottom:2px">⚙️ Turning:</div>
+  <button class="prc-tab" data-cx-click="loadPreset('pin')" onclick="cxR(this,event)" style="font-size:10px">📌 Simple Pin</button>
+  <button class="prc-tab" data-cx-click="loadPreset('shaft')" onclick="cxR(this,event)" style="font-size:10px">⚙️ Precision Shaft</button>
+  <button class="prc-tab" data-cx-click="loadPreset('swiss')" onclick="cxR(this,event)" style="font-size:10px">🏥 Medical Swiss</button>
+  <div style="width:100%;font-size:10px;color:var(--muted);margin-bottom:2px;margin-top:4px">⚙️ Milling:</div>
+  <button class="prc-tab" data-cx-click="loadPreset('bracket')" onclick="cxR(this,event)" style="font-size:10px">📐 Simple Al Bracket</button>
+  <button class="prc-tab" data-cx-click="loadPreset('pocket')" onclick="cxR(this,event)" style="font-size:10px">🔲 Internal Pocket</button>
+  <button class="prc-tab" data-cx-click="loadPreset('plate')" onclick="cxR(this,event)" style="font-size:10px">📋 SS Plate</button>
+  <button class="prc-tab" data-cx-click="loadPreset('housing')" onclick="cxR(this,event)" style="font-size:10px">🏗️ Complex Housing</button>
+  <button class="prc-tab" data-cx-click="loadPreset('mold')" onclick="cxR(this,event)" style="font-size:10px">💎 3D Mold</button>
+  <button class="prc-tab" data-cx-click="loadPreset('aero')" onclick="cxR(this,event)" style="font-size:10px">✈️ Aerospace 5-Axis</button>
+</div>
+</div>
+
+<div class="machine-grid">
+
+<!-- ===== CARD 1: RAW MATERIAL ===== -->
+<div class="machine-card">
+<div class="mc-title" style="color:var(--orange,#fb923c)">📦 Step 1 — Raw Material</div>
+<div style="font-size:10px;color:var(--muted);margin-bottom:8px;line-height:1.6">
+How much material do you need to buy to produce one part? The finished part's weight is multiplied by the waste factor (BTF) — because more material always goes in than remains in the finished part.
+</div>
+<div class="cg">
+  <div>
+    <label>Finished Part Weight (kg)</label>
+    <div style="font-size:9px;color:var(--muted)">Weigh the part or calculate from CAD. Not the raw stock — the finished part!</div>
+    <input id="cx-pc-wt" type="number" value="0.3" step="0.05" data-cx-input="calcFullPrice()" oninput="cxR(this,event)">
+  </div>
+  <div>
+    <label>Waste Factor — Buy-to-Fly (BTF)</label>
+    <div style="font-size:9px;color:var(--muted)">How many kg of raw stock you need to buy for every kg of finished part. BTF 1.3 = 30% waste.</div>
+    <select id="cx-pc-btf" data-cx-change="calcFullPrice()" onchange="cxR(this,event)">
+      <option value="1.1">1.1 — Bar shaft, almost no waste</option>
+      <option value="1.3" selected>1.3 — Turning + light milling (common)</option>
+      <option value="1.6">1.6 — Pockets / complex profile</option>
+      <option value="2.5">2.5 — Deep pockets / thin walls</option>
+      <option value="4.0">4.0 — Hog-out from plate (lots of waste)</option>
+      <option value="8.0">8.0 — Monolithic aerospace (most material becomes chips)</option>
+    </select>
+  </div>
+  <div>
+    <label>Material Type (₪ per kg)</label>
+    <div style="font-size:9px;color:var(--muted)">Approximate price per kg of bar/plate at medium quantity in Israel.</div>
+    <select id="cx-pc-mat" data-cx-change="calcFullPrice()" onchange="cxR(this,event)">
+      <option value="8">Steel 1018/20 (~₪8) — cheapest</option>
+      <option value="12">Steel 1045 (~₪12) — general</option>
+      <option value="15">12L14 Free-Cut (~₪15) — excellent machinability</option>
+      <option value="18">Steel 4140 (~₪18) — high strength</option>
+      <option value="28">Steel 4340 (~₪28) — aerospace/defense</option>
+      <option value="45">SS 303 (~₪45) — stainless + machinability</option>
+      <option value="55">SS 304 (~₪55) — general stainless</option>
+      <option value="75">SS 316L (~₪75) — stainless, chemical/marine</option>
+      <option value="120">SS 17-4PH (~₪120) — hardened stainless</option>
+      <option value="38" selected>Al 6061-T6 (~₪38) — general aluminum</option>
+      <option value="58">Al 7075-T6 (~₪58) — aerospace aluminum</option>
+      <option value="600">Ti-6Al-4V (~₪600) — titanium (expensive!)</option>
+      <option value="1200">Inconel 718 (~₪1200) — superalloy (very expensive!)</option>
+      <option value="90">Brass C360 (~₪90) — excellent machinability</option>
+      <option value="75">Bronze C932 (~₪75) — bearings/bushings</option>
+      <option value="40">POM / Delrin (~₪40) — engineering plastic</option>
+    </select>
+  </div>
+</div>
+<div class="res" id="cx-pc-r1" style="margin-top:8px">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20raw%20material%20cost%20estimating%20bar%20stock%20plate" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<!-- ===== CARD 2: MACHINING ===== -->
+<div class="machine-card">
+<div class="mc-title" style="color:var(--orange,#fb923c)">⚙️ Step 2 — Machining</div>
+<div style="font-size:10px;color:var(--muted);margin-bottom:8px;line-height:1.6">
+How long it takes to set up the machine (Setup) and how long the machine runs on each part. Setup is divided across the whole quantity — the more parts, the lower the setup cost per part.
+</div>
+<div class="cg">
+  <div>
+    <label>Total Setup (minutes)</label>
+    <div style="font-size:9px;color:var(--muted)">Machine setup time: fixturing, tool setting, zero setting, first-article run. If there are 2 OPs (setups) — add both together.</div>
+    <input id="cx-pc-setup" type="number" value="45" step="5" data-cx-input="calcFullPrice()" oninput="cxR(this,event)">
+  </div>
+  <div>
+    <label>Machine Time per Part (minutes)</label>
+    <div style="font-size:9px;color:var(--muted)">How many minutes the machine runs on one part, including all operations (OPs). A simple pin = 2-5 minutes. A complex part = 60-120 minutes.</div>
+    <input id="cx-pc-mach" type="number" value="25" step="1" data-cx-input="calcFullPrice()" oninput="cxR(this,event)">
+  </div>
+  <div>
+    <label>Machine Type (₪ per hour)</label>
+    <div style="font-size:9px;color:var(--muted)">Machine hour rate including: operator, machine depreciation, electricity, cutting tools, coolant. A more advanced machine = a higher rate.</div>
+    <select id="cx-pc-rate" data-cx-change="calcFullPrice()" onchange="cxR(this,event)">
+      <option value="200">Manual Lathe — ₪200/hr</option>
+      <option value="300">CNC Lathe 2-Axis — ₪300/hr</option>
+      <option value="400">CNC Lathe Y+C+Live — ₪400/hr</option>
+      <option value="350" selected>VMC 3-Axis (CNC Mill) — ₪350/hr</option>
+      <option value="450">VMC 3-Axis Large — ₪450/hr</option>
+      <option value="550">VMC 5-Axis (3+2) — ₪550/hr</option>
+      <option value="700">VMC 5-Axis Simultaneous — ₪700/hr</option>
+      <option value="500">HMC + Pallet — ₪500/hr</option>
+      <option value="300">Surface Grinding — ₪300/hr</option>
+      <option value="350">Cylindrical Grinding — ₪350/hr</option>
+      <option value="600">EDM Wire — ₪600/hr</option>
+      <option value="700">EDM Sinker — ₪700/hr</option>
+      <option value="450">Swiss-Type — ₪450/hr</option>
+      <option value="500">Fiber Laser — ₪500/hr</option>
+      <option value="150">Sawing / Drilling — ₪150/hr</option>
+    </select>
+  </div>
+  <div>
+    <label>Order Quantity</label>
+    <div style="font-size:9px;color:var(--muted)">The larger the quantity, the lower the setup cost per part. 1 part = expensive. 1000 parts = cheap.</div>
+    <input id="cx-pc-qty" type="number" value="20" min="1" data-cx-input="calcFullPrice()" oninput="cxR(this,event)">
+  </div>
+</div>
+<div class="res" id="cx-pc-r2" style="margin-top:8px">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20machining%20cost%20estimating%20cycle%20time%20machine%20hour%20rate" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<!-- ===== CARD 3: FINISH AND EXTRAS ===== -->
+<div class="machine-card">
+<div class="mc-title" style="color:var(--orange,#fb923c)">🎨 Step 3 — Finish, Inspection &amp; Extras</div>
+<div style="font-size:10px;color:var(--muted);margin-bottom:8px;line-height:1.6">
+Additional costs after machining: coating (anodize, zinc...), heat treatment (hardening), quality inspection, and cleaning/finishing. Not every part needs everything — select only what's relevant.
+</div>
+<div class="cg">
+  <div>
+    <label>Coating (₪ per part)</label>
+    <div style="font-size:9px;color:var(--muted)">A protective coating against corrosion/wear. Price per part at medium series.</div>
+    <select id="cx-pc-coat" data-cx-change="calcFullPrice()" onchange="cxR(this,event)">
+      <option value="0" selected>No coating</option>
+      <option value="12">Anodize Type II — ₪12 (Al only)</option>
+      <option value="25">Anodize Type III Hard — ₪25 (Al only)</option>
+      <option value="12">Zinc — ₪12 (steel)</option>
+      <option value="18">Electroless Nickel — ₪18 (any metal)</option>
+      <option value="30">Hard Chrome — ₪30 (wear)</option>
+      <option value="8">Black Oxide — ₪8 (steel, cheap)</option>
+      <option value="10">Passivation — ₪10 (stainless)</option>
+      <option value="15">Alodine / Chem Film — ₪15 (Al)</option>
+      <option value="25">Powder Coat (painting) — ₪25</option>
+    </select>
+  </div>
+  <div>
+    <label>Heat Treatment (₪ per part)</label>
+    <div style="font-size:9px;color:var(--muted)">Hardening, softening, or improving mechanical properties. Required for steels that need hardness.</div>
+    <select id="cx-pc-ht" data-cx-change="calcFullPrice()" onchange="cxR(this,event)">
+      <option value="0" selected>None</option>
+      <option value="15">Q&amp;T Hardening — ₪15 (4140, 4340)</option>
+      <option value="25">Carburizing / Nitriding — ₪25 (hard layer)</option>
+      <option value="40">Vacuum — ₪40 (cutting tools, aerospace)</option>
+      <option value="10">Stress Relief — ₪10 (after welding)</option>
+    </select>
+  </div>
+  <div>
+    <label>Quality Inspection (₪ per part)</label>
+    <div style="font-size:9px;color:var(--muted)">Measurement, report, CMM. A simple part = basic inspection. Aerospace = full FAI + CMM.</div>
+    <select id="cx-pc-insp" data-cx-change="calcFullPrice()" onchange="cxR(this,event)">
+      <option value="0">None — internal QC only (₪0)</option>
+      <option value="15" selected>Basic Measurement — ₪15</option>
+      <option value="40">Measurement + Written Report — ₪40</option>
+      <option value="80">Full FAI (AS9102) — ₪80</option>
+      <option value="100">CMM + Report — ₪100</option>
+      <option value="35">NDT — PT / MT — ₪35</option>
+    </select>
+  </div>
+  <div>
+    <label>Deburr / Finish Cleaning (₪ per part)</label>
+    <div style="font-size:9px;color:var(--muted)">Removing burrs, edge breaking, cleaning. Almost every part requires at least manual deburring.</div>
+    <select id="cx-pc-deb" data-cx-change="calcFullPrice()" onchange="cxR(this,event)">
+      <option value="0">None (₪0)</option>
+      <option value="8" selected>Manual Deburr — ₪8</option>
+      <option value="15">Tumbling — ₪15</option>
+      <option value="30">Electropolish — ₪30 (stainless)</option>
+      <option value="12">Bead Blast — ₪12 (matte finish)</option>
+    </select>
+  </div>
+</div>
+<div class="res" id="cx-pc-r3" style="margin-top:8px">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20job%20quote%20finishing%20inspection%20extras%20cost%20estimating" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<!-- ===== CARD 4: SUMMARY ===== -->
+<div class="machine-card">
+<div class="mc-title" style="color:var(--orange,#fb923c)">💰 Step 4 — Summary &amp; Price</div>
+<div style="font-size:10px;color:var(--muted);margin-bottom:8px;line-height:1.6">
+<b>Overhead</b> = costs not directly tied to the part: rent, electricity, insurance, management, coolant. Typically 25-40%.<br>
+<b>Margin</b> = what's left for the shop after all expenses. 15-25% is typical in Israel.
+</div>
+<div class="cg">
+  <div>
+    <label>Overhead (%)</label>
+    <div style="font-size:9px;color:var(--muted)">A small shop ~25%. Medium ~30%. Large/aerospace ~35-45%.</div>
+    <input id="cx-pc-oh" type="number" value="30" data-cx-input="calcFullPrice()" oninput="cxR(this,event)">
+  </div>
+  <div>
+    <label>Margin (%)</label>
+    <div style="font-size:9px;color:var(--muted)">Gross margin on the price. 15% = competitive. 20% = reasonable. 25%+ = premium/aerospace.</div>
+    <input id="cx-pc-margin" type="number" value="20" data-cx-input="calcFullPrice()" oninput="cxR(this,event)">
+  </div>
+</div>
+<div id="cx-pc-summary" style="background:var(--surface);border:1px solid var(--orange,#fb923c);border-radius:8px;padding:14px;margin-top:10px;font-size:13px;line-height:2.2">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20machining%20quote%20price%20calculation%20steps" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
 </div></div>
+</div>
+</div>
+<!-- CX:end -->
+</div>
 
 <!-- ====================== FLUIDS ====================== -->
 <div id="calc-fluids" class="calc-sec">
@@ -1307,7 +2190,96 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=Barlow%20formula%20pipe%20wall%20thickness%20pressure" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
-</div></div>
+</div><!-- CX:start fluids -->
+<div class="cx-wrap">
+<div class="cx-h">From <a href="hydraulics.html">Hydraulics</a></div>
+<div class="cx-blk" data-cx-s="hydraulics" data-cx-init="calcHydro()">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">Piston Force and Speed</div>
+<div style="font-size:10px;color:var(--muted);margin-bottom:8px">Calculate force, speed, and required flow rate for a cylinder</div>
+<div class="cg">
+  <div><label>Pressure P (bar)</label><input id="cx-hy-p" type="number" value="200" data-cx-input="calcHydro()" oninput="cxR(this,event)"></div>
+  <div><label>Piston Diameter D (mm)</label><input id="cx-hy-d" type="number" value="63" data-cx-input="calcHydro()" oninput="cxR(this,event)"></div>
+  <div><label>Rod Diameter d (mm)</label><input id="cx-hy-rod" type="number" value="36" data-cx-input="calcHydro()" oninput="cxR(this,event)"></div>
+  <div><label>Flow Rate Q (L/min)</label><input id="cx-hy-q" type="number" value="40" data-cx-input="calcHydro()" oninput="cxR(this,event)"></div>
+</div>
+<div class="res" id="cx-hy-result">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20cylinder%20force%20speed%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="hydraulics" data-cx-init="calcHydroPower()">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">Required Flow and Power</div>
+<div style="font-size:10px;color:var(--muted);margin-bottom:8px">Calculate required motor power for a pump given pressure and flow</div>
+<div class="cg">
+  <div><label>Operating Pressure P (bar)</label><input id="cx-hy-p2" type="number" value="180" data-cx-input="calcHydroPower()" oninput="cxR(this,event)"></div>
+  <div><label>Pump Flow Rate Q (L/min)</label><input id="cx-hy-q2" type="number" value="60" data-cx-input="calcHydroPower()" oninput="cxR(this,event)"></div>
+  <div><label>Pump Efficiency (%)</label><input id="cx-hy-eff" type="number" value="90" data-cx-input="calcHydroPower()" oninput="cxR(this,event)"></div>
+</div>
+<div class="res" id="cx-hy-result2">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20flow%20power%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="hydraulics" data-cx-init="calcBuckling()">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">Rod Buckling Check</div>
+<div style="font-size:10px;color:var(--muted);margin-bottom:8px">Check if the cylinder rod is stable against buckling (Euler)</div>
+<div class="cg">
+  <div><label>Rod Diameter d (mm)</label><input id="cx-hy-bd" type="number" value="36" data-cx-input="calcBuckling()" oninput="cxR(this,event)"></div>
+  <div><label>Free Stroke Length L (mm)</label><input id="cx-hy-bl" type="number" value="800" data-cx-input="calcBuckling()" oninput="cxR(this,event)"></div>
+  <div><label>End Condition K</label>
+  <select id="cx-hy-bk" data-cx-change="calcBuckling()" onchange="cxR(this,event)">
+    <option value="2">Cantilever (Free-Fixed) K=2</option>
+    <option value="1" selected>Pinned Both Ends K=1</option>
+    <option value="0.7">Fixed-Pinned K=0.7</option>
+    <option value="0.5">Fixed-Fixed K=0.5</option>
+  </select></div>
+  <div><label>Applied Force F (kN)</label><input id="cx-hy-bf" type="number" value="30" data-cx-input="calcBuckling()" oninput="cxR(this,event)"></div>
+</div>
+<div class="res" id="cx-hy-result3">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20cylinder%20rod%20buckling%20explained%20Euler" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="hydraulics" data-cx-init="calcAccumulator()">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">Accumulator Sizing</div>
+<div style="font-size:10px;color:var(--muted);margin-bottom:8px">Calculate required accumulator volume using gas law (isothermal)</div>
+<div class="cg">
+  <div><label>Maximum Pressure P1 (bar)</label><input id="cx-hy-p1" type="number" value="200" data-cx-input="calcAccumulator()" oninput="cxR(this,event)"></div>
+  <div><label>Minimum Pressure P2 (bar)</label><input id="cx-hy-p2b" type="number" value="150" data-cx-input="calcAccumulator()" oninput="cxR(this,event)"></div>
+  <div><label>Required Fluid Volume ΔV (L)</label><input id="cx-hy-dv" type="number" value="2" data-cx-input="calcAccumulator()" oninput="cxR(this,event)"></div>
+  <div><label>Pre-Charge P0 (bar)</label><input id="cx-hy-p0" type="number" value="135" data-cx-input="calcAccumulator()" oninput="cxR(this,event)"></div>
+</div>
+<div class="res" id="cx-hy-result4">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20accumulator%20sizing%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-h">From <a href="seals.html">Seals</a></div>
+<div class="cx-blk" data-cx-s="seals" data-cx-init="calcOring()">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">Squeeze and Fill Calculator</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:8px">Enter O-Ring and groove data for automatic calculation</div>
+<div class="cg">
+  <div><label>Cord Diameter d₂ (mm)</label><input id="cx-or-d2" type="number" value="3.53" step="0.01" data-cx-input="calcOring()" oninput="cxR(this,event)"></div>
+  <div><label>Groove Depth h (mm)</label><input id="cx-or-h" type="number" value="2.80" step="0.01" data-cx-input="calcOring()" oninput="cxR(this,event)"></div>
+  <div><label>Groove Width w (mm)</label><input id="cx-or-w" type="number" value="4.80" step="0.01" data-cx-input="calcOring()" oninput="cxR(this,event)"></div>
+  <div><label>Application Type</label>
+  <select id="cx-or-type" data-cx-change="calcOring()" onchange="cxR(this,event)">
+    <option value="static_internal">Static — internal (piston)</option>
+    <option value="static_face">Static — face</option>
+    <option value="dynamic_axial">Dynamic — axial (reciprocating)</option>
+    <option value="dynamic_rotary">Dynamic — rotary (rotating)</option>
+  </select></div>
+  <div><label>O-Ring Inner Diameter ID (mm)</label><input id="cx-or-id" type="number" value="25.0" step="0.1" data-cx-input="calcOring()" oninput="cxR(this,event)"></div>
+  <div><label>Groove Diameter ID (mm)</label><input id="cx-or-gid" type="number" value="25.5" step="0.1" data-cx-input="calcOring()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-or-result" class="res" style="margin-top:10px">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=O-ring%20squeeze%20fill%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+</div>
+<!-- CX:end -->
+</div>
 
 <!-- ====================== ADHESIVES ====================== -->
 <div id="calc-adhesives" class="calc-sec">
@@ -1358,7 +2330,130 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=adhesive%20bonding%20joint%20strength%20lap%20shear%20area%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
-</div></div>
+</div><!-- CX:start adhesives -->
+<div class="cx-wrap">
+<div class="cx-h">From <a href="chem.html">Chemistry</a></div>
+<div class="cx-blk" data-cx-s="chem" data-cx-init="calcAdhesive()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:#bc8cff">Adhesive Quantity Calculator</div>
+<div class="cg">
+<div><label>Length (mm)</label><input type="number" id="cx-adh-l" value="100" data-cx-input="calcAdhesive()" oninput="cxR(this,event)"></div>
+<div><label>Width (mm)</label><input type="number" id="cx-adh-w" value="50" data-cx-input="calcAdhesive()" oninput="cxR(this,event)"></div>
+<div><label>Layer Thickness (mm)</label><input type="number" id="cx-adh-t" value="0.2" step="0.05" data-cx-input="calcAdhesive()" oninput="cxR(this,event)"></div>
+<div><label>Adhesive Type</label>
+<select id="cx-adh-type" data-cx-change="calcAdhesive()" onchange="cxR(this,event)">
+<option value="1.2">Epoxy (1.2 g/cm³)</option>
+<option value="1.05">PU (1.05 g/cm³)</option>
+<option value="1.19">Cyanoacrylate (1.19 g/cm³)</option>
+<option value="1.1">MS-Polymer (1.1 g/cm³)</option>
+</select></div>
+</div>
+<div id="cx-adh-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=adhesive%20quantity%20bonding%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="chem" data-cx-init="calcLoctite()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:#bc8cff">Loctite Calculator by Diameter</div>
+<div class="cg">
+<div><label>Bolt Diameter (mm)</label><input type="number" id="cx-ltk-d" value="8" data-cx-input="calcLoctite()" oninput="cxR(this,event)"></div>
+<div><label>Application</label>
+<select id="cx-ltk-use" data-cx-change="calcLoctite()" onchange="cxR(this,event)">
+<option value="vib">Vibration prevention (medium)</option>
+<option value="perm">Permanent / severe vibration</option>
+<option value="micro">Small bolts M1-M6</option>
+<option value="wicking">Already-tight thread</option>
+</select></div>
+</div>
+<div id="cx-ltk-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Loctite%20thread%20locker%20selection%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="chem" data-cx-init="calcFaraday()">
+<div class="card"><div class="ctitle">⚡ Electrochemistry &amp; Plating</div>
+<div class="machine-grid">
+<div class="machine-card">
+<div class="mc-title" style="color:#bc8cff">Anodizing Chemistry</div>
+<div><span class="mc-badge b-blue">Type II</span><span class="mc-badge b-orange">Type III Hard</span></div>
+<div class="spec-row"><span class="spec-key">Bath</span><span class="spec-val">H2SO4 15-20% (180-200 g/L)</span></div>
+<div class="spec-row"><span class="spec-key">Type II Temp.</span><span class="spec-val">18-22°C</span></div>
+<div class="spec-row"><span class="spec-key">Type III Temp.</span><span class="spec-val">0-5°C (! cold)</span></div>
+<div class="spec-row"><span class="spec-key">Current</span><span class="spec-val">1.5-3 A/dm² (Type II) | 3-5 (III)</span></div>
+<div class="spec-row"><span class="spec-key">Growth Rate</span><span class="spec-val">~0.4μm/minute (Type II)</span></div>
+<div class="spec-row"><span class="spec-key">Ratio</span><span class="spec-val">50% penetration into Al, 50% growth outward</span></div>
+<div style="font-size:11px;margin-top:8px;color:var(--muted)">
+<b>Sealing:</b> boiling water (DI) 96°C/30min or Nickel Acetate<br>
+<b>Dyeing:</b> before Sealing — organic/inorganic dye<br>
+<span style="color:var(--red)">⚠️</span> H2SO4 + electricity = H2 evolves! ventilation mandatory
+</div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div><a href="https://www.youtube.com/results?search_query=anodizing%20process%20aluminum%20electrochemical%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">▶ YouTube</a></div>
+<div class="machine-card">
+<div class="mc-title" style="color:#bc8cff">Electroplating</div>
+<div class="spec-row"><span class="spec-key">Zinc</span><span class="spec-val">ZnSO4/ZnCl2 — 50-100 g/L, pH 4-6</span></div>
+<div class="spec-row"><span class="spec-key">Nickel</span><span class="spec-val">NiSO4 300g/L — Watts Bath</span></div>
+<div class="spec-row"><span class="spec-key">Chrome</span><span class="spec-val">CrO3 250g/L + H2SO4 — TOXIC!</span></div>
+<div class="spec-row"><span class="spec-key">Gold</span><span class="spec-val">Au-Citrate / Au-Cyanide</span></div>
+<div class="spec-row"><span class="spec-key">Copper</span><span class="spec-val">CuSO4 200g/L + H2SO4</span></div>
+<div class="spec-row"><span class="spec-key">Silver</span><span class="spec-val">AgCN — Cyanide Bath</span></div>
+<div style="font-size:11px;margin-top:8px;color:var(--muted)">
+<b>Faraday's Formula:</b> m = (M × I × t) / (n × F)<br>
+m=weight[g], M=molar mass, I=current[A], t=time[s], n=valence, F=96485<br>
+<span style="color:var(--red)">⚠️</span> Hex Chrome = Cr6+ — carcinogenic! REACH/RoHS
+</div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div><a href="https://www.youtube.com/results?search_query=electroplating%20process%20how%20it%20works" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">▶ YouTube</a></div>
+<div class="machine-card">
+<div class="mc-title" style="color:#bc8cff">Electroless Nickel — EN</div>
+<div><span class="mc-badge b-green">No Electricity</span><span class="mc-badge b-blue">100% Uniform</span></div>
+<div class="spec-row"><span class="spec-key">Mechanism</span><span class="spec-val">chemical reduction — NaH2PO2</span></div>
+<div class="spec-row"><span class="spec-key">Low P (2-5%)</span><span class="spec-val">HRC 65 after HT, magnetic</span></div>
+<div class="spec-row"><span class="spec-key">Mid P (6-9%)</span><span class="spec-val">HRC 52, general</span></div>
+<div class="spec-row"><span class="spec-key">High P (10-13%)</span><span class="spec-val">HRC 48, maximum corrosion resistance</span></div>
+<div class="spec-row"><span class="spec-key">Hardening HT</span><span class="spec-val">400°C/1h → HRC 65-70!</span></div>
+<div style="font-size:11px;margin-top:8px;color:var(--muted)">
+Advantage: uniform thickness on holes/slots/complex parts<br>
+<span style="color:var(--green)">✓</span> ↑wear resistance, ↑hardness, ↑corrosion resistance
+</div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a> · <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a></div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a> · <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a></div><a href="https://www.youtube.com/results?search_query=electroless%20nickel%20plating%20process%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">▶ YouTube</a></div>
+<div class="machine-card">
+<div class="mc-title" style="color:#bc8cff">Passivation</div>
+<div><span class="mc-badge b-blue">Stainless</span><span class="mc-badge b-orange">AMS 2700</span></div>
+<div class="spec-row"><span class="spec-key">Method 1</span><span class="spec-val">HNO3 20-25%, 49-60°C, 30min</span></div>
+<div class="spec-row"><span class="spec-key">Method 2</span><span class="spec-val">HNO3 20-45%, 21-38°C, 30min</span></div>
+<div class="spec-row"><span class="spec-key">Citric Acid</span><span class="spec-val">4-10%, 49-71°C, 20min — safer!</span></div>
+<div class="spec-row"><span class="spec-key">Test</span><span class="spec-val">Copper Sulfate Test / Salt Spray 48h</span></div>
+<div style="font-size:11px;margin-top:8px;color:var(--muted)">
+Standard: AMS 2700 / ASTM A967 / MIL-DTL-14538<br>
+Purpose: remove free Fe → resistant Cr2O3 layer
+</div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.chemetall.com" target="_blank" style="color:var(--blue)">Chemetall</a> · <a href="https://www.henkel.com" target="_blank" style="color:var(--blue)">Henkel / Bonderite</a></div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.chemetall.com" target="_blank" style="color:var(--blue)">Chemetall</a> · <a href="https://www.henkel.com" target="_blank" style="color:var(--blue)">Henkel / Bonderite</a></div><a href="https://www.youtube.com/results?search_query=stainless%20steel%20passivation%20process%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">▶ YouTube</a></div>
+</div>
+<div style="margin-top:14px">
+<div class="ctitle" style="font-size:14px">🧮 Faraday Calculator — Plating Thickness</div>
+<div class="cg">
+<div><label>Current I (Ampere)</label><input type="number" id="cx-far-i" value="5" step="0.5" data-cx-input="calcFaraday()" oninput="cxR(this,event)"></div>
+<div><label>Time (minutes)</label><input type="number" id="cx-far-t" value="30" data-cx-input="calcFaraday()" oninput="cxR(this,event)"></div>
+<div><label>Area (dm²)</label><input type="number" id="cx-far-a" value="2" step="0.1" data-cx-input="calcFaraday()" oninput="cxR(this,event)"></div>
+<div><label>Metal</label>
+<select id="cx-far-metal" data-cx-change="calcFaraday()" onchange="cxR(this,event)">
+<option value="65.38,2,7.13">Zinc</option>
+<option value="58.69,2,8.90">Nickel</option>
+<option value="63.55,2,8.96">Copper</option>
+<option value="197.0,3,19.3">Gold</option>
+<option value="107.9,1,10.5">Silver</option>
+<option value="52.0,3,7.19">Chrome</option>
+</select></div>
+</div>
+<div id="cx-far-result" class="res">—</div>
+</div>
+</div>
+</div>
+</div>
+<!-- CX:end -->
+</div>
 
 <!-- ====================== INSERTS ====================== -->
 <div id="calc-inserts" class="calc-sec">
@@ -1416,7 +2511,66 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=galvanic%20corrosion%20anodic%20index%20dissimilar%20metals" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
-</div></div>
+</div><!-- CX:start inserts -->
+<div class="cx-wrap">
+<div class="cx-h">From <a href="inserts.html">Inserts</a></div>
+<div class="cx-blk" data-cx-s="inserts" data-cx-init="calcInsDrill()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--purple,#bc8cff)">STI Drill Calculator — Helicoil</div>
+<div class="cg">
+<div><label>Metric Size</label>
+<select id="cx-ins-size" data-cx-change="calcInsDrill()" onchange="cxR(this,event)">
+<option value="3,0.5,3.6">M3 × 0.5</option>
+<option value="4,0.7,4.7">M4 × 0.7</option>
+<option value="5,0.8,5.9">M5 × 0.8</option>
+<option value="6,1.0,7.0" selected>M6 × 1.0</option>
+<option value="8,1.25,9.2">M8 × 1.25</option>
+<option value="10,1.5,11.3">M10 × 1.5</option>
+<option value="12,1.75,13.5">M12 × 1.75</option>
+<option value="16,2.0,17.7">M16 × 2.0</option>
+<option value="20,2.5,22.0">M20 × 2.5</option>
+</select></div>
+<div><label>Insert Depth</label>
+<select id="cx-ins-depth-mult" data-cx-change="calcInsDrill()" onchange="cxR(this,event)">
+<option value="1">1D — minimum</option>
+<option value="1.5" selected>1.5D — recommended</option>
+<option value="2">2D — heavy</option>
+<option value="2.5">2.5D — aerospace</option>
+<option value="3">3D — maximum</option>
+</select></div>
+</div>
+<div id="cx-ins-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Helicoil%20drill%20size%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="inserts" data-cx-init="calcRivetNut()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--purple,#bc8cff)">Rivet Nut Calculator — Hole Size</div>
+<div class="cg">
+<div><label>Size</label>
+<select id="cx-rn-size" data-cx-change="calcRivetNut()" onchange="cxR(this,event)">
+<option value="3,5.4">M3 (5.4mm)</option>
+<option value="4,6.4">M4 (6.4mm)</option>
+<option value="5,7.7" selected>M5 (7.7mm)</option>
+<option value="6,9.0">M6 (9.0mm)</option>
+<option value="8,11.5">M8 (11.5mm)</option>
+<option value="10,14.0">M10 (14.0mm)</option>
+<option value="12,16.5">M12 (16.5mm)</option>
+</select></div>
+<div><label>Type</label>
+<select id="cx-rn-type" data-cx-change="calcRivetNut()" onchange="cxR(this,event)">
+<option value="round">Round Body</option>
+<option value="hex">Hex Body</option>
+</select></div>
+<div><label>Material Thickness (mm)</label><input id="cx-rn-thick" type="number" value="2.0" step="0.5" min="0.5" data-cx-input="calcRivetNut()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-rn-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=rivet%20nut%20hole%20size%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+</div>
+<!-- CX:end -->
+</div>
 
 <!-- ====================== TOLERANCES & GD&T ====================== -->
 <div id="calc-tolgdt" class="calc-sec">
@@ -1483,6 +2637,42 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 
 </div>
+<!-- CX:start tolgdt -->
+<div class="cx-wrap">
+<div class="cx-h">From <a href="tol.html">Tolerances</a></div>
+<div class="cx-blk" data-cx-s="tol" data-cx-init="calcFit()">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">Calculate Hole and Shaft Limits</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:8px">Enter a nominal size and deviations (μm) to calculate limits and the actual fit</div>
+<div class="cg">
+  <div><label>Nominal Size (mm)</label><input id="cx-ft-nom" type="number" value="50" step="0.1" data-cx-input="calcFit()" oninput="cxR(this,event)"></div>
+  <div><label>Hole Upper Deviation ES (μm)</label><input id="cx-ft-es" type="number" value="25" step="1" data-cx-input="calcFit()" oninput="cxR(this,event)"></div>
+  <div><label>Hole Lower Deviation EI (μm)</label><input id="cx-ft-ei" type="number" value="0" step="1" data-cx-input="calcFit()" oninput="cxR(this,event)"></div>
+  <div><label>Shaft Upper Deviation es (μm)</label><input id="cx-ft-esh" type="number" value="-25" step="1" data-cx-input="calcFit()" oninput="cxR(this,event)"></div>
+  <div><label>Shaft Lower Deviation ei (μm)</label><input id="cx-ft-eih" type="number" value="-50" step="1" data-cx-input="calcFit()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-ft-result" class="res" style="margin-top:10px">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=calculate%20hole%20and%20shaft%20limits%20ISO%20fits%20tolerance" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="tol" data-cx-init="calcStackup()">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">⛓️ Stack-up Calculator (up to 5 links)</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:8px">Enter the ± tolerance for each link (mm) — 0 = unused</div>
+<div class="cg">
+  <div><label>Link 1</label><input id="cx-su-1" type="number" value="0.10" step="0.01" data-cx-input="calcStackup()" oninput="cxR(this,event)"></div>
+  <div><label>Link 2</label><input id="cx-su-2" type="number" value="0.05" step="0.01" data-cx-input="calcStackup()" oninput="cxR(this,event)"></div>
+  <div><label>Link 3</label><input id="cx-su-3" type="number" value="0.08" step="0.01" data-cx-input="calcStackup()" oninput="cxR(this,event)"></div>
+  <div><label>Link 4</label><input id="cx-su-4" type="number" value="0" step="0.01" data-cx-input="calcStackup()" oninput="cxR(this,event)"></div>
+  <div><label>Link 5</label><input id="cx-su-5" type="number" value="0" step="0.01" data-cx-input="calcStackup()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-su-result" class="res" style="margin-top:10px">—</div>
+<div class="tip-box">▸ Worst Case = Σ|ti| (direct sum)<br>▸ RSS = √(Σti²) (root sum of squares — valid only in a statistically controlled process)</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=tolerance%20stack-up%20calculator%20explained%20step%20by%20step" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+</div>
+<!-- CX:end -->
 </div>
 
 
@@ -2667,5 +3857,8 @@ if(document.readyState==='complete')run();else window.addEventListener('load',ru
 <script src="/menu.js?v=5" defer></script>
 <script src="/a11y.js?v=2" defer></script>
 <script src="/a11y-fix.js?v=1" defer></script>
+<script src="/fasteners-calc.js?v=1" defer></script>
+<script src="/stress-calc.js?v=1" defer></script>
+<script src="/en/calc-extra.js?v=1" defer></script>
 </body>
 </html>

@@ -212,6 +212,37 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 
 <!-- ====================== MACHINING ====================== -->
+<!-- CX:start css -->
+<style>
+.cx-h{font-size:12px;color:var(--muted);margin:22px 0 10px;padding-top:12px;border-top:1px dashed var(--border)}
+.cx-h a{color:var(--blue)}
+.cx-blk{margin-bottom:12px}
+.cx-intro{font-size:12px;color:var(--muted);margin:18px 0 0}
+.yt-btn{display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700}
+.tip-box{background:rgba(253,224,71,0.08);border:1px solid var(--yellow,#fde047);border-radius:6px;padding:8px 12px;margin-top:8px;font-size:11px;line-height:1.8}
+.fx-m{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
+.fx-cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.fx-cg label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.fx-cg select,.fx-cg input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:7px 8px;font-size:13px;font-family:inherit}
+.fx-res{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:13px;line-height:1.9;margin-bottom:10px}
+.fx-src{font-size:11.5px;color:var(--muted);border-top:1px dashed var(--border);padding-top:8px;margin-top:8px}
+.fx-src span{display:inline-block;max-width:100%}
+.fx-note,.fx-warn{border-radius:8px;padding:10px 12px;margin:0 0 10px;font-size:12.5px}
+.fx-note{background:var(--surface);border:1px solid var(--border);color:var(--muted)}
+.mc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+.mc-item{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px}
+.pt-res{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:10px;font-size:13px}
+.mc-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;margin:1px 2px;unicode-bidi:plaintext}
+.b-green{background:#2ea44f;color:#fff}
+.b-blue{background:#1f6feb;color:#fff}
+.b-orange{background:#d97706;color:#000}
+.b-red{background:#cf222e;color:#fff}
+.b-purple{background:#8957e5;color:#fff}
+.note{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6;padding:8px;background:var(--surface);border-right:2px solid var(--blue);border-radius:0 5px 5px 0}
+.prc-tab{padding:6px 12px;border:1px solid var(--border);border-radius:16px;background:var(--bg);color:var(--muted);cursor:pointer;font-size:11px;font-family:inherit;transition:all .15s;white-space:nowrap}
+.prc-tab:hover,.prc-tab.active{background:var(--orange,#fb923c);color:#000;border-color:var(--orange,#fb923c);font-weight:700}
+</style>
+<!-- CX:end -->
 <div id="calc-machining" class="calc-sec active">
 
 <div class="flow-bar">
@@ -397,7 +428,86 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=radial%20chip%20thinning%20milling%20feed%20compensation" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
-</div></div>
+</div><!-- CX:start machining -->
+<div class="cx-wrap">
+<div class="cx-h">מחשבוני טיב שטח חדשים</div>
+<div class="machine-grid">
+<div class="machine-card">
+<div class="mc-title">טיב שטח תיאורטי בחריטה: Ra ו-Rz</div>
+<div style="font-size:12px;color:var(--muted);margin-bottom:8px"><span dir="ltr" style="white-space:nowrap">Ra = fn² / (32·rε)</span> ו-<span dir="ltr" style="white-space:nowrap">Rz = fn² / (8·rε)</span>. ערך גיאומטרי בלבד: בלי שחיקת כלי, רעידות או Built-Up Edge.</div>
+<div class="cg"><div><label>fn — הזנה לסיבוב (mm/rev)</label><input id="cxn-ra-fn" type="number" value="0.15" step="0.01" min="0" oninput="cxnRa()"></div><div><label>rε — רדיוס חוד הכלי (mm)</label><input id="cxn-ra-r" type="number" value="0.8" step="0.1" min="0" oninput="cxnRa()"></div></div>
+<div class="res" id="cxn-ra-res">—</div>
+<div style="font-size:11px;color:var(--muted);margin-top:8px"><b>מקורות:</b> <a href="https://www.firgelliauto.com/blogs/engineering-calculators/surface-finish-calculator-theoretical-ra" target="_blank" rel="noopener" style="color:var(--blue)">Firgelli, Theoretical Ra</a> · Childs et al., Surface finishes from turning and facing with round nosed tools (CIRP Annals)</div>
+</div>
+<div class="machine-card">
+<div class="mc-title">הזנה מרבית ל-Ra נדרש בחריטה</div>
+<div style="font-size:12px;color:var(--muted);margin-bottom:8px">החישוב ההפוך: <span dir="ltr" style="white-space:nowrap">fn = √(32·rε·Ra)</span>. זו ההזנה התיאורטית המרבית, ובפועל בוחרים נמוך ממנה.</div>
+<div class="cg"><div><label>Ra נדרש (μm)</label><input id="cxn-fd-ra" type="number" value="1.6" step="0.1" min="0" oninput="cxnFeed()"></div><div><label>rε — רדיוס חוד הכלי (mm)</label><input id="cxn-fd-r" type="number" value="0.8" step="0.1" min="0" oninput="cxnFeed()"></div></div>
+<div class="res" id="cxn-fd-res">—</div>
+<div style="font-size:11px;color:var(--muted);margin-top:8px"><b>מקורות:</b> <a href="https://www.firgelliauto.com/blogs/engineering-calculators/surface-finish-calculator-theoretical-ra" target="_blank" rel="noopener" style="color:var(--blue)">Firgelli, Theoretical Ra</a></div>
+</div>
+<div class="machine-card">
+<div class="mc-title">כרסום בכלי כדורי: גובה השיא (Scallop)</div>
+<div style="font-size:12px;color:var(--muted);margin-bottom:8px">גובה השיא שנשאר בין מעברים סמוכים על משטח שטוח: <span dir="ltr" style="white-space:nowrap">h = R − √(R² − (ae/2)²)</span>.</div>
+<div class="cg"><div><label>D — קוטר הכלי (mm)</label><input id="cxn-sc-d" type="number" value="10" step="1" min="0" oninput="cxnScallop()"></div><div><label>ae — צעד צידי (mm)</label><input id="cxn-sc-ae" type="number" value="0.5" step="0.05" min="0" oninput="cxnScallop()"></div><div><label>h נדרש (μm), לחישוב הפוך</label><input id="cxn-sc-h" type="number" value="5" step="1" min="0" oninput="cxnScallop()"></div></div>
+<div class="res" id="cxn-sc-res">—</div>
+<div style="font-size:11px;color:var(--muted);margin-top:8px">חישוב גיאומטרי. גובה השיא אינו Ra: הוא המרחק משיא לעמק.</div>
+</div>
+</div>
+<div class="cx-h">מקטגוריית <a href="machining.html">עיבוד מכני</a></div>
+<div class="cx-blk" data-cx-s="machining" data-cx-init="calcMchSpeedFeed()">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">חישוב חי</div>
+<div class="cg">
+  <div><label>מהירות חיתוך Vc (m/min)</label><input id="cx-mc-vc" type="number" value="150" step="1" data-cx-input="calcMchSpeedFeed()" oninput="cxR(this,event)"></div>
+  <div><label>קוטר כלי D (mm)</label><input id="cx-mc-d" type="number" value="10" step="0.5" data-cx-input="calcMchSpeedFeed()" oninput="cxR(this,event)"></div>
+  <div><label>הזנה לשן fz (mm)</label><input id="cx-mc-fz" type="number" value="0.08" step="0.01" data-cx-input="calcMchSpeedFeed()" oninput="cxR(this,event)"></div>
+  <div><label>מספר שיניים z</label><input id="cx-mc-z" type="number" value="4" step="1" data-cx-input="calcMchSpeedFeed()" oninput="cxR(this,event)"></div>
+  <div><label>עומק חיתוך ap (mm)</label><input id="cx-mc-ap" type="number" value="3" step="0.5" data-cx-input="calcMchSpeedFeed()" oninput="cxR(this,event)"></div>
+  <div><label>רוחב חיתוך ae (mm)</label><input id="cx-mc-ae" type="number" value="5" step="0.5" data-cx-input="calcMchSpeedFeed()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-mc-result" class="res" style="margin-top:10px">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20cutting%20parameters%20calculation%20speeds%20and%20feeds%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-h">מקטגוריית <a href="surface.html">טיב שטח</a></div>
+<div class="cx-blk" data-cx-s="surface" data-cx-init="scUpdateInput();;calcSurfConv()">
+<div class="card"><div class="ctitle">🔄 ממיר טיב שטח — כל הפרמטרים בו-זמנית</div>
+<p style="font-size:12px;color:var(--muted);margin-bottom:10px">הזן ערך באחד הפרמטרים — כל השאר יחושבו אוטומטית. היחסים מבוססים על קירובים הנדסיים סטנדרטיים (ר' טבלת יחסים למטה).</p>
+
+<div class="machine-grid">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--yellow,#fde047)">קלט</div>
+<div class="cg">
+  <div><label>המר מתוך</label><select id="cx-sc-from" data-cx-change="scUpdateInput()" onchange="cxR(this,event)">
+    <option value="ra_um" selected>Ra — מיקרומטר (μm)</option>
+    <option value="ra_uin">Ra — מיקרואינץ' (μin)</option>
+    <option value="rz">Rz — עומק מחוספסות (μm)</option>
+    <option value="rq">Rq / RMS (μm)</option>
+    <option value="ngrade">דרגת N (N1-N12)</option>
+  </select></div>
+  <div id="cx-sc-input-wrap"><label>ערך</label><input id="cx-sc-value" type="number" value="1.6" step="0.05" data-cx-input="calcSurfConv()" oninput="cxR(this,event)"></div>
+  <div><label>יחס Rz/Ra (לפי תהליך)</label><select id="cx-sc-ratio" data-cx-change="calcSurfConv()" onchange="cxR(this,event)">
+    <option value="4">שחיקה / ליטוש (×4)</option>
+    <option value="5.5" selected>כרסום / קידוח (×5.5, ברירת מחדל)</option>
+    <option value="7">חריטה (×7)</option>
+  </select></div>
+</div>
+</div>
+
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--green)">תוצאות — כל הפרמטרים השווים</div>
+<div class="res" id="cx-sc-result" style="font-size:13px">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=surface%20roughness%20Ra%20Rz%20Rq%20equivalent%20parameters%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+
+<div class="tip-box" style="margin-top:10px">▸ היחס Rz/Ra משתנה בין 4 (שחיקה/ליטוש, פרופיל אחיד) ל-7 (חריטה/כרסום, סימני כלי בולטים) — בחר לפי תהליך העיבוד בפועל לדיוק מרבי<br>▸ Rq (RMS) תמיד גבוה קצת מ-Ra (יחס ~1.11) — כי RMS מדגיש חריגות קיצוניות יותר מממוצע חשבוני<br>▸ דרגת N (N1-N12) היא סיווג ISO 1302 שמקבץ טווחי Ra — לא המרה מדויקת אלא "החלק" הקרוב ביותר</div>
+</div>
+</div>
+</div>
+<!-- CX:end -->
+</div>
 
 <!-- ====================== MECHANICS ====================== -->
 <div id="calc-mechanics" class="calc-sec">
@@ -739,7 +849,147 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=punching%20force%20calculation%20sheet%20metal%20shear%20strength" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
-</div></div>
+</div><!-- CX:start mechanics -->
+<div class="cx-wrap">
+<div class="cx-h">מקטגוריית <a href="stress.html">ניתוח עומסים</a></div>
+<div class="cx-blk" data-cx-s="stress" data-cx-init="calcBeam()">
+<div class="card"><div class="ctitle">🧮 מחשבון קורה בכיפוף</div>
+<div class="cg">
+<div><label>סוג קורה</label><select id="cx-bm-type" data-cx-change="calcBeam()" onchange="cxR(this,event)">
+<option value="ss">פשוטה — עומס מרכז (PL/4)</option>
+<option value="cant">מרותמת — עומס קצה (PL)</option>
+<option value="fix">שתי קצוות — עומס מרכז (PL/8)</option>
+</select></div>
+<div><label>P — כוח (N)</label><input id="cx-bm-p" type="number" value="1000" data-cx-input="calcBeam()" oninput="cxR(this,event)"></div>
+<div><label>L — אורך (mm)</label><input id="cx-bm-l" type="number" value="500" data-cx-input="calcBeam()" oninput="cxR(this,event)"></div>
+<div><label>צורה חתך</label><select id="cx-bm-sec" data-cx-change="calcBeam()" onchange="cxR(this,event)">
+<option value="rect">מלבני b×h</option>
+<option value="circle">עגול ⌀D</option>
+<option value="hollow">צינור D/d</option>
+</select></div>
+<div><label>b / D (mm)</label><input id="cx-bm-b" type="number" value="30" data-cx-input="calcBeam()" oninput="cxR(this,event)"></div>
+<div><label>h / d פנימי (mm)</label><input id="cx-bm-h" type="number" value="50" data-cx-input="calcBeam()" oninput="cxR(this,event)"></div>
+</div>
+<div class="res" id="cx-bm-result">—</div></div>
+</div>
+<div class="cx-blk" data-cx-s="stress" data-cx-init="calcShaft()">
+<div class="card"><div class="ctitle">🧮 מחשבון ציר בפיתול</div>
+<div class="cg">
+<div><label>T — מומנט פיתול (N·m)</label><input id="cx-sh-t" type="number" value="100" data-cx-input="calcShaft()" oninput="cxR(this,event)"></div>
+<div><label>D — קוטר ציר (mm)</label><input id="cx-sh-d" type="number" value="40" data-cx-input="calcShaft()" oninput="cxR(this,event)"></div>
+<div><label>d — קוטר פנימי (mm, 0=מלא)</label><input id="cx-sh-di" type="number" value="0" data-cx-input="calcShaft()" oninput="cxR(this,event)"></div>
+<div><label>M — מומנט כיפוף (N·m)</label><input id="cx-sh-m" type="number" value="50" data-cx-input="calcShaft()" oninput="cxR(this,event)"></div>
+</div>
+<div class="res" id="cx-sh-result">—</div></div>
+</div>
+<div class="cx-blk fx" data-cx-s="stress" data-cx-init="sxCalcS()">
+<div class="card"><div class="ctitle">1 · תכונות חתך</div><p>שטח, מומנט אינרציה, מודול חתך ורדיוס אינרציה סביב הציר האופקי שבמרכז הכובד. כל המידות ב-<span dir="ltr" class="fx-m">mm</span>.</p><div class="fx-cg"><div><label>חתך</label><select id="cx-sx1-sh" data-cx-change="sxCalcS()" onchange="cxR(this,event)"><option value="rect" selected>מלבן b × h</option><option value="circ">עיגול מלא d</option><option value="tube">צינור D, d</option><option value="rtube">פרופיל מלבני חלול</option><option value="ibeam">פרופיל I סימטרי</option></select></div><div><label><span id="cx-sx1-l1">b</span></label><input id="cx-sx1-a" type="number" value="20" step="1" min="0" data-cx-input="sxCalcS()" oninput="cxR(this,event)"></div><div><label><span id="cx-sx1-l2">h</span></label><input id="cx-sx1-b" type="number" value="40" step="1" min="0" data-cx-input="sxCalcS()" oninput="cxR(this,event)"></div><div id="cx-sx1-w3"><label><span id="cx-sx1-l3">—</span></label><input id="cx-sx1-c" type="number" value="4" step="0.5" min="0" data-cx-input="sxCalcS()" oninput="cxR(this,event)"></div><div id="cx-sx1-w4"><label><span id="cx-sx1-l4">—</span></label><input id="cx-sx1-d" type="number" value="6" step="0.5" min="0" data-cx-input="sxCalcS()" oninput="cxR(this,event)"></div></div><div class="fx-res" id="cx-sx1-res">—</div><div class="fx-src"><b>מקורות:</b> <span dir="rtl">Budynas &amp; Nisbett, Shigley's Mechanical Engineering Design, נספח A, טבלה A-18</span></div></div>
+</div>
+<div class="cx-blk fx" data-cx-s="stress" data-cx-init="sxCalcF()">
+<div class="card"><div class="ctitle">2 · עייפות: Marin ו-Goodman (פלדה)</div><p>מחשב את <span dir="ltr" class="fx-m">Se</span> של החלק לפי משוואת Marin ואת מקדם הבטיחות לפי Goodman. הזן את <span dir="ltr" class="fx-m">σa</span> אחרי הכפלה ב-<span dir="ltr" class="fx-m">Kf</span>.</p><div class="fx-cg"><div><label>Sut [MPa]</label><input id="cx-sx2-sut" type="number" value="600" step="10" min="0" data-cx-input="sxCalcF()" oninput="cxR(this,event)"></div><div><label>גימור פני השטח</label><select id="cx-sx2-fin" data-cx-change="sxCalcF()" onchange="cxR(this,event)"><option value="g">מושחז</option><option value="m" selected>מעובד שבבית / משוך בקר</option><option value="h">מעורגל בחם</option><option value="f">מחושל, ללא עיבוד</option></select></div><div><label>קוטר d [mm]</label><input id="cx-sx2-d" type="number" value="30" step="1" min="0" data-cx-input="sxCalcF()" oninput="cxR(this,event)"></div><div><label>סוג העומס</label><select id="cx-sx2-ld" data-cx-change="sxCalcF()" onchange="cxR(this,event)"><option value="b" selected>כיפוף (ציר מסתובב)</option><option value="a">צירי</option><option value="t">פיתול</option></select></div><div><label>אמינות</label><select id="cx-sx2-rel" data-cx-change="sxCalcF()" onchange="cxR(this,event)"><option value="1.000">50%</option><option value="0.897">90%</option><option value="0.814" selected>99%</option><option value="0.753">99.9%</option></select></div><div><label>σa [MPa]</label><input id="cx-sx2-sa" type="number" value="60" step="5" min="0" data-cx-input="sxCalcF()" oninput="cxR(this,event)"></div><div><label>σm [MPa]</label><input id="cx-sx2-sm" type="number" value="0" step="5" min="0" data-cx-input="sxCalcF()" oninput="cxR(this,event)"></div></div><div class="fx-res" id="cx-sx2-res">—</div><div class="fx-note">תקף לפלדה, בטמפרטורה עד <span dir="ltr" class="fx-m">450°C</span> (<span dir="ltr" class="fx-m">kd = 1</span>), ולקוטר <span dir="ltr" class="fx-m">2.79 – 254 mm</span>. בעומס צירי <span dir="ltr" class="fx-m">kb = 1</span>. זו הערכה לתכן ראשוני, לא תחליף לנתוני עייפות של החומר.</div><div class="fx-src"><b>מקורות:</b> <span dir="rtl">Budynas &amp; Nisbett, Shigley's Mechanical Engineering Design, פרק 6</span> · <span dir="rtl"><a href="https://engineersedge.com/calculators/marin_endurance_limit_15637.htm" target="_blank" rel="noopener">Shigley, טבלת מקדמי Marin כפי שמובאת ב-Engineers Edge</a></span> · <span dir="rtl"><a href="https://www.engineering.iastate.edu/~gkstarns/me325/fatigue_2.pdf" target="_blank" rel="noopener">Iowa State University, ME 325, Fatigue (מקדמי טמפרטורה ואמינות)</a></span></div></div>
+</div>
+<div class="cx-blk fx" data-cx-s="stress" data-cx-init="sxCalcP()">
+<div class="card"><div class="ctitle">3 · חיבור פין ואוזן</div><p>ארבעת המאמצים בחיבור פין: גזירת הפין, מעיכה, מתיחה בחתך נטו וקריעה החוצה.</p><div class="fx-cg"><div><label>כוח F [N]</label><input id="cx-sx3-f" type="number" value="10000" step="500" min="0" data-cx-input="sxCalcP()" oninput="cxR(this,event)"></div><div><label>קוטר הפין d [mm]</label><input id="cx-sx3-d" type="number" value="12" step="1" min="0" data-cx-input="sxCalcP()" oninput="cxR(this,event)"></div><div><label>עובי האוזן t [mm]</label><input id="cx-sx3-t" type="number" value="10" step="1" min="0" data-cx-input="sxCalcP()" oninput="cxR(this,event)"></div><div><label>רוחב האוזן w [mm]</label><input id="cx-sx3-w" type="number" value="30" step="1" min="0" data-cx-input="sxCalcP()" oninput="cxR(this,event)"></div><div><label>משפת החור לקצה a [mm]</label><input id="cx-sx3-a" type="number" value="12" step="1" min="0" data-cx-input="sxCalcP()" oninput="cxR(this,event)"></div><div><label>מישורי גזירה בפין</label><select id="cx-sx3-n" data-cx-change="sxCalcP()" onchange="cxR(this,event)"><option value="1">1</option><option value="2" selected>2</option></select></div></div><div class="fx-res" id="cx-sx3-res">—</div><div class="fx-note">המאמצים הם ממוצעים נומינליים, בלי ריכוז מאמצים ובלי כיפוף של הפין. השווה כל אחד למאמץ המותר של החומר המתאים (פין או אוזן).</div><div class="fx-src"><b>מקורות:</b> <span dir="rtl">Budynas &amp; Nisbett, Shigley's Mechanical Engineering Design, פרקים 3 ו-8</span></div></div>
+</div>
+<div class="cx-blk" data-cx-s="stress" data-cx-init="calcStrBuckling()">
+<div class="machine-card">
+<div class="cg">
+  <div><label>E — מודול אלסטיות (GPa)</label><input id="cx-bk-e" type="number" value="200" step="1" data-cx-input="calcStrBuckling()" oninput="cxR(this,event)"></div>
+  <div><label>⌀D — קוטר עמוד (mm)</label><input id="cx-bk-d" type="number" value="20" step="1" data-cx-input="calcStrBuckling()" oninput="cxR(this,event)"></div>
+  <div><label>L — אורך (mm)</label><input id="cx-bk-l" type="number" value="800" step="10" data-cx-input="calcStrBuckling()" oninput="cxR(this,event)"></div>
+  <div><label>תנאי קצה</label><select id="cx-bk-k" data-cx-change="calcStrBuckling()" onchange="cxR(this,event)">
+    <option value="1">Pinned-Pinned (K=1.0)</option>
+    <option value="0.5">Fixed-Fixed (K=0.5)</option>
+    <option value="0.7">Fixed-Pinned (K=0.7)</option>
+    <option value="2">קנטילבר (K=2.0)</option>
+  </select></div>
+</div>
+<div id="cx-bk-result" class="res" style="margin-top:10px">—</div>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="stress" data-cx-init="calcVonMises()">
+<div class="machine-card">
+<div class="cg">
+  <div><label>σ — מאמץ נורמלי (MPa)</label><input id="cx-vm-s" type="number" value="150" step="5" data-cx-input="calcVonMises()" oninput="cxR(this,event)"></div>
+  <div><label>τ — מאמץ גזירה (MPa)</label><input id="cx-vm-t" type="number" value="60" step="5" data-cx-input="calcVonMises()" oninput="cxR(this,event)"></div>
+  <div><label>Sy — גבול זרימה (MPa)</label><input id="cx-vm-sy" type="number" value="350" step="10" data-cx-input="calcVonMises()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-vm-result" class="res" style="margin-top:10px">—</div>
+</div>
+</div>
+<div class="cx-h">מקטגוריית <a href="fasteners.html">חיבורים</a></div>
+<div class="cx-blk fx" data-cx-s="fasteners" data-cx-init="fxCalcT()">
+<div class="card"><div class="ctitle">1 · מומנט הידוק מתוך preload</div><p>בוחרים בורג, דרגה ואחוז מעומס ההוכחה. המחשבון נותן את המומנט לפי <span dir="ltr" class="fx-m">T = K·Fi·d</span>, ואת טווח ה-preload שצפוי בפועל לפי שיטת ההידוק.</p><div class="fx-cg"><div><label>מידה (הברגה גסה)</label><select id="cx-fx1-size" data-cx-change="fxCalcT()" onchange="cxR(this,event)"><option value="3,0.5">M3 × 0.5</option><option value="4,0.7">M4 × 0.7</option><option value="5,0.8">M5 × 0.8</option><option value="6,1">M6 × 1</option><option value="8,1.25">M8 × 1.25</option><option value="10,1.5" selected>M10 × 1.5</option><option value="12,1.75">M12 × 1.75</option><option value="14,2">M14 × 2</option><option value="16,2">M16 × 2</option><option value="20,2.5">M20 × 2.5</option><option value="24,3">M24 × 3</option><option value="30,3.5">M30 × 3.5</option></select></div><div><label>דרגת חוזק</label><select id="cx-fx1-cls" data-cx-change="fxCalcT()" onchange="cxR(this,event)"><option value="4.6">4.6</option><option value="5.8">5.8</option><option value="8.8" selected>8.8</option><option value="10.9">10.9</option><option value="12.9">12.9</option></select></div><div><label>preload, אחוז מעומס ההוכחה</label><input id="cx-fx1-pct" type="number" value="75" min="1" max="100" step="5" data-cx-input="fxCalcT()" oninput="cxR(this,event)"></div><div><label>מקדם K</label><select id="cx-fx1-k" data-cx-change="fxCalcT()" onchange="cxR(this,event)"><option value="0.30">0.30 · ללא ציפוי, שחור</option><option value="0.20" selected>0.20 · מצופה אבץ / לא ידוע</option><option value="0.18">0.18 · משומן</option><option value="0.16">0.16 · קדמיום</option><option value="0.12">0.12 · Anti-Seize</option><option value="c">ערך אחר</option></select></div><div id="cx-fx1-kc-wrap" style="display:none"><label>K אחר</label><input id="cx-fx1-kc" type="number" value="0.15" min="0.05" max="0.5" step="0.01" data-cx-input="fxCalcT()" oninput="cxR(this,event)"></div><div><label>שיטת ההידוק</label><select id="cx-fx1-m" data-cx-change="fxCalcT()" onchange="cxR(this,event)"><option value="25" selected>מפתח מומנט ±25%</option><option value="15">Turn of the nut ±15%</option><option value="10">שייבות אינדיקציה ±10%</option><option value="5">מדידת התארכות ±5%</option><option value="1">Strain gages ±1%</option><option value="35">תחושה ±35%</option></select></div></div><div class="fx-res" id="cx-fx1-res">—</div><div class="fx-note">ברירת המחדל של 75% היא ההמלצה של Shigley לחיבור שמפרקים ומרכיבים שוב. לחיבור קבוע: 90%. התוצאה היא נקודת התחלה: בחיבור קריטי קובעים את <span dir="ltr" class="fx-m">K</span> בניסוי.</div><div class="fx-src"><b>מקורות:</b> <span dir="rtl"><a href="https://optimas.com/technical-resources/mechanical-physical-properties-steel-fasteners/" target="_blank" rel="noopener">ISO 898-1, ערכים כפי שמובאים בטבלת Optimas</a></span> · <span dir="rtl">Budynas &amp; Nisbett, Shigley's Mechanical Engineering Design, פרק 8</span> · <span dir="ltr"><a href="https://ntrs.nasa.gov/citations/19900009424" target="_blank" rel="noopener">NASA RP-1228, Fastener Design Manual (Barrett, 1990)</a></span></div></div>
+</div>
+<div class="cx-blk fx" data-cx-s="fasteners" data-cx-init="fxCalcC()">
+<div class="card"><div class="ctitle">2 · עומס מותר במתיחה ובגזירה</div><p>עומס ההוכחה ועומס השבר לפי ISO 898-1, ותסבולת התכן הסטטית של בורג בודד לפי EN 1993-1-8: <span dir="ltr" class="fx-m">Ft,Rd = 0.9·fub·As / γM2</span> ו-<span dir="ltr" class="fx-m">Fv,Rd = αv·fub·A / γM2</span>, עם <span dir="ltr" class="fx-m">γM2 = 1.25</span>.</p><div class="fx-cg"><div><label>מידה (הברגה גסה)</label><select id="cx-fx2-size" data-cx-change="fxCalcC()" onchange="cxR(this,event)"><option value="3,0.5">M3 × 0.5</option><option value="4,0.7">M4 × 0.7</option><option value="5,0.8">M5 × 0.8</option><option value="6,1">M6 × 1</option><option value="8,1.25">M8 × 1.25</option><option value="10,1.5" selected>M10 × 1.5</option><option value="12,1.75">M12 × 1.75</option><option value="14,2">M14 × 2</option><option value="16,2">M16 × 2</option><option value="20,2.5">M20 × 2.5</option><option value="24,3">M24 × 3</option><option value="30,3.5">M30 × 3.5</option></select></div><div><label>דרגת חוזק</label><select id="cx-fx2-cls" data-cx-change="fxCalcC()" onchange="cxR(this,event)"><option value="4.6">4.6</option><option value="5.8">5.8</option><option value="8.8" selected>8.8</option><option value="10.9">10.9</option><option value="12.9">12.9</option></select></div><div><label>מספר מישורי גזירה</label><input id="cx-fx2-n" type="number" value="1" min="1" max="4" step="1" data-cx-input="fxCalcC()" oninput="cxR(this,event)"></div><div><label>מישור הגזירה עובר דרך</label><select id="cx-fx2-pl" data-cx-change="fxCalcC()" onchange="cxR(this,event)"><option value="t">ההברגה</option><option value="s">הגוף החלק</option></select></div></div><div class="fx-res" id="cx-fx2-res">—</div><div class="fx-note"><span dir="ltr" class="fx-m">αv</span> הוא <span dir="ltr" class="fx-m">0.6</span> לדרגות 4.6 ו-8.8 ו-<span dir="ltr" class="fx-m">0.5</span> לדרגות 5.8 ו-10.9 כשהגזירה בהברגה, ו-<span dir="ltr" class="fx-m">0.6</span> כשהגזירה בגוף החלק. החישוב סטטי ולבורג בודד: הוא לא בודק את החלקים המחוברים (מעיכה, קריעה), עייפות או שילוב של מתיחה וגזירה.</div><div class="fx-src"><b>מקורות:</b> <span dir="rtl"><a href="https://optimas.com/technical-resources/mechanical-physical-properties-steel-fasteners/" target="_blank" rel="noopener">ISO 898-1, ערכים כפי שמובאים בטבלת Optimas</a></span> · <span dir="rtl"><a href="https://eurocodeapplied.com/design/en1993/bolt-design-properties" target="_blank" rel="noopener">EN 1993-1-8, טבלאות 3.1 ו-3.4</a></span></div></div>
+</div>
+<div class="cx-blk fx" data-cx-s="fasteners" data-cx-init="fxCalcE();;fxCalcE(1)">
+<div class="card"><div class="ctitle">3 · אורך אחיזה מינימלי בהברגה</div><p>האורך שבו ההברגה חזקה כמו הבורג. לחומרים בחוזק שווה: <span dir="ltr" class="fx-m">Le0 = 2·As / (0.5·π·d2)</span>, עם <span dir="ltr" class="fx-m">d2 = d − 0.64952·P</span>. כשחומר ההברגה הפנימית חלש מהבורג, מכפילים ביחס החוזק <span dir="ltr" class="fx-m">J</span>.</p><div class="fx-cg"><div><label>מידה (הברגה גסה)</label><select id="cx-fx3-size" data-cx-change="fxCalcE()" onchange="cxR(this,event)"><option value="3,0.5">M3 × 0.5</option><option value="4,0.7">M4 × 0.7</option><option value="5,0.8">M5 × 0.8</option><option value="6,1">M6 × 1</option><option value="8,1.25">M8 × 1.25</option><option value="10,1.5" selected>M10 × 1.5</option><option value="12,1.75">M12 × 1.75</option><option value="14,2">M14 × 2</option><option value="16,2">M16 × 2</option><option value="20,2.5">M20 × 2.5</option><option value="24,3">M24 × 3</option><option value="30,3.5">M30 × 3.5</option></select></div><div><label>דרגת הבורג</label><select id="cx-fx3-cls" data-cx-change="fxCalcE()" onchange="cxR(this,event)"><option value="4.6">4.6</option><option value="5.8">5.8</option><option value="8.8">8.8</option><option value="10.9" selected>10.9</option><option value="12.9">12.9</option></select></div><div><label>חומר ההברגה הפנימית</label><select id="cx-fx3-pre" data-cx-change="fxCalcE(1)" onchange="cxR(this,event)"><option value="360" selected>פלדה S235 וכדומה (Rm > 360)</option><option value="500">פלדה מסוג C35 (Rm > 500)</option><option value="800">פלדה מושבחת C45V / 42CrMo4V (Rm > 800)</option><option value="220">יצקת אפורה GJL-250 (Rm > 220)</option><option value="c">חומר אחר: הזן Rm</option></select></div><div><label>Rm של החומר [MPa]</label><input id="cx-fx3-rm" type="number" value="360" min="50" max="2000" step="10" data-cx-input="fxCalcE()" oninput="cxR(this,event)"></div></div><div class="fx-res" id="cx-fx3-res">—</div><div class="fx-note">זו הערכה ראשונית בשיטה מפושטת. הוסף את אורך הפאזה ואת החוטים הלא מלאים בתחתית הברגה עיוורת. ביצקת ובחומרים פריכים, ובכל חיבור קריטי, חשב לפי VDI 2230 או בדוק בניסוי. ערכי <span dir="ltr" class="fx-m">Rm</span> ברשימה הם ערכי הסף מטבלת Bossard.</div><div class="fx-src"><b>מקורות:</b> <span dir="rtl"><a href="https://engineersedge.com/thread_strength/thread_minimum_length_engagement.htm" target="_blank" rel="noopener">FED-STD-H28/2B, בנוסח המפושט שמובא ב-Engineers Edge</a></span> · <span dir="ltr"><a href="https://www.bossard.com/ie-en/knowledge-hub/resources/technical-information/length-of-engaged-thread/" target="_blank" rel="noopener">Bossard, Length of engaged thread</a></span> · <span dir="rtl"><a href="https://optimas.com/technical-resources/mechanical-physical-properties-steel-fasteners/" target="_blank" rel="noopener">ISO 898-1, ערכים כפי שמובאים בטבלת Optimas</a></span></div></div>
+</div>
+<div class="cx-h">מקטגוריית <a href="threads.html">הברגות</a></div>
+<div class="cx-blk" data-cx-s="threads" data-cx-init="calcTh()">
+<div class="card"><div class="ctitle">&#128297; מחשבון הברגות מהיר</div>
+<div class="cg">
+<div><label>קוטר D (mm)</label><input id="cx-th-d" type="number" value="10" min="1" data-cx-input="calcTh()" oninput="cxR(this,event)"></div>
+<div><label>צעד P (mm, ריק=גס)</label><input id="cx-th-p" type="number" placeholder="אוטומטי" step="0.25" data-cx-input="calcTh()" oninput="cxR(this,event)"></div>
+</div>
+<div class="res" id="cx-th-r">—</div></div>
+</div>
+<div class="cx-h">מקטגוריית <a href="powertrans.html">העברת כוח</a></div>
+<div class="cx-blk" data-cx-s="powertrans" data-cx-init="calcPTRatio();;calcPTPower();;calcPTKey();;calcPTEnergy()">
+<div class="card"><div class="ctitle">🧮 מחשבוני העברת כוח</div>
+
+<div class="mc-grid">
+<div class="mc-item">
+<div class="mc-title">יחס מהירות חגורה/שרשרת</div>
+<div class="cg">
+<div><label>קוטר/שיניים מניע (D1)</label><input id="cx-pt-d1" type="number" value="100" data-cx-input="calcPTRatio()" oninput="cxR(this,event)"></div>
+<div><label>קוטר/שיניים מונע (D2)</label><input id="cx-pt-d2" type="number" value="250" data-cx-input="calcPTRatio()" oninput="cxR(this,event)"></div>
+<div><label>סל"ד מניע (N1)</label><input id="cx-pt-n1" type="number" value="1450" data-cx-input="calcPTRatio()" oninput="cxR(this,event)"></div>
+</div>
+<div class="pt-res" id="cx-pt-ratio-r">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=belt%20chain%20speed%20ratio%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<div class="mc-item">
+<div class="mc-title">הספק / מומנט / סל"ד</div>
+<div class="cg">
+<div><label>הספק (kW)</label><input id="cx-pt-p" type="number" value="5.5" data-cx-input="calcPTPower()" oninput="cxR(this,event)"></div>
+<div><label>סל"ד</label><input id="cx-pt-rpm" type="number" value="1450" data-cx-input="calcPTPower()" oninput="cxR(this,event)"></div>
+</div>
+<div class="pt-res" id="cx-pt-power-r">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=power%20torque%20RPM%20relationship%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<div class="mc-item">
+<div class="mc-title">מאמץ גזירה ומגע במפתח</div>
+<div class="cg">
+<div><label>מומנט (N·m)</label><input id="cx-pt-t" type="number" value="50" data-cx-input="calcPTKey()" oninput="cxR(this,event)"></div>
+<div><label>קוטר ציר (mm)</label><input id="cx-pt-sd" type="number" value="25" data-cx-input="calcPTKey()" oninput="cxR(this,event)"></div>
+<div><label>רוחב מפתח (mm)</label><input id="cx-pt-kw" type="number" value="8" data-cx-input="calcPTKey()" oninput="cxR(this,event)"></div>
+<div><label>גובה מפתח (mm)</label><input id="cx-pt-kh" type="number" value="7" data-cx-input="calcPTKey()" oninput="cxR(this,event)"></div>
+<div><label>אורך מפתח (mm)</label><input id="cx-pt-kl" type="number" value="30" data-cx-input="calcPTKey()" oninput="cxR(this,event)"></div>
+</div>
+<div class="pt-res" id="cx-pt-key-r">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=key%20shear%20bearing%20stress%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<div class="mc-item">
+<div class="mc-title">אנרגיה קינטית מצמד/בלם</div>
+<div class="cg">
+<div><label>מומנט אינרציה (kg·m²)</label><input id="cx-pt-i" type="number" value="0.05" step="0.001" data-cx-input="calcPTEnergy()" oninput="cxR(this,event)"></div>
+<div><label>סל"ד</label><input id="cx-pt-erpm" type="number" value="1450" data-cx-input="calcPTEnergy()" oninput="cxR(this,event)"></div>
+</div>
+<div class="pt-res" id="cx-pt-energy-r">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=clutch%20brake%20kinetic%20energy%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- CX:end -->
+</div>
 
 <!-- ====================== GEARS ====================== -->
 <div id="calc-gears" class="calc-sec">
@@ -881,7 +1131,108 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20measurement%20over%20pins%20balls%20tooth%20thickness" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
-</div></div>
+</div><!-- CX:start gears -->
+<div class="cx-wrap">
+<div class="cx-h">מקטגוריית <a href="gears.html">גלגלי שיניים</a></div>
+<div class="cx-blk" data-cx-s="gears" data-cx-init="calcGear()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--green)">מחשבון גיאומטריית גיר</div>
+<div class="cg">
+<div><label>מודול m</label>
+<select id="cx-gr-m" data-cx-change="calcGear()" onchange="cxR(this,event)">
+<option value="0.5">0.5</option><option value="0.8">0.8</option><option value="1">1</option>
+<option value="1.25">1.25</option><option value="1.5">1.5</option><option value="2" selected>2</option>
+<option value="2.5">2.5</option><option value="3">3</option><option value="4">4</option>
+<option value="5">5</option><option value="6">6</option><option value="8">8</option><option value="10">10</option>
+</select></div>
+<div><label>z — מספר שיניים</label><input id="cx-gr-z" type="number" value="20" min="6" data-cx-input="calcGear()" oninput="cxR(this,event)"></div>
+<div><label>זווית לחץ α</label>
+<select id="cx-gr-a" data-cx-change="calcGear()" onchange="cxR(this,event)">
+<option value="20" selected>20° (סטנדרט)</option>
+<option value="14.5">14.5° (ישן)</option>
+<option value="25">25° (כבד)</option>
+</select></div>
+<div><label>רוחב שיניים b (mm)</label><input id="cx-gr-b" type="number" value="30" data-cx-input="calcGear()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-gr-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20geometry%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="gears" data-cx-init="calcGearPair()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--green)">מחשבון זוג גירים</div>
+<div class="cg">
+<div><label>מודול m</label>
+<select id="cx-gp-m" data-cx-change="calcGearPair()" onchange="cxR(this,event)">
+<option value="1">1</option><option value="1.5">1.5</option><option value="2" selected>2</option>
+<option value="2.5">2.5</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+</select></div>
+<div><label>z₁ — Pinion</label><input id="cx-gp-z1" type="number" value="18" min="6" data-cx-input="calcGearPair()" oninput="cxR(this,event)"></div>
+<div><label>z₂ — Gear</label><input id="cx-gp-z2" type="number" value="54" min="6" data-cx-input="calcGearPair()" oninput="cxR(this,event)"></div>
+<div><label>n₁ — RPM כניסה</label><input id="cx-gp-n1" type="number" value="1450" data-cx-input="calcGearPair()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-gp-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20pair%20calculation%20center%20distance%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="gears" data-cx-init="calcGearLewis()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--green)">מחשבון חוזק שן — Lewis</div>
+<div class="cg">
+<div><label>מודול m</label><input id="cx-gl-m" type="number" value="2" step="0.5" data-cx-input="calcGearLewis()" oninput="cxR(this,event)"></div>
+<div><label>רוחב שיניים b (mm)</label><input id="cx-gl-b" type="number" value="30" data-cx-input="calcGearLewis()" oninput="cxR(this,event)"></div>
+<div><label>כוח משיקי Ft (N)</label><input id="cx-gl-ft" type="number" value="2000" data-cx-input="calcGearLewis()" oninput="cxR(this,event)"></div>
+<div><label>מקדם צורה Y</label>
+<select id="cx-gl-y" data-cx-change="calcGearLewis()" onchange="cxR(this,event)">
+<option value="0.245">z=12 → Y=0.245</option><option value="0.261">z=14 → Y=0.261</option>
+<option value="0.277">z=16 → Y=0.277</option><option value="0.290">z=18 → Y=0.290</option>
+<option value="0.308" selected>z=20 → Y=0.308</option><option value="0.322">z=25 → Y=0.322</option>
+<option value="0.340">z=30 → Y=0.340</option><option value="0.355">z=35 → Y=0.355</option>
+<option value="0.369">z=40 → Y=0.369</option><option value="0.390">z=50 → Y=0.390</option>
+<option value="0.408">z=75 → Y=0.408</option><option value="0.422">z=∞ → Y=0.422</option>
+</select></div>
+<div><label>מקדם עומס Kv</label>
+<select id="cx-gl-kv" data-cx-change="calcGearLewis()" onchange="cxR(this,event)">
+<option value="1.1">1.1 — מהיר, דיוק גבוה</option>
+<option value="1.3" selected>1.3 — בינוני</option>
+<option value="1.5">1.5 — איטי, גס</option>
+</select></div>
+</div>
+<div id="cx-gl-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Lewis%20gear%20tooth%20strength%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="gears" data-cx-init="calcRack()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--green)">מחשבון Rack & Pinion</div>
+<div class="cg">
+<div><label>מודול m</label>
+<select id="cx-rp-m" data-cx-change="calcRack()" onchange="cxR(this,event)">
+<option value="1">1</option><option value="2" selected>2</option><option value="3">3</option>
+<option value="4">4</option><option value="5">5</option>
+</select></div>
+<div><label>z — שיניים Pinion</label><input id="cx-rp-z" type="number" value="20" data-cx-input="calcRack()" oninput="cxR(this,event)"></div>
+<div><label>n — RPM</label><input id="cx-rp-n" type="number" value="100" data-cx-input="calcRack()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-rp-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=rack%20and%20pinion%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="gears" data-cx-init="calcPlanetary()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--green)">מחשבון כוכבית Planetary</div>
+<div class="cg">
+<div><label>zS — שיניים Sun</label><input id="cx-pl-zs" type="number" value="20" data-cx-input="calcPlanetary()" oninput="cxR(this,event)"></div>
+<div><label>zP — שיניים Planet</label><input id="cx-pl-zp" type="number" value="20" data-cx-input="calcPlanetary()" oninput="cxR(this,event)"></div>
+<div><label>n1 — RPM כניסה (Sun)</label><input id="cx-pl-n" type="number" value="1450" data-cx-input="calcPlanetary()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-pl-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=planetary%20gearbox%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+</div>
+<!-- CX:end -->
+</div>
 
 <!-- ====================== BEARINGS ====================== -->
 <div id="calc-bearings" class="calc-sec">
@@ -939,7 +1290,81 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20designation%20decoder%20number%20meaning" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
-</div></div>
+</div><!-- CX:start bearings -->
+<div class="cx-wrap">
+<div class="cx-h">מקטגוריית <a href="bearings.html">מסבים</a></div>
+<div class="cx-blk" data-cx-s="bearings" data-cx-init="decodeBearing()">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--orange)">מפענח מספר מסב — Bore Decoder</div>
+<div><span class="mc-badge b-green">כלי מהיר</span></div>
+<div class="cg">
+<div><label>מספר מסב</label><input type="text" id="cx-br-num" value="6205" placeholder="6205 / 7310B / NU208" data-cx-input="decodeBearing()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-br-decode" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:8px;font-size:12px;line-height:2;color:var(--muted)">הכנס מספר מסב לפענוח</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20number%20decoder%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="bearings" data-cx-init="calcBearing()">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--orange)">מחשבון L10h</div>
+<div class="cg">
+<div><label>C — עומס דינמי (kN)</label><input id="cx-br-c" type="number" value="25.5" step="0.1" data-cx-input="calcBearing()" oninput="cxR(this,event)"></div>
+<div><label>Fr — רדיאלי (N)</label><input id="cx-br-fr" type="number" value="5000" data-cx-input="calcBearing()" oninput="cxR(this,event)"></div>
+<div><label>Fa — צירי (N)</label><input id="cx-br-fa" type="number" value="1000" data-cx-input="calcBearing()" oninput="cxR(this,event)"></div>
+<div><label>e (מ-catalog)</label><input id="cx-br-e" type="number" value="0.30" step="0.01" data-cx-input="calcBearing()" oninput="cxR(this,event)"></div>
+<div><label>Y (מ-catalog)</label><input id="cx-br-y" type="number" value="1.8" step="0.1" data-cx-input="calcBearing()" oninput="cxR(this,event)"></div>
+<div><label>n — מהירות (RPM)</label><input id="cx-br-n" type="number" value="1450" data-cx-input="calcBearing()" oninput="cxR(this,event)"></div>
+<div><label>סוג</label><select id="cx-br-type" data-cx-change="calcBearing()" onchange="cxR(this,event)"><option value="3">כדורים (p=3)</option><option value="3.333">גלגורת (p=10/3)</option></select></div>
+</div>
+<div class="res" id="cx-br-result">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20life%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="bearings" data-cx-init="calcBearFull()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--orange)">מחשבון L10h — חיי מסב</div>
+<div class="cg">
+<div><label>C — עומס דינמי (kN)</label><input id="cx-bc-c" type="number" value="25.5" step="0.1" data-cx-input="calcBearFull()" oninput="cxR(this,event)"></div>
+<div><label>Fr — עומס רדיאלי (N)</label><input id="cx-bc-fr" type="number" value="5000" data-cx-input="calcBearFull()" oninput="cxR(this,event)"></div>
+<div><label>Fa — עומס צירי (N)</label><input id="cx-bc-fa" type="number" value="1000" data-cx-input="calcBearFull()" oninput="cxR(this,event)"></div>
+<div><label>e (מ-catalog, 0.22-0.44)</label><input id="cx-bc-e" type="number" value="0.30" step="0.01" data-cx-input="calcBearFull()" oninput="cxR(this,event)"></div>
+<div><label>Y (מ-catalog, 1.4-2.5)</label><input id="cx-bc-y" type="number" value="1.8" step="0.1" data-cx-input="calcBearFull()" oninput="cxR(this,event)"></div>
+<div><label>n — מהירות (RPM)</label><input id="cx-bc-n" type="number" value="1450" data-cx-input="calcBearFull()" oninput="cxR(this,event)"></div>
+<div><label>סוג מסב</label>
+<select id="cx-bc-type" data-cx-change="calcBearFull()" onchange="cxR(this,event)">
+<option value="3">כדורים (p=3)</option>
+<option value="3.333">גלגורת (p=10/3)</option>
+</select></div>
+</div>
+<div id="cx-bc-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20life%20calculator%20L10h%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="bearings" data-cx-init="calcNdm()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--orange)">מחשבון ndm — מהירות מרבית</div>
+<div class="cg">
+<div><label>d — קוטר bore (mm)</label><input id="cx-ndm-d" type="number" value="25" data-cx-input="calcNdm()" oninput="cxR(this,event)"></div>
+<div><label>D — קוטר חיצוני (mm)</label><input id="cx-ndm-D" type="number" value="52" data-cx-input="calcNdm()" oninput="cxR(this,event)"></div>
+<div><label>n — מהירות (RPM)</label><input id="cx-ndm-n" type="number" value="12000" data-cx-input="calcNdm()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-ndm-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20speed%20limit%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="bearings" data-cx-init="decodeBearFull()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--orange)">מפענח מספר מסב</div>
+<div class="cg">
+<div><label>מספר מסב (לדוגמה: 6205-2RS-C3)</label>
+<input id="cx-bc-num" type="text" value="6205" placeholder="6205 / 7310B / NU208" data-cx-input="decodeBearFull()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-bc-decode" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:8px;font-size:12px;line-height:2;color:var(--muted)">הכנס מספר מסב לפענוח</div>
+</div>
+</div>
+</div>
+<!-- CX:end -->
+</div>
 
 <!-- ====================== SPRINGS ====================== -->
 <div id="calc-springs" class="calc-sec">
@@ -1011,7 +1436,48 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=Belleville%20washer%20disc%20spring%20design%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
-</div></div>
+</div><!-- CX:start springs -->
+<div class="cx-wrap">
+<div class="cx-h">מקטגוריית <a href="springs.html">קפיצים</a></div>
+<div class="cx-blk" data-cx-s="springs" data-cx-init="calcSpringFull()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--blue)">מחשבון קפיץ לחיצה / מתיחה</div>
+<div class="cg">
+<div><label>d — קוטר חוט (mm)</label><input id="cx-sp-d" type="number" value="3" step="0.1" data-cx-input="calcSpringFull()" oninput="cxR(this,event)"></div>
+<div><label>D — קוטר ממוצע (mm)</label><input id="cx-sp-D" type="number" value="25" data-cx-input="calcSpringFull()" oninput="cxR(this,event)"></div>
+<div><label>n — כריכות פעילות</label><input id="cx-sp-n" type="number" value="8" data-cx-input="calcSpringFull()" oninput="cxR(this,event)"></div>
+<div><label>G — מודול גזירה (GPa)</label>
+<select id="cx-sp-G" data-cx-change="calcSpringFull()" onchange="cxR(this,event)">
+<option value="80">פלדה C / Cr-V / Cr-Si (80)</option>
+<option value="69">SS 302/304 (69)</option>
+<option value="72">SS 17-7PH (72)</option>
+<option value="77">Inconel 718 (77)</option>
+<option value="44">Phosphor Bronze (44)</option>
+<option value="48">Beryllium Cu (48)</option>
+</select></div>
+<div><label>F — עומס (N)</label><input id="cx-sp-f" type="number" value="100" data-cx-input="calcSpringFull()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-sp-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=compression%20spring%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="springs" data-cx-init="calcTorsionSpr()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--blue)">מחשבון קפיץ פיתול</div>
+<div class="cg">
+<div><label>d — קוטר חוט (mm)</label><input id="cx-st-d" type="number" value="3" step="0.1" data-cx-input="calcTorsionSpr()" oninput="cxR(this,event)"></div>
+<div><label>D — קוטר ממוצע (mm)</label><input id="cx-st-D" type="number" value="25" data-cx-input="calcTorsionSpr()" oninput="cxR(this,event)"></div>
+<div><label>n — כריכות פעילות</label><input id="cx-st-n" type="number" value="8" data-cx-input="calcTorsionSpr()" oninput="cxR(this,event)"></div>
+<div><label>E — מודול אלסטי (GPa)</label><input id="cx-st-E" type="number" value="207" data-cx-input="calcTorsionSpr()" oninput="cxR(this,event)"></div>
+<div><label>T — מומנט (N·mm)</label><input id="cx-st-T" type="number" value="500" data-cx-input="calcTorsionSpr()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-st-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=torsion%20spring%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+</div>
+<!-- CX:end -->
+</div>
 
 <!-- ====================== QUALITY ====================== -->
 <div id="calc-quality" class="calc-sec">
@@ -1111,7 +1577,206 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=FMEA%20RPN%20risk%20priority%20number%20explained" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
-</div></div>
+</div><!-- CX:start quality -->
+<div class="cx-wrap">
+<div class="cx-h">מקטגוריית <a href="inspection.html">בדיקה ואיכות</a></div>
+<div class="cx-blk" data-cx-s="inspection" data-cx-init="calcAQL()">
+<div class="card"><div class="ctitle">🎯 AQL ותכניות דגימה — Acceptance Sampling Plans</div>
+<div class="machine-grid">
+
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">AQL — Acceptable Quality Level</div>
+<div><span class="mc-badge b-blue">ISO 2859-1</span><span class="mc-badge b-orange">MIL-STD-1916</span></div>
+<div class="spec-row"><span class="spec-key">AQL 0.065</span><span class="spec-val">ביטחוני/תעופה — קריטי</span></div>
+<div class="spec-row"><span class="spec-key">AQL 0.25</span><span class="spec-val">רפואי/קריטי — מינימום</span></div>
+<div class="spec-row"><span class="spec-key">AQL 1.0</span><span class="spec-val">הנפוץ — תעשייה כללית</span></div>
+<div class="spec-row"><span class="spec-key">AQL 4.0</span><span class="spec-val">ייצור המוני — איכות ירודה</span></div>
+<div class="spec-row"><span class="spec-key">רמות בדיקה</span><span class="spec-val">I=מופחתת · II=נורמלית · III=מחמירה</span></div>
+<a href="https://www.youtube.com/results?search_query=AQL%20acceptable%20quality%20level%20sampling%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">&#9654; YouTube</a></div>
+
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">Letter Code + Sample Size</div>
+<div><span class="mc-badge b-blue">ISO 2859-1 Table</span></div>
+<div class="spec-row"><span class="spec-key">N 2-8 → Code A</span><span class="spec-val">n=2</span></div>
+<div class="spec-row"><span class="spec-key">N 9-15 → Code B</span><span class="spec-val">n=3</span></div>
+<div class="spec-row"><span class="spec-key">N 51-90 → Code E</span><span class="spec-val">n=13</span></div>
+<div class="spec-row"><span class="spec-key">N 281-500 → Code H</span><span class="spec-val">n=50</span></div>
+<div class="spec-row"><span class="spec-key">N 1201-3200 → Code K</span><span class="spec-val">n=125</span></div>
+<div class="spec-row"><span class="spec-key">N &gt;500,000 → Code R</span><span class="spec-val">n=2000</span></div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=AQL%20sampling%20code%20letter%20sample%20size%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">Switching Rules — כללי מעבר</div>
+<div><span class="mc-badge b-green">Normal → Tightened → Reduced</span></div>
+<div class="spec-row"><span class="spec-key">Normal → Tightened</span><span class="spec-val">2 מתוך 5 לוטים נדחו</span></div>
+<div class="spec-row"><span class="spec-key">Tightened → Normal</span><span class="spec-val">5 לוטים רצופים עברו</span></div>
+<div class="spec-row"><span class="spec-key">Normal → Reduced</span><span class="spec-val">10 לוטים רצופים עברו</span></div>
+<div class="spec-row"><span class="spec-key">Reduced → Normal</span><span class="spec-val">דחייה / ציון מחוץ לגבולות</span></div>
+<div style="font-size:11px;margin-top:6px;color:var(--muted)">Tightened = n גדול יותר ← ↑עלות בדיקה!</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=AQL%20switching%20rules%20normal%20tightened%20reduced%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+
+<div style="margin-top:14px">
+<div class="ctitle" style="font-size:14px">🧮 מחשבון AQL מהיר</div>
+<div class="cg">
+<div><label>גודל אצווה N</label><input type="number" id="cx-aql-n" value="500" data-cx-input="calcAQL()" oninput="cxR(this,event)"></div>
+<div><label>AQL</label>
+<select id="cx-aql-val" data-cx-change="calcAQL()" onchange="cxR(this,event)">
+<option value="0.065">0.065 — ביטחוני</option>
+<option value="0.25">0.25 — קריטי</option>
+<option value="1.0" selected>1.0 — כללי</option>
+<option value="2.5">2.5 — רגיל</option>
+<option value="4.0">4.0 — המוני</option>
+</select></div>
+<div><label>רמת בדיקה</label>
+<select id="cx-aql-level" data-cx-change="calcAQL()" onchange="cxR(this,event)">
+<option value="I">Level I — מופחת</option>
+<option value="II" selected>Level II — נורמלי</option>
+<option value="III">Level III — מוגבר</option>
+</select></div>
+</div>
+<div id="cx-aql-result" class="res">—</div>
+</div>
+
+<div style="margin-top:16px"><div class="ctitle" style="font-size:14px">🎯 שיטות דגימה מתקדמות</div>
+<div class="machine-grid">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">Variables Sampling — ISO 3951</div>
+<div><span class="mc-badge b-blue">כמותי vs. Attribute</span><span class="mc-badge b-green">n קטן יותר!</span></div>
+<div class="spec-row"><span class="spec-key">עקרון</span><span class="spec-val">מדידה כמותית → n קטן מ-Attribute</span></div>
+<div class="spec-row"><span class="spec-key">דוגמה</span><span class="spec-val">AQL 1.0 N=500: Attribute n=50 · Variables n=18!</span></div>
+<div class="spec-row"><span class="spec-key">תקן</span><span class="spec-val">ISO 3951-1/2/3 / MIL-STD-414</span></div>
+<div class="spec-row"><span class="spec-key">תנאי</span><span class="spec-val">ידוע σ (נוסחה Z) או לא (נוסחה S)</span></div>
+<div class="spec-row"><span class="spec-key">מגבלה</span><span class="spec-val">נורמליות חובה!</span></div>
+<div style="font-size:11px;margin-top:6px;color:var(--muted)">↓עלות בדיקה משמעותית לפרמטרים מדידים</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=ISO%203951%20variables%20sampling%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">Zero Acceptance (c=0) — ANSI/ASQ Z1.4</div>
+<div><span class="mc-badge b-red">c=0</span><span class="mc-badge b-orange">↑↑ הגנת צרכן</span></div>
+<div class="spec-row"><span class="spec-key">עקרון</span><span class="spec-val">0 פגמים מקובלים — דחה על הראשון!</span></div>
+<div class="spec-row"><span class="spec-key">n ל-c=0</span><span class="spec-val">גדול יותר מ-AQL רגיל</span></div>
+<div class="spec-row"><span class="spec-key">יתרון</span><span class="spec-val">↑הגנה · פשוט · ללא מעבר Tightened</span></div>
+<div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">רפואי · ביטחוני · סיכוני חיים</span></div>
+<div style="font-size:11px;margin-top:6px;color:var(--muted)">ISO 2859-1 רגיל: c=1 · Zero Acceptance: c=0 (מחמיר)</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=zero%20acceptance%20sampling%20c%3D0%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">Skip-Lot — מדגם מתוך אצוות</div>
+<div><span class="mc-badge b-green">↓עלות בדיקה</span><span class="mc-badge b-blue">ספק מאושר</span></div>
+<div class="spec-row"><span class="spec-key">ANSI/ASQ S1</span><span class="spec-val">בדוק 1 מתוך k אצוות</span></div>
+<div class="spec-row"><span class="spec-key">כניסה</span><span class="spec-val">4 אצוות רצופות ללא פגמים</span></div>
+<div class="spec-row"><span class="spec-key">k=2</span><span class="spec-val">בדוק 50% מהאצוות</span></div>
+<div class="spec-row"><span class="spec-key">ביטול</span><span class="spec-val">פגם 1 → חזרה לבדיקה רגילה</span></div>
+<div style="font-size:11px;margin-top:6px;color:var(--muted)">דורש: AVL מאושר + היסטוריה נקייה + ISO 9001</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=skip-lot%20sampling%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">OC Curve — עקומת ביצועי תוכנית</div>
+<div><span class="mc-badge b-purple">Producer/Consumer Risk</span></div>
+<div class="spec-row"><span class="spec-key">OC Curve</span><span class="spec-val">P(accept) vs. lot defect rate</span></div>
+<div class="spec-row"><span class="spec-key">α (סיכון יצרן)</span><span class="spec-val">P(reject AQL lot) = 0.05 (5%)</span></div>
+<div class="spec-row"><span class="spec-key">β (סיכון צרכן)</span><span class="spec-val">P(accept LTPD lot) = 0.10 (10%)</span></div>
+<div class="spec-row"><span class="spec-key">LTPD</span><span class="spec-val">Lot Tolerance Percent Defective</span></div>
+<div style="font-size:11px;margin-top:6px;color:var(--muted)">↑n → OC Curve חדה יותר → ↑הגנה · ↑עלות<br>תמיד ↑n = ↓β (סיכון צרכן)</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=OC%20curve%20operating%20characteristic%20sampling%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div></div></div>
+</div>
+<div class="cx-blk" data-cx-s="inspection" data-cx-init="calcCpk()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--blue)">מחשבון Cpk — כשירות תהליך</div>
+<div class="cg">
+<div><label>USL (גבול עליון)</label><input type="number" id="cx-cpk-usl" value="10.05" step="0.001" data-cx-input="calcCpk()" oninput="cxR(this,event)"></div>
+<div><label>LSL (גבול תחתון)</label><input type="number" id="cx-cpk-lsl" value="9.95" step="0.001" data-cx-input="calcCpk()" oninput="cxR(this,event)"></div>
+<div><label>ממוצע תהליך μ</label><input type="number" id="cx-cpk-mean" value="10.01" step="0.001" data-cx-input="calcCpk()" oninput="cxR(this,event)"></div>
+<div><label>סטיית תקן σ</label><input type="number" id="cx-cpk-sigma" value="0.008" step="0.001" data-cx-input="calcCpk()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-cpk-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Cpk%20process%20capability%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="inspection" data-cx-init="calcGRR()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--blue)">מחשבון Gage R&R מהיר</div>
+<div class="cg">
+<div><label>סובלנות חלק (Tol)</label><input type="number" id="cx-grr-tol" value="0.1" step="0.01" data-cx-input="calcGRR()" oninput="cxR(this,event)"></div>
+<div><label>סטיית R&R (σ_rr)</label><input type="number" id="cx-grr-sigma" value="0.006" step="0.001" data-cx-input="calcGRR()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-grr-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=gauge%20R%26R%20quick%20method%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="inspection" data-cx-init="calcTUR()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--blue)">מחשבון TUR — Test Uncertainty Ratio</div>
+<div class="cg">
+<div><label>סובלנות חלק T (mm)</label><input type="number" id="cx-tur-tol" value="0.1" step="0.001" data-cx-input="calcTUR()" oninput="cxR(this,event)"></div>
+<div><label>אי-ודאות כיול U (mm)</label><input type="number" id="cx-tur-u" value="0.008" step="0.001" data-cx-input="calcTUR()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-tur-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=TUR%20test%20uncertainty%20ratio%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="inspection" data-cx-init="calcDPMO()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--blue)">מחשבון DPMO ורמת סיגמא</div>
+<div class="cg">
+<div><label>סה"כ יחידות שנבדקו</label><input type="number" id="cx-dpm-total" value="1000" data-cx-input="calcDPMO()" oninput="cxR(this,event)"></div>
+<div><label>פגמים שנמצאו</label><input type="number" id="cx-dpm-def" value="5" data-cx-input="calcDPMO()" oninput="cxR(this,event)"></div>
+<div><label>הזדמנויות לפגם ליחידה</label><input type="number" id="cx-dpm-opp" value="1" data-cx-input="calcDPMO()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-dpm-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=sigma%20level%20DPMO%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="inspection" data-cx-init="calcSineBar()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--blue)">מחשבון Sine Bar — זווית מדויקת</div>
+<div class="cg">
+<div><label>אורך Sine Bar L (mm)</label>
+<select id="cx-sb-l" data-cx-change="calcSineBar()" onchange="cxR(this,event)">
+<option value="100">100mm</option>
+<option value="200" selected>200mm</option>
+<option value="300">300mm</option>
+</select></div>
+<div><label>זווית רצויה θ (°)</label><input type="number" id="cx-sb-angle" value="15" step="0.5" data-cx-input="calcSineBar()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-sb-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=sine%20bar%20calculation%20angle%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-h">מקטגוריית <a href="fmea.html">FMEA</a></div>
+<div class="cx-blk" data-cx-s="fmea" data-cx-init="calcFMEA()">
+<div class="card"><div class="ctitle">🧮 מחשבון RPN</div>
+<div class="cg">
+<div><label>S — חומרה (1-10)</label><select id="cx-fm-s" data-cx-change="calcFMEA()" onchange="cxR(this,event)">
+<option value="1">1 — אין השפעה</option><option value="2">2 — מינימלי</option><option value="3">3 — קל</option>
+<option value="4">4 — בינוני-קל</option><option value="5" selected>5 — בינוני</option><option value="6">6 — משמעותי</option>
+<option value="7">7 — גבוה</option><option value="8">8 — מאוד גבוה</option><option value="9">9 — קריטי</option>
+<option value="10">10 — מסכן חיים</option></select></div>
+<div><label>O — תדירות (1-10)</label><select id="cx-fm-o" data-cx-change="calcFMEA()" onchange="cxR(this,event)">
+<option value="1">1 — כמעט בלתי אפשרי</option><option value="2">2 — נדיר מאוד</option><option value="3" selected>3 — נדיר</option>
+<option value="4">4 — לעיתים רחוקות</option><option value="5">5 — נמוך</option><option value="6">6 — בינוני</option>
+<option value="7">7 — גבוה-בינוני</option><option value="8">8 — גבוה</option><option value="9">9 — מאוד גבוה</option>
+<option value="10">10 — כמעט בטוח</option></select></div>
+<div><label>D — גילוי (1-10)</label><select id="cx-fm-d" data-cx-change="calcFMEA()" onchange="cxR(this,event)">
+<option value="1">1 — גילוי בטוח</option><option value="2">2 — כמעט בטוח</option><option value="3">3 — גבוה</option>
+<option value="4" selected>4 — בינוני-גבוה</option><option value="5">5 — בינוני</option><option value="6">6 — נמוך-בינוני</option>
+<option value="7">7 — נמוך</option><option value="8">8 — מאוד נמוך</option><option value="9">9 — נדיר</option>
+<option value="10">10 — כמעט בלתי אפשרי לגלות</option></select></div>
+</div>
+<div id="cx-fm-result" class="res">—</div>
+<div class="note">RPN = S × O × D · מקסימום = 1000 · סף פעולה: RPN&gt;100 (כללי) / &gt;50 (ביטחוני)</div></div>
+</div>
+</div>
+<!-- CX:end -->
+</div>
 
 <!-- ====================== COSTS ====================== -->
 <div id="calc-costs" class="calc-sec">
@@ -1236,7 +1901,226 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=raw%20material%20stock%20size%20machining%20allowance%20cost" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
+</div><!-- CX:start costs -->
+<div class="cx-wrap">
+<div class="cx-h">מקטגוריית <a href="pricing.html">תמחיר</a></div>
+<div class="cx-blk" data-cx-s="pricing" data-cx-init="calcFullPrice()">
+<div class="card"><div class="ctitle">🧮 מחשבון תמחיר — חלק מעובד</div>
+
+<div class="tip-box" style="margin-bottom:14px">
+<b>איך להשתמש:</b> מלא את 4 הכרטיסים מלמעלה למטה. התוצאה מתעדכנת אוטומטית.<br>
+<b>לא בטוח מה להכניס?</b> לחץ על אחת הדוגמאות למטה — המחשבון יתמלא בערכים ריאליסטיים של חלק טיפוסי.
+</div>
+
+<!-- PRESETS -->
+<div style="margin-bottom:14px">
+<div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--orange,#fb923c)">⚡ דוגמאות מוכנות — לחץ לטעינה:</div>
+<div style="display:flex;flex-wrap:wrap;gap:5px">
+  <div style="width:100%;font-size:10px;color:var(--muted);margin-bottom:2px">⚙️ חריטה:</div>
+  <button class="prc-tab" data-cx-click="loadPreset('pin')" onclick="cxR(this,event)" style="font-size:10px">📌 פין פשוט</button>
+  <button class="prc-tab" data-cx-click="loadPreset('shaft')" onclick="cxR(this,event)" style="font-size:10px">⚙️ ציר מדויק</button>
+  <button class="prc-tab" data-cx-click="loadPreset('swiss')" onclick="cxR(this,event)" style="font-size:10px">🏥 Swiss רפואי</button>
+  <div style="width:100%;font-size:10px;color:var(--muted);margin-bottom:2px;margin-top:4px">⚙️ כרסום:</div>
+  <button class="prc-tab" data-cx-click="loadPreset('bracket')" onclick="cxR(this,event)" style="font-size:10px">📐 סוגר Al פשוט</button>
+  <button class="prc-tab" data-cx-click="loadPreset('pocket')" onclick="cxR(this,event)" style="font-size:10px">🔲 כיס פנימי</button>
+  <button class="prc-tab" data-cx-click="loadPreset('plate')" onclick="cxR(this,event)" style="font-size:10px">📋 פלטה SS</button>
+  <button class="prc-tab" data-cx-click="loadPreset('housing')" onclick="cxR(this,event)" style="font-size:10px">🏗️ Housing מורכב</button>
+  <button class="prc-tab" data-cx-click="loadPreset('mold')" onclick="cxR(this,event)" style="font-size:10px">💎 תבנית 3D</button>
+  <button class="prc-tab" data-cx-click="loadPreset('aero')" onclick="cxR(this,event)" style="font-size:10px">✈️ תעופה 5-ציר</button>
+</div>
+</div>
+
+<div class="machine-grid">
+
+<!-- ===== כרטיס 1: חומר גלם ===== -->
+<div class="machine-card">
+<div class="mc-title" style="color:var(--orange,#fb923c)">📦 שלב 1 — חומר גלם</div>
+<div style="font-size:10px;color:var(--muted);margin-bottom:8px;line-height:1.6">
+כמה חומר צריך לקנות כדי לייצר חלק אחד? המשקל הסופי של החלק מוכפל בפקטור הבזבוז (BTF) — כי תמיד נכנס יותר חומר ממה שנשאר בחלק הגמור.
+</div>
+<div class="cg">
+  <div>
+    <label>משקל החלק הגמור (ק"ג)</label>
+    <div style="font-size:9px;color:var(--muted)">שקול את החלק או חשב מ-CAD. לא הגלם — הגמור!</div>
+    <input id="cx-pc-wt" type="number" value="0.3" step="0.05" data-cx-input="calcFullPrice()" oninput="cxR(this,event)">
+  </div>
+  <div>
+    <label>פקטור בזבוז — Buy-to-Fly (BTF)</label>
+    <div style="font-size:9px;color:var(--muted)">כמה ק"ג גלם צריך לקנות עבור כל ק"ג של חלק גמור. BTF 1.3 = 30% בזבוז.</div>
+    <select id="cx-pc-btf" data-cx-change="calcFullPrice()" onchange="cxR(this,event)">
+      <option value="1.1">1.1 — ציר מבר, כמעט ללא בזבוז</option>
+      <option value="1.3" selected>1.3 — חריטה + כרסום קל (נפוץ)</option>
+      <option value="1.6">1.6 — כיסים / פרופיל מורכב</option>
+      <option value="2.5">2.5 — כיסים עמוקים / קירות דקים</option>
+      <option value="4.0">4.0 — Hog-Out מפלטה (הרבה בזבוז)</option>
+      <option value="8.0">8.0 — Monolithic תעופה (רוב החומר הולך לפח)</option>
+    </select>
+  </div>
+  <div>
+    <label>סוג חומר (₪ לק"ג)</label>
+    <div style="font-size:9px;color:var(--muted)">מחיר משוער לק"ג בר/פלטה בכמות בינונית בישראל.</div>
+    <select id="cx-pc-mat" data-cx-change="calcFullPrice()" onchange="cxR(this,event)">
+      <option value="8">פלדה 1018/20 (~8₪) — הזולה ביותר</option>
+      <option value="12">פלדה 1045 (~12₪) — כללי</option>
+      <option value="15">12L14 Free-Cut (~15₪) — עיבודיות מעולה</option>
+      <option value="18">פלדה 4140 (~18₪) — חוזק גבוה</option>
+      <option value="28">פלדה 4340 (~28₪) — תעופה/ביטחוני</option>
+      <option value="45">SS 303 (~45₪) — נירוסטה + עיבודיות</option>
+      <option value="55">SS 304 (~55₪) — נירוסטה כללי</option>
+      <option value="75">SS 316L (~75₪) — נירוסטה כימיה/ים</option>
+      <option value="120">SS 17-4PH (~120₪) — נירוסטה מחוסמת</option>
+      <option value="38" selected>Al 6061-T6 (~38₪) — אלומיניום כללי</option>
+      <option value="58">Al 7075-T6 (~58₪) — אלומיניום תעופה</option>
+      <option value="600">Ti-6Al-4V (~600₪) — טיטניום (יקר!)</option>
+      <option value="1200">Inconel 718 (~1200₪) — סופר-סגסוגת (יקר מאוד!)</option>
+      <option value="90">פליז C360 (~90₪) — עיבודיות מעולה</option>
+      <option value="75">ברונזה C932 (~75₪) — מסבים/בושינגים</option>
+      <option value="40">POM / Delrin (~40₪) — פלסטיק הנדסי</option>
+    </select>
+  </div>
+</div>
+<div class="res" id="cx-pc-r1" style="margin-top:8px">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20raw%20material%20cost%20estimating%20bar%20stock%20plate" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<!-- ===== כרטיס 2: עיבוד שבבי ===== -->
+<div class="machine-card">
+<div class="mc-title" style="color:var(--orange,#fb923c)">⚙️ שלב 2 — עיבוד שבבי</div>
+<div style="font-size:10px;color:var(--muted);margin-bottom:8px;line-height:1.6">
+כמה זמן לוקח להכין את המכונה (Setup) וכמה זמן המכונה עובדת על כל חלק. ה-Setup מתחלק על כל הכמות — ככל שיותר חלקים, עלות Setup לחלק יורדת.
+</div>
+<div class="cg">
+  <div>
+    <label>Setup כולל (דקות)</label>
+    <div style="font-size:9px;color:var(--muted)">זמן הכנת המכונה: אחיזה, כיוון כלים, כיוון אפס, הרצת חלק ראשון. אם יש 2 OPs (הגדרות) — חבר את שניהם.</div>
+    <input id="cx-pc-setup" type="number" value="45" step="5" data-cx-input="calcFullPrice()" oninput="cxR(this,event)">
+  </div>
+  <div>
+    <label>זמן מכונה לחלק (דקות)</label>
+    <div style="font-size:9px;color:var(--muted)">כמה דקות המכונה עובדת על חלק אחד, כולל כל הפעולות (OPs). פין פשוט = 2-5 דקות. חלק מורכב = 60-120 דקות.</div>
+    <input id="cx-pc-mach" type="number" value="25" step="1" data-cx-input="calcFullPrice()" oninput="cxR(this,event)">
+  </div>
+  <div>
+    <label>סוג מכונה (₪ לשעה)</label>
+    <div style="font-size:9px;color:var(--muted)">תעריף שעת מכונה כולל: אופרטור, פחת מכונה, חשמל, כלי חיתוך, Coolant. מכונה מתקדמת יותר = תעריף גבוה יותר.</div>
+    <select id="cx-pc-rate" data-cx-change="calcFullPrice()" onchange="cxR(this,event)">
+      <option value="200">מחרטה ידנית — 200₪/hr</option>
+      <option value="300">מחרטה CNC 2-ציר — 300₪/hr</option>
+      <option value="400">מחרטה CNC Y+C+Live — 400₪/hr</option>
+      <option value="350" selected>VMC 3-ציר (כרסומת CNC) — 350₪/hr</option>
+      <option value="450">VMC 3-ציר גדול — 450₪/hr</option>
+      <option value="550">VMC 5-ציר (3+2) — 550₪/hr</option>
+      <option value="700">VMC 5-ציר Simultaneous — 700₪/hr</option>
+      <option value="500">HMC + Pallet — 500₪/hr</option>
+      <option value="300">Surface Grinding — 300₪/hr</option>
+      <option value="350">Cylindrical Grinding — 350₪/hr</option>
+      <option value="600">EDM Wire — 600₪/hr</option>
+      <option value="700">EDM Sinker — 700₪/hr</option>
+      <option value="450">Swiss-Type — 450₪/hr</option>
+      <option value="500">לייזר Fiber — 500₪/hr</option>
+      <option value="150">ניסור / מקדחה — 150₪/hr</option>
+    </select>
+  </div>
+  <div>
+    <label>כמות חלקים בהזמנה</label>
+    <div style="font-size:9px;color:var(--muted)">ככל שהכמות גדולה יותר — עלות ה-Setup לחלק יורדת. 1 חלק = יקר. 1000 חלקים = זול.</div>
+    <input id="cx-pc-qty" type="number" value="20" min="1" data-cx-input="calcFullPrice()" oninput="cxR(this,event)">
+  </div>
+</div>
+<div class="res" id="cx-pc-r2" style="margin-top:8px">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20machining%20cost%20estimating%20cycle%20time%20machine%20hour%20rate" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<!-- ===== כרטיס 3: גמר ותוספות ===== -->
+<div class="machine-card">
+<div class="mc-title" style="color:var(--orange,#fb923c)">🎨 שלב 3 — גמר, בדיקה ותוספות</div>
+<div style="font-size:10px;color:var(--muted);margin-bottom:8px;line-height:1.6">
+עלויות נוספות אחרי העיבוד: ציפוי (אנודייז, אבץ...), טיפול חום (הקשיה), בדיקות איכות, וניקוי/גמר. לא כל חלק דורש את הכל — בחר רק מה שרלוונטי.
+</div>
+<div class="cg">
+  <div>
+    <label>ציפוי (₪ לחלק)</label>
+    <div style="font-size:9px;color:var(--muted)">ציפוי מגן מפני קורוזיה / שחיקה. מחיר לחלק בסדרה בינונית.</div>
+    <select id="cx-pc-coat" data-cx-change="calcFullPrice()" onchange="cxR(this,event)">
+      <option value="0" selected>ללא ציפוי</option>
+      <option value="12">אנודייז Type II — 12₪ (Al בלבד)</option>
+      <option value="25">אנודייז Type III קשה — 25₪ (Al בלבד)</option>
+      <option value="12">אבץ (Zinc) — 12₪ (פלדה)</option>
+      <option value="18">ניקל EN — 18₪ (כל מתכת)</option>
+      <option value="30">כרום קשה — 30₪ (שחיקה)</option>
+      <option value="8">Black Oxide — 8₪ (פלדה, זול)</option>
+      <option value="10">פסיבציה — 10₪ (נירוסטה)</option>
+      <option value="15">Alodine / Chem Film — 15₪ (Al)</option>
+      <option value="25">Powder Coat (צביעה) — 25₪</option>
+    </select>
+  </div>
+  <div>
+    <label>טיפול חום (₪ לחלק)</label>
+    <div style="font-size:9px;color:var(--muted)">הקשיה, ריכוך, או שיפור תכונות מכניות. נדרש לפלדות שצריכות קשיות.</div>
+    <select id="cx-pc-ht" data-cx-change="calcFullPrice()" onchange="cxR(this,event)">
+      <option value="0" selected>ללא</option>
+      <option value="15">הקשיה Q&T — 15₪ (4140, 4340)</option>
+      <option value="25">כרבור / ניטרוד — 25₪ (שכבת קשיחות)</option>
+      <option value="40">ואקום — 40₪ (כלי חיתוך, תעופה)</option>
+      <option value="10">הרפיית מאמצים — 10₪ (אחרי ריתוך)</option>
+    </select>
+  </div>
+  <div>
+    <label>בדיקת איכות (₪ לחלק)</label>
+    <div style="font-size:9px;color:var(--muted)">מדידה, דו"ח, CMM. חלק פשוט = בדיקה בסיסית. תעופה = FAI + CMM מלא.</div>
+    <select id="cx-pc-insp" data-cx-change="calcFullPrice()" onchange="cxR(this,event)">
+      <option value="0">ללא — QC פנימי בלבד (0₪)</option>
+      <option value="15" selected>מדידה בסיסית — 15₪</option>
+      <option value="40">מדידה + דו"ח כתוב — 40₪</option>
+      <option value="80">FAI מלא (AS9102) — 80₪</option>
+      <option value="100">CMM + דו"ח — 100₪</option>
+      <option value="35">NDT — PT / MT — 35₪</option>
+    </select>
+  </div>
+  <div>
+    <label>Deburr / ניקוי גמר (₪ לחלק)</label>
+    <div style="font-size:9px;color:var(--muted)">הסרת שפמים (Burrs), חידוד קצוות, ניקוי. כמעט כל חלק דורש לפחות Deburr ידני.</div>
+    <select id="cx-pc-deb" data-cx-change="calcFullPrice()" onchange="cxR(this,event)">
+      <option value="0">ללא (0₪)</option>
+      <option value="8" selected>Deburr ידני — 8₪</option>
+      <option value="15">Tumbling (בטון סיבובי) — 15₪</option>
+      <option value="30">Electropolish — 30₪ (נירוסטה)</option>
+      <option value="12">Bead Blast — 12₪ (מראה מט)</option>
+    </select>
+  </div>
+</div>
+<div class="res" id="cx-pc-r3" style="margin-top:8px">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20job%20quote%20finishing%20inspection%20extras%20cost%20estimating" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
+<!-- ===== כרטיס 4: סיכום ===== -->
+<div class="machine-card">
+<div class="mc-title" style="color:var(--orange,#fb923c)">💰 שלב 4 — סיכום ומחיר</div>
+<div style="font-size:10px;color:var(--muted);margin-bottom:8px;line-height:1.6">
+<b>תקורה</b> = עלויות שלא קשורות ישירות לחלק: שכירות, חשמל, ביטוח, הנהלה, Coolant. בדרך כלל 25-40%.<br>
+<b>רווח</b> = מה שנשאר למפעל אחרי כל ההוצאות. 15-25% טיפוסי בישראל.
+</div>
+<div class="cg">
+  <div>
+    <label>תקורה (%)</label>
+    <div style="font-size:9px;color:var(--muted)">מפעל קטן ~25%. בינוני ~30%. גדול/תעופה ~35-45%.</div>
+    <input id="cx-pc-oh" type="number" value="30" data-cx-input="calcFullPrice()" oninput="cxR(this,event)">
+  </div>
+  <div>
+    <label>רווח (%)</label>
+    <div style="font-size:9px;color:var(--muted)">רווח גולמי על המחיר. 15% = תחרותי. 20% = סביר. 25%+ = פרימיום/תעופה.</div>
+    <input id="cx-pc-margin" type="number" value="20" data-cx-input="calcFullPrice()" oninput="cxR(this,event)">
+  </div>
+</div>
+<div id="cx-pc-summary" style="background:var(--surface);border:1px solid var(--orange,#fb923c);border-radius:8px;padding:14px;margin-top:10px;font-size:13px;line-height:2.2">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20machining%20quote%20price%20calculation%20steps" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+
 </div></div>
+</div>
+</div>
+<!-- CX:end -->
+</div>
 
 <!-- ====================== FLUIDS ====================== -->
 <div id="calc-fluids" class="calc-sec">
@@ -1310,7 +2194,96 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=Barlow%20formula%20pipe%20wall%20thickness%20pressure" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
-</div></div>
+</div><!-- CX:start fluids -->
+<div class="cx-wrap">
+<div class="cx-h">מקטגוריית <a href="hydraulics.html">הידראוליקה</a></div>
+<div class="cx-blk" data-cx-s="hydraulics" data-cx-init="calcHydro()">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">כוח ומהירות בוכנה</div>
+<div style="font-size:10px;color:var(--muted);margin-bottom:8px">חשב כוח, מהירות וספיקה נדרשת לצילינדר</div>
+<div class="cg">
+  <div><label>לחץ P (bar)</label><input id="cx-hy-p" type="number" value="200" data-cx-input="calcHydro()" oninput="cxR(this,event)"></div>
+  <div><label>קוטר בוכנה D (mm)</label><input id="cx-hy-d" type="number" value="63" data-cx-input="calcHydro()" oninput="cxR(this,event)"></div>
+  <div><label>קוטר מוט d (mm)</label><input id="cx-hy-rod" type="number" value="36" data-cx-input="calcHydro()" oninput="cxR(this,event)"></div>
+  <div><label>ספיקה Q (L/min)</label><input id="cx-hy-q" type="number" value="40" data-cx-input="calcHydro()" oninput="cxR(this,event)"></div>
+</div>
+<div class="res" id="cx-hy-result">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20cylinder%20force%20speed%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="hydraulics" data-cx-init="calcHydroPower()">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">ספיקה והספק נדרש</div>
+<div style="font-size:10px;color:var(--muted);margin-bottom:8px">חשב הספק מנוע נדרש למשאבה לפי לחץ וספיקה</div>
+<div class="cg">
+  <div><label>לחץ עבודה P (bar)</label><input id="cx-hy-p2" type="number" value="180" data-cx-input="calcHydroPower()" oninput="cxR(this,event)"></div>
+  <div><label>ספיקה משאבה Q (L/min)</label><input id="cx-hy-q2" type="number" value="60" data-cx-input="calcHydroPower()" oninput="cxR(this,event)"></div>
+  <div><label>יעילות משאבה (%)</label><input id="cx-hy-eff" type="number" value="90" data-cx-input="calcHydroPower()" oninput="cxR(this,event)"></div>
+</div>
+<div class="res" id="cx-hy-result2">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20flow%20power%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="hydraulics" data-cx-init="calcBuckling()">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">בדיקת Buckling למוט</div>
+<div style="font-size:10px;color:var(--muted);margin-bottom:8px">בדוק אם מוט הצילינדר יציב בכיפוף (Euler)</div>
+<div class="cg">
+  <div><label>קוטר מוט d (mm)</label><input id="cx-hy-bd" type="number" value="36" data-cx-input="calcBuckling()" oninput="cxR(this,event)"></div>
+  <div><label>אורך מהלך חופשי L (mm)</label><input id="cx-hy-bl" type="number" value="800" data-cx-input="calcBuckling()" oninput="cxR(this,event)"></div>
+  <div><label>סוג הידוק K</label>
+  <select id="cx-hy-bk" data-cx-change="calcBuckling()" onchange="cxR(this,event)">
+    <option value="2">קנטילבר (חופשי-קבוע) K=2</option>
+    <option value="1" selected>פרקים משני הצדדים K=1</option>
+    <option value="0.7">פרק-קבוע K=0.7</option>
+    <option value="0.5">קבוע-קבוע K=0.5</option>
+  </select></div>
+  <div><label>כוח מופעל F (kN)</label><input id="cx-hy-bf" type="number" value="30" data-cx-input="calcBuckling()" oninput="cxR(this,event)"></div>
+</div>
+<div class="res" id="cx-hy-result3">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20cylinder%20rod%20buckling%20explained%20Euler" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="hydraulics" data-cx-init="calcAccumulator()">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">גודל אקומולטור</div>
+<div style="font-size:10px;color:var(--muted);margin-bottom:8px">חשב נפח אקומולטור נדרש לפי חוק גז (איזותרמי)</div>
+<div class="cg">
+  <div><label>לחץ מקסימלי P1 (bar)</label><input id="cx-hy-p1" type="number" value="200" data-cx-input="calcAccumulator()" oninput="cxR(this,event)"></div>
+  <div><label>לחץ מינימלי P2 (bar)</label><input id="cx-hy-p2b" type="number" value="150" data-cx-input="calcAccumulator()" oninput="cxR(this,event)"></div>
+  <div><label>נפח נוזל נדרש ΔV (L)</label><input id="cx-hy-dv" type="number" value="2" data-cx-input="calcAccumulator()" oninput="cxR(this,event)"></div>
+  <div><label>Pre-Charge P0 (bar)</label><input id="cx-hy-p0" type="number" value="135" data-cx-input="calcAccumulator()" oninput="cxR(this,event)"></div>
+</div>
+<div class="res" id="cx-hy-result4">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20accumulator%20sizing%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-h">מקטגוריית <a href="seals.html">אטמים</a></div>
+<div class="cx-blk" data-cx-s="seals" data-cx-init="calcOring()">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">מחשבון לחיצה ומילוי</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:8px">הכנס נתוני O-Ring וחריץ לחישוב אוטומטי</div>
+<div class="cg">
+  <div><label>קוטר חוט d₂ (mm)</label><input id="cx-or-d2" type="number" value="3.53" step="0.01" data-cx-input="calcOring()" oninput="cxR(this,event)"></div>
+  <div><label>עומק חריץ h (mm)</label><input id="cx-or-h" type="number" value="2.80" step="0.01" data-cx-input="calcOring()" oninput="cxR(this,event)"></div>
+  <div><label>רוחב חריץ w (mm)</label><input id="cx-or-w" type="number" value="4.80" step="0.01" data-cx-input="calcOring()" oninput="cxR(this,event)"></div>
+  <div><label>סוג יישום</label>
+  <select id="cx-or-type" data-cx-change="calcOring()" onchange="cxR(this,event)">
+    <option value="static_internal">סטטי — פנימי (Piston)</option>
+    <option value="static_face">סטטי — פנים (Face)</option>
+    <option value="dynamic_axial">דינמי — צירי (Reciprocating)</option>
+    <option value="dynamic_rotary">דינמי — רוטרי (Rotating)</option>
+  </select></div>
+  <div><label>קוטר פנימי O-Ring ID (mm)</label><input id="cx-or-id" type="number" value="25.0" step="0.1" data-cx-input="calcOring()" oninput="cxR(this,event)"></div>
+  <div><label>קוטר חריץ ID (mm)</label><input id="cx-or-gid" type="number" value="25.5" step="0.1" data-cx-input="calcOring()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-or-result" class="res" style="margin-top:10px">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=O-ring%20squeeze%20fill%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+</div>
+<!-- CX:end -->
+</div>
 
 <!-- ====================== ADHESIVES ====================== -->
 <div id="calc-adhesives" class="calc-sec">
@@ -1361,7 +2334,130 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=adhesive%20bonding%20joint%20strength%20lap%20shear%20area%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
-</div></div>
+</div><!-- CX:start adhesives -->
+<div class="cx-wrap">
+<div class="cx-h">מקטגוריית <a href="chem.html">כימיה</a></div>
+<div class="cx-blk" data-cx-s="chem" data-cx-init="calcAdhesive()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:#bc8cff">מחשבון כמות דבק</div>
+<div class="cg">
+<div><label>אורך (mm)</label><input type="number" id="cx-adh-l" value="100" data-cx-input="calcAdhesive()" oninput="cxR(this,event)"></div>
+<div><label>רוחב (mm)</label><input type="number" id="cx-adh-w" value="50" data-cx-input="calcAdhesive()" oninput="cxR(this,event)"></div>
+<div><label>עובי שכבה (mm)</label><input type="number" id="cx-adh-t" value="0.2" step="0.05" data-cx-input="calcAdhesive()" oninput="cxR(this,event)"></div>
+<div><label>סוג דבק</label>
+<select id="cx-adh-type" data-cx-change="calcAdhesive()" onchange="cxR(this,event)">
+<option value="1.2">אפוקסי (1.2 g/cm³)</option>
+<option value="1.05">PU (1.05 g/cm³)</option>
+<option value="1.19">ציאנואקרילט (1.19 g/cm³)</option>
+<option value="1.1">MS-Polymer (1.1 g/cm³)</option>
+</select></div>
+</div>
+<div id="cx-adh-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=adhesive%20quantity%20bonding%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="chem" data-cx-init="calcLoctite()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:#bc8cff">מחשבון Loctite לפי קוטר</div>
+<div class="cg">
+<div><label>קוטר ברג (mm)</label><input type="number" id="cx-ltk-d" value="8" data-cx-input="calcLoctite()" oninput="cxR(this,event)"></div>
+<div><label>יישום</label>
+<select id="cx-ltk-use" data-cx-change="calcLoctite()" onchange="cxR(this,event)">
+<option value="vib">מניעת רטט (בינוני)</option>
+<option value="perm">קבוע / רטט חזק</option>
+<option value="micro">ברגים קטנים M1-M6</option>
+<option value="wicking">הברגה הדוקה כבר</option>
+</select></div>
+</div>
+<div id="cx-ltk-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Loctite%20thread%20locker%20selection%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="chem" data-cx-init="calcFaraday()">
+<div class="card"><div class="ctitle">⚡ אלקטרוכימיה — Electrochemistry & Plating</div>
+<div class="machine-grid">
+<div class="machine-card">
+<div class="mc-title" style="color:#bc8cff">אנודייז — Anodizing Chemistry</div>
+<div><span class="mc-badge b-blue">Type II</span><span class="mc-badge b-orange">Type III Hard</span></div>
+<div class="spec-row"><span class="spec-key">אמבטיה</span><span class="spec-val">H2SO4 15-20% (180-200 g/L)</span></div>
+<div class="spec-row"><span class="spec-key">Type II טמפ'</span><span class="spec-val">18-22°C</span></div>
+<div class="spec-row"><span class="spec-key">Type III טמפ'</span><span class="spec-val">0-5°C (! קר)</span></div>
+<div class="spec-row"><span class="spec-key">זרם</span><span class="spec-val">1.5-3 A/dm² (Type II) | 3-5 (III)</span></div>
+<div class="spec-row"><span class="spec-key">מהירות גדילה</span><span class="spec-val">~0.4μm/דקה (Type II)</span></div>
+<div class="spec-row"><span class="spec-key">יחס</span><span class="spec-val">50% חדירה לתוך Al, 50% גדילה החוצה</span></div>
+<div style="font-size:11px;margin-top:8px;color:var(--muted)">
+<b>Sealing:</b> מים רותחים (DI) 96°C/30min או Nickel Acetate<br>
+<b>Dyeing:</b> לפני Sealing — צבע אורגני/אנאורגני<br>
+<span style="color:var(--red)">⚠️</span> H2SO4 + חשמל = H2 מתפתח! אוורור חובה
+</div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div><a href="https://www.youtube.com/results?search_query=anodizing%20process%20aluminum%20electrochemical%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">&#9654; YouTube</a></div>
+<div class="machine-card">
+<div class="mc-title" style="color:#bc8cff">ציפוי אלקטרוליטי — Electroplating</div>
+<div class="spec-row"><span class="spec-key">Zinc (אבץ)</span><span class="spec-val">ZnSO4/ZnCl2 — 50-100 g/L, pH 4-6</span></div>
+<div class="spec-row"><span class="spec-key">Nickel (ניקל)</span><span class="spec-val">NiSO4 300g/L — Watts Bath</span></div>
+<div class="spec-row"><span class="spec-key">Chrome (כרום)</span><span class="spec-val">CrO3 250g/L + H2SO4 — TOXIC!</span></div>
+<div class="spec-row"><span class="spec-key">Gold (זהב)</span><span class="spec-val">Au-Citrate / Au-Cyanide</span></div>
+<div class="spec-row"><span class="spec-key">Copper (נחושת)</span><span class="spec-val">CuSO4 200g/L + H2SO4</span></div>
+<div class="spec-row"><span class="spec-key">Silver (כסף)</span><span class="spec-val">AgCN — Cyanide Bath</span></div>
+<div style="font-size:11px;margin-top:8px;color:var(--muted)">
+<b>נוסחת פאראדיי:</b> m = (M × I × t) / (n × F)<br>
+m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
+<span style="color:var(--red)">⚠️</span> Hex Chrome = Cr6+ — סרטני! REACH/RoHS
+</div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div><a href="https://www.youtube.com/results?search_query=electroplating%20process%20how%20it%20works" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">&#9654; YouTube</a></div>
+<div class="machine-card">
+<div class="mc-title" style="color:#bc8cff">Electroless Nickel — EN</div>
+<div><span class="mc-badge b-green">ללא חשמל</span><span class="mc-badge b-blue">אחיד 100%</span></div>
+<div class="spec-row"><span class="spec-key">מנגנון</span><span class="spec-val">רדוקציה כימית — NaH2PO2</span></div>
+<div class="spec-row"><span class="spec-key">Low P (2-5%)</span><span class="spec-val">HRC 65 אחרי HT, מגנטי</span></div>
+<div class="spec-row"><span class="spec-key">Mid P (6-9%)</span><span class="spec-val">HRC 52, כללי</span></div>
+<div class="spec-row"><span class="spec-key">High P (10-13%)</span><span class="spec-val">HRC 48, עמיד קורוזיה מקס</span></div>
+<div class="spec-row"><span class="spec-key">Hardening HT</span><span class="spec-val">400°C/1h → HRC 65-70!</span></div>
+<div style="font-size:11px;margin-top:8px;color:var(--muted)">
+יתרון: עובי אחיד על חורים/חריצים/מורכבים<br>
+<span style="color:var(--green)">✓</span> ↑עמידות בלאי, ↑קשיות, ↑קורוזיה
+</div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a> · <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a></div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a> · <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a></div><a href="https://www.youtube.com/results?search_query=electroless%20nickel%20plating%20process%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">&#9654; YouTube</a></div>
+<div class="machine-card">
+<div class="mc-title" style="color:#bc8cff">פסיבציה — Passivation</div>
+<div><span class="mc-badge b-blue">נירוסטה</span><span class="mc-badge b-orange">AMS 2700</span></div>
+<div class="spec-row"><span class="spec-key">Method 1</span><span class="spec-val">HNO3 20-25%, 49-60°C, 30min</span></div>
+<div class="spec-row"><span class="spec-key">Method 2</span><span class="spec-val">HNO3 20-45%, 21-38°C, 30min</span></div>
+<div class="spec-row"><span class="spec-key">Citric Acid</span><span class="spec-val">4-10%, 49-71°C, 20min — בטוח יותר!</span></div>
+<div class="spec-row"><span class="spec-key">בדיקה</span><span class="spec-val">Copper Sulfate Test / Salt Spray 48h</span></div>
+<div style="font-size:11px;margin-top:8px;color:var(--muted)">
+תקן: AMS 2700 / ASTM A967 / MIL-DTL-14538<br>
+מטרה: הסרת Fe חופשי → שכבת Cr2O3 עמידה
+</div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.chemetall.com" target="_blank" style="color:var(--blue)">Chemetall</a> · <a href="https://www.henkel.com" target="_blank" style="color:var(--blue)">Henkel / Bonderite</a></div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.chemetall.com" target="_blank" style="color:var(--blue)">Chemetall</a> · <a href="https://www.henkel.com" target="_blank" style="color:var(--blue)">Henkel / Bonderite</a></div><a href="https://www.youtube.com/results?search_query=stainless%20steel%20passivation%20process%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">&#9654; YouTube</a></div>
+</div>
+<div style="margin-top:14px">
+<div class="ctitle" style="font-size:14px">🧮 מחשבון פאראדיי — עובי ציפוי</div>
+<div class="cg">
+<div><label>זרם I (Ampere)</label><input type="number" id="cx-far-i" value="5" step="0.5" data-cx-input="calcFaraday()" oninput="cxR(this,event)"></div>
+<div><label>זמן (דקות)</label><input type="number" id="cx-far-t" value="30" data-cx-input="calcFaraday()" oninput="cxR(this,event)"></div>
+<div><label>שטח (dm²)</label><input type="number" id="cx-far-a" value="2" step="0.1" data-cx-input="calcFaraday()" oninput="cxR(this,event)"></div>
+<div><label>מתכת</label>
+<select id="cx-far-metal" data-cx-change="calcFaraday()" onchange="cxR(this,event)">
+<option value="65.38,2,7.13">Zinc אבץ</option>
+<option value="58.69,2,8.90">Nickel ניקל</option>
+<option value="63.55,2,8.96">Copper נחושת</option>
+<option value="197.0,3,19.3">Gold זהב</option>
+<option value="107.9,1,10.5">Silver כסף</option>
+<option value="52.0,3,7.19">Chrome כרום</option>
+</select></div>
+</div>
+<div id="cx-far-result" class="res">—</div>
+</div>
+</div>
+</div>
+</div>
+<!-- CX:end -->
+</div>
 
 <!-- ====================== INSERTS ====================== -->
 <div id="calc-inserts" class="calc-sec">
@@ -1419,7 +2515,66 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=galvanic%20corrosion%20anodic%20index%20dissimilar%20metals" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 
-</div></div>
+</div><!-- CX:start inserts -->
+<div class="cx-wrap">
+<div class="cx-h">מקטגוריית <a href="inserts.html">קשיחים</a></div>
+<div class="cx-blk" data-cx-s="inserts" data-cx-init="calcInsDrill()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--purple,#bc8cff)">מחשבון STI Drill — Helicoil</div>
+<div class="cg">
+<div><label>מידה מטרית</label>
+<select id="cx-ins-size" data-cx-change="calcInsDrill()" onchange="cxR(this,event)">
+<option value="3,0.5,3.6">M3 × 0.5</option>
+<option value="4,0.7,4.7">M4 × 0.7</option>
+<option value="5,0.8,5.9">M5 × 0.8</option>
+<option value="6,1.0,7.0" selected>M6 × 1.0</option>
+<option value="8,1.25,9.2">M8 × 1.25</option>
+<option value="10,1.5,11.3">M10 × 1.5</option>
+<option value="12,1.75,13.5">M12 × 1.75</option>
+<option value="16,2.0,17.7">M16 × 2.0</option>
+<option value="20,2.5,22.0">M20 × 2.5</option>
+</select></div>
+<div><label>עומק Insert</label>
+<select id="cx-ins-depth-mult" data-cx-change="calcInsDrill()" onchange="cxR(this,event)">
+<option value="1">1D — מינימום</option>
+<option value="1.5" selected>1.5D — מומלץ</option>
+<option value="2">2D — כבד</option>
+<option value="2.5">2.5D — תעופה</option>
+<option value="3">3D — מקסימום</option>
+</select></div>
+</div>
+<div id="cx-ins-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Helicoil%20drill%20size%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="inserts" data-cx-init="calcRivetNut()">
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--purple,#bc8cff)">מחשבון Rivet Nut — Hole Size</div>
+<div class="cg">
+<div><label>מידה</label>
+<select id="cx-rn-size" data-cx-change="calcRivetNut()" onchange="cxR(this,event)">
+<option value="3,5.4">M3 (5.4mm)</option>
+<option value="4,6.4">M4 (6.4mm)</option>
+<option value="5,7.7" selected>M5 (7.7mm)</option>
+<option value="6,9.0">M6 (9.0mm)</option>
+<option value="8,11.5">M8 (11.5mm)</option>
+<option value="10,14.0">M10 (14.0mm)</option>
+<option value="12,16.5">M12 (16.5mm)</option>
+</select></div>
+<div><label>סוג</label>
+<select id="cx-rn-type" data-cx-change="calcRivetNut()" onchange="cxR(this,event)">
+<option value="round">Round Body</option>
+<option value="hex">Hex Body</option>
+</select></div>
+<div><label>עובי חומר (mm)</label><input id="cx-rn-thick" type="number" value="2.0" step="0.5" min="0.5" data-cx-input="calcRivetNut()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-rn-result" class="res">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=rivet%20nut%20hole%20size%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+</div>
+<!-- CX:end -->
+</div>
 
 <!-- ====================== TOLERANCES & GD&T ====================== -->
 <div id="calc-tolgdt" class="calc-sec">
@@ -1486,6 +2641,42 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 
 </div>
+<!-- CX:start tolgdt -->
+<div class="cx-wrap">
+<div class="cx-h">מקטגוריית <a href="tol.html">סובלנויות</a></div>
+<div class="cx-blk" data-cx-s="tol" data-cx-init="calcFit()">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">חישוב גבולות חור וציר</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:8px">הכנס מידה נומינלית וסטיות (μm) לחישוב גבולות וכוננת בפועל</div>
+<div class="cg">
+  <div><label>מידה נומינלית (mm)</label><input id="cx-ft-nom" type="number" value="50" step="0.1" data-cx-input="calcFit()" oninput="cxR(this,event)"></div>
+  <div><label>סטייה עליונה חור ES (μm)</label><input id="cx-ft-es" type="number" value="25" step="1" data-cx-input="calcFit()" oninput="cxR(this,event)"></div>
+  <div><label>סטייה תחתונה חור EI (μm)</label><input id="cx-ft-ei" type="number" value="0" step="1" data-cx-input="calcFit()" oninput="cxR(this,event)"></div>
+  <div><label>סטייה עליונה ציר es (μm)</label><input id="cx-ft-esh" type="number" value="-25" step="1" data-cx-input="calcFit()" oninput="cxR(this,event)"></div>
+  <div><label>סטייה תחתונה ציר ei (μm)</label><input id="cx-ft-eih" type="number" value="-50" step="1" data-cx-input="calcFit()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-ft-result" class="res" style="margin-top:10px">—</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=calculate%20hole%20and%20shaft%20limits%20ISO%20fits%20tolerance" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+<div class="cx-blk" data-cx-s="tol" data-cx-init="calcStackup()">
+<div class="machine-card">
+<div class="mc-title" style="color:var(--blue)">⛓️ מחשבון Stack-up (עד 5 חוליות)</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:8px">הכנס סובלנות ± לכל חוליה (mm) — 0 = לא בשימוש</div>
+<div class="cg">
+  <div><label>חוליה 1</label><input id="cx-su-1" type="number" value="0.10" step="0.01" data-cx-input="calcStackup()" oninput="cxR(this,event)"></div>
+  <div><label>חוליה 2</label><input id="cx-su-2" type="number" value="0.05" step="0.01" data-cx-input="calcStackup()" oninput="cxR(this,event)"></div>
+  <div><label>חוליה 3</label><input id="cx-su-3" type="number" value="0.08" step="0.01" data-cx-input="calcStackup()" oninput="cxR(this,event)"></div>
+  <div><label>חוליה 4</label><input id="cx-su-4" type="number" value="0" step="0.01" data-cx-input="calcStackup()" oninput="cxR(this,event)"></div>
+  <div><label>חוליה 5</label><input id="cx-su-5" type="number" value="0" step="0.01" data-cx-input="calcStackup()" oninput="cxR(this,event)"></div>
+</div>
+<div id="cx-su-result" class="res" style="margin-top:10px">—</div>
+<div class="tip-box">▸ Worst Case = Σ|ti| (סכום ישיר)<br>▸ RSS = √(Σti²) (שורש סכום ריבועים — תקף רק בתהליך מבוקר סטטיסטית)</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=tolerance%20stack-up%20calculator%20explained%20step%20by%20step" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+</div>
+</div>
+<!-- CX:end -->
 </div>
 
 
@@ -2760,5 +3951,8 @@ if(document.readyState==='complete')run();else window.addEventListener('load',ru
 <script src="/menu.js?v=5" defer></script>
 <script src="/a11y.js?v=2" defer></script>
 <script src="/a11y-fix.js?v=1" defer></script>
+<script src="/fasteners-calc.js?v=1" defer></script>
+<script src="/stress-calc.js?v=1" defer></script>
+<script src="/calc-extra.js?v=1" defer></script>
 </body>
 </html>
