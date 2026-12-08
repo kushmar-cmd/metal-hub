@@ -3801,7 +3801,7 @@ async function _loadTab(id) {
   const url = _lazyTabs[id];
   if (!url) return;
   try {
-    const r = await fetch(url + '?v=17');
+    const r = await fetch(url + '?v=18');
     if (!r.ok) throw new Error(r.status);
     const html = await r.text();
     // Regex-based extraction: get everything between outer div tags
@@ -6038,6 +6038,9 @@ const STATIC_INDEX = [
   {icon:'📊',cat:'ניתוח עומסים',he:'מחשבון תכונות חתך',en:'Section Properties Calculator',tab:'stress',sub:'scalc',def:'A, I, Z ו-r לחמש צורות חתך.'},
   {icon:'📊',cat:'ניתוח עומסים',he:'מחשבון עייפות Marin-Goodman',en:'Fatigue Calculator Marin Goodman',tab:'stress',sub:'scalc',def:'גבול עייפות של החלק ומקדם בטיחות.'},
   {icon:'📊',cat:'ניתוח עומסים',he:'מחשבון חיבור פין',en:'Pin Joint Calculator',tab:'stress',sub:'scalc',def:'גזירה, מעיכה, חתך נטו וקריעה החוצה.'},
+// CL-SEARCH:start
+  {icon:'⭕',cat:'גימור משטח',he:'שטח C — Circular Lay למשטח איטום',en:'Circular Lay C surface sealing face seal lay symbol',tab:'surface',sub:'symbols',def:'סימני עיבוד מעגליים סביב מרכז המשטח, כדי שלא יחצו את קו האיטום. חריטת פנים, או כרסום במסלול מעגלי.'},
+// CL-SEARCH:end
 // SX-SEARCH:end
   {icon:'🆕',cat:'FMEA',he:'AIAG-VDA Action Priority',en:'Action Priority AP',tab:'fmea',sub:'aiag',def:'מחליף RPN. High/Medium/Low מבוסס S קודם. S=9 לא מתחבא מאחורי RPN נמוך.'},
   {icon:'🔀',cat:'FMEA',he:'DFMEA מול PFMEA',en:'DFMEA vs PFMEA',tab:'fmea',sub:'types',def:'DFMEA=בודק תכן לפני ייצור. PFMEA=בודק תהליך ייצור. DFMEA קודם בזמן.'},

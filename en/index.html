@@ -3810,7 +3810,7 @@ async function _loadTab(id) {
   const url = _lazyTabs[id];
   if (!url) return;
   try {
-    const r = await fetch(url + '?v=17');
+    const r = await fetch(url + '?v=18');
     if (!r.ok) throw new Error(r.status);
     const html = await r.text();
     // Regex-based extraction: get everything between outer div tags
@@ -6047,6 +6047,9 @@ const STATIC_INDEX = [
   {icon:'📊',cat:'Stress Analysis',he:'מחשבון תכונות חתך',en:'Section Properties Calculator',tab:'stress',sub:'scalc',def:'A, I, Z and r for five section shapes.'},
   {t:"Marin-Goodman Fatigue Calculator",icon:'📊',cat:'Stress Analysis',he:'מחשבון עייפות Marin-Goodman',en:'Fatigue Calculator Marin Goodman',tab:'stress',sub:'scalc',def:'Endurance limit of the part and safety factor.'},
   {icon:'📊',cat:'Stress Analysis',he:'מחשבון חיבור פין',en:'Pin Joint Calculator',tab:'stress',sub:'scalc',def:'Shear, bearing, net section and tear-out.'},
+// CL-SEARCH:start
+  {icon:'⭕',cat:'Surface Finish',he:'שטח C — Circular Lay למשטח איטום',en:'Circular Lay C surface sealing face seal lay symbol',t:'C Surface — Circular Lay for Sealing Surfaces',tab:'surface',sub:'symbols',def:'Circular tool marks around the center of the surface, so that they do not cross the sealing line. Facing, or milling with a circular toolpath.'},
+// CL-SEARCH:end
 // SX-SEARCH:end
   {t:"AIAG-VDA Action Priority",icon:'🆕',cat:'FMEA',he:'AIAG-VDA Action Priority',en:'Action Priority AP',tab:'fmea',sub:'aiag',def:'Replaces RPN. High/Medium/Low based on severity first. S=9 doesn\'t hide behind a low RPN.'},
   {icon:'🔀',cat:'FMEA',he:'DFMEA מול PFMEA',en:'DFMEA vs PFMEA',tab:'fmea',sub:'types',def:'DFMEA=checks the design before production. PFMEA=checks the manufacturing process. DFMEA comes first in time.'},

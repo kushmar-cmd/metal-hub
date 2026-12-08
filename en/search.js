@@ -11,7 +11,7 @@
 
   var PAGE_FOR_TAB={mfgtech:'mfgtech.html',materials:'materials.html',coatings:'coatings.html',heat:'heat.html',gdt:'gdt.html',inspection:'inspection.html',pricing:'pricing.html',tol:'tol.html',surface:'surface.html',threads:'threads.html',welding:'welding.html',machining:'machining.html',fasteners:'fasteners.html',inserts:'inserts.html',standards:'standards.html',bearings:'bearings.html',gears:'gears.html',seals:'seals.html',springs:'springs.html',corrosion:'corrosion.html',hydraulics:'hydraulics.html',stress:'stress.html',fmea:'fmea.html',changes:'changes.html',chem:'chem.html',dfm:'dfm.html',pressure:'pressure.html',calc:'calc.html',glossary:'glossary.html'};
   var SEARCH_INDEX=[];
-  fetch('/en/search-index.json?v=4').then(function(r){return r.json();}).then(function(d){SEARCH_INDEX=d;if(inp.value.trim()) run();}).catch(function(e){console.error('search index load failed',e);});
+  fetch('/en/search-index.json?v=5').then(function(r){return r.json();}).then(function(d){SEARCH_INDEX=d;if(inp.value.trim()) run();}).catch(function(e){console.error('search index load failed',e);});
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
   function run(){
