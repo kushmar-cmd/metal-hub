@@ -3801,7 +3801,7 @@ async function _loadTab(id) {
   const url = _lazyTabs[id];
   if (!url) return;
   try {
-    const r = await fetch(url + '?v=12');
+    const r = await fetch(url + '?v=13');
     if (!r.ok) throw new Error(r.status);
     const html = await r.text();
     // Regex-based extraction: get everything between outer div tags
@@ -6019,6 +6019,26 @@ const STATIC_INDEX = [
   {icon:'🧮',cat:'ניתוח עומסים',he:'מחשבון Von Mises',en:'Von Mises Calculator',tab:'stress',sub:'calc2',def:'חישוב חי של מאמץ שקול ומקדם בטיחות מ-σ, τ, Sy.'},
   {icon:'💻',cat:'ניתוח עומסים',he:'מתי צריך FEA?',en:'When to Use FEA',tab:'stress',sub:'fea',def:'גיאומטריה מורכבת/עומסים משולבים → FEA. פשוט וברור → חישוב ידני מספיק.'},
   {icon:'🎯',cat:'ניתוח עומסים',he:'מקדמי בטיחות לפי יישום',en:'Safety Factors by Application',tab:'stress',sub:'sf',def:'תעופה 1.25-1.5, כללי 2-2.5, עייפות 3-4, הרמה 4-6.'},
+// SX-SEARCH:start
+  {icon:'📊',cat:'ניתוח עומסים',he:'עקומת מאמץ-עיבור',en:'Stress-Strain Curve Hooke modulus yield',tab:'stress',sub:'basics',def:'מאמץ, עיבור, חוק Hooke, E, Sy ו-Sut.'},
+  {icon:'📊',cat:'ניתוח עומסים',he:'חוזק מול קשיחות',en:'Strength vs Stiffness',tab:'stress',sub:'basics',def:'חוזק תלוי בחומר, קשיחות תלויה ב-E ובגיאומטריה.'},
+  {icon:'📊',cat:'ניתוח עומסים',he:'תכונות חתך: I, Z, A',en:'Section Properties moment of inertia section modulus',tab:'stress',sub:'sections',def:'נוסחאות למלבן, עיגול, צינור, פרופיל חלול ופרופיל I.'},
+  {icon:'📊',cat:'ניתוח עומסים',he:'משפט הצירים המקבילים',en:'Parallel Axis Theorem',tab:'stress',sub:'sections',def:'I = Ic + A·d² לחתך מורכב.'},
+  {icon:'📊',cat:'ניתוח עומסים',he:'מקרי קורה נוספים',en:'Beam Cases off-centre load fixed-fixed four-point bending',tab:'stress',sub:'morebeams',def:'עומס לא מרכזי, שני עומסים, זיז עם מומנט, קורה רתומה.'},
+  {icon:'📊',cat:'ניתוח עומסים',he:'מאמץ גזירה בקורה',en:'Beam Shear Stress VQ/Ib',tab:'stress',sub:'morebeams',def:'τ = V·Q/(I·b), ומרבי לפי צורת החתך.'},
+  {icon:'📊',cat:'ניתוח עומסים',he:'עומס פתאומי ונפילה',en:'Impact Load Suddenly Applied Load factor',tab:'stress',sub:'morebeams',def:'עומס פתאומי מכפיל את המאמץ. מקדם הגדלה בנפילה.'},
+  {icon:'📊',cat:'ניתוח עומסים',he:'תאוריות כשל',en:'Failure Theories von Mises Tresca Coulomb-Mohr',tab:'stress',sub:'failure',def:'איזו תאוריה לחומר משיך ואיזו לפריך.'},
+  {icon:'📊',cat:'ניתוח עומסים',he:'מקדמי Marin',en:'Marin Factors endurance limit ka kb kc kd ke',tab:'stress',sub:'fatcalc',def:'חישוב גבול העייפות של חלק אמיתי, עם ערכים מ-Shigley.'},
+  {icon:'📊',cat:'ניתוח עומסים',he:'Goodman, Gerber ו-Miner',en:'Goodman Gerber Soderberg Miner Rule',tab:'stress',sub:'fatcalc',def:'מאמץ ממוצע, חיים סופיים ונזק מצטבר.'},
+  {icon:'📊',cat:'ניתוח עומסים',he:'פין ואוזן',en:'Pin and Lug shear bearing tear-out',tab:'stress',sub:'loads',def:'ארבע בדיקות: גזירה, מעיכה, חתך נטו וקריעה.'},
+  {icon:'📊',cat:'ניתוח עומסים',he:'מכל לחץ דק דופן',en:'Thin-Walled Pressure Vessel hoop stress',tab:'stress',sub:'loads',def:'מאמץ היקפי p·r/t ומאמץ אורכי p·r/(2t).'},
+  {icon:'📊',cat:'ניתוח עומסים',he:'מאמץ תרמי',en:'Thermal Stress',tab:'stress',sub:'loads',def:'σ = E·α·ΔT כשההתפשטות מנועה.'},
+  {icon:'📊',cat:'ניתוח עומסים',he:'דוגמאות פתורות בחוזק',en:'Worked Examples stress analysis',tab:'stress',sub:'examples',def:'זיז, ציר בכיפוף ופיתול, קריסה ועייפות, עם מספרים.'},
+  {icon:'📊',cat:'ניתוח עומסים',he:'רשימת בדיקה לחישוב חוזק',en:'Strength Calculation Checklist',tab:'stress',sub:'examples',def:'שבע בדיקות לפני שמאשרים חישוב.'},
+  {icon:'📊',cat:'ניתוח עומסים',he:'מחשבון תכונות חתך',en:'Section Properties Calculator',tab:'stress',sub:'scalc',def:'A, I, Z ו-r לחמש צורות חתך.'},
+  {icon:'📊',cat:'ניתוח עומסים',he:'מחשבון עייפות Marin-Goodman',en:'Fatigue Calculator Marin Goodman',tab:'stress',sub:'scalc',def:'גבול עייפות של החלק ומקדם בטיחות.'},
+  {icon:'📊',cat:'ניתוח עומסים',he:'מחשבון חיבור פין',en:'Pin Joint Calculator',tab:'stress',sub:'scalc',def:'גזירה, מעיכה, חתך נטו וקריעה החוצה.'},
+// SX-SEARCH:end
   {icon:'🆕',cat:'FMEA',he:'AIAG-VDA Action Priority',en:'Action Priority AP',tab:'fmea',sub:'aiag',def:'מחליף RPN. High/Medium/Low מבוסס S קודם. S=9 לא מתחבא מאחורי RPN נמוך.'},
   {icon:'🔀',cat:'FMEA',he:'DFMEA מול PFMEA',en:'DFMEA vs PFMEA',tab:'fmea',sub:'types',def:'DFMEA=בודק תכן לפני ייצור. PFMEA=בודק תהליך ייצור. DFMEA קודם בזמן.'},
   {icon:'🔧',cat:'FMEA',he:'5-Why — חמשת הלמה',en:'5-Why Root Cause',tab:'fmea',sub:'tools',def:'שואלים למה עד גורם שורש אמיתי. אשמת עובד כמעט אף פעם לא שורש.'},
@@ -8483,6 +8503,7 @@ function showHy(id,btn){
 <script src="/menu.js?v=5" defer></script>
 <script src="/a11y.js?v=2" defer></script>
 <script src="/a11y-fix.js?v=1" defer></script>
+<script src="/stress-calc.js?v=1" defer></script>
 <script src="/fasteners-calc.js?v=1" defer></script>
 </body></html>
 

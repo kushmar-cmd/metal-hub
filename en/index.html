@@ -3810,7 +3810,7 @@ async function _loadTab(id) {
   const url = _lazyTabs[id];
   if (!url) return;
   try {
-    const r = await fetch(url + '?v=12');
+    const r = await fetch(url + '?v=13');
     if (!r.ok) throw new Error(r.status);
     const html = await r.text();
     // Regex-based extraction: get everything between outer div tags
@@ -6028,6 +6028,26 @@ const STATIC_INDEX = [
   {icon:'🧮',cat:'Stress Analysis',he:'מחשבון Von Mises',en:'Von Mises Calculator',tab:'stress',sub:'calc2',def:'Live calculation of equivalent stress and safety factor from σ, τ, Sy.'},
   {icon:'💻',cat:'Stress Analysis',he:'מתי צריך FEA?',en:'When to Use FEA',tab:'stress',sub:'fea',def:'Complex geometry/combined loads → FEA. Simple and clear → hand calculation is enough.'},
   {icon:'🎯',cat:'Stress Analysis',he:'מקדמי בטיחות לפי יישום',en:'Safety Factors by Application',tab:'stress',sub:'sf',def:'Aerospace 1.25-1.5, general 2-2.5, fatigue 3-4, lifting 4-6.'},
+// SX-SEARCH:start
+  {icon:'📊',cat:'Stress Analysis',he:'עקומת מאמץ-עיבור',en:'Stress-Strain Curve Hooke modulus yield',tab:'stress',sub:'basics',def:'Stress, strain, Hooke\'s law, E, Sy and Sut.'},
+  {icon:'📊',cat:'Stress Analysis',he:'חוזק מול קשיחות',en:'Strength vs Stiffness',tab:'stress',sub:'basics',def:'Strength depends on the material, stiffness on E and geometry.'},
+  {icon:'📊',cat:'Stress Analysis',he:'תכונות חתך: I, Z, A',en:'Section Properties moment of inertia section modulus',tab:'stress',sub:'sections',def:'Formulas for rectangle, circle, tube, hollow section and I-section.'},
+  {icon:'📊',cat:'Stress Analysis',he:'משפט הצירים המקבילים',en:'Parallel Axis Theorem',tab:'stress',sub:'sections',def:'I = Ic + A·d² for a built-up section.'},
+  {icon:'📊',cat:'Stress Analysis',he:'מקרי קורה נוספים',en:'Beam Cases off-centre load fixed-fixed four-point bending',tab:'stress',sub:'morebeams',def:'Off-centre load, two loads, cantilever with end moment, fixed beams.'},
+  {icon:'📊',cat:'Stress Analysis',he:'מאמץ גזירה בקורה',en:'Beam Shear Stress VQ/Ib',tab:'stress',sub:'morebeams',def:'τ = V·Q/(I·b), and the maximum by section shape.'},
+  {icon:'📊',cat:'Stress Analysis',he:'עומס פתאומי ונפילה',en:'Impact Load Suddenly Applied Load factor',tab:'stress',sub:'morebeams',def:'A sudden load doubles the stress. Amplification factor for a drop.'},
+  {icon:'📊',cat:'Stress Analysis',he:'תאוריות כשל',en:'Failure Theories von Mises Tresca Coulomb-Mohr',tab:'stress',sub:'failure',def:'Which theory for a ductile material and which for a brittle one.'},
+  {icon:'📊',cat:'Stress Analysis',he:'מקדמי Marin',en:'Marin Factors endurance limit ka kb kc kd ke',tab:'stress',sub:'fatcalc',def:'Calculating the endurance limit of a real part, with Shigley values.'},
+  {icon:'📊',cat:'Stress Analysis',he:'Goodman, Gerber ו-Miner',en:'Goodman Gerber Soderberg Miner Rule',tab:'stress',sub:'fatcalc',def:'Mean stress, finite life and cumulative damage.'},
+  {icon:'📊',cat:'Stress Analysis',he:'פין ואוזן',en:'Pin and Lug shear bearing tear-out',tab:'stress',sub:'loads',def:'Four checks: shear, bearing, net section and tear-out.'},
+  {icon:'📊',cat:'Stress Analysis',he:'מכל לחץ דק דופן',en:'Thin-Walled Pressure Vessel hoop stress',tab:'stress',sub:'loads',def:'Hoop stress p·r/t and longitudinal stress p·r/(2t).'},
+  {icon:'📊',cat:'Stress Analysis',he:'מאמץ תרמי',en:'Thermal Stress',tab:'stress',sub:'loads',def:'σ = E·α·ΔT when expansion is restrained.'},
+  {icon:'📊',cat:'Stress Analysis',he:'דוגמאות פתורות בחוזק',en:'Worked Examples stress analysis',tab:'stress',sub:'examples',def:'Cantilever, shaft in bending and torsion, buckling and fatigue, with numbers.'},
+  {icon:'📊',cat:'Stress Analysis',he:'רשימת בדיקה לחישוב חוזק',en:'Strength Calculation Checklist',tab:'stress',sub:'examples',def:'Seven checks before approving a calculation.'},
+  {icon:'📊',cat:'Stress Analysis',he:'מחשבון תכונות חתך',en:'Section Properties Calculator',tab:'stress',sub:'scalc',def:'A, I, Z and r for five section shapes.'},
+  {icon:'📊',cat:'Stress Analysis',he:'מחשבון עייפות Marin-Goodman',en:'Fatigue Calculator Marin Goodman',tab:'stress',sub:'scalc',def:'Endurance limit of the part and safety factor.'},
+  {icon:'📊',cat:'Stress Analysis',he:'מחשבון חיבור פין',en:'Pin Joint Calculator',tab:'stress',sub:'scalc',def:'Shear, bearing, net section and tear-out.'},
+// SX-SEARCH:end
   {icon:'🆕',cat:'FMEA',he:'AIAG-VDA Action Priority',en:'Action Priority AP',tab:'fmea',sub:'aiag',def:'Replaces RPN. High/Medium/Low based on severity first. S=9 doesn\'t hide behind a low RPN.'},
   {icon:'🔀',cat:'FMEA',he:'DFMEA מול PFMEA',en:'DFMEA vs PFMEA',tab:'fmea',sub:'types',def:'DFMEA=checks the design before production. PFMEA=checks the manufacturing process. DFMEA comes first in time.'},
   {icon:'🔧',cat:'FMEA',he:'5-Why — חמשת הלמה',en:'5-Why Root Cause',tab:'fmea',sub:'tools',def:'Ask why repeatedly until reaching the true root cause. Blaming an employee is almost never the root cause.'},
@@ -8491,6 +8511,7 @@ function showHy(id,btn){
 <script src="/menu.js?v=5" defer></script>
 <script src="/a11y.js?v=2" defer></script>
 <script src="/a11y-fix.js?v=1" defer></script>
+<script src="/stress-calc.js?v=1" defer></script>
 <script src="/fasteners-calc.js?v=1" defer></script>
 </body></html>
 
