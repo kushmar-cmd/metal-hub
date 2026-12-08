@@ -520,7 +520,7 @@
         '<div class="xchips" style="margin-top:8px"><button type="button" class="xchip" data-act="random">' + L.lRand + '</button></div><div class="xnote">' + L.lNote + '</div></div>';
     }
     function itemTitle(it) { return HE ? it.he : (it.en || it.he); }
-    function itemUrl(it) { return pageUrl(it.tab) + (it.sub ? '#sub=' + encodeURIComponent(it.sub) : ''); }
+    function itemUrl(it) { var f = encodeURIComponent((HE ? it.he : (it.en || it.he)) || ''); return pageUrl(it.tab) + (it.sub ? '#sub=' + encodeURIComponent(it.sub) + '&f=' + f : '#f=' + f); }
     function pageLabel(tab) { var c = byKey(tab); return c ? c.i + ' ' + esc(cname(c)) : ''; }
     function termCard(j) {
       var t = GLOS[j], a = HE ? t.he : t.en, b = HE ? t.en : t.he;
@@ -622,7 +622,7 @@
       if (F.items.length > 12) { h += '<button type="button" class="xchip xmorebtn" data-act="more">' + L.more(F.items.length - 12) + '</button>'; }
       return h + '</div>';
     }
-    function calcUrl(c) { return HE ? P + 'calc.html#sub=' + c.s : P + 'calc.html'; }
+    function calcUrl(c) { return P + 'calc.html#sub=' + c.s + '&f=' + encodeURIComponent(c.t || ''); }
 
     function learnIds() { var out = []; GLOS.forEach(function (g, i) { if (learnOf(i)) { out.push(i); } }); return out; }
     function showGallery() {

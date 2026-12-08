@@ -542,6 +542,8 @@
 <div class="card"><div class="ctitle">3 · חיבור פין ואוזן</div><p>ארבעת המאמצים בחיבור פין: גזירת הפין, מעיכה, מתיחה בחתך נטו וקריעה החוצה.</p><div class="fx-cg"><div><label>כוח F [N]</label><input id="cx-sx3-f" type="number" value="10000" step="500" min="0" data-cx-input="sxCalcP()" oninput="cxR(this,event)"></div><div><label>קוטר הפין d [mm]</label><input id="cx-sx3-d" type="number" value="12" step="1" min="0" data-cx-input="sxCalcP()" oninput="cxR(this,event)"></div><div><label>עובי האוזן t [mm]</label><input id="cx-sx3-t" type="number" value="10" step="1" min="0" data-cx-input="sxCalcP()" oninput="cxR(this,event)"></div><div><label>רוחב האוזן w [mm]</label><input id="cx-sx3-w" type="number" value="30" step="1" min="0" data-cx-input="sxCalcP()" oninput="cxR(this,event)"></div><div><label>משפת החור לקצה a [mm]</label><input id="cx-sx3-a" type="number" value="12" step="1" min="0" data-cx-input="sxCalcP()" oninput="cxR(this,event)"></div><div><label>מישורי גזירה בפין</label><select id="cx-sx3-n" data-cx-change="sxCalcP()" onchange="cxR(this,event)"><option value="1">1</option><option value="2" selected>2</option></select></div></div><div class="fx-res" id="cx-sx3-res">—</div><div class="fx-note">המאמצים הם ממוצעים נומינליים, בלי ריכוז מאמצים ובלי כיפוף של הפין. השווה כל אחד למאמץ המותר של החומר המתאים (פין או אוזן).</div><div class="fx-src"><b>מקורות:</b> <span dir="rtl">Budynas &amp; Nisbett, Shigley's Mechanical Engineering Design, פרקים 3 ו-8</span></div></div>
 </div>
 <div class="cx-blk" data-cx-s="stress" data-cx-init="calcStrBuckling()">
+<div class="card"><div class="ctitle">🧮 מחשבון Euler Buckling</div>
+<div class="machine-grid">
 <div class="machine-card">
 <div class="cg">
   <div><label>E — מודול אלסטיות (GPa)</label><input id="cx-bk-e" type="number" value="200" step="1" data-cx-input="calcStrBuckling()" oninput="cxR(this,event)"></div>
@@ -557,7 +559,11 @@
 <div id="cx-bk-result" class="res" style="margin-top:10px">—</div>
 </div>
 </div>
+</div>
+</div>
 <div class="cx-blk" data-cx-s="stress" data-cx-init="calcVonMises()">
+<div class="card"><div class="ctitle">🧮 מחשבון Von Mises — עומס משולב</div>
+<div class="machine-grid">
 <div class="machine-card">
 <div class="cg">
   <div><label>σ — מאמץ נורמלי (MPa)</label><input id="cx-vm-s" type="number" value="150" step="5" data-cx-input="calcVonMises()" oninput="cxR(this,event)"></div>
@@ -565,6 +571,8 @@
   <div><label>Sy — גבול זרימה (MPa)</label><input id="cx-vm-sy" type="number" value="350" step="10" data-cx-input="calcVonMises()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-vm-result" class="res" style="margin-top:10px">—</div>
+</div>
+</div>
 </div>
 </div>
 <div class="cx-h">מקטגוריית <a href="fasteners.html">חיבורים</a></div>
