@@ -535,6 +535,22 @@ A complete guide to <b>surface finish</b>: <b>Ra/Rz/Rq</b> parameters, the <b>N-
 </table></div>
 <a href="https://www.youtube.com/results?search_query=surface%20roughness%20requirements%20engineering%20applications" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">▶ YouTube</a></div>
 
+<!-- RFM:start -->
+<div class="machine-card" style="grid-column:span 2">
+<div class="mc-title" style="color:var(--yellow,#fde047)">📡 RF Parts — Machining Waveguides and Cavities</div>
+<div class="spec-row"><span class="spec-key">What is special</span><span class="spec-val">At high frequency the current flows only in a thin layer at the metal surface (skin effect). So the finish of the internal walls sets the losses, not only the dimensions</span></div>
+<div class="spec-row"><span class="spec-key">Skin depth</span><span class="spec-val">Gets smaller as frequency rises. In copper at 10 GHz: about 0.66 µm</span></div>
+<div class="spec-row"><span class="spec-key">Roughness rule</span><span class="spec-val">Per CERN: Ra up to a quarter of the skin depth. In copper: Ra 0.8 µm at 350 MHz, Ra 0.4 µm at 3 GHz</span></div>
+<div class="spec-row"><span class="spec-key">Tool marks</span><span class="spec-val">A scratch or machining groove forces the current along a longer path, and losses rise. The direction of the finishing toolpath on the walls is agreed with the RF engineer</span></div>
+<div class="spec-row"><span class="spec-key">Corner radius</span><span class="spec-val">The radius the cutter leaves in a corner is part of the electrical design of the cavity. Machine to the radius on the drawing, not to the convenient cutter</span></div>
+<div class="spec-row"><span class="spec-key">Dimensions</span><span class="spec-val">The cavity dimensions set the frequency. Example: a 10 µm error in the width of a WR-28 waveguide shifts the cutoff frequency by about 5 MHz</span></div>
+<div class="spec-row"><span class="spec-key">Split block</span><span class="spec-val">A part milled in two halves: the seam is placed mid-way along the broad wall, where the RF current is zero. A seam elsewhere needs precision machining of the mating surfaces</span></div>
+<div class="spec-row"><span class="spec-key">Plating</span><span class="spec-val">Silver plating is common on RF parts to reduce losses</span></div>
+<div class="tip-box">▸ <b>In costing:</b> small corner radii and wall finishing add small cutters, passes and time. Clarify the radius and finish requirements before quoting<br>▸ <b>Remember:</b> a scratch inside the cavity is a functional defect, not a cosmetic one</div>
+<div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6"><b>Sources:</b> <span dir="ltr">CERN Accelerator School, Manufacturing and Assembly for Vacuum Technology (arXiv:2006.12072)</span> · <span dir="ltr">RF Essentials, RF glossary: Waveguide Surface Finish, Skin Effect, Cavity Machining, CNC Machining</span> · <span dir="ltr">European Patent EP 0296887, A waveguide (seam location)</span> · <span dir="ltr">US Patent 9178258 (seam machining) · US Patent 8362855 (silver plating)</span></div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=waveguide%20machining%20split%20block%20surface%20finish%20skin%20effect" target="_blank" rel="noopener">▶ YouTube</a>
+</div>
+<!-- RFM:end -->
 </div></div></div>
 
 <!-- ==================== IMPROVE ==================== -->
@@ -721,7 +737,7 @@ function toggleTheme(){
 </script>
 <script src="/analytics.js" defer></script>
 <script src="/menu.js?v=6" defer></script>
-<script src="/en/search.js?v=6" defer></script>
+<script src="/en/search.js?v=7" defer></script>
 <script src="/a11y.js?v=2" defer></script>
 <script src="/a11y-fix.js?v=1" defer></script>
 </body>

@@ -783,7 +783,7 @@ const GDT_DATA=[
   {sym:"↗",name:"Runout",en:"Runout",cat:"Runout",anim:"runout",detail:"Defines maximum wobble in a single cross-section during rotation. Datum mandatory.\n\nUse: an engine shaft, a spindle axis, a gear.\n\nSimple measurement: a dial indicator on the rotating axis."},
 ];
 let GLOSSARY=[];
-fetch('/en/glossary_en.json?v=10').then(r=>r.json()).then(d=>{GLOSSARY=d;if(document.getElementById('sec-glossary')&&document.getElementById('sec-glossary').classList.contains('active')){filterG();}}).catch(e=>console.error('glossary load failed',e));
+fetch('/en/glossary_en.json?v=11').then(r=>r.json()).then(d=>{GLOSSARY=d;if(document.getElementById('sec-glossary')&&document.getElementById('sec-glossary').classList.contains('active')){filterG();}}).catch(e=>console.error('glossary load failed',e));
 GLOSSARY.sort((a,b)=>a.he.localeCompare(b.he,'he'));
 const PITCHES={3:.5,4:.7,5:.8,6:1,8:1.25,10:1.5,12:1.75,14:2,16:2,20:2.5,24:3,27:3,30:3.5,33:3.5,36:4,39:4,42:4.5,45:4.5,48:5,52:5,56:5.5,60:5.5,64:6};
 const MATS=[
@@ -3810,7 +3810,7 @@ async function _loadTab(id) {
   const url = _lazyTabs[id];
   if (!url) return;
   try {
-    const r = await fetch(url + '?v=19');
+    const r = await fetch(url + '?v=20');
     if (!r.ok) throw new Error(r.status);
     const html = await r.text();
     // Regex-based extraction: get everything between outer div tags
@@ -6050,6 +6050,9 @@ const STATIC_INDEX = [
 // CL-SEARCH:start
   {icon:'⭕',cat:'Surface Finish',he:'שטח C — Circular Lay למשטח איטום',en:'Circular Lay C surface sealing face seal lay symbol',t:'C Surface — Circular Lay for Sealing Surfaces',tab:'surface',sub:'symbols',def:'Circular tool marks around the center of the surface, so that they do not cross the sealing line. Facing, or milling with a circular toolpath.'},
 // CL-SEARCH:end
+// RFM-SEARCH:start
+  {icon:'📡',cat:'Surface Finish',he:'חלקי RF — עיבוד מוליכי גל וחללים',en:'RF machining waveguide cavity filter skin effect split block',t:'RF Parts — Machining Waveguides and Cavities',tab:'surface',sub:'specs',def:'At high frequency the current flows only at the metal surface, so wall finish, corner radii and seam location set the performance.'},
+// RFM-SEARCH:end
 // SX-SEARCH:end
   {t:"AIAG-VDA Action Priority",icon:'🆕',cat:'FMEA',he:'AIAG-VDA Action Priority',en:'Action Priority AP',tab:'fmea',sub:'aiag',def:'Replaces RPN. High/Medium/Low based on severity first. S=9 doesn\'t hide behind a low RPN.'},
   {icon:'🔀',cat:'FMEA',he:'DFMEA מול PFMEA',en:'DFMEA vs PFMEA',tab:'fmea',sub:'types',def:'DFMEA=checks the design before production. PFMEA=checks the manufacturing process. DFMEA comes first in time.'},
