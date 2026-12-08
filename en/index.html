@@ -3810,7 +3810,7 @@ async function _loadTab(id) {
   const url = _lazyTabs[id];
   if (!url) return;
   try {
-    const r = await fetch(url + '?v=10');
+    const r = await fetch(url + '?v=12');
     if (!r.ok) throw new Error(r.status);
     const html = await r.text();
     // Regex-based extraction: get everything between outer div tags
@@ -5952,6 +5952,36 @@ const STATIC_INDEX = [
   {icon:'💪',cat:'Fasteners',he:'דרגה 12.9 — מקסימום',en:'Property Class 12.9',tab:'fasteners',sub:'grades',def:'UTS 1220, Sy 1080 MPa. ⚠️ Hydrogen embrittlement risk! Baking mandatory.'},
   {icon:'💪',cat:'Fasteners',he:'A2-70 / A4-80 — נירוסטה',en:'Stainless Steel Bolt Grades',tab:'fasteners',sub:'grades',def:'A2=304, A4=316. 70/80=UTS. Weaker than 8.8 — don\'t substitute 1:1!'},
   {icon:'💪',cat:'Fasteners',he:'ASTM A193 B7 + A194 2H — לחץ',en:'Pressure Vessel Studs',tab:'fasteners',sub:'grades',def:'4140 Q&T. Paired with flanges and pressure vessels. B7M for sour service (HRC≤22).'},
+// FX-SEARCH:start
+  {icon:'🔩',cat:'Fasteners',he:'דיאגרמת חיבור מוברג',en:'Bolted Joint Diagram stiffness load factor',tab:'fasteners',sub:'design',def:'Bolt versus member stiffness: Fb = Fi + C·P. Separation load and recommended preload.'},
+  {icon:'🔩',cat:'Fasteners',he:'מקדם המומנט K',en:'Nut Factor K torque coefficient',tab:'fasteners',sub:'design',def:'T = K·F·d. K values by plating and lubrication, from Shigley and NASA RP-1228.'},
+  {icon:'🔩',cat:'Fasteners',he:'מקדם ההידוק αA ופיזור preload',en:'Tightening Factor alpha A preload scatter VDI 2230',tab:'fasteners',sub:'design',def:'Preload scatter by tightening method: NASA and VDI 2230.'},
+  {icon:'🔩',cat:'Fasteners',he:'הידוק עד כניעה',en:'Yield-Controlled Tightening VDI 2230',tab:'fasteners',sub:'design',def:'Tightening into the plastic range and the VDI 2230 calculation at concept level.'},
+  {icon:'🔩',cat:'Fasteners',he:'שיטות הידוק ובקרה',en:'Tightening Methods torque angle tensioner DTI ultrasonic',tab:'fasteners',sub:'methods',def:'Torque wrench, torque-angle, hydraulic tensioner, load-indicating washers and elongation measurement.'},
+  {icon:'🔩',cat:'Fasteners',he:'מותחן הידראולי לברגים',en:'Hydraulic Bolt Tensioner',tab:'fasteners',sub:'methods',def:'Axial stretch by oil pressure, no torsion and no thread friction. M20 and up.'},
+  {icon:'🔩',cat:'Fasteners',he:'כללי עבודה עם מפתח מומנט',en:'Torque Wrench Rules calibration FAA AC 43.13-1B',tab:'fasteners',sub:'methods',def:'Yearly calibration, clean dry threads, adding the drag torque of a locknut.'},
+  {icon:'🔩',cat:'Fasteners',he:'התרופפות ברגים ברעידות',en:'Bolt Self-Loosening Junker vibration',tab:'fasteners',sub:'failures',def:'Loosening starts with transverse slip. The first defence is enough preload.'},
+  {icon:'🔩',cat:'Fasteners',he:'עייפות ברגים',en:'Bolt Fatigue failure',tab:'fasteners',sub:'failures',def:'Typical fracture locations and what extends the fatigue life of a bolt.'},
+  {icon:'🔩',cat:'Fasteners',he:'פריכות מימן בברגים',en:'Hydrogen Embrittlement fasteners 10.9 12.9 ISO 4042',tab:'fasteners',sub:'failures',def:'Delayed fracture of hard bolts after electroplating. ISO 4042 thresholds and baking.'},
+  {icon:'🔩',cat:'Fasteners',he:'היתפסות הברגה (Galling)',en:'Thread Galling stainless titanium anti-seize',tab:'fasteners',sub:'failures',def:'Galling on stainless and titanium, and how to prevent it.'},
+  {icon:'🔩',cat:'Fasteners',he:'חילוץ בורג שבור',en:'Broken Bolt Removal extractor left-hand drill EDM',tab:'fasteners',sub:'failures',def:'Order of work: penetrating oil, welded nut, left-hand drill, extractor, EDM.'},
+  {icon:'🔩',cat:'Fasteners',he:'ציפויי ברגים: אבץ, גלוון חם, פתיתי אבץ',en:'Fastener Coatings zinc HDG zinc flake Geomet Dacromet',tab:'fasteners',sub:'platings',def:'Thickness, salt spray and hydrogen embrittlement risk per ISO 4042, ISO 10684, ISO 10683.'},
+  {icon:'🔩',cat:'Fasteners',he:'תכונות מכניות ISO 898-1',en:'ISO 898-1 Mechanical Properties proof stress Sp',tab:'fasteners',sub:'platings',def:'Rm, yield, Sp and hardness for each property class, 4.6 to 12.9.'},
+  {icon:'🔩',cat:'Fasteners',he:'Hi-Lok, Lockbolt ומהדקי תעופה',en:'Hi-Lok Lockbolt Huck Blind Bolt aerospace fasteners',tab:'fasteners',sub:'aero',def:'What each special fastener does, access, removal and use.'},
+  {icon:'🔩',cat:'Fasteners',he:'ברגי תעופה AN, MS, NAS',en:'AN MS NAS Aircraft Bolts',tab:'fasteners',sub:'aero',def:'Aircraft bolt series and their use per FAA AC 43.13-1B, with locking rules.'},
+  {icon:'🔩',cat:'Fasteners',he:'מהדק רבע סיבוב ובורג שבוי',en:'Quarter-Turn Fastener Captive Screw',tab:'fasteners',sub:'aero',def:'Fasteners for panels that are opened often.'},
+  {icon:'🔩',cat:'Fasteners',he:'כבישה וכיווץ',en:'Press Fit Shrink Fit contact pressure',tab:'fasteners',sub:'nonbolt',def:'Contact pressure, transmitted torque and axial force in an interference fit.'},
+  {icon:'🔩',cat:'Fasteners',he:'ריתוך מול ברגים מול הדבקה',en:'Welding vs Bolting vs Adhesive Bonding',tab:'fasteners',sub:'nonbolt',def:'Comparison of joining methods: disassembly, strengths and limits.'},
+  {icon:'🔩',cat:'Fasteners',he:'מדריך בחירת מהדק',en:'Fastener Selection Guide',tab:'fasteners',sub:'select',def:'Which fastener for which situation, in one table.'},
+  {icon:'🔩',cat:'Fasteners',he:'מה מייקר חיבור',en:'Fastener Joint Cost Drivers estimating',tab:'fasteners',sub:'select',def:'The operations that make a joint expensive, and how to cut cost.'},
+  {icon:'🔩',cat:'Fasteners',he:'מפת תקנים ISO מול DIN',en:'ISO vs DIN Fastener Standards cross reference',tab:'fasteners',sub:'stdmap',def:'ISO 4014/DIN 931, ISO 4762/DIN 912 and more, with the wrench size change.'},
+  {icon:'🔩',cat:'Fasteners',he:'חורי מעבר ISO 273',en:'Clearance Holes ISO 273 fine medium coarse',tab:'fasteners',sub:'stdmap',def:'Clearance hole diameter M3 to M30 in three series.'},
+  {icon:'🔩',cat:'Fasteners',he:'ברגים באינצ\'ים UNC / UNF',en:'Inch Bolts UNC UNF wrench size stress area',tab:'fasteners',sub:'stdmap',def:'Threads per inch, stress area, hex wrench and hex key.'},
+  {icon:'🔩',cat:'Fasteners',he:'אורך אחיזה בהברגה',en:'Thread Engagement Length',tab:'fasteners',sub:'stdmap',def:'Rules of thumb by material, with a link to the calculator.'},
+  {icon:'🔩',cat:'Fasteners',he:'מחשבון מומנט מתוך preload',en:'Torque from Preload Calculator',tab:'fasteners',sub:'fcalc',def:'Tightening torque by size, class, K and tightening method.'},
+  {icon:'🔩',cat:'Fasteners',he:'מחשבון עומס מותר בבורג',en:'Bolt Allowable Load Calculator tension shear',tab:'fasteners',sub:'fcalc',def:'Proof load, breaking load and design resistance per EN 1993-1-8.'},
+  {icon:'🔩',cat:'Fasteners',he:'מחשבון אורך אחיזה מינימלי',en:'Minimum Thread Engagement Calculator',tab:'fasteners',sub:'fcalc',def:'Required thread length by bolt class and material strength.'},
+// FX-SEARCH:end
 
 // ── סובלנויות: הרחבה ──
   {icon:'🔤',cat:'Tolerances',he:'Hole Basis — שיטת בסיס-חור',en:'Hole Basis System',tab:'tol',sub:'sys',def:'The hole is always H — the fit is set by choosing the shaft. The common method — holes are made with standard tools.'},
@@ -8461,5 +8491,6 @@ function showHy(id,btn){
 <script src="/menu.js?v=5" defer></script>
 <script src="/a11y.js?v=2" defer></script>
 <script src="/a11y-fix.js?v=1" defer></script>
+<script src="/fasteners-calc.js?v=1" defer></script>
 </body></html>
 

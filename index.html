@@ -3801,7 +3801,7 @@ async function _loadTab(id) {
   const url = _lazyTabs[id];
   if (!url) return;
   try {
-    const r = await fetch(url + '?v=11');
+    const r = await fetch(url + '?v=12');
     if (!r.ok) throw new Error(r.status);
     const html = await r.text();
     // Regex-based extraction: get everything between outer div tags
@@ -5943,6 +5943,36 @@ const STATIC_INDEX = [
   {icon:'💪',cat:'חיבורים',he:'דרגה 12.9 — מקסימום',en:'Property Class 12.9',tab:'fasteners',sub:'grades',def:'UTS 1220 · Sy 1080 MPa. ⚠️ סיכון Hydrogen Embrittlement! Bake חובה.'},
   {icon:'💪',cat:'חיבורים',he:'A2-70 / A4-80 — נירוסטה',en:'Stainless Steel Bolt Grades',tab:'fasteners',sub:'grades',def:'A2=304, A4=316. 70/80=UTS. חלש מ-8.8 — אל תחליף 1:1!'},
   {icon:'💪',cat:'חיבורים',he:'ASTM A193 B7 + A194 2H — לחץ',en:'Pressure Vessel Studs',tab:'fasteners',sub:'grades',def:'4140 Q&T. הצמד לאוגנים ומכלי לחץ. B7M ל-Sour Service (HRC≤22).'},
+// FX-SEARCH:start
+  {icon:'🔩',cat:'חיבורים',he:'דיאגרמת חיבור מוברג',en:'Bolted Joint Diagram stiffness load factor',tab:'fasteners',sub:'design',def:'קשיחות הבורג מול החלקים: Fb = Fi + C·P. עומס הפרדה ו-preload מומלץ.'},
+  {icon:'🔩',cat:'חיבורים',he:'מקדם המומנט K',en:'Nut Factor K torque coefficient',tab:'fasteners',sub:'design',def:'T = K·F·d. ערכי K לפי ציפוי ושימון, מ-Shigley ומ-NASA RP-1228.'},
+  {icon:'🔩',cat:'חיבורים',he:'מקדם ההידוק αA ופיזור preload',en:'Tightening Factor alpha A preload scatter VDI 2230',tab:'fasteners',sub:'design',def:'פיזור ה-preload לפי שיטת ההידוק: NASA ו-VDI 2230.'},
+  {icon:'🔩',cat:'חיבורים',he:'הידוק עד כניעה',en:'Yield-Controlled Tightening VDI 2230',tab:'fasteners',sub:'design',def:'הידוק לתחום הפלסטי ושלבי החישוב של VDI 2230 ברמת מושגים.'},
+  {icon:'🔩',cat:'חיבורים',he:'שיטות הידוק ובקרה',en:'Tightening Methods torque angle tensioner DTI ultrasonic',tab:'fasteners',sub:'methods',def:'מפתח מומנט, מומנט וזווית, מותחן הידראולי, שייבות אינדיקציה ומדידת התארכות.'},
+  {icon:'🔩',cat:'חיבורים',he:'מותחן הידראולי לברגים',en:'Hydraulic Bolt Tensioner',tab:'fasteners',sub:'methods',def:'מתיחה צירית בלחץ שמן, בלי פיתול ובלי חיכוך הברגה. מ-M20 ומעלה.'},
+  {icon:'🔩',cat:'חיבורים',he:'כללי עבודה עם מפתח מומנט',en:'Torque Wrench Rules calibration FAA AC 43.13-1B',tab:'fasteners',sub:'methods',def:'כיול שנתי, הברגות נקיות ויבשות, הוספת מומנט הגרר של אום נועל.'},
+  {icon:'🔩',cat:'חיבורים',he:'התרופפות ברגים ברעידות',en:'Bolt Self-Loosening Junker vibration',tab:'fasteners',sub:'failures',def:'התרופפות מתחילה מהחלקה רוחבית. ההגנה הראשונה היא preload מספיק.'},
+  {icon:'🔩',cat:'חיבורים',he:'עייפות ברגים',en:'Bolt Fatigue failure',tab:'fasteners',sub:'failures',def:'מקומות השבר האופייניים ומה מאריך את חיי העייפות של בורג.'},
+  {icon:'🔩',cat:'חיבורים',he:'פריכות מימן בברגים',en:'Hydrogen Embrittlement fasteners 10.9 12.9 ISO 4042',tab:'fasteners',sub:'failures',def:'שבר מושהה בברגים קשים אחרי ציפוי אלקטרוליטי. ספי ISO 4042 ואפייה.'},
+  {icon:'🔩',cat:'חיבורים',he:'היתפסות הברגה (Galling)',en:'Thread Galling stainless titanium anti-seize',tab:'fasteners',sub:'failures',def:'היתפסות בנירוסטה ובטיטניום, ואיך מונעים אותה.'},
+  {icon:'🔩',cat:'חיבורים',he:'חילוץ בורג שבור',en:'Broken Bolt Removal extractor left-hand drill EDM',tab:'fasteners',sub:'failures',def:'סדר פעולות: שמן חודר, ריתוך אום, מקדח שמאלי, מחלץ, EDM.'},
+  {icon:'🔩',cat:'חיבורים',he:'ציפויי ברגים: אבץ, גלוון חם, פתיתי אבץ',en:'Fastener Coatings zinc HDG zinc flake Geomet Dacromet',tab:'fasteners',sub:'platings',def:'עובי, ערפל מלח וסיכון פריכות מימן לפי ISO 4042, ISO 10684, ISO 10683.'},
+  {icon:'🔩',cat:'חיבורים',he:'תכונות מכניות ISO 898-1',en:'ISO 898-1 Mechanical Properties proof stress Sp',tab:'fasteners',sub:'platings',def:'Rm, כניעה, Sp וקשיות לכל דרגת חוזק, 4.6 עד 12.9.'},
+  {icon:'🔩',cat:'חיבורים',he:'Hi-Lok, Lockbolt ומהדקי תעופה',en:'Hi-Lok Lockbolt Huck Blind Bolt aerospace fasteners',tab:'fasteners',sub:'aero',def:'מה עושה כל מהדק מיוחד, גישה, פירוק ושימוש.'},
+  {icon:'🔩',cat:'חיבורים',he:'ברגי תעופה AN, MS, NAS',en:'AN MS NAS Aircraft Bolts',tab:'fasteners',sub:'aero',def:'סדרות ברגי תעופה ושימושן לפי FAA AC 43.13-1B, וכללי נעילה.'},
+  {icon:'🔩',cat:'חיבורים',he:'מהדק רבע סיבוב ובורג שבוי',en:'Quarter-Turn Fastener Captive Screw',tab:'fasteners',sub:'aero',def:'מהדקים לפנלים שנפתחים לעיתים קרובות.'},
+  {icon:'🔩',cat:'חיבורים',he:'כבישה וכיווץ',en:'Press Fit Shrink Fit contact pressure',tab:'fasteners',sub:'nonbolt',def:'לחץ מגע, מומנט מועבר וכוח צירי בהתאמת לחץ.'},
+  {icon:'🔩',cat:'חיבורים',he:'ריתוך מול ברגים מול הדבקה',en:'Welding vs Bolting vs Adhesive Bonding',tab:'fasteners',sub:'nonbolt',def:'השוואת שיטות חיבור: פירוק, יתרונות ומגבלות.'},
+  {icon:'🔩',cat:'חיבורים',he:'מדריך בחירת מהדק',en:'Fastener Selection Guide',tab:'fasteners',sub:'select',def:'איזה מהדק לאיזה מצב, בטבלה אחת.'},
+  {icon:'🔩',cat:'חיבורים',he:'מה מייקר חיבור',en:'Fastener Joint Cost Drivers estimating',tab:'fasteners',sub:'select',def:'הפעולות שמייקרות חיבור, ואיך מורידים עלות.'},
+  {icon:'🔩',cat:'חיבורים',he:'מפת תקנים ISO מול DIN',en:'ISO vs DIN Fastener Standards cross reference',tab:'fasteners',sub:'stdmap',def:'ISO 4014/DIN 931, ISO 4762/DIN 912 ועוד, ושינוי רוחב המפתח.'},
+  {icon:'🔩',cat:'חיבורים',he:'חורי מעבר ISO 273',en:'Clearance Holes ISO 273 fine medium coarse',tab:'fasteners',sub:'stdmap',def:'קוטר חור מעבר M3 עד M30 בשלוש סדרות.'},
+  {icon:'🔩',cat:'חיבורים',he:'ברגים באינצ\'ים UNC / UNF',en:'Inch Bolts UNC UNF wrench size stress area',tab:'fasteners',sub:'stdmap',def:'חוטים לאינץ\', שטח מאמץ, מפתח משושה ומפתח אלן.'},
+  {icon:'🔩',cat:'חיבורים',he:'אורך אחיזה בהברגה',en:'Thread Engagement Length',tab:'fasteners',sub:'stdmap',def:'כללי אצבע לפי חומר, והפניה למחשבון.'},
+  {icon:'🔩',cat:'חיבורים',he:'מחשבון מומנט מתוך preload',en:'Torque from Preload Calculator',tab:'fasteners',sub:'fcalc',def:'מומנט הידוק לפי מידה, דרגה, K ושיטת הידוק.'},
+  {icon:'🔩',cat:'חיבורים',he:'מחשבון עומס מותר בבורג',en:'Bolt Allowable Load Calculator tension shear',tab:'fasteners',sub:'fcalc',def:'עומס הוכחה, עומס שבר ותסבולת תכן לפי EN 1993-1-8.'},
+  {icon:'🔩',cat:'חיבורים',he:'מחשבון אורך אחיזה מינימלי',en:'Minimum Thread Engagement Calculator',tab:'fasteners',sub:'fcalc',def:'אורך ההברגה הנדרש לפי דרגת הבורג וחוזק החומר.'},
+// FX-SEARCH:end
 
 // ── סובלנויות: הרחבה ──
   {icon:'🔤',cat:'סובלנויות',he:'Hole Basis — שיטת בסיס-חור',en:'Hole Basis System',tab:'tol',sub:'sys',def:'החור תמיד H — הכוננת נקבעת ע"י בחירת הציר. השיטה הנפוצה — חורים מיוצרים בכלים סטנדרטיים.'},
@@ -8453,5 +8483,6 @@ function showHy(id,btn){
 <script src="/menu.js?v=5" defer></script>
 <script src="/a11y.js?v=2" defer></script>
 <script src="/a11y-fix.js?v=1" defer></script>
+<script src="/fasteners-calc.js?v=1" defer></script>
 </body></html>
 
