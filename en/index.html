@@ -15,14 +15,14 @@
 <link rel="apple-touch-icon" href="/favicon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>METAL HUB — Engineering Portal: GD&amp;T, Materials, Calculators</title>
-<meta name="description" content="Mechanical engineering knowledge hub: 500 materials, interactive GD&amp;T, ISO tolerances, 96 calculators, a 1000-term glossary, FMEA and change management.">
+<meta name="description" content="Mechanical engineering knowledge hub: 500 materials, interactive GD&amp;T, ISO tolerances, 114 calculators, a 1000-term glossary, FMEA and change management.">
 <meta name="keywords" content="GD&T, ISO tolerances, engineering materials, machining calculator, engineering glossary, FMEA, fit tables, manufacturing engineer">
 <meta name="author" content="METAL HUB">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://metal.kushmar.com/en/">
 <meta property="og:title" content="METAL HUB — Mechanical Engineering Portal">
-<meta property="og:description" content="500 materials, interactive GD&T, 96 engineering calculators, 1000 terms and more — all in English, in one place.">
+<meta property="og:description" content="500 materials, interactive GD&T, 114 engineering calculators, 1000 terms and more — all in English, in one place.">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="METAL HUB">
 <meta property="og:image" content="https://metal.kushmar.com/og-image.png">
@@ -32,7 +32,7 @@
 <meta name="twitter:image" content="https://metal.kushmar.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="METAL HUB — Mechanical Engineering Portal">
-<meta name="twitter:description" content="500 materials, interactive GD&T, 96 engineering calculators, 1000 terms — all in English.">
+<meta name="twitter:description" content="500 materials, interactive GD&T, 114 engineering calculators, 1000 terms — all in English.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3810,7 +3810,7 @@ async function _loadTab(id) {
   const url = _lazyTabs[id];
   if (!url) return;
   try {
-    const r = await fetch(url + '?v=14');
+    const r = await fetch(url + '?v=15');
     if (!r.ok) throw new Error(r.status);
     const html = await r.text();
     // Regex-based extraction: get everything between outer div tags
@@ -7036,7 +7036,7 @@ function calcTapDrill(){
 function calcRaFinish(){
   const fn=parseFloat(document.getElementById('raf-fn').value)||0.15;
   const r=parseFloat(document.getElementById('raf-r').value)||0.8;
-  const ra = (fn*fn)/(8*r)*1000;
+  const ra = (fn*fn)/(32*r)*1000, rz = (fn*fn)/(8*r)*1000;
   let quality, color;
   if(ra<=0.8){quality='Very fine finish';color='var(--green)';}
   else if(ra<=1.6){quality='Good finish';color='var(--green)';}
@@ -7044,7 +7044,7 @@ function calcRaFinish(){
   else {quality='Coarse';color='var(--orange)';}
   document.getElementById('raf-result').innerHTML=
     `Expected Ra: <b style="color:${color};font-size:16px;font-weight:800">${ra.toFixed(2)}μm</b> — ${quality}<br>`+
-    `<span style="color:var(--muted);font-size:11px">Ra≈fn²/(8×Rε)×1000. A wiper insert = double feed at the same Ra</span>`;
+    `<span style="color:var(--muted);font-size:11px">Expected Rz (peak to valley): <b>${rz.toFixed(2)}μm</b> · Ra≈fn²/(32×Rε)×1000, Rz≈fn²/(8×Rε)×1000. A wiper insert = double feed at the same Ra</span>`;
 }
 
 function calcVonMisesCentral(){
@@ -7705,7 +7705,7 @@ function calcCuttingForce(){
 
 function calcSineBarNew(){
   const Ls=[100,125,150,200,250];
-  const L=parseFloat(document.getElementById('sb-l').value)||150;
+  const L=parseFloat(document.getElementById('c-sb-l').value)||150;
   const a=parseFloat(document.getElementById('sb-a').value)||30;
   const h=L*Math.sin(a*Math.PI/180);
   document.getElementById('m-res4').innerHTML=
@@ -7768,8 +7768,8 @@ function calcShaftFull(){
 }
 
 function calcBeamFull(){
-  const type=document.getElementById('bm-type').value;
-  const L=parseFloat(document.getElementById('bm-l').value)||500;
+  const type=document.getElementById('c-bm-type').value;
+  const L=parseFloat(document.getElementById('c-bm-l').value)||500;
   const F=parseFloat(document.getElementById('bm-f').value)||1000;
   const E=parseFloat(document.getElementById('bm-e').value)||210;
   const I=parseFloat(document.getElementById('bm-i').value)||100000;
@@ -7881,10 +7881,10 @@ function calcTorque(){
 
 // ====== GEARS ======
 function calcGearNew(){
-  const m=parseFloat(document.getElementById('gr-m').value)||2;
-  const z=parseInt(document.getElementById('gr-z').value)||20;
-  const a=parseFloat(document.getElementById('gr-a').value)||20;
-  const b=parseFloat(document.getElementById('gr-b').value)||30;
+  const m=parseFloat(document.getElementById('c-gr-m').value)||2;
+  const z=parseInt(document.getElementById('c-gr-z').value)||20;
+  const a=parseFloat(document.getElementById('c-gr-a').value)||20;
+  const b=parseFloat(document.getElementById('c-gr-b').value)||30;
   const d=m*z; const da=d+2*m; const df=d-2.5*m; const rb=d/2*Math.cos(a*Math.PI/180);
   document.getElementById('gr-res1').innerHTML=
     `<b>d (PCD):</b> <span style="color:var(--green);font-weight:800">${d.toFixed(1)} mm</span><br>
@@ -7893,11 +7893,11 @@ function calcGearNew(){
 }
 
 function calcGearPairNew(){
-  const m=parseFloat(document.getElementById('gp-m').value)||2;
-  const z1=parseInt(document.getElementById('gp-z1').value)||18;
-  const z2=parseInt(document.getElementById('gp-z2').value)||54;
+  const m=parseFloat(document.getElementById('c-gp-m').value)||2;
+  const z1=parseInt(document.getElementById('c-gp-z1').value)||18;
+  const z2=parseInt(document.getElementById('c-gp-z2').value)||54;
   const P=parseFloat(document.getElementById('gp-p').value)||5;
-  const n1=parseFloat(document.getElementById('gp-n1').value)||1450;
+  const n1=parseFloat(document.getElementById('c-gp-n1').value)||1450;
   const ratio=z2/z1; const n2=n1/ratio;
   const T1=(P*60*1000)/(2*Math.PI*n1);
   const d1=m*z1; const Ft=(T1*1000)/(d1/2);
@@ -7906,15 +7906,15 @@ function calcGearPairNew(){
     `<b>i (ratio):</b> ${ratio.toFixed(3)}<br>
      <b>n₂:</b> ${n2.toFixed(0)} RPM · <b>C:</b> ${c.toFixed(1)} mm<br>
      <b>T₁:</b> ${T1.toFixed(1)} N·m · <b>Ft:</b> <span style="color:var(--green);font-weight:800">${Ft.toFixed(0)} N</span>`;
-  document.getElementById('gl-ft').value=Ft.toFixed(0);
+  document.getElementById('c-gl-ft').value=Ft.toFixed(0);
 }
 
 function calcGearLewisNew(){
-  const m=parseFloat(document.getElementById('gl-m').value)||2;
-  const b=parseFloat(document.getElementById('gl-b').value)||30;
-  const Ft=parseFloat(document.getElementById('gl-ft').value)||2000;
-  const Y=parseFloat(document.getElementById('gl-y').value)||0.308;
-  const Kv=parseFloat(document.getElementById('gl-kv').value)||1.3;
+  const m=parseFloat(document.getElementById('c-gl-m').value)||2;
+  const b=parseFloat(document.getElementById('c-gl-b').value)||30;
+  const Ft=parseFloat(document.getElementById('c-gl-ft').value)||2000;
+  const Y=parseFloat(document.getElementById('c-gl-y').value)||0.308;
+  const Kv=parseFloat(document.getElementById('c-gl-kv').value)||1.3;
   const sigma=(Ft*Kv)/(m*b*Y);
   const col=sigma>200?'var(--red)':sigma>150?'var(--orange)':'var(--green)';
   document.getElementById('gr-res3').innerHTML=
@@ -7923,9 +7923,9 @@ function calcGearLewisNew(){
 }
 
 function calcRackNew(){
-  const m=parseFloat(document.getElementById('rp-m').value)||2;
-  const z=parseInt(document.getElementById('rp-z').value)||20;
-  const n=parseFloat(document.getElementById('rp-n').value)||100;
+  const m=parseFloat(document.getElementById('c-rp-m').value)||2;
+  const z=parseInt(document.getElementById('c-rp-z').value)||20;
+  const n=parseFloat(document.getElementById('c-rp-n').value)||100;
   const d=m*z;
   const v=(Math.PI*d*n)/60000;
   document.getElementById('gr-res4').innerHTML=
@@ -7935,9 +7935,9 @@ function calcRackNew(){
 }
 
 function calcPlanetaryNew(){
-  const zS=parseInt(document.getElementById('pl-zs').value)||20;
-  const zP=parseInt(document.getElementById('pl-zp').value)||20;
-  const n=parseFloat(document.getElementById('pl-n').value)||1450;
+  const zS=parseInt(document.getElementById('c-pl-zs').value)||20;
+  const zP=parseInt(document.getElementById('c-pl-zp').value)||20;
+  const n=parseFloat(document.getElementById('c-pl-n').value)||1450;
   const P=parseFloat(document.getElementById('pl-p').value)||5;
   const zR=zS+2*zP;
   const i=1+zR/zS;
@@ -7952,18 +7952,18 @@ function calcPlanetaryNew(){
 function copyFtToLewis(){
   const r2=document.getElementById('gr-res2').innerText;
   const m=r2.match(/Ft:\s*([\d.]+)/);
-  if(m){document.getElementById('gl-ft').value=parseFloat(m[1]).toFixed(0);calcGearLewisNew();}
+  if(m){document.getElementById('c-gl-ft').value=parseFloat(m[1]).toFixed(0);calcGearLewisNew();}
 }
 
 // ====== BEARINGS ======
 function calcBearFull2(){
-  const C=parseFloat(document.getElementById('bc-c').value)||25.5;
-  const Fr=parseFloat(document.getElementById('bc-fr').value)||5000;
-  const Fa=parseFloat(document.getElementById('bc-fa').value)||1000;
-  const e=parseFloat(document.getElementById('bc-e').value)||0.30;
-  const Y=parseFloat(document.getElementById('bc-y').value)||1.8;
-  const n=parseFloat(document.getElementById('bc-n').value)||1450;
-  const p=parseFloat(document.getElementById('bc-type').value)||3;
+  const C=parseFloat(document.getElementById('c-bc-c').value)||25.5;
+  const Fr=parseFloat(document.getElementById('c-bc-fr').value)||5000;
+  const Fa=parseFloat(document.getElementById('c-bc-fa').value)||1000;
+  const e=parseFloat(document.getElementById('c-bc-e').value)||0.30;
+  const Y=parseFloat(document.getElementById('c-bc-y').value)||1.8;
+  const n=parseFloat(document.getElementById('c-bc-n').value)||1450;
+  const p=parseFloat(document.getElementById('c-bc-type').value)||3;
   const ratio=Fa/Fr;
   const P=ratio>e?0.56*Fr+Y*Fa:Fr;
   const L10h=(1e6/(60*n))*Math.pow((C*1000)/P,p);
@@ -7976,9 +7976,9 @@ function calcBearFull2(){
 }
 
 function calcNdm2(){
-  const d=parseFloat(document.getElementById('ndm-d').value)||25;
-  const D=parseFloat(document.getElementById('ndm-D').value)||52;
-  const n=parseFloat(document.getElementById('ndm-n').value)||12000;
+  const d=parseFloat(document.getElementById('c-ndm-d').value)||25;
+  const D=parseFloat(document.getElementById('c-ndm-D').value)||52;
+  const n=parseFloat(document.getElementById('c-ndm-n').value)||12000;
   const dm=(d+D)/2;
   const ndm=dm*n;
   let lub='',col='var(--green)';
@@ -8074,9 +8074,9 @@ function calcBelleville(){
 
 // ====== QUALITY ======
 function calcCpkFull(){
-  const usl=parseFloat(document.getElementById('cpk-usl').value)||10.1;
-  const lsl=parseFloat(document.getElementById('cpk-lsl').value)||9.9;
-  const mean=parseFloat(document.getElementById('cpk-mean').value)||10.02;
+  const usl=parseFloat(document.getElementById('c-cpk-usl').value)||10.1;
+  const lsl=parseFloat(document.getElementById('c-cpk-lsl').value)||9.9;
+  const mean=parseFloat(document.getElementById('c-cpk-mean').value)||10.02;
   const std=parseFloat(document.getElementById('cpk-std').value)||0.015;
   const cpu=(usl-mean)/(3*std);
   const cpl=(mean-lsl)/(3*std);
@@ -8110,7 +8110,7 @@ function calcGRRFull(){
   const EV=parseFloat(document.getElementById('grr-ev').value)||0.03;
   const AV=parseFloat(document.getElementById('grr-av').value)||0.02;
   const TV=parseFloat(document.getElementById('grr-tv').value)||0.12;
-  const tol=parseFloat(document.getElementById('grr-tol').value)||0.2;
+  const tol=parseFloat(document.getElementById('c-grr-tol').value)||0.2;
   const GRR=Math.sqrt(EV*EV+AV*AV);
   const pct_tv=GRR/TV*100;
   const pct_tol=GRR/tol*100;
@@ -8123,8 +8123,8 @@ function calcGRRFull(){
 }
 
 function calcTURFull(){
-  const tol=parseFloat(document.getElementById('tur-tol').value)||0.1;
-  const U=parseFloat(document.getElementById('tur-u').value)||0.005;
+  const tol=parseFloat(document.getElementById('c-tur-tol').value)||0.1;
+  const U=parseFloat(document.getElementById('c-tur-u').value)||0.005;
   const tur=tol/(2*U);
   const col=tur>=4?'var(--green)':tur>=2?'var(--orange)':'var(--red)';
   document.getElementById('qc-res4').innerHTML=
@@ -8133,7 +8133,7 @@ function calcTURFull(){
 }
 
 function calcAQLFull(){
-  const N=parseInt(document.getElementById('aql-n').value)||500;
+  const N=parseInt(document.getElementById('c-aql-n').value)||500;
   const aql=parseFloat(document.getElementById('aql-q').value)||1.0;
   const lvl=document.getElementById('aql-lvl').value;
   const codeLetter={'I':{2:'A',9:'B',16:'C',26:'D',51:'E',91:'F',151:'G',281:'H',501:'J',1201:'K',3201:'L',10001:'M',35001:'N',150001:'P',500001:'Q'},'II':{2:'A',9:'B',16:'C',26:'D',51:'E',91:'F',151:'G',281:'H',501:'J',1201:'K',3201:'L',10001:'M',35001:'N',150001:'P',500001:'Q'},'III':{2:'B',9:'C',16:'D',26:'E',51:'F',91:'G',151:'H',281:'J',501:'K',1201:'L',3201:'M',10001:'N',35001:'P',150001:'Q',500001:'R'}};
@@ -8150,9 +8150,9 @@ function calcAQLFull(){
 }
 
 function calcFMEAFull(){
-  const S=parseInt(document.getElementById('fm-s').value)||7;
-  const O=parseInt(document.getElementById('fm-o').value)||5;
-  const D=parseInt(document.getElementById('fm-d').value)||6;
+  const S=parseInt(document.getElementById('c-fm-s').value)||7;
+  const O=parseInt(document.getElementById('c-fm-o').value)||5;
+  const D=parseInt(document.getElementById('c-fm-d').value)||6;
   const RPN=S*O*D;
   const col=RPN>=200?'var(--red)':RPN>=100?'var(--orange)':RPN>=50?'var(--yellow,#fde047)':'var(--green)';
   const action=RPN>=200?'⛔ Immediate action required!':RPN>=100?'⚠️ Improvement needed':RPN>=50?'📋 Review':'✅ Acceptable';
@@ -8219,9 +8219,9 @@ function copyProdToCost(){calcUCFull();}
 // ====== FLUIDS ======
 function calcHydroFull(){
   const type=document.getElementById('hy-type').value;
-  const P=parseFloat(document.getElementById('hy-p').value)||100;
-  const d=parseFloat(document.getElementById('hy-d').value)||50;
-  const Q=parseFloat(document.getElementById('hy-q').value)||20;
+  const P=parseFloat(document.getElementById('c-hy-p').value)||100;
+  const d=parseFloat(document.getElementById('c-hy-d').value)||50;
+  const Q=parseFloat(document.getElementById('c-hy-q').value)||20;
   const eta=(parseFloat(document.getElementById('hy-eta').value)||85)/100;
   const A=Math.PI*Math.pow(d/2,2);
   let res='';
@@ -8241,7 +8241,7 @@ function calcHydroFull(){
 
 function calcORingFull(){
   const d=parseFloat(document.getElementById('or-d').value)||3.5;
-  const id=parseFloat(document.getElementById('or-id').value)||50;
+  const id=parseFloat(document.getElementById('c-or-id').value)||50;
   const app=document.getElementById('or-app').value;
   const mat=document.getElementById('or-mat').value;
   const compMap={'static_face':{min:15,max:30},'static_radial':{min:10,max:25},'dynamic':{min:10,max:20}};
@@ -8257,11 +8257,11 @@ function calcORingFull(){
 }
 
 function calcFaradayFull(){
-  const I=parseFloat(document.getElementById('far-i').value)||10;
-  const tMin=parseFloat(document.getElementById('far-t').value)||60;
+  const I=parseFloat(document.getElementById('c-far-i').value)||10;
+  const tMin=parseFloat(document.getElementById('c-far-t').value)||60;
   const pv=document.getElementById('far-proc').value.split(',');
   const [name,M,n_el,rho]=[pv[0],parseFloat(pv[1]),parseFloat(pv[2]),parseFloat(pv[3])];
-  const A=parseFloat(document.getElementById('far-a').value)||100;
+  const A=parseFloat(document.getElementById('c-far-a').value)||100;
   const F_const=96485;
   const t=tMin*60;
   const mass=(I*t*M)/(n_el*F_const);

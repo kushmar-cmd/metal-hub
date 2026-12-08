@@ -144,7 +144,7 @@
 <div class="mc-title" style="color:var(--yellow,#fde047)">4 · Sin Bar — זווית משטח</div>
 <div class="cg">
   <div><label>L — אורך Sin Bar (mm)</label>
-  <select id="sb-l" onchange="calcSineBarNew()">
+  <select id="c-sb-l" onchange="calcSineBarNew()">
     <option value="100">100mm</option><option value="125">125mm</option>
     <option value="150">150mm (נפוץ)</option><option value="200">200mm</option><option value="250">250mm</option>
   </select></div>
@@ -343,13 +343,13 @@
 <div style="font-size:11px;color:var(--muted);margin-bottom:6px">Simply Supported · Cantilever</div>
 <div class="cg">
   <div><label>סוג קורה</label>
-  <select id="bm-type" onchange="calcBeamFull()">
+  <select id="c-bm-type" onchange="calcBeamFull()">
     <option value="ss_center">Simply Supported — עומס מרכז</option>
     <option value="ss_udl">Simply Supported — UDL</option>
     <option value="cant_end">Cantilever — עומס קצה</option>
     <option value="cant_udl">Cantilever — UDL</option>
   </select></div>
-  <div><label>L — אורך (mm)</label><input id="bm-l" type="number" value="500" oninput="calcBeamFull()"></div>
+  <div><label>L — אורך (mm)</label><input id="c-bm-l" type="number" value="500" oninput="calcBeamFull()"></div>
   <div><label>F — עומס (N)</label><input id="bm-f" type="number" value="1000" oninput="calcBeamFull()"></div>
   <div><label>E — מודול Young (GPa)</label>
   <select id="bm-e" onchange="calcBeamFull()">
@@ -663,18 +663,18 @@
 <div class="mc-title" style="color:var(--yellow,#fde047)">1 · גיאומטריית גיר</div>
 <div class="cg">
   <div><label>מודול m</label>
-  <select id="gr-m" onchange="calcGearNew()">
+  <select id="c-gr-m" onchange="calcGearNew()">
     <option value="0.5">0.5</option><option value="0.8">0.8</option><option value="1">1</option>
     <option value="1.25">1.25</option><option value="1.5">1.5</option><option value="2" selected>2</option>
     <option value="2.5">2.5</option><option value="3">3</option><option value="4">4</option>
     <option value="5">5</option><option value="6">6</option><option value="8">8</option><option value="10">10</option>
   </select></div>
-  <div><label>z — מספר שיניים</label><input id="gr-z" type="number" value="20" min="6" oninput="calcGearNew()"></div>
+  <div><label>z — מספר שיניים</label><input id="c-gr-z" type="number" value="20" min="6" oninput="calcGearNew()"></div>
   <div><label>זווית לחץ α</label>
-  <select id="gr-a" onchange="calcGearNew()">
+  <select id="c-gr-a" onchange="calcGearNew()">
     <option value="20" selected>20°</option><option value="14.5">14.5°</option><option value="25">25°</option>
   </select></div>
-  <div><label>רוחב שיניים b (mm)</label><input id="gr-b" type="number" value="30" oninput="calcGearNew()"></div>
+  <div><label>רוחב שיניים b (mm)</label><input id="c-gr-b" type="number" value="30" oninput="calcGearNew()"></div>
 </div>
 <div class="res" id="gr-res1">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=spur%20gear%20geometry%20module%20pitch%20diameter%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
@@ -685,14 +685,14 @@
 <div style="font-size:11px;color:var(--muted);margin-bottom:6px">מחשב Ft ← ← מחשבון 3 ישתמש בו</div>
 <div class="cg">
   <div><label>m (ממחשבון 1)</label>
-  <select id="gp-m" onchange="calcGearPairNew()">
+  <select id="c-gp-m" onchange="calcGearPairNew()">
     <option value="1">1</option><option value="1.5">1.5</option><option value="2" selected>2</option>
     <option value="2.5">2.5</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
   </select></div>
-  <div><label>z₁ — Pinion</label><input id="gp-z1" type="number" value="18" min="6" oninput="calcGearPairNew()"></div>
-  <div><label>z₂ — Gear</label><input id="gp-z2" type="number" value="54" min="6" oninput="calcGearPairNew()"></div>
+  <div><label>z₁ — Pinion</label><input id="c-gp-z1" type="number" value="18" min="6" oninput="calcGearPairNew()"></div>
+  <div><label>z₂ — Gear</label><input id="c-gp-z2" type="number" value="54" min="6" oninput="calcGearPairNew()"></div>
   <div><label>P — הספק (kW)</label><input id="gp-p" type="number" value="5" step="0.5" oninput="calcGearPairNew()"></div>
-  <div><label>n₁ — RPM כניסה</label><input id="gp-n1" type="number" value="1450" oninput="calcGearPairNew()"></div>
+  <div><label>n₁ — RPM כניסה</label><input id="c-gp-n1" type="number" value="1450" oninput="calcGearPairNew()"></div>
 </div>
 <div class="res" id="gr-res2">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20pair%20center%20distance%20contact%20ratio%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
@@ -701,18 +701,18 @@
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">3 · חוזק Lewis ← Ft מ-2</div>
 <div class="cg">
-  <div><label>m</label><input id="gl-m" type="number" value="2" step="0.5" oninput="calcGearLewisNew()"></div>
-  <div><label>b (mm)</label><input id="gl-b" type="number" value="30" oninput="calcGearLewisNew()"></div>
-  <div><label>Ft (N) ← ממחשבון 2</label><input id="gl-ft" type="number" value="2000" oninput="calcGearLewisNew()"></div>
+  <div><label>m</label><input id="c-gl-m" type="number" value="2" step="0.5" oninput="calcGearLewisNew()"></div>
+  <div><label>b (mm)</label><input id="c-gl-b" type="number" value="30" oninput="calcGearLewisNew()"></div>
+  <div><label>Ft (N) ← ממחשבון 2</label><input id="c-gl-ft" type="number" value="2000" oninput="calcGearLewisNew()"></div>
   <div><label>מקדם Y (Lewis)</label>
-  <select id="gl-y" onchange="calcGearLewisNew()">
+  <select id="c-gl-y" onchange="calcGearLewisNew()">
     <option value="0.245">z=12</option><option value="0.261">z=14</option><option value="0.277">z=16</option>
     <option value="0.290">z=18</option><option value="0.308" selected>z=20</option><option value="0.322">z=25</option>
     <option value="0.340">z=30</option><option value="0.369">z=40</option><option value="0.408">z=75</option>
     <option value="0.422">z=∞ (rack)</option>
   </select></div>
   <div><label>Kv — מקדם עומס</label>
-  <select id="gl-kv" onchange="calcGearLewisNew()">
+  <select id="c-gl-kv" onchange="calcGearLewisNew()">
     <option value="1.1">1.1 — מהיר/דיוק ↑</option><option value="1.3" selected>1.3 — רגיל</option>
     <option value="1.5">1.5 — איטי/גס</option>
   </select></div>
@@ -726,12 +726,12 @@
 <div class="mc-title" style="color:var(--yellow,#fde047)">4 · Rack & Pinion</div>
 <div class="cg">
   <div><label>m</label>
-  <select id="rp-m" onchange="calcRackNew()">
+  <select id="c-rp-m" onchange="calcRackNew()">
     <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option>
     <option value="4">4</option><option value="5">5</option>
   </select></div>
-  <div><label>z — שיניים Pinion</label><input id="rp-z" type="number" value="20" oninput="calcRackNew()"></div>
-  <div><label>n — RPM</label><input id="rp-n" type="number" value="100" oninput="calcRackNew()"></div>
+  <div><label>z — שיניים Pinion</label><input id="c-rp-z" type="number" value="20" oninput="calcRackNew()"></div>
+  <div><label>n — RPM</label><input id="c-rp-n" type="number" value="100" oninput="calcRackNew()"></div>
 </div>
 <div class="res" id="gr-res4">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=rack%20and%20pinion%20design%20calculation%20force%20speed" target="_blank" rel="noopener">▶ YouTube</a>
@@ -740,9 +740,9 @@
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">5 · כוכבית Planetary</div>
 <div class="cg">
-  <div><label>zS — Sun</label><input id="pl-zs" type="number" value="20" oninput="calcPlanetaryNew()"></div>
-  <div><label>zP — Planet</label><input id="pl-zp" type="number" value="20" oninput="calcPlanetaryNew()"></div>
-  <div><label>n₁ — RPM כניסה</label><input id="pl-n" type="number" value="1450" oninput="calcPlanetaryNew()"></div>
+  <div><label>zS — Sun</label><input id="c-pl-zs" type="number" value="20" oninput="calcPlanetaryNew()"></div>
+  <div><label>zP — Planet</label><input id="c-pl-zp" type="number" value="20" oninput="calcPlanetaryNew()"></div>
+  <div><label>n₁ — RPM כניסה</label><input id="c-pl-n" type="number" value="1450" oninput="calcPlanetaryNew()"></div>
   <div><label>P — הספק (kW)</label><input id="pl-p" type="number" value="5" oninput="calcPlanetaryNew()"></div>
 </div>
 <div class="res" id="gr-res5">—</div>
@@ -872,14 +872,14 @@
 <div class="mc-title" style="color:var(--yellow,#fde047)">1+2 · L10h — חיי מסב מלא</div>
 <div style="font-size:11px;color:var(--muted);margin-bottom:6px">מחשב P מעומסים → L10h</div>
 <div class="cg">
-  <div><label>C — עומס דינמי (kN)</label><input id="bc-c" type="number" value="25.5" step="0.1" oninput="calcBearFull2()"></div>
-  <div><label>Fr — עומס רדיאלי (N)</label><input id="bc-fr" type="number" value="5000" oninput="calcBearFull2()"></div>
-  <div><label>Fa — עומס צירי (N)</label><input id="bc-fa" type="number" value="1000" oninput="calcBearFull2()"></div>
-  <div><label>e (מcatalog)</label><input id="bc-e" type="number" value="0.30" step="0.01" oninput="calcBearFull2()"></div>
-  <div><label>Y (מcatalog)</label><input id="bc-y" type="number" value="1.8" step="0.1" oninput="calcBearFull2()"></div>
-  <div><label>n — מהירות (RPM)</label><input id="bc-n" type="number" value="1450" oninput="calcBearFull2()"></div>
+  <div><label>C — עומס דינמי (kN)</label><input id="c-bc-c" type="number" value="25.5" step="0.1" oninput="calcBearFull2()"></div>
+  <div><label>Fr — עומס רדיאלי (N)</label><input id="c-bc-fr" type="number" value="5000" oninput="calcBearFull2()"></div>
+  <div><label>Fa — עומס צירי (N)</label><input id="c-bc-fa" type="number" value="1000" oninput="calcBearFull2()"></div>
+  <div><label>e (מcatalog)</label><input id="c-bc-e" type="number" value="0.30" step="0.01" oninput="calcBearFull2()"></div>
+  <div><label>Y (מcatalog)</label><input id="c-bc-y" type="number" value="1.8" step="0.1" oninput="calcBearFull2()"></div>
+  <div><label>n — מהירות (RPM)</label><input id="c-bc-n" type="number" value="1450" oninput="calcBearFull2()"></div>
   <div><label>סוג מסב</label>
-  <select id="bc-type" onchange="calcBearFull2()">
+  <select id="c-bc-type" onchange="calcBearFull2()">
     <option value="3">כדורים (p=3)</option><option value="3.333">גלגורת (p=10/3)</option>
   </select></div>
 </div>
@@ -891,9 +891,9 @@
 <div class="mc-title" style="color:var(--yellow,#fde047)">3 · ndm — בדיקת מהירות</div>
 <div style="font-size:11px;color:var(--muted);margin-bottom:6px">קבע אם גריז מספיק</div>
 <div class="cg">
-  <div><label>d — bore (mm)</label><input id="ndm-d" type="number" value="25" oninput="calcNdm2()"></div>
-  <div><label>D — OD (mm)</label><input id="ndm-D" type="number" value="52" oninput="calcNdm2()"></div>
-  <div><label>n — RPM</label><input id="ndm-n" type="number" value="12000" oninput="calcNdm2()"></div>
+  <div><label>d — bore (mm)</label><input id="c-ndm-d" type="number" value="25" oninput="calcNdm2()"></div>
+  <div><label>D — OD (mm)</label><input id="c-ndm-D" type="number" value="52" oninput="calcNdm2()"></div>
+  <div><label>n — RPM</label><input id="c-ndm-n" type="number" value="12000" oninput="calcNdm2()"></div>
 </div>
 <div class="res" id="br-res2">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20speed%20limit%20ndm%20parameter%20explained" target="_blank" rel="noopener">▶ YouTube</a>
@@ -1118,9 +1118,9 @@
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">1 · Cp / Cpk — יכולת תהליך</div>
 <div class="cg">
-  <div><label>USL — גבול עליון (mm)</label><input id="cpk-usl" type="number" value="10.1" step="0.01" oninput="calcCpkFull()"></div>
-  <div><label>LSL — גבול תחתון (mm)</label><input id="cpk-lsl" type="number" value="9.9" step="0.01" oninput="calcCpkFull()"></div>
-  <div><label>x̄ — ממוצע מדידות</label><input id="cpk-mean" type="number" value="10.02" step="0.001" oninput="calcCpkFull()"></div>
+  <div><label>USL — גבול עליון (mm)</label><input id="c-cpk-usl" type="number" value="10.1" step="0.01" oninput="calcCpkFull()"></div>
+  <div><label>LSL — גבול תחתון (mm)</label><input id="c-cpk-lsl" type="number" value="9.9" step="0.01" oninput="calcCpkFull()"></div>
+  <div><label>x̄ — ממוצע מדידות</label><input id="c-cpk-mean" type="number" value="10.02" step="0.001" oninput="calcCpkFull()"></div>
   <div><label>σ — סטיית תקן</label><input id="cpk-std" type="number" value="0.015" step="0.001" oninput="calcCpkFull()"></div>
 </div>
 <div class="res" id="qc-res1">—</div>
@@ -1146,7 +1146,7 @@
   <div><label>EV — שונות ציוד (Equipment)</label><input id="grr-ev" type="number" value="0.03" step="0.001" oninput="calcGRRFull()"></div>
   <div><label>AV — שונות מפעיל (Appraiser)</label><input id="grr-av" type="number" value="0.02" step="0.001" oninput="calcGRRFull()"></div>
   <div><label>TV — שונות כוללת (Total)</label><input id="grr-tv" type="number" value="0.12" step="0.001" oninput="calcGRRFull()"></div>
-  <div><label>Tolerance — פס סובלנות</label><input id="grr-tol" type="number" value="0.2" step="0.01" oninput="calcGRRFull()"></div>
+  <div><label>Tolerance — פס סובלנות</label><input id="c-grr-tol" type="number" value="0.2" step="0.01" oninput="calcGRRFull()"></div>
 </div>
 <div class="res" id="qc-res3">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=gauge%20R%26R%20measurement%20system%20analysis%20explained" target="_blank" rel="noopener">▶ YouTube</a>
@@ -1156,8 +1156,8 @@
 <div class="mc-title" style="color:var(--yellow,#fde047)">4 · TUR — יחס מדידה</div>
 <div style="font-size:11px;color:var(--muted);margin-bottom:6px">Test Uncertainty Ratio</div>
 <div class="cg">
-  <div><label>Tolerance — פס (mm)</label><input id="tur-tol" type="number" value="0.1" step="0.01" oninput="calcTURFull()"></div>
-  <div><label>U — אי-ודאות מדידה (mm)</label><input id="tur-u" type="number" value="0.005" step="0.001" oninput="calcTURFull()"></div>
+  <div><label>Tolerance — פס (mm)</label><input id="c-tur-tol" type="number" value="0.1" step="0.01" oninput="calcTURFull()"></div>
+  <div><label>U — אי-ודאות מדידה (mm)</label><input id="c-tur-u" type="number" value="0.005" step="0.001" oninput="calcTURFull()"></div>
 </div>
 <div class="res" id="qc-res4">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=test%20uncertainty%20ratio%20TUR%20calibration%20explained" target="_blank" rel="noopener">▶ YouTube</a>
@@ -1166,7 +1166,7 @@
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">5 · AQL — דגימה</div>
 <div class="cg">
-  <div><label>גודל מנה N</label><input id="aql-n" type="number" value="500" oninput="calcAQLFull()"></div>
+  <div><label>גודל מנה N</label><input id="c-aql-n" type="number" value="500" oninput="calcAQLFull()"></div>
   <div><label>AQL (%)</label>
   <select id="aql-q" onchange="calcAQLFull()">
     <option value="0.065">0.065%</option><option value="0.1">0.1%</option><option value="0.15">0.15%</option>
@@ -1187,9 +1187,9 @@
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">6 · FMEA — RPN</div>
 <div class="cg">
-  <div><label>S — חומרה (1-10)</label><input id="fm-s" type="number" value="7" min="1" max="10" oninput="calcFMEAFull()"></div>
-  <div><label>O — הסתברות (1-10)</label><input id="fm-o" type="number" value="5" min="1" max="10" oninput="calcFMEAFull()"></div>
-  <div><label>D — גילוי (1-10)</label><input id="fm-d" type="number" value="6" min="1" max="10" oninput="calcFMEAFull()"></div>
+  <div><label>S — חומרה (1-10)</label><input id="c-fm-s" type="number" value="7" min="1" max="10" oninput="calcFMEAFull()"></div>
+  <div><label>O — הסתברות (1-10)</label><input id="c-fm-o" type="number" value="5" min="1" max="10" oninput="calcFMEAFull()"></div>
+  <div><label>D — גילוי (1-10)</label><input id="c-fm-d" type="number" value="6" min="1" max="10" oninput="calcFMEAFull()"></div>
 </div>
 <div class="res" id="qc-res6">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=FMEA%20RPN%20risk%20priority%20number%20explained" target="_blank" rel="noopener">▶ YouTube</a>
@@ -1685,9 +1685,9 @@
     <option value="pressure">לחץ → כוח</option><option value="flow">זרימה → מהירות</option>
     <option value="pump">משאבה → הספק</option>
   </select></div>
-  <div><label>לחץ P (bar)</label><input id="hy-p" type="number" value="100" oninput="calcHydroFull()"></div>
-  <div><label>קוטר בוכנה (mm)</label><input id="hy-d" type="number" value="50" oninput="calcHydroFull()"></div>
-  <div><label>זרימה Q (L/min)</label><input id="hy-q" type="number" value="20" oninput="calcHydroFull()"></div>
+  <div><label>לחץ P (bar)</label><input id="c-hy-p" type="number" value="100" oninput="calcHydroFull()"></div>
+  <div><label>קוטר בוכנה (mm)</label><input id="c-hy-d" type="number" value="50" oninput="calcHydroFull()"></div>
+  <div><label>זרימה Q (L/min)</label><input id="c-hy-q" type="number" value="20" oninput="calcHydroFull()"></div>
   <div><label>η — יעילות (%)</label><input id="hy-eta" type="number" value="85" oninput="calcHydroFull()"></div>
 </div>
 <div class="res" id="fl-res1">—</div>
@@ -1698,7 +1698,7 @@
 <div class="mc-title" style="color:var(--yellow,#fde047)">O-Ring — כיווץ וקידוח</div>
 <div class="cg">
   <div><label>d — קוטר חתך חוט (mm)</label><input id="or-d" type="number" value="3.5" step="0.1" oninput="calcORingFull()"></div>
-  <div><label>ID — קוטר פנימי O-Ring (mm)</label><input id="or-id" type="number" value="50" oninput="calcORingFull()"></div>
+  <div><label>ID — קוטר פנימי O-Ring (mm)</label><input id="c-or-id" type="number" value="50" oninput="calcORingFull()"></div>
   <div><label>שימוש</label>
   <select id="or-app" onchange="calcORingFull()">
     <option value="static_face">Static Face Seal</option><option value="static_radial">Static Radial Seal</option>
@@ -1717,15 +1717,15 @@
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">Faraday — ציפוי אלקטרוכימי</div>
 <div class="cg">
-  <div><label>I — זרם (A)</label><input id="far-i" type="number" value="10" oninput="calcFaradayFull()"></div>
-  <div><label>t — זמן (דקות)</label><input id="far-t" type="number" value="60" oninput="calcFaradayFull()"></div>
+  <div><label>I — זרם (A)</label><input id="c-far-i" type="number" value="10" oninput="calcFaradayFull()"></div>
+  <div><label>t — זמן (דקות)</label><input id="c-far-t" type="number" value="60" oninput="calcFaradayFull()"></div>
   <div><label>תהליך ציפוי</label>
   <select id="far-proc" onchange="calcFaradayFull()">
     <option value="cr,52,6,6.9">כרום קשה (Cr)</option><option value="ni,58.7,2,8.9">ניקל (Ni)</option>
     <option value="zn,65.4,2,7.1">אבץ (Zn)</option><option value="cu,63.5,2,8.9">נחושת (Cu)</option>
     <option value="au,197,1,19.3">זהב (Au)</option><option value="ag,107.9,1,10.5">כסף (Ag)</option>
   </select></div>
-  <div><label>שטח ציפוי (cm²)</label><input id="far-a" type="number" value="100" oninput="calcFaradayFull()"></div>
+  <div><label>שטח ציפוי (cm²)</label><input id="c-far-a" type="number" value="100" oninput="calcFaradayFull()"></div>
 </div>
 <div class="res" id="fl-res3">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=Faraday%20law%20electroplating%20thickness%20calculation" target="_blank" rel="noopener">▶ YouTube</a>

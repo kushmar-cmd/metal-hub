@@ -143,7 +143,7 @@
 <div class="mc-title" style="color:var(--yellow,#fde047)">4 · Sine Bar — Surface Angle</div>
 <div class="cg">
   <div><label>L — Sine Bar Length (mm)</label>
-  <select id="sb-l" onchange="calcSineBarNew()">
+  <select id="c-sb-l" onchange="calcSineBarNew()">
     <option value="100">100mm</option><option value="125">125mm</option>
     <option value="150">150mm (common)</option><option value="200">200mm</option><option value="250">250mm</option>
   </select></div>
@@ -342,13 +342,13 @@
 <div style="font-size:11px;color:var(--muted);margin-bottom:6px">Simply Supported · Cantilever</div>
 <div class="cg">
   <div><label>Beam Type</label>
-  <select id="bm-type" onchange="calcBeamFull()">
+  <select id="c-bm-type" onchange="calcBeamFull()">
     <option value="ss_center">Simply Supported — Center Load</option>
     <option value="ss_udl">Simply Supported — UDL</option>
     <option value="cant_end">Cantilever — End Load</option>
     <option value="cant_udl">Cantilever — UDL</option>
   </select></div>
-  <div><label>L — Length (mm)</label><input id="bm-l" type="number" value="500" oninput="calcBeamFull()"></div>
+  <div><label>L — Length (mm)</label><input id="c-bm-l" type="number" value="500" oninput="calcBeamFull()"></div>
   <div><label>F — Load (N)</label><input id="bm-f" type="number" value="1000" oninput="calcBeamFull()"></div>
   <div><label>E — Young's Modulus (GPa)</label>
   <select id="bm-e" onchange="calcBeamFull()">
@@ -662,18 +662,18 @@
 <div class="mc-title" style="color:var(--yellow,#fde047)">1 · Gear Geometry</div>
 <div class="cg">
   <div><label>Module m</label>
-  <select id="gr-m" onchange="calcGearNew()">
+  <select id="c-gr-m" onchange="calcGearNew()">
     <option value="0.5">0.5</option><option value="0.8">0.8</option><option value="1">1</option>
     <option value="1.25">1.25</option><option value="1.5">1.5</option><option value="2" selected>2</option>
     <option value="2.5">2.5</option><option value="3">3</option><option value="4">4</option>
     <option value="5">5</option><option value="6">6</option><option value="8">8</option><option value="10">10</option>
   </select></div>
-  <div><label>z — Number of Teeth</label><input id="gr-z" type="number" value="20" min="6" oninput="calcGearNew()"></div>
+  <div><label>z — Number of Teeth</label><input id="c-gr-z" type="number" value="20" min="6" oninput="calcGearNew()"></div>
   <div><label>Pressure Angle α</label>
-  <select id="gr-a" onchange="calcGearNew()">
+  <select id="c-gr-a" onchange="calcGearNew()">
     <option value="20" selected>20°</option><option value="14.5">14.5°</option><option value="25">25°</option>
   </select></div>
-  <div><label>Tooth Width b (mm)</label><input id="gr-b" type="number" value="30" oninput="calcGearNew()"></div>
+  <div><label>Tooth Width b (mm)</label><input id="c-gr-b" type="number" value="30" oninput="calcGearNew()"></div>
 </div>
 <div class="res" id="gr-res1">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=spur%20gear%20geometry%20module%20pitch%20diameter%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
@@ -684,14 +684,14 @@
 <div style="font-size:11px;color:var(--muted);margin-bottom:6px">Calculates Ft ← ← calculator 3 will use it</div>
 <div class="cg">
   <div><label>m (from calculator 1)</label>
-  <select id="gp-m" onchange="calcGearPairNew()">
+  <select id="c-gp-m" onchange="calcGearPairNew()">
     <option value="1">1</option><option value="1.5">1.5</option><option value="2" selected>2</option>
     <option value="2.5">2.5</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
   </select></div>
-  <div><label>z₁ — Pinion</label><input id="gp-z1" type="number" value="18" min="6" oninput="calcGearPairNew()"></div>
-  <div><label>z₂ — Gear</label><input id="gp-z2" type="number" value="54" min="6" oninput="calcGearPairNew()"></div>
+  <div><label>z₁ — Pinion</label><input id="c-gp-z1" type="number" value="18" min="6" oninput="calcGearPairNew()"></div>
+  <div><label>z₂ — Gear</label><input id="c-gp-z2" type="number" value="54" min="6" oninput="calcGearPairNew()"></div>
   <div><label>P — Power (kW)</label><input id="gp-p" type="number" value="5" step="0.5" oninput="calcGearPairNew()"></div>
-  <div><label>n₁ — Input RPM</label><input id="gp-n1" type="number" value="1450" oninput="calcGearPairNew()"></div>
+  <div><label>n₁ — Input RPM</label><input id="c-gp-n1" type="number" value="1450" oninput="calcGearPairNew()"></div>
 </div>
 <div class="res" id="gr-res2">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20pair%20center%20distance%20contact%20ratio%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
@@ -700,18 +700,18 @@
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">3 · Lewis Strength ← Ft from 2</div>
 <div class="cg">
-  <div><label>m</label><input id="gl-m" type="number" value="2" step="0.5" oninput="calcGearLewisNew()"></div>
-  <div><label>b (mm)</label><input id="gl-b" type="number" value="30" oninput="calcGearLewisNew()"></div>
-  <div><label>Ft (N) ← from calculator 2</label><input id="gl-ft" type="number" value="2000" oninput="calcGearLewisNew()"></div>
+  <div><label>m</label><input id="c-gl-m" type="number" value="2" step="0.5" oninput="calcGearLewisNew()"></div>
+  <div><label>b (mm)</label><input id="c-gl-b" type="number" value="30" oninput="calcGearLewisNew()"></div>
+  <div><label>Ft (N) ← from calculator 2</label><input id="c-gl-ft" type="number" value="2000" oninput="calcGearLewisNew()"></div>
   <div><label>Y Factor (Lewis)</label>
-  <select id="gl-y" onchange="calcGearLewisNew()">
+  <select id="c-gl-y" onchange="calcGearLewisNew()">
     <option value="0.245">z=12</option><option value="0.261">z=14</option><option value="0.277">z=16</option>
     <option value="0.290">z=18</option><option value="0.308" selected>z=20</option><option value="0.322">z=25</option>
     <option value="0.340">z=30</option><option value="0.369">z=40</option><option value="0.408">z=75</option>
     <option value="0.422">z=∞ (rack)</option>
   </select></div>
   <div><label>Kv — Load Factor</label>
-  <select id="gl-kv" onchange="calcGearLewisNew()">
+  <select id="c-gl-kv" onchange="calcGearLewisNew()">
     <option value="1.1">1.1 — fast/↑precision</option><option value="1.3" selected>1.3 — regular</option>
     <option value="1.5">1.5 — slow/coarse</option>
   </select></div>
@@ -725,12 +725,12 @@
 <div class="mc-title" style="color:var(--yellow,#fde047)">4 · Rack &amp; Pinion</div>
 <div class="cg">
   <div><label>m</label>
-  <select id="rp-m" onchange="calcRackNew()">
+  <select id="c-rp-m" onchange="calcRackNew()">
     <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option>
     <option value="4">4</option><option value="5">5</option>
   </select></div>
-  <div><label>z — Pinion Teeth</label><input id="rp-z" type="number" value="20" oninput="calcRackNew()"></div>
-  <div><label>n — RPM</label><input id="rp-n" type="number" value="100" oninput="calcRackNew()"></div>
+  <div><label>z — Pinion Teeth</label><input id="c-rp-z" type="number" value="20" oninput="calcRackNew()"></div>
+  <div><label>n — RPM</label><input id="c-rp-n" type="number" value="100" oninput="calcRackNew()"></div>
 </div>
 <div class="res" id="gr-res4">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=rack%20and%20pinion%20design%20calculation%20force%20speed" target="_blank" rel="noopener">▶ YouTube</a>
@@ -739,9 +739,9 @@
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">5 · Planetary Gearbox</div>
 <div class="cg">
-  <div><label>zS — Sun</label><input id="pl-zs" type="number" value="20" oninput="calcPlanetaryNew()"></div>
-  <div><label>zP — Planet</label><input id="pl-zp" type="number" value="20" oninput="calcPlanetaryNew()"></div>
-  <div><label>n₁ — Input RPM</label><input id="pl-n" type="number" value="1450" oninput="calcPlanetaryNew()"></div>
+  <div><label>zS — Sun</label><input id="c-pl-zs" type="number" value="20" oninput="calcPlanetaryNew()"></div>
+  <div><label>zP — Planet</label><input id="c-pl-zp" type="number" value="20" oninput="calcPlanetaryNew()"></div>
+  <div><label>n₁ — Input RPM</label><input id="c-pl-n" type="number" value="1450" oninput="calcPlanetaryNew()"></div>
   <div><label>P — Power (kW)</label><input id="pl-p" type="number" value="5" oninput="calcPlanetaryNew()"></div>
 </div>
 <div class="res" id="gr-res5">—</div>
@@ -871,14 +871,14 @@
 <div class="mc-title" style="color:var(--yellow,#fde047)">1+2 · L10h — Full Bearing Life</div>
 <div style="font-size:11px;color:var(--muted);margin-bottom:6px">Calculates P from loads → L10h</div>
 <div class="cg">
-  <div><label>C — Dynamic Load (kN)</label><input id="bc-c" type="number" value="25.5" step="0.1" oninput="calcBearFull2()"></div>
-  <div><label>Fr — Radial Load (N)</label><input id="bc-fr" type="number" value="5000" oninput="calcBearFull2()"></div>
-  <div><label>Fa — Axial Load (N)</label><input id="bc-fa" type="number" value="1000" oninput="calcBearFull2()"></div>
-  <div><label>e (from catalog)</label><input id="bc-e" type="number" value="0.30" step="0.01" oninput="calcBearFull2()"></div>
-  <div><label>Y (from catalog)</label><input id="bc-y" type="number" value="1.8" step="0.1" oninput="calcBearFull2()"></div>
-  <div><label>n — Speed (RPM)</label><input id="bc-n" type="number" value="1450" oninput="calcBearFull2()"></div>
+  <div><label>C — Dynamic Load (kN)</label><input id="c-bc-c" type="number" value="25.5" step="0.1" oninput="calcBearFull2()"></div>
+  <div><label>Fr — Radial Load (N)</label><input id="c-bc-fr" type="number" value="5000" oninput="calcBearFull2()"></div>
+  <div><label>Fa — Axial Load (N)</label><input id="c-bc-fa" type="number" value="1000" oninput="calcBearFull2()"></div>
+  <div><label>e (from catalog)</label><input id="c-bc-e" type="number" value="0.30" step="0.01" oninput="calcBearFull2()"></div>
+  <div><label>Y (from catalog)</label><input id="c-bc-y" type="number" value="1.8" step="0.1" oninput="calcBearFull2()"></div>
+  <div><label>n — Speed (RPM)</label><input id="c-bc-n" type="number" value="1450" oninput="calcBearFull2()"></div>
   <div><label>Bearing Type</label>
-  <select id="bc-type" onchange="calcBearFull2()">
+  <select id="c-bc-type" onchange="calcBearFull2()">
     <option value="3">Ball (p=3)</option><option value="3.333">Roller (p=10/3)</option>
   </select></div>
 </div>
@@ -890,9 +890,9 @@
 <div class="mc-title" style="color:var(--yellow,#fde047)">3 · ndm — Speed Check</div>
 <div style="font-size:11px;color:var(--muted);margin-bottom:6px">Determine whether grease suffices</div>
 <div class="cg">
-  <div><label>d — bore (mm)</label><input id="ndm-d" type="number" value="25" oninput="calcNdm2()"></div>
-  <div><label>D — OD (mm)</label><input id="ndm-D" type="number" value="52" oninput="calcNdm2()"></div>
-  <div><label>n — RPM</label><input id="ndm-n" type="number" value="12000" oninput="calcNdm2()"></div>
+  <div><label>d — bore (mm)</label><input id="c-ndm-d" type="number" value="25" oninput="calcNdm2()"></div>
+  <div><label>D — OD (mm)</label><input id="c-ndm-D" type="number" value="52" oninput="calcNdm2()"></div>
+  <div><label>n — RPM</label><input id="c-ndm-n" type="number" value="12000" oninput="calcNdm2()"></div>
 </div>
 <div class="res" id="br-res2">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20speed%20limit%20ndm%20parameter%20explained" target="_blank" rel="noopener">▶ YouTube</a>
@@ -1117,9 +1117,9 @@
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">1 · Cp / Cpk — Process Capability</div>
 <div class="cg">
-  <div><label>USL — Upper Limit (mm)</label><input id="cpk-usl" type="number" value="10.1" step="0.01" oninput="calcCpkFull()"></div>
-  <div><label>LSL — Lower Limit (mm)</label><input id="cpk-lsl" type="number" value="9.9" step="0.01" oninput="calcCpkFull()"></div>
-  <div><label>x̄ — Measurement Mean</label><input id="cpk-mean" type="number" value="10.02" step="0.001" oninput="calcCpkFull()"></div>
+  <div><label>USL — Upper Limit (mm)</label><input id="c-cpk-usl" type="number" value="10.1" step="0.01" oninput="calcCpkFull()"></div>
+  <div><label>LSL — Lower Limit (mm)</label><input id="c-cpk-lsl" type="number" value="9.9" step="0.01" oninput="calcCpkFull()"></div>
+  <div><label>x̄ — Measurement Mean</label><input id="c-cpk-mean" type="number" value="10.02" step="0.001" oninput="calcCpkFull()"></div>
   <div><label>σ — Standard Deviation</label><input id="cpk-std" type="number" value="0.015" step="0.001" oninput="calcCpkFull()"></div>
 </div>
 <div class="res" id="qc-res1">—</div>
@@ -1145,7 +1145,7 @@
   <div><label>EV — Equipment Variation</label><input id="grr-ev" type="number" value="0.03" step="0.001" oninput="calcGRRFull()"></div>
   <div><label>AV — Appraiser Variation</label><input id="grr-av" type="number" value="0.02" step="0.001" oninput="calcGRRFull()"></div>
   <div><label>TV — Total Variation</label><input id="grr-tv" type="number" value="0.12" step="0.001" oninput="calcGRRFull()"></div>
-  <div><label>Tolerance — Tolerance Band</label><input id="grr-tol" type="number" value="0.2" step="0.01" oninput="calcGRRFull()"></div>
+  <div><label>Tolerance — Tolerance Band</label><input id="c-grr-tol" type="number" value="0.2" step="0.01" oninput="calcGRRFull()"></div>
 </div>
 <div class="res" id="qc-res3">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=gauge%20R%26R%20measurement%20system%20analysis%20explained" target="_blank" rel="noopener">▶ YouTube</a>
@@ -1155,8 +1155,8 @@
 <div class="mc-title" style="color:var(--yellow,#fde047)">4 · TUR — Measurement Ratio</div>
 <div style="font-size:11px;color:var(--muted);margin-bottom:6px">Test Uncertainty Ratio</div>
 <div class="cg">
-  <div><label>Tolerance — Band (mm)</label><input id="tur-tol" type="number" value="0.1" step="0.01" oninput="calcTURFull()"></div>
-  <div><label>U — Measurement Uncertainty (mm)</label><input id="tur-u" type="number" value="0.005" step="0.001" oninput="calcTURFull()"></div>
+  <div><label>Tolerance — Band (mm)</label><input id="c-tur-tol" type="number" value="0.1" step="0.01" oninput="calcTURFull()"></div>
+  <div><label>U — Measurement Uncertainty (mm)</label><input id="c-tur-u" type="number" value="0.005" step="0.001" oninput="calcTURFull()"></div>
 </div>
 <div class="res" id="qc-res4">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=test%20uncertainty%20ratio%20TUR%20calibration%20explained" target="_blank" rel="noopener">▶ YouTube</a>
@@ -1165,7 +1165,7 @@
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">5 · AQL — Sampling</div>
 <div class="cg">
-  <div><label>Lot Size N</label><input id="aql-n" type="number" value="500" oninput="calcAQLFull()"></div>
+  <div><label>Lot Size N</label><input id="c-aql-n" type="number" value="500" oninput="calcAQLFull()"></div>
   <div><label>AQL (%)</label>
   <select id="aql-q" onchange="calcAQLFull()">
     <option value="0.065">0.065%</option><option value="0.1">0.1%</option><option value="0.15">0.15%</option>
@@ -1186,9 +1186,9 @@
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">6 · FMEA — RPN</div>
 <div class="cg">
-  <div><label>S — Severity (1-10)</label><input id="fm-s" type="number" value="7" min="1" max="10" oninput="calcFMEAFull()"></div>
-  <div><label>O — Occurrence (1-10)</label><input id="fm-o" type="number" value="5" min="1" max="10" oninput="calcFMEAFull()"></div>
-  <div><label>D — Detection (1-10)</label><input id="fm-d" type="number" value="6" min="1" max="10" oninput="calcFMEAFull()"></div>
+  <div><label>S — Severity (1-10)</label><input id="c-fm-s" type="number" value="7" min="1" max="10" oninput="calcFMEAFull()"></div>
+  <div><label>O — Occurrence (1-10)</label><input id="c-fm-o" type="number" value="5" min="1" max="10" oninput="calcFMEAFull()"></div>
+  <div><label>D — Detection (1-10)</label><input id="c-fm-d" type="number" value="6" min="1" max="10" oninput="calcFMEAFull()"></div>
 </div>
 <div class="res" id="qc-res6">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=FMEA%20RPN%20risk%20priority%20number%20explained" target="_blank" rel="noopener">▶ YouTube</a>
@@ -1684,9 +1684,9 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
     <option value="pressure">Pressure → Force</option><option value="flow">Flow → Velocity</option>
     <option value="pump">Pump → Power</option>
   </select></div>
-  <div><label>Pressure P (bar)</label><input id="hy-p" type="number" value="100" oninput="calcHydroFull()"></div>
-  <div><label>Piston Diameter (mm)</label><input id="hy-d" type="number" value="50" oninput="calcHydroFull()"></div>
-  <div><label>Flow Q (L/min)</label><input id="hy-q" type="number" value="20" oninput="calcHydroFull()"></div>
+  <div><label>Pressure P (bar)</label><input id="c-hy-p" type="number" value="100" oninput="calcHydroFull()"></div>
+  <div><label>Piston Diameter (mm)</label><input id="c-hy-d" type="number" value="50" oninput="calcHydroFull()"></div>
+  <div><label>Flow Q (L/min)</label><input id="c-hy-q" type="number" value="20" oninput="calcHydroFull()"></div>
   <div><label>η — Efficiency (%)</label><input id="hy-eta" type="number" value="85" oninput="calcHydroFull()"></div>
 </div>
 <div class="res" id="fl-res1">—</div>
@@ -1697,7 +1697,7 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
 <div class="mc-title" style="color:var(--yellow,#fde047)">O-Ring — Squeeze and Groove</div>
 <div class="cg">
   <div><label>d — Cross-Section Diameter (mm)</label><input id="or-d" type="number" value="3.5" step="0.1" oninput="calcORingFull()"></div>
-  <div><label>ID — O-Ring Inner Diameter (mm)</label><input id="or-id" type="number" value="50" oninput="calcORingFull()"></div>
+  <div><label>ID — O-Ring Inner Diameter (mm)</label><input id="c-or-id" type="number" value="50" oninput="calcORingFull()"></div>
   <div><label>Application</label>
   <select id="or-app" onchange="calcORingFull()">
     <option value="static_face">Static Face Seal</option><option value="static_radial">Static Radial Seal</option>
@@ -1716,15 +1716,15 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">Faraday — Electrochemical Coating</div>
 <div class="cg">
-  <div><label>I — Current (A)</label><input id="far-i" type="number" value="10" oninput="calcFaradayFull()"></div>
-  <div><label>t — Time (minutes)</label><input id="far-t" type="number" value="60" oninput="calcFaradayFull()"></div>
+  <div><label>I — Current (A)</label><input id="c-far-i" type="number" value="10" oninput="calcFaradayFull()"></div>
+  <div><label>t — Time (minutes)</label><input id="c-far-t" type="number" value="60" oninput="calcFaradayFull()"></div>
   <div><label>Coating Process</label>
   <select id="far-proc" onchange="calcFaradayFull()">
     <option value="cr,52,6,6.9">Hard Chrome (Cr)</option><option value="ni,58.7,2,8.9">Nickel (Ni)</option>
     <option value="zn,65.4,2,7.1">Zinc (Zn)</option><option value="cu,63.5,2,8.9">Copper (Cu)</option>
     <option value="au,197,1,19.3">Gold (Au)</option><option value="ag,107.9,1,10.5">Silver (Ag)</option>
   </select></div>
-  <div><label>Coating Area (cm²)</label><input id="far-a" type="number" value="100" oninput="calcFaradayFull()"></div>
+  <div><label>Coating Area (cm²)</label><input id="c-far-a" type="number" value="100" oninput="calcFaradayFull()"></div>
 </div>
 <div class="res" id="fl-res3">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=Faraday%20law%20electroplating%20thickness%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
