@@ -92,5 +92,6 @@ jobs:
             **/.git*
             **/.git*/**
             .github/**
+            CLAUDE.md
             **/*.mp4
             **/node_modules/**

@@ -34,7 +34,7 @@ jobs:
           SKIP = re.compile(r'\.(png|jpe?g|webp|gif|ico|php|mp4)$', re.I)
           FORBIDDEN = {'data/.htaccess', 'en/data/.htaccess'}   # served as 403 on purpose
           files = [p for p in subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0')
-                   if p and not p.startswith(('.github/', '.git')) and p != '.htaccess' and not SKIP.search(p)]
+                   if p and not p.startswith(('.github/', '.git')) and p not in ('.htaccess', 'CLAUDE.md') and not SKIP.search(p)]
           nc = str(int(time.time()))
           def get(path):
               url = BASE + urllib.parse.quote(path) + '?nc=' + nc
