@@ -28,7 +28,7 @@
         ['heat-course', '\ud83c\udfac', '\u05d8\u05d9\u05e4\u05d5\u05dc\u05d9\u05dd \u05ea\u05e8\u05de\u05d9\u05d9\u05dd', 'Heat Treatment', '/heat-course.html', '/en/heat-course.html'],
         ['gears-course', '\ud83c\udfac', '\u05d2\u05dc\u05d2\u05dc\u05d9\u0020\u05e9\u05d9\u05e0\u05d9\u05d9\u05dd', 'Gears', '/gears-course.html', '/en/gears-course.html']] },
       { he: '\u05de\u05db\u05d5\u05e0\u05d5\u05ea \u05d0\u05d9\u05e0\u05d8\u05e8\u05d0\u05e7\u05d8\u05d9\u05d1\u05d9\u05d5\u05ea', en: 'Interactive Machines', v: 1, i: [
-        ['machines', '\ud83e\uddf0', '\u05db\u05dc \u05d4\u05de\u05db\u05d5\u05e0\u05d5\u05ea', 'All machines', '/machines.html', '/en/machines.html']] },
+        ['machines', '\ud83e\uddf0', '\u05d3\u05d2\u05de\u05d9 \u05de\u05db\u05d5\u05e0\u05d5\u05ea', 'All machines', '/machines.html', '/en/machines.html']] },
       { he: '\u05d9\u05d9\u05e6\u05d5\u05e8 \u05d5\u05e2\u05d9\u05d1\u05d5\u05d3', en: 'Manufacturing', i: [
         ['mfgtech', '\ud83c\udfed', '\u05d8\u05db\u05e0\u05d5\u05dc\u05d5\u05d2\u05d9\u05d5\u05ea \u05d9\u05d9\u05e6\u05d5\u05e8', 'Manufacturing Technologies'], ['machining', '\ud83d\udd27', '\u05e2\u05d9\u05d1\u05d5\u05d3 \u05de\u05db\u05e0\u05d9', 'Machining'],
         ['threads', '\ud83d\udd29', '\u05d4\u05d1\u05e8\u05d2\u05d5\u05ea', 'Threads'], ['welding', '\u26a1', '\u05e8\u05d9\u05ea\u05d5\u05da', 'Welding'], ['heat', '\ud83d\udd25', '\u05d8\u05d9\u05e4\u05d5\u05dc\u05d9 \u05d7\u05d5\u05dd', 'Heat Treatment'],
