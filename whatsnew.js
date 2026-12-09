@@ -7,8 +7,8 @@
   "d": "2026-12-09",
   "g": [
    {
-    "he": "28 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "28 new interactive machine models",
+    "he": "29 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "29 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -150,6 +150,11 @@
       "he": "מדפסת מתכת (L-PBF, מצע אבקה ולייזר)",
       "en": "Metal 3D printer (L-PBF, laser powder bed fusion)",
       "u": "machine-metal-3d-printer.html"
+     },
+     {
+      "he": "מספריים גיליוטינה הידראוליות לפח",
+      "en": "Hydraulic guillotine shear",
+      "u": "machine-guillotine-shear.html"
      }
     ],
     "k": "models"
