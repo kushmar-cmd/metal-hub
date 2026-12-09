@@ -7,8 +7,8 @@
   "d": "2026-12-09",
   "g": [
    {
-    "he": "25 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "25 new interactive machine models",
+    "he": "26 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "26 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -135,6 +135,11 @@
       "he": "מכונת יציקת לחץ (תא קר)",
       "en": "Die casting machine (cold chamber)",
       "u": "machine-die-casting.html"
+     },
+     {
+      "he": "מכונת הזרקת פלסטיק",
+      "en": "Injection moulding machine",
+      "u": "machine-injection-molding.html"
      }
     ],
     "k": "models"
