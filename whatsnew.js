@@ -7,8 +7,8 @@
   "d": "2026-12-09",
   "g": [
    {
-    "he": "26 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "26 new interactive machine models",
+    "he": "27 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "27 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -140,6 +140,11 @@
       "he": "מכונת הזרקת פלסטיק",
       "en": "Injection moulding machine",
       "u": "machine-injection-molding.html"
+     },
+     {
+      "he": "מכבש חישול הידראולי (חישול חם בתבנית)",
+      "en": "Hydraulic forging press (hot die forging)",
+      "u": "machine-forging-press.html"
      }
     ],
     "k": "models"
