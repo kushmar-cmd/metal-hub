@@ -355,9 +355,9 @@ body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px
 <aside class="ws-side" aria-label="לוח צד">
 <div class="ws-tabs" role="tablist"><button class="ws-tab" role="tab" data-tab="prog" aria-selected="true">תוכנית</button><button class="ws-tab" role="tab" data-tab="part" aria-selected="false">רכיב</button><button class="ws-tab" role="tab" data-tab="jog" aria-selected="false">ידני</button></div>
 <div class="ws-pane" data-pane="prog"><div class="cn-step"><b></b><span></span></div>
-<div class="cn-gc" aria-label="קוד G בזמן אמת"><h3>קוד G בזמן אמת</h3><ol></ol><p aria-live="off"></p></div>
+<div class="cn-gc" aria-label="שלבי התהליך בזמן אמת"><h3>שלבי התהליך בזמן אמת</h3><ol></ol><p aria-live="off"></p></div>
 <h3 class="cn-h3">מיקום הצירים · קואורדינטות מכונה</h3><dl class="cn-dro cn-dro6"><div><dt>PLATE rpm</dt><dd data-dro="x"></dd></div><div><dt>TIMER</dt><dd data-dro="y"></dd></div><div><dt>THICK</dt><dd data-dro="z"></dd></div><div><dt>BANDS</dt><dd data-dro="t"></dd></div><div><dt>PRESS</dt><dd data-dro="w"></dd></div><div><dt>SLURRY</dt><dd data-dro="m"></dd></div></dl><div class="cn-tsf" data-dro="tsf"></div>
-<small class="cn-small">הקוד בסגנון Fanuc ונועד להמחשה. התחביר, קודי ה-M והערכים המדויקים תלויים בבקר וביצרן המכונה.</small><a class="cn-jump" href="#spindle-section">חתך בפלטה ובטבעות ↓</a></div>
+<small class="cn-small">במכונת לפינג אין תוכנית עם קואורדינטות. השורות האלה מתארות את פעולות המכונה ואת שעון הזמן, ונועדו להמחשה.</small><a class="cn-jump" href="#spindle-section">חתך בפלטה ובטבעות ↓</a></div>
 <div class="ws-pane" data-pane="part" hidden><article class="cn-info" aria-live="polite"></article><div class="cn-parts" role="group" aria-label="רכיבי המכונה"></div></div>
 <div class="ws-pane" data-pane="jog" hidden><div class="cn-jog"><label>מהירות הפלטה <output data-out="s"></output><input type="range" data-axis="s" min="0" max="1" step="1" value="0"></label><label>הרמת רפידות הלחץ <output data-out="l"></output><input type="range" data-axis="l" min="0" max="1" step="1" value="0"></label><label>מיקום הטבעות (פנימה / החוצה) <output data-out="r"></output><input type="range" data-axis="r" min="0" max="1" step="1" value="0"></label><p>כשהרפידות מורמות רואים את החלקים שבתוך הטבעות. מיקום הטבעות משנה היכן הפלטה נשחקת, וכך שולטים במישוריות שלה.</p></div></div>
 </aside>
