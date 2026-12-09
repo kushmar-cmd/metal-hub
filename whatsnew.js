@@ -7,8 +7,8 @@
   "d": "2026-12-09",
   "g": [
    {
-    "he": "27 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "27 new interactive machine models",
+    "he": "28 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "28 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -145,6 +145,11 @@
       "he": "מכבש חישול הידראולי (חישול חם בתבנית)",
       "en": "Hydraulic forging press (hot die forging)",
       "u": "machine-forging-press.html"
+     },
+     {
+      "he": "מדפסת מתכת (L-PBF, מצע אבקה ולייזר)",
+      "en": "Metal 3D printer (L-PBF, laser powder bed fusion)",
+      "u": "machine-metal-3d-printer.html"
      }
     ],
     "k": "models"
