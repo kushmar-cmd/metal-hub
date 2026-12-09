@@ -7,8 +7,8 @@
   "d": "2026-12-09",
   "g": [
    {
-    "he": "24 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "24 new interactive machine models",
+    "he": "25 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "25 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -130,8 +130,14 @@
       "he": "מכונת מדידה בקואורדינטות (CMM)",
       "en": "Coordinate measuring machine (CMM)",
       "u": "machine-cmm.html"
+     },
+     {
+      "he": "מכונת יציקת לחץ (תא קר)",
+      "en": "Die casting machine (cold chamber)",
+      "u": "machine-die-casting.html"
      }
-    ]
+    ],
+    "k": "models"
    },
    {
     "he": "עוד עדכונים",
