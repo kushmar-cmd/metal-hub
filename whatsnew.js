@@ -1,0 +1,272 @@
+/* "What's new" popup for the home page (he + en).
+   To add an update: put a new entry at the top of WN (or add items to today's entry).
+   d: date (YYYY-MM-DD) · g: groups · each group: he/en title, optional u (link), items [{he, en, u}] */
+(function () {
+  var WN = [
+ {
+  "d": "2026-12-09",
+  "g": [
+   {
+    "he": "24 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "24 new interactive machine models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "מרכז עיבוד CNC אנכי בשלושה צירים",
+      "en": "3-axis vertical CNC machining centre",
+      "u": "machine-vmc-3axis.html"
+     },
+     {
+      "he": "כרסומת בורינג אופקית ב-7 צירים",
+      "en": "7-axis horizontal boring mill",
+      "u": "machine-hbm-7axis.html"
+     },
+     {
+      "he": "מרכז עיבוד אופקי עם מחליף פאלטים",
+      "en": "Horizontal machining centre with a pallet changer",
+      "u": "machine-hmc-pallet.html"
+     },
+     {
+      "he": "מחרטת CNC",
+      "en": "CNC lathe",
+      "u": "machine-lathe.html"
+     },
+     {
+      "he": "מחרטה שוויצרית (ראש ציר נוסע)",
+      "en": "Swiss-type lathe (sliding headstock)",
+      "u": "machine-swiss.html"
+     },
+     {
+      "he": "מרכז חריטה-כרסום רב-משימתי ב-9 צירים",
+      "en": "9-axis multi-tasking turn-mill centre",
+      "u": "machine-multitask-9axis.html"
+     },
+     {
+      "he": "מכונת חיתוך גלגלי שיניים (Hobbing)",
+      "en": "Gear hobbing machine",
+      "u": "machine-gear-hobbing.html"
+     },
+     {
+      "he": "מכונת broaching אנכית (משיכה פנימית)",
+      "en": "Vertical broaching machine (internal pull)",
+      "u": "machine-broaching.html"
+     },
+     {
+      "he": "משחזת גלגלי שיניים (השחזת פרופיל)",
+      "en": "Gear grinding machine (profile grinding)",
+      "u": "machine-gear-grinder.html"
+     },
+     {
+      "he": "משחזת עגולה חיצונית CNC",
+      "en": "CNC external cylindrical grinder",
+      "u": "machine-cyl-grinder.html"
+     },
+     {
+      "he": "משחזת שטוחה CNC",
+      "en": "CNC surface grinder",
+      "u": "machine-surface-grinder.html"
+     },
+     {
+      "he": "מכונת הונינג אנכית",
+      "en": "Vertical honing machine",
+      "u": "machine-honing.html"
+     },
+     {
+      "he": "מכונת לפינג שטוח (Lapping)",
+      "en": "Flat lapping machine",
+      "u": "machine-lapping.html"
+     },
+     {
+      "he": "מכונת חיתוך בלייזר סיבי",
+      "en": "Fibre laser cutting machine",
+      "u": "machine-laser-cutter.html"
+     },
+     {
+      "he": "מכונת חיתוך בסילון מים (Waterjet)",
+      "en": "Waterjet cutting machine",
+      "u": "machine-waterjet.html"
+     },
+     {
+      "he": "מכופפת CNC (Press brake)",
+      "en": "CNC press brake",
+      "u": "machine-press-brake.html"
+     },
+     {
+      "he": "מנקבת צריח CNC (Turret punch)",
+      "en": "CNC turret punch press",
+      "u": "machine-turret-punch.html"
+     },
+     {
+      "he": "מערגלת פחים (4 גלילים)",
+      "en": "Plate bending machine (4-roll)",
+      "u": "machine-plate-roll.html"
+     },
+     {
+      "he": "מכונת EDM חוט",
+      "en": "Wire EDM machine",
+      "u": "machine-wire-edm.html"
+     },
+     {
+      "he": "מכונת EDM שיקוע",
+      "en": "Sinker EDM machine",
+      "u": "machine-sinker-edm.html"
+     },
+     {
+      "he": "תא ריתוך רובוטי (MIG/MAG)",
+      "en": "Robotic welding cell (MIG/MAG)",
+      "u": "machine-robot-welding.html"
+     },
+     {
+      "he": "מכונת ריתוך לייזר CNC (גנטרי)",
+      "en": "CNC laser welding machine (gantry)",
+      "u": "machine-laser-welding.html"
+     },
+     {
+      "he": "תנור טיפול תרמי (כיבוי אטום והרפיה)",
+      "en": "Heat treatment furnace (sealed quench and temper)",
+      "u": "machine-heat-treat-furnace.html"
+     },
+     {
+      "he": "מכונת מדידה בקואורדינטות (CMM)",
+      "en": "Coordinate measuring machine (CMM)",
+      "u": "machine-cmm.html"
+     }
+    ]
+   },
+   {
+    "he": "עוד עדכונים",
+    "en": "More updates",
+    "items": [
+     {
+      "he": "דף דגמי המכונות מסודר לפי קטגוריות",
+      "en": "The machine models page is arranged by category",
+      "u": "machines.html"
+     },
+     {
+      "he": "כרסומת 3 צירים: שלב חדש של קונטור חיצוני, חספוס וגימור",
+      "en": "3-axis machining centre: a new outside contour stage, roughing and finishing",
+      "u": "machine-vmc-3axis.html"
+     },
+     {
+      "he": "חיפוש חכם: דגמי המכונות עולים ראשונים במילים כלליות",
+      "en": "Smart search: machine models come first for general words",
+      "u": "explore.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "d": "2026-12-08",
+  "g": [
+   {
+    "he": "דגמי מכונות אינטראקטיביים ראשונים",
+    "en": "First interactive machine models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "מרכז עיבוד CNC בחמישה צירים",
+      "en": "5-axis CNC machining centre",
+      "u": "machine-cnc-5axis.html"
+     },
+     {
+      "he": "מכונת חריטה-כרסום רב-משימתית",
+      "en": "Multi-tasking mill-turn machine",
+      "u": "machine-millturn.html"
+     }
+    ]
+   },
+   {
+    "he": "תוכן חדש",
+    "en": "New content",
+    "items": [
+     {
+      "he": "מחברים: 9 לשוניות חדשות ו-3 מחשבונים",
+      "en": "Fasteners: 9 new tabs and 3 calculators",
+      "u": "fasteners.html"
+     },
+     {
+      "he": "ניתוח עומסים: 8 לשוניות חדשות ו-3 מחשבונים",
+      "en": "Stress analysis: 8 new tabs and 3 calculators",
+      "u": "stress.html"
+     },
+     {
+      "he": "דף המחשבונים: 96 מחשבונים במקום אחד",
+      "en": "Calculators page: 96 calculators in one place",
+      "u": "calc.html"
+     },
+     {
+      "he": "גימור משטח: כרטיסים חדשים לשטח C (Circular Lay) ולחלקי RF",
+      "en": "Surface finish: new cards for C lay (circular) and RF parts",
+      "u": "surface.html"
+     },
+     {
+      "he": "מילון: 13 מונחים חדשים",
+      "en": "Glossary: 13 new terms",
+      "u": "glossary.html"
+     },
+     {
+      "he": "חיפוש: תוצאה מובילה ישר למחשבון או לכרטיס",
+      "en": "Search: a result leads straight to the calculator or card",
+      "u": "explore.html"
+     }
+    ]
+   }
+  ]
+ }
+];
+  var en = /^\/en(\/|$)/.test(location.pathname) || document.documentElement.lang === "en";
+  var base = en ? "/en/" : "/";
+  var T = en ? { btn: "What's new?", title: "What's new on METAL HUB", close: "Close", all: "Open" } : { btn: "מה חדש?", title: "מה חדש ב-METAL HUB", close: "סגירה", all: "פתיחה" };
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function fmt(d) { var p = d.split("-"); return en ? Number(p[2]) + " " + MON[Number(p[1]) - 1] + " " + p[0] : Number(p[2]) + "." + Number(p[1]) + "." + p[0]; }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+  var css = "#wn-btn{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font:600 13px var(--font,inherit);cursor:pointer;white-space:nowrap;position:relative}" +
+    "#wn-btn:hover{border-color:var(--orange,#f08c00)}#wn-btn .wn-dot{width:8px;height:8px;border-radius:50%;background:var(--orange,#f08c00);display:none}#wn-btn.wn-new .wn-dot{display:inline-block}" +
+    "@media(max-width:700px){#wn-btn{padding:4px 7px;font-size:11px}#wn-btn .wn-dot{display:none!important}#wn-btn.wn-new{border-color:var(--orange,#f08c00);color:var(--orange,#f08c00)}#wn-btn.wn-hide{display:none}}" +
+    "#wn-ov{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;padding:64px 12px 16px}#wn-ov.wn-open{display:flex}" +
+    "#wn-box{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:14px;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 18px 60px rgba(0,0,0,.45);overflow:hidden}" +
+    "#wn-box header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border)}#wn-box header h2{margin:0;font-size:17px}" +
+    "#wn-x{background:none;border:1px solid var(--border);color:var(--text);border-radius:8px;width:32px;height:32px;font-size:16px;cursor:pointer;flex:none}" +
+    "#wn-body{overflow:auto;padding:6px 16px 16px;-webkit-overflow-scrolling:touch}" +
+    ".wn-day{margin-top:14px}.wn-date{display:inline-block;font:700 12px var(--font,inherit);letter-spacing:.04em;color:var(--orange,#f08c00);border:1px solid var(--orange,#f08c00);border-radius:999px;padding:2px 10px}" +
+    ".wn-g{margin:10px 0 0}.wn-g h3{margin:0 0 4px;font-size:14px}.wn-g h3 a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)}" +
+    ".wn-g ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.wn-g li{padding:4px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.35}" +
+    ".wn-g li a{color:var(--text);text-decoration:none;display:block}.wn-g li a:hover{color:var(--orange,#f08c00)}@media(max-width:520px){.wn-g ul{grid-template-columns:1fr}}";
+  var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+  var bar = document.getElementById("topbar");
+  if (!bar) return;
+  var btn = document.createElement("button");
+  btn.id = "wn-btn"; btn.type = "button"; btn.setAttribute("aria-haspopup", "dialog");
+  btn.innerHTML = '<span class="wn-dot" aria-hidden="true"></span>' + esc(T.btn);
+  var anchor = bar.querySelector('a[title]') || bar.querySelector(".night-toggle");
+  bar.insertBefore(btn, anchor);
+  var latest = WN.length ? WN[0].d : "";
+  var seen = "";
+  try { seen = localStorage.getItem("wn-seen") || ""; } catch (e) {}
+  if (latest && seen < latest) btn.classList.add("wn-new");
+  var html = "";
+  WN.forEach(function (day) {
+    html += '<section class="wn-day"><span class="wn-date">' + fmt(day.d) + "</span>";
+    day.g.forEach(function (g) {
+      var t = esc(en ? g.en : g.he);
+      html += '<div class="wn-g"><h3>' + (g.u ? '<a href="' + base + g.u + '">' + t + "</a>" : t) + "</h3><ul>";
+      (g.items || []).forEach(function (it) { var x = esc(en ? it.en : it.he); html += "<li>" + (it.u ? '<a href="' + base + it.u + '">' + x + "</a>" : x) + "</li>"; });
+      html += "</ul></div>";
+    });
+    html += "</section>";
+  });
+  var ov = document.createElement("div");
+  ov.id = "wn-ov";
+  ov.innerHTML = '<div id="wn-box" role="dialog" aria-modal="true" aria-labelledby="wn-title" dir="' + (en ? "ltr" : "rtl") + '"><header><h2 id="wn-title">' + esc(T.title) + '</h2><button id="wn-x" type="button" aria-label="' + esc(T.close) + '">✕</button></header><div id="wn-body">' + html + "</div></div>";
+  document.body.appendChild(ov);
+  function open() { ov.classList.add("wn-open"); btn.classList.remove("wn-new"); try { localStorage.setItem("wn-seen", latest); } catch (e) {} document.getElementById("wn-x").focus(); }
+  function close() { ov.classList.remove("wn-open"); btn.focus(); }
+  // on a phone the search field takes the button's place while it is in use
+  var gs = document.getElementById("gsearch");
+  if (gs) { gs.addEventListener("focus", function () { btn.classList.add("wn-hide"); }); gs.addEventListener("blur", function () { setTimeout(function () { btn.classList.remove("wn-hide"); }, 150); }); }
+  btn.addEventListener("click", open);
+  document.getElementById("wn-x").addEventListener("click", close);
+  ov.addEventListener("click", function (e) { if (e.target === ov) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("wn-open")) close(); });
+})();
