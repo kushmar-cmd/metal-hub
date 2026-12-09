@@ -177,7 +177,8 @@
     });
     GLOS.forEach(function (g, i) { addDoc({ type: 'term', ref: i, aliases: [g.he, g.en, g.abbr], secondary: g.cat, text: (g.def || '') + ' ' + (g.expand || '') }); });
     CATS.forEach(function (c, i) { addDoc({ type: 'cat', ref: i, aliases: [c.he, c.en].concat(c.kw.split(' ')), secondary: '', text: '' }); });
-    ITEMS.forEach(function (it, i) { addDoc({ type: 'item', ref: i, aliases: [it.he, it.en], secondary: it.cat, text: (it.def || '') + ' ' + (it.kw || '') }); });
+    /* interactive machine models carry extra search words (al) and a small boost, so a model is not buried under glossary-style pages */
+    ITEMS.forEach(function (it, i) { addDoc({ type: 'item', ref: i, aliases: [it.he, it.en].concat(it.al ? String(it.al).split(' ') : []), secondary: it.cat, text: (it.def || '') + ' ' + (it.kw || ''), boost: it.al ? 25 : 0 }); });
     CALCS.forEach(function (c, i) { addDoc({ type: 'calc', ref: i, aliases: [c.t], secondary: CTABS[c.s] || '', text: c.d || '' }); });
     VIDS.forEach(function (v, i) { addDoc({ type: 'vid', ref: i, aliases: [v.he, v.en].concat(v.kw.split(' ')), secondary: '', text: '' }); });
 
@@ -327,6 +328,9 @@
         if (tot > 0) { out.push({ d: d, s: tot }); }
       }
       out = relaxed ? (function (o) { o.sort(function (a, b2) { return b2.s - a.s; }); return o.length ? o.filter(function (r) { return r.s >= o[0].s * 0.4; }) : o; })(out) : cutResults(out);
+      /* machine models that match by name or search word move up, three at most, after the cut so nothing else is dropped */
+      var up = out.filter(function (r) { return r.d.boost && r.s >= 70 * Math.max(1, groups.length); }).slice(0, 3);
+      if (up.length) { var hid = out.hidden; up.forEach(function (r) { r.s += r.d.boost; }); out.sort(function (a, b2) { return b2.s - a.s; }); out.hidden = hid; }
       out.seen = seen; return out;
     }
     function topMat(tokens) {
