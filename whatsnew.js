@@ -7,14 +7,19 @@
   "d": "2026-12-10",
   "g": [
    {
-    "he": "דגם מכונה אינטראקטיבי חדש",
-    "en": "New interactive machine model",
+    "he": "2 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "2 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
       "he": "תא אוטומציה: שתי כרסומות 5 צירים ורובוט",
       "en": "Automation cell: two 5-axis mills and a robot",
       "u": "machine-5axis-robot-cell.html"
+     },
+     {
+      "he": "מערכת פאלטים אוטומטית בתא סגור (10 פאלטים)",
+      "en": "Automatic pallet system in an enclosed cell (10 pallets)",
+      "u": "machine-pallet-system.html"
      }
     ],
     "k": "models"
