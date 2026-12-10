@@ -7,8 +7,8 @@
   "d": "2026-12-10",
   "g": [
    {
-    "he": "2 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "2 new interactive machine models",
+    "he": "3 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "3 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -20,6 +20,11 @@
       "he": "מערכת פאלטים אוטומטית בתא סגור (10 פאלטים)",
       "en": "Automatic pallet system in an enclosed cell (10 pallets)",
       "u": "machine-pallet-system.html"
+     },
+     {
+      "he": "מכונת חיתוך פלזמה CNC",
+      "en": "CNC plasma cutting machine",
+      "u": "machine-plasma-cutter.html"
      }
     ],
     "k": "models"
