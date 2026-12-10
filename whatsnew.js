@@ -4,6 +4,24 @@
 (function () {
   var WN = [
  {
+  "d": "2026-12-10",
+  "g": [
+   {
+    "he": "דגם מכונה אינטראקטיבי חדש",
+    "en": "New interactive machine model",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "תא אוטומציה: שתי כרסומות 5 צירים ורובוט",
+      "en": "Automation cell: two 5-axis mills and a robot",
+      "u": "machine-5axis-robot-cell.html"
+     }
+    ],
+    "k": "models"
+   }
+  ]
+ },
+ {
   "d": "2026-12-09",
   "g": [
    {
