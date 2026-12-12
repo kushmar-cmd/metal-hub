@@ -1,0 +1,89 @@
+# METAL HUB: upload the videos (*.mp4) of one course folder to Hostinger over FTP.
+# The regular deploy skips videos, so this is run by hand when a course is added or a video is replaced.
+# Files that are already on the server with the same size are skipped.
+name: Upload course videos
+
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: 'Folder under videos/ (for example: quality)'
+        required: true
+        type: string
+
+concurrency:
+  group: deploy-hostinger   # never at the same time as a deploy or a site check
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check the folder name
+        env:
+          FOLDER: ${{ inputs.folder }}
+        run: |
+          if ! echo "$FOLDER" | grep -Eq '^[a-z0-9][a-z0-9_-]*$'; then echo "::error::Bad folder name: $FOLDER"; exit 1; fi
+
+      - name: Checkout (only this video folder)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: videos/${{ inputs.folder }}
+
+      - name: Upload the videos
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FOLDER: ${{ inputs.folder }}
+        run: |
+          set -u
+          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "::error::Missing secrets: FTP_SERVER / FTP_USERNAME / FTP_PASSWORD"; exit 1; fi
+          H="${FTP_SERVER#ftp://}"; H="${H#ftps://}"; H="${H%/}"; H="${H%%:*}"
+          ls_dir() { curl -s --max-time 40 $2 --list-only "ftp://$H/$1" --user "$FTP_USERNAME:$FTP_PASSWORD"; }
+          OPT=""
+          if ls_dir "" "--ssl-reqd -k" >/dev/null; then OPT="--ssl-reqd -k"; echo "Encrypted FTP (FTPS) works";
+          elif ls_dir "" "" >/dev/null; then echo "::warning::FTPS failed, plain FTP works";
+          else echo "::error::Cannot log in to the FTP server"; exit 1; fi
+          # find the site folder the same way the deploy does: by its own files
+          FOUND="none"
+          for d in "" "metal/" "public_html/" "domains/metal.kushmar.com/public_html/" "public_html/metal/" "domains/kushmar.com/public_html/metal/"; do
+            L="$(ls_dir "$d" "$OPT" | tr -d '\r')"
+            if echo "$L" | grep -qx "explore-data.js" && echo "$L" | grep -qx "materials.html" && echo "$L" | grep -qx "robots.txt"; then FOUND="$d"; break; fi
+          done
+          if [ "$FOUND" = "none" ]; then echo "::error::Site folder not found"; exit 1; fi
+          echo "Site folder: ${FOUND:-./}"
+          SRC="videos/$FOLDER"
+          if ! ls "$SRC"/*.mp4 >/dev/null 2>&1; then echo "::error::No mp4 files in $SRC"; exit 1; fi
+          FAIL=0; UP=0; SKIP=0
+          for f in "$SRC"/*.mp4; do
+            n="$(basename "$f")"; size="$(stat -c %s "$f")"
+            remote="$(curl -s --max-time 60 $OPT --head "ftp://$H/${FOUND}videos/$FOLDER/$n" --user "$FTP_USERNAME:$FTP_PASSWORD" | tr -d '\r' | awk 'tolower($1)=="content-length:"{print $2}')"
+            if [ "$remote" = "$size" ]; then echo "skip  $n ($size bytes, already on the server)"; SKIP=$((SKIP+1)); continue; fi
+            ok=0
+            for try in 1 2 3; do
+              if curl -sS --max-time 900 $OPT --ftp-create-dirs -T "$f" "ftp://$H/${FOUND}videos/$FOLDER/$n" --user "$FTP_USERNAME:$FTP_PASSWORD"; then
+                remote="$(curl -s --max-time 60 $OPT --head "ftp://$H/${FOUND}videos/$FOLDER/$n" --user "$FTP_USERNAME:$FTP_PASSWORD" | tr -d '\r' | awk 'tolower($1)=="content-length:"{print $2}')"
+                if [ "$remote" = "$size" ]; then ok=1; break; fi
+              fi
+              echo "retry $n (attempt $try failed)"; sleep 5
+            done
+            if [ "$ok" = "1" ]; then echo "up    $n ($size bytes)"; UP=$((UP+1)); else echo "::error::Upload failed: $n"; FAIL=1; fi
+          done
+          echo "Uploaded: $UP, skipped: $SKIP"
+          exit $FAIL
+
+      - name: Check the videos on the live site
+        env:
+          FOLDER: ${{ inputs.folder }}
+        run: |
+          FAIL=0
+          for f in "videos/$FOLDER"/*.mp4; do
+            n="$(basename "$f")"; size="$(stat -c %s "$f")"
+            live="$(curl -sI --max-time 60 "https://metal.kushmar.com/videos/$FOLDER/$n" | tr -d '\r' | awk 'tolower($1)=="content-length:"{print $2}' | tail -1)"
+            if [ "$live" = "$size" ]; then echo "ok    $n"; else echo "::error::Live file differs or is missing: $n (repo $size, live ${live:-none})"; FAIL=1; fi
+          done
+          exit $FAIL
