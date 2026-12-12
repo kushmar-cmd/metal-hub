@@ -8,8 +8,8 @@
   "d": "2026-12-12",
   "g": [
    {
-    "he": "3 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "3 new interactive machine models",
+    "he": "4 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "4 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -26,6 +26,11 @@
       "he": "מכופפת צינורות CNC",
       "en": "CNC tube bender",
       "u": "machine-tube-bender.html"
+     },
+     {
+      "he": "מכונת ריתוך נקודתי",
+      "en": "Resistance spot welding machine",
+      "u": "machine-spot-welder.html"
      }
     ],
     "k": "models"
