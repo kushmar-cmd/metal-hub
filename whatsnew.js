@@ -5,6 +5,24 @@
 (function () {
   var WN = [
  {
+  "d": "2026-12-13",
+  "g": [
+   {
+    "he": "דגם מכונה אינטראקטיבי חדש",
+    "en": "New interactive machine model",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "מכונת גלגול הברגות (Thread Rolling): שתי גלגלות שיוצרות הברגה בלי שבב",
+      "en": "Thread rolling machine: two dies forming a thread with no chips",
+      "u": "machine-thread-rolling.html"
+     }
+    ],
+    "k": "models"
+   }
+  ]
+ },
+ {
   "d": "2026-12-12",
   "g": [
    {
