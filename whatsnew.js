@@ -8,8 +8,8 @@
   "d": "2026-12-12",
   "g": [
    {
-    "he": "2 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "2 new interactive machine models",
+    "he": "3 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "3 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -21,6 +21,11 @@
       "he": "משחזת centerless בהזנה רציפה",
       "en": "Through-feed centerless grinder",
       "u": "machine-centerless-grinder.html"
+     },
+     {
+      "he": "מכופפת צינורות CNC",
+      "en": "CNC tube bender",
+      "u": "machine-tube-bender.html"
      }
     ],
     "k": "models"
