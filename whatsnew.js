@@ -8,6 +8,19 @@
   "d": "2026-12-12",
   "g": [
    {
+    "he": "דגם מכונה אינטראקטיבי חדש",
+    "en": "New interactive machine model",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "מסור סרט אופקי אוטומטי",
+      "en": "Automatic horizontal band saw",
+      "u": "machine-band-saw.html"
+     }
+    ],
+    "k": "models"
+   },
+   {
     "he": "קורס וידאו חדש: בקרת איכות",
     "en": "New video course: Quality Control",
     "uhe": "quality-course.html",
