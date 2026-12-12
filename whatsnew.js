@@ -8,6 +8,18 @@
   "d": "2026-12-13",
   "g": [
    {
+    "he": "קורס בקרת איכות: עכשיו גם באנגלית",
+    "en": "Quality Control course: now in English too",
+    "u": "quality-course.html",
+    "items": [
+     {
+      "he": "כל 25 הפרקים, עם קריינות וכתוביות באנגלית",
+      "en": "All 25 chapters, with English narration and subtitles",
+      "u": "quality-course.html"
+     }
+    ]
+   },
+   {
     "he": "2 דגמי מכונות אינטראקטיביים חדשים",
     "en": "2 new interactive machine models",
     "u": "machines.html",
@@ -76,12 +88,12 @@
    {
     "he": "קורס וידאו חדש: בקרת איכות",
     "en": "New video course: Quality Control",
-    "uhe": "quality-course.html",
+    "u": "quality-course.html",
     "items": [
      {
       "he": "25 פרקים, כשעתיים וארבעים דקות: מיסודות המדידה ועד אי התאמות, חקר שורש ומה מייקר את הבדיקה",
-      "en": "25 chapters, about 2 hours 40 minutes, from measurement fundamentals to nonconformances and root cause analysis. In Hebrew for now; the English version will follow",
-      "uhe": "quality-course.html"
+      "en": "25 chapters, about 2.5 hours, from measurement fundamentals to nonconformances, root cause analysis and what drives the cost of inspection",
+      "u": "quality-course.html"
      }
     ]
    }
