@@ -8,8 +8,8 @@
   "d": "2026-12-12",
   "g": [
    {
-    "he": "4 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "4 new interactive machine models",
+    "he": "5 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "5 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -31,6 +31,11 @@
       "he": "מכונת ריתוך נקודתי",
       "en": "Resistance spot welding machine",
       "u": "machine-spot-welder.html"
+     },
+     {
+      "he": "מכונת הקשיה באינדוקציה (סריקה)",
+      "en": "Induction hardening machine (scanner)",
+      "u": "machine-induction-hardening.html"
      }
     ],
     "k": "models"
