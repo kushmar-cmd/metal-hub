@@ -8,14 +8,19 @@
   "d": "2026-12-12",
   "g": [
    {
-    "he": "דגם מכונה אינטראקטיבי חדש",
-    "en": "New interactive machine model",
+    "he": "2 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "2 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
       "he": "מסור סרט אופקי אוטומטי",
       "en": "Automatic horizontal band saw",
       "u": "machine-band-saw.html"
+     },
+     {
+      "he": "משחזת centerless בהזנה רציפה",
+      "en": "Through-feed centerless grinder",
+      "u": "machine-centerless-grinder.html"
      }
     ],
     "k": "models"
