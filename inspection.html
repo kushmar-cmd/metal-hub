@@ -244,6 +244,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
 <div style="display:flex;flex-wrap:wrap;gap:6px;margin:14px 0">
   <button class="insp-tab" onclick="showInsp('drawcourse',this)">🎬 שרטוט טכני קורס וידאו</button>
+  <button class="insp-tab" onclick="showInsp('qccourse',this)">🎬 בקרת איכות קורס וידאו</button>
   <button class="insp-tab active" onclick="showInsp('gauges',this)">📏 כלי מדידה ידניים</button>
   <button class="insp-tab" onclick="showInsp('cmm',this)">🤖 CMM ומדידה מרחבית</button>
   <button class="insp-tab" onclick="showInsp('surface_meas',this)">✦ מדידת גימור משטח</button>
@@ -291,6 +292,198 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 </div>
 
+<!-- ===== QUALITY CONTROL COURSE (VIDEO) ===== -->
+<div id="insp-qccourse" class="insp-sec">
+<style>
+#insp-qccourse{--g0:#9fb3cc;--g1:#ff8a5c;--g2:#35c6f4;--g3:#ffd166;--g4:#7fd1b9;--g5:#c59bff;--g6:#ff6b8a}
+html.light-mode #insp-qccourse,body.light-mode #insp-qccourse{--g0:#5d708a;--g1:#c9541f;--g2:#0b7fb0;--g3:#a87708;--g4:#23866b;--g5:#7444c9;--g6:#c2304f}
+.cc-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--card),var(--surface));border:1px solid var(--border);border-radius:14px;padding:26px 24px 22px;margin-bottom:14px}
+.cc-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 15% 0%,color-mix(in srgb,var(--orange) 22%,transparent),transparent 60%),radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--g2) 16%,transparent),transparent 55%);pointer-events:none}
+.cc-hero>*{position:relative}
+.cc-kick{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.3px;color:var(--orange);border:1px solid var(--orange);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.cc-hero h2{font-size:30px;font-weight:900;color:var(--text);margin:0 0 10px;line-height:1.2}
+.cc-hero p{color:var(--muted);font-size:15.5px;line-height:1.7;max-width:720px;margin:0 0 16px}
+.cc-facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.cc-facts span{font-size:13px;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:5px 12px}
+.cc-facts b{color:var(--text);font-weight:900}
+.cc-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cc-btn{appearance:none;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:15px;padding:11px 22px;border-radius:999px;background:var(--orange);color:#120800;display:inline-flex;align-items:center;gap:9px;box-shadow:0 6px 18px color-mix(in srgb,var(--orange) 35%,transparent)}
+.cc-btn:hover{filter:brightness(1.08)}
+.cc-btn2{appearance:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;background:transparent;color:var(--text);border:1px solid var(--border)}
+.cc-btn2:hover{border-color:var(--orange)}
+.cc-tri{width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid currentColor}
+.cc-prog{font-size:13px;color:var(--muted)}
+.cc-prog b{color:var(--orange)}
+.cc-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.cc-nav button{appearance:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--c);background:var(--bg);border:1px solid var(--c);border-radius:999px;padding:5px 12px}
+.cc-nav button:hover{background:var(--c);color:var(--bg)}
+.cc-two{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
+.cc-two .card{margin-bottom:0}
+.cc-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:s}
+.cc-steps li{counter-increment:s;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px}
+.cc-steps li::before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--orange);color:var(--orange);font-weight:900;font-size:13px;margin-bottom:6px}
+.cc-steps b{display:block;font-size:13.5px;color:var(--text);margin-bottom:3px}
+.cc-steps span{font-size:12px;color:var(--muted);line-height:1.5}
+.cc-who{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cc-who li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--text);line-height:1.5}
+.cc-who li::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--orange);margin-top:7px}
+.cc-who small{display:block;color:var(--muted);font-size:12px}
+.cc-group{margin:6px 0 22px;scroll-margin-top:70px}
+.cc-gh{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;border-bottom:2px solid var(--c);padding-bottom:6px;margin-bottom:12px}
+.cc-gh h3{margin:0;font-size:18px;font-weight:900;color:var(--c)}
+.cc-gh span{font-size:12.5px;color:var(--muted)}
+.cc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cc-card{appearance:none;font-family:inherit;text-align:right;cursor:pointer;padding:0;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;color:var(--text);transition:transform .15s,border-color .15s,box-shadow .15s}
+.cc-card:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.cc-th{position:relative;aspect-ratio:768/336;background:#0d1420 center/cover no-repeat;border-bottom:3px solid var(--c)}
+.cc-th img{width:100%;height:100%;object-fit:cover;display:block}
+.cc-th .num{position:absolute;bottom:8px;right:8px;background:var(--c);color:#0b0f16;font-weight:900;font-size:13px;border-radius:7px;padding:2px 8px}
+.cc-th .dur{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-variant-numeric:tabular-nums;border-radius:6px;padding:2px 7px}
+.cc-th .pl{position:absolute;inset:0;margin:auto;width:50px;height:50px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid #fff;display:grid;place-items:center;color:#fff;opacity:0;transition:opacity .15s}
+.cc-th .pl .cc-tri{margin-left:4px;border-top-width:9px;border-bottom-width:9px;border-left-width:14px}
+.cc-card:hover .pl,.cc-card:focus-visible .pl{opacity:1}
+.cc-body{padding:10px 12px 12px}
+.cc-body h4{margin:0 0 4px;font-size:15px;font-weight:800;color:var(--text)}
+.cc-body p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.cc-card.seen .cc-body h4::after{content:"נצפה";font-size:10.5px;font-weight:700;margin-inline-start:8px;padding:1px 7px;border-radius:999px;border:1px solid var(--c);color:var(--c);vertical-align:middle}
+#cc-dlg{border:1px solid var(--border);padding:0;background:var(--bg);color:var(--text);width:min(1100px,96vw);border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+#cc-dlg::backdrop{background:rgba(4,8,14,.82)}
+.cc-pt{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border)}
+.cc-pt .n{font-weight:900;color:var(--c);font-size:19px}.cc-pt h3{margin:0;flex:1;font-size:16px;font-weight:800}
+.cc-x{appearance:none;border:0;background:transparent;color:var(--muted);font-size:26px;cursor:pointer;width:40px;height:40px;border-radius:50%}
+.cc-x:hover{color:var(--text);background:var(--card)}
+#cc-v{display:block;width:100%;aspect-ratio:16/9;background:#000}
+#cc-v[hidden],#cc-err[hidden]{display:none}
+#cc-err{padding:20px 14px;color:var(--orange);font-size:14px}
+.cc-pb{display:flex;justify-content:space-between;gap:10px;padding:10px 14px}
+.cc-pb button{appearance:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:13px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 16px}
+.cc-pb button:disabled{opacity:.35;cursor:default}
+#insp-qccourse :focus-visible,#cc-dlg :focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+@media (max-width:1000px){.cc-steps{grid-template-columns:1fr 1fr}.cc-two{grid-template-columns:1fr}}
+@media (max-width:620px){.cc-who{grid-template-columns:1fr}.cc-hero{padding:20px 16px}.cc-hero h2{font-size:23px}.cc-steps{grid-template-columns:1fr}.cc-grid{grid-template-columns:1fr}}
+</style>
+
+<div class="card" style="padding:0;overflow:hidden"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;font-size:13px;color:var(--muted)"><span>קורס וידאו של 25 פרקים, מיסודות המדידה ועד אי התאמות, חקר שורש ומה מייקר את הבדיקה</span><a href="quality-course.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;white-space:nowrap">פתיחה בחלון מלא</a></div></div>
+<div class="cc-hero">
+  <span class="cc-kick">קורס וידאו · METAL HUB</span>
+  <h2>בקרת איכות</h2>
+  <p>קורס מונפש בעברית על בקרת איכות בייצור מכני: יסודות המדידה ומה השרטוט דורש, מכשירי המדידה הידניים, CMM ומדידה אופטית, קשיות ובדיקות ללא הרס, שלבי הביקורת מקבלה ועד ביקורת סופית, ועד ניהול האיכות: כיול, אי התאמות, חקר שורש, MSA ו-SPC. כל פרק מסביר מה בודקים, איך בודקים נכון, מה משתבש ומה מייקר.</p>
+  <div class="cc-facts"><span><b>25</b> פרקים</span><span><b>כשעתיים וארבעים דקות</b> של צפייה</span><span><b>6</b> חלקים</span><span>קריינות וכתוביות בעברית</span></div>
+  <div class="cc-cta"><button class="cc-btn" type="button" data-cc="0"><span class="cc-tri" aria-hidden="true"></span>להתחיל מהפתיחה</button><button class="cc-btn2" type="button" id="cc-resume" hidden></button><span class="cc-prog" id="cc-prog"></span></div>
+  <nav class="cc-nav" id="cc-nav" aria-label="קבוצות הקורס"></nav>
+</div>
+
+<div class="cc-two">
+  <div class="card">
+    <div class="ctitle">כל פרק בנוי באותו סדר</div>
+    <ol class="cc-steps">
+      <li><b>מה בודקים</b><span>הדרישה, ומה היא באמת אומרת.</span></li>
+      <li><b>במה בודקים</b><span>המכשיר, המכונה או השיטה.</span></li>
+      <li><b>איך בודקים נכון</b><span>סדר הפעולות, צעד אחר צעד.</span></li>
+      <li><b>מה משתבש</b><span>טעויות נפוצות, ואיך נמנעים מהן.</span></li>
+      <li><b>מה מייקר</b><span>מה באמת קובע את המחיר.</span></li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="ctitle">למי הקורס מתאים</div>
+    <ul class="cc-who">
+      <li><div>עובדי ייצור ומפעילי מכונות<small>למדוד נכון ליד המכונה, ולהבין מה הבדיקה דורשת</small></div></li>
+      <li><div>בודקים ואנשי איכות<small>מכשירים, שיטות, דגימה, כיול, אי התאמות וחקר שורש</small></div></li>
+      <li><div>מהנדסים, רכש ותמחור<small>להבין מה השרטוט מחייב לבדוק, ומה מייקר את הבדיקה</small></div></li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="ctitle">כל הפרקים</div>
+  <div id="cc-list"></div>
+</div>
+
+<dialog id="cc-dlg" aria-labelledby="cc-title">
+  <div class="cc-pt"><span class="n" id="cc-n"></span><h3 id="cc-title"></h3><button class="cc-x" type="button" id="cc-x" aria-label="סגירה">×</button></div>
+  <video id="cc-v" controls playsinline preload="metadata"></video>
+  <div id="cc-err" hidden>הסרטון לא נמצא. ודאו שקובץ הווידאו הועלה לתיקייה videos/quality באתר.</div>
+  <div class="cc-pb"><button type="button" id="cc-prev">הפרק הקודם</button><button type="button" id="cc-next">הפרק הבא</button></div>
+</dialog>
+
+<script>
+(function(){
+  /* תיקיית הסרטונים והתמונות, יחסית לעמוד הזה */
+  var VIDEO_DIR = "videos/quality/";
+  var THUMB_DIR = "videos/quality/thumbs/";
+  var GROUPS = [
+    {name:"יסודות", sub:"מהי בקרת איכות, יסודות המדידה ודרישות השרטוט", c:"--g0", ch:[0, 1, 2]},
+    {name:"מכשירי מדידה", sub:"קליבר, מיקרומטר, שעון מדידה, מדידים וטיב שטח", c:"--g1", ch:[3, 4, 5, 6, 7]},
+    {name:"מכונות מדידה", sub:"CMM, מדידה אופטית וסבולות גיאומטריות", c:"--g2", ch:[8, 9, 10, 11]},
+    {name:"בדיקת החומר", sub:"קשיות, בדיקות חומר ובדיקות ללא הרס", c:"--g3", ch:[12, 13]},
+    {name:"שלבי הביקורת", sub:"ביקורת קבלה, ביקורת בתהליך, FAI וביקורת סופית", c:"--g5", ch:[14, 15, 16, 17]},
+    {name:"ניהול האיכות", sub:"MSA, SPC, כיול, אי התאמות, חקר שורש, מערכות איכות ועלות", c:"--g6", ch:[18, 19, 20, 21, 22, 23, 24]}
+  ];
+  var CH = [["מהי בקרת איכות", "בקרה מול הבטחת איכות, מחיר אי האיכות, מי אחראי, תחנות הבקרה ומפת הקורס.", "ch00.mp4", 418], ["יסודות המדידה", "רזולוציה, דיוק והדירות, כלל העשר לאחת, עקרון Abbe, טמפרטורה וכוח מדידה.", "ch01.mp4", 426], ["דרישות האיכות מהשרטוט", "גבולות המידה, מידה בלי סבולת, משטחי ייחוס, מאפיינים קריטיים ותוכנית הביקורת.", "ch02.mp4", 384], ["קליבר ומד גובה", "מבנה הקליבר, קריאת ורנייה, מדידה נכונה, שגיאות נפוצות ומד גובה.", "ch03.mp4", 377], ["מיקרומטרים ומדי קדח", "העיקרון והמבנה של המיקרומטר, הקריאה, מדידה נכונה ומדידת קדחים.", "ch04.mp4", 369], ["שעוני מדידה, שולחן גרניט ובלוקי מדידה", "שולחן גרניט, שעון מדידה ואינדיקטור, מדידה השוואתית, בלוקי מדידה וסרגל סינוס.", "ch05.mp4", 386], ["מדידי go / no go ומדידת הברגות", "פקק, טבעת ופיני מדידה, עקרון טיילור, שחיקה וכיול, ומדידת הברגות.", "ch06.mp4", 436], ["טיב שטח", "Ra ו-Rz, טיב שטח בשרטוט, פרופילומטר, מדידה נכונה ולוחות השוואה.", "ch07.mp4", 476], ["CMM: מבנה ועקרונות", "מבנה המכונה וסוגיה, ראש המדידה, פיצוי רדיוס הכדור, ודיוק וסביבה.", "ch08.mp4", 410], ["CMM בפועל", "הכנה ואחיזה, בחירת מחט, יישור, מדידה ודוח, תוכנית מדידה וטעויות נפוצות.", "ch09.mp4", 369], ["מדידה אופטית וללא מגע", "פרופיל קומפרטור, מכונת מדידה אופטית, סריקה תלת ממדית, מגבלות ובחירה.", "ch10.mp4", 370], ["סבולות גיאומטריות בפועל", "שטיחות, עיגוליות, ניצבות, זריקה, מירכוזיות, מיקום ופרופיל: איך מודדים כל אחת.", "ch11.mp4", 449], ["קשיות ובדיקות חומר", "רוקוול, ברינל וויקרס, המרה בין שיטות, בדיקה נכונה ובדיקות חומר אחרות.", "ch12.mp4", 380], ["NDT", "בדיקה חזותית, נוזל חודר, חלקיקים מגנטיים, זרמי מערבולת, אולטרסאונד ורנטגן.", "ch13.mp4", 384], ["ביקורת קבלה", "מסמכים, בדיקת הפריט, הסגר ושחרור, מה עושים כשמשהו לא מתאים, וכמה לבדוק.", "ch14.mp4", 374], ["ביקורת בתהליך", "החלק הראשון, הבדיקה של המפעיל, ביקורת סיור ומדידה בתוך המכונה.", "ch15.mp4", 377], ["FAI", "ביקורת חלק ראשון: שרטוט ממוספר, שלושת הטפסים, ומתי חוזרים על FAI.", "ch16.mp4", 384], ["ביקורת סופית ודגימה", "הכול או מדגם, תוכנית דגימה, מה AQL אומר, החמרה והקלה, ותוכניות אפס פגומים (C=0).", "ch17.mp4", 407], ["MSA ואי ודאות", "מערכת המדידה, הטיה ופיזור, מבחן R&R, אי ודאות, ואי ודאות מול סבולת.", "ch18.mp4", 374], ["SPC", "שני סוגי שונות, תרשים בקרה, גבולות בקרה מול סבולת, וכושר התהליך.", "ch19.mp4", 376], ["ניהול כיול", "כיול ועקיבות, זהות לכל כלי, מרווחי כיול, וכלי שנמצא בסטייה.", "ch20.mp4", 373], ["אי התאמות", "עוצרים, מסמנים, מפרידים: דוח אי התאמה, ועדת חריגים וההחלטות האפשריות.", "ch21.mp4", 374], ["חקר שורש", "תיקון מול פעולה מתקנת, בלימה, חמש פעמים למה, עצם הדג ו-8D.", "ch22.mp4", 360], ["מערכות איכות ותיעוד", "ISO 9001 ו-AS 9100, מסמכים ורשומות, בקרת מסמכים, עקיבות, תעודת התאמה ומבדקים.", "ch23.mp4", 364], ["מה מייקר את הבדיקה, וסיכום", "מה קובע את עלות הבדיקה, מה אפשר לעשות כבר בשרטוט, וסיכום הקורס.", "ch24.mp4", 363]];
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function bidi(s){return esc(s).replace(/([A-Za-z0-9][A-Za-z0-9+\-./ ]*[A-Za-z0-9%]|[A-Za-z0-9])/g,'<bdi>$1</bdi>');}
+  function mmss(s){s=Math.round(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+  function grp(n){for(var i=0;i<GROUPS.length;i++){if(GROUPS[i].ch.indexOf(n)>=0)return GROUPS[i];}return GROUPS[0];}
+  var KEY="mh-qc-course-seen", LAST="mh-qc-course-last";
+  var seen={}; try{seen=JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){seen={};}
+  function progress(){
+    var k=0; for(var i=0;i<CH.length;i++) if(seen[i]) k++;
+    document.getElementById("cc-prog").innerHTML = k ? 'צפית ב-<b>'+k+'</b> מתוך '+CH.length+' פרקים' : '';
+    var r=document.getElementById("cc-resume"), last=-1;
+    try{ last=parseInt(localStorage.getItem(LAST),10); }catch(e){}
+    var nxt=-1; for(var j=0;j<CH.length;j++){ if(!seen[j]){nxt=j;break;} }
+    if(k && nxt>0){ r.hidden=false; r.setAttribute("data-cc",nxt); r.textContent="להמשיך מפרק "+nxt+": "+CH[nxt][0]; }
+    else r.hidden=true;
+  }
+  function paint(){var els=document.querySelectorAll("#insp-qccourse [data-ccn]");for(var i=0;i<els.length;i++){els[i].classList.toggle("seen",!!seen[els[i].getAttribute("data-ccn")]);}progress();}
+  function mark(n){seen[n]=1;try{localStorage.setItem(KEY,JSON.stringify(seen));}catch(e){}paint();}
+
+  var nav="", list="";
+  GROUPS.forEach(function(g,gi){
+    var tot=0; g.ch.forEach(function(n){tot+=CH[n][3];});
+    nav+='<button type="button" style="--c:var('+g.c+')" data-ccg="'+gi+'">'+esc(g.name)+'</button>';
+    list+='<section class="cc-group" id="cc-g'+gi+'" style="--c:var('+g.c+')"><div class="cc-gh"><h3>'+esc(g.name)+'</h3><span>'+esc(g.sub)+' · '+(g.ch.length===1?'פרק אחד':g.ch.length+' פרקים')+' · '+Math.round(tot/60)+' דקות</span></div><div class="cc-grid">';
+    g.ch.forEach(function(n){
+      var nn=(n<10?"0":"")+n;
+      list+='<button class="cc-card" type="button" data-cc="'+n+'" data-ccn="'+n+'" aria-label="לצפייה בפרק '+n+': '+esc(CH[n][0])+'">'+
+        '<div class="cc-th"><img src="'+THUMB_DIR+'ch'+nn+'.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="num">פרק '+n+'</span><span class="dur">'+mmss(CH[n][3])+'</span><span class="pl"><span class="cc-tri"></span></span></div>'+
+        '<div class="cc-body"><h4>'+bidi(CH[n][0])+'</h4><p>'+bidi(CH[n][1])+'</p></div></button>';
+    });
+    list+='</div></section>';
+  });
+  document.getElementById("cc-nav").innerHTML=nav;
+  document.getElementById("cc-list").innerHTML=list;
+  paint();
+
+  var dlg=document.getElementById("cc-dlg"), v=document.getElementById("cc-v"), err=document.getElementById("cc-err"), cur=0;
+  function open(n){
+    cur=n; dlg.style.setProperty("--c","var("+grp(n).c+")");
+    document.getElementById("cc-n").textContent=n;
+    document.getElementById("cc-title").innerHTML=bidi(CH[n][0]);
+    err.hidden=true; v.hidden=false;
+    var nn=(n<10?"0":"")+n; v.poster=THUMB_DIR+"ch"+nn+".jpg";
+    v.src=VIDEO_DIR+encodeURIComponent(CH[n][2]);
+    document.getElementById("cc-prev").disabled=(n===0);
+    document.getElementById("cc-next").disabled=(n===CH.length-1);
+    try{localStorage.setItem(LAST,String(n));}catch(e){}
+    if(!dlg.open){ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); }
+    var p=v.play(); if(p&&p.catch) p.catch(function(){});
+  }
+  v.addEventListener("error",function(){if(v.getAttribute("src")){v.hidden=true;err.hidden=false;}});
+  v.addEventListener("timeupdate",function(){if(v.duration&&v.currentTime/v.duration>.9&&!seen[cur])mark(cur);});
+  v.addEventListener("ended",function(){mark(cur); if(cur<CH.length-1) open(cur+1);});
+  document.getElementById("insp-qccourse").addEventListener("click",function(e){
+    var g=e.target.closest("[data-ccg]"); if(g){var t=document.getElementById("cc-g"+g.getAttribute("data-ccg")); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); return;}
+    var b=e.target.closest("[data-cc]"); if(b) open(+b.getAttribute("data-cc"));
+  });
+  document.getElementById("cc-x").onclick=function(){dlg.close();};
+  document.getElementById("cc-prev").onclick=function(){if(cur>0)open(cur-1);};
+  document.getElementById("cc-next").onclick=function(){if(cur<CH.length-1)open(cur+1);};
+  dlg.addEventListener("close",function(){v.pause();v.removeAttribute("src");v.removeAttribute("poster");v.load();});
+  dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close();});
+})();
+</script>
+</div>
 <!-- ===== GAUGES ===== -->
 <div id="insp-gauges" class="insp-sec active">
 <div class="card"><div class="ctitle">📏 כלי מדידה ידניים — Handheld Measuring Instruments</div>

@@ -1,8 +1,26 @@
 /* "What's new" popup for the home page (he + en).
    To add an update: put a new entry at the top of WN (or add items to today's entry).
-   d: date (YYYY-MM-DD) · g: groups · each group: he/en title, optional u (link), items [{he, en, u}] */
+   d: date (YYYY-MM-DD) · g: groups · each group: he/en title, optional u (link), items [{he, en, u}]
+   uhe (group or item): a link shown on the Hebrew page only, for content that has no English page yet */
 (function () {
   var WN = [
+ {
+  "d": "2026-12-12",
+  "g": [
+   {
+    "he": "קורס וידאו חדש: בקרת איכות",
+    "en": "New video course: Quality Control",
+    "uhe": "quality-course.html",
+    "items": [
+     {
+      "he": "25 פרקים, כשעתיים וארבעים דקות: מיסודות המדידה ועד אי התאמות, חקר שורש ומה מייקר את הבדיקה",
+      "en": "25 chapters, about 2 hours 40 minutes, from measurement fundamentals to nonconformances and root cause analysis. In Hebrew for now; the English version will follow",
+      "uhe": "quality-course.html"
+     }
+    ]
+   }
+  ]
+ },
  {
   "d": "2026-12-10",
   "g": [
@@ -304,8 +322,9 @@
     html += '<section class="wn-day"><span class="wn-date">' + fmt(day.d) + "</span>";
     day.g.forEach(function (g) {
       var t = esc(en ? g.en : g.he);
-      html += '<div class="wn-g"><h3>' + (g.u ? '<a href="' + base + g.u + '">' + t + "</a>" : t) + "</h3><ul>";
-      (g.items || []).forEach(function (it) { var x = esc(en ? it.en : it.he); html += "<li>" + (it.u ? '<a href="' + base + it.u + '">' + x + "</a>" : x) + "</li>"; });
+      var gu = g.u || (en ? "" : g.uhe);
+      html += '<div class="wn-g"><h3>' + (gu ? '<a href="' + base + gu + '">' + t + "</a>" : t) + "</h3><ul>";
+      (g.items || []).forEach(function (it) { var x = esc(en ? it.en : it.he), iu = it.u || (en ? "" : it.uhe); html += "<li>" + (iu ? '<a href="' + base + iu + '">' + x + "</a>" : x) + "</li>"; });
       html += "</ul></div>";
     });
     html += "</section>";

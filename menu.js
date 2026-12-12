@@ -26,7 +26,8 @@
         ['drawing-course', '\ud83c\udfac', '\u05e7\u05e8\u05d9\u05d0\u05ea \u05e9\u05e8\u05d8\u05d5\u05d8', 'Drawing Reading', '/drawing-course.html', '/en/drawing-course.html'],
         ['welding-course', '\ud83c\udfac', '\u05e8\u05d9\u05ea\u05d5\u05da', 'Welding', '/welding-course.html', '/en/welding-course.html'],
         ['heat-course', '\ud83c\udfac', '\u05d8\u05d9\u05e4\u05d5\u05dc\u05d9\u05dd \u05ea\u05e8\u05de\u05d9\u05d9\u05dd', 'Heat Treatment', '/heat-course.html', '/en/heat-course.html'],
-        ['gears-course', '\ud83c\udfac', '\u05d2\u05dc\u05d2\u05dc\u05d9\u0020\u05e9\u05d9\u05e0\u05d9\u05d9\u05dd', 'Gears', '/gears-course.html', '/en/gears-course.html']] },
+        ['gears-course', '\ud83c\udfac', '\u05d2\u05dc\u05d2\u05dc\u05d9\u0020\u05e9\u05d9\u05e0\u05d9\u05d9\u05dd', 'Gears', '/gears-course.html', '/en/gears-course.html'],
+        ['quality-course', '\ud83c\udfac', '\u05d1\u05e7\u05e8\u05ea \u05d0\u05d9\u05db\u05d5\u05ea', 'Quality Control', '/quality-course.html']] },
       { he: '\u05de\u05db\u05d5\u05e0\u05d5\u05ea \u05d0\u05d9\u05e0\u05d8\u05e8\u05d0\u05e7\u05d8\u05d9\u05d1\u05d9\u05d5\u05ea', en: 'Interactive Machines', v: 1, i: [
         ['machines', '\ud83e\uddf0', '\u05d3\u05d2\u05de\u05d9 \u05de\u05db\u05d5\u05e0\u05d5\u05ea', 'All machines', '/machines.html', '/en/machines.html']] },
       { he: '\u05d9\u05d9\u05e6\u05d5\u05e8 \u05d5\u05e2\u05d9\u05d1\u05d5\u05d3', en: 'Manufacturing', i: [
