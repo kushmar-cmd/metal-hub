@@ -8,8 +8,8 @@
   "d": "2026-12-12",
   "g": [
    {
-    "he": "5 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "5 new interactive machine models",
+    "he": "6 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "6 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -36,6 +36,11 @@
       "he": "מכונת הקשיה באינדוקציה (סריקה)",
       "en": "Induction hardening machine (scanner)",
       "u": "machine-induction-hardening.html"
+     },
+     {
+      "he": "מכונת Gear Shaping לשיניים פנימיות",
+      "en": "Gear shaper for internal teeth",
+      "u": "machine-gear-shaper.html"
      }
     ],
     "k": "models"
