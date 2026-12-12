@@ -8,8 +8,8 @@
   "d": "2026-12-12",
   "g": [
    {
-    "he": "6 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "6 new interactive machine models",
+    "he": "7 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "7 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -41,6 +41,11 @@
       "he": "מכונת Gear Shaping לשיניים פנימיות",
       "en": "Gear shaper for internal teeth",
       "u": "machine-gear-shaper.html"
+     },
+     {
+      "he": "מכבש משיכה עמוקה (Deep Drawing): פונץ', תבנית ומהדק, עם הדגמת קמטים וקריעה",
+      "en": "Deep drawing press: punch, die and blank holder, with a wrinkling and tearing demo",
+      "u": "machine-deep-drawing-press.html"
      }
     ],
     "k": "models"
