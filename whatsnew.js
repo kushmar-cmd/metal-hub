@@ -8,14 +8,19 @@
   "d": "2026-12-13",
   "g": [
    {
-    "he": "דגם מכונה אינטראקטיבי חדש",
-    "en": "New interactive machine model",
+    "he": "2 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "2 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
       "he": "מכונת גלגול הברגות (Thread Rolling): שתי גלגלות שיוצרות הברגה בלי שבב",
       "en": "Thread rolling machine: two dies forming a thread with no chips",
       "u": "machine-thread-rolling.html"
+     },
+     {
+      "he": "מכונת ריתוך FSW (Friction Stir Welding): כלי מסתובב שמרתך פחי אלומיניום בלי התכה",
+      "en": "Friction stir welding machine (FSW): a turning tool that welds aluminium plates without melting",
+      "u": "machine-friction-stir-welding.html"
      }
     ],
     "k": "models"
