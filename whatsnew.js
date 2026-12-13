@@ -20,8 +20,8 @@
     ]
    },
    {
-    "he": "7 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "7 new interactive machine models",
+    "he": "8 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "8 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -58,6 +58,11 @@
       "he": "קו יציקת חול אוטומטי (Vertical Flaskless Moulding)",
       "en": "Automatic sand casting line (vertical flaskless moulding)",
       "u": "machine-sand-casting-line.html"
+     },
+     {
+      "he": "מחרטה אנכית VTL (מחרטת קרוסלה)",
+      "en": "Vertical turning lathe (VTL)",
+      "u": "machine-vtl.html"
      }
     ],
     "k": "models"
