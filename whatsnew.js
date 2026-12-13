@@ -20,8 +20,8 @@
     ]
    },
    {
-    "he": "11 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "11 new interactive machine models",
+    "he": "12 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "12 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -78,6 +78,11 @@
       "he": "מכונת מסמרות רדיאלית (Radial Riveting)",
       "en": "Radial riveting machine",
       "u": "machine-radial-riveting.html"
+     },
+     {
+      "he": "מכונת ריתוך בקרן אלקטרונים (EBW)",
+      "en": "Electron beam welding machine (EBW)",
+      "u": "machine-electron-beam-welding.html"
      }
     ],
     "k": "models"
