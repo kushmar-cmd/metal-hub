@@ -20,8 +20,8 @@
     ]
    },
    {
-    "he": "13 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "13 new interactive machine models",
+    "he": "14 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "14 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -88,6 +88,11 @@
       "he": "תנור ואקום להלחמה קשה (Vacuum Brazing)",
       "en": "Vacuum brazing furnace",
       "u": "machine-vacuum-brazing-furnace.html"
+     },
+     {
+      "he": "מכונה היברידית: בנייה בלייזר ואבקה (DED) וכרסום 5 צירים",
+      "en": "Hybrid machine: laser powder deposition (DED) and 5-axis milling",
+      "u": "machine-ded-hybrid.html"
      }
     ],
     "k": "models"
