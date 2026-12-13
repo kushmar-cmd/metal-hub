@@ -8,13 +8,18 @@
   "d": "2026-12-14",
   "g": [
    {
-    "he": "דגם מכונה אינטראקטיבי חדש",
-    "en": "New interactive machine model",
+    "he": "2 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "2 new interactive machine models",
     "items": [
      {
       "he": "מכונת ייצור תוספתי בקשת וחוט (WAAM)",
       "en": "Wire arc additive manufacturing machine (WAAM)",
       "u": "machine-wire-arc-additive.html"
+     },
+     {
+      "he": "מדפסת FDM תעשייתית",
+      "en": "Industrial FDM printer",
+      "u": "machine-fdm-printer.html"
      }
     ],
     "u": "machines.html"
