@@ -20,8 +20,8 @@
     ]
    },
    {
-    "he": "15 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "15 new interactive machine models",
+    "he": "16 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "16 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -98,6 +98,11 @@
       "he": "מדפסת מתכת בקרן אלקטרונים (EB-PBF)",
       "en": "Electron beam metal printer (EB-PBF)",
       "u": "machine-ebm-powder-bed.html"
+     },
+     {
+      "he": "מדפסת מתכת בהתזת חומר מקשר (Binder Jetting)",
+      "en": "Metal binder jetting printer",
+      "u": "machine-metal-binder-jetting.html"
      }
     ],
     "k": "models"
