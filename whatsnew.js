@@ -20,8 +20,8 @@
     ]
    },
    {
-    "he": "4 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "4 new interactive machine models",
+    "he": "5 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "5 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -43,6 +43,11 @@
       "he": "מכבש אקסטרוזיה: בילט אלומיניום חם שנדחף דרך תבנית ויוצא כפרופיל",
       "en": "Extrusion press: a hot aluminium billet pushed through a die into a section",
       "u": "machine-extrusion-press.html"
+     },
+     {
+      "he": "מכונת יציקה רציפה (Continuous Casting): פלדה נוזלית שהופכת לגדיל ונחתכת לבילטים",
+      "en": "Continuous casting machine: liquid steel becoming a strand and cut into billets",
+      "u": "machine-continuous-casting.html"
      }
     ],
     "k": "models"
