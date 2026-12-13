@@ -2473,6 +2473,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · LOAD","חלק חדש עולה על הש
   let wk, wv = 0;
   // the machine runs by itself, phase after phase: load → pump → weld → vent → load …
   let sm = { ph: "idle", t: 0, go: 0 };
+  let resume = false;
   let runSM = false, cosReq = false, softReq = null, softNow = false, lastC = 0;
   let status = { op: "", F: "", msg: "" };
   let cut = null;
@@ -2723,6 +2724,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · LOAD","חלק חדש עולה על הש
     runSM = true; cosReq = true;
     gc("cwait");
     while (cosReq) { if (sm.ph === "weld" && sm.go === 1) gc("cos", { a: wk.cos.toFixed(0) }); yield; }
+    resume = true;
   }
 
   // what each stage leaves behind, for jumping straight to a later stage
@@ -2734,7 +2736,9 @@ const DATA = {"PROGTEXT":{"N10":["N10 · LOAD","חלק חדש עולה על הש
   ];
   // the rounds follow one another with no reset: every round is one part; only a jump to a later stage starts afresh
   function* cycle(start = 0) {
-    if (start > 0) { q.I = D.ref.I; q.v = D.ref.v; q.f = D.ref.f; for (let i = 0; i < start; i++) STAGES[i].done(); }
+    // resuming after a one-off action in the middle of a round: carry on from the phase the machine is in, and reset nothing
+    if (resume) { resume = false; start = { pump: 1, weld: 2, vent: 3 }[sm.ph] || 0; }
+    else if (start > 0) { q.I = D.ref.I; q.v = D.ref.v; q.f = D.ref.f; for (let i = 0; i < start; i++) STAGES[i].done(); }
     else if (sm.ph === "pump") start = 1; else if (sm.ph === "weld") start = 2; else if (sm.ph === "vent") start = 3;
     wv++;
     for (;;) {
@@ -2773,6 +2777,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · LOAD","חלק חדש עולה על הש
       yield* wait(1.5);
     }
     softReq = null;
+    resume = true;
     rt = null;
   }
 

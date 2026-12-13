@@ -20,8 +20,8 @@
     ]
    },
    {
-    "he": "12 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "12 new interactive machine models",
+    "he": "13 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "13 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -83,6 +83,11 @@
       "he": "מכונת ריתוך בקרן אלקטרונים (EBW)",
       "en": "Electron beam welding machine (EBW)",
       "u": "machine-electron-beam-welding.html"
+     },
+     {
+      "he": "תנור ואקום להלחמה קשה (Vacuum Brazing)",
+      "en": "Vacuum brazing furnace",
+      "u": "machine-vacuum-brazing-furnace.html"
      }
     ],
     "k": "models"
