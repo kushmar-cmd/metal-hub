@@ -20,8 +20,8 @@
     ]
    },
    {
-    "he": "14 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "14 new interactive machine models",
+    "he": "15 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "15 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -93,6 +93,11 @@
       "he": "מכונה היברידית: בנייה בלייזר ואבקה (DED) וכרסום 5 צירים",
       "en": "Hybrid machine: laser powder deposition (DED) and 5-axis milling",
       "u": "machine-ded-hybrid.html"
+     },
+     {
+      "he": "מדפסת מתכת בקרן אלקטרונים (EB-PBF)",
+      "en": "Electron beam metal printer (EB-PBF)",
+      "u": "machine-ebm-powder-bed.html"
      }
     ],
     "k": "models"
