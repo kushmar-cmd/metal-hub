@@ -20,8 +20,8 @@
     ]
    },
    {
-    "he": "6 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "6 new interactive machine models",
+    "he": "7 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "7 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -53,6 +53,11 @@
       "he": "תא בניית קליפה ליציקה בשעווה נעלמת (Investment Casting)",
       "en": "Investment casting shell-building cell",
       "u": "machine-investment-casting.html"
+     },
+     {
+      "he": "קו יציקת חול אוטומטי (Vertical Flaskless Moulding)",
+      "en": "Automatic sand casting line (vertical flaskless moulding)",
+      "u": "machine-sand-casting-line.html"
      }
     ],
     "k": "models"
