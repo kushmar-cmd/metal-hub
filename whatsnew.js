@@ -20,8 +20,8 @@
     ]
    },
    {
-    "he": "2 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "2 new interactive machine models",
+    "he": "3 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "3 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -33,6 +33,11 @@
       "he": "מכונת ריתוך FSW (Friction Stir Welding): כלי מסתובב שמרתך פחי אלומיניום בלי התכה",
       "en": "Friction stir welding machine (FSW): a turning tool that welds aluminium plates without melting",
       "u": "machine-friction-stir-welding.html"
+     },
+     {
+      "he": "מכונת קידוח עמוק (Gun Drilling): מקדח תותח עם נוזל קירור בלחץ גבוה דרך המקדח",
+      "en": "Gun drilling machine: a gun drill with high-pressure coolant through the tool",
+      "u": "machine-gun-drilling.html"
      }
     ],
     "k": "models"
