@@ -20,8 +20,8 @@
     ]
    },
    {
-    "he": "8 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "8 new interactive machine models",
+    "he": "9 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "9 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -63,6 +63,11 @@
       "he": "מחרטה אנכית VTL (מחרטת קרוסלה)",
       "en": "Vertical turning lathe (VTL)",
       "u": "machine-vtl.html"
+     },
+     {
+      "he": "כרסומת גשר (Gantry)",
+      "en": "Gantry milling machine",
+      "u": "machine-gantry-mill.html"
      }
     ],
     "k": "models"
