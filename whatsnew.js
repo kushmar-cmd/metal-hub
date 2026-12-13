@@ -5,6 +5,23 @@
 (function () {
   var WN = [
  {
+  "d": "2026-12-14",
+  "g": [
+   {
+    "he": "דגם מכונה אינטראקטיבי חדש",
+    "en": "New interactive machine model",
+    "items": [
+     {
+      "he": "מכונת ייצור תוספתי בקשת וחוט (WAAM)",
+      "en": "Wire arc additive manufacturing machine (WAAM)",
+      "u": "machine-wire-arc-additive.html"
+     }
+    ],
+    "u": "machines.html"
+   }
+  ]
+ },
+ {
   "d": "2026-12-13",
   "g": [
    {
