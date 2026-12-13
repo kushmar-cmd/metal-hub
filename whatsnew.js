@@ -91,6 +91,18 @@
      }
     ],
     "k": "models"
+   },
+   {
+    "he": "דף המכונות האינטראקטיביות",
+    "en": "Interactive machines page",
+    "items": [
+     {
+      "he": "המכונות מחולקות לקטגוריות עם אייקונים, וכל קטגוריה נפתחת בדף משלה",
+      "en": "Machines are grouped into categories with icons, each opening on its own page",
+      "u": "machines.html"
+     }
+    ],
+    "u": "machines.html"
    }
   ]
  },
