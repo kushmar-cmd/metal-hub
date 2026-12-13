@@ -20,8 +20,8 @@
     ]
    },
    {
-    "he": "3 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "3 new interactive machine models",
+    "he": "4 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "4 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -38,6 +38,11 @@
       "he": "מכונת קידוח עמוק (Gun Drilling): מקדח תותח עם נוזל קירור בלחץ גבוה דרך המקדח",
       "en": "Gun drilling machine: a gun drill with high-pressure coolant through the tool",
       "u": "machine-gun-drilling.html"
+     },
+     {
+      "he": "מכבש אקסטרוזיה: בילט אלומיניום חם שנדחף דרך תבנית ויוצא כפרופיל",
+      "en": "Extrusion press: a hot aluminium billet pushed through a die into a section",
+      "u": "machine-extrusion-press.html"
      }
     ],
     "k": "models"
