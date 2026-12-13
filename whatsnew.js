@@ -20,8 +20,8 @@
     ]
    },
    {
-    "he": "5 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "5 new interactive machine models",
+    "he": "6 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "6 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -48,6 +48,11 @@
       "he": "מכונת יציקה רציפה (Continuous Casting): פלדה נוזלית שהופכת לגדיל ונחתכת לבילטים",
       "en": "Continuous casting machine: liquid steel becoming a strand and cut into billets",
       "u": "machine-continuous-casting.html"
+     },
+     {
+      "he": "תא בניית קליפה ליציקה בשעווה נעלמת (Investment Casting)",
+      "en": "Investment casting shell-building cell",
+      "u": "machine-investment-casting.html"
      }
     ],
     "k": "models"
