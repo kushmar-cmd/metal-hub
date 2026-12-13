@@ -3066,7 +3066,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · INDEX","המסוע מביא את הצי
     stepChips(dt);
     const camMoving = stepCam(dt, calm);
     draw();
-    const jogMoving = jog && JKEYS.some((key) => q[key] !== jogT[key]);
+    const jogMoving = jog && (runSM || JKEYS.some((key) => q[key] !== jogT[key]));
     const busy = Boolean(oneShot) || (running && !jog && !apart) || jogMoving || exBusy() || chips.length > 0 || camMoving;
     frame = visible && busy ? requestAnimationFrame(tick) : 0;
     if (!frame) SND.quiet();
