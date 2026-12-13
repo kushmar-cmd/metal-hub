@@ -20,8 +20,8 @@
     ]
    },
    {
-    "he": "10 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "10 new interactive machine models",
+    "he": "11 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "11 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -73,6 +73,11 @@
       "he": "מחרטה אוטומטית רב-צירית (Multi-Spindle)",
       "en": "Multi-spindle automatic lathe",
       "u": "machine-multispindle-lathe.html"
+     },
+     {
+      "he": "מכונת מסמרות רדיאלית (Radial Riveting)",
+      "en": "Radial riveting machine",
+      "u": "machine-radial-riveting.html"
      }
     ],
     "k": "models"
