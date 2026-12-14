@@ -11,13 +11,21 @@
     "he": "דפי אודות ותנאי שימוש",
     "en": "About and terms of use pages",
     "items": [
-     { "he": "דף אודות: מה יש באתר ומי עומד מאחוריו", "en": "About page: what the site covers and who is behind it", "u": "about.html" },
-     { "he": "תנאי שימוש, כולל שימוש על ידי מנועי חיפוש וסוכני AI", "en": "Terms of use, including use by search engines and AI agents", "u": "terms.html" }
+     {
+      "he": "דף אודות: מה יש באתר ומי עומד מאחוריו",
+      "en": "About page: what the site covers and who is behind it",
+      "u": "about.html"
+     },
+     {
+      "he": "תנאי שימוש, כולל שימוש על ידי מנועי חיפוש וסוכני AI",
+      "en": "Terms of use, including use by search engines and AI agents",
+      "u": "terms.html"
+     }
     ]
    },
    {
-    "he": "2 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "2 new interactive machine models",
+    "he": "3 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "3 new interactive machine models",
     "items": [
      {
       "he": "מכונת ייצור תוספתי בקשת וחוט (WAAM)",
@@ -28,9 +36,15 @@
       "he": "מדפסת FDM תעשייתית",
       "en": "Industrial FDM printer",
       "u": "machine-fdm-printer.html"
+     },
+     {
+      "he": "מכונת גימור ויברציה: קטגוריה חדשה, גימור פני שטח",
+      "en": "Vibratory finishing machine: a new category, surface finishing",
+      "u": "machine-vibratory-finishing.html"
      }
     ],
-    "u": "machines.html"
+    "u": "machines.html",
+    "k": "models"
    }
   ]
  },
