@@ -8,14 +8,19 @@
   "d": "2026-12-15",
   "g": [
    {
-    "he": "דגם מכונה אינטראקטיבי חדש",
-    "en": "New interactive machine model",
+    "he": "2 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "2 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
       "he": "קו ציפוי גלווני (ניקל, כרום, אבץ)",
       "en": "Electroplating line (nickel, chromium, zinc)",
       "u": "machine-electroplating-line.html"
+     },
+     {
+      "he": "תא ציפוי PVD בקשת קתודית: שאיבה, איכול, ציפוי וקירור, TiN ו-AlTiN",
+      "en": "Cathodic arc PVD coating unit: pump-down, etching, coating and cooling, TiN and AlTiN",
+      "u": "machine-pvd-coating.html"
      }
     ],
     "k": "models"
