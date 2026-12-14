@@ -334,3 +334,5 @@ html.light-mode .hero p{color:var(--muted)}
 /* home page: on phones hide the flag of the CURRENT language (it only links to itself) to make room for the topics button */
 @media(max-width:700px){#topbar a[aria-label="English"]{display:none!important}}
 .qg{direction:ltr}
+/* home tiles: an illustration drawn over the (hidden) emoji, so the tile keeps its exact size */
+.qi{position:relative}.qi .qe{visibility:hidden}.qi .qs{position:absolute;left:50%;bottom:-3px;width:50px;height:50px;transform:translateX(-50%);direction:ltr;pointer-events:none}
