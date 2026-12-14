@@ -28,7 +28,7 @@ RewriteRule ^(en/)?(index\.html)?$ $1index.md [L]
 
 <IfModule mod_headers.c>
   <FilesMatch "^index\.(html|md)$">
-    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"he\", </en/index.md>; rel=\"alternate\"; type=\"text/markdown\"; hreflang=\"en\", </.well-known/mcp/server-card.json>; rel=\"mcp-server-card\"; type=\"application/json\""
+    Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"; hreflang="he", </en/index.md>; rel="alternate"; type="text/markdown"; hreflang="en", </.well-known/mcp/server-card.json>; rel="mcp-server-card"; type="application/json"'
     Header append Vary Accept
   </FilesMatch>
   <FilesMatch "^server-card\.json$">
