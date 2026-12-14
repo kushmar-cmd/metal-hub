@@ -3,8 +3,14 @@
  *  Does nothing in browsers without WebMCP. */
 (function () {
   'use strict';
-  var mc = navigator.modelContext;
-  if (!mc || window.__mhWebMCP) { return; }
+  // Agents may inject navigator.modelContext after this script runs: retry for a few seconds.
+  var tries = 0;
+  (function waitForModelContext() {
+    if (navigator.modelContext) { init(navigator.modelContext); return; }
+    if (++tries <= 20) { setTimeout(waitForModelContext, 250); }
+  })();
+  function init(mc) {
+  if (window.__mhWebMCP) { return; }
   window.__mhWebMCP = true;
   var EN = location.pathname.indexOf('/en/') === 0;
   var PRE = EN ? '/en/' : '/';
@@ -76,4 +82,5 @@
     if (typeof mc.registerTool === 'function') { tools.forEach(function (t) { mc.registerTool(t); }); }
     else if (typeof mc.provideContext === 'function') { mc.provideContext({ tools: tools }); }
   } catch (err) { /* ignore: agent support is optional */ }
+  }
 })();
