@@ -24,8 +24,8 @@
     ]
    },
    {
-    "he": "5 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "5 new interactive machine models",
+    "he": "6 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "6 new interactive machine models",
     "items": [
      {
       "he": "מכונת ייצור תוספתי בקשת וחוט (WAAM)",
@@ -51,6 +51,11 @@
       "he": "הזרקת אבקת מתכת (MIM): הוצאת מקשר וסינטור",
       "en": "Metal injection moulding (MIM): debinding and sintering",
       "u": "machine-mim.html"
+     },
+     {
+      "he": "קו אנודייז אוטומטי: קטגוריה חדשה, ציפויים",
+      "en": "Automatic anodizing line: a new category, coatings",
+      "u": "machine-anodizing-line.html"
      }
     ],
     "u": "machines.html",
