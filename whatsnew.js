@@ -24,8 +24,8 @@
     ]
    },
    {
-    "he": "3 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "3 new interactive machine models",
+    "he": "4 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "4 new interactive machine models",
     "items": [
      {
       "he": "מכונת ייצור תוספתי בקשת וחוט (WAAM)",
@@ -41,6 +41,11 @@
       "he": "מכונת גימור ויברציה: קטגוריה חדשה, גימור פני שטח",
       "en": "Vibratory finishing machine: a new category, surface finishing",
       "u": "machine-vibratory-finishing.html"
+     },
+     {
+      "he": "תא Shot Peening רובוטי (ירי כדורים), בקטגוריית גימור פני שטח",
+      "en": "Robotic shot peening cell, in the surface finishing category",
+      "u": "machine-shot-peening.html"
      }
     ],
     "u": "machines.html",
