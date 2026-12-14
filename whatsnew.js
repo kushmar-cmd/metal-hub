@@ -8,6 +8,14 @@
   "d": "2026-12-14",
   "g": [
    {
+    "he": "דפי אודות ותנאי שימוש",
+    "en": "About and terms of use pages",
+    "items": [
+     { "he": "דף אודות: מה יש באתר ומי עומד מאחוריו", "en": "About page: what the site covers and who is behind it", "u": "about.html" },
+     { "he": "תנאי שימוש, כולל שימוש על ידי מנועי חיפוש וסוכני AI", "en": "Terms of use, including use by search engines and AI agents", "u": "terms.html" }
+    ]
+   },
+   {
     "he": "2 דגמי מכונות אינטראקטיביים חדשים",
     "en": "2 new interactive machine models",
     "items": [

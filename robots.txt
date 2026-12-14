@@ -1,4 +1,13 @@
+# METAL HUB robots.txt
+#
+# Content signals (https://contentsignals.org/):
+#   search   - building a search index and showing links and short excerpts: allowed
+#   ai-input - feeding content to AI models to answer a user's question (grounding, RAG): allowed
+#   ai-train - training or fine-tuning AI models: not allowed
+# Summary for AI agents: https://metal.kushmar.com/llms.txt
+
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://metal.kushmar.com/sitemap.xml

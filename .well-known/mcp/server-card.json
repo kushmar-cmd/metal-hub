@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-11-25",
+  "name": "metal-hub",
+  "title": "METAL HUB",
+  "serverInfo": {
+    "name": "metal-hub",
+    "title": "METAL HUB",
+    "version": "1.0.0"
+  },
+  "description": "Read-only search over METAL HUB, a Hebrew/English mechanical engineering knowledge portal: engineering materials, glossary, GD&T, tolerances, threads, welding, heat treatment and machining.",
+  "websiteUrl": "https://metal.kushmar.com/",
+  "documentationUrl": "https://metal.kushmar.com/llms.txt",
+  "iconUrl": "https://metal.kushmar.com/favicon-192.png",
+  "endpoint": "https://metal.kushmar.com/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://metal.kushmar.com/mcp"
+  },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://metal.kushmar.com/mcp" }
+  ],
+  "capabilities": {
+    "tools": { "listChanged": false }
+  },
+  "authentication": { "required": false, "schemes": [] },
+  "tools": [
+    { "name": "search_metal_hub", "description": "Search materials, glossary terms and topics; returns summaries and page links." },
+    { "name": "list_pages", "description": "List page URLs from the sitemap, filtered by language and text." }
+  ]
+}
