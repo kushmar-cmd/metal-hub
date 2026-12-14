@@ -66,7 +66,8 @@
       '#mh-menu-panel .mhm-vid .mhm-h{color:var(--blue,#58a6ff)}',
       '#mh-menu-panel .mhm-ext{margin-inline-start:auto;color:var(--muted,#8b949e);font-size:12px}',
       '#mh-menu-panel .mhm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
-      '#mh-menu-panel .mhm-ic{width:22px;flex:0 0 22px;text-align:center;font-size:16px}',
+      '#mh-menu-panel .mhm-ic{width:28px;flex:0 0 28px;text-align:center;font-size:16px}',
+      '#mh-menu-panel .mhm-ic svg{display:block;width:28px;height:28px;direction:ltr;pointer-events:none}',
       '#mh-menu-panel .mhm-top{display:flex;align-items:center;justify-content:space-between;gap:10px}',
       '#mh-menu-panel .mhm-home{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto}',
       '#mh-menu-panel .mhm-home li{flex:0 1 auto}',
@@ -82,7 +83,12 @@
     function el(tag, attrs, text) { var e = doc.createElement(tag), k; if (attrs) { for (k in attrs) { if (Object.prototype.hasOwnProperty.call(attrs, k)) { e.setAttribute(k, attrs[k]); } } } if (text != null) { e.textContent = text; } return e; }
     function link(href, icon, label, key, ext) {
       var a = el('a', { href: href });
-      a.appendChild(el('span', { 'class': 'mhm-ic', 'aria-hidden': 'true' }, icon));
+      var ic = el('span', { 'class': 'mhm-ic', 'aria-hidden': 'true' }), sym = /-(course|video)$/.test(key) ? 'course' : key === 'index' ? 'home' : key;
+      if (!origin && doc.createElementNS) {   /* the same isometric icons as the home page tiles; the emoji stays as the fallback on another origin */
+        var NS = 'http://www.w3.org/2000/svg', sv = doc.createElementNS(NS, 'svg'), us = doc.createElementNS(NS, 'use');
+        sv.setAttribute('focusable', 'false'); us.setAttribute('href', '/img/home-icons.svg?v=e45c3ea0#hi-' + sym); sv.appendChild(us); ic.appendChild(sv);
+      } else { ic.textContent = icon; }
+      a.appendChild(ic);
       a.appendChild(el('span', null, label));
       if (ext) {   /* video courses open full screen in a new tab, like the existing "open in full window" buttons */
         a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener');
