@@ -5,6 +5,24 @@
 (function () {
   var WN = [
  {
+  "d": "2026-12-15",
+  "g": [
+   {
+    "he": "דגם מכונה אינטראקטיבי חדש",
+    "en": "New interactive machine model",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "קו ציפוי גלווני (ניקל, כרום, אבץ)",
+      "en": "Electroplating line (nickel, chromium, zinc)",
+      "u": "machine-electroplating-line.html"
+     }
+    ],
+    "k": "models"
+   }
+  ]
+ },
+ {
   "d": "2026-12-14",
   "g": [
    {
