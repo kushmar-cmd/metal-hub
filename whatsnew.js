@@ -24,8 +24,8 @@
     ]
    },
    {
-    "he": "4 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "4 new interactive machine models",
+    "he": "5 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "5 new interactive machine models",
     "items": [
      {
       "he": "מכונת ייצור תוספתי בקשת וחוט (WAAM)",
@@ -46,6 +46,11 @@
       "he": "תא Shot Peening רובוטי (ירי כדורים), בקטגוריית גימור פני שטח",
       "en": "Robotic shot peening cell, in the surface finishing category",
       "u": "machine-shot-peening.html"
+     },
+     {
+      "he": "הזרקת אבקת מתכת (MIM): הוצאת מקשר וסינטור",
+      "en": "Metal injection moulding (MIM): debinding and sintering",
+      "u": "machine-mim.html"
      }
     ],
     "u": "machines.html",
