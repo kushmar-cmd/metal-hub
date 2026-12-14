@@ -2544,7 +2544,9 @@ const DATA = {"PROGTEXT":{"N10":["N10 · PRETREAT","ניקוי, איכול, שט
   function gc(key, vars = {}) {
     const fill = (s) => s.replace(/\{(\w+)\}/g, (_, name) => (vars[name] !== undefined ? vars[name] : ""));
     const [code, text] = GC[key];
-    gLog.push({ code: fill(code), text: fill(text) });
+    const line = { key, code: fill(code), text: fill(text) };
+    if (gLog.length && gLog[gLog.length - 1].key === key) { if (gLog[gLog.length - 1].code === line.code) return; gLog[gLog.length - 1] = line; gDirty = true; return; }
+    gLog.push(line);
     if (gLog.length > 30) gLog.shift();
     gDirty = true;
   }

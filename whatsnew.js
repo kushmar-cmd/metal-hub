@@ -8,8 +8,8 @@
   "d": "2026-12-15",
   "g": [
    {
-    "he": "2 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "2 new interactive machine models",
+    "he": "3 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "3 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -21,6 +21,11 @@
       "he": "תא ציפוי PVD בקשת קתודית: שאיבה, איכול, ציפוי וקירור, TiN ו-AlTiN",
       "en": "Cathodic arc PVD coating unit: pump-down, etching, coating and cooling, TiN and AlTiN",
       "u": "machine-pvd-coating.html"
+     },
+     {
+      "he": "קו צביעה באבקה עם תנור קלייה: תלייה, ריסוס, קלייה ופריקה, החלפת צבע והארקה",
+      "en": "Powder coating line with curing oven: hanging, spraying, curing and unloading, colour change and grounding",
+      "u": "machine-powder-coating.html"
      }
     ],
     "k": "models"
