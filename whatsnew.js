@@ -8,8 +8,8 @@
   "d": "2026-12-15",
   "g": [
    {
-    "he": "16 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "16 new interactive machine models",
+    "he": "17 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "17 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -91,6 +91,11 @@
       "he": "תנור ניטרידציה בפלזמה: זוהר סביב החלקים, עומק ושכבה לבנה בזמן אמת",
       "en": "Plasma nitriding bell furnace: glow round the parts, depth and white layer worked out live",
       "u": "machine-plasma-nitriding-furnace.html"
+     },
+     {
+      "he": "קו אמבטי מלח: הקשיה לבייניט של טבעות מיסבים, והזמן לפי טמפרטורת האמבט",
+      "en": "Salt bath line: bainite hardening of bearing rings, with the time set by the bath temperature",
+      "u": "machine-salt-bath-line.html"
      }
     ],
     "k": "models"
