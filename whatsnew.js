@@ -5,6 +5,24 @@
 (function () {
   var WN = [
  {
+  "d": "2026-12-16",
+  "g": [
+   {
+    "he": "דגם מכונה אינטראקטיבי חדש",
+    "en": "New interactive machine model",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "קטגוריה חדשה, בדיקות חומר ובדיקות לא הורסות: מכונת מתיחה עם עקומת מאמץ-עיבור בזמן אמת",
+      "en": "New category, materials testing and NDT: a tensile testing machine with a live stress-strain curve",
+      "u": "machine-tensile-testing-machine.html"
+     }
+    ],
+    "k": "models"
+   }
+  ]
+ },
+ {
   "d": "2026-12-15",
   "g": [
    {

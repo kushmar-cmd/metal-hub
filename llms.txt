@@ -71,6 +71,6 @@
 ## Optional
 
 - Individual material pages (494): https://metal.kushmar.com/en/materials/<slug>.html, for example [1.2312 (40CrMnMoS8-6): Pre-Hardened Free-Machining Mold Steel — Properties](https://metal.kushmar.com/en/materials/1-2312-p20-s-mold-steel.html). The full list is in the sitemap.
-- Interactive machine models (80): https://metal.kushmar.com/en/machine-<slug>.html, indexed at https://metal.kushmar.com/en/machines.html.
+- Interactive machine models (81): https://metal.kushmar.com/en/machine-<slug>.html, indexed at https://metal.kushmar.com/en/machines.html.
 - [Sitemap](https://metal.kushmar.com/sitemap.xml): every page in both languages.
 - [Hebrew homepage](https://metal.kushmar.com/): the same content in Hebrew.
