@@ -8,8 +8,8 @@
   "d": "2026-12-15",
   "g": [
    {
-    "he": "14 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "14 new interactive machine models",
+    "he": "15 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "15 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -81,6 +81,11 @@
       "he": "תנור ואקום להקשיה: כיבוי בחנקן בלחץ, פני שטח וליבה",
       "en": "Vacuum hardening furnace: nitrogen quench under pressure, surface and core",
       "u": "machine-vacuum-hardening-furnace.html"
+     },
+     {
+      "he": "תנור צמנטציה מסוג בור: העשרה, דיפוזיה וכיבוי בשמן, ועומק השכבה מחושב בזמן אמת",
+      "en": "Pit carburizing furnace: boost, diffuse and oil quench, with the case depth worked out live",
+      "u": "machine-pit-carburizing-furnace.html"
      }
     ],
     "k": "models"
