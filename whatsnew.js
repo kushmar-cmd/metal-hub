@@ -8,8 +8,8 @@
   "d": "2026-12-15",
   "g": [
    {
-    "he": "15 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "15 new interactive machine models",
+    "he": "16 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "16 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -86,6 +86,11 @@
       "he": "תנור צמנטציה מסוג בור: העשרה, דיפוזיה וכיבוי בשמן, ועומק השכבה מחושב בזמן אמת",
       "en": "Pit carburizing furnace: boost, diffuse and oil quench, with the case depth worked out live",
       "u": "machine-pit-carburizing-furnace.html"
+     },
+     {
+      "he": "תנור ניטרידציה בפלזמה: זוהר סביב החלקים, עומק ושכבה לבנה בזמן אמת",
+      "en": "Plasma nitriding bell furnace: glow round the parts, depth and white layer worked out live",
+      "u": "machine-plasma-nitriding-furnace.html"
      }
     ],
     "k": "models"
