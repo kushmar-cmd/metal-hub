@@ -8,8 +8,8 @@
   "d": "2026-12-15",
   "g": [
    {
-    "he": "12 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "12 new interactive machine models",
+    "he": "13 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "13 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -71,6 +71,11 @@
       "he": "זרוע מדידה ניידת: מקודד בכל מפרק, מישור, קדחים ומרחק",
       "en": "Portable measuring arm: an encoder in every joint, plane, holes and distance",
       "u": "machine-measuring-arm.html"
+     },
+     {
+      "he": "מכונת מדידת גלגלי שיניים: פרופיל, קו השן ופסיעה",
+      "en": "Gear measuring centre: profile, lead and pitch",
+      "u": "machine-gear-measuring-center.html"
      }
     ],
     "k": "models"
