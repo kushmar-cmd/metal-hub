@@ -8,8 +8,8 @@
   "d": "2026-12-15",
   "g": [
    {
-    "he": "9 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "9 new interactive machine models",
+    "he": "10 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "10 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -56,6 +56,11 @@
       "he": "בודק קשיות Rockwell: כוח מקדים, כוח מלא וקריאת הקשיות מעומק השקע",
       "en": "Rockwell hardness tester: preliminary force, total force and the hardness read from the indent depth",
       "u": "machine-rockwell-hardness-tester.html"
+     },
+     {
+      "he": "פרופיל פרויקטור: צל מוגדל על מסך, מדידת רוחב וזווית",
+      "en": "Profile projector: an enlarged shadow on a screen, measuring width and angle",
+      "u": "machine-profile-projector.html"
      }
     ],
     "k": "models"
