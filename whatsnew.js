@@ -8,8 +8,8 @@
   "d": "2026-12-15",
   "g": [
    {
-    "he": "11 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "11 new interactive machine models",
+    "he": "12 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "12 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -66,6 +66,11 @@
       "he": "מד קונטור וחספוס: חרט שנגרר על החלק, רדיוס, זווית ו-Ra",
       "en": "Contour and surface roughness tester: a stylus drawn over the part, radius, angle and Ra",
       "u": "machine-contour-roughness-tester.html"
+     },
+     {
+      "he": "זרוע מדידה ניידת: מקודד בכל מפרק, מישור, קדחים ומרחק",
+      "en": "Portable measuring arm: an encoder in every joint, plane, holes and distance",
+      "u": "machine-measuring-arm.html"
      }
     ],
     "k": "models"
