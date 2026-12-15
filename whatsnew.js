@@ -8,8 +8,8 @@
   "d": "2026-12-15",
   "g": [
    {
-    "he": "10 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "10 new interactive machine models",
+    "he": "11 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "11 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -61,6 +61,11 @@
       "he": "פרופיל פרויקטור: צל מוגדל על מסך, מדידת רוחב וזווית",
       "en": "Profile projector: an enlarged shadow on a screen, measuring width and angle",
       "u": "machine-profile-projector.html"
+     },
+     {
+      "he": "מד קונטור וחספוס: חרט שנגרר על החלק, רדיוס, זווית ו-Ra",
+      "en": "Contour and surface roughness tester: a stylus drawn over the part, radius, angle and Ra",
+      "u": "machine-contour-roughness-tester.html"
      }
     ],
     "k": "models"
