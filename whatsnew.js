@@ -8,8 +8,8 @@
   "d": "2026-12-15",
   "g": [
    {
-    "he": "5 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "5 new interactive machine models",
+    "he": "6 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "6 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -36,6 +36,11 @@
       "he": "קו ציפוי תמורה לאלומיניום (Alodine): טבילה, שטיפה קרה ושטיפה חמה, תנודת הסל",
       "en": "Chromate conversion line for aluminium (Alodine): immersion, cold and hot rinse, basket oscillation",
       "u": "machine-conversion-coating-line.html"
+     },
+     {
+      "he": "קו פסיבציה לנירוסטה: ניקוי אולטרסוני, חומצה ציטרית, שטיפות וייבוש, בדיקת נחושת",
+      "en": "Passivation line for stainless steel: ultrasonic cleaning, citric acid, rinses and drying, copper test",
+      "u": "machine-passivation-line.html"
      }
     ],
     "k": "models"
