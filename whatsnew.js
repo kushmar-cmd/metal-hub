@@ -8,8 +8,8 @@
   "d": "2026-12-15",
   "g": [
    {
-    "he": "7 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "7 new interactive machine models",
+    "he": "8 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "8 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -46,6 +46,11 @@
       "he": "קו השחרה (Black Oxide): שבעה מכלים, ניקוי, הכנה, השחרה ואיטום",
       "en": "Black oxide line: seven tanks, cleaning, conditioning, blackening and sealing",
       "u": "machine-black-oxide-line.html"
+     },
+     {
+      "he": "דגם שני של 9 צירים: מרכז חריטה עם שני ספינדלים ושני צריחים, עם ציר Y בכל צריח",
+      "en": "A second 9-axis model: a twin-spindle, twin-turret turning centre with a Y axis on each turret",
+      "u": "machine-twin-turret-9axis.html"
      }
     ],
     "k": "models"
