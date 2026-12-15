@@ -8,8 +8,8 @@
   "d": "2026-12-15",
   "g": [
    {
-    "he": "4 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "4 new interactive machine models",
+    "he": "5 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "5 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -31,6 +31,11 @@
       "he": "קו צביעה רטובה בפוליאוריטן: ריסוס בתא עם וילון מים, flash-off וייבוש, ערבוב 5:1",
       "en": "Wet paint line for polyurethane: water-curtain spray booth, flash-off and curing, 5:1 mixing",
       "u": "machine-wet-paint-line.html"
+     },
+     {
+      "he": "קו ציפוי תמורה לאלומיניום (Alodine): טבילה, שטיפה קרה ושטיפה חמה, תנודת הסל",
+      "en": "Chromate conversion line for aluminium (Alodine): immersion, cold and hot rinse, basket oscillation",
+      "u": "machine-conversion-coating-line.html"
      }
     ],
     "k": "models"
