@@ -8,8 +8,8 @@
   "d": "2026-12-15",
   "g": [
    {
-    "he": "13 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "13 new interactive machine models",
+    "he": "14 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "14 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -76,6 +76,11 @@
       "he": "מכונת מדידת גלגלי שיניים: פרופיל, קו השן ופסיעה",
       "en": "Gear measuring centre: profile, lead and pitch",
       "u": "machine-gear-measuring-center.html"
+     },
+     {
+      "he": "תנור ואקום להקשיה: כיבוי בחנקן בלחץ, פני שטח וליבה",
+      "en": "Vacuum hardening furnace: nitrogen quench under pressure, surface and core",
+      "u": "machine-vacuum-hardening-furnace.html"
      }
     ],
     "k": "models"
