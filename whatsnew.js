@@ -8,8 +8,8 @@
   "d": "2026-12-15",
   "g": [
    {
-    "he": "6 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "6 new interactive machine models",
+    "he": "7 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "7 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -41,6 +41,11 @@
       "he": "קו פסיבציה לנירוסטה: ניקוי אולטרסוני, חומצה ציטרית, שטיפות וייבוש, בדיקת נחושת",
       "en": "Passivation line for stainless steel: ultrasonic cleaning, citric acid, rinses and drying, copper test",
       "u": "machine-passivation-line.html"
+     },
+     {
+      "he": "קו השחרה (Black Oxide): שבעה מכלים, ניקוי, הכנה, השחרה ואיטום",
+      "en": "Black oxide line: seven tanks, cleaning, conditioning, blackening and sealing",
+      "u": "machine-black-oxide-line.html"
      }
     ],
     "k": "models"
