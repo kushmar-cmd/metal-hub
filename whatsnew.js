@@ -123,13 +123,13 @@
       "u": "machine-knee-mill.html"
      },
      {
-      "he": "מכבש סרוו להרכבה בלחץ עם מפעיל: לחיצת מיסב לבית עם עקומת כוח–מהלך ושלושה חלונות, לימוד חלונות והשוואה בין התאמה תקינה, הדוקה ורופפת",
-      "en": "Servo press for press-fit assembly with an operator: a bearing pressed into a housing with a force–distance curve and three windows, window teaching and a good / tight / loose comparison",
+      "he": "מכבש סרוו להרכבה בלחץ: לחיצת מיסב לבית עם עקומת כוח–מהלך ושלושה חלונות, לימוד חלונות והשוואה בין התאמה תקינה, הדוקה ורופפת",
+      "en": "Servo press for press-fit assembly: a bearing pressed into a housing with a force–distance curve and three windows, window teaching and a good / tight / loose comparison",
       "u": "machine-servo-press-fit.html"
      },
      {
-      "he": "מכבש לחיבור במעיכה (Clinching) עם מפעיל: מהלך מהיר שעובר לבד למהלך כוח, חיבור עגול בשני פחים, מדידת עובי התחתית X והשוואה בין לחצי אוויר",
-      "en": "Clinching press with an operator: a fast approach that switches by itself to the power stroke, a round joint in two sheets, measuring the bottom thickness X and a comparison of air pressures",
+      "he": "מכבש לחיבור במעיכה (Clinching): מהלך מהיר שעובר לבד למהלך כוח, חיבור עגול בשני פחים, מדידת עובי התחתית X והשוואה בין לחצי אוויר",
+      "en": "Clinching press: a fast approach that switches by itself to the power stroke, a round joint in two sheets, measuring the bottom thickness X and a comparison of air pressures",
       "u": "machine-clinching-press.html"
      }
     ],
