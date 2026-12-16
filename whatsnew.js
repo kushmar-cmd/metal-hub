@@ -53,8 +53,8 @@
     ]
    },
    {
-    "he": "11 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "11 new interactive machine models",
+    "he": "12 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "12 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -111,6 +111,11 @@
       "he": "מסור סרט אנכי לפי DoALL 2013-V, עם מפעיל שחותך מוט מרובע לשניים",
       "en": "Vertical band saw after the DoALL 2013-V, with an operator who cuts a square bar in two",
       "u": "machine-vertical-band-saw.html"
+     },
+     {
+      "he": "מחרטה קונבנציונלית לפי OPTIMUM TH 4610D: מפעיל מסובב את גלגלי היד ועושה חריטת פנים, מקדח מרכוז, חריטה בהזנה אוטומטית, פאזה וניתוק",
+      "en": "Conventional lathe after the OPTIMUM TH 4610D: an operator turns the handwheels to face, centre drill, turn on power feed, chamfer and part off",
+      "u": "machine-conventional-lathe.html"
      }
     ],
     "k": "models"
