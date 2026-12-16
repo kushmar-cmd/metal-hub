@@ -8,6 +8,22 @@
   "d": "2026-12-16",
   "g": [
    {
+    "he": "ציפוי קטפורטי",
+    "en": "Cathodic electrocoating (KTL)",
+    "items": [
+     {
+      "he": "כרטיס חדש בלשונית צבע ואבקה בקטגוריית הציפויים: תהליך, מתח, עובי, אפייה ומקורות",
+      "en": "A new card in the paint and powder tab of the Coatings category: process, voltage, thickness, bake and sources",
+      "u": "coatings.html"
+     },
+     {
+      "he": "מונח חדש במילון: ציפוי קטפורטי (KTL)",
+      "en": "A new glossary term: cathodic electrocoating (KTL)",
+      "u": "glossary.html"
+     }
+    ]
+   },
+   {
     "he": "החיפוש בראש הדף עובר לחיפוש החכם",
     "en": "The search box at the top now opens the smart search",
     "u": "explore.html",
