@@ -8,8 +8,8 @@
   "d": "2026-12-16",
   "g": [
    {
-    "he": "5 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "5 new interactive machine models",
+    "he": "6 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "6 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -36,6 +36,11 @@
       "he": "מקדחה עמודית עם ראש גיר: חור מוברג M24 בארבעה שלבים, עם סיבובים לפי הקוטר",
       "en": "Geared pillar drill: an M24 threaded hole in four steps, with the speed chosen by the diameter",
       "u": "machine-pillar-drill.html"
+     },
+     {
+      "he": "מכונת חירור בניצוץ לחורים קטנים: ארבעה חורים בקרביד, עם זיהוי פריצה ושחיקת אלקטרודה",
+      "en": "Small hole drilling EDM: four holes in carbide, with breakthrough detection and electrode wear",
+      "u": "machine-edm-hole-drilling.html"
      }
     ],
     "k": "models"
