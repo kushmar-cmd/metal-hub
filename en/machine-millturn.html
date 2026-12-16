@@ -194,6 +194,10 @@ body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px
 .cn-hole { fill: var(--anatomy-hi); stroke: none; }
 .cn-chip { fill: var(--anatomy-lit); stroke: none; }
 .cn-jet { stroke: var(--anatomy-mid); stroke-width: 0.7px; }
+.cn-stage .iso-line.cn-jet { stroke: #339af0; stroke-width: 2.4px; stroke-dasharray: 5 3; stroke-linecap: round; opacity: 0.9; animation: cn-cool 0.35s linear infinite; }
+[data-theme="dark"] .cn-stage .iso-line.cn-jet { stroke: #4dabf7; }
+@keyframes cn-cool { to { stroke-dashoffset: -8; } }
+@media (prefers-reduced-motion: reduce) { .cn-stage .iso-line.cn-jet { animation: none; } }
 
 .cn-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
 .cn-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 15px; border: 0; border-radius: 999px; background: var(--anatomy-card); color: var(--anatomy-strong); font: 500 14px/1 inherit; font-family: inherit; cursor: pointer; box-shadow: inset 0 0 0 1px var(--cn-ring); transition: background 160ms var(--anatomy-ease), color 160ms var(--anatomy-ease), transform 120ms var(--anatomy-ease); }
