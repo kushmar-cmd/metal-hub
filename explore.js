@@ -179,7 +179,7 @@
     GLOS.forEach(function (g, i) { addDoc({ type: 'term', ref: i, aliases: [g.he, g.en, g.abbr], secondary: g.cat, text: (g.def || '') + ' ' + (g.expand || '') }); });
     CATS.forEach(function (c, i) { addDoc({ type: 'cat', ref: i, aliases: [c.he, c.en].concat(c.kw.split(' ')), secondary: '', text: '' }); });
     /* interactive machine models carry extra search words (al) and a small boost, so a model is not buried under glossary-style pages */
-    ITEMS.forEach(function (it, i) { addDoc({ type: 'item', ref: i, aliases: [it.he, it.en].concat(it.al ? String(it.al).split(' ') : []), secondary: it.cat, text: (it.def || '') + ' ' + (it.kw || ''), boost: it.al ? 25 : 0 }); });
+    ITEMS.forEach(function (it, i) { addDoc({ type: 'item', ref: i, aliases: [it.he, it.en].concat(it.al ? String(it.al).split(' ') : []), secondary: it.cat, text: (it.def || '') + ' ' + (it.kw || ''), boost: it.al ? 25 : 0, nt: norm(HE ? it.he : it.en).split(' ').filter(Boolean) }); });
     CALCS.forEach(function (c, i) { addDoc({ type: 'calc', ref: i, aliases: [c.t], secondary: CTABS[c.s] || '', text: c.d || '' }); });
     VIDS.forEach(function (v, i) { if (v.heOnly && !HE) { return; } addDoc({ type: 'vid', ref: i, aliases: [v.he, v.en].concat(v.kw.split(' ')), secondary: '', text: '' }); });
 
@@ -324,6 +324,8 @@
         if (relaxed) { tot = tot * matched / groups.length; }
         softG.forEach(function (g) { if (groupBest(d, g) >= 70) { tot += 15; } });
         if (d.type === 'mat' && d.st.length && groups.some(function (g) { return g.alts.indexOf(d.st[0]) >= 0; })) { tot += 30; }
+        /* a model whose own name holds the query word comes before models that only carry it as a search word */
+        if (d.nt && d.boost && groups.length && groups.every(function (g) { return g.alts.some(function (a) { return a.length >= 3 && d.nt.some(function (t) { return t.indexOf(a) === 0; }); }); })) { tot += 20; }
         if (hint && d.type === hint) { tot += 150; }
         if (nq && d.an.indexOf(nq) >= 0) { tot += 60; }
         if (tot > 0) { out.push({ d: d, s: tot }); }

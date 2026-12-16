@@ -31,6 +31,11 @@ RewriteRule ^(en/)?(index\.html)?$ $1index.md [L]
     Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"; hreflang="he", </en/index.md>; rel="alternate"; type="text/markdown"; hreflang="en", </.well-known/mcp/server-card.json>; rel="mcp-server-card"; type="application/json"'
     Header append Vary Accept
   </FilesMatch>
+  # HTML pages: the browser checks with the server on every visit (304 when nothing changed), so nobody is left on an old copy of a page.
+  # Scripts and styles keep their week-long cache; each page loads them with ?v= and a new version is a new address.
+  <FilesMatch "\.(html|md)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
   <FilesMatch "^server-card\.json$">
     Header set Access-Control-Allow-Origin "*"
   </FilesMatch>
