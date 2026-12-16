@@ -8,8 +8,8 @@
   "d": "2026-12-16",
   "g": [
    {
-    "he": "9 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "9 new interactive machine models",
+    "he": "10 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "10 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -56,6 +56,11 @@
       "he": "עמדת אלקטרופוליש: הפלטה היא האנודה, הפסגות מתמוססות קודם וה-Ra יורד",
       "en": "Electropolishing station: the plate is the anode, the peaks dissolve first and Ra falls",
       "u": "machine-electropolishing.html"
+     },
+     {
+      "he": "ארון התזה ידני: חלק חלוד הופך למט ונקי, וצריכת האוויר לפי סילון ולחץ",
+      "en": "Manual blast cabinet: a rusty part turns matt and clean, and the air use by jet and pressure",
+      "u": "machine-blast-cabinet.html"
      }
     ],
     "k": "models"
