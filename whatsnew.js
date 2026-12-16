@@ -8,8 +8,8 @@
   "d": "2026-12-16",
   "g": [
    {
-    "he": "3 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "3 new interactive machine models",
+    "he": "4 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "4 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -26,6 +26,11 @@
       "he": "שולחן בדיקה בחלקיקים מגנטיים: מגנוט מעגלי ואורכי של ציר פלדה, ובאור UV-A זוהרים הסדקים",
       "en": "Magnetic particle bench: circular and longitudinal magnetization of a steel shaft, and the cracks glow under UV-A",
       "u": "machine-magnetic-particle-bench.html"
+     },
+     {
+      "he": "מערכת טומוגרפיה ממוחשבת תעשייתית (CT): יציקה מסתובבת בין מקור רנטגן לגלאי, וחתך משוחזר מגלה נקבוביות",
+      "en": "Industrial CT system: a casting turns between an X-ray source and a detector, and a reconstructed slice shows its pores",
+      "u": "machine-industrial-ct.html"
      }
     ],
     "k": "models"
