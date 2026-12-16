@@ -3120,7 +3120,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · HANG","חלק נקי נתלה על וו
       mFront.innerHTML = m.front;
       if (sel) svg.querySelectorAll('.it[data-piece="' + sel + '"]').forEach((n) => n.classList.add("on"));
       const state = going > 0 ? T.sxGoOut : going < 0 ? T.sxGoIn : u > 0.5 ? T.sxOut : T.sxIn;
-      const text = state + " · " + m.travel.toFixed(0) + " " + T.mm;
+      const text = state + " · " + "\u2066" + m.travel.toFixed(0) + " " + T.mm + "\u2069";
       if (readout.textContent !== text) readout.textContent = text;
     }
     toggle.setAttribute("aria-pressed", String(target === 1 && !auto));
