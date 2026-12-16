@@ -8,8 +8,8 @@
   "d": "2026-12-16",
   "g": [
    {
-    "he": "4 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "4 new interactive machine models",
+    "he": "5 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "5 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -31,6 +31,11 @@
       "he": "מערכת טומוגרפיה ממוחשבת תעשייתית (CT): יציקה מסתובבת בין מקור רנטגן לגלאי, וחתך משוחזר מגלה נקבוביות",
       "en": "Industrial CT system: a casting turns between an X-ray source and a detector, and a reconstructed slice shows its pores",
       "u": "machine-industrial-ct.html"
+     },
+     {
+      "he": "מקדחה עמודית עם ראש גיר: חור מוברג M24 בארבעה שלבים, עם סיבובים לפי הקוטר",
+      "en": "Geared pillar drill: an M24 threaded hole in four steps, with the speed chosen by the diameter",
+      "u": "machine-pillar-drill.html"
      }
     ],
     "k": "models"
