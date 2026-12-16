@@ -8,6 +8,23 @@
   "d": "2026-12-16",
   "g": [
    {
+    "he": "EDM חוט: קדחי התחלה ומסלול החוט",
+    "en": "Wire EDM: start holes and the wire path",
+    "u": "machine-wire-edm.html",
+    "items": [
+     {
+      "he": "שלב חדש בתוכנית, N05: למה צריך קדח התחלה לכל מתאר סגור, והשחלת החוט דרכו כשרואים את החוט עובר בתוך הפלטה",
+      "en": "A new program step, N05: why every closed contour needs a start hole, and the wire threaded through it, seen passing inside the plate",
+      "u": "machine-wire-edm.html"
+     },
+     {
+      "he": "כפתור \"מסלול החוט\": כל הדרך מהסליל, דרך סרוו המתיחה והמובילים, ועד גלגלות המשיכה ומיכל החוט המשומש",
+      "en": "A \"Wire path\" button: the whole way from the spool, through the tension servo and the guides, to the pinch rollers and the used wire bin",
+      "u": "machine-wire-edm.html"
+     }
+    ]
+   },
+   {
     "he": "10 דגמי מכונות אינטראקטיביים חדשים",
     "en": "10 new interactive machine models",
     "u": "machines.html",
