@@ -161,7 +161,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
 <div id="topbar">
   <a class="logo" style="text-decoration:none" href="https://metal.kushmar.com/" title="חזרה לדף הבית">METAL <img src="/img/logo-k.png" alt="" width="128" height="128" style="height:1.15em;width:1.15em;vertical-align:-0.22em;display:inline-block"> <span>HUB</span></a>
-  <input id="gsearch" type="search" placeholder="🔍 חיפוש — חומרים, GD&T, הברגות, ריתוך..." autocomplete="off">
+  <input id="gsearch" type="search" placeholder="🔍 חיפוש חכם — חומרים, מונחים, מכונות..." autocomplete="off">
   <button class="night-toggle" onclick="toggleTheme()" title="מצב יום/לילה" id="theme-btn">☀️</button>
   
   <a href="https://metal.kushmar.com/en/surface.html" title="English" style="text-decoration:none;font-size:20px;line-height:1;display:flex;align-items:center;padding:0 4px" aria-label="Switch to English">🇬🇧</a>
@@ -737,7 +737,7 @@ function navStep(dir){
 const PAGE_FOR_TAB = {mfgtech:'mfgtech.html',materials:'materials.html',coatings:'coatings.html',heat:'heat.html',gdt:'gdt.html',inspection:'inspection.html',pricing:'pricing.html',tol:'tol.html',surface:'surface.html',threads:'threads.html',welding:'welding.html',machining:'machining.html',fasteners:'fasteners.html',inserts:'inserts.html',standards:'standards.html',bearings:'bearings.html',gears:'gears.html',seals:'seals.html',springs:'springs.html',corrosion:'corrosion.html',hydraulics:'hydraulics.html',stress:'stress.html',fmea:'fmea.html',changes:'changes.html',chem:'chem.html',dfm:'dfm.html',pressure:'pressure.html',calc:'calc.html',glossary:'glossary.html'};
 
 let SEARCH_INDEX = [];
-fetch('search-index.json').then(r=>r.json()).then(d=>{SEARCH_INDEX=d;}).catch(e=>console.error('search index load failed',e));
+/* the top search box now opens the smart search (gsearch.js) */
 
 document.getElementById('gsearch').addEventListener('input', function(){
   const q = this.value.trim().toLowerCase();
@@ -819,7 +819,7 @@ function toggleTheme(){
 })();
 </script>
 <script src="/analytics.js" defer></script>
-<script src="/menu.js?v=12" defer></script>
+<script src="/menu.js?v=12" defer></script><script src="/gsearch.js?v=1" defer></script>
 <script src="/a11y.js?v=2" defer></script>
 <script src="/a11y-fix.js?v=1" defer></script>
 </body>

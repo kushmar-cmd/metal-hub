@@ -8,6 +8,18 @@
   "d": "2026-12-16",
   "g": [
    {
+    "he": "החיפוש בראש הדף עובר לחיפוש החכם",
+    "en": "The search box at the top now opens the smart search",
+    "u": "explore.html",
+    "items": [
+     {
+      "he": "מקלידים בשדה בראש כל דף, לוחצים Enter, ודף החיפוש החכם נפתח עם התוצאות",
+      "en": "Type in the box at the top of any page and press Enter: the smart search opens with the results",
+      "u": "explore.html"
+     }
+    ]
+   },
+   {
     "he": "EDM חוט: קדחי התחלה ומסלול החוט",
     "en": "Wire EDM: start holes and the wire path",
     "u": "machine-wire-edm.html",
