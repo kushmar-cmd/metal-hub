@@ -40,6 +40,12 @@
     heat: '<path ' + F + ' d="M8 10h48v46H8z"/><path ' + S + ' d="M16 20h32v28H16z"/><path ' + T + ' d="M32 24c6 6 8 9 8 14a8 8 0 0 1-16 0c0-3 2-5 4-7 0 3 1 4 2 4 1-3 0-7 2-11z"/><path ' + S + ' d="M8 56v4M56 56v4"/>',
     // touch probe coming down on a part
     measure: '<path ' + F + ' d="M8 44h48v12H8z"/><path ' + S + ' d="M14 44v-6M22 44v-3M30 44v-6M38 44v-3M46 44v-6"/><path ' + F + ' d="M26 4h12v14H26z"/><path ' + S + ' d="M32 18v12"/><circle ' + T + ' cx="32" cy="33" r="4"/>',
+    // vibratory bowl: media stones round a part, and the bowl shakes
+    finishing: '<path ' + F + ' d="M6 24h52v10c0 12-11.6 20-26 20S6 46 6 34z"/><path ' + F + ' d="M24 25h16v9H24z"/><circle ' + T + ' cx="14" cy="32" r="3.5"/><circle ' + T + ' cx="20" cy="40" r="3.5"/><circle ' + T + ' cx="29" cy="43" r="3.5"/><circle ' + T + ' cx="38" cy="42" r="3.5"/><circle ' + T + ' cx="46" cy="38" r="3.5"/><circle ' + T + ' cx="50" cy="30" r="3.5"/><path ' + L + ' d="M2 16l4 4M62 16l-4 4M14 60c3-2 6 2 9 0s6 2 9 0 6 2 9 0 6 2 9 0"/>',
+    // a part hung in a tank: below the bath line it carries the coating
+    coating: '<path ' + F + ' d="M6 30h52v28H6z"/><path ' + S + ' d="M32 3v8M24 11h16"/><path ' + F + ' d="M25 11h14v27H25z"/><path ' + T + ' d="M23 38h18v13H23z"/><path ' + L + ' d="M6 38h17M41 38h17"/><path ' + S + ' d="M12 46h6M46 46h6M14 52h4M47 52h4"/>',
+    // tensile specimen pulled apart between two grips
+    testing: '<path ' + F + ' d="M18 3h28v11H18zM18 50h28v11H18z"/><path ' + T + ' d="M24 14h16v6l-4 5v14l4 5v6H24v-6l4-5V25l-4-5z"/><path ' + S + ' d="M22 7h4M38 7h4M22 57h4M38 57h4"/><path ' + L + ' d="M55 28V12M51 16l4-4 4 4M55 36v16M51 48l4 4 4-4"/>',
     // anything else: a machine outline
     other: '<path ' + F + ' d="M8 44h48v12H8z"/><path ' + F + ' d="M14 12h14v32H14z"/><path ' + T + ' d="M28 18h22v10H28z"/><path ' + L + ' d="M40 28v8"/>',
   };
@@ -47,7 +53,8 @@
     ["milling", "כרסום", "Milling"], ["turning", "חריטה", "Turning"], ["millturn", "חריטה-כרסום רב-משימתית", "Multi-tasking turn-mill"], ["drilling", "קידוח", "Drilling"],
     ["gear", "חיתוך גלגלי שיניים", "Gear cutting"], ["grinding", "השחזה", "Grinding"], ["sawing", "ניסור", "Sawing"], ["sheet", "עיבוד פחים", "Sheet metal"],
     ["edm", "עיבוד בניצוץ (EDM)", "Electrical discharge machining (EDM)"], ["casting", "יציקה ועיצוב", "Casting and forming"], ["additive", "ייצור תוספתי", "Additive manufacturing"],
-    ["welding", "ריתוך", "Welding"], ["joining", "חיבור מכני", "Mechanical joining"], ["heat", "טיפולי חום", "Heat treatment"], ["measure", "מדידה ובקרת איכות", "Measurement and inspection"],
+    ["welding", "ריתוך", "Welding"], ["joining", "חיבור מכני", "Mechanical joining"], ["heat", "טיפולי חום", "Heat treatment"], ["finishing", "גימור פני שטח", "Surface finishing"], ["coating", "ציפויים", "Coatings"],
+    ["measure", "מדידה ובקרת איכות", "Measurement and inspection"], ["testing", "בדיקות חומר ובדיקות לא הורסות", "Materials testing and NDT"],
   ];
   var TXT = en
     ? { one: "1 machine", many: " machines", back: "← All categories", pick: "Choose a category to see its machines.", none: "This category was not found." }
