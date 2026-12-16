@@ -25,8 +25,8 @@
     ]
    },
    {
-    "he": "10 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "10 new interactive machine models",
+    "he": "11 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "11 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -78,6 +78,11 @@
       "he": "ארון התזה ידני: חלק חלוד הופך למט ונקי, וצריכת האוויר לפי סילון ולחץ",
       "en": "Manual blast cabinet: a rusty part turns matt and clean, and the air use by jet and pressure",
       "u": "machine-blast-cabinet.html"
+     },
+     {
+      "he": "מסור סרט אנכי לפי DoALL 2013-V, עם מפעיל שחותך מוט מרובע לשניים",
+      "en": "Vertical band saw after the DoALL 2013-V, with an operator who cuts a square bar in two",
+      "u": "machine-vertical-band-saw.html"
      }
     ],
     "k": "models"
