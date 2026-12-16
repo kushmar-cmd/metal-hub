@@ -8,8 +8,8 @@
   "d": "2026-12-16",
   "g": [
    {
-    "he": "7 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "7 new interactive machine models",
+    "he": "8 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "8 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -46,6 +46,11 @@
       "he": "מכבש מכני עם סטמפה מתקדמת: רצועת פלדה בחמש תחנות, וכוח המכבש לפי הגובה במהלך",
       "en": "Mechanical press with a progressive die: a steel strip through five stations, and the press force by height in the stroke",
       "u": "machine-progressive-die-press.html"
+     },
+     {
+      "he": "מכונת לייזר סיבי לחיתוך צינורות: הפוטרים מסובבים צינור מרובע, והראש עוקב אחרי הפינות",
+      "en": "Fibre laser tube cutting machine: the chucks turn a square tube, and the head follows the corners",
+      "u": "machine-laser-tube-cutter.html"
      }
     ],
     "k": "models"
