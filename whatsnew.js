@@ -8,8 +8,8 @@
   "d": "2026-12-16",
   "g": [
    {
-    "he": "8 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "8 new interactive machine models",
+    "he": "9 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "9 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -51,6 +51,11 @@
       "he": "מכונת לייזר סיבי לחיתוך צינורות: הפוטרים מסובבים צינור מרובע, והראש עוקב אחרי הפינות",
       "en": "Fibre laser tube cutting machine: the chucks turn a square tube, and the head follows the corners",
       "u": "machine-laser-tube-cutter.html"
+     },
+     {
+      "he": "עמדת אלקטרופוליש: הפלטה היא האנודה, הפסגות מתמוססות קודם וה-Ra יורד",
+      "en": "Electropolishing station: the plate is the anode, the peaks dissolve first and Ra falls",
+      "u": "machine-electropolishing.html"
      }
     ],
     "k": "models"
