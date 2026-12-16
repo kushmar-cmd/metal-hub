@@ -53,8 +53,8 @@
     ]
    },
    {
-    "he": "13 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "13 new interactive machine models",
+    "he": "14 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "14 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -121,6 +121,11 @@
       "he": "כרסומת קונבנציונלית עם מפעיל: מגע ואיפוס, מדרגה, חריץ, החלפת כלי במוט המשיכה וקידוח בשרוול, עם השוואה בין כרסום נגד כיוון ההזנה לכרסום בכיוון ההזנה",
       "en": "Conventional knee mill with an operator: touch off, a step, a slot, a drawbar tool change and quill drilling, with a comparison of conventional and climb milling",
       "u": "machine-knee-mill.html"
+     },
+     {
+      "he": "מכבש סרוו להרכבה בלחץ עם מפעיל: לחיצת מיסב לבית עם עקומת כוח–מהלך ושלושה חלונות, לימוד חלונות והשוואה בין התאמה תקינה, הדוקה ורופפת",
+      "en": "Servo press for press-fit assembly with an operator: a bearing pressed into a housing with a force–distance curve and three windows, window teaching and a good / tight / loose comparison",
+      "u": "machine-servo-press-fit.html"
      }
     ],
     "k": "models"
