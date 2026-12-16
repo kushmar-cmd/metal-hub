@@ -53,8 +53,8 @@
     ]
    },
    {
-    "he": "12 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "12 new interactive machine models",
+    "he": "13 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "13 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -116,6 +116,11 @@
       "he": "מחרטה קונבנציונלית לפי OPTIMUM TH 4610D: מפעיל מסובב את גלגלי היד ועושה חריטת פנים, מקדח מרכוז, חריטה בהזנה אוטומטית, פאזה וניתוק",
       "en": "Conventional lathe after the OPTIMUM TH 4610D: an operator turns the handwheels to face, centre drill, turn on power feed, chamfer and part off",
       "u": "machine-conventional-lathe.html"
+     },
+     {
+      "he": "כרסומת קונבנציונלית עם מפעיל: מגע ואיפוס, מדרגה, חריץ, החלפת כלי במוט המשיכה וקידוח בשרוול, עם השוואה בין כרסום נגד כיוון ההזנה לכרסום בכיוון ההזנה",
+      "en": "Conventional knee mill with an operator: touch off, a step, a slot, a drawbar tool change and quill drilling, with a comparison of conventional and climb milling",
+      "u": "machine-knee-mill.html"
      }
     ],
     "k": "models"
