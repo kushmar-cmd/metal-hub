@@ -8,8 +8,8 @@
   "d": "2026-12-16",
   "g": [
    {
-    "he": "2 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "2 new interactive machine models",
+    "he": "3 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "3 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -21,6 +21,11 @@
       "he": "מערכת בדיקה אולטרסונית בטבילה עם סריקת C: פלטת אלומיניום נסרקת במים, ומפת C-scan מגלה חורים והפרדת שכבות",
       "en": "Ultrasonic immersion testing system with C-scan: an aluminium plate is scanned in water, and the C-scan map finds holes and a lamination",
       "u": "machine-ultrasonic-immersion-tank.html"
+     },
+     {
+      "he": "שולחן בדיקה בחלקיקים מגנטיים: מגנוט מעגלי ואורכי של ציר פלדה, ובאור UV-A זוהרים הסדקים",
+      "en": "Magnetic particle bench: circular and longitudinal magnetization of a steel shaft, and the cracks glow under UV-A",
+      "u": "machine-magnetic-particle-bench.html"
      }
     ],
     "k": "models"
