@@ -2409,7 +2409,7 @@ function makeSection(k, G, P, T = {}) {
     s += poly([[CX, Yd(-26)], [CX, Yd(28)]], "sx-ax", false);
     // the graph: s 0–16 mm across, F 0–12 kN up
     s += poly([[GX(0), GY(0)], [GX(16), GY(0)]], "sx-ax", false) + poly([[GX(0), GY(0)], [GX(0), GY(12)]], "sx-ax", false);
-    for (let f = 2; f <= 12; f += 2) s += poly([[GX(0), GY(f)], [GX(16), GY(f)]], "sx-grid", false) + text(GX(0) - 8, GY(f) + 5, String(f), 13, "end");
+    for (let f = 2; f <= 12; f += 2) s += poly([[GX(0), GY(f)], [GX(16), GY(f)]], "sx-grid", false) + text(GX(0) - 8, GY(f) + 5, String(f), 13, rtl ? "start" : "end");
     for (let m = 2; m <= 16; m += 2) s += text(GX(m), GY(0) + 20, String(m), 13, "middle");
     s += text(GX(16), GY(0) + 40, tr("lS", "s, mm"), 14, rtl ? "start" : "end") + text(GX(0), GY(12) - 16, tr("lF", "F, kN"), 14, "middle");
     const names = [tr("lW1", "contact"), tr("lW2", "press-in"), tr("lW3", "end")];
