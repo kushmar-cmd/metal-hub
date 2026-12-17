@@ -8,8 +8,8 @@
   "d": "2026-12-17",
   "g": [
    {
-    "he": "2 דגמי מכונות אינטראקטיביים חדשים",
-    "en": "2 new interactive machine models",
+    "he": "3 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "3 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
@@ -21,6 +21,11 @@
       "he": "מכונת flow forming (לפי Leifeld ST 56-75 CNC): צינור נוצר על מנדרל בשלושה מעברים אחוריים של שלוש גלגלות",
       "en": "Flow forming machine (after the Leifeld ST 56-75 CNC): a tube formed on a mandrel in three backward passes of three rollers",
       "u": "machine-flow-forming.html"
+     },
+     {
+      "he": "מכונת ספינינג CNC (לפי Leifeld SC 310): כוס אלומיניום מדיסק שטוח בכמה מעברים של גלגלת, חיתוך שפה ופליטה",
+      "en": "CNC metal spinning machine (after the Leifeld SC 310): an aluminium cup from a flat blank in several roller passes, trimming and ejection",
+      "u": "machine-metal-spinning.html"
      }
     ],
     "k": "models"
