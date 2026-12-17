@@ -16,7 +16,7 @@ const GDT_DATA=[
   {sym:"↗",name:"זריקה",en:"Runout",cat:"זריקה",anim:"runout",detail:"מגדיר נדנוד מרבי בחתך יחיד בסיבוב. Datum חובה.\n\nשימוש: גל מנוע, ספינדל, גלגל שיניים.\n\nמדידה פשוטה: מד גלגולים על ציר המסתובב."},
 ];
 let GLOSSARY=[];
-fetch('data/glossary.json?v=12').then(r=>r.json()).then(d=>{GLOSSARY=d;if(document.getElementById('sec-glossary')&&document.getElementById('sec-glossary').classList.contains('active')){filterG();}}).catch(e=>console.error('glossary load failed',e));
+fetch('data/glossary.json?v=13').then(r=>r.json()).then(d=>{GLOSSARY=d;if(document.getElementById('sec-glossary')&&document.getElementById('sec-glossary').classList.contains('active')){filterG();}}).catch(e=>console.error('glossary load failed',e));
 GLOSSARY.sort((a,b)=>a.he.localeCompare(b.he,'he'));
 const PITCHES={3:.5,4:.7,5:.8,6:1,8:1.25,10:1.5,12:1.75,14:2,16:2,20:2.5,24:3,27:3,30:3.5,33:3.5,36:4,39:4,42:4.5,45:4.5,48:5,52:5,56:5.5,60:5.5,64:6};
 const MATS=[
@@ -3045,7 +3045,7 @@ async function _loadTab(id) {
   const url = _lazyTabs[id];
   if (!url) return;
   try {
-    const r = await fetch(url + '?v=20');
+    const r = await fetch(url + '?v=21');
     if (!r.ok) throw new Error(r.status);
     const html = await r.text();
     // Regex-based extraction: get everything between outer div tags
@@ -3688,7 +3688,7 @@ const STATIC_INDEX = [
 {icon:'📄',cat:'ניהול שינויים',he:'ECO ECN — שינוי הנדסי',en:'Engineering Change Order ECO ECN',tab:'changes',def:'ECR → ניתוח → ECO Board → יישום → REV. מספר שינוי + תאריך + אישור.'},
 {icon:'📄',cat:'ניהול שינויים',he:'REV Control — ניהול גרסאות',en:'Revision Control Drawing',tab:'changes',def:'A, B, C... (לא I, O, Q, S, X, Z!). Rev - = טרם שינוי. P1 = Preliminary.'},
 {icon:'📄',cat:'ניהול שינויים',he:'MIL-STD-100 — שרטוט הנדסי',en:'MIL-STD-100 Engineering Drawing',tab:'changes',def:'תקן ביטחוני לשרטוטים הנדסיים. כותרת, REV, אותיות אסורות.'},
-{icon:'📄',cat:'ניהול שינויים',he:'ITAR EAR — בקרת יצוא',en:'ITAR Export Control',tab:'changes',def:'ITAR = International Traffic in Arms. USML. EAR = אזרחי. ECCN. חובה לסמן!'},
+{icon:'📄',cat:'תעופה/ביטחוני',he:'ITAR EAR — בקרת יצוא',en:'ITAR Export Control',tab:'standards',sub:'military',def:'ITAR = International Traffic in Arms. USML. EAR = אזרחי. ECCN. חובה לסמן!'},
 {icon:'📄',cat:'ניהול שינויים',he:'Title Block — כותרת שרטוט',en:'Drawing Title Block',tab:'changes',def:'Part Number · Rev · Material · Scale · Projection · General Tolerance · Approved By.'},
 {icon:'📄',cat:'ניהול שינויים',he:'ISO 2768-mK — סובלנות כותרת',en:'ISO 2768 mK General Tolerance Title Block',tab:'changes',def:'ברירת מחדל נפוצה בכותרת שרטוט. m=בינוני±0.1-0.5mm. K=גיאומטרי.'},
 // ── טכנולוגיות עיבוד ──
@@ -5016,8 +5016,8 @@ const STATIC_INDEX = [
   {icon:'📝',cat:'ניהול שינויים',he:'Where-Used — שימוש ב',en:'Where-Used',abbr:'—',tab:'glossary',def:'רשימת כל המכלולים/שרטוטים שמשתמשים בחלק. חיוני בניתוח השפעת שינוי.'},
   {icon:'📝',cat:'ניהול שינויים',he:'Baseline — קו בסיס',en:'Configuration Baseline',abbr:'—',tab:'glossary',def:'הגדרת מצב מאושר של מוצר. FBL/DBL/PBL. Config Management.'},
   {icon:'📝',cat:'ניהול שינויים',he:'PLM — ניהול מחזור חיים',en:'Product Lifecycle Management',abbr:'PLM',tab:'glossary',def:'תוכנה לניהול שרטוטים, BOM, תהליכים. Windchill, Teamcenter, Agile.'},
-  {icon:'📝',cat:'ניהול שינויים',he:'ITAR — בקרת יצוא ביטחוני',en:'International Traffic in Arms',abbr:'ITAR',tab:'glossary',def:'USML רגולציה אמריקאית. חייב סימון על שרטוטים ביטחוניים. ECCN.'},
-  {icon:'📝',cat:'ניהול שינויים',he:'EAR — בקרת יצוא אזרחי',en:'Export Administration Regulations',abbr:'EAR',tab:'glossary',def:'כפול שימוש ואזרחי. ECCN. Commerce Control List. חופשי/מוגבל/אסור.'},
+  {icon:'📝',cat:'תעופה/ביטחוני',he:'ITAR — בקרת יצוא ביטחוני',en:'International Traffic in Arms',abbr:'ITAR',tab:'glossary',def:'USML רגולציה אמריקאית. חייב סימון על שרטוטים ביטחוניים. ECCN.'},
+  {icon:'📝',cat:'תעופה/ביטחוני',he:'EAR — בקרת יצוא אזרחי',en:'Export Administration Regulations',abbr:'EAR',tab:'glossary',def:'כפול שימוש ואזרחי. ECCN. Commerce Control List. חופשי/מוגבל/אסור.'},
   {icon:'📝',cat:'ניהול שינויים',he:'MIL-STD-100',en:'MIL-STD-100 Engineering Drawing',abbr:'—',tab:'glossary',def:'תקן ביטחוני לשרטוטים הנדסיים. כותרת, REV, אותיות אסורות, סמלים.'},
   {icon:'🔩',cat:'קשיחים',he:'קשיח חוט',en:'Wire Thread Insert',abbr:'STI',tab:'glossary',def:'Insert סלילי מנירוסטה המוחדר לקדח STI - מחזק הברגה ב-Al ומגן מפני קורוזיה גלוואנית.'},
   {icon:'🔩',cat:'קשיחים',he:'ברז STI',en:'STI Tap',abbr:'STI',tab:'glossary',def:'ברז מיוחד להברזת חורי Helicoil - גדול מסטנדרט. אסור להשתמש בברז רגיל!'},

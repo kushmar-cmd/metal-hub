@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ECR vs ECO vs ECN — Engineering Change Process &amp; REV | METAL HUB</title>
 <meta name="description" content="ECR, ECO and ECN explained: the engineering change process step by step, drawing revision (REV) rules, Form-Fit-Function, Deviation vs Waiver, MRB and PLM.">
-<meta name="keywords" content="ECO ECN process, engineering change order, revision control, PLM, configuration management, deviation waiver, MRB material review board, ITAR EAR export control, title block">
+<meta name="keywords" content="ECO ECN process, engineering change order, revision control, PLM, configuration management, deviation waiver, MRB material review board, title block">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://metal.kushmar.com/en/changes.html">
@@ -31,9 +31,9 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Engineering Change Management — ECO/ECN, REV, PLM, MRB, ITAR",
-  "description": "Complete guide to engineering change management: ECO/ECN process, REV system, Title Block, PLM, Deviation/Waiver, MRB, and ITAR/EAR export control",
-  "about": ["Engineering Change Order", "ECN", "Revision Control", "PLM", "Configuration Management", "MRB", "ITAR"],
+  "headline": "Engineering Change Management — ECO/ECN, REV, PLM, MRB",
+  "description": "Complete guide to engineering change management: ECO/ECN process, REV system, Title Block, PLM, Deviation/Waiver, and MRB",
+  "about": ["Engineering Change Order", "ECN", "Revision Control", "PLM", "Configuration Management", "MRB"],
   "url": "https://metal.kushmar.com/en/changes.html",
   "inLanguage": "en",
   "isAccessibleForFree": true,
@@ -163,7 +163,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="card">
 <h1 style="font-size:28px;font-weight:800;color:var(--text);margin-bottom:10px">Engineering Change Management</h1>
 <p style="font-size:13px;line-height:1.9;color:var(--muted)">
-A complete guide to engineering change management: the <b>ECO/ECN process</b>, the drawing <b>REV system</b>, Title Block fields, <b>PLM &amp; Configuration Management</b>, Deviation vs. Waiver, <b>MRB</b> decisions, and <b>ITAR/EAR</b> export control requirements.
+A complete guide to engineering change management: the <b>ECO/ECN process</b>, the drawing <b>REV system</b>, Title Block fields, <b>PLM &amp; Configuration Management</b>, Deviation vs. Waiver, and <b>MRB</b> decisions.
 </p>
 </div>
 
@@ -177,7 +177,6 @@ A complete guide to engineering change management: the <b>ECO/ECN process</b>, t
   <button class="chg-tab" onclick="showChg('plm',this)">💾 PLM &amp; Config Management</button>
   <button class="chg-tab" onclick="showChg('deviation',this)">📝 Deviation / Waiver</button>
   <button class="chg-tab" onclick="showChg('mrb',this)">🔍 MRB</button>
-  <button class="chg-tab" onclick="showChg('itar',this)">🔒 ITAR / EAR</button>
 </div>
 </div>
 
@@ -347,36 +346,7 @@ The forum that decides the fate of <b>nonconforming parts</b> — those not meet
 <div class="note">⚠️ UAI (Use-As-Is) authority — for authorized personnel only! MRB Crib = a physical holding area for nonconforming parts awaiting a decision, preventing them from accidentally "rolling" into the production line.</div>
 </div>
 
-<!-- ============ ITAR/EAR ============ -->
-<div id="chg-itar" class="chg-sec">
-<div class="card"><div class="ctitle">🔒 ITAR / Export Control Requirements</div>
-<div style="font-size:12px;color:var(--muted);line-height:2.3">
-<b style="color:var(--red)">▸ ITAR:</b> International Traffic in Arms Regulations (USA)<br>
-<b style="color:var(--red)">▸ USML:</b> US Munitions List — controlled items<br>
-<b style="color:var(--orange)">▸ EAR:</b> Export Administration Regulations (civilian + dual-use)<br>
-<b style="color:var(--orange)">▸ ECCN:</b> Export Control Classification Number<br>
-<br>
-<b style="color:var(--text)">Drawing marking:</b><br>
-<div style="background:rgba(239,68,68,0.08);border:1px solid var(--red);border-radius:6px;padding:8px;font-family:monospace;font-size:11px;color:var(--red)">
-WARNING: This document contains technical data<br>
-subject to the Export Administration Regulations<br>
-(EAR). Export/transfer in violation of EAR<br>
-is prohibited. ECCN: 1C002
-</div>
-<br>
-<b style="color:var(--orange)">▸ Israel:</b> defense export control — DECA (SIBAT)<br>
-<b style="color:var(--orange)">▸ TP-10:</b> export license request forms
-</div></div>
 
-<div class="machine-grid">
-<div class="machine-card"><div class="mc-title" style="color:var(--red)">CAGE Code</div>
-<div style="font-size:12px;line-height:1.8">A 5-character code identifying a defense supplier worldwide. Appears on drawing title blocks, CoCs, purchase orders. Israel: DSPO. USA: DLIS.</div><a class="yt-btn" href="https://www.youtube.com/results?search_query=CAGE%20code%20explained" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-<div class="machine-card"><div class="mc-title" style="color:var(--orange)">Effectivity + ITAR</div>
-<div style="font-size:12px;line-height:1.8">An ITAR drawing is an "export" even via email to a foreign national! Access is restricted to US Persons or requires a license. Violation = fines and imprisonment.</div><a class="yt-btn" href="https://www.youtube.com/results?search_query=ITAR%20export%20control%20explained%20manufacturing" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
-</div>
 </div>
 
 
@@ -411,7 +381,7 @@ function toggleTheme(){
 </script>
 <script src="/analytics.js" defer></script>
 <script src="/menu.js?v=13" defer></script><script src="/gsearch.js?v=1" defer></script>
-<script src="/en/search.js?v=7" defer></script>
+<script src="/en/search.js?v=8" defer></script>
 <script src="/a11y.js?v=2" defer></script>
 <script src="/a11y-fix.js?v=1" defer></script>
 </body>

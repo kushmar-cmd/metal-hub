@@ -10,14 +10,14 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ניהול שינויים — ECO/ECN, REV, PLM, MRB, ITAR | METAL HUB</title>
-<meta name="description" content="מדריך ניהול שינויים הנדסי: תהליך ECO/ECN, מערכת REV, PLM, Deviation/Waiver, MRB, ודרישות ITAR/EAR — לניהול שינויים בתכן ובייצור.">
-<meta name="keywords" content="ניהול שינויים, ECO, ECN, REV שרטוט, PLM, MRB, ITAR, Deviation Waiver">
+<title>ניהול שינויים — ECO/ECN, REV, PLM, MRB | METAL HUB</title>
+<meta name="description" content="מדריך ניהול שינויים הנדסי: תהליך ECO/ECN, מערכת REV, PLM, Deviation/Waiver ו-MRB — לניהול שינויים בתכן ובייצור.">
+<meta name="keywords" content="ניהול שינויים, ECO, ECN, REV שרטוט, PLM, MRB, Deviation Waiver">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://metal.kushmar.com/changes.html">
 <meta property="og:title" content="ניהול שינויים — מדריך מקיף | METAL HUB">
-<meta property="og:description" content="ECO/ECN, REV, PLM, MRB, ITAR/EAR — מדריך מקיף לניהול שינויים הנדסי.">
+<meta property="og:description" content="ECO/ECN, REV, PLM, MRB — מדריך מקיף לניהול שינויים הנדסי.">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="METAL HUB">
 <meta property="og:image" content="https://metal.kushmar.com/og-image.png">
@@ -30,9 +30,9 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "ניהול שינויים — ECO/ECN, REV, PLM, MRB, ITAR",
-  "description": "מדריך ניהול שינויים הנדסי: ECO/ECN, מערכת REV, Title Block, PLM, MRB, ITAR/EAR",
-  "about": ["Engineering Change Management", "ECO", "PLM", "MRB", "ITAR"],
+  "headline": "ניהול שינויים — ECO/ECN, REV, PLM, MRB",
+  "description": "מדריך ניהול שינויים הנדסי: ECO/ECN, מערכת REV, Title Block, PLM, MRB",
+  "about": ["Engineering Change Management", "ECO", "PLM", "MRB"],
   "url": "https://metal.kushmar.com/changes.html",
   "inLanguage": "he-IL",
   "isAccessibleForFree": true,
@@ -167,7 +167,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="card">
 <h1 style="font-size:28px;font-weight:800;color:var(--text);margin-bottom:10px">ניהול שינויים הנדסי — מדריך מקיף</h1>
 <p style="font-size:13px;line-height:1.9;color:var(--muted)">
-מדריך מקיף לניהול שינויים הנדסי: תהליך <b>ECO/ECN</b>, מערכת <b>REV</b>, Title Block, <b>PLM</b> וניהול תצורה, Deviation/Waiver, <b>MRB</b>, ודרישות <b>ITAR/EAR</b> — כל מה שצריך לנהל שינויים בתכן ובייצור בצורה מבוקרת.
+מדריך מקיף לניהול שינויים הנדסי: תהליך <b>ECO/ECN</b>, מערכת <b>REV</b>, Title Block, <b>PLM</b> וניהול תצורה, Deviation/Waiver ו-<b>MRB</b> — כל מה שצריך לנהל שינויים בתכן ובייצור בצורה מבוקרת.
 </p>
 </div>
 
@@ -181,7 +181,6 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <button class="chg-tab" onclick="showChg('plm',this)">💾 PLM וניהול תצורה</button>
   <button class="chg-tab" onclick="showChg('deviation',this)">📝 Deviation / Waiver</button>
   <button class="chg-tab" onclick="showChg('mrb',this)">🔍 MRB</button>
-  <button class="chg-tab" onclick="showChg('itar',this)">🔒 ITAR / EAR</button>
 </div>
 </div>
 
@@ -351,36 +350,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="note">⚠️ סמכות UAI (Use-As-Is) — רק למוסמכים! MRB Crib = אזור פיזי לחלקים חורגים הממתינים להחלטה, מונע שהם "יתגלגלו" בטעות לשרשרת הייצור.</div>
 </div>
 
-<!-- ============ ITAR/EAR ============ -->
-<div id="chg-itar" class="chg-sec">
-<div class="card"><div class="ctitle">🔒 דרישות ITAR / בקרת יצוא</div>
-<div style="font-size:12px;color:var(--muted);line-height:2.3">
-<b style="color:var(--red)">▸ ITAR:</b> International Traffic in Arms Regulations (ארה"ב)<br>
-<b style="color:var(--red)">▸ USML:</b> US Munitions List — חומרים מבוקרים<br>
-<b style="color:var(--orange)">▸ EAR:</b> Export Administration Regulations (אזרחי+כפול שימוש)<br>
-<b style="color:var(--orange)">▸ ECCN:</b> Export Control Classification Number<br>
-<br>
-<b style="color:var(--text)">סימון על שרטוטים:</b><br>
-<div style="background:rgba(239,68,68,0.08);border:1px solid var(--red);border-radius:6px;padding:8px;font-family:monospace;font-size:11px;color:var(--red)">
-WARNING: This document contains technical data<br>
-subject to the Export Administration Regulations<br>
-(EAR). Export/transfer in violation of EAR<br>
-is prohibited. ECCN: 1C002
-</div>
-<br>
-<b style="color:var(--orange)">▸ ישראל:</b> בקרת יצוא ביטחוני — DECA (SIBAT)<br>
-<b style="color:var(--orange)">▸ TP-10:</b> טפסי בקשת רישיון יצוא
-</div></div>
 
-<div class="machine-grid">
-<div class="machine-card"><div class="mc-title" style="color:var(--red)">CAGE Code</div>
-<div style="font-size:12px;line-height:1.8">קוד 5 תווים המזהה ספק ביטחוני עולמית. מופיע בכותרת שרטוטים, CoC, פקודות רכש. ישראל: DSPO. ארה"ב: DLIS.</div><a class="yt-btn" href="https://www.youtube.com/results?search_query=CAGE%20code%20explained" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-<div class="machine-card"><div class="mc-title" style="color:var(--orange)">Effectivity + ITAR</div>
-<div style="font-size:12px;line-height:1.8">שרטוט ITAR = "יצוא" גם במייל לגורם זר! גישה מוגבלת ל-US Persons או ברישיון. הפרה = קנסות ומאסר.</div><a class="yt-btn" href="https://www.youtube.com/results?search_query=ITAR%20export%20control%20explained%20manufacturing" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
-</div>
 </div>
 
 

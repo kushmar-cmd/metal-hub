@@ -16,7 +16,7 @@ const GDT_DATA=[
   {sym:"↗",name:"Runout",en:"Runout",cat:"Runout",anim:"runout",detail:"Defines maximum wobble in a single cross-section during rotation. Datum mandatory.\n\nUse: an engine shaft, a spindle axis, a gear.\n\nSimple measurement: a dial indicator on the rotating axis."},
 ];
 let GLOSSARY=[];
-fetch('/en/glossary_en.json?v=12').then(r=>r.json()).then(d=>{GLOSSARY=d;if(document.getElementById('sec-glossary')&&document.getElementById('sec-glossary').classList.contains('active')){filterG();}}).catch(e=>console.error('glossary load failed',e));
+fetch('/en/glossary_en.json?v=13').then(r=>r.json()).then(d=>{GLOSSARY=d;if(document.getElementById('sec-glossary')&&document.getElementById('sec-glossary').classList.contains('active')){filterG();}}).catch(e=>console.error('glossary load failed',e));
 GLOSSARY.sort((a,b)=>a.he.localeCompare(b.he,'he'));
 const PITCHES={3:.5,4:.7,5:.8,6:1,8:1.25,10:1.5,12:1.75,14:2,16:2,20:2.5,24:3,27:3,30:3.5,33:3.5,36:4,39:4,42:4.5,45:4.5,48:5,52:5,56:5.5,60:5.5,64:6};
 const MATS=[
@@ -3043,7 +3043,7 @@ async function _loadTab(id) {
   const url = _lazyTabs[id];
   if (!url) return;
   try {
-    const r = await fetch(url + '?v=20');
+    const r = await fetch(url + '?v=21');
     if (!r.ok) throw new Error(r.status);
     const html = await r.text();
     // Regex-based extraction: get everything between outer div tags
@@ -3686,7 +3686,7 @@ const STATIC_INDEX = [
 {t:"ECO ECN — Engineering Change",icon:'📄',cat:'Change Management',he:'ECO ECN — שינוי הנדסי',en:'Engineering Change Order ECO ECN',tab:'changes',def:'ECR → analysis → an ECO board → implementation → REV. A change number + date + approval.'},
 {t:"REV Control — Revision Management",icon:'📄',cat:'Change Management',he:'REV Control — ניהול גרסאות',en:'Revision Control Drawing',tab:'changes',def:'A, B, C... (not I, O, Q, S, X, Z!). Rev - = before any change. P1 = preliminary.'},
 {t:"MIL-STD-100 — Engineering Drawings",icon:'📄',cat:'Change Management',he:'MIL-STD-100 — שרטוט הנדסי',en:'MIL-STD-100 Engineering Drawing',tab:'changes',def:'A defense standard for engineering drawings. Title block, REV, forbidden letters.'},
-{t:"ITAR EAR — Export Control",icon:'📄',cat:'Change Management',he:'ITAR EAR — בקרת יצוא',en:'ITAR Export Control',tab:'changes',def:'ITAR = International Traffic in Arms. USML. EAR = civilian. ECCN. Marking mandatory!'},
+{t:"ITAR EAR — Export Control",icon:'📄',cat:'Aerospace/Defense',he:'ITAR EAR — בקרת יצוא',en:'ITAR Export Control',tab:'standards',sub:'military',def:'ITAR = International Traffic in Arms. USML. EAR = civilian. ECCN. Marking mandatory!'},
 {t:"Title Block",icon:'📄',cat:'Change Management',he:'Title Block — כותרת שרטוט',en:'Drawing Title Block',tab:'changes',def:'Part Number · Rev · Material · Scale · Projection · General Tolerance · Approved By.'},
 {t:"ISO 2768-mK — Title Block Tolerance",icon:'📄',cat:'Change Management',he:'ISO 2768-mK — סובלנות כותרת',en:'ISO 2768 mK General Tolerance Title Block',tab:'changes',def:'A common default in the title block. m=medium ±0.1-0.5mm. K=geometric.'},
 // ── טכנולוגיות עיבוד ──
@@ -5014,8 +5014,8 @@ const STATIC_INDEX = [
   {icon:'📝',cat:'Change Management',he:'Where-Used — שימוש ב',en:'Where-Used',abbr:'—',tab:'glossary',def:'A list of every assembly/drawing using the part. Essential for change impact analysis.'},
   {icon:'📝',cat:'Change Management',he:'Baseline — קו בסיס',en:'Configuration Baseline',abbr:'—',tab:'glossary',def:'An approved state definition of a product. FBL/DBL/PBL. Configuration management.'},
   {icon:'📝',cat:'Change Management',he:'PLM — ניהול מחזור חיים',en:'Product Lifecycle Management',abbr:'PLM',tab:'glossary',def:'Software for managing drawings, BOM, processes. Windchill, Teamcenter, Agile.'},
-  {icon:'📝',cat:'Change Management',he:'ITAR — בקרת יצוא ביטחוני',en:'International Traffic in Arms',abbr:'ITAR',tab:'glossary',def:'USML — American regulation. Requires marking on defense drawings. ECCN.'},
-  {icon:'📝',cat:'Change Management',he:'EAR — בקרת יצוא אזרחי',en:'Export Administration Regulations',abbr:'EAR',tab:'glossary',def:'Dual-use and civilian. ECCN. Commerce Control List. Free/restricted/prohibited.'},
+  {icon:'📝',cat:'Aerospace/Defense',he:'ITAR — בקרת יצוא ביטחוני',en:'International Traffic in Arms',abbr:'ITAR',tab:'glossary',def:'USML — American regulation. Requires marking on defense drawings. ECCN.'},
+  {icon:'📝',cat:'Aerospace/Defense',he:'EAR — בקרת יצוא אזרחי',en:'Export Administration Regulations',abbr:'EAR',tab:'glossary',def:'Dual-use and civilian. ECCN. Commerce Control List. Free/restricted/prohibited.'},
   {icon:'📝',cat:'Change Management',he:'MIL-STD-100',en:'MIL-STD-100 Engineering Drawing',abbr:'—',tab:'glossary',def:'A defense standard for engineering drawings. Title block, Rev, forbidden letters, symbols.'},
   {icon:'🔩',cat:'Inserts',he:'קשיח חוט',en:'Wire Thread Insert',abbr:'STI',tab:'glossary',def:'A stainless coil insert installed into an STI bore — strengthens threads in Al and protects against galvanic corrosion.'},
   {icon:'🔩',cat:'Inserts',he:'ברז STI',en:'STI Tap',abbr:'STI',tab:'glossary',def:'A special tap for drilling Helicoil holes — larger than standard. Never use a regular tap!'},
