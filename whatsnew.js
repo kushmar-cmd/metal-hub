@@ -8,6 +8,23 @@
   "d": "2026-12-17",
   "g": [
    {
+    "he": "כלי חדש: איזה תהליך מתאים לחלק שלי?",
+    "en": "New tool: which process fits my part?",
+    "u": "explore.html#part",
+    "items": [
+     {
+      "he": "בוחרים חומר, צורה, גודל, כמות, דיוק וחספוס, ומקבלים 41 תהליכי ייצור מדורגים: מסלול עם שלב גמר כשצריך, דגמי המכונות לצפייה, פרק בקורס ומקור לכל נתון",
+      "en": "Pick the material, shape, size, quantity, tolerance and roughness, and get 41 manufacturing processes ranked: a route with a finishing step when needed, the machine models to watch, a course chapter and a source for every figure",
+      "u": "explore.html#part"
+     },
+     {
+      "he": "נמצא בחיפוש החכם, בראש דף המכונות ובתפריט הנושאים",
+      "en": "Find it in the smart search, at the top of the machines page and in the topics menu",
+      "u": "machines.html"
+     }
+    ]
+   },
+   {
     "he": "3 דגמי מכונות אינטראקטיביים חדשים",
     "en": "3 new interactive machine models",
     "u": "machines.html",
