@@ -53,9 +53,9 @@ jobs:
           H="${FTP_SERVER#ftp://}"; H="${H#ftps://}"; H="${H%/}"; H="${H%%:*}"
           ls_dir() { curl -s --max-time 40 $2 --list-only "ftp://$H/$1" --user "$FTP_USERNAME:$FTP_PASSWORD"; }
           OPT=""
+          # Encrypted FTP only: plain FTP would send the password in clear text.
           if ls_dir "" "--ssl-reqd -k" >/dev/null; then OPT="--ssl-reqd -k"; echo "Encrypted FTP (FTPS) works";
-          elif ls_dir "" "" >/dev/null; then echo "::warning::FTPS failed, plain FTP works";
-          else echo "::error::Cannot log in to the FTP server"; exit 1; fi
+          else echo "::error::Cannot log in over encrypted FTP (FTPS); plain FTP is not tried"; exit 1; fi
           # find the site folder the same way the deploy does: by its own files
           FOUND="none"
           for d in "" "metal/" "public_html/" "domains/metal.kushmar.com/public_html/" "public_html/metal/" "domains/kushmar.com/public_html/metal/"; do

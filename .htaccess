@@ -19,6 +19,9 @@ RewriteRule ^(.*)$ https://metal.kushmar.com/$1 [R=301,L]
 AddType "text/markdown; charset=utf-8" .md
 AddType "text/plain; charset=utf-8" .txt
 
+# Workflow files left on the server by an old manual deploy are not part of the site: 403
+RewriteRule ^\.github(/|$) - [F,L]
+
 # Read-only MCP server (Streamable HTTP): /mcp -> mcp.php
 RewriteRule ^mcp/?$ mcp.php [L]
 
@@ -27,6 +30,15 @@ RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
 RewriteRule ^(en/)?(index\.html)?$ $1index.md [L]
 
 <IfModule mod_headers.c>
+  # Security headers for every response
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+
   <FilesMatch "^index\.(html|md)$">
     Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"; hreflang="he", </en/index.md>; rel="alternate"; type="text/markdown"; hreflang="en", </.well-known/mcp/server-card.json>; rel="mcp-server-card"; type="application/json"'
     Header append Vary Accept
