@@ -5,6 +5,24 @@
 (function () {
   var WN = [
  {
+  "d": "2026-12-17",
+  "g": [
+   {
+    "he": "דגם מכונה אינטראקטיבי חדש",
+    "en": "New interactive machine model",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "משחזת כלים CNC בחמישה צירים (לפי ANCA MX7 Linear): כרסום נוצר ממוט קרביד, חריצים סליליים, שחרור היקפי וחריצי קצה",
+      "en": "5-axis CNC tool grinder (after the ANCA MX7 Linear): an end mill made from a carbide blank, helical flutes, peripheral relief and end gashes",
+      "u": "machine-tool-grinder.html"
+     }
+    ],
+    "k": "models"
+   }
+  ]
+ },
+ {
   "d": "2026-12-16",
   "g": [
    {
