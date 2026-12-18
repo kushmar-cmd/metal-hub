@@ -30,6 +30,18 @@
    ]
   },
   {
+   "he": "קישורי העמקה בכל דפי המכונות",
+   "en": "Further reading on every machine page",
+   "u": "machines.html",
+   "items": [
+    {
+     "he": "בתחתית כל אחד מ-101 דגמי המכונות נוספה שורת \"להעמקה\": הפרק המתאים בקורס הווידאו, הלשונית בדף הנושא, ו-3 עד 5 מונחים שנפתחים ישר במילון",
+     "en": "Each of the 101 machine models now ends with a \"Further reading\" row: the matching video course chapter, the tab on the topic page, and 3 to 5 terms that open straight in the glossary",
+     "u": "machine-cmm.html"
+    }
+   ]
+  },
+  {
    "he": "תוכן חדש בעיבוד מכני",
    "en": "New in Machining",
    "u": "machining.html",
