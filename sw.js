@@ -1,13 +1,17 @@
 /* METAL HUB service worker.
-   Pages: from the network first, so every visit gets the current page; a copy is kept, and without a connection the copy is shown.
-   Scripts, styles, images and data: from the copy at once, refreshed in the background (their addresses carry ?v= when they change).
+   Updates reach everyone who installed the app:
+   - Pages, and files whose address has no ?v=: from the server first, checked against the server every time (a 304 costs almost nothing),
+     so a change on the site shows on the next visit. A copy is kept, and without a connection the copy is shown.
+   - Files whose address carries ?v= (a new version is a new address): the copy at once, refreshed from the server in the background.
+   - This file (sw.js) is served with no-cache: the browser finds a new version on the next visit, and it takes over at once (skipWaiting + claim).
+   - pwa.js checks the open page again when the app comes back to the screen, and reloads it if the page changed on the server.
    Videos (.mp4) are never stored: they play from the server, and need a connection.
    To change the rules, raise VERSION: the old copies are deleted when the new worker takes over. */
 'use strict';
-var VERSION = 'v1';
+var VERSION = 'v2';
 var PAGES = 'mh-pages-' + VERSION;
 var ASSETS = 'mh-assets-' + VERSION;
-var MAX_PAGES = 400;
+var MAX_PAGES = 400, MAX_ASSETS = 600;
 var SHELL = ['/', '/en/', '/manifest.webmanifest', '/en/manifest.webmanifest', '/img/app/icon-192.png', '/img/app/icon-512.png', '/favicon-192.png'];
 
 self.addEventListener('install', function (event) {
@@ -65,10 +69,25 @@ self.addEventListener('fetch', function (event) {
     }));
     return;
   }
+  var versioned = /[?&]v=/.test(url.search);
+  if (!versioned) {
+    // from the server, checked every time; the copy only without a connection
+    event.respondWith(fetch(new Request(req, { cache: 'no-cache' })).then(function (res) {
+      if (res && res.ok && res.type === 'basic') {
+        var copy = res.clone();
+        caches.open(ASSETS).then(function (c) { return c.put(req, copy); }).then(function () { return trim(ASSETS, MAX_ASSETS); });
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(req).then(function (hit) { return hit || Response.error(); });
+    }));
+    return;
+  }
+  // versioned: the copy at once, refreshed in the background
   event.respondWith(caches.open(ASSETS).then(function (c) {
     return c.match(req).then(function (hit) {
       var net = fetch(req).then(function (res) {
-        if (res && res.ok && res.type === 'basic') { c.put(req, res.clone()); }
+        if (res && res.ok && res.type === 'basic') { c.put(req, res.clone()).then(function () { return trim(ASSETS, MAX_ASSETS); }); }
         return res;
       });
       if (hit) { try { event.waitUntil(net.catch(function () {})); } catch (e) { /* the refresh still runs */ } return hit; }
