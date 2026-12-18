@@ -15,7 +15,8 @@ function mhSplash() {
   document.head.appendChild(css);
   var root = document.createElement('div'); root.id = 'mh-splash'; root.setAttribute('aria-hidden', 'true');
   var cv = document.createElement('canvas'); root.appendChild(cv);
-  document.body.appendChild(root);
+  // outside <body>: some pages rebuild their body after loading, which would remove the splash with it
+  document.documentElement.appendChild(root);
   var ctx = cv.getContext('2d');
   var logo = new Image(); logo.src = '/favicon-512.png';
   var LANG = (document.documentElement.lang || 'he').slice(0, 2) === 'en' ? 'en' : 'he', TAG = { he: 'הנדסת מכונות · חומרים · תהליכי ייצור', en: 'Mechanical engineering · Materials · Manufacturing' };
@@ -24,7 +25,7 @@ function mhSplash() {
 
   function size() {
     DPR = Math.min(2, window.devicePixelRatio || 1);
-    W = cv.clientWidth; H = cv.clientHeight;
+    W = cv.clientWidth || window.innerWidth; H = cv.clientHeight || window.innerHeight;
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
   }
   window.addEventListener('resize', size);
@@ -106,6 +107,8 @@ function mhSplash() {
     if (!t0) { t0 = now; last = now; }
     var t = now - t0, dt = Math.min(.05, (now - last) / 1000); last = now;
     if (reduce) t = T.end - 600;
+    // the size is checked every frame: on some pages the first measure comes before the layout settles (a 300 × 150 canvas)
+    if (cv.clientWidth !== W || cv.clientHeight !== H) size();
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.direction = 'ltr'; ctx.textAlign = 'left'; // the page is RTL; the name is laid out left to right
