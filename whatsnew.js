@@ -8,8 +8,8 @@
  "d": "2026-12-18",
  "g": [
   {
-   "he": "3 דגמי מכונות אינטראקטיביים חדשים",
-   "en": "3 new interactive machine models",
+   "he": "4 דגמי מכונות אינטראקטיביים חדשים",
+   "en": "4 new interactive machine models",
    "u": "machines.html",
    "items": [
     {
@@ -26,6 +26,11 @@
      "he": "מכונת בדיקת דליפה בירידת לחץ עם שתי תחנות (לפי Logitech Automazione): מילוי, ייצוב ובדיקה, חלק אטום מול חלק דולף, וסימון תקין ופסול",
      "en": "Two-station pressure decay leak testing machine (after Logitech Automazione): fill, stabilise and test, a tight part against a leaking one, and OK/NOK marking",
      "u": "machine-pressure-decay-leak-test.html"
+    },
+    {
+     "he": "מכונת סימון בלייזר סיב (לפי Trotec SpeedMarker 1600): מראות גלוונומטר ועדשת F-theta כותבות טקסט, מילוי ומספר סידורי על שני פלנג'ים, עם מציאת מוקד והשוואה בין סימון בלי חפיפה ועם חפיפה",
+     "en": "Fiber laser marking machine (after the Trotec SpeedMarker 1600): galvo mirrors and an F-theta lens write text, a fill and a serial number on two flanges, with a focus finder and a mark without and with pulse overlap",
+     "u": "machine-laser-marking.html"
     }
    ]
   },
@@ -35,8 +40,8 @@
    "u": "machines.html",
    "items": [
     {
-     "he": "בתחתית כל אחד מ-101 דגמי המכונות נוספה שורת \"להעמקה\": הפרק המתאים בקורס הווידאו, הלשונית בדף הנושא, ו-3 עד 5 מונחים שנפתחים ישר במילון",
-     "en": "Each of the 101 machine models now ends with a \"Further reading\" row: the matching video course chapter, the tab on the topic page, and 3 to 5 terms that open straight in the glossary",
+     "he": "בתחתית כל אחד מ-102 דגמי המכונות נוספה שורת \"להעמקה\": הפרק המתאים בקורס הווידאו, הלשונית בדף הנושא, ו-3 עד 5 מונחים שנפתחים ישר במילון",
+     "en": "Each of the 102 machine models now ends with a \"Further reading\" row: the matching video course chapter, the tab on the topic page, and 3 to 5 terms that open straight in the glossary",
      "u": "machine-cmm.html"
     }
    ]
