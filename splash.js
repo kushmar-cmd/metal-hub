@@ -102,10 +102,14 @@ function mhSplash() {
   }
 
   // ---- one frame -------------------------------------------------------------------------------------------------------------------
-  var alpha = 0, last = 0, landFrom = null;
+  var alpha = 0, last = 0, landFrom = null, acc = 0;
   function frame(now) {
-    if (!t0) { t0 = now; last = now; }
-    var t = now - t0, dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (!t0) { t0 = now; last = now; acc = 0; }
+    // the clock counts drawn frames (at most 50 ms each), not wall time: when the page is busy loading
+    // (the smart search parses about 2 MB of data), the animation waits instead of skipping the raw bar and the cut
+    var dt = Math.min(.05, (now - last) / 1000); last = now;
+    acc += dt * 1000;
+    var t = acc;
     if (reduce) t = T.end - 600;
     // the size is checked every frame: on some pages the first measure comes before the layout settles (a 300 × 150 canvas)
     if (cv.clientWidth !== W || cv.clientHeight !== H) size();
