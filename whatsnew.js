@@ -8,14 +8,19 @@
  "d": "2026-12-18",
  "g": [
   {
-   "he": "דגם מכונה אינטראקטיבי חדש",
-   "en": "New interactive machine model",
+   "he": "2 דגמי מכונות אינטראקטיביים חדשים",
+   "en": "2 new interactive machine models",
    "u": "machines.html",
    "items": [
     {
      "he": "תא בדיקת לחץ הידרוסטטי ופיצוץ (לפי AirMo TestMaster 30096HT): צינור נירוסטה עובר מילוי, בדיקת הוכחה והחזקה, ועלייה בלחץ עד שהוא נקרע",
      "en": "Hydrostatic pressure and burst test chamber (after the AirMo TestMaster 30096HT): a stainless pipe is filled, proof tested and held, and pressurised until it splits",
      "u": "machine-hydrostatic-burst-test.html"
+    },
+    {
+     "he": "מערכת בדיקת דליפות בהליום עם תא ואקום (לפי DILO): בדיקה גסה, שאיבה, מילוי הליום ומדידה בספקטרומטר מסה, חלק תקין מול חלק דולף",
+     "en": "Helium leak testing unit with a vacuum chamber (after DILO): gross check, pump-down, helium fill and a mass spectrometer reading, a sound part against a leaking one",
+     "u": "machine-helium-leak-test.html"
     }
    ]
   },
