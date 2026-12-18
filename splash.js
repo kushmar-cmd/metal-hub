@@ -171,7 +171,11 @@ function mhSplash() {
     ctx.fillStyle = 'rgba(0,0,0,' + (.35 * (1 - shrink)).toFixed(3) + ')'; ctx.beginPath(); ctx.ellipse(0, R * Math.cos(tilt) + depth * Math.sin(tilt) + 14 * s, R * .9, R * .12 + 4, 0, 0, Math.PI * 2); ctx.fill();
     rim(R, tilt, depth, ease(seg(t, T.cutA + 300, T.turnB)));
     ctx.save(); ctx.scale(1, Math.cos(tilt)); ctx.rotate(alpha);
-    if (logo.complete && logo.naturalWidth) ctx.drawImage(logo, -R, -R, 2 * R, 2 * R);
+    // the logo only where the face is already cut: the ring outside the faced radius (nothing at the start, also while fading in)
+    if (logo.complete && logo.naturalWidth && rc < R - .5) {
+      ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); if (rc > .5) ctx.arc(0, 0, rc, 0, Math.PI * 2, true); ctx.clip('evenodd');
+      ctx.drawImage(logo, -R, -R, 2 * R, 2 * R); ctx.restore();
+    }
     // the raw stock still standing inside the faced radius
     if (rc > .5) stock(rc, alpha);
     ctx.restore();
