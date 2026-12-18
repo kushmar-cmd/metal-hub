@@ -4,6 +4,77 @@
    uhe (group or item): a link shown on the Hebrew page only, for content that has no English page yet */
 (function () {
   var WN = [
+{
+ "d": "2026-12-18",
+ "g": [
+  {
+   "he": "תוכן חדש בעיבוד מכני",
+   "en": "New in Machining",
+   "u": "machining.html",
+   "items": [
+    {
+     "he": "לשונית תכנות CNC: קודי G ו-M, תוכנית לדוגמה עם הסבר לכל שורה, G71 במחרטה ואותו מחזור ב-Fanuc, Heidenhain ו-Siemens",
+     "en": "CNC Programming tab: G and M codes, a sample program explained line by line, lathe G71, and the same cycle on Fanuc, Heidenhain and Siemens",
+     "u": "machining.html#sub=cnc"
+    },
+    {
+     "he": "לשונית בטיחות מכונות: ISO 12100, בורר PLr לפי ISO 13849-1, נעילה ותיוג והחקיקה בישראל",
+     "en": "Machine Safety tab: ISO 12100, a PLr selector per ISO 13849-1, lockout/tagout and Israeli law",
+     "u": "machining.html#sub=safety"
+    }
+   ]
+  },
+  {
+   "he": "תוכן חדש בתמחיר",
+   "en": "New in Pricing",
+   "u": "pricing.html",
+   "items": [
+    {
+     "he": "לשונית ייצור רזה: מחשבוני OEE, טאקט וחוק ליטל, SMED ו-5S",
+     "en": "Lean Production tab: OEE, takt and Little's law calculators, SMED and 5S",
+     "u": "pricing.html#sub=lean"
+    },
+    {
+     "he": "לשונית רכש ושרשרת אספקה: בקשה להצעת מחיר, Incoterms 2020, תעודות EN 10204, FAI ובקרת ספקים",
+     "en": "Purchasing & Supply Chain tab: RFQ checklist, Incoterms 2020, EN 10204 certificates, FAI and supplier control",
+     "u": "pricing.html#sub=purchase"
+    }
+   ]
+  },
+  {
+   "he": "4 מחשבונים חדשים ו-ISO 13715",
+   "en": "4 new calculators and ISO 13715",
+   "u": "calc.html",
+   "items": [
+    {
+     "he": "זמן מחזור מתוך מאפייני החלק והסטת כלי בולט",
+     "en": "Cycle time from part features and overhanging tool deflection",
+     "u": "machining.html#sub=formulas"
+    },
+    {
+     "he": "חוזק ריתוך מילוי (EN 1993-1-8, AWS D1.1)",
+     "en": "Fillet weld strength (EN 1993-1-8, AWS D1.1)",
+     "u": "welding.html#sub=prep"
+    },
+    {
+     "he": "אורך הברגה מינימלי בחור מוברג",
+     "en": "Minimum thread engagement in a tapped hole",
+     "u": "threads.html#sub=tapping"
+    },
+    {
+     "he": "סימון שוליים לא מוגדרים לפי ISO 13715",
+     "en": "Undefined edge indication per ISO 13715",
+     "u": "standards.html"
+    },
+    {
+     "he": "11 מונחים חדשים במילון",
+     "en": "11 new glossary terms",
+     "u": "glossary.html"
+    }
+   ]
+  }
+ ]
+},
  {
   "d": "2026-12-17",
   "g": [

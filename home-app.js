@@ -16,7 +16,7 @@ const GDT_DATA=[
   {sym:"↗",name:"זריקה",en:"Runout",cat:"זריקה",anim:"runout",detail:"מגדיר נדנוד מרבי בחתך יחיד בסיבוב. Datum חובה.\n\nשימוש: גל מנוע, ספינדל, גלגל שיניים.\n\nמדידה פשוטה: מד גלגולים על ציר המסתובב."},
 ];
 let GLOSSARY=[];
-fetch('data/glossary.json?v=13').then(r=>r.json()).then(d=>{GLOSSARY=d;if(document.getElementById('sec-glossary')&&document.getElementById('sec-glossary').classList.contains('active')){filterG();}}).catch(e=>console.error('glossary load failed',e));
+fetch('data/glossary.json?v=14').then(r=>r.json()).then(d=>{GLOSSARY=d;if(document.getElementById('sec-glossary')&&document.getElementById('sec-glossary').classList.contains('active')){filterG();}}).catch(e=>console.error('glossary load failed',e));
 GLOSSARY.sort((a,b)=>a.he.localeCompare(b.he,'he'));
 const PITCHES={3:.5,4:.7,5:.8,6:1,8:1.25,10:1.5,12:1.75,14:2,16:2,20:2.5,24:3,27:3,30:3.5,33:3.5,36:4,39:4,42:4.5,45:4.5,48:5,52:5,56:5.5,60:5.5,64:6};
 const MATS=[
@@ -3045,7 +3045,7 @@ async function _loadTab(id) {
   const url = _lazyTabs[id];
   if (!url) return;
   try {
-    const r = await fetch(url + '?v=21');
+    const r = await fetch(url + '?v=22');
     if (!r.ok) throw new Error(r.status);
     const html = await r.text();
     // Regex-based extraction: get everything between outer div tags
@@ -3688,7 +3688,7 @@ const STATIC_INDEX = [
 {icon:'📄',cat:'ניהול שינויים',he:'ECO ECN — שינוי הנדסי',en:'Engineering Change Order ECO ECN',tab:'changes',def:'ECR → ניתוח → ECO Board → יישום → REV. מספר שינוי + תאריך + אישור.'},
 {icon:'📄',cat:'ניהול שינויים',he:'REV Control — ניהול גרסאות',en:'Revision Control Drawing',tab:'changes',def:'A, B, C... (לא I, O, Q, S, X, Z!). Rev - = טרם שינוי. P1 = Preliminary.'},
 {icon:'📄',cat:'ניהול שינויים',he:'MIL-STD-100 — שרטוט הנדסי',en:'MIL-STD-100 Engineering Drawing',tab:'changes',def:'תקן ביטחוני לשרטוטים הנדסיים. כותרת, REV, אותיות אסורות.'},
-{icon:'📄',cat:'תעופה/ביטחוני',he:'ITAR EAR — בקרת יצוא',en:'ITAR Export Control',tab:'standards',sub:'military',def:'ITAR = International Traffic in Arms. USML. EAR = אזרחי. ECCN. חובה לסמן!'},
+{icon:'📄',cat:'תעופה/ביטחוני',he:'ITAR EAR — בקרת יצוא',en:'ITAR Export Control',tab:'standards',sub:'military',def:'ITAR = International Traffic in Arms. USML. EAR = אזרחי. ECCN. חובה לסמן!'},{icon:'💻',cat:'עיבוד מכני',he:'תכנות CNC — קודי G ו-M, מחזורים, Fanuc / Heidenhain / Siemens',en:'CNC programming G-code M-code canned cycle G71 G83 work offset G54 Heidenhain Siemens post processor',tab:'machining',sub:'cnc',def:'מבנה תוכנית לפי ISO 6983-1, טבלת קודי G ו-M, תוכנית לדוגמה עם הסבר לכל שורה, G71/G70 במחרטה, אותו מחזור בשלושה בקרים, ושרשרת CAM ו-Post.'},{icon:'🦺',cat:'עיבוד מכני',he:'בטיחות מכונות — ISO 12100, PL לפי ISO 13849, נעילה ותיוג',en:'machine safety ISO 12100 risk assessment ISO 13849 performance level PLr LOTO lockout tagout guard interlock ISO 23125 ISO 16090',tab:'machining',sub:'safety',def:'הערכת סיכונים ושלושת צעדי ההפחתה, בורר PLr, מיגון ומרחקים, תקנים לפי סוג מכונה, נוהל נעילה ותיוג, סיכונים במכונות עיבוד והחקיקה בישראל.'},{icon:'🏭',cat:'תמחיר',he:'ייצור רזה — OEE, זמן טאקט, חוק ליטל, SMED, 5S',en:'lean OEE takt time Little\'s law WIP lead time SMED quick changeover 5S seven wastes muda',tab:'pricing',sub:'lean',def:'מחשבוני OEE, טאקט וזמן אספקה, הכנה מהירה בעיבוד שבבי, שבעת הבזבוזים ו-5S, עם מקורות.'},{icon:'🤝',cat:'תמחיר',he:'רכש ושרשרת אספקה — RFQ, Incoterms, EN 10204, FAI, AS9100',en:'purchasing supply chain RFQ Incoterms 2020 EN 10204 3.1 certificate AS9102 FAI AS9100 8.4 flow down supplier',tab:'pricing',sub:'purchase',def:'רשימת בדיקה לבקשת הצעת מחיר, טבלת 11 כללי Incoterms 2020, סוגי תעודות EN 10204, טופסי AS9102 ובקרת ספקים לפי AS9100D.'},{icon:'◤',cat:'תקנים',he:'ISO 13715 — סימון שוליים לא מוגדרים (גרד, הסרת חומר)',en:'ISO 13715 edges of undefined shape burr undercut passing edge symbol break sharp edges',tab:'standards',sub:'gdt_std',def:'משמעות הסימנים +, − ו-±, איך כותבים גודל, כיוון וציון כללי לכל החלק.'},{icon:'⏱️',cat:'מחשבונים',he:'מחשבון זמן מחזור מתוך מאפייני החלק',en:'cycle time estimate machining time turning drilling milling setup cost per part',tab:'machining',sub:'formulas',def:'חריטה, הקצעה, קידוח וכרסום, תוספות לא-חיתוך, הכנה לחלק ועלות זמן מכונה.'},{icon:'📐',cat:'מחשבונים',he:'מחשבון הסטת כלי בולט',en:'tool deflection end mill overhang stickout cantilever',tab:'machining',sub:'formulas',def:'סטיית קצה של כרסום בקצה לפי F·L³/(3·E·I), קרביד או HSS.'},{icon:'🔥',cat:'מחשבונים',he:'מחשבון חוזק ריתוך מילוי (EN 1993-1-8, AWS D1.1)',en:'fillet weld strength throat EN 1993-1-8 AWS D1.1 FEXX',tab:'welding',sub:'prep',def:'גרון אפקטיבי, תסבולת לפי השיטה הפשוטה של EN 1993-1-8 או מאמץ מותר לפי AWS, וניצולת.'},{icon:'🔩',cat:'מחשבונים',he:'מחשבון אורך הברגה מינימלי בחור מוברג',en:'thread engagement length tapped hole stripping Machinery\'s Handbook',tab:'threads',sub:'tapping',def:'Le ו-J לפי Machinery\'s Handbook, אורך נדרש בחומר חלש מהבורג.'},
 {icon:'📄',cat:'ניהול שינויים',he:'Title Block — כותרת שרטוט',en:'Drawing Title Block',tab:'changes',def:'Part Number · Rev · Material · Scale · Projection · General Tolerance · Approved By.'},
 {icon:'📄',cat:'ניהול שינויים',he:'ISO 2768-mK — סובלנות כותרת',en:'ISO 2768 mK General Tolerance Title Block',tab:'changes',def:'ברירת מחדל נפוצה בכותרת שרטוט. m=בינוני±0.1-0.5mm. K=גיאומטרי.'},
 // ── טכנולוגיות עיבוד ──

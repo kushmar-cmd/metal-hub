@@ -16,7 +16,7 @@ const GDT_DATA=[
   {sym:"↗",name:"Runout",en:"Runout",cat:"Runout",anim:"runout",detail:"Defines maximum wobble in a single cross-section during rotation. Datum mandatory.\n\nUse: an engine shaft, a spindle axis, a gear.\n\nSimple measurement: a dial indicator on the rotating axis."},
 ];
 let GLOSSARY=[];
-fetch('/en/glossary_en.json?v=13').then(r=>r.json()).then(d=>{GLOSSARY=d;if(document.getElementById('sec-glossary')&&document.getElementById('sec-glossary').classList.contains('active')){filterG();}}).catch(e=>console.error('glossary load failed',e));
+fetch('/en/glossary_en.json?v=14').then(r=>r.json()).then(d=>{GLOSSARY=d;if(document.getElementById('sec-glossary')&&document.getElementById('sec-glossary').classList.contains('active')){filterG();}}).catch(e=>console.error('glossary load failed',e));
 GLOSSARY.sort((a,b)=>a.he.localeCompare(b.he,'he'));
 const PITCHES={3:.5,4:.7,5:.8,6:1,8:1.25,10:1.5,12:1.75,14:2,16:2,20:2.5,24:3,27:3,30:3.5,33:3.5,36:4,39:4,42:4.5,45:4.5,48:5,52:5,56:5.5,60:5.5,64:6};
 const MATS=[
@@ -3043,7 +3043,7 @@ async function _loadTab(id) {
   const url = _lazyTabs[id];
   if (!url) return;
   try {
-    const r = await fetch(url + '?v=21');
+    const r = await fetch(url + '?v=22');
     if (!r.ok) throw new Error(r.status);
     const html = await r.text();
     // Regex-based extraction: get everything between outer div tags
@@ -3687,6 +3687,15 @@ const STATIC_INDEX = [
 {t:"REV Control — Revision Management",icon:'📄',cat:'Change Management',he:'REV Control — ניהול גרסאות',en:'Revision Control Drawing',tab:'changes',def:'A, B, C... (not I, O, Q, S, X, Z!). Rev - = before any change. P1 = preliminary.'},
 {t:"MIL-STD-100 — Engineering Drawings",icon:'📄',cat:'Change Management',he:'MIL-STD-100 — שרטוט הנדסי',en:'MIL-STD-100 Engineering Drawing',tab:'changes',def:'A defense standard for engineering drawings. Title block, REV, forbidden letters.'},
 {t:"ITAR EAR — Export Control",icon:'📄',cat:'Aerospace/Defense',he:'ITAR EAR — בקרת יצוא',en:'ITAR Export Control',tab:'standards',sub:'military',def:'ITAR = International Traffic in Arms. USML. EAR = civilian. ECCN. Marking mandatory!'},
+{t:"CNC programming — G and M codes, cycles, Fanuc / Heidenhain / Siemens",icon:'💻',cat:'Machining',he:'תכנות CNC — קודי G ו-M, מחזורים, Fanuc / Heidenhain / Siemens',en:'CNC programming G-code M-code canned cycle G71 G83 work offset G54 Heidenhain Siemens post processor',tab:'machining',sub:'cnc',def:'Program structure per ISO 6983-1, G- and M-code tables, a sample program with an explanation for every line, lathe G71/G70, the same cycle on three controls, and the CAM and post chain.'},
+{t:"Machine safety — ISO 12100, PL per ISO 13849, lockout/tagout",icon:'🦺',cat:'Machining',he:'בטיחות מכונות — ISO 12100, PL לפי ISO 13849, נעילה ותיוג',en:'machine safety ISO 12100 risk assessment ISO 13849 performance level PLr LOTO lockout tagout guard interlock ISO 23125 ISO 16090',tab:'machining',sub:'safety',def:'Risk assessment and the three reduction steps, a PLr selector, guards and distances, standards by machine type, lockout/tagout, machine-tool hazards and Israeli law.'},
+{t:"Lean production — OEE, takt time, Little's law, SMED, 5S",icon:'🏭',cat:'Pricing',he:'ייצור רזה — OEE, זמן טאקט, חוק ליטל, SMED, 5S',en:'lean OEE takt time Little\'s law WIP lead time SMED quick changeover 5S seven wastes muda',tab:'pricing',sub:'lean',def:'OEE, takt and lead-time calculators, quick changeover on machine tools, the seven wastes and 5S, with sources.'},
+{t:"Purchasing & supply chain — RFQ, Incoterms, EN 10204, FAI, AS9100",icon:'🤝',cat:'Pricing',he:'רכש ושרשרת אספקה — RFQ, Incoterms, EN 10204, FAI, AS9100',en:'purchasing supply chain RFQ Incoterms 2020 EN 10204 3.1 certificate AS9102 FAI AS9100 8.4 flow down supplier',tab:'pricing',sub:'purchase',def:'An RFQ checklist, the 11 Incoterms 2020 rules, EN 10204 certificate types, AS9102 forms and supplier control per AS9100D.'},
+{t:"ISO 13715 — edges of undefined shape (burr, undercut)",icon:'◤',cat:'Standards',he:'ISO 13715 — סימון שוליים לא מוגדרים (גרד, הסרת חומר)',en:'ISO 13715 edges of undefined shape burr undercut passing edge symbol break sharp edges',tab:'standards',sub:'gdt_std',def:'What +, − and ± mean, how to write the size, direction and a general indication for the whole part.'},
+{t:"Cycle time estimate from part features",icon:'⏱️',cat:'Calculators',he:'מחשבון זמן מחזור מתוך מאפייני החלק',en:'cycle time estimate machining time turning drilling milling setup cost per part',tab:'machining',sub:'formulas',def:'Turning, facing, drilling and milling, non-cutting allowances, setup per part and machine-time cost.'},
+{t:"Overhanging tool deflection calculator",icon:'📐',cat:'Calculators',he:'מחשבון הסטת כלי בולט',en:'tool deflection end mill overhang stickout cantilever',tab:'machining',sub:'formulas',def:'End-mill tip deflection by F·L³/(3·E·I), carbide or HSS.'},
+{t:"Fillet weld strength calculator (EN 1993-1-8, AWS D1.1)",icon:'🔥',cat:'Calculators',he:'מחשבון חוזק ריתוך מילוי (EN 1993-1-8, AWS D1.1)',en:'fillet weld strength throat EN 1993-1-8 AWS D1.1 FEXX',tab:'welding',sub:'prep',def:'Effective throat, EN 1993-1-8 simplified resistance or AWS allowable stress, and utilisation.'},
+{t:"Minimum thread engagement calculator",icon:'🔩',cat:'Calculators',he:'מחשבון אורך הברגה מינימלי בחור מוברג',en:'thread engagement length tapped hole stripping Machinery\'s Handbook',tab:'threads',sub:'tapping',def:'Le and J per Machinery\'s Handbook, required length in a material weaker than the bolt.'},
 {t:"Title Block",icon:'📄',cat:'Change Management',he:'Title Block — כותרת שרטוט',en:'Drawing Title Block',tab:'changes',def:'Part Number · Rev · Material · Scale · Projection · General Tolerance · Approved By.'},
 {t:"ISO 2768-mK — Title Block Tolerance",icon:'📄',cat:'Change Management',he:'ISO 2768-mK — סובלנות כותרת',en:'ISO 2768 mK General Tolerance Title Block',tab:'changes',def:'A common default in the title block. m=medium ±0.1-0.5mm. K=geometric.'},
 // ── טכנולוגיות עיבוד ──
