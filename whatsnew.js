@@ -8,8 +8,8 @@
  "d": "2026-12-18",
  "g": [
   {
-   "he": "2 דגמי מכונות אינטראקטיביים חדשים",
-   "en": "2 new interactive machine models",
+   "he": "3 דגמי מכונות אינטראקטיביים חדשים",
+   "en": "3 new interactive machine models",
    "u": "machines.html",
    "items": [
     {
@@ -21,6 +21,11 @@
      "he": "מערכת בדיקת דליפות בהליום עם תא ואקום (לפי DILO): בדיקה גסה, שאיבה, מילוי הליום ומדידה בספקטרומטר מסה, חלק תקין מול חלק דולף",
      "en": "Helium leak testing unit with a vacuum chamber (after DILO): gross check, pump-down, helium fill and a mass spectrometer reading, a sound part against a leaking one",
      "u": "machine-helium-leak-test.html"
+    },
+    {
+     "he": "מכונת בדיקת דליפה בירידת לחץ עם שתי תחנות (לפי Logitech Automazione): מילוי, ייצוב ובדיקה, חלק אטום מול חלק דולף, וסימון תקין ופסול",
+     "en": "Two-station pressure decay leak testing machine (after Logitech Automazione): fill, stabilise and test, a tight part against a leaking one, and OK/NOK marking",
+     "u": "machine-pressure-decay-leak-test.html"
     }
    ]
   },
