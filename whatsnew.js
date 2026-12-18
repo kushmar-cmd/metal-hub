@@ -8,6 +8,18 @@
  "d": "2026-12-18",
  "g": [
   {
+   "he": "דגם מכונה אינטראקטיבי חדש",
+   "en": "New interactive machine model",
+   "u": "machines.html",
+   "items": [
+    {
+     "he": "תא בדיקת לחץ הידרוסטטי ופיצוץ (לפי AirMo TestMaster 30096HT): צינור נירוסטה עובר מילוי, בדיקת הוכחה והחזקה, ועלייה בלחץ עד שהוא נקרע",
+     "en": "Hydrostatic pressure and burst test chamber (after the AirMo TestMaster 30096HT): a stainless pipe is filled, proof tested and held, and pressurised until it splits",
+     "u": "machine-hydrostatic-burst-test.html"
+    }
+   ]
+  },
+  {
    "he": "תוכן חדש בעיבוד מכני",
    "en": "New in Machining",
    "u": "machining.html",
