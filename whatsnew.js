@@ -8,6 +8,17 @@
  "d": "2026-12-18",
  "g": [
   {
+   "he": "METAL HUB כאפליקציה",
+   "en": "METAL HUB as an app",
+   "items": [
+    {
+     "he": "אפשר להתקין את האתר כאפליקציה ישר מהדפדפן, בטלפון ובמחשב, בלי חנות אפליקציות. דפים שכבר נפתחו נשמרים במכשיר ועובדים גם בלי רשת. הסרטונים מתנגנים מהשרת",
+     "en": "The site can be installed as an app straight from the browser, on a phone or a computer, with no app store. Pages already opened are kept on the device and work offline. The videos play from the server",
+     "u": "index.html"
+    }
+   ]
+  },
+  {
    "he": "4 דגמי מכונות אינטראקטיביים חדשים",
    "en": "4 new interactive machine models",
    "u": "machines.html",
