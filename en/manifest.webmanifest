@@ -58,19 +58,6 @@
       ]
     },
     {
-      "name": "Glossary",
-      "short_name": "Glossary",
-      "description": "Engineering glossary",
-      "url": "/en/glossary.html",
-      "icons": [
-        {
-          "src": "/img/app/sc-glossary.png",
-          "sizes": "96x96",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
       "name": "Materials",
       "short_name": "Materials",
       "description": "Engineering materials database",

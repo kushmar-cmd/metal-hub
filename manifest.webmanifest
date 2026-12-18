@@ -58,19 +58,6 @@
       ]
     },
     {
-      "name": "מילון מונחים",
-      "short_name": "מילון מונחים",
-      "description": "מילון מונחים הנדסיים",
-      "url": "/glossary.html",
-      "icons": [
-        {
-          "src": "/img/app/sc-glossary.png",
-          "sizes": "96x96",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
       "name": "חומרים",
       "short_name": "חומרים",
       "description": "מסד חומרי גלם",
