@@ -11,8 +11,77 @@
   "background_color": "#0d1117",
   "theme_color": "#0d1117",
   "icons": [
-    { "src": "/img/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/img/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/img/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "/img/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/app/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Smart search",
+      "short_name": "Smart search",
+      "description": "Search the whole site",
+      "url": "/en/explore.html",
+      "icons": [
+        {
+          "src": "/img/app/sc-search.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Machine models",
+      "short_name": "Machine models",
+      "description": "Interactive machine models",
+      "url": "/en/machines.html",
+      "icons": [
+        {
+          "src": "/img/app/sc-machines.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Glossary",
+      "short_name": "Glossary",
+      "description": "Engineering glossary",
+      "url": "/en/glossary.html",
+      "icons": [
+        {
+          "src": "/img/app/sc-glossary.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Materials",
+      "short_name": "Materials",
+      "description": "Engineering materials database",
+      "url": "/en/materials.html",
+      "icons": [
+        {
+          "src": "/img/app/sc-materials.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }
