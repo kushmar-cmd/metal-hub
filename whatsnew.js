@@ -16,6 +16,11 @@
      "he": "מדפסת SLA (לפי 3D Systems ProX 800): לייזר UV מצייר על פני שרף נוזלי, והחלק נבנה שכבה אחרי שכבה בתוך האמבט. עם הדגמה של עומק ההתקשות מול עובי השכבה",
      "en": "SLA printer (after the 3D Systems ProX 800): a UV laser draws on the surface of a liquid resin, and the part is built layer by layer in the vat. With a demo of cure depth against layer thickness",
      "u": "machine-sla-printer.html"
+    },
+    {
+     "he": "מדפסת SLS (לפי EOS FORMIGA P 110 Velocis): לייזר CO₂ ממיס אבקת ניילון מחוממת, ושני חלקים נבנים בתוך האבקה בלי תמיכות. עם חלון התהליך ומה קורה כשהמצע קר מדי",
+     "en": "SLS printer (after the EOS FORMIGA P 110 Velocis): a CO₂ laser melts heated nylon powder, and two parts are built in the powder with no supports. With the processing window and what happens when the bed is too cold",
+     "u": "machine-sls-printer.html"
     }
    ]
   }
