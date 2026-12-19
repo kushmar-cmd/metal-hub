@@ -41,6 +41,11 @@
      "he": "משחזת קואורדינטות (לפי Moore 450 CPZ): גלגל קטן על טורבינת אוויר מקיף את מרכז הקדח ועולה ויורד בו, וארבעה קדחים בלוח מוקשה מושחזים למידה. עם הדגמה של תיקון שחיקת הגלגל בציר U",
      "en": "Jig grinder (after the Moore 450 CPZ): a small wheel on an air turbine circles the centre of the hole and moves up and down in it, and four holes in a hardened plate are ground to size. With a demo of wheel wear compensation on the U axis",
      "u": "machine-jig-grinder.html"
+    },
+    {
+     "he": "משחזת פנים (לפי STUDER S131): גלגל קטן על מוט דק משחיז קדח בטבעת מוקשה, וצריח עם ארבעה צירים מביא גם גשש למדידה. עם הדגמה של כיפוף המוט ומחזורי גמר",
+     "en": "Internal grinder (after the STUDER S131): a small wheel on a slender quill grinds a bore in a hardened ring, and a four-spindle turret also brings a probe to measure. With a demo of quill bending and spark-out",
+     "u": "machine-internal-grinder.html"
     }
    ]
   }
