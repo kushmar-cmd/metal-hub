@@ -26,6 +26,11 @@
      "he": "מכונת עיבוד אלקטרוכימי ECM (לפי EMAG ECM PTS): קתודה בצורת להב שוקעת בחלק בלי לגעת בו, והמרווח מתייצב לפי חוק פאראדיי. עם השוואה בין DC ל-PECM",
      "en": "Electrochemical machining (ECM) machine (after the EMAG ECM PTS): a blade-shaped cathode sinks into the part without touching it, and the gap settles by Faraday's law. With DC against PECM",
      "u": "machine-ecm.html"
+    },
+    {
+     "he": "מכונת חריצה (לפי CAMS 250 1ACT): הכלי נע למעלה ולמטה בתוך קדח של רכזת וחורץ חריץ שגם של 14 × 3.8 מ\"מ, שכבה בכל מהלך. עם הדגמה של חריצה עם הרחקת כלי ובלי",
+     "en": "Slotting machine (after the CAMS 250 1ACT): the tool moves up and down in the bore of a hub and cuts a 14 × 3.8 mm keyway, one layer per stroke. With a demo of slotting with and without the tool lift",
+     "u": "machine-slotting.html"
     }
    ]
   }
