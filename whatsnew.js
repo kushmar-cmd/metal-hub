@@ -31,6 +31,11 @@
      "he": "מכונת חריצה (לפי CAMS 250 1ACT): הכלי נע למעלה ולמטה בתוך קדח של רכזת וחורץ חריץ שגם של 14 × 3.8 מ\"מ, שכבה בכל מהלך. עם הדגמה של חריצה עם הרחקת כלי ובלי",
      "en": "Slotting machine (after the CAMS 250 1ACT): the tool moves up and down in the bore of a hub and cuts a 14 × 3.8 mm keyway, one layer per stroke. With a demo of slotting with and without the tool lift",
      "u": "machine-slotting.html"
+    },
+    {
+     "he": "מכונת יציקה צנטריפוגלית אופקית (לפי CCMCO Model M): ברונזה נשפכת לתבנית שמסתובבת על גלגלי תמיכה ונבנית לתותב בלי ליבה. עם חתך של מקדם G ומה קורה כשהתבנית איטית מדי",
+     "en": "Horizontal centrifugal casting machine (after the CCMCO Model M): bronze is poured into a mold turning on trunnion wheels and builds a sleeve with no core. With a section of the G factor and what happens when the mold turns too slowly",
+     "u": "machine-centrifugal-casting.html"
     }
    ]
   }
