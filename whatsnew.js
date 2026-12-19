@@ -5,6 +5,23 @@
 (function () {
   var WN = [
 {
+ "d": "2026-12-19",
+ "g": [
+  {
+   "he": "דגמי מכונות אינטראקטיביים חדשים",
+   "en": "New interactive machine models",
+   "u": "machines.html",
+   "items": [
+    {
+     "he": "מדפסת SLA (לפי 3D Systems ProX 800): לייזר UV מצייר על פני שרף נוזלי, והחלק נבנה שכבה אחרי שכבה בתוך האמבט. עם הדגמה של עומק ההתקשות מול עובי השכבה",
+     "en": "SLA printer (after the 3D Systems ProX 800): a UV laser draws on the surface of a liquid resin, and the part is built layer by layer in the vat. With a demo of cure depth against layer thickness",
+     "u": "machine-sla-printer.html"
+    }
+   ]
+  }
+ ]
+},
+{
  "d": "2026-12-18",
  "g": [
   {
