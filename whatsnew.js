@@ -36,6 +36,11 @@
      "he": "מכונת יציקה צנטריפוגלית אופקית (לפי CCMCO Model M): ברונזה נשפכת לתבנית שמסתובבת על גלגלי תמיכה ונבנית לתותב בלי ליבה. עם חתך של מקדם G ומה קורה כשהתבנית איטית מדי",
      "en": "Horizontal centrifugal casting machine (after the CCMCO Model M): bronze is poured into a mold turning on trunnion wheels and builds a sleeve with no core. With a section of the G factor and what happens when the mold turns too slowly",
      "u": "machine-centrifugal-casting.html"
+    },
+    {
+     "he": "משחזת קואורדינטות (לפי Moore 450 CPZ): גלגל קטן על טורבינת אוויר מקיף את מרכז הקדח ועולה ויורד בו, וארבעה קדחים בלוח מוקשה מושחזים למידה. עם הדגמה של תיקון שחיקת הגלגל בציר U",
+     "en": "Jig grinder (after the Moore 450 CPZ): a small wheel on an air turbine circles the centre of the hole and moves up and down in it, and four holes in a hardened plate are ground to size. With a demo of wheel wear compensation on the U axis",
+     "u": "machine-jig-grinder.html"
     }
    ]
   }
