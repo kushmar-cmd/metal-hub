@@ -21,6 +21,11 @@
      "he": "מדפסת SLS (לפי EOS FORMIGA P 110 Velocis): לייזר CO₂ ממיס אבקת ניילון מחוממת, ושני חלקים נבנים בתוך האבקה בלי תמיכות. עם חלון התהליך ומה קורה כשהמצע קר מדי",
      "en": "SLS printer (after the EOS FORMIGA P 110 Velocis): a CO₂ laser melts heated nylon powder, and two parts are built in the powder with no supports. With the processing window and what happens when the bed is too cold",
      "u": "machine-sls-printer.html"
+    },
+    {
+     "he": "מכונת עיבוד אלקטרוכימי ECM (לפי EMAG ECM PTS): קתודה בצורת להב שוקעת בחלק בלי לגעת בו, והמרווח מתייצב לפי חוק פאראדיי. עם השוואה בין DC ל-PECM",
+     "en": "Electrochemical machining (ECM) machine (after the EMAG ECM PTS): a blade-shaped cathode sinks into the part without touching it, and the gap settles by Faraday's law. With DC against PECM",
+     "u": "machine-ecm.html"
     }
    ]
   }
