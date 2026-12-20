@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "שדה סינון במסד 500 החומרים: הקלדה של 7075, 316 או טיטניום מצמצמת את הרשימה מיד",
+     "en": "A filter box in the 500-material database: typing 7075, 316 or titanium narrows the list at once",
+     "u": "materials.html"
+    },
+    {
      "he": "האתר נפתח בבהיר או בכהה לפי הגדרת המכשיר, וכפתור היום/לילה עדיין קובע. תוקנה ניגודיות טקסט במצב הבהיר ובמצב ניגודיות גבוהה",
      "en": "The site opens light or dark to match your device setting, and the day/night button still decides. Text contrast fixed in light mode and in high-contrast mode"
     },
