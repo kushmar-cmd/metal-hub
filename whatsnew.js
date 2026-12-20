@@ -5,6 +5,23 @@
 (function () {
   var WN = [
 {
+ "d": "2026-12-20",
+ "g": [
+  {
+   "he": "דגמי מכונות אינטראקטיביים חדשים",
+   "en": "New interactive machine models",
+   "u": "machines.html",
+   "items": [
+    {
+     "he": "מסור דיסק לחיתוך מוטות (Cold saw) לפי KASTOspeed C 15",
+     "en": "Cold saw (automatic circular saw for bars), after the KASTOspeed C 15",
+     "u": "machine-cold-saw.html"
+    }
+   ]
+  }
+ ]
+},
+{
  "d": "2026-12-19",
  "g": [
   {
