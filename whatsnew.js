@@ -12,6 +12,10 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "החיפוש בראש כל עמוד מציע תוך כדי הקלדה חומרים, מונחים, דגמי מכונות ופריטים מהאתר, ואפשר לבחור בחיצים או בנגיעה",
+     "en": "The search box at the top of every page suggests materials, terms, machine models and site items as you type; pick one with the arrow keys or a tap"
+    },
+    {
      "he": "שדה סינון במסד 500 החומרים: הקלדה של 7075, 316 או טיטניום מצמצמת את הרשימה מיד",
      "en": "A filter box in the 500-material database: typing 7075, 316 or titanium narrows the list at once",
      "u": "materials.html"

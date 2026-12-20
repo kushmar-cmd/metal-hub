@@ -19,6 +19,7 @@ Rules (every link is a real one: a mention, or the same family with shared wordi
          i  items of the same page and category with the most similar wording
   mat    i  site items that mention the material's alloy code or name
 Lists are de-duplicated (also items that differ only by their Hebrew title) and capped.
+At the end it also rebuilds suggest.json and en/suggest.json (build-suggest.py), the top search box suggestions.
 This folder sits under .github/, so it is neither deployed nor checked by the site check.
 """
 import json, math, re, sys
@@ -259,6 +260,9 @@ def main():
         new = old[:i0] + json.dumps(rel, ensure_ascii=False, separators=(',', ':')) + old[j + 1:]
         json.loads(new)
         open(path, 'w', encoding='utf8').write(s[:a] + new + s[b:])
+    if not check:                                     # the top search box suggests from the same data
+        import os, runpy
+        runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build-suggest.py'), run_name='__main__')
 
 
 if __name__ == '__main__':

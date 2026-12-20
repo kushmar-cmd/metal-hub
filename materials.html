@@ -58,8 +58,8 @@ html.light-mode,body.light-mode{
 .night-toggle:hover{border-color:var(--blue)}
 
 html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;direction:rtl;text-align:right}
-#engBg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-#engBgGrid{position:absolute;inset:-50%;width:200%;height:200%;
+#engBg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}body:has(>#engBg){background:transparent}
+#engBgGrid{position:absolute;inset:-34px;
   background-image:repeating-linear-gradient(45deg,rgba(88,166,255,0.05) 0,rgba(88,166,255,0.05) 1px,transparent 1px,transparent 34px),
                     repeating-linear-gradient(-45deg,rgba(88,166,255,0.05) 0,rgba(88,166,255,0.05) 1px,transparent 1px,transparent 34px);
   animation:engGridPan 60s linear infinite}
@@ -203,7 +203,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 .mat-q{position:sticky;top:52px;z-index:20;background:var(--card);padding:8px 0 10px;margin:0 0 8px;border-bottom:1px solid var(--border)}
 .mat-q input{width:100%;box-sizing:border-box;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text);font-size:15px}
 .mat-q input:focus{outline:none;border-color:var(--blue)}
-.mat-q-row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-top:6px;font-size:12px;color:var(--muted)}
+.mat-q-row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-top:6px;padding:0 4px;font-size:12px;color:var(--muted)}#mat-q-count{flex:none;white-space:nowrap}
 .mat-q-row b{color:var(--text)}
 .mat-q-empty{grid-column:1/-1;padding:18px;text-align:center;color:var(--muted);font-size:14px}
 </style>
@@ -2449,7 +2449,11 @@ function initMaterials(){
   const matText=new Map();
   const matKey=(m)=>{let k=matText.get(m.id);if(k===undefined){const toks=matNorm([m.name,m.id,m.group,Object.values(m.equiv||{}).join(' '),m.stds||''].join(' ')).split(/[\s,\/()·;:"'״׳+]+/).filter(Boolean);k=[];toks.forEach(t=>{k.push(t);const u=t.replace(/^[a-z\u0590-\u05ff]+/,'');if(u&&u!==t)k.push(u);});matText.set(m.id,k);}return k;};
   const matQ=document.getElementById('mat-q');let matQt=null;
-  if(matQ)matQ.addEventListener('input',()=>{clearTimeout(matQt);matQt=setTimeout(()=>{buildMats();if(typeof syncCompareUI==='function')syncCompareUI();},120);});
+  var matQLast='',matQw=null;
+  const matQRun=()=>{clearTimeout(matQt);matQt=setTimeout(()=>{buildMats();if(typeof syncCompareUI==='function')syncCompareUI();},120);};
+  const matQCheck=()=>{if(matQ.value.trim()!==matQLast)matQRun();};
+  // some keyboards and typing tools skip input events: listen to all of them, and while the box has focus check that the list matches the box
+  if(matQ){['input','keyup','change','search','compositionend','paste','cut'].forEach(ev=>matQ.addEventListener(ev,()=>setTimeout(matQCheck,0)));matQ.addEventListener('focus',()=>{clearInterval(matQw);matQw=setInterval(matQCheck,250);});matQ.addEventListener('blur',()=>{clearInterval(matQw);matQCheck();});}
   
 const MAKERS_URL={
   'ArcelorMittal':'https://www.arcelormittal.com',
@@ -2642,7 +2646,7 @@ function buildMats(){
       return f===af;
     });
   }
-    const qRaw=matQ?matQ.value.trim():'';
+    const qRaw=matQ?matQ.value.trim():'';matQLast=qRaw;
     const qWords=qRaw.split(/\s+/).map(matNorm).filter(Boolean);
     let qWide=false;
     if(qWords.length){
@@ -2796,8 +2800,8 @@ function toggleTheme(){
 })();
 </script>
 <script src="/analytics.js" defer></script>
-<script src="/menu.js?v=13" defer></script><script src="/gsearch.js?v=1" defer></script>
+<script src="/menu.js?v=13" defer></script><script src="/gsearch.js?v=2" defer></script>
 <script src="/a11y.js?v=3" defer></script>
-<script src="/a11y-fix.js?v=3" defer></script>
+<script src="/a11y-fix.js?v=4" defer></script>
 </body>
 </html>

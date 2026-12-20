@@ -12,8 +12,8 @@ html.light-mode,body.light-mode{
   --text:#1a1a2e;--muted:#57606a;--font:"Segoe UI",Arial,sans-serif;
 }
 html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;direction:rtl}
-#engBg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-#engBgGrid{position:absolute;inset:-50%;width:200%;height:200%;
+#engBg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}body:has(>#engBg){background:transparent}
+#engBgGrid{position:absolute;inset:-34px;
   background-image:repeating-linear-gradient(45deg,rgba(88,166,255,0.05) 0,rgba(88,166,255,0.05) 1px,transparent 1px,transparent 34px),
                     repeating-linear-gradient(-45deg,rgba(88,166,255,0.05) 0,rgba(88,166,255,0.05) 1px,transparent 1px,transparent 34px);
   animation:engGridPan 60s linear infinite}

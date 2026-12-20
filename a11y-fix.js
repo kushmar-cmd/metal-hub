@@ -79,7 +79,7 @@
     '.mh-thint{font-size:12px;line-height:1.5;color:var(--muted,#8b949e);margin:6px 0 4px}',
     /* the top search box keeps room for its magnifier on very narrow screens */
     /* the top bar fits a 360 px phone: tighter gaps, a smaller logo, and the search box keeps room for its magnifier */
-    '@media (max-width:400px){#topbar{gap:4px!important;padding-left:6px!important;padding-right:6px!important}#topbar>.logo{font-size:13px!important}#theme-btn{padding:4px 6px!important}#gsearch{min-width:36px;padding-left:6px;padding-right:6px}}',
+    '@media (max-width:400px){#topbar{gap:3px!important;padding-left:5px!important;padding-right:5px!important}#topbar>.logo{font-size:12px!important}#topbar>a{padding-left:2px!important;padding-right:2px!important}#theme-btn{padding:4px!important}#wn-btn{padding:4px 5px!important}#gsearch{min-width:32px;padding-left:6px;padding-right:6px}}',
     /* two side-by-side tables stack on a phone */
     '@media (max-width:600px){div[style*="grid-template-columns:1fr 1fr"]:has(table){grid-template-columns:minmax(0,1fr)!important}}',
     ''
@@ -220,7 +220,16 @@
     var hs = d.querySelectorAll('.mh-thint');
     for (i = 0; i < hs.length; i++) { sc = hs[i].nextElementSibling; if (sc && sc.clientWidth) { hs[i].style.display = sc.scrollWidth > sc.clientWidth + 16 ? '' : 'none'; } }
   }
+  /* ---------- 9. the day/night button shows the mode a click switches to: ☀️ in the dark theme, 🌙 in the light one ---------- */
+  function themeIcon() {
+    var b = d.getElementById('theme-btn');
+    if (!b || !/^(\u2600\ufe0f?|\ud83c\udf19)$/.test(txt(b))) { return; }   // only the emoji buttons; pages with a worded button keep their own
+    var want = html.classList.contains('light-mode') ? '\ud83c\udf19' : '\u2600\ufe0f';
+    if (b.textContent !== want) { b.textContent = want; }
+  }
+
   ready(function () {
+    themeIcon(); if (window.MutationObserver) { new MutationObserver(function () { setTimeout(themeIcon, 0); }).observe(html, { attributes: true, attributeFilter: ['class'] }); }
     wideTables(); setTimeout(wideTables, 900); var t4 = null; window.addEventListener('resize', function () { clearTimeout(t4); t4 = setTimeout(wideTables, 300); });
     d.addEventListener('click', function () { setTimeout(wideTables, 120); });
     structure(); labelAll(); aiDialog(); cardNames(); fixAllColours(); setTimeout(fixAllColours, 700);
