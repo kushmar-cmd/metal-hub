@@ -533,6 +533,100 @@
       step(T('2. תוספת קורוזיה', '2. Corrosion allowance'), fl('CA', 'CR × ' + T('חיים', 'life') + ' = ' + r(cr, 4) + ' × ' + r(life, 0) + ' = ' + r(ca, 2) + ' mm') + fl(T('עם מקדם ⁦2⁩', 'with a factor of 2'), r(2 * ca, 2) + ' mm')) +
       '<p class="ex-res">CR ≈ ' + L(r(cr * 1000, 1) + ' µm/y') + ' · CA ≈ ' + L(r(ca, 2) + ' mm') + '</p><p class="ex-demo">' + T('הקצב הוא ממוצע על כל השטח; בקורוזיה נקודתית החור עמוק בהרבה.', 'The rate is an average over the whole area; with pitting the pits go much deeper.') + '</p>';
   };
+  // ---- batch 7: metrology, pressure tests
+  CALC['gblock-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), l = num(c, 'l');
+    var u = Math.round(l * 10000);
+    if (!(l > 0) || Math.abs(l * 10000 - u) > 1e-6 || u % 5 !== 0) { bad(out, 'צריך מידה חיובית בקפיצות של ⁦0.0005⁩ מ"מ.', 'Enter a positive length in steps of 0.0005 mm.'); return; }
+    var used = [], rest = u, ok = true, steps = '';
+    function mm(x) { return r(x / 10000, x % 10 ? 4 : (x % 100 ? 3 : (x % 1000 ? 2 : (x % 10000 ? 1 : 0)))); }
+    function take(b, he, en) { if (rest - b < 0) { ok = false; return; } steps += fl(T(he, en), mm(rest) + ' − ' + mm(b) + ' = ' + mm(rest - b)); rest -= b; used.push(b); }
+    if (rest % 10 === 5) { take(10005, 'ספרת העשרות-אלפיות', 'Ten-thousandths digit'); }
+    var d3 = ok ? (rest % 100) / 10 : 0;
+    if (ok && d3) { take(10000 + d3 * 10, 'ספרת האלפיות', 'Thousandths digit'); }
+    var c2 = ok ? rest % 5000 : 0;
+    if (ok && c2) { take(10000 + c2, 'מביאים לכפולה של ⁦0.5⁩', 'Bring to a multiple of 0.5'); }
+    if (ok) {
+      var big = [1000000, 750000, 500000, 250000], best = null;
+      for (var m = 0; m < 16; m++) {
+        var s = 0, n = 0, set = [];
+        for (var i = 0; i < 4; i++) { if (m & (1 << i)) { s += big[i]; n++; set.push(big[i]); } }
+        var R = rest - s;
+        if (R < 0 || !(R === 0 || (R >= 5000 && R <= 245000))) { continue; }
+        n += R ? 1 : 0;
+        if (!best || n < best.n || (n === best.n && s > best.s)) { best = { n: n, s: s, set: set, R: R }; }
+      }
+      if (!best) { ok = false; }
+      else {
+        if (best.R) { take(best.R, 'בלוק מסדרת ⁦0.5⁩', 'Block from the 0.5 series'); }
+        best.set.forEach(function (b) { take(b, 'בלוק מסדרת ⁦25⁩', 'Block from the 25 series'); });
+      }
+    }
+    if (!ok || rest !== 0) { bad(out, 'אי אפשר לבנות את המידה הזאת מהסט בבלוקים שונים (המידה קצרה מדי או ארוכה מ-⁦278⁩ בערך).', 'This length cannot be built from the set with distinct blocks (too short, or longer than about 278).'); return; }
+    out.innerHTML = step(T('הבלוקים לפי הסדר', 'The blocks, in order'), steps) +
+      '<p class="ex-res">' + L(used.map(mm).join(' + ') + ' = ' + mm(u)) + ' · ' + (used.length === 1 ? T('בלוק אחד', '1 block') : T(used.length + ' בלוקים', used.length + ' blocks')) + '</p>';
+  };
+  CALC['grr-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), ev = num(c, 'ev'), av = num(c, 'av'), pv = num(c, 'pv'), tol = num(c, 'tol');
+    if (!(ev >= 0 && av >= 0 && pv > 0 && tol > 0 && ev + av > 0)) { bad(out, 'צריך סטיות תקן חיוביות וסבולת חיובית.', 'Enter positive standard deviations and a positive tolerance.'); return; }
+    var g = Math.sqrt(ev * ev + av * av), tv = Math.sqrt(g * g + pv * pv), pg = 100 * g / tv, pt = 100 * 6 * g / tol, ndc = Math.max(1, Math.floor(1.41 * pv / g));
+    function verdict(x) { return x < 10 ? T('טוב', 'good') : (x <= 30 ? T('תלוי בשימוש', 'depends on the use') : T('צריך לשפר', 'needs improvement')); }
+    out.innerHTML =
+      step(T('1. מערכת המדידה', '1. The measurement system'), fl('σGRR', '√(' + sig(ev, 3) + '² + ' + sig(av, 3) + '²) = ' + sig(g, 3) + ' mm') + fl('σTV', '√(' + sig(g, 3) + '² + ' + sig(pv, 3) + '²) = ' + sig(tv, 3) + ' mm')) +
+      step(T('2. אחוזים', '2. Percentages'), fl('%GRR', '100 × ' + sig(g, 3) + '/' + sig(tv, 3) + ' = ' + r(pg, 1) + '% · ' + verdict(pg)) + fl('%Tol', '100 × 6 × ' + sig(g, 3) + '/' + sig(tol, 3) + ' = ' + r(pt, 1) + '% · ' + verdict(pt))) +
+      step(T('3. מספר קטגוריות נבדלות', '3. Number of distinct categories'), fl('ndc', '1.41 × ' + sig(pv, 3) + '/' + sig(g, 3) + ' → ' + ndc + (ndc >= 5 ? T(' · מספיק', ' · enough') : T(' · פחות מ-⁦5⁩', ' · below 5')))) +
+      '<p class="ex-res">%GRR ' + L(r(pg, 1) + '%') + ' · %Tol ' + L(r(pt, 1) + '%') + ' · ndc ' + L(ndc) + '</p>';
+  };
+  CALC['unc-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), uc0 = num(c, 'ucal'), res = num(c, 'res'), rep = num(c, 'rep'), tp = num(c, 'temp'), tol = num(c, 'tol');
+    if (!(uc0 >= 0 && res >= 0 && rep >= 0 && tp >= 0 && tol > 0 && uc0 + res + rep + tp > 0)) { bad(out, 'צריך ערכים של אפס ומעלה וסבולת חיובית.', 'Enter values of zero or more and a positive tolerance.'); return; }
+    var u1 = uc0 / 2, u2 = res / Math.sqrt(12), u3 = rep, u4 = tp / Math.sqrt(3), uc = Math.sqrt(u1 * u1 + u2 * u2 + u3 * u3 + u4 * u4), U = 2 * uc, tur = tol / (2 * U);
+    out.innerHTML =
+      step(T('1. רכיבים כסטיות תקן', '1. Components as standard deviations'),
+        fl(T('כיול', 'Calibration'), r(uc0, 2) + '/2 = ' + r(u1, 3) + ' µm') + fl(T('רזולוציה', 'Resolution'), r(res, 2) + '/√12 = ' + r(u2, 3) + ' µm') +
+        fl(T('חזרות', 'Repeats'), r(u3, 3) + ' µm') + fl(T('טמפרטורה', 'Temperature'), r(tp, 2) + '/√3 = ' + r(u4, 3) + ' µm')) +
+      step(T('2. משלבים ומרחיבים', '2. Combine and expand'), fl('uc', '√(' + [u1, u2, u3, u4].map(function (x) { return r(x, 3) + '²'; }).join(' + ') + ') = ' + r(uc, 3) + ' µm') + fl('U', '2 × ' + r(uc, 3) + ' = ' + r(U, 2) + ' µm')) +
+      step(T('3. יחס אי-ודאות לבדיקה', '3. Test uncertainty ratio'), fl('TUR', r(tol, 1) + '/(2 × ' + r(U, 2) + ') = ' + r(tur, 2) + (tur >= 4 ? T(' · עומד ב-⁦4:1⁩', ' · meets 4:1') : T(' · פחות מ-⁦4:1⁩', ' · below 4:1')))) +
+      '<p class="ex-res">U ≈ ' + L('±' + r(U, 1) + ' µm') + ' (k=2) · TUR ≈ ' + L(r(tur, 1) + ':1') + '</p>';
+  };
+  CALC['temp-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), l = num(c, 'l'), t = num(c, 't'), ap = num(c, 'ap'), ag = num(c, 'ag');
+    if (!(l > 0 && t > -50 && t < 100 && ap >= 0 && ag >= 0)) { bad(out, 'צריך מידה חיובית, טמפרטורה סבירה ומקדמים של אפס ומעלה.', 'Enter a positive size, a sensible temperature and coefficients of zero or more.'); return; }
+    var dT = t - 20, corr = -l * (ap - ag) * 1e-6 * dT, l20 = l + corr;
+    out.innerHTML =
+      step(T('1. הפרש מטמפרטורת הייחוס', '1. Difference from the reference'), fl('ΔT', r(t, 1) + ' − 20 = ' + r(dT, 1) + ' K')) +
+      step(T('2. תיקון', '2. Correction'), fl('ΔL', '−' + r(l, 3) + ' × (' + r(ap, 1) + ' − ' + r(ag, 1) + ') × 10⁻⁶ × ' + r(dT, 1) + ' = ' + r(corr * 1000, 1) + ' µm')) +
+      '<p class="ex-res">L₂₀ ≈ ' + L(r(l20, 4) + ' mm') + '</p><p class="ex-demo">' + T('בלי התיקון הטעות היא ⁦' + r(Math.abs(corr) * 1000, 1) + '⁩ מיקרון.', 'Without the correction the error is ' + r(Math.abs(corr) * 1000, 1) + ' µm.') + '</p>';
+  };
+  CALC['mawp-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), s = num(c, 's'), e = num(c, 'e'), t = num(c, 't'), R = num(c, 'r'), lsr = num(c, 'lsr');
+    if (!(s > 0 && e > 0 && e <= 1 && t > 0 && R > 0 && lsr >= 1)) { bad(out, 'צריך ערכים חיוביים, ⁦E⁩ עד ⁦1⁩, ויחס מאמצים של ⁦1⁩ ומעלה.', 'Enter positive values, E up to 1, and a stress ratio of 1 or more.'); return; }
+    var P = s * e * t / (R + 0.6 * t), lim = 0.385 * s * e, ph = 1.3 * P * lsr, pp = 1.1 * P * lsr;
+    var valid = t <= R / 2 && P <= lim;
+    out.innerHTML =
+      step(T('1. לחץ עבודה מרבי מותר', '1. Maximum allowable working pressure'), fl('P', r(s, 0) + ' × ' + r(e, 2) + ' × ' + r(t, 1) + '/(' + r(R, 0) + ' + 0.6 × ' + r(t, 1) + ') = ' + r(P, 3) + ' MPa')) +
+      step(T('2. תנאי התוקף', '2. Validity'), fl('t ≤ R/2', r(t, 1) + ' ≤ ' + r(R / 2, 1) + (t <= R / 2 ? ' ✓' : ' ✗')) + fl('P ≤ 0.385SE', r(P, 3) + ' ≤ ' + r(lim, 2) + (P <= lim ? ' ✓' : ' ✗'))) +
+      step(T('3. לחץ הבדיקה', '3. Test pressure'), fl(T('הידרוסטטית', 'Hydrostatic'), '1.3 × ' + r(P, 3) + ' × ' + r(lsr, 2) + ' = ' + r(ph, 2) + ' MPa') + fl(T('פנאומטית', 'Pneumatic'), '1.1 × ' + r(P, 3) + ' × ' + r(lsr, 2) + ' = ' + r(pp, 2) + ' MPa')) +
+      '<p class="ex-res">MAWP ≈ ' + L(r(P, 2) + ' MPa (' + r(P * 10, 1) + ' bar)') + ' · ' + T('בדיקה', 'test') + ' ≈ ' + L(r(ph, 2) + ' MPa') + '</p>' +
+      (valid ? '' : '<p class="ex-demo">' + T('מחוץ לתחום התוקף של הנוסחה: צריך את נוסחת הדופן העבה של התקן.', 'Outside the formula\'s range: the code\'s thick-wall formula is needed.') + '</p>');
+  };
+  CALC['decay-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), v = num(c, 'v'), dp = num(c, 'dp'), dt = num(c, 'dt'), pg = num(c, 'pg'), tc = num(c, 'tc');
+    if (!(v > 0 && dp >= 0 && dt > 0 && pg >= 0 && tc > -50 && tc < 150)) { bad(out, 'צריך נפח וזמן חיוביים, ירידה ולחץ של אפס ומעלה.', 'Enter a positive volume and time, and a drop and pressure of zero or more.'); return; }
+    var Q = v * dp / dt, pabs = (pg + 1.01325) * 1000, perK = pabs / (tc + 273.15);
+    out.innerHTML =
+      step(T('1. קצב דליפה', '1. Leak rate'), fl('Q', r(v, 3) + ' × ' + r(dp, 3) + '/' + r(dt, 1) + ' = ' + sig(Q, 3) + ' mbar·l/s') + fl('', '≈ ' + sig(Q * 60, 3) + ' sccm')) +
+      step(T('2. השפעת הטמפרטורה', '2. Temperature effect'), fl(T('לחץ מוחלט', 'Absolute pressure'), '(' + r(pg, 2) + ' + 1.013) × 1000 = ' + r(pabs, 0) + ' mbar') +
+        fl(T('שינוי לכל מעלה', 'Change per kelvin'), r(pabs, 0) + '/' + r(tc + 273.15, 2) + ' = ' + r(perK, 2) + ' mbar/K')) +
+      '<p class="ex-res">Q ≈ ' + L(sig(Q, 2) + ' mbar·l/s') + '</p><p class="ex-demo">' + T('שינוי של ⁦' + sig(dp / perK, 2) + '⁩ מעלות באוויר שבתוך החלק נותן אותה ירידת לחץ, ולכן מחכים לייצוב.', 'A change of ' + sig(dp / perK, 2) + ' K in the air inside the part gives the same drop, which is why the test waits to settle.') + '</p>';
+  };
+  CALC['ut-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), V = { steel: 5900, al: 6320, cu: 4660 }[sel(c, 'mat')] || 5900, t = num(c, 'tus');
+    if (!(t > 0)) { bad(out, 'צריך זמן חיובי.', 'Enter a positive time.'); return; }
+    var d = V * t / 2000;
+    out.innerHTML = step(T('עובי', 'Thickness'), fl('d', r(V, 0) + ' × ' + r(t, 2) + ' × 10⁻⁶ / 2 = ' + r(d / 1000, 5) + ' m')) +
+      '<p class="ex-res">d ≈ ' + L(r(d, 2) + ' mm') + '</p>';
+  };
   function runFig(cd) { var k = cd.getAttribute('data-fig'); if (CALC[k]) { CALC[k](cd); } }
   ['input', 'change'].forEach(function (ev) {
     document.addEventListener(ev, function (e) {

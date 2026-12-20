@@ -34,6 +34,11 @@ Current figures
                                  shot peening, electroplating + Faraday example, thermal spray, CVD/PVD, paint system, masking (batch6.py)
   corrosion.html  tab "figs"     galvanic cell, galvanic series + example, forms of corrosion, PREN example,
                                  faying surface sealant, cathodic protection, corrosion rate and allowance example         (batch6.py)
+  inspection.html tab "mfigs"    hand instruments, runout/TIR, gauge blocks + example, air gauge, autocollimator,
+                                 laser interferometer, ballbar, tracker/scanner/vision, traceability, GR&R, uncertainty
+                                 and TUR, 20 °C reference examples                                                       (batch7.py)
+  pressure.html   tab "figs"     hydrostatic test, MAWP example, helium leak, pressure decay + example, NDT methods,
+                                 UT thickness example, Charpy, tensile test                                              (batch7.py)
 
 Each is written into the page, its English twin under en/, and the lazy-loaded copies under data/ and en/data/
 (the old one-page home app loads those). The buttons work through /figs.js (no inline scripts, so they also work
@@ -476,8 +481,10 @@ def main():
         b5 = _u.module_from_spec(_spec5); _spec5.loader.exec_module(b5); b5.B = sys.modules[__name__]
         _spec6 = _u.spec_from_file_location('batch6', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch6.py'))
         b6 = _u.module_from_spec(_spec6); _spec6.loader.exec_module(b6); b6.B = sys.modules[__name__]
+        _spec7 = _u.spec_from_file_location('batch7', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch7.py'))
+        b7 = _u.module_from_spec(_spec7); _spec7.loader.exec_module(b7); b7.B = sys.modules[__name__]
         for mod, extra_css in ((b2, b2.CSS2), (b3, b2.CSS2 + b3.CSS3), (b4, b2.CSS2 + b3.CSS3 + b4.CSS4), (b5, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5),
-                              (b6, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6)):
+                              (b6, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6), (b7, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7)):
             for page, btn_anchor, sec_anchor, key, btn, build in mod.pages():
                 for path in (p + page + '.html', p + 'data/' + page + '.html'):
                     path = os.path.join(ROOT, path)

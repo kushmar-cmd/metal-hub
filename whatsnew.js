@@ -12,6 +12,16 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "בקרת איכות: לשונית חדשה לשרטוטי מטרולוגיה: מכשירי מדידה ידניים, זריקה, בלוקי מדידה, מד אוויר, אוטוקולימטור, אינטרפרומטר לייזר, בולבר ועקיבות, עם מחשבונים לבלוקי מדידה, ⁦GR&R⁩, אי-ודאות מדידה וטמפרטורת ייחוס",
+     "en": "Inspection: a new metrology drawings tab: hand instruments, runout, gauge blocks, air gauge, autocollimator, laser interferometer, ballbar and traceability, with gauge block, GR&R, measurement uncertainty and reference temperature calculators",
+     "u": "inspection.html"
+    },
+    {
+     "he": "בדיקות לחץ: לשונית חדשה עם בדיקה הידרוסטטית, בדיקות דליפה בהליום ובדעיכת לחץ, שיטות בדיקה לא הורסות, בדיקת שרפי ובדיקת מתיחה, עם מחשבוני ⁦MAWP⁩, קצב דליפה ועובי על-קולי",
+     "en": "Pressure testing: a new tab with the hydrostatic test, helium and pressure decay leak tests, non-destructive test methods, the Charpy test and the tensile test, with MAWP, leak rate and ultrasonic thickness calculators",
+     "u": "pressure.html"
+    },
+    {
      "he": "איכות: עץ תקלות, דיאגרמת עצם הדג, ⁦5⁩ למה, ⁦RPN⁩, ניתוח פארטו ותכנון ניסויים ⁦2²⁩, עם מחשבונים לפארטו ולאפקטים",
      "en": "Quality tools: fault tree, fishbone, 5 Whys, RPN, Pareto analysis and a 2² DOE, with Pareto and effects calculators",
      "u": "fmea.html"
