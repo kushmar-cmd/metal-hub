@@ -8,6 +8,8 @@
    - Chip thinning, heat input, carbon equivalent and bend allowance examples (machining tab "geom", welding/mfgtech tab "figs").
    - Bearing check, regreasing, PV, Hertz; Pascal, line velocity, pneumatic cylinder; Mohr, bar, thermal, cantilever frequency
      examples (bearings/hydraulics/stress, tab "figs").
+   - Pareto, 2² DOE (fmea); Cp/Cpk, DPMO, acceptance sampling (inspection "qfigs"); case depth (heat); WFT/coverage, Faraday
+     (coatings); galvanic pair, PREN, corrosion rate and allowance (corrosion) - batch 6.
    Formulas: Sandvik Coromant turning formulas and specific cutting force; kc1/mc from the Sandvik table
    quoted on Wikipedia "Cutting force (machining)". Vc ranges: the carbide turning column of the site's table. */
 (function () {
@@ -372,6 +374,164 @@
       step(T('2. תדרים עצמיים', '2. Natural frequencies'), fl('', 'f = (βL)²/(2π) · √(EI/(ρA·L⁴))') + fl('f1', r(fr[0], 1) + ' Hz') + fl('f2', r(fr[1], 1) + ' Hz') + fl('f3', r(fr[2], 1) + ' Hz')) +
       '<p class="ex-res">f1 ≈ ' + L(r(fr[0], 1) + ' Hz') + '</p>' +
       '<p class="ex-demo">' + T('הכפלת האורך מורידה את התדר פי ⁦4⁩. מסה בקצה (כלי, חיישן) מורידה אותו עוד, והנוסחה כאן לא כוללת אותה.', 'Doubling the length lowers the frequency 4 times. A mass at the tip (a tool, a sensor) lowers it further, and this formula does not include it.') + '</p>';
+  };
+  /* ---------- batch 6: quality tools, SPC, heat treatment, coatings, corrosion ---------- */
+  function erfc(x) {   // Numerical Recipes erfcc, fractional error below 1.2e-7
+    var z = Math.abs(x), t = 1 / (1 + 0.5 * z);
+    var v = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+    return x >= 0 ? v : 2 - v;
+  }
+  function tailN(z) { return 0.5 * erfc(z / Math.SQRT2); }   // P(Z > z)
+  function invN(p) {   // Acklam's inverse normal
+    var a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00],
+      b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01],
+      c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00],
+      d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00], pl = 0.02425, q, rr;
+    if (p < pl) { q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    if (p > 1 - pl) { q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    q = p - 0.5; rr = q * q;
+    return (((((a[0] * rr + a[1]) * rr + a[2]) * rr + a[3]) * rr + a[4]) * rr + a[5]) * q / (((((b[0] * rr + b[1]) * rr + b[2]) * rr + b[3]) * rr + b[4]) * rr + 1);
+  }
+  function sig(x, n) { if (x === 0) { return '0'; } var dgt = Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(x)))); return r(x, Math.min(dgt, 6)); }
+  CALC['pareto-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), rows = [], tot = 0, okv = true;
+    c.querySelectorAll('input[data-ex^="c"]').forEach(function (el) {
+      var v = el.value === '' ? NaN : +el.value, nm = el.parentNode.firstChild.textContent.replace(/\s*\((כמות|count)\)\s*$/, '');
+      if (!(v >= 0)) { okv = false; } rows.push([nm, v]); tot += v;
+    });
+    if (!okv || !(tot > 0)) { bad(out, 'צריך כמויות של אפס ומעלה, ולפחות פגם אחד.', 'Enter counts of zero or more, with at least one defect.'); return; }
+    rows.sort(function (x, y) { return y[1] - x[1]; });
+    var cum = 0, vital = [], vc = 0, h = '<table class="ex-t"><tr><th>' + T('סוג', 'Type') + '</th><th>' + T('כמות', 'Count') + '</th><th>%</th><th>' + T('מצטבר', 'Cumulative') + '</th></tr>';
+    rows.forEach(function (x) {
+      var before = 100 * cum / tot; cum += x[1];
+      var isV = before < 80; if (isV) { vital.push(x[0]); vc = 100 * cum / tot; }
+      h += '<tr><td class="k">' + (isV ? '<b>' + x[0] + '</b>' : x[0]) + '</td><td>' + x[1] + '</td><td>' + r(100 * x[1] / tot, 1) + '</td><td>' + r(100 * cum / tot, 1) + '%</td></tr>';
+    });
+    out.innerHTML = step(T('1. ממיינים ומצטברים', '1. Sort and accumulate'), h + '</table>') +
+      step(T('2. המעטים החשובים', '2. The vital few'), para('הסוגים עד שהמצטבר עובר את ⁦80%⁩ (בהדגשה):', 'The types until the cumulative passes 80% (in bold):') + '<p class="ex-res">' + vital.join(' · ') + '</p>' +
+        '<p class="ex-demo">' + T(vital.length + ' מתוך ' + rows.length + ' סוגים הם ', vital.length + ' of ' + rows.length + ' types make up ') + L(r(vc, 1) + '%') + T(' מהפגמים. שם מתחילים.', ' of the defects. Start there.') + '</p>');
+  };
+  CALC['doe-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), y1 = num(c, 'y1'), y2 = num(c, 'y2'), y3 = num(c, 'y3'), y4 = num(c, 'y4');
+    if (![y1, y2, y3, y4].every(isFinite)) { bad(out, 'צריך ארבעה מספרים.', 'Enter four numbers.'); return; }
+    var m = (y1 + y2 + y3 + y4) / 4, A = (y2 + y4) / 2 - (y1 + y3) / 2, Bf = (y3 + y4) / 2 - (y1 + y2) / 2, AB = (y1 + y4) / 2 - (y2 + y3) / 2;
+    var big = [['A', A], ['B', Bf], ['AB', AB]].sort(function (x, y) { return Math.abs(y[1]) - Math.abs(x[1]); })[0];
+    out.innerHTML =
+      step(T('1. ממוצע כללי', '1. Grand mean'), fl('ȳ', '(y1 + y2 + y3 + y4)/4 = ' + r(m, 3))) +
+      step(T('2. אפקטים ראשיים', '2. Main effects'), fl('A', '(y2 + y4)/2 − (y1 + y3)/2 = ' + r(A, 3)) + fl('B', '(y3 + y4)/2 − (y1 + y2)/2 = ' + r(Bf, 3)) +
+        para('אפקט חיובי: הרמה הגבוהה מעלה את התוצאה. שלילי: מורידה.', 'A positive effect: the high level raises the response. Negative: it lowers it.')) +
+      step(T('3. אינטראקציה', '3. Interaction'), fl('AB', '(y1 + y4)/2 − (y2 + y3)/2 = ' + r(AB, 3)) + fl('', 'A @ B−: y2 − y1 = ' + r(y2 - y1, 3)) + fl('', 'A @ B+: y4 − y3 = ' + r(y4 - y3, 3)) +
+        para('⁦AB⁩ הוא חצי מההפרש בין שני האפקטים של ⁦A⁩. אם הוא קרוב לאפס, הקווים בגרף מקבילים.', 'AB is half the difference between the two effects of A. If it is close to zero, the lines in the plot are parallel.')) +
+      '<p class="ex-res">' + T('האפקט הגדול ביותר: ', 'Largest effect: ') + L(big[0] + ' = ' + r(big[1], 3)) + '</p>';
+  };
+  CALC['cpk-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), lo = num(c, 'lsl'), up = num(c, 'usl'), mu = num(c, 'mu'), sw = num(c, 'sw'), so = num(c, 'so');
+    if (!(up > lo && sw > 0 && so > 0 && isFinite(mu))) { bad(out, 'הגבול העליון צריך להיות גדול מהתחתון, וסטיות התקן חיוביות.', 'The upper limit must exceed the lower one, and the standard deviations must be positive.'); return; }
+    var W = up - lo, du = up - mu, dl = mu - lo, cp = W / (6 * sw), cpk = Math.min(du, dl) / (3 * sw), pp = W / (6 * so), ppk = Math.min(du, dl) / (3 * so);
+    var pu = tailN(du / so), plo = tailN(dl / so), ppm = (pu + plo) * 1e6;
+    var verdict = cpk >= 1.5 ? T('⁦Cpk⁩ עומד גם בערך המומלץ לתהליך חדש (⁦1.50⁩).', 'Cpk also meets the value recommended for a new process (1.50).') :
+      cpk >= 1.33 ? T('⁦Cpk⁩ עומד בערך המומלץ לתהליך קיים (⁦1.33⁩).', 'Cpk meets the value recommended for an existing process (1.33).') :
+      T('⁦Cpk⁩ מתחת ל-⁦1.33⁩: צריך להקטין פיזור או למרכז.', 'Cpk is below 1.33: reduce the scatter or centre the process.');
+    out.innerHTML =
+      step(T('1. יכולת קצרת טווח', '1. Short-term capability'), fl('Cp', '(USL − LSL)/(6σ) = ' + sig(W, 4) + '/(6 × ' + sig(sw, 4) + ') = ' + r(cp, 2)) +
+        fl('Cpk', 'min(USL − μ, μ − LSL)/(3σ) = ' + sig(Math.min(du, dl), 4) + '/(3 × ' + sig(sw, 4) + ') = ' + r(cpk, 2))) +
+      step(T('2. ביצועים ארוכי טווח', '2. Long-term performance'), fl('Pp', sig(W, 4) + '/(6 × ' + sig(so, 4) + ') = ' + r(pp, 2)) + fl('Ppk', sig(Math.min(du, dl), 4) + '/(3 × ' + sig(so, 4) + ') = ' + r(ppk, 2))) +
+      step(T('3. פסולים צפויים (התפלגות נורמלית, ⁦σ⁩ כללי)', '3. Expected rejects (normal distribution, overall σ)'), fl('> USL', 'z = ' + r(du / so, 2) + ' → ' + sig(pu * 1e6, 3) + ' ppm') + fl('< LSL', 'z = ' + r(dl / so, 2) + ' → ' + sig(plo * 1e6, 3) + ' ppm')) +
+      '<p class="ex-res">Cpk = ' + L(r(cpk, 2)) + ' · Ppk = ' + L(r(ppk, 2)) + ' · ' + L(sig(ppm, 3) + ' ppm') + '</p><p class="ex-demo">' + verdict + '</p>';
+  };
+  CALC['dpmo-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), D = num(c, 'd'), U = num(c, 'u'), O = num(c, 'o');
+    if (!(D >= 0 && U > 0 && O > 0)) { bad(out, 'צריך מספר פגמים אפס ומעלה, ויחידות והזדמנויות חיוביים.', 'Enter zero or more defects, and positive units and opportunities.'); return; }
+    var dpmo = 1e6 * D / (U * O);
+    if (dpmo >= 1e6) { bad(out, 'יותר פגמים מהזדמנויות: בדקו את הנתונים.', 'More defects than opportunities: check the data.'); return; }
+    var y = 1 - dpmo / 1e6, body = step(T('1. פגמים למיליון הזדמנויות', '1. Defects per million opportunities'), fl('DPMO', '10⁶ × ' + D + '/(' + U + ' × ' + O + ') = ' + sig(dpmo, 4)) + fl(T('תפוקה', 'Yield'), '1 − DPMO/10⁶ = ' + r(100 * y, 4) + '%'));
+    if (D === 0) { out.innerHTML = body + para('לא נמצאו פגמים, ולכן אי אפשר להעריך רמת סיגמא מהמדגם הזה.', 'No defects were found, so the sigma level cannot be estimated from this sample.'); return; }
+    var z = invN(y);
+    out.innerHTML = body + step(T('2. רמת סיגמא', '2. Sigma level'), fl('z', 'Φ⁻¹(' + r(y, 6) + ') = ' + r(z, 2)) + fl('', T('רמת סיגמא = z + 1.5 = ', 'sigma level = z + 1.5 = ') + r(z + 1.5, 2))) +
+      '<p class="ex-res">' + L(sig(dpmo, 4) + ' DPMO · ' + r(z + 1.5, 2) + 'σ') + '</p><p class="ex-demo">' + T('בדיקה: ⁦3.4⁩ פגמים למיליון נותנים ⁦6.0σ⁩. ההוספה של ⁦1.5⁩ היא הנחת ההזזה של השיטה.', 'Check: 3.4 DPMO gives 6.0σ. Adding 1.5 is the method\'s shift assumption.') + '</p>';
+  };
+  function paBin(n, c, p) {
+    if (p <= 0) { return 1; } if (p >= 1) { return c >= n ? 1 : 0; }
+    var t = Math.exp(n * Math.log(1 - p)), s = t;
+    for (var d = 0; d < c; d++) { t *= (n - d) / (d + 1) * p / (1 - p); s += t; }
+    return Math.min(1, s);
+  }
+  function pAt(n, c, target) { var lo = 0, hi = 1; for (var i = 0; i < 60; i++) { var mid = (lo + hi) / 2; if (paBin(n, c, mid) > target) { lo = mid; } else { hi = mid; } } return (lo + hi) / 2; }
+  CALC['aql-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), n = num(c, 'n'), cc = num(c, 'c'), pc = num(c, 'p');
+    if (!(n >= 1 && cc >= 0 && cc < n && n % 1 === 0 && cc % 1 === 0 && pc >= 0 && pc < 100)) { bad(out, 'צריך ⁦n⁩ ו-⁦c⁩ שלמים, ⁦c⁩ קטן מ-⁦n⁩, ואחוז פגומים בין ⁦0⁩ ל-⁦100⁩.', 'Enter whole n and c, c below n, and a percent defective from 0 to 100.'); return; }
+    var p = pc / 100, pa = paBin(n, cc, p), p95 = pAt(n, cc, 0.95), p10 = pAt(n, cc, 0.10);
+    out.innerHTML =
+      step(T('1. הסתברות קבלה', '1. Probability of acceptance'), fl('Pa', 'Σ C(' + n + ',d)·' + r(p, 4) + 'ᵈ·' + r(1 - p, 4) + '^(' + n + '−d), d = 0…' + cc + ' = ' + r(pa, 3))) +
+      step(T('2. נקודות על עקומת ⁦OC⁩', '2. Points on the OC curve'), fl('Pa = 0.95', 'p = ' + r(100 * p95, 2) + '%') + fl('Pa = 0.10', 'p = ' + r(100 * p10, 2) + '%') +
+        para('מנות עם פחות פגומים מהנקודה הראשונה מתקבלות כמעט תמיד; מנות עם יותר מהשנייה נדחות כמעט תמיד. ביניהן התוכנית לא מבחינה טוב.', 'Lots better than the first point are almost always accepted; lots worse than the second are almost always rejected. In between the plan does not discriminate well.')) +
+      '<p class="ex-res">Pa = ' + L(r(100 * pa, 1) + '%') + '</p>';
+  };
+  CALC['chd-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), D = [0.1, 0.3, 0.5, 0.7, 0.9, 1.1, 1.3], H = [], lim = num(c, 'lim'), i;
+    for (i = 0; i < 7; i++) { H.push(num(c, 'h' + (i + 1))); }
+    if (!(lim > 0) || !H.every(function (x) { return x > 0; })) { bad(out, 'צריך קשיות חיובית בכל השדות.', 'Enter a positive hardness in every field.'); return; }
+    if (H[0] < lim) { bad(out, 'כבר במדידה הראשונה הקשיות מתחת לגבול: השכבה רדודה מ-⁦0.1⁩ מ"מ, או שהגבול לא מתאים.', 'Already at the first reading the hardness is below the limit: the case is shallower than 0.1 mm, or the limit does not fit.'); return; }
+    for (i = 0; i < 6; i++) { if (H[i] >= lim && H[i + 1] < lim) { break; } }
+    if (i === 6) { bad(out, 'הקשיות לא יורדת מתחת לגבול עד ⁦1.3⁩ מ"מ: השכבה עמוקה יותר, או שצריך למדוד עמוק יותר.', 'Hardness does not fall below the limit by 1.3 mm: the case is deeper, or readings are needed further in.'); return; }
+    var d = D[i] + (H[i] - lim) * (D[i + 1] - D[i]) / (H[i] - H[i + 1]);
+    out.innerHTML =
+      step(T('1. מוצאים את המעבר', '1. Find the crossing'), fl('', D[i] + ' mm: ' + H[i] + ' HV ≥ ' + lim) + fl('', D[i + 1] + ' mm: ' + H[i + 1] + ' HV < ' + lim)) +
+      step(T('2. אינטרפולציה ליניארית', '2. Linear interpolation'), fl('', 'CHD = d1 + (H1 − HL)·(d2 − d1)/(H1 − H2)') + fl('', '= ' + D[i] + ' + (' + H[i] + ' − ' + lim + ') × ' + r(D[i + 1] - D[i], 1) + '/(' + H[i] + ' − ' + H[i + 1] + ') = ' + r(d, 3) + ' mm')) +
+      '<p class="ex-res">CHD ≈ ' + L(r(d, 2) + ' mm') + '</p><p class="ex-demo">' + T('צפיפות המדידות קובעת את הדיוק: מודדים צפוף יותר ליד הגבול.', 'The reading spacing sets the accuracy: measure more closely near the limit.') + '</p>';
+  };
+  CALC['dft-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), dft = num(c, 'dft'), vs = num(c, 'vs'), th = num(c, 'th');
+    if (!(dft > 0 && vs > 0 && vs <= 100 && th >= 0)) { bad(out, 'צריך עובי חיובי, מוצקים בין ⁦0⁩ ל-⁦100%⁩, ומדלל אפס ומעלה.', 'Enter a positive thickness, volume solids from 0 to 100%, and zero or more thinner.'); return; }
+    var wft = dft * (100 + th) / vs, rate = 10 * vs / dft, rmix = rate * 100 / (100 + th);
+    out.innerHTML =
+      step(T('1. עובי רטוב נדרש', '1. Required wet thickness'), fl('WFT', 'DFT × (100 + ' + r(th, 0) + ')/VS = ' + r(dft, 0) + ' × ' + r(100 + th, 0) + '/' + r(vs, 0) + ' = ' + r(wft, 0) + ' µm')) +
+      step(T('2. כיסוי תיאורטי', '2. Theoretical coverage'), fl('', '10 × VS/DFT = 10 × ' + r(vs, 0) + '/' + r(dft, 0) + ' = ' + r(rate, 2) + ' m²/L') + fl('', T('לליטר תערובת עם מדלל: ', 'per litre of thinned mix: ') + r(rmix, 2) + ' m²/L')) +
+      '<p class="ex-res">WFT ≈ ' + L(r(wft, 0) + ' µm') + '</p><p class="ex-demo">' + T('בודקים במסרק עובי רטוב בזמן הצביעה, ובמד עובי יבש אחרי הייבוש.', 'Check with a wet film comb while painting, and with a dry film gauge after curing.') + '</p>';
+  };
+  var METAL = { ni: [58.693, 2, 8.908], cu: [63.546, 2, 8.96], zn: [65.38, 2, 7.14], ag: [107.868, 1, 10.49] };
+  CALC['faraday-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), mt = METAL[sel(c, 'm')], j = num(c, 'j'), A = num(c, 'a'), tm = num(c, 't'), e = num(c, 'e');
+    if (!(mt && j > 0 && A > 0 && tm > 0 && e > 0 && e <= 100)) { bad(out, 'צריך ערכים חיוביים ונצילות עד ⁦100%⁩.', 'Enter positive values and an efficiency up to 100%.'); return; }
+    var I = j * A, ts = tm * 60, m = I * ts * mt[0] * (e / 100) / (mt[1] * 96485), V = m / mt[2], th = V / (A * 100) * 1e4, rate = th / (tm / 60);
+    out.innerHTML =
+      step(T('1. מטען', '1. Charge'), fl('I', 'j × A = ' + r(j, 2) + ' × ' + r(A, 2) + ' = ' + r(I, 2) + ' A') + fl('Q', 'I × t = ' + r(I, 2) + ' × ' + r(ts, 0) + ' = ' + r(I * ts, 0) + ' C')) +
+      step(T('2. מסה', '2. Mass'), fl('m', 'Q·M·η/(z·F) = ' + r(I * ts, 0) + ' × ' + mt[0] + ' × ' + r(e / 100, 2) + '/(' + mt[1] + ' × 96485) = ' + r(m, 3) + ' g')) +
+      step(T('3. עובי ממוצע', '3. Average thickness'), fl('', 'm/(ρ·A) = ' + r(m, 3) + '/(' + mt[2] + ' × ' + r(A * 100, 0) + ' cm²) = ' + r(th, 1) + ' µm')) +
+      '<p class="ex-res">' + L(r(th, 1) + ' µm') + ' · ' + L(r(rate, 1) + ' µm/h') + '</p>';
+  };
+  var GALV = { au: 0, ag: 0.15, ni: 0.30, cu: 0.35, br: 0.40, ss18: 0.50, ss12: 0.60, pb: 0.70, al2: 0.75, st: 0.85, al: 0.90, cd: 0.95, gz: 1.20, zn: 1.25, mg: 1.75 };
+  CALC['galv-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), ka = sel(c, 'a'), kb = sel(c, 'b'), va = GALV[ka], vb = GALV[kb], lim = +sel(c, 'env');
+    var na = c.querySelector('[data-ex="a"]').selectedOptions[0].textContent, nb = c.querySelector('[data-ex="b"]').selectedOptions[0].textContent;
+    if (!(isFinite(va) && isFinite(vb) && lim > 0)) { return; }
+    var dv = Math.abs(va - vb), an = va > vb ? na : nb;
+    var res = dv === 0 ? T('אותה קבוצה: אין פער.', 'Same group: no gap.') : (an + T(' היא האנודה ותיאכל.', ' is the anode and will corrode.'));
+    out.innerHTML =
+      step(T('1. פער באינדקס האנודי', '1. Anodic index gap'), fl('', na + ': ' + r(va, 2) + ' V') + fl('', nb + ': ' + r(vb, 2) + ' V') + fl('ΔV', r(dv, 2) + ' V')) +
+      step(T('2. מי האנודה', '2. Which is the anode'), para(res, res)) +
+      '<p class="ex-res">' + (dv <= lim ? T('מתאים לסביבה הזו', 'Compatible for this environment') : T('הפער גדול מהמותר', 'The gap exceeds the limit')) + ' (' + L(r(dv, 2) + ' V ' + (dv <= lim ? '≤' : '>') + ' ' + r(lim, 2) + ' V') + ')</p>' +
+      (dv > lim ? '<p class="ex-demo">' + T('אפשר לבודד בין המתכות, לאטום את המגע, לצפות את הקתודה, או לבחור זוג קרוב יותר בסדרה.', 'Insulate the metals from each other, seal the contact, coat the cathode, or choose a pair closer in the series.') + '</p>' : '');
+  };
+  CALC['pren-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), cr = num(c, 'cr'), mo = num(c, 'mo'), w = num(c, 'w'), n = num(c, 'n');
+    if (!(cr >= 0 && mo >= 0 && w >= 0 && n >= 0)) { bad(out, 'צריך אחוזים של אפס ומעלה.', 'Enter percentages of zero or more.'); return; }
+    var p16 = cr + 3.3 * (mo + 0.5 * w) + 16 * n, p30 = cr + 3.3 * (mo + 0.5 * w) + 30 * n;
+    var v = p16 >= 40 ? T('מעל ⁦40⁩: הערך שמקובל לדרוש לשירות במי ים, כי גם קורוזיה בסדקים היא סיכון.', 'Above 40: the value usually specified for seawater service, since crevice corrosion is also a risk.') :
+      p16 >= 32 ? T('בין ⁦32⁩ ל-⁦40⁩: עמידות מועילה במי ים רק בתנאים אופטימליים.', '32 to 40: useful resistance in seawater only under optimal conditions.') :
+      T('מתחת ל-⁦32⁩: לא מספיק למי ים לפי הספים האלה.', 'Below 32: not enough for seawater by these thresholds.');
+    out.innerHTML =
+      step(T('1. החישוב', '1. The calculation'), fl('', 'Cr + 3.3·(Mo + 0.5·W) + 16·N') + fl('', r(cr, 2) + ' + 3.3 × (' + r(mo, 2) + ' + 0.5 × ' + r(w, 2) + ') + 16 × ' + r(n, 3) + ' = ' + r(p16, 1)) + fl(T('עם ⁦30·N⁩', 'with 30·N'), r(p30, 1))) +
+      '<p class="ex-res">PREN ≈ ' + L(r(p16, 1)) + '</p><p class="ex-demo">' + v + '</p>';
+  };
+  CALC['corrate-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), w = num(c, 'w'), d = num(c, 'd'), A = num(c, 'a'), t = num(c, 't'), life = num(c, 'life');
+    if (!(w >= 0 && d > 0 && A > 0 && t > 0 && life >= 0)) { bad(out, 'צריך ערכים חיוביים (איבוד משקל אפס ומעלה).', 'Enter positive values (mass loss zero or more).'); return; }
+    var cr = 8.76e4 * (w / 1000) / (A * t * d), ca = cr * life;
+    out.innerHTML =
+      step(T('1. קצב קורוזיה', '1. Corrosion rate'), fl('CR', '8.76×10⁴ × W/(A·T·D) = 8.76×10⁴ × ' + r(w / 1000, 4) + '/(' + r(A, 1) + ' × ' + r(t, 0) + ' × ' + r(d, 2) + ') = ' + r(cr, 4) + ' mm/y')) +
+      step(T('2. תוספת קורוזיה', '2. Corrosion allowance'), fl('CA', 'CR × ' + T('חיים', 'life') + ' = ' + r(cr, 4) + ' × ' + r(life, 0) + ' = ' + r(ca, 2) + ' mm') + fl(T('עם מקדם ⁦2⁩', 'with a factor of 2'), r(2 * ca, 2) + ' mm')) +
+      '<p class="ex-res">CR ≈ ' + L(r(cr * 1000, 1) + ' µm/y') + ' · CA ≈ ' + L(r(ca, 2) + ' mm') + '</p><p class="ex-demo">' + T('הקצב הוא ממוצע על כל השטח; בקורוזיה נקודתית החור עמוק בהרבה.', 'The rate is an average over the whole area; with pitting the pits go much deeper.') + '</p>';
   };
   function runFig(cd) { var k = cd.getAttribute('data-fig'); if (CALC[k]) { CALC[k](cd); } }
   ['input', 'change'].forEach(function (ev) {

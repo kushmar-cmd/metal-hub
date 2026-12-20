@@ -25,6 +25,15 @@ Current figures
                                  load sensing, hose, FRL, 5/2 valve + actuators, pneumatic cylinder example, venturi     (batch5.py)
   stress.html     tab "figs"     FBD, beams V/M, bending stress, I and Z, shear, Mohr + example, Kt, DIN 509 groove,
                                  buckling, Hooke/thermal + examples, shear centre, FEA, modes + frequency example        (batch5.py)
+  fmea.html       tab "figs"     fault tree, fishbone, 5 whys, RPN, Pareto + example, 2² DOE + example                  (batch6.py)
+  inspection.html tab "qfigs"    control chart and zones, Nelson/Western Electric rules, common/special cause, Cp/Cpk,
+                                 capability example, six sigma, DPMO example, OC curve, sampling example, ballooned drawing (batch6.py)
+  heat.html       tab "figs"     tempering/stress relief cycles, martempering/austempering, case hardening methods,
+                                 carburizing + case depth example, nitriding layers and NHD, decarburization, ageing      (batch6.py)
+  coatings.html   tab "figs"     anodizing cell and pores, hard anodize growth, WFT/DFT + example, adhesion tests,
+                                 shot peening, electroplating + Faraday example, thermal spray, CVD/PVD, paint system, masking (batch6.py)
+  corrosion.html  tab "figs"     galvanic cell, galvanic series + example, forms of corrosion, PREN example,
+                                 faying surface sealant, cathodic protection, corrosion rate and allowance example         (batch6.py)
 
 Each is written into the page, its English twin under en/, and the lazy-loaded copies under data/ and en/data/
 (the old one-page home app loads those). The buttons work through /figs.js (no inline scripts, so they also work
@@ -465,7 +474,10 @@ def main():
         b4 = _u.module_from_spec(_spec4); _spec4.loader.exec_module(b4); b4.B = sys.modules[__name__]
         _spec5 = _u.spec_from_file_location('batch5', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch5.py'))
         b5 = _u.module_from_spec(_spec5); _spec5.loader.exec_module(b5); b5.B = sys.modules[__name__]
-        for mod, extra_css in ((b2, b2.CSS2), (b3, b2.CSS2 + b3.CSS3), (b4, b2.CSS2 + b3.CSS3 + b4.CSS4), (b5, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5)):
+        _spec6 = _u.spec_from_file_location('batch6', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch6.py'))
+        b6 = _u.module_from_spec(_spec6); _spec6.loader.exec_module(b6); b6.B = sys.modules[__name__]
+        for mod, extra_css in ((b2, b2.CSS2), (b3, b2.CSS2 + b3.CSS3), (b4, b2.CSS2 + b3.CSS3 + b4.CSS4), (b5, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5),
+                              (b6, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6)):
             for page, btn_anchor, sec_anchor, key, btn, build in mod.pages():
                 for path in (p + page + '.html', p + 'data/' + page + '.html'):
                     path = os.path.join(ROOT, path)

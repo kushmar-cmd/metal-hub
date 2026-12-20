@@ -12,6 +12,31 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "איכות: עץ תקלות, דיאגרמת עצם הדג, ⁦5⁩ למה, ⁦RPN⁩, ניתוח פארטו ותכנון ניסויים ⁦2²⁩, עם מחשבונים לפארטו ולאפקטים",
+     "en": "Quality tools: fault tree, fishbone, 5 Whys, RPN, Pareto analysis and a 2² DOE, with Pareto and effects calculators",
+     "u": "fmea.html"
+    },
+    {
+     "he": "בקרת איכות: לשונית חדשה לגרפי בקרה, כללי ⁦Nelson⁩, יכולת תהליך ושש סיגמא, דגימת קבלה ושרטוט בלונים, עם מחשבוני ⁦Cpk⁩, ⁦DPMO⁩ והסתברות קבלה",
+     "en": "Inspection: a new tab for control charts, Nelson rules, process capability and Six Sigma, acceptance sampling and ballooned drawings, with Cpk, DPMO and acceptance calculators",
+     "u": "inspection.html"
+    },
+    {
+     "he": "טיפולים תרמיים: הרפיה והפגת מאמצים, מרטמפרינג ואוסטמפרינג, שיטות הקשיית שטח, עומק שכבה מוקשית (עם מחשבון), ניטרוד, איבוד פחמן והקשיה בהזדקנות",
+     "en": "Heat treatment: tempering and stress relief, martempering and austempering, case hardening methods, case depth (with a calculator), nitriding, decarburization and precipitation hardening",
+     "u": "heat.html"
+    },
+    {
+     "he": "ציפויים: אילגון ואילגון קשה, עובי צבע רטוב ויבש, בדיקות הידבקות, ירי כדוריות, ציפוי גלווני עם מחשבון לפי חוק פאראדיי, ריסוס תרמי, ⁦CVD⁩ ו-⁦PVD⁩, מערכת צבע ומיסוך",
+     "en": "Coatings: anodizing and hard anodizing, wet and dry film thickness, adhesion tests, shot peening, electroplating with a Faraday's law calculator, thermal spray, CVD and PVD, paint systems and masking",
+     "u": "coatings.html"
+    },
+    {
+     "he": "קורוזיה: תא גלווני והסדרה הגלוונית עם בדיקת התאמה בין מתכות, תשע צורות קורוזיה, ⁦PREN⁩, אוטם משטחי מגע, הגנה קתודית, וקצב קורוזיה ותוספת קורוזיה",
+     "en": "Corrosion: galvanic cell and the galvanic series with a metal-pair check, nine forms of corrosion, PREN, faying surface sealant, cathodic protection, and corrosion rate and allowance",
+     "u": "corrosion.html"
+    },
+    {
      "he": "מסבים: סוגי מסבים בחתך, מרווח ועומס מוקדם, אטמים, התאמות וזחילה, מגע הרץ, משטרי סיכה, ודוגמאות פתורות לבדיקת מסב, לחידוש גריז ולערך PV",
      "en": "Bearings: bearing types in section, clearance and preload, seals, fits and creep, Hertz contact, lubrication regimes, and worked examples for a bearing check, regreasing and PV",
      "u": "bearings.html"
