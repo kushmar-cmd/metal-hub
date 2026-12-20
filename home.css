@@ -332,3 +332,14 @@ html.light-mode .hero p{color:var(--muted)}
 a:hover>.c3d,a:focus-visible>.c3d{transform:translateY(-5px);box-shadow:0 8px 0 var(--e),0 15px 20px rgba(0,0,0,.42),inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -3px 5px rgba(0,0,0,.22)}
 a:active>.c3d{transform:translateY(2px);box-shadow:0 1px 0 var(--e),0 3px 6px rgba(0,0,0,.35),inset 0 1.5px 0 rgba(255,255,255,.4),inset 0 -2px 4px rgba(0,0,0,.25)}
 @media (prefers-reduced-motion:reduce){.c3d{transition:none}}
+
+/* first tile: machine models and video courses side by side; last tile: calculators over glossary */
+.qc.qc-split{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;padding:0;cursor:default}
+.qc-split>a{display:block;padding:20px 10px;text-decoration:none;color:inherit;border-radius:12px;transition:background .2s}
+.qc-split>a+a{border-inline-start:1px solid var(--border)}
+.qc.qc-stack{display:grid;grid-template-rows:1fr 1fr;padding:0;cursor:default}
+.qc-stack>a{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 10px;text-decoration:none;color:inherit;border-radius:12px;text-align:start;transition:background .2s}
+.qc-stack>a+a{border-top:1px solid var(--border)}
+.qc-stack .qs2{width:34px;height:34px;flex:none;direction:ltr}
+.qc-stack .qn,.qc-stack .qd{display:block}
+.qc-split>a:hover,.qc-split>a:focus-visible,.qc-stack>a:hover,.qc-stack>a:focus-visible{background:var(--surface)}

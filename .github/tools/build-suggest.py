@@ -42,6 +42,11 @@ def build(D, en):
             e.append(extra)
         out.append(e)
 
+    # site pages that are not in the smart search data as items
+    if en:
+        add('Video Courses', 'All 9 courses', 'i', 'course courses video training')
+    else:
+        add('קורסי וידאו', 'כל 9 הקורסים', 'i', 'קורס קורסים סרטון סרטונים הדרכה video courses')
     for m in D['mats']:
         eq = ' '.join(str(v) for v in (m.get('equiv') or {}).values()) if isinstance(m.get('equiv'), dict) else str(m.get('equiv') or '')
         add(m['name'], m.get('group', ''), 'm', (m.get('id', '') + ' ' + eq).strip())

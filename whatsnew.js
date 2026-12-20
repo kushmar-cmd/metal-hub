@@ -12,6 +12,15 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "דף הבית בסדר חדש: מהשרטוט, דרך החומר והייצור ועד הבדיקה. דגמי המכונות וקורסי הווידאו במשבצת הראשונה",
+     "en": "The home page in a new order: from the drawing, through material and manufacturing, to inspection. Machine models and video courses share the first tile"
+    },
+    {
+     "he": "דף קורסי וידאו: כל 9 הקורסים במקום אחד",
+     "en": "A video courses page: all 9 courses in one place",
+     "u": "courses.html"
+    },
+    {
      "he": "החיפוש בראש כל עמוד מציע תוך כדי הקלדה חומרים, מונחים, דגמי מכונות ופריטים מהאתר, ואפשר לבחור בחיצים או בנגיעה",
      "en": "The search box at the top of every page suggests materials, terms, machine models and site items as you type; pick one with the arrow keys or a tap"
     },

@@ -87,7 +87,8 @@
       ['standards', '\ud83d\udccb', '\u05ea\u05e7\u05e0\u05d9\u05dd', 'Standards', 'standard iso asme din'],
       ['calc', '\ud83e\uddee', '\u05de\u05d7\u05e9\u05d1\u05d5\u05e0\u05d9\u05dd', 'Calculators', 'calculator'],
       ['pricing', '\ud83d\udcb0', '\u05ea\u05de\u05d7\u05d9\u05e8', 'Pricing & Cost', '\u05de\u05d7\u05d9\u05e8 \u05e2\u05dc\u05d5\u05ea cost quote'],
-      ['glossary', '\ud83d\udcd6', '\u05de\u05d9\u05dc\u05d5\u05df \u05de\u05d5\u05e0\u05d7\u05d9\u05dd', 'Glossary', 'term']
+      ['glossary', '\ud83d\udcd6', '\u05de\u05d9\u05dc\u05d5\u05df \u05de\u05d5\u05e0\u05d7\u05d9\u05dd', 'Glossary', 'term'],
+      ['courses', '\ud83c\udfac', '\u05e7\u05d5\u05e8\u05e1\u05d9 \u05d5\u05d9\u05d3\u05d0\u05d5', 'Video Courses', '\u05e7\u05d5\u05e8\u05e1 \u05e7\u05d5\u05e8\u05e1\u05d9\u05dd \u05e1\u05e8\u05d8\u05d5\u05df \u05e1\u05e8\u05d8\u05d5\u05e0\u05d9\u05dd \u05d5\u05d9\u05d3\u05d0\u05d5 \u05d4\u05d3\u05e8\u05db\u05d4 course courses video training']
     ].map(function (c) { return { k: c[0], i: c[1], he: c[2], en: c[3], kw: c[4] }; });
     var VIDS = [
       { he: '\u05e1\u05d5\u05d1\u05dc\u05e0\u05d5\u05ea \u05d2\u05d9\u05d0\u05d5\u05de\u05d8\u05e8\u05d9\u05ea (GD&T)', en: 'Geometric Tolerancing (GD&T)', u: ['/gdt-video/', '/en/gdt-video-en/'], pages: ['gdt', 'tol'], kw: 'gdt gd&t \u05e1\u05d5\u05d1\u05dc\u05e0\u05d5\u05ea \u05d2\u05d9\u05d0\u05d5\u05de\u05d8\u05e8\u05d9\u05ea tolerancing datum' },
