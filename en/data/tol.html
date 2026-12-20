@@ -76,7 +76,7 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="card">
 <div class="ctitle">📏 IT Grade — What is a Precision Grade?</div>
 <div style="font-size:13px;line-height:1.9">
-ISO 286 defines <b>20 precision grades</b> (IT01, IT0, IT1...IT18) — each grade roughly doubles the tolerance width of the previous one. The grade does <b>not</b> depend on the direction of deviation (+/-), only on the total width of the allowed range.
+ISO 286 defines <b>20 precision grades</b> (IT01, IT0, IT1...IT18) — from IT5 up, each grade is about 1.6 times wider than the one before (10 times every five grades). The grade does <b>not</b> depend on the direction of deviation (+/-), only on the total width of the allowed range.
 </div>
 <div class="note" style="margin-top:10px">
 Approximate formula (ISO 286): i = 0.45×∛D + 0.001×D [μm], where D = the geometric mean diameter of the size range (mm). IT_n = i × a table coefficient based on n.
@@ -86,9 +86,9 @@ Approximate formula (ISO 286): i = 0.45×∛D + 0.001×D [μm], where D = the ge
 <div class="card">
 <div class="ctitle">📐 IT Grades — Actual Tolerance Values (μm)</div>
 <table><tr><th>IT</th><th>Usage</th><th>3–6mm</th><th>6–10mm</th><th>18–30mm</th><th>50–80mm</th><th>80–120mm</th></tr>
-<tr><td>IT01–IT1</td><td>Gauge blocks, lab instruments</td><td>0.6–1</td><td>0.6–1</td><td>0.8–1.2</td><td>1–1.5</td><td>1.2–1.5</td></tr>
-<tr><td>IT2–IT3</td><td>Gauge Blocks, calibration</td><td>1.5–2.5</td><td>1.5–2.5</td><td>2–3.5</td><td>2.5–4.5</td><td>3–5</td></tr>
-<tr><td>IT4</td><td>High-precision bearings, spindles</td><td>4</td><td>4</td><td>6</td><td>10</td><td>12</td></tr>
+<tr><td>IT01–IT1</td><td>Gauge blocks, lab instruments</td><td>0.4–1</td><td>0.4–1</td><td>0.6–1.5</td><td>0.8–2</td><td>1–2.5</td></tr>
+<tr><td>IT2–IT3</td><td>Gauge Blocks, calibration</td><td>1.5–2.5</td><td>1.5–2.5</td><td>2.5–4</td><td>3–5</td><td>4–6</td></tr>
+<tr><td>IT4</td><td>High-precision bearings, spindles</td><td>4</td><td>4</td><td>6</td><td>8</td><td>10</td></tr>
 <tr><td>IT5</td><td>Precision gears, lapping</td><td>5</td><td>6</td><td>9</td><td>13</td><td>15</td></tr>
 <tr><td>IT6</td><td>Engine shaft, H7/f6 fit, grinding</td><td>8</td><td>9</td><td>13</td><td>19</td><td>22</td></tr>
 <tr><td><b style="color:var(--orange)">IT7 ★</b></td><td>Representative fits — the most common</td><td>12</td><td>15</td><td>21</td><td>30</td><td>35</td></tr>
@@ -96,10 +96,10 @@ Approximate formula (ISO 286): i = 0.45×∛D + 0.001×D [μm], where D = the ge
 <tr><td>IT9</td><td>Valves, general equipment</td><td>30</td><td>36</td><td>52</td><td>74</td><td>87</td></tr>
 <tr><td>IT10</td><td>Rough production, ordinary turning</td><td>48</td><td>58</td><td>84</td><td>120</td><td>140</td></tr>
 <tr><td>IT11</td><td>Precision castings, rough cutting</td><td>75</td><td>90</td><td>130</td><td>190</td><td>220</td></tr>
-<tr><td>IT12–IT13</td><td>Sand casting, forging</td><td>120–190</td><td>150–220</td><td>210–330</td><td>300–460</td><td>350–540</td></tr>
+<tr><td>IT12–IT13</td><td>Sand casting, forging</td><td>120–180</td><td>150–220</td><td>210–330</td><td>300–460</td><td>350–540</td></tr>
 <tr><td>IT14</td><td>Sheet cutting, plate</td><td>300</td><td>360</td><td>520</td><td>740</td><td>870</td></tr>
-<tr><td>IT15–IT18</td><td>Rough sand casting, commercial tolerance</td><td>480–1400</td><td>580–1500</td><td>840–2100</td><td>1200–2900</td><td>1400–3500</td></tr>
-</table>
+<tr><td>IT15–IT18</td><td>Rough sand casting, commercial tolerance</td><td>480–1800</td><td>580–2200</td><td>840–3300</td><td>1200–4600</td><td>1400–5400</td></tr>
+</table><div class="note">Values per ISO 286-1, Table 1 (<a href="https://en.wikipedia.org/wiki/IT_Grade" target="_blank" rel="noopener">Wikipedia, IT Grade</a>). IT01 and IT0 are in Annex A of the standard.</div>
 <div class="note">Rule of thumb for cost: each step down in grade (e.g. IT8→IT7) ≈ 1.5-2× more expensive to machine. Don't choose a tighter grade than functionally required!</div>
 </div>
 
@@ -170,7 +170,7 @@ The shaft is always <b>h</b> (upper deviation = 0). The housing/hole varies: C11
 <tr><td>p, r, s, t, u</td><td>P, R, S, T, U</td><td>Interference (press)</td><td>Guaranteed interference — press/shrink fit</td></tr>
 <tr><td>v...zc</td><td>V...ZC</td><td>Heavy interference</td><td>Permanent fixed joints</td></tr>
 </table>
-<div class="note">The full designation: [letter][number]. ⌀50H7 = nominal 50mm hole, letter H, grade IT7 → +0.030/0mm</div>
+<div class="note">The full designation: [letter][number]. ⌀50H7 = nominal 50mm hole, letter H, grade IT7 → +0.025/0mm</div>
 </div>
 </div>
 
@@ -194,17 +194,17 @@ The shaft is always <b>h</b> (upper deviation = 0). The housing/hole varies: C11
 <div class="card">
 <div class="ctitle">🔗 H7 Fits — Actual Tolerance Values at ⌀50mm</div>
 <table><tr><th>Fit</th><th>Type</th><th>Hole (μm)</th><th>Shaft (μm)</th><th>Min Clearance</th><th>Max Clearance</th><th>Assembly</th><th>Use</th></tr>
-<tr><td><b style="color:var(--muted)">H7/d9</b></td><td>Wide clearance</td><td>+25/0</td><td>-80/-130</td><td>+80</td><td>+155</td><td>By hand</td><td>Fast motion</td></tr>
-<tr><td><b style="color:var(--orange)">H7/f6</b></td><td>Clearance</td><td>+25/0</td><td>-25/-50</td><td>+25</td><td>+75</td><td>By hand</td><td>Shaft in a bushing</td></tr>
+<tr><td><b style="color:var(--muted)">H7/d9</b></td><td>Wide clearance</td><td>+25/0</td><td>-80/-142</td><td>+80</td><td>+167</td><td>By hand</td><td>Fast motion</td></tr>
+<tr><td><b style="color:var(--orange)">H7/f6</b></td><td>Clearance</td><td>+25/0</td><td>-25/-41</td><td>+25</td><td>+66</td><td>By hand</td><td>Shaft in a bushing</td></tr>
 <tr><td><b style="color:var(--yellow)">H7/g6</b></td><td>Close clearance</td><td>+25/0</td><td>-9/-25</td><td>+9</td><td>+50</td><td>By hand, carefully</td><td>Adjustment</td></tr>
 <tr><td><b style="color:var(--green)">H7/h6</b></td><td>Sliding</td><td>+25/0</td><td>0/-16</td><td>0</td><td>+41</td><td>By hand, precisely</td><td>Replaceable parts</td></tr>
 <tr><td><b style="color:var(--blue)">H7/js6</b></td><td>Transition</td><td>+25/0</td><td>±8</td><td>-8</td><td>+33</td><td>Mallet/hand</td><td>Light location</td></tr>
-<tr><td><b style="color:var(--blue)">H7/k6</b></td><td>Transition</td><td>+25/0</td><td>+15/+2</td><td>-15</td><td>+23</td><td>Rubber mallet</td><td>Pulley, sprocket</td></tr>
-<tr><td><b style="color:var(--blue)">H7/m6</b></td><td>Firm transition</td><td>+25/0</td><td>+21/+8</td><td>-21</td><td>+17</td><td>Light press</td><td>Fixed supports</td></tr>
+<tr><td><b style="color:var(--blue)">H7/k6</b></td><td>Transition</td><td>+25/0</td><td>+18/+2</td><td>-18</td><td>+23</td><td>Rubber mallet</td><td>Pulley, sprocket</td></tr>
+<tr><td><b style="color:var(--blue)">H7/m6</b></td><td>Firm transition</td><td>+25/0</td><td>+25/+9</td><td>-25</td><td>+16</td><td>Light press</td><td>Fixed supports</td></tr>
 <tr><td><b style="color:var(--red)">H7/p6</b></td><td>Interference</td><td>+25/0</td><td>+42/+26</td><td>-42</td><td>-1</td><td>Press/heat</td><td>Bearings, bushings</td></tr>
-<tr><td><b style="color:var(--red)">H7/r6</b></td><td>Medium interference</td><td>+25/0</td><td>+51/+34</td><td>-51</td><td>-9</td><td>Heat</td><td>Permanent joints</td></tr>
+<tr><td><b style="color:var(--red)">H7/r6</b></td><td>Medium interference</td><td>+25/0</td><td>+50/+34</td><td>-50</td><td>-9</td><td>Heat</td><td>Permanent joints</td></tr>
 <tr><td><b style="color:var(--red)">H7/s6</b></td><td>Heavy interference</td><td>+25/0</td><td>+59/+43</td><td>-59</td><td>-18</td><td>Heat only</td><td>Gear crowns</td></tr></table>
-<div class="note">Positive value = clearance · negative value = interference · ⌀50 IT7=30μm, IT6=19μm</div>
+<div class="note">Positive value = clearance · negative value = interference · ⌀50 (30–50 range): IT7=25μm, IT6=16μm · shaft values per ISO 286-2 (Misumi and Miki Pulley JIS B 0401 tables)</div>
 </div>
 
 <div class="card">
@@ -225,12 +225,12 @@ The shaft is always <b>h</b> (upper deviation = 0). The housing/hole varies: C11
 <div class="card">
 <div class="ctitle">📊 ISO 2768 — General Tolerances for Machining (Part 1: Dimensions)</div>
 <div class="grid2">
-<table><tr><th colspan="5">Linear Dimensions (mm)</th></tr>
-<tr><th>Grade</th><th>0.5–3</th><th>3–30</th><th>30–120</th><th>120–400</th></tr>
-<tr><td>f (fine)</td><td>±0.05</td><td>±0.1</td><td>±0.15</td><td>±0.2</td></tr>
-<tr><td>m (medium) ★</td><td>±0.1</td><td>±0.2</td><td>±0.3</td><td>±0.5</td></tr>
-<tr><td>c (coarse)</td><td>±0.2</td><td>±0.5</td><td>±0.8</td><td>±1.2</td></tr>
-<tr><td>v (very coarse)</td><td>—</td><td>±1.0</td><td>±1.5</td><td>±2.5</td></tr></table>
+<table><tr><th colspan="6">Linear Dimensions (mm)</th></tr>
+<tr><th>Grade</th><th>0.5–3</th><th>3–6</th><th>6–30</th><th>30–120</th><th>120–400</th></tr>
+<tr><td>f (fine)</td><td>±0.05</td><td>±0.05</td><td>±0.1</td><td>±0.15</td><td>±0.2</td></tr>
+<tr><td>m (medium) ★</td><td>±0.1</td><td>±0.1</td><td>±0.2</td><td>±0.3</td><td>±0.5</td></tr>
+<tr><td>c (coarse)</td><td>±0.2</td><td>±0.3</td><td>±0.5</td><td>±0.8</td><td>±1.2</td></tr>
+<tr><td>v (very coarse)</td><td>—</td><td>±0.5</td><td>±1.0</td><td>±1.5</td><td>±2.5</td></tr></table>
 <table><tr><th colspan="3">Angles (°)</th></tr>
 <tr><th>Grade</th><th>up to 10mm</th><th>10–50mm</th></tr>
 <tr><td>f</td><td>±1°</td><td>±0°30'</td></tr>
@@ -243,12 +243,12 @@ The shaft is always <b>h</b> (upper deviation = 0). The housing/hole varies: C11
 <div class="card">
 <div class="ctitle">📐 ISO 2768 Part 2 — General Geometric Tolerances (H/K/L)</div>
 <table><tr><th>Characteristic</th><th>H (fine)</th><th>K (medium) ★</th><th>L (coarse)</th><th>Size Range</th></tr>
-<tr><td>Flatness / Straightness</td><td>0.02–0.1</td><td>0.05–0.4</td><td>0.1–0.8</td><td>up to 10 to 3000mm</td></tr>
-<tr><td>Perpendicularity</td><td>0.2–0.5</td><td>0.4–1</td><td>0.6–1.5</td><td>up to 100 to 3000mm</td></tr>
-<tr><td>Symmetry</td><td>0.5</td><td>0.6–0.8</td><td>0.6–1.2</td><td>up to 100 to 3000mm</td></tr>
+<tr><td>Flatness / Straightness</td><td>0.02–0.4</td><td>0.05–0.8</td><td>0.1–1.6</td><td>up to 10 to 3000mm</td></tr>
+<tr><td>Perpendicularity</td><td>0.2–0.5</td><td>0.4–1</td><td>0.6–2</td><td>up to 100 to 3000mm</td></tr>
+<tr><td>Symmetry</td><td>0.5</td><td>0.6–1</td><td>0.6–2</td><td>up to 100 to 3000mm</td></tr>
 <tr><td>Runout</td><td>0.1</td><td>0.2</td><td>0.5</td><td>constant for all diameters</td></tr>
 </table>
-<div class="note">Applies automatically to any GD&amp;T characteristic not explicitly marked on the drawing. K is the common industry default — pairs with ISO 2768-mK.</div>
+<div class="note">Applies automatically to any GD&amp;T characteristic not explicitly marked on the drawing. K is the common industry default — pairs with ISO 2768-mK. ISO 2768-2 was withdrawn in 2021 and replaced by ISO 22081, but H/K/L still appear on older drawings. Table values per ISO 2768-1 and ISO 2768-2 (1989).</div>
 </div>
 
 <div class="card">
@@ -320,7 +320,7 @@ Nominal: 50 − 20 − 29.5 = <b>0.5mm</b> final gap<br>
 <div class="card">
 <div class="ctitle">🇺🇸 ANSI/ASME B4.1 — Inch Fit System</div>
 <div style="font-size:13px;line-height:1.9">
-The American (pre-ISO) system is still common on older American drawings, standards, and in the aerospace industry. Divided into <b>8 classes</b> by fit type — completely different from ISO's letters!
+The American (pre-ISO) system is still common on older American drawings, standards, and in the aerospace industry. Divided into <b>5 families</b> by fit type — completely different from ISO's letters!
 </div>
 </div>
 
@@ -365,14 +365,14 @@ Tightening tolerance is not linear in cost — <b>it's exponential</b>. Every st
 
 <div class="card">
 <div class="ctitle">📈 Cost-Tolerance Curve (relative, not absolute)</div>
-<table><tr><th>Tolerance (at ⌀50mm)</th><th>IT Grade</th><th>Process</th><th>Relative Cost</th></tr>
-<tr><td>±0.5mm</td><td>IT12-13</td><td>Rough casting/forging</td><td>×1 (baseline)</td></tr>
-<tr><td>±0.2mm</td><td>IT10-11</td><td>Rough turning/milling</td><td>×1.3</td></tr>
-<tr><td>±0.05mm</td><td>IT8-9</td><td>Standard turning/milling</td><td>×2</td></tr>
-<tr><td>±0.021mm (IT7)</td><td>IT7</td><td>Finish milling/turning, slow feed</td><td>×3.5</td></tr>
-<tr><td>±0.010mm</td><td>IT6</td><td>Grinding</td><td>×7</td></tr>
-<tr><td>±0.003mm</td><td>IT4-5</td><td>Precision grinding, honing</td><td>×15</td></tr>
-<tr><td>±0.001mm</td><td>IT2-3</td><td>Lapping, superfinish</td><td>×35+</td></tr>
+<table><tr><th>Tolerance width at ⌀50 (ISO 286)</th><th>IT Grade</th><th>Process</th><th>Relative Cost</th></tr>
+<tr><td>0.25–0.39mm</td><td>IT12–13</td><td>Rough casting/forging</td><td>×1 (baseline)</td></tr>
+<tr><td>0.10–0.16mm</td><td>IT10-11</td><td>Rough turning/milling</td><td>×1.3</td></tr>
+<tr><td>0.039–0.062mm</td><td>IT8-9</td><td>Standard turning/milling</td><td>×2</td></tr>
+<tr><td>0.025mm</td><td>IT7</td><td>Finish milling/turning, slow feed</td><td>×3.5</td></tr>
+<tr><td>0.016mm</td><td>IT6</td><td>Grinding</td><td>×7</td></tr>
+<tr><td>0.007–0.011mm</td><td>IT4-5</td><td>Precision grinding, honing</td><td>×15</td></tr>
+<tr><td>0.0025–0.004mm</td><td>IT2-3</td><td>Lapping, superfinish</td><td>×35+</td></tr>
 </table>
 <div class="note">The numbers are relative and vary by geometry/material/quantity — but the exponential trend is consistent across the entire manufacturing industry.</div>
 </div>
@@ -409,7 +409,7 @@ Ask: "what happens if this dimension is off by 0.1mm?" If the answer is "nothing
   <div><label>Hole Upper Deviation ES (μm)</label><input id="ft-es" type="number" value="25" step="1" oninput="calcFit()"></div>
   <div><label>Hole Lower Deviation EI (μm)</label><input id="ft-ei" type="number" value="0" step="1" oninput="calcFit()"></div>
   <div><label>Shaft Upper Deviation es (μm)</label><input id="ft-esh" type="number" value="-25" step="1" oninput="calcFit()"></div>
-  <div><label>Shaft Lower Deviation ei (μm)</label><input id="ft-eih" type="number" value="-50" step="1" oninput="calcFit()"></div>
+  <div><label>Shaft Lower Deviation ei (μm)</label><input id="ft-eih" type="number" value="-41" step="1" oninput="calcFit()"></div>
 </div>
 <div id="ft-result" class="res" style="margin-top:10px">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=calculate%20hole%20and%20shaft%20limits%20ISO%20fits%20tolerance" target="_blank" rel="noopener">▶ YouTube</a>
