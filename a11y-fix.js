@@ -11,6 +11,12 @@
   var css = [
     /* accent colours: the dark-theme tints are too light on a light background */
     'body.light-mode,html.light-mode body{--blue:#0969da;--green:#16732f;--orange:#a64200;--red:#cf222e;--yellow:#835600;--purple:#7a4ad6;--teal:#116329}',
+    /* --cyan was never defined: pages fell back to #67e8f9, unreadable on light backgrounds */
+    'body.light-mode,html.light-mode body{--cyan:#0e7490}',
+    /* video course panels: group colour (--c) as text, and as the chapter badge behind dark text */
+    'body.light-mode .cc-gh h3,body.light-mode .crs-grp h3,body.light-mode .crs-gh h3,body.light-mode .crs-tile .n,body.light-mode .crs-pt .n{color:color-mix(in srgb,var(--c) 68%,#000)!important}',
+    'body.light-mode .cc-th .num{background:color-mix(in srgb,var(--c) 40%,#fff)!important}',
+    'body.light-mode .crs-btn{background:#09658d!important;color:#fff!important}',
     /* badges and chips: keep text readable on the accent backgrounds */
     'body.light-mode .mc-badge[style*="color:#000"]{color:#fff!important}',
     'body:not(.light-mode) .mc-badge[style*="background:var(--red)"]{color:#0d1117!important}',
