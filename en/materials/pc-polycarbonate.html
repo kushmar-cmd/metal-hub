@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<script>if(localStorage.getItem('mh-theme')==='light'){document.documentElement.classList.add('light-mode');}</script>
+<script>(function(){var h=document.documentElement,L;try{L=localStorage.getItem('mh-theme');}catch(e){}if(L!=='light'&&L!=='dark'){L=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}if(L==='light'){h.classList.add('light-mode');}function sync(){var on=h.classList.contains('light-mode');h.style.colorScheme=on?'light':'dark';if(document.body){document.body.classList.toggle('light-mode',on);}}sync();document.addEventListener('DOMContentLoaded',sync);if(window.MutationObserver){new MutationObserver(sync).observe(h,{attributes:true,attributeFilter:['class']});}})();</script>
 <link rel="canonical" href="https://metal.kushmar.com/en/materials/pc-polycarbonate.html">
 <link rel="alternate" hreflang="he" href="https://metal.kushmar.com/materials/pc-polycarbonate.html">
 <link rel="alternate" hreflang="en" href="https://metal.kushmar.com/en/materials/pc-polycarbonate.html">
@@ -172,7 +172,7 @@ function toggleTheme(){
 </script>
 <script src="/analytics.js" defer></script>
 <script src="/menu.js?v=13" defer></script>
-<script src="/a11y.js?v=2" defer></script>
-<script src="/a11y-fix.js?v=1" defer></script>
+<script src="/a11y.js?v=3" defer></script>
+<script src="/a11y-fix.js?v=2" defer></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
   /* ---------- 1. styles ---------- */
   var css = [
     /* accent colours: the dark-theme tints are too light on a light background */
-    'body.light-mode,html.light-mode body{--blue:#0969da;--green:#16732f;--orange:#a64200;--red:#cf222e;--yellow:#835600;--purple:#8250df;--teal:#116329}',
+    'body.light-mode,html.light-mode body{--blue:#0969da;--green:#16732f;--orange:#a64200;--red:#cf222e;--yellow:#835600;--purple:#7a4ad6;--teal:#116329}',
     /* badges and chips: keep text readable on the accent backgrounds */
     'body.light-mode .mc-badge[style*="color:#000"]{color:#fff!important}',
     'body:not(.light-mode) .mc-badge[style*="background:var(--red)"]{color:#0d1117!important}',
@@ -49,6 +49,7 @@
     'body.light-mode [style*=";color:#2f9e44" i],body.light-mode [style*="; color:#2f9e44" i],body.light-mode [style^="color:#2f9e44" i]{color:#237733!important}',
     'body.light-mode [style*=";color:#3fb950" i],body.light-mode [style*="; color:#3fb950" i],body.light-mode [style^="color:#3fb950" i]{color:#287532!important}',
     'body.light-mode [style*=";color:#56b4e9" i],body.light-mode [style*="; color:#56b4e9" i],body.light-mode [style^="color:#56b4e9" i]{color:#1571a5!important}',
+    'body.light-mode [style*=";color:#a5d8ff" i],body.light-mode [style*="; color:#a5d8ff" i],body.light-mode [style^="color:#a5d8ff" i]{color:#1864ab!important}',
     'body.light-mode [style*=";color:#58a6ff" i],body.light-mode [style*="; color:#58a6ff" i],body.light-mode [style^="color:#58a6ff" i]{color:#0062d2!important}',
     'body.light-mode [style*=";color:#6c757d" i],body.light-mode [style*="; color:#6c757d" i],body.light-mode [style^="color:#6c757d" i]{color:#636b72!important}',
     'body.light-mode [style*=";color:#74c0fc" i],body.light-mode [style*="; color:#74c0fc" i],body.light-mode [style^="color:#74c0fc" i]{color:#046cbe!important}',

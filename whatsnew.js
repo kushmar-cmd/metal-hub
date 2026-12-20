@@ -12,6 +12,10 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "האתר נפתח בבהיר או בכהה לפי הגדרת המכשיר, וכפתור היום/לילה עדיין קובע. תוקנה ניגודיות טקסט במצב הבהיר ובמצב ניגודיות גבוהה",
+     "en": "The site opens light or dark to match your device setting, and the day/night button still decides. Text contrast fixed in light mode and in high-contrast mode"
+    },
+    {
      "he": "קישור \"מצאת טעות בעמוד הזה? דווח לנו\" בתחתית כל עמוד תוכן, עם מייל מוכן שכולל את שם העמוד",
      "en": "A \"Found a mistake on this page? Report it\" link at the bottom of every content page, with a ready e-mail that names the page"
     },

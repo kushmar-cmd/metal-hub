@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<script>if(localStorage.getItem('mh-theme')==='light'){document.documentElement.classList.add('light-mode');}</script>
+<script>(function(){var h=document.documentElement,L;try{L=localStorage.getItem('mh-theme');}catch(e){}if(L!=='light'&&L!=='dark'){L=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}if(L==='light'){h.classList.add('light-mode');}function sync(){var on=h.classList.contains('light-mode');h.style.colorScheme=on?'light':'dark';if(document.body){document.body.classList.toggle('light-mode',on);}}sync();document.addEventListener('DOMContentLoaded',sync);if(window.MutationObserver){new MutationObserver(sync).observe(h,{attributes:true,attributeFilter:['class']});}})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact — METAL HUB</title>

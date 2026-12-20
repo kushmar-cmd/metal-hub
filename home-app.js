@@ -2394,7 +2394,7 @@ function toggleTheme(){
   localStorage.setItem('mh-theme', isLight ? 'light' : 'dark');
 }
 (function(){
-  if(localStorage.getItem('mh-theme')==='light'){
+  if(document.documentElement.classList.contains('light-mode')){
     document.body.classList.add('light-mode');
     var btn = document.getElementById('theme-btn');
     if(btn) btn.textContent = '🌙';

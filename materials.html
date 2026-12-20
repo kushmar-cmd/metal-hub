@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<script>if(localStorage.getItem('mh-theme')==='light'){document.documentElement.classList.add('light-mode');}</script>
+<script>(function(){var h=document.documentElement,L;try{L=localStorage.getItem('mh-theme');}catch(e){}if(L!=='light'&&L!=='dark'){L=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}if(L==='light'){h.classList.add('light-mode');}function sync(){var on=h.classList.contains('light-mode');h.style.colorScheme=on?'light':'dark';if(document.body){document.body.classList.toggle('light-mode',on);}}sync();document.addEventListener('DOMContentLoaded',sync);if(window.MutationObserver){new MutationObserver(sync).observe(h,{attributes:true,attributeFilter:['class']});}})();</script>
 <meta charset="UTF-8">
 <!--splash--><script>(function(){try{var a=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;if(!a)return;var n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type||'navigate';var r=document.referrer,inApp=false;try{inApp=!!r&&new URL(r).origin===location.origin}catch(e){}if(inApp||n==='reload'||n==='back_forward')return;var d=document.documentElement;d.classList.add('mh-splash-on');var st=document.createElement('style');st.textContent='html.mh-splash-on{background:#0d1117}html.mh-splash-on body{visibility:hidden}#mh-splash{visibility:visible}';document.head.appendChild(st);var s=document.createElement('script');s.src='/splash.js?v=5';s.onerror=function(){d.classList.remove('mh-splash-on')};document.head.appendChild(s);setTimeout(function(){d.classList.remove('mh-splash-on')},7000)}catch(e){}})();</script><!--/splash-->
 <link rel="canonical" href="https://metal.kushmar.com/materials.html">
@@ -2760,7 +2760,7 @@ function toggleTheme(){
   localStorage.setItem('mh-theme', isLight ? 'light' : 'dark');
 }
 (function(){
-  if(localStorage.getItem('mh-theme')==='light'){
+  if(document.documentElement.classList.contains('light-mode')){
     document.body.classList.add('light-mode');
     var btn = document.getElementById('theme-btn');
     if(btn) btn.textContent = '🌙';
@@ -2769,7 +2769,7 @@ function toggleTheme(){
 </script>
 <script src="/analytics.js" defer></script>
 <script src="/menu.js?v=13" defer></script><script src="/gsearch.js?v=1" defer></script>
-<script src="/a11y.js?v=2" defer></script>
-<script src="/a11y-fix.js?v=1" defer></script>
+<script src="/a11y.js?v=3" defer></script>
+<script src="/a11y-fix.js?v=2" defer></script>
 </body>
 </html>

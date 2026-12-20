@@ -118,6 +118,9 @@
       'html.mh-a11y-contrast,html.mh-a11y-contrast body{--bg:#000;--surface:#000;--card:#0b0b0b;--border:#fff;--text:#fff;--muted:#f2f2f2;--blue:#6db8ff;--green:#66ff85;--red:#ff7b7b;--yellow:#ffe14d;--orange:#ffb347;--purple:#e0b3ff;--teal:#66ffd9}',
       'html.mh-a11y-contrast [class*="tab"].active,html.mh-a11y-contrast [class*="chip"].active{color:#000!important}',
       'html.mh-a11y-contrast #engBg{display:none!important}',
+      /* high contrast keeps the chosen theme: on the light theme it is black on white (the light theme's own colours are dark) */
+      'html.mh-a11y-contrast.light-mode,html.mh-a11y-contrast.light-mode body,html.mh-a11y-contrast body.light-mode{--bg:#fff;--surface:#fff;--card:#fff;--border:#000;--text:#000;--muted:#1a1a1a;--blue:#0040a8;--green:#0a5c1e;--red:#b00020;--yellow:#6b4600;--orange:#8a3400;--purple:#5a2ca0;--teal:#0a5446}',
+      'html.mh-a11y-contrast.light-mode [class*="tab"].active,html.mh-a11y-contrast.light-mode [class*="chip"].active{color:#fff!important}',
       'html.mh-a11y-invert{filter:invert(1) hue-rotate(180deg)}',
       'html.mh-a11y-invert img,html.mh-a11y-invert video{filter:invert(1) hue-rotate(180deg)}',
       'html.mh-a11y-gray{filter:grayscale(1)}',
