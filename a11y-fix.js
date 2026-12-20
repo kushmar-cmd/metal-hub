@@ -73,6 +73,15 @@
     'body.light-mode [style*=";color:#ff6b6b" i],body.light-mode [style*="; color:#ff6b6b" i],body.light-mode [style^="color:#ff6b6b" i]{color:#d10000!important}',
     'body.light-mode [style*=";color:#ffa657" i],body.light-mode [style*="; color:#ffa657" i],body.light-mode [style^="color:#ffa657" i]{color:#a94f00!important}',
     'body.light-mode [style*=";color:#ffc078" i],body.light-mode [style*="; color:#ffc078" i],body.light-mode [style^="color:#ffc078" i]{color:#a15600!important}',
+    /* wide tables scroll inside their own box (not the whole card or page), with a hint above them */
+    '.mh-tscroll{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}',
+    '.mh-tscroll>table{margin-top:0}',
+    '.mh-thint{font-size:12px;line-height:1.5;color:var(--muted,#8b949e);margin:6px 0 4px}',
+    /* the top search box keeps room for its magnifier on very narrow screens */
+    /* the top bar fits a 360 px phone: tighter gaps, a smaller logo, and the search box keeps room for its magnifier */
+    '@media (max-width:400px){#topbar{gap:4px!important;padding-left:6px!important;padding-right:6px!important}#topbar>.logo{font-size:13px!important}#theme-btn{padding:4px 6px!important}#gsearch{min-width:36px;padding-left:6px;padding-right:6px}}',
+    /* two side-by-side tables stack on a phone */
+    '@media (max-width:600px){div[style*="grid-template-columns:1fr 1fr"]:has(table){grid-template-columns:minmax(0,1fr)!important}}',
     ''
   ].join('\n');
   var st = d.createElement('style'); st.id = 'mh-a11y-fix-css'; st.textContent = css; (d.head || html).appendChild(st);
@@ -188,7 +197,32 @@
       e.setAttribute('tabindex', '0');
     }
   }
+  /* ---------- 8. tables wider than their box get their own sideways scroll and a hint ---------- */
+  var HINT = HE ? '\u2194 \u05d4\u05d7\u05dc\u05d9\u05e7\u05d5 \u05d0\u05ea \u05d4\u05d8\u05d1\u05dc\u05d4 \u05dc\u05e6\u05d3\u05d3\u05d9\u05dd \u05db\u05d3\u05d9 \u05dc\u05e8\u05d0\u05d5\u05ea \u05d0\u05ea \u05db\u05dc \u05d4\u05e2\u05de\u05d5\u05d3\u05d5\u05ea' : '\u2194 Swipe the table sideways to see every column';
+  var REGION = HE ? '\u05d8\u05d1\u05dc\u05d4 \u05e8\u05d7\u05d1\u05d4, \u05d2\u05dc\u05d9\u05dc\u05d4 \u05dc\u05e6\u05d3\u05d3\u05d9\u05dd' : 'Wide table, scroll sideways';
+  function wideTables() {
+    var ts = d.querySelectorAll('table'), i, t, p, sc, hint;
+    for (i = 0; i < ts.length; i++) {
+      t = ts[i]; p = t.parentElement;
+      if (!p || t.hasAttribute('data-mh-wide') || !t.offsetWidth || t.closest('svg')) { continue; }
+      if (t.offsetWidth <= p.clientWidth + 2) { continue; }
+      var pcs = getComputedStyle(p);
+      if (/(auto|scroll)/.test(pcs.overflowX) && p.children.length === 1 && !/\bcard\b/.test(String(p.className))) { sc = p; }
+      else {
+        sc = d.createElement('div'); sc.className = 'mh-tscroll';
+        sc.setAttribute('tabindex', '0'); sc.setAttribute('role', 'region'); sc.setAttribute('aria-label', REGION);
+        p.insertBefore(sc, t); sc.appendChild(t);
+      }
+      hint = d.createElement('div'); hint.className = 'mh-thint'; hint.textContent = HINT;
+      sc.parentNode.insertBefore(hint, sc);
+      t.setAttribute('data-mh-wide', '1');
+    }
+    var hs = d.querySelectorAll('.mh-thint');
+    for (i = 0; i < hs.length; i++) { sc = hs[i].nextElementSibling; if (sc && sc.clientWidth) { hs[i].style.display = sc.scrollWidth > sc.clientWidth + 16 ? '' : 'none'; } }
+  }
   ready(function () {
+    wideTables(); setTimeout(wideTables, 900); var t4 = null; window.addEventListener('resize', function () { clearTimeout(t4); t4 = setTimeout(wideTables, 300); });
+    d.addEventListener('click', function () { setTimeout(wideTables, 120); });
     structure(); labelAll(); aiDialog(); cardNames(); fixAllColours(); setTimeout(fixAllColours, 700);
     scrollables(); setTimeout(scrollables, 900); var t3 = null; window.addEventListener('resize', function () { clearTimeout(t3); t3 = setTimeout(scrollables, 300); });
     var t2 = null; function later() { clearTimeout(t2); t2 = setTimeout(function () { fixAllColours(); cardNames(); }, 420); }
