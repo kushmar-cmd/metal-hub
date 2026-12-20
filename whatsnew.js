@@ -12,6 +12,21 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "מסבים: סוגי מסבים בחתך, מרווח ועומס מוקדם, אטמים, התאמות וזחילה, מגע הרץ, משטרי סיכה, ודוגמאות פתורות לבדיקת מסב, לחידוש גריז ולערך PV",
+     "en": "Bearings: bearing types in section, clearance and preload, seals, fits and creep, Hertz contact, lubrication regimes, and worked examples for a bearing check, regreasing and PV",
+     "u": "bearings.html"
+    },
+    {
+     "he": "הידראוליקה ופנאומטיקה: עיקרון פסקל, צילינדר עם ריסון, משאבה וקוויטציה, שסתומים, מצבר, חישת עומס, צינור גמיש, יחידת טיפול באוויר, שסתום 5/2 ומחולל ואקום, עם דוגמאות פתורות",
+     "en": "Hydraulics and pneumatics: Pascal's principle, a cushioned cylinder, pump and cavitation, valves, accumulator, load sensing, hose, air service unit, 5/2 valve and vacuum generator, with worked examples",
+     "u": "hydraulics.html"
+    },
+    {
+     "he": "חוזק חומרים: גוף חופשי, תרשימי גזירה ומומנט, מאמץ כפיפה וגזירה, מעגל מוהר, ריכוז מאמצים, חריץ שחרור, קריסה, מאמץ תרמי, מרכז גזירה, רשת אלמנטים ואופני רטט, עם דוגמאות פתורות",
+     "en": "Strength of materials: free body, shear and moment diagrams, bending and shear stress, Mohr's circle, stress concentration, relief groove, buckling, thermal stress, shear centre, FE mesh and vibration modes, with worked examples",
+     "u": "stress.html"
+    },
+    {
      "he": "עיבוד שבבי: לשונית גאומטריה וכלים עם פרמטרי חיתוך, כרסום בכיוון ההזנה ונגדו, זוויות הכלי, פעולות חריטה, קוד אינסרט, ודוגמה פתורה לשבב מודלל",
      "en": "Machining: a geometry and tools tab with cutting parameters, climb and conventional milling, tool angles, turning operations, the insert code, and a worked chip thinning example",
      "u": "machining.html"

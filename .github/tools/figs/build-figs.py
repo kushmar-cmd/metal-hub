@@ -19,6 +19,12 @@ Current figures
   machining.html  tab "geom"     cutting parameters, climb/conventional, tool angles, turning ops, insert code, models, chip thinning (batch4.py)
   mfgtech.html    tab "figs"     sand mould, forming processes, sheet bending, models, bend allowance example            (batch4.py)
   welding.html    tab "figs"     joints, fillet anatomy, edge preparations, welding symbol, models, heat input and CE     (batch4.py)
+  bearings.html   tab "figs"     bearing types, clearance/preload, seals, fits/creep, Hertz, damage, Stribeck, tribometer,
+                                 7205 BECBP check, regreasing interval, PV                                              (batch5.py)
+  hydraulics.html tab "figs"     Pascal, line velocity, cylinder + cushioning, gear pump/cavitation, valves, accumulator,
+                                 load sensing, hose, FRL, 5/2 valve + actuators, pneumatic cylinder example, venturi     (batch5.py)
+  stress.html     tab "figs"     FBD, beams V/M, bending stress, I and Z, shear, Mohr + example, Kt, DIN 509 groove,
+                                 buckling, Hooke/thermal + examples, shear centre, FEA, modes + frequency example        (batch5.py)
 
 Each is written into the page, its English twin under en/, and the lazy-loaded copies under data/ and en/data/
 (the old one-page home app loads those). The buttons work through /figs.js (no inline scripts, so they also work
@@ -457,7 +463,9 @@ def main():
         b3 = _u.module_from_spec(_spec3); _spec3.loader.exec_module(b3); b3.B = sys.modules[__name__]
         _spec4 = _u.spec_from_file_location('batch4', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch4.py'))
         b4 = _u.module_from_spec(_spec4); _spec4.loader.exec_module(b4); b4.B = sys.modules[__name__]
-        for mod, extra_css in ((b2, b2.CSS2), (b3, b2.CSS2 + b3.CSS3), (b4, b2.CSS2 + b3.CSS3 + b4.CSS4)):
+        _spec5 = _u.spec_from_file_location('batch5', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch5.py'))
+        b5 = _u.module_from_spec(_spec5); _spec5.loader.exec_module(b5); b5.B = sys.modules[__name__]
+        for mod, extra_css in ((b2, b2.CSS2), (b3, b2.CSS2 + b3.CSS3), (b4, b2.CSS2 + b3.CSS3 + b4.CSS4), (b5, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5)):
             for page, btn_anchor, sec_anchor, key, btn, build in mod.pages():
                 for path in (p + page + '.html', p + 'data/' + page + '.html'):
                     path = os.path.join(ROOT, path)
