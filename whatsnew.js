@@ -12,6 +12,21 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "הברגות: שרטוט הפרופיל המטרי, צעד והליכה, שש צורות שן ודרכי ייצור, ודוגמה פתורה לקוטר קידוח להברזה",
+     "en": "Threads: the metric profile drawn, pitch and lead, six thread forms and how threads are made, and a worked tap drill example",
+     "u": "threads.html"
+    },
+    {
+     "he": "סובלנויות: שדות סובלנות בקנה מידה, סוגי כוננות, ודוגמאות פתורות לכוננות H7 בקוטר 40 ולשרשרת סובלנות",
+     "en": "Tolerances: tolerance zones to scale, kinds of fit, and worked examples of an H7 fit at Ø40 and a tolerance stack-up",
+     "u": "tol.html"
+    },
+    {
+     "he": "טיב פני שטח: צורה, גליות וחספוס עם Ra ו-Rz, כיווני עיבוד, סימן טיב השטח, ודוגמה פתורה לחספוס ולגובה גלים",
+     "en": "Surface finish: form, waviness and roughness with Ra and Rz, lay, the texture symbol, and a worked roughness and scallop example",
+     "u": "surface.html"
+    },
+    {
      "he": "טיפולים תרמיים: לשונית דיאגרמות עם ברזל־פחמן, TTT עם כפתורי קצב קירור, ובדיקת ג׳ומיני",
      "en": "Heat treatment: a diagrams tab with iron-carbon, TTT with cooling-rate buttons, and the Jominy test",
      "u": "heat.html"

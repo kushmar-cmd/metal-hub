@@ -10,6 +10,9 @@ Current figures
   heat.html       tab "diag"     Fe-C diagram (steel part), TTT of a eutectoid steel, Jominy
   machining.html  tab "pics"     chip formation, tool wear, chatter
   machining.html  tab "example"  worked turning example, from material and diameter to cycle time
+  threads.html    tab "figs"     ISO profile, pitch/lead/starts, thread forms, how threads are made, tap drill example   (batch2.py)
+  tol.html        tab "figs"     tolerance zones at Ø40, fit kinds, fit example, stack-up example                       (batch2.py)
+  surface.html    tab "figs"     form/waviness/roughness with Ra and Rz, lay, symbol, roughness and scallop example     (batch2.py)
 
 Each is written into the page, its English twin under en/, and the lazy-loaded copies under data/ and en/data/
 (the old one-page home app loads those). The buttons work through /figs.js (no inline scripts, so they also work
@@ -17,7 +20,7 @@ in the lazy-loaded copies). Every number in a drawing has its source under it; a
 says so ("schematic"). Text runs that mix Hebrew and Latin are wrapped in LRI/PDI; Hebrew labels inside an SVG
 are wrapped in RLI/PDI so their parts stay in order.
 """
-import json, math, os, re
+import json, math, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 LRI, RLI, PDI = '\u2066', '\u2067', '\u2069'
@@ -441,6 +444,14 @@ def main():
             path = os.path.join(ROOT, path)
             put(path, 'mch-btn', mch_btn, '<button class="mch-tab" onclick="showMch(\'tools\',this)">')
             put(path, 'mch-tabs', CSS + mch_pics_tab() + mch_example_tab(), '<div id="mch-vc"')
+        import importlib.util as _u
+        _spec = _u.spec_from_file_location('batch2', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch2.py'))
+        b2 = _u.module_from_spec(_spec); _spec.loader.exec_module(b2); b2.B = sys.modules[__name__]
+        for page, btn_anchor, sec_anchor, key, btn, build in b2.pages():
+            for path in (p + page + '.html', p + 'data/' + page + '.html'):
+                path = os.path.join(ROOT, path)
+                put(path, key + '-btn', btn(), btn_anchor)
+                put(path, key + '-figs', CSS + b2.CSS2 + build(), sec_anchor)
         print(LANG, 'ok')
 
 

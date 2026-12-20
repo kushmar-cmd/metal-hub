@@ -3,6 +3,7 @@
    (the lazy-loaded copies under data/ that the old one-page home app inserts with innerHTML).
    - TTT diagram (heat.html, tab "diag"): the cooling-rate buttons highlight a curve and explain the result.
    - Worked turning example (machining.html, tab "example"): recalculates on every input.
+   - Threads tap drill, Ø40 fit, stack-up and surface roughness examples (threads/tol/surface, tab "figs").
    Formulas: Sandvik Coromant turning formulas and specific cutting force; kc1/mc from the Sandvik table
    quoted on Wikipedia "Cutting force (machining)". Vc ranges: the carbide turning column of the site's table. */
 (function () {
@@ -103,7 +104,67 @@
     var c = e.target.closest ? e.target.closest('[data-fig="ex"]') : null;
     if (c) { calc(c); }
   });
-  function initAll() { document.querySelectorAll('[data-fig="ex"]').forEach(function (c) { if (!c.dataset.done) { c.dataset.done = '1'; calc(c); } }); }
+  /* ---------- batch 2: threads, fits, stack-up, surface ---------- */
+  function num(card, k) { var el = card.querySelector('[data-ex="' + k + '"]'); return el && el.value !== '' ? +el.value : NaN; }
+  function bad(out, he, en) { out.innerHTML = '<p class="dg-p">' + T(he, en) + '</p>'; }
+  var CALC = {};
+  CALC['thr-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), D = num(c, 'd'), tpi = num(c, 'tpi'), P = tpi > 0 ? 25.4 / tpi : num(c, 'p'), n = Math.max(1, Math.round(num(c, 'n') || 1));
+    if (!(D > 0 && P > 0 && P < D)) { bad(out, 'צריך קוטר וצעד חיוביים, והצעד קטן מהקוטר.', 'Enter a positive diameter and pitch, the pitch smaller than the diameter.'); return; }
+    var drill = D - P, minor = D - 1.0825 * P, depth = 0.54125 * P, lead = n * P;
+    out.innerHTML =
+      (tpi > 0 ? '<div class="ex-step"><h4>' + T('1. צעד מתוך TPI', '1. Pitch from TPI') + '</h4>' + fl('', 'P = 25.4 / ' + r(tpi, 0) + ' = ' + r(P, 4) + ' mm') + '</div>' : '') +
+      '<div class="ex-step"><h4>' + T('קוטר קידוח מקורב', 'Approximate tap drill') + '</h4>' + fl('', 'D − P = ' + r(D, 2) + ' − ' + r(P, 3) + ' = ' + r(drill, 2) + ' mm') + '</div>' +
+      '<div class="ex-step"><h4>' + T('קוטר ליבה בסיסי ועומק שן', 'Basic minor diameter and thread depth') + '</h4>' + fl('', 'D − 1.0825·P = ' + r(minor, 3) + ' mm') + fl('', '0.54125·P = ' + r(depth, 3) + ' mm') +
+      '<p>' + T('הקידוח המקורב גדול מקוטר הליבה הבסיסי, כך שהברז לא חותך את מלוא עומק השן. זה מקל על ההברזה ומשאיר חוזק מספיק.', 'The approximate drill is larger than the basic minor diameter, so the tap does not cut the full thread depth: easier tapping, enough strength.') + '</p></div>' +
+      '<div class="ex-step"><h4>' + T('הליכה', 'Lead') + '</h4>' + fl('', 'L = n·P = ' + n + '·' + r(P, 3) + ' = ' + r(lead, 3) + ' mm/rev') + '</div>';
+  };
+  var FITS = { H7: [25, 0], g6: [-9, -25], h6: [0, -16], k6: [18, 2], p6: [42, 26] };
+  CALC['fit-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), k = c.querySelector('[data-ex="fit"]').value, H = FITS.H7, S = FITS[k], D = 40;
+    var hU = D + H[0] / 1000, hL = D + H[1] / 1000, sU = D + S[0] / 1000, sL = D + S[1] / 1000;
+    var cmax = H[0] - S[1], cmin = H[1] - S[0];
+    var kind = cmin >= 0 ? T('כוננות חופשית: תמיד יש מרווח', 'clearance fit: always a gap') : (cmax <= 0 ? T('כוננות לחץ: תמיד יש לחץ', 'interference fit: always interference') : T('כוננות מעבר: לפעמים מרווח ולפעמים לחץ', 'transition fit: sometimes a gap, sometimes interference'));
+    function um(v) { return (v > 0 ? '+' : '') + v + ' µm'; }
+    out.innerHTML =
+      '<div class="ex-step"><h4>' + T('גבולות', 'Limits') + '</h4>' + fl(T('חור H7', 'Hole H7'), r(hL, 3) + ' … ' + r(hU, 3) + ' mm') + fl(T('ציר ', 'Shaft ') + k, r(sL, 3) + ' … ' + r(sU, 3) + ' mm') + '</div>' +
+      '<div class="ex-step"><h4>' + T('מרווח מרבי ומזערי', 'Maximum and minimum clearance') + '</h4>' + fl(T('מרבי', 'Max'), H[0] + ' − (' + S[1] + ') = ' + um(cmax)) + fl(T('מזערי', 'Min'), H[1] + ' − (' + S[0] + ') = ' + um(cmin)) +
+      '<p class="ex-res">' + kind + '</p><p class="ex-demo">' + T('מספר שלילי הוא לחץ (הציר גדול מהחור).', 'A negative number is interference (shaft larger than hole).') + '</p></div>';
+  };
+  CALC['stack-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), v = {};
+    ['l', 'tl', 'a', 'ta', 'b', 'tb', 'c', 'tc'].forEach(function (k) { v[k] = num(c, k); });
+    if (Object.keys(v).some(function (k) { return !isFinite(v[k]) || v[k] < 0; })) { bad(out, 'כל הערכים צריכים להיות מספרים חיוביים.', 'All values must be positive numbers.'); return; }
+    var g = v.l - v.a - v.b - v.c, wc = v.tl + v.ta + v.tb + v.tc, rss = Math.sqrt(v.tl * v.tl + v.ta * v.ta + v.tb * v.tb + v.tc * v.tc);
+    function rng(t) { return r(g - t, 3) + ' … ' + r(g + t, 3) + ' mm'; }
+    out.innerHTML =
+      '<div class="ex-step"><h4>' + T('מרווח נומינלי', 'Nominal gap') + '</h4>' + fl('', 'L − A − B − C = ' + r(v.l, 2) + ' − ' + r(v.a, 2) + ' − ' + r(v.b, 2) + ' − ' + r(v.c, 2) + ' = ' + r(g, 3) + ' mm') + '</div>' +
+      '<div class="ex-step"><h4>' + T('המקרה הגרוע ביותר', 'Worst case') + '</h4>' + fl('', '±(' + [v.tl, v.ta, v.tb, v.tc].map(function (x) { return r(x, 2); }).join(' + ') + ') = ±' + r(wc, 3) + ' mm') + fl(T('טווח', 'Range'), rng(wc)) + '</div>' +
+      '<div class="ex-step"><h4>RSS</h4>' + fl('', '±√(' + [v.tl, v.ta, v.tb, v.tc].map(function (x) { return r(x, 2) + '²'; }).join(' + ') + ') = ±' + r(rss, 3) + ' mm') + fl(T('טווח', 'Range'), rng(rss)) +
+      '<p class="ex-res">' + (g - wc < 0 ? T('במקרה הגרוע החלקים עלולים לא להיכנס (מרווח שלילי).', 'In the worst case the parts may not fit (negative gap).') : T('גם במקרה הגרוע המרווח חיובי.', 'Even in the worst case the gap stays positive.')) + '</p></div>';
+  };
+  CALC['srf-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), fz = num(c, 'f'), rr = num(c, 'r'), R = num(c, 'R'), ae = num(c, 'ae');
+    if (!(fz > 0 && rr > 0 && R > 0 && ae > 0)) { bad(out, 'כל הערכים צריכים להיות חיוביים.', 'All values must be positive.'); return; }
+    var rz = fz * fz / (8 * rr) * 1000;
+    var h = ae < 2 * R ? (R - Math.sqrt(R * R - ae * ae / 4)) * 1000 : NaN, hap = ae * ae / (8 * R) * 1000;
+    out.innerHTML =
+      '<div class="ex-step"><h4>' + T('חריטה: חספוס תיאורטי', 'Turning: theoretical roughness') + '</h4>' + fl('', 'Rz ≈ f² / (8·r) = ' + r(fz, 3) + '² / (8·' + r(rr, 2) + ') = ' + r(rz, 2) + ' µm') +
+      '<p>' + T('בפועל החספוס שווה לערך הזה או גדול ממנו. הכפלת ההזנה מכפילה את Rz פי ארבעה.', 'In practice the roughness equals or exceeds this value. Doubling the feed quadruples Rz.') + '</p></div>' +
+      '<div class="ex-step"><h4>' + T('כרסום כדורי: גובה גלים', 'Ball-nose milling: scallop height') + '</h4>' +
+      (isFinite(h) ? fl('', 'h = R − √(R² − (ae/2)²) = ' + r(h, 2) + ' µm') + fl(T('קירוב', 'Approx.'), 'ae² / (8·R) = ' + r(hap, 2) + ' µm') : '<p>' + T('הצעד גדול מקוטר הכרסומת.', 'The stepover is larger than the ball diameter.') + '</p>') + '</div>';
+  };
+  function runFig(cd) { var k = cd.getAttribute('data-fig'); if (CALC[k]) { CALC[k](cd); } }
+  ['input', 'change'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      var cd = e.target.closest ? e.target.closest('[data-fig]') : null;
+      if (cd && CALC[cd.getAttribute('data-fig')]) { runFig(cd); }
+    });
+  });
+  function initAll() {
+    document.querySelectorAll('[data-fig="ex"]').forEach(function (c) { if (!c.dataset.done) { c.dataset.done = '1'; calc(c); } });
+    Object.keys(CALC).forEach(function (k) { document.querySelectorAll('[data-fig="' + k + '"]').forEach(function (c) { if (!c.dataset.done) { c.dataset.done = '1'; runFig(c); } }); });
+  }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initAll); } else { initAll(); }
   if (window.MutationObserver) {   // sections inserted later (lazy tabs)
     var t = null;
