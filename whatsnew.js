@@ -12,6 +12,21 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "ברגים: שרטוטים של ראשי ברגים, אומים, דסקיות, פינים, קשיחים וניט עיוור, דיאגרמת חיבור מוברג, ודוגמה פתורה לכוח הידוק ולמומנט",
+     "en": "Fasteners: drawings of screw heads, nuts, washers, pins, inserts and a blind rivet, a bolted joint diagram, and a worked preload and torque example",
+     "u": "fasteners.html"
+    },
+    {
+     "he": "סבולות גיאומטריות: כלל 1, מצב וירטואלי ומד פונקציונלי, אזור סבולת מוקרן, יעדי ייחוס, ודוגמה פתורה למיקום חור עם בונוס",
+     "en": "GD&T: rule 1, virtual condition and functional gauge, projected tolerance zone, datum targets, and a worked hole-position example with bonus",
+     "u": "gdt.html"
+    },
+    {
+     "he": "מדידה: קריאת קליבר בנוניוס ומיקרומטר, עקרון אבה, מד עובר-לא עובר, ודוגמאות פתורות לסרגל סינוס ולשיטת שלושת החוטים",
+     "en": "Inspection: reading a vernier caliper and a micrometer, the Abbe principle, go/no-go gauges, and worked sine bar and three-wire examples",
+     "u": "inspection.html"
+    },
+    {
      "he": "הברגות: שרטוט הפרופיל המטרי, צעד והליכה, שש צורות שן ודרכי ייצור, ודוגמה פתורה לקוטר קידוח להברזה",
      "en": "Threads: the metric profile drawn, pitch and lead, six thread forms and how threads are made, and a worked tap drill example",
      "u": "threads.html"

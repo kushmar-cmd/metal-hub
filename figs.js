@@ -4,6 +4,7 @@
    - TTT diagram (heat.html, tab "diag"): the cooling-rate buttons highlight a curve and explain the result.
    - Worked turning example (machining.html, tab "example"): recalculates on every input.
    - Threads tap drill, Ø40 fit, stack-up and surface roughness examples (threads/tol/surface, tab "figs").
+   - Bolt preload/torque, hole position at MMC, sine bar and three-wire examples (fasteners/gdt/inspection, tab "figs").
    Formulas: Sandvik Coromant turning formulas and specific cutting force; kc1/mc from the Sandvik table
    quoted on Wikipedia "Cutting force (machining)". Vc ranges: the carbide turning column of the site's table. */
 (function () {
@@ -153,6 +154,53 @@
       '<p>' + T('בפועל החספוס שווה לערך הזה או גדול ממנו. הכפלת ההזנה מכפילה את Rz פי ארבעה.', 'In practice the roughness equals or exceeds this value. Doubling the feed quadruples Rz.') + '</p></div>' +
       '<div class="ex-step"><h4>' + T('כרסום כדורי: גובה גלים', 'Ball-nose milling: scallop height') + '</h4>' +
       (isFinite(h) ? fl('', 'h = R − √(R² − (ae/2)²) = ' + r(h, 2) + ' µm') + fl(T('קירוב', 'Approx.'), 'ae² / (8·R) = ' + r(hap, 2) + ' µm') : '<p>' + T('הצעד גדול מקוטר הכרסומת.', 'The stepover is larger than the ball diameter.') + '</p>') + '</div>';
+  };
+  /* ---------- batch 3: fasteners, GD&T, inspection ---------- */
+  function sel(c, k) { var el = c.querySelector('[data-ex="' + k + '"]'); return el ? el.value : ''; }
+  CALC['bolt-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), sz = sel(c, 'size').split('|'), d = +sz[0], P = +sz[1], cls = sel(c, 'cls'), K = +sel(c, 'k'), u = +sel(c, 'use');
+    var Sp = cls === '8.8' ? (d <= 16 ? 580 : 600) : (cls === '10.9' ? 830 : 970);
+    var As = 0.7854 * Math.pow(d - 0.9382 * P, 2), Fp = As * Sp, Fi = u * Fp, Tq = K * (d / 1000) * Fi;
+    out.innerHTML =
+      '<div class="ex-step"><h4>' + T('1. שטח מאמץ', '1. Stress area') + '</h4>' + fl('', 'As = 0.7854·(' + d + ' − 0.9382·' + P + ')² = ' + r(As, 1) + ' mm²') + '</div>' +
+      '<div class="ex-step"><h4>' + T('2. עומס הוכחה', '2. Proof load') + '</h4>' + fl('', 'Fp = As·Sp = ' + r(As, 1) + '·' + Sp + ' = ' + r(Fp / 1000, 1) + ' kN') + '</div>' +
+      '<div class="ex-step"><h4>' + T('3. כוח הידוק מומלץ', '3. Recommended preload') + '</h4>' + fl('', 'Fi = ' + u + '·Fp = ' + r(Fi / 1000, 1) + ' kN') + '</div>' +
+      '<div class="ex-step"><h4>' + T('4. מומנט הידוק משוער', '4. Estimated tightening torque') + '</h4>' + fl('', 'T = K·d·Fi = ' + K + '·' + d + 'mm·' + r(Fi / 1000, 1) + 'kN = ' + r(Tq, 0) + ' N·m') +
+      '<p class="ex-res">' + T('המומנט רק מעריך את כוח ההידוק. שינוי במקדם החיכוך משנה אותו מאוד.', 'Torque only estimates the preload. A change in friction changes it a lot.') + '</p></div>';
+  };
+  CALC['gdpos-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), sz = num(c, 'size'), dx = num(c, 'dx'), dy = num(c, 'dy');
+    if (!isFinite(sz) || !isFinite(dx) || !isFinite(dy)) { bad(out, 'צריך שלושה מספרים.', 'Enter three numbers.'); return; }
+    var lo = 10.0, hi = 10.2, tol = 0.2, pos = 2 * Math.sqrt(dx * dx + dy * dy);
+    if (sz < lo || sz > hi) {
+      out.innerHTML = '<div class="ex-step"><h4>' + T('קוטר החור', 'Hole size') + '</h4>' + fl('', lo.toFixed(1) + ' … ' + hi.toFixed(1) + ' mm') +
+        '<p class="ex-res">' + T('החור מחוץ לסבולת הגודל, והחלק נפסל עוד לפני בדיקת המיקום.', 'The hole is outside its size tolerance, so the part fails before position is checked.') + '</p></div>'; return;
+    }
+    var bonus = sz - lo, allow = tol + bonus, ok = pos <= allow + 1e-9;
+    out.innerHTML =
+      '<div class="ex-step"><h4>' + T('1. בונוס', '1. Bonus') + '</h4>' + fl('', r(sz, 3) + ' − ' + lo.toFixed(3) + ' = ' + r(bonus, 3) + ' mm') + '</div>' +
+      '<div class="ex-step"><h4>' + T('2. סבולת מיקום מותרת', '2. Allowed position tolerance') + '</h4>' + fl('', '⌀' + tol.toFixed(2) + ' + ' + r(bonus, 3) + ' = ⌀' + r(allow, 3) + ' mm') + '</div>' +
+      '<div class="ex-step"><h4>' + T('3. מיקום בפועל', '3. Actual position') + '</h4>' + fl('', '⌀ = 2·√(' + r(dx, 3) + '² + ' + r(dy, 3) + '²) = ⌀' + r(pos, 3) + ' mm') +
+      '<p class="ex-res">' + (ok ? T('תקין: המיקום בתוך הסבולת המותרת.', 'Pass: position is within the allowed tolerance.') : T('לא תקין: המיקום חורג מהסבולת המותרת.', 'Fail: position exceeds the allowed tolerance.')) + '</p>' +
+      '<p class="ex-demo">' + T('המצב הווירטואלי לא משתנה: ⁦⌀9.8⁩. כך המד הפונקציונלי נשאר אותו פין.', 'The virtual condition does not change: ⌀9.8. That is why the functional gauge stays the same pin.') + '</p></div>';
+  };
+  CALC['sine-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), L = +sel(c, 'L'), A = num(c, 'ang');
+    if (!(A >= 0 && A <= 60)) { bad(out, 'זווית בין 0 ל-60 מעלות.', 'Angle between 0 and 60 degrees.'); return; }
+    var Hh = L * Math.sin(A * Math.PI / 180);
+    out.innerHTML = '<div class="ex-step"><h4>' + T('גובה הבלוקים', 'Block stack height') + '</h4>' + fl('', 'H = ' + L + '·sin(' + r(A, 2) + '°) = ' + r(Hh, 3) + ' mm') +
+      '<p>' + T('את הגובה בונים מבלוקי מדידה: מתחילים בבלוק שמבטל את הספרה האחרונה, וממשיכים כלפי מעלה.', 'Build the height from gauge blocks: start with the block that clears the last digit, then work up.') + '</p></div>';
+  };
+  CALC['wire-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), d = num(c, 'd'), P = num(c, 'p'), w = num(c, 'w');
+    if (!(d > 0 && P > 0 && P < d)) { bad(out, 'צריך קוטר וצעד חיוביים.', 'Enter a positive diameter and pitch.'); return; }
+    var best = 0.57735 * P; if (!(w > 0)) w = best;
+    var E = d - 0.649519 * P, M = E - 0.866025 * P + 3 * w;
+    out.innerHTML =
+      '<div class="ex-step"><h4>' + T('1. קוטר החוט', '1. Wire diameter') + '</h4>' + fl(T('מיטבי', 'best'), '0.57735·' + r(P, 3) + ' = ' + r(best, 4) + ' mm') + (Math.abs(w - best) > 1e-9 ? fl(T('בשימוש', 'used'), r(w, 4) + ' mm') : '') + '</div>' +
+      '<div class="ex-step"><h4>' + T('2. קוטר פסיעה בסיסי', '2. Basic pitch diameter') + '</h4>' + fl('', 'E = ' + r(d, 3) + ' − 0.649519·' + r(P, 3) + ' = ' + r(E, 4) + ' mm') + '</div>' +
+      '<div class="ex-step"><h4>' + T('3. המדידה הצפויה מעל החוטים', '3. Expected reading over wires') + '</h4>' + fl('', 'M = E − 0.866025·P + 3·W = ' + r(M, 4) + ' mm') +
+      '<p>' + T('בהברגה אמיתית משווים את ⁦M⁩ שנמדד לגבולות קוטר הפסיעה של הסבולת, ולא לערך הבסיסי.', 'On a real thread, compare the measured M with the pitch-diameter limits of the tolerance class, not the basic value.') + '</p></div>';
   };
   function runFig(cd) { var k = cd.getAttribute('data-fig'); if (CALC[k]) { CALC[k](cd); } }
   ['input', 'change'].forEach(function (ev) {
