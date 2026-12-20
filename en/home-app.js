@@ -8,8 +8,8 @@ const GDT_DATA=[
   {sym:"⊥",name:"Perpendicularity",en:"Perpendicularity",cat:"Orientation",anim:"perpendicularity",detail:"Defines deviation from 90° relative to a Datum. Datum mandatory!\n\nUse: holes perpendicular to a base, flanges, supports.\n\nMeasured with: a precision angle + a dial indicator, or a CMM."},
   {sym:"∠",name:"Angularity",en:"Angularity",cat:"Orientation",anim:"angularity",detail:"Defines deviation from a nominal angle (not 0° or 90°). Datum mandatory.\n\nUse: sloped surfaces, angled arms, butterfly ribs.\n\nDefines a tolerance zone parallel to the required angle."},
   {sym:"⌖",name:"Position",en:"Position",cat:"Location",anim:"position",detail:"The most common GD&T symbol! Defines the 3D location of a hole/axis relative to a Datum.\n\nUse: hole patterns, center drills, tapped holes.\n\nWith MMC Ⓜ: a 'bonus' tolerance method = economical to manufacture."},
-  {sym:"◎",name:"Concentricity",en:"Concentricity",cat:"Location",anim:"concentricity",detail:"The cross-section center must be within tolerance relative to a Datum. Very difficult to measure!\n\nUse: gears, rotating parts requiring balance.\n\nUsually replaced with Total Runout, which is easier to measure."},
-  {sym:"⌯",name:"Symmetry",en:"Symmetry",cat:"Location",anim:"symmetry",detail:"Defines that the median plane of a feature (a slot, a tab) must lie within a tolerance zone around the Datum's median plane. Datum mandatory.\n\nUse: centered keyways, symmetric tabs, two-sided parts.\n\nRemoved from ASME Y14.5-2018 (hard to measure — midpoints, not surface points) — replaced by Position on a median plane. Still common in older drawings."},
+  {sym:"◎",name:"Concentricity",en:"Concentricity",cat:"Removed",anim:"concentricity",detail:"The cross-section center must be within tolerance relative to a Datum. Very difficult to measure!\n\nUse: gears, rotating parts requiring balance.\n\nRemoved from ASME Y14.5-2018 (appendix A-8.4). Instead, runout, position or profile is used, depending on what matters for function. Still found on older drawings, and ISO 1101 still has it."},
+  {sym:"⌯",name:"Symmetry",en:"Symmetry",cat:"Removed",anim:"symmetry",detail:"Defines that the median plane of a feature (a slot, a tab) must lie within a tolerance zone around the Datum's median plane. Datum mandatory.\n\nUse: centered keyways, symmetric tabs, two-sided parts.\n\nRemoved from ASME Y14.5-2018 (hard to measure — midpoints, not surface points) — replaced by Position on a median plane. Still common in older drawings, and ISO 1101 still has it."},
   {sym:"⌒",name:"Profile of a Line",en:"Profile of a Line",cat:"Profile",anim:"profile",detail:"Defines a tolerance on a free-form 2D line shape. With a Datum — also constrains location.\n\nUse: wing profiles, cams, rounded slots, NACA curves.\n\nMeasured with: a CMM, a profile gauge, a template."},
   {sym:"⌓",name:"Profile of a Surface",en:"Profile of a Surface",cat:"Profile",anim:"surfaceprofile",detail:"Like Profile of a Line but in 3D — defines a tolerance on a whole surface shape, not just a single cross-section.\n\nUse: aerodynamic surfaces, casting patterns, free-form shapes.\n\nMeasured with: an optical/contact CMM, comparison to a nominal CAD model."},
   {sym:"⌰",name:"Total Runout",en:"Total Runout",cat:"Runout",anim:"totalrunout",detail:"Defines total deviation over a full rotation: straightness + circularity + concentricity. Datum mandatory.\n\nUse: an engine's main shaft, a precision gear.\n\nStricter than ordinary Runout — requires measurement across the entire cylinder."},
@@ -4723,7 +4723,7 @@ const STATIC_INDEX = [
   {icon:'⌖',cat:'GD&T',he:'ניצבות',en:'Perpendicularity',tab:'glossary',def:'An orientation characteristic — deviation from 90 degrees relative to a Datum. Datum mandatory.'},
   {icon:'⌖',cat:'GD&T',he:'זוויתיות',en:'Angularity',tab:'glossary',def:'An orientation characteristic — deviation from a nominal angle other than 0/90 degrees. Datum mandatory.'},
   {icon:'⌖',cat:'GD&T',he:'מיקום',en:'Position',tab:'glossary',def:'The most common symbol — defines the 3D location of a hole/axis relative to Datums, within a cylindrical zone.'},
-  {icon:'⌖',cat:'GD&T',he:'ריכוזיות',en:'Concentricity',tab:'glossary',def:'The cross-section center must be within tolerance relative to the Datum axis. Very difficult to measure.'},
+  {icon:'⌖',cat:'GD&T',he:'ריכוזיות',en:'Concentricity',tab:'glossary',def:'The cross-section center must be within tolerance relative to the Datum axis. Removed in ASME Y14.5-2018; runout, position or profile is used instead. ISO 1101 still has it.'},
   {icon:'⌖',cat:'GD&T',he:'פרופיל קו',en:'Profile of a Line',tab:'glossary',def:'A tolerance on a free-form 2D line shape, like a wing profile.'},
   {icon:'⌖',cat:'GD&T',he:'זריקה',en:'Runout',tab:'glossary',def:'Maximum wobble in a single cross-section while rotating about the Datum.'},
   {icon:'⌖',cat:'GD&T',he:'זריקה כוללת',en:'Total Runout',tab:'glossary',def:'Like Runout, but along the entire cylinder — stricter.'},
@@ -4767,7 +4767,7 @@ const STATIC_INDEX = [
   {icon:'🧲',cat:'Material Handling',he:'חמצון שחור',en:'Black Oxide',tab:'glossary',def:'A thin, black chemical coating for light corrosion protection and reduced reflection.'},
   {icon:'🧲',cat:'Material Handling',he:'גילוון',en:'Galvanizing',tab:'glossary',def:'A zinc coating (hot-dip or electroplated) protecting steel from corrosion.'},
   {icon:'🧲',cat:'Material Handling',he:'צביעה באבקה',en:'Powder Coating',tab:'glossary',def:'A polymer powder coating cured in an oven, more durable and uniform than liquid paint.'},
-  {icon:'⌖',cat:'GD&T',he:'מאפיין סימטריה',en:'Symmetry',tab:'glossary',def:'A location control — defines that a feature\'s center lies exactly on a symmetry plane/axis relative to a Datum.'},
+  {icon:'⌖',cat:'GD&T',he:'מאפיין סימטריה',en:'Symmetry',tab:'glossary',def:'Defines that a feature\'s center lies on a symmetry plane/axis relative to a Datum. Removed in ASME Y14.5-2018; position on the median plane or profile is used instead. ISO 1101 still has it.'},
   {icon:'⌖',cat:'GD&T',he:'פרופיל משטח',en:'Profile of a Surface',tab:'glossary',def:'Like Line Profile but in 3D — defines a tolerance on a whole surface shape.'},
   {icon:'⌖',cat:'GD&T',he:'מצב וירטואלי',en:'Virtual Condition',tab:'glossary',def:'The combined extreme boundary (size + location/form) a feature can reach while meeting all requirements.'},
   {icon:'⌖',cat:'GD&T',he:'עקרון המעטפת',en:'Envelope Principle',tab:'glossary',def:'The default (Rule #1): a feature\'s size also governs its form — it can\'t exceed an envelope at MMC size.'},
@@ -5559,7 +5559,7 @@ const STATIC_INDEX = [
   {icon:'🎨',cat:'Coatings',he:'Thermal Spray — ריסוס תרמי',en:'Thermal Spray Coating Overview',tab:'glossary',def:'A family of coatings: plasma, HVOF, arc, flame. Thickness 0.1-2mm, any material on any substrate.'},
   {icon:'🧪',cat:'Corrosion',he:'Corrosion Rate — קצב קורוזיה',en:'Corrosion Rate mm/year mpy',tab:'glossary',def:'mm/year (metric) or mpy (inch). <0.05 excellent, 0.05-0.5 good, >1.0 unacceptable.'},
   {icon:'🧪',cat:'Corrosion',he:'Cathodic Protection — הגנה קתודית',en:'Cathodic Protection CP',abbr:'CP',tab:'glossary',def:'Two methods: SACP (sacrificial Zn/Mg/Al anodes) or ICCP (impressed current). Protects piping and structures.'},
-  {icon:'⌖',cat:'GD&T',he:'GD&T Symbols Chart',en:'GD&T 14 Symbols Reference',tab:'glossary',def:'14 symbols: 4 form (⏤⏥○⌭), 3 orientation (∥⊥∠), 2 location (⌖◎), 2 profile (⌒⌓), 2 runout (↗⌰), 1 symmetry.'},
+  {icon:'⌖',cat:'GD&T',he:'GD&T Symbols Chart',en:'GD&T 12 Symbols Reference (ASME Y14.5-2018)',tab:'glossary',def:'12 symbols per ASME Y14.5-2018: 4 form (⏤⏥○⌭), 3 orientation (∥⊥∠), 1 location (⌖), 2 profile (⌒⌓), 2 runout (↗⌰). Concentricity (◎) and symmetry (⌯) were removed in 2018 and exist in ISO 1101.'},
   {icon:'⌖',cat:'GD&T',he:'Composite FCF',en:'Composite Feature Control Frame',tab:'glossary',def:'A two-row FCF: the top row = pattern location against datums, the bottom row = relation between holes only.'},
   {icon:'🏭',cat:'Manufacturing Processes',he:'Powder Metallurgy — מתכת אבקה',en:'Powder Metallurgy PM Sintering',abbr:'PM',tab:'glossary',def:'Metal powder pressed in a die + sintered. Near net shape, density 85-95%. Gears, bushings, filters.'},
   {icon:'🏭',cat:'Manufacturing Processes',he:'Electroforming — אלקטרופורמינג',en:'Electroforming',tab:'glossary',def:'Building a whole metal part by plating onto a mandrel ← removing the mandrel. No tooling! Ni, Cu.'},
@@ -5682,8 +5682,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElement
 function initGDT(){
 
   const g=document.getElementById('gdt-grid');
-  const co=['Form','Orientation','Location','Profile','Runout'];
-  const cl={'Form':'Form (No Datum)','Orientation':'Orientation (Datum Required)','Location':'Location (Datum Required)','Profile':'Profile','Runout':'Runout (Datum Required)'};
+  const co=['Form','Orientation','Location','Profile','Runout','Removed'];
+  const cl={'Form':'Form (No Datum)','Orientation':'Orientation (Datum Required)','Location':'Location (Datum Required)','Profile':'Profile','Runout':'Runout (Datum Required)','Removed':'Removed in ASME Y14.5-2018 — for older drawings and ISO 1101'};
   let activeId=null;
   co.forEach(cat=>{
     const items=GDT_DATA.filter(s=>s.cat===cat);if(!items.length)return;

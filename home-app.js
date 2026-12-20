@@ -8,8 +8,8 @@ const GDT_DATA=[
   {sym:"⊥",name:"ניצבות",en:"Perpendicularity",cat:"כיוון",anim:"perpendicularity",detail:"מגדיר סטייה מ-90° ביחס ל-Datum. Datum חובה!\n\nשימוש: חורים ניצבים לבסיס, כנפיים, תמכים.\n\nנמדד עם: זווית מדויקת + מד גלגולים, או CMM."},
   {sym:"∠",name:"זוויתיות",en:"Angularity",cat:"כיוון",anim:"angularity",detail:"מגדיר סטייה מזווית נומינלית (לא 0° ולא 90°). Datum חובה.\n\nשימוש: משטחים משופעים, זרועות בזווית, צלעות פרפר.\n\nמגדיר אזור סובלנות מקביל לזווית הנדרשת."},
   {sym:"⌖",name:"מיקום",en:"Position",cat:"מיקום",anim:"position",detail:"הסמל הנפוץ ביותר ב-GD&T! מגדיר מיקום תלת-ממדי של חור/ציר ביחס ל-Datum.\n\nשימוש: תבניות חורים, מרכזי נגד, חורי הברגה.\n\nעם MMC Ⓜ: שיטת 'בונוס' סובלנות = חסכוני בייצור."},
-  {sym:"◎",name:"ריכוזיות",en:"Concentricity",cat:"מיקום",anim:"concentricity",detail:"מרכז חתך חייב להיות בסובלנות ביחס ל-Datum. קשה מאוד למדידה!\n\nשימוש: גלגלי שיניים, חלקים מסתובבים דורשי איזון.\n\nלרוב מחליפים ב-Total Runout שקל יותר למדידה."},
-  {sym:"⌯",name:"סימטריה",en:"Symmetry",cat:"מיקום",anim:"symmetry",detail:"מגדיר שהמישור החציוני של מאפיין (חריץ, לשון) חייב להיות בתוך אזור סובלנות סביב מישור החציוני של ה-Datum. Datum חובה.\n\nשימוש: חריצי מפתח (Keyway) מרכזיים, לשונות סימטריות, חלקים דו-צדדיים.\n\nהוסר מ-ASME Y14.5-2018 (קשה למדידה — נקודות אמצע, לא פני שטח) — הוחלף ב-Position על מישור חציוני. עדיין נפוץ בשרטוטים ישנים."},
+  {sym:"◎",name:"ריכוזיות",en:"Concentricity",cat:"הוסר",anim:"concentricity",detail:"מרכז חתך חייב להיות בסובלנות ביחס ל-Datum. קשה מאוד למדידה!\n\nשימוש: גלגלי שיניים, חלקים מסתובבים דורשי איזון.\n\nהוסרה מ-ASME Y14.5-2018 (נספח A-8.4). במקומה משתמשים ב-Runout, ב-Position או ב-Profile, לפי מה שחשוב לתפקוד. עדיין מופיעה בשרטוטים ישנים, וב-ISO 1101 היא קיימת."},
+  {sym:"⌯",name:"סימטריה",en:"Symmetry",cat:"הוסר",anim:"symmetry",detail:"מגדיר שהמישור החציוני של מאפיין (חריץ, לשון) חייב להיות בתוך אזור סובלנות סביב מישור החציוני של ה-Datum. Datum חובה.\n\nשימוש: חריצי מפתח (Keyway) מרכזיים, לשונות סימטריות, חלקים דו-צדדיים.\n\nהוסר מ-ASME Y14.5-2018 (קשה למדידה — נקודות אמצע, לא פני שטח) — הוחלף ב-Position על מישור חציוני. עדיין נפוץ בשרטוטים ישנים, וב-ISO 1101 הוא קיים."},
   {sym:"⌒",name:"פרופיל קו",en:"Profile of a Line",cat:"פרופיל",anim:"profile",detail:"מגדיר סובלנות על צורת קו חופשי 2D. עם Datum — מגביל גם מיקום.\n\nשימוש: פרופיל כנף, קמה, חריצים מעוגלים, עקומות NACA.\n\nנמדד עם: CMM, מחוון פרופיל, מסכה (template)."},
   {sym:"⌓",name:"פרופיל משטח",en:"Profile of a Surface",cat:"פרופיל",anim:"surfaceprofile",detail:"כמו פרופיל קו אך בתלת-ממד — מגדיר סובלנות על צורת משטח שלם, לא רק חתך בודד.\n\nשימוש: משטחים אווירודינמיים, תבניות יציקה, צורות חופשיות (Free-form).\n\nנמדד עם: CMM אופטי/מגע, השוואה למודל CAD נומינלי."},
   {sym:"⌰",name:"זריקה כוללת",en:"Total Runout",cat:"זריקה",anim:"totalrunout",detail:"מגדיר סטייה כוללת בסיבוב שלם: ישרות + עגוליות + ריכוזיות. Datum חובה.\n\nשימוש: ציר ראשי מנוע, גלגל שיניים מדויק.\n\nמחמיר יותר מ-Runout רגיל — דורש מדידה בכל הגליל."},
@@ -4716,7 +4716,7 @@ const STATIC_INDEX = [
   {icon:'⌖',cat:'GD&T',he:'ניצבות',en:'Perpendicularity',tab:'glossary',def:'מאפיין כיוון — סטייה מ-90° ביחס ל-Datum. Datum חובה.'},
   {icon:'⌖',cat:'GD&T',he:'זוויתיות',en:'Angularity',tab:'glossary',def:'מאפיין כיוון — סטייה מזווית נומינלית שאינה 0°/90°. Datum חובה.'},
   {icon:'⌖',cat:'GD&T',he:'מיקום',en:'Position',tab:'glossary',def:'הסמל הנפוץ ביותר — מגדיר מיקום תלת-ממדי של חור/ציר ביחס ל-Datum-ים, באזור גלילי.'},
-  {icon:'⌖',cat:'GD&T',he:'ריכוזיות',en:'Concentricity',tab:'glossary',def:'מרכז חתך חייב להיות בסובלנות ביחס לציר Datum. קשה מאוד למדידה.'},
+  {icon:'⌖',cat:'GD&T',he:'ריכוזיות',en:'Concentricity',tab:'glossary',def:'מרכז חתך חייב להיות בסובלנות ביחס לציר Datum. הוסרה ב-ASME Y14.5-2018; במקומה Runout, Position או Profile. ב-ISO 1101 עדיין קיימת.'},
   {icon:'⌖',cat:'GD&T',he:'פרופיל קו',en:'Profile of a Line',tab:'glossary',def:'סובלנות על צורת קו חופשי דו-ממדי, כמו פרופיל כנף.'},
   {icon:'⌖',cat:'GD&T',he:'זריקה',en:'Runout',tab:'glossary',def:'נדנוד מרבי בחתך יחיד תוך סיבוב סביב Datum.'},
   {icon:'⌖',cat:'GD&T',he:'זריקה כוללת',en:'Total Runout',tab:'glossary',def:'כמו זריקה, אך לאורך כל הגליל — מחמיר יותר.'},
@@ -4760,7 +4760,7 @@ const STATIC_INDEX = [
   {icon:'🧲',cat:'טיפול בחומר',he:'חמצון שחור',en:'Black Oxide',tab:'glossary',def:'ציפוי כימי דק, שחור, להגנה קלה מקורוזיה ולהפחתת השתקפות.'},
   {icon:'🧲',cat:'טיפול בחומר',he:'גילוון',en:'Galvanizing',tab:'glossary',def:'ציפוי אבץ (טבילה חמה או חשמלי) להגנה מקורוזיה בפלדה.'},
   {icon:'🧲',cat:'טיפול בחומר',he:'צביעה באבקה',en:'Powder Coating',tab:'glossary',def:'ציפוי אבקת פולימר הנצרבת בתנור, עמיד ואחיד יותר מצבע נוזלי.'},
-  {icon:'⌖',cat:'GD&T',he:'מאפיין סימטריה',en:'Symmetry',tab:'glossary',def:'מאפיין מיקום — מגדיר שמרכז מאפיין נמצא בדיוק על מישור/ציר סימטריה ביחס ל-Datum.'},
+  {icon:'⌖',cat:'GD&T',he:'מאפיין סימטריה',en:'Symmetry',tab:'glossary',def:'מגדיר שמרכז מאפיין נמצא על מישור/ציר סימטריה ביחס ל-Datum. הוסר ב-ASME Y14.5-2018; במקומו Position על המישור החציוני או Profile. ב-ISO 1101 עדיין קיים.'},
   {icon:'⌖',cat:'GD&T',he:'פרופיל משטח',en:'Profile of a Surface',tab:'glossary',def:'כמו פרופיל קו אך בתלת-ממד — מגדיר סובלנות על צורת משטח שלם.'},
   {icon:'⌖',cat:'GD&T',he:'מצב וירטואלי',en:'Virtual Condition',tab:'glossary',def:'הגבול הקיצוני המשולב (גודל + מיקום/צורה) בו מאפיין יכול להיות תוך עמידה בכל הדרישות.'},
   {icon:'⌖',cat:'GD&T',he:'עקרון המעטפת',en:'Envelope Principle',tab:'glossary',def:'ברירת המחדל (Rule #1): גודל מאפיין שולט גם בצורתו — לא יכול לחרוג ממעטפת בגודל MMC.'},
@@ -5552,7 +5552,7 @@ const STATIC_INDEX = [
   {icon:'🎨',cat:'ציפויים',he:'Thermal Spray — ריסוס תרמי',en:'Thermal Spray Coating Overview',tab:'glossary',def:'משפחת ציפויים: Plasma, HVOF, Arc, Flame. עובי 0.1-2mm, כל חומר על כל מצע.'},
   {icon:'🧪',cat:'קורוזיה',he:'Corrosion Rate — קצב קורוזיה',en:'Corrosion Rate mm/year mpy',tab:'glossary',def:'מ"מ/שנה (מטרי) או mpy (אינצ`י). <0.05 מצוין, 0.05-0.5 טוב, >1.0 לא מקובל.'},
   {icon:'🧪',cat:'קורוזיה',he:'Cathodic Protection — הגנה קתודית',en:'Cathodic Protection CP',abbr:'CP',tab:'glossary',def:'שתי שיטות: SACP (אנודות מקריבות Zn/Mg/Al) או ICCP (זרם מוטבע). מגנה צנרת ומבנים.'},
-  {icon:'⌖',cat:'GD&T',he:'GD&T Symbols Chart',en:'GD&T 14 Symbols Reference',tab:'glossary',def:'14 סמלים: 4 צורה (⏤⏥○⌭), 3 כיוון (∥⊥∠), 2 מיקום (⌖◎), 2 פרופיל (⌒⌓), 2 זריקה (↗⌰), 1 סימטריה.'},
+  {icon:'⌖',cat:'GD&T',he:'GD&T Symbols Chart',en:'GD&T 12 Symbols Reference (ASME Y14.5-2018)',tab:'glossary',def:'12 סמלים לפי ASME Y14.5-2018: 4 צורה (⏤⏥○⌭), 3 כיוון (∥⊥∠), 1 מיקום (⌖), 2 פרופיל (⌒⌓), 2 זריקה (↗⌰). ריכוזיות (◎) וסימטריה (⌯) הוסרו ב-2018 וקיימות ב-ISO 1101.'},
   {icon:'⌖',cat:'GD&T',he:'Composite FCF',en:'Composite Feature Control Frame',tab:'glossary',def:'שתי שורות FCF: עליונה = מיקום Pattern מול Datums, תחתונה = יחס בין חורים בלבד.'},
   {icon:'🏭',cat:'תהליכי ייצור',he:'Powder Metallurgy — מתכת אבקה',en:'Powder Metallurgy PM Sintering',abbr:'PM',tab:'glossary',def:'אבקת מתכת נלחצת בתבנית + Sinter. Near Net Shape, צפיפות 85-95%. גירים, בושים, פילטרים.'},
   {icon:'🏭',cat:'תהליכי ייצור',he:'Electroforming — אלקטרופורמינג',en:'Electroforming',tab:'glossary',def:'בניית חלק מתכתי שלם בציפוי על מנדרל ← הסרת המנדרל. ללא כלים! Ni, Cu.'},
@@ -5676,8 +5676,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElement
 function initGDT(){
 
   const g=document.getElementById('gdt-grid');
-  const co=['צורה','כיוון','מיקום','פרופיל','זריקה'];
-  const cl={'צורה':'צורה — Form (ללא Datum)','כיוון':'כיוון — Orientation (Datum חובה)','מיקום':'מיקום — Location (Datum חובה)','פרופיל':'פרופיל — Profile','זריקה':'זריקה — Runout (Datum חובה)'};
+  const co=['צורה','כיוון','מיקום','פרופיל','זריקה','הוסר'];
+  const cl={'צורה':'צורה — Form (ללא Datum)','כיוון':'כיוון — Orientation (Datum חובה)','מיקום':'מיקום — Location (Datum חובה)','פרופיל':'פרופיל — Profile','זריקה':'זריקה — Runout (Datum חובה)','הוסר':'הוסרו ב-ASME Y14.5-2018 — לשרטוטים ישנים ול-ISO 1101'};
   let activeId=null;
   co.forEach(cat=>{
     const items=GDT_DATA.filter(s=>s.cat===cat);if(!items.length)return;

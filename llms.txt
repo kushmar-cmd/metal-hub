@@ -11,7 +11,7 @@
 ## Reference guides
 
 - [Engineering Materials Database — 500 Materials](https://metal.kushmar.com/en/materials.html): Database of 500 engineering materials: steels, aluminum, titanium, nickel, copper, cast iron, polymers — properties, machinability, weldability.
-- [GD&T Guide — Symbols, Datums, True Position](https://metal.kushmar.com/en/gdt.html): Interactive GD&T guide: all 14 ASME Y14.5 / ISO 1101 characteristics, feature control frames, datums, MMC/LMC/RFS, true position and stack-up.
+- [GD&T Guide — Symbols, Datums, True Position](https://metal.kushmar.com/en/gdt.html): Interactive GD&T guide: the 12 ASME Y14.5-2018 characteristics (plus the two kept in ISO 1101), feature control frames, datums, MMC/LMC/RFS, true position and stack-up.
 - [Engineering Fits & Tolerances — ISO 286 Fit Chart, IT Grades](https://metal.kushmar.com/en/tol.html): Engineering fits explained: clearance, transition and interference fits, ISO 286 fit chart (H7/g6), IT grade table, ISO 2768 and tolerance stack-up.
 - [Surface Finish — Ra, Rz, N-Grade, ISO 1302](https://metal.kushmar.com/en/surface.html): Surface finish guide: Ra/Rz/Rq parameters, N-Grade table (ISO 1302), drawing symbols, achievable Ra by process and measurement methods.
 - [Thread Standards — ISO Metric, UNC/UNF, NPT, BSP](https://metal.kushmar.com/en/threads.html): Thread reference: ISO metric, UNC/UNF, BSP, NPT, Acme, tap drill size charts, tapping speeds, bolt torque and property classes.

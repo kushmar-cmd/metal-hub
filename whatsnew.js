@@ -8,6 +8,21 @@
  "d": "2026-12-20",
  "g": [
   {
+   "he": "עדכונים באתר",
+   "en": "Site updates",
+   "items": [
+    {
+     "he": "קישור \"מצאת טעות בעמוד הזה? דווח לנו\" בתחתית כל עמוד תוכן, עם מייל מוכן שכולל את שם העמוד",
+     "en": "A \"Found a mistake on this page? Report it\" link at the bottom of every content page, with a ready e-mail that names the page"
+    },
+    {
+     "he": "GD&T לפי ASME Y14.5-2018: 12 מאפיינים, וריכוזיות וסימטריה מסומנות כמאפיינים שהוסרו בתקן",
+     "en": "GD&T per ASME Y14.5-2018: 12 characteristics, with concentricity and symmetry marked as removed from the standard",
+     "u": "gdt.html"
+    }
+   ]
+  },
+  {
    "he": "דגמי מכונות אינטראקטיביים חדשים",
    "en": "New interactive machine models",
    "u": "machines.html",
