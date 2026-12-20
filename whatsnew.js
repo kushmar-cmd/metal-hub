@@ -12,6 +12,16 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "טיפולים תרמיים: לשונית דיאגרמות עם ברזל־פחמן, TTT עם כפתורי קצב קירור, ובדיקת ג׳ומיני",
+     "en": "Heat treatment: a diagrams tab with iron-carbon, TTT with cooling-rate buttons, and the Jominy test",
+     "u": "heat.html"
+    },
+    {
+     "he": "עיבוד שבבי: שרטוטים של יצירת שבב, בלאי כלי ורטט, ודוגמה פתורה מחומר וקוטר עד סל\"ד, הספק וזמן מחזור",
+     "en": "Machining: drawings of chip formation, tool wear and chatter, and a worked example from material and diameter to speed, power and cycle time",
+     "u": "machining.html"
+    },
+    {
      "he": "דף הבית בסדר חדש: מהשרטוט, דרך החומר והייצור ועד הבדיקה. דגמי המכונות וקורסי הווידאו במשבצת הראשונה",
      "en": "The home page in a new order: from the drawing, through material and manufacturing, to inspection. Machine models and video courses share the first tile"
     },
