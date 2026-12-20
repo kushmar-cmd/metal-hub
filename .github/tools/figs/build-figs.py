@@ -16,6 +16,9 @@ Current figures
   fasteners.html  tab "figs"     heads, nuts, washers, pins, inserts, blind rivet, joint diagram, preload/torque example (batch3.py)
   gdt.html        tab "figs"     rule 1, virtual condition, projected zone, datum targets, position-at-MMC example      (batch3.py)
   inspection.html tab "figs"     vernier, micrometer, Abbe, go/no-go, sine bar and three-wire examples                  (batch3.py)
+  machining.html  tab "geom"     cutting parameters, climb/conventional, tool angles, turning ops, insert code, models, chip thinning (batch4.py)
+  mfgtech.html    tab "figs"     sand mould, forming processes, sheet bending, models, bend allowance example            (batch4.py)
+  welding.html    tab "figs"     joints, fillet anatomy, edge preparations, welding symbol, models, heat input and CE     (batch4.py)
 
 Each is written into the page, its English twin under en/, and the lazy-loaded copies under data/ and en/data/
 (the old one-page home app loads those). The buttons work through /figs.js (no inline scripts, so they also work
@@ -452,7 +455,9 @@ def main():
         b2 = _u.module_from_spec(_spec); _spec.loader.exec_module(b2); b2.B = sys.modules[__name__]
         _spec3 = _u.spec_from_file_location('batch3', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch3.py'))
         b3 = _u.module_from_spec(_spec3); _spec3.loader.exec_module(b3); b3.B = sys.modules[__name__]
-        for mod, extra_css in ((b2, b2.CSS2), (b3, b2.CSS2 + b3.CSS3)):
+        _spec4 = _u.spec_from_file_location('batch4', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch4.py'))
+        b4 = _u.module_from_spec(_spec4); _spec4.loader.exec_module(b4); b4.B = sys.modules[__name__]
+        for mod, extra_css in ((b2, b2.CSS2), (b3, b2.CSS2 + b3.CSS3), (b4, b2.CSS2 + b3.CSS3 + b4.CSS4)):
             for page, btn_anchor, sec_anchor, key, btn, build in mod.pages():
                 for path in (p + page + '.html', p + 'data/' + page + '.html'):
                     path = os.path.join(ROOT, path)

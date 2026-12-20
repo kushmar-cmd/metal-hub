@@ -16,6 +16,8 @@
     /* video course panels: group colour (--c) as text, and as the chapter badge behind dark text */
     'body.light-mode .cc-gh h3,body.light-mode .crs-grp h3,body.light-mode .crs-gh h3,body.light-mode .crs-tile .n,body.light-mode .crs-pt .n{color:color-mix(in srgb,var(--c) 68%,#000)!important}',
     'body.light-mode .cc-th .num{background:color-mix(in srgb,var(--c) 40%,#fff)!important}',
+    'body.light-mode .vc-gh h3,body.light-mode .vc-num,body.light-mode .vc-ch.seen h4::after{color:color-mix(in srgb,var(--c) 50%,#000)!important}',
+    'body.light-mode .vc-ch.seen .vc-num{background:color-mix(in srgb,var(--c) 40%,#fff)!important;color:#0b0f16!important}',
     'body.light-mode .crs-btn{background:#09658d!important;color:#fff!important}',
     /* badges and chips: keep text readable on the accent backgrounds */
     'body.light-mode .mc-badge[style*="color:#000"]{color:#fff!important}',

@@ -5,6 +5,7 @@
    - Worked turning example (machining.html, tab "example"): recalculates on every input.
    - Threads tap drill, Ø40 fit, stack-up and surface roughness examples (threads/tol/surface, tab "figs").
    - Bolt preload/torque, hole position at MMC, sine bar and three-wire examples (fasteners/gdt/inspection, tab "figs").
+   - Chip thinning, heat input, carbon equivalent and bend allowance examples (machining tab "geom", welding/mfgtech tab "figs").
    Formulas: Sandvik Coromant turning formulas and specific cutting force; kc1/mc from the Sandvik table
    quoted on Wikipedia "Cutting force (machining)". Vc ranges: the carbide turning column of the site's table. */
 (function () {
@@ -201,6 +202,49 @@
       '<div class="ex-step"><h4>' + T('2. קוטר פסיעה בסיסי', '2. Basic pitch diameter') + '</h4>' + fl('', 'E = ' + r(d, 3) + ' − 0.649519·' + r(P, 3) + ' = ' + r(E, 4) + ' mm') + '</div>' +
       '<div class="ex-step"><h4>' + T('3. המדידה הצפויה מעל החוטים', '3. Expected reading over wires') + '</h4>' + fl('', 'M = E − 0.866025·P + 3·W = ' + r(M, 4) + ' mm') +
       '<p>' + T('בהברגה אמיתית משווים את ⁦M⁩ שנמדד לגבולות קוטר הפסיעה של הסבולת, ולא לערך הבסיסי.', 'On a real thread, compare the measured M with the pitch-diameter limits of the tolerance class, not the basic value.') + '</p></div>';
+  };
+  /* ---------- batch 4: machining, welding, manufacturing ---------- */
+  CALC['chip-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), D = num(c, 'D'), ae = num(c, 'ae'), kr = +sel(c, 'kr'), hex = num(c, 'hex'), z = num(c, 'z'), vc = num(c, 'vc');
+    if (!(D > 0 && ae > 0 && ae <= D && hex > 0 && z >= 1 && vc > 0)) { bad(out, 'צריך ערכים חיוביים, ועומק רדיאלי שלא גדול מהקוטר.', 'Enter positive values, with a radial depth no larger than the diameter.'); return; }
+    var rad = ae < D / 2 ? Math.sqrt(1 - Math.pow(1 - 2 * ae / D, 2)) : 1, sk = Math.sin(kr * Math.PI / 180);
+    var fz = hex / (rad * sk), n = 1000 * vc / (Math.PI * D), vf = fz * z * n;
+    out.innerHTML =
+      '<div class="ex-step"><h4>' + T('1. גורם דילול רדיאלי', '1. Radial thinning factor') + '</h4>' + (ae < D / 2 ? fl('', '√(1 − (1 − 2·' + r(ae, 2) + '/' + r(D, 1) + ')²) = ' + r(rad, 3)) : '<p>' + T('⁦ae⁩ לפחות חצי קוטר: אין דילול רדיאלי (גורם ⁦1⁩).', 'ae is at least half the diameter: no radial thinning (factor 1).') + '</p>') + '</div>' +
+      '<div class="ex-step"><h4>' + T('2. הזנה לשן נדרשת', '2. Required feed per tooth') + '</h4>' + fl('', 'fz = hex / (' + r(rad, 3) + '·sin ' + kr + '°) = ' + r(hex, 3) + ' / ' + r(rad * sk, 3) + ' = ' + r(fz, 3) + ' mm') + '</div>' +
+      '<div class="ex-step"><h4>' + T('3. סל"ד ומהירות הזנה', '3. Speed and feed rate') + '</h4>' + fl('', 'n = 1000·' + r(vc, 0) + ' / (π·' + r(D, 1) + ') = ' + r(n, 0) + ' rpm') + fl('', 'vf = ' + r(fz, 3) + '·' + z + '·' + r(n, 0) + ' = ' + r(vf, 0) + ' mm/min') +
+      '<p class="ex-demo">' + T('בדקו שההזנה לשן לא חורגת מגבול הכלי שבקטלוג.', 'Check that the feed per tooth does not exceed the tool limit in the catalogue.') + '</p></div>';
+  };
+  CALC['heat-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), k = parseFloat(sel(c, 'k')), U = num(c, 'u'), I = num(c, 'i'), v = num(c, 'v');
+    if (!(U > 0 && I > 0 && v > 0)) { bad(out, 'צריך ערכים חיוביים.', 'Enter positive values.'); return; }
+    var E = U * I * 60 / (v * 1000), Q = k * E;
+    out.innerHTML =
+      '<div class="ex-step"><h4>' + T('1. אנרגיית קשת', '1. Arc energy') + '</h4>' + fl('', 'E = ' + r(U, 1) + '·' + r(I, 0) + '·60 / (' + r(v, 0) + '·1000) = ' + r(E, 3) + ' kJ/mm') + '</div>' +
+      '<div class="ex-step"><h4>' + T('2. הספק חום', '2. Heat input') + '</h4>' + fl('', 'Q = k·E = ' + k + '·' + r(E, 3) + ' = ' + r(Q, 3) + ' kJ/mm') +
+      '<p>' + T('הספק חום גבוה מאט את הקירור. בפלדות רגישות זה מפחית התקשות, אבל מגדיל את האזור המושפע ואת העיוות.', 'High heat input slows cooling. In sensitive steels that reduces hardening but widens the affected zone and the distortion.') + '</p></div>';
+  };
+  CALC['ce-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), v = {};
+    ['c', 'mn', 'cr', 'mo', 'vv', 'ni', 'cu'].forEach(function (k) { v[k] = num(c, k); });
+    if (Object.keys(v).some(function (k) { return !(v[k] >= 0); })) { bad(out, 'כל האחוזים צריכים להיות מספרים לא שליליים.', 'All percentages must be non-negative numbers.'); return; }
+    var ce = v.c + v.mn / 6 + (v.cr + v.mo + v.vv) / 5 + (v.ni + v.cu) / 15;
+    var band = ce <= 0.35 ? T('מצוינת', 'excellent') : ce <= 0.40 ? T('טובה מאוד', 'very good') : ce <= 0.45 ? T('טובה', 'good') : ce <= 0.50 ? T('סבירה', 'fair') : T('גרועה', 'poor');
+    out.innerHTML = '<div class="ex-step"><h4>' + T('שווה ערך פחמן', 'Carbon equivalent') + '</h4>' +
+      fl('', 'CE = ' + r(v.c, 2) + ' + ' + r(v.mn, 2) + '/6 + (' + r(v.cr, 2) + '+' + r(v.mo, 2) + '+' + r(v.vv, 2) + ')/5 + (' + r(v.ni, 2) + '+' + r(v.cu, 2) + ')/15 = ' + r(ce, 3)) +
+      '<p class="ex-res">' + T('יכולת ריתוך לפי הטבלה: ', 'Weldability by the table: ') + band + '</p>' +
+      '<p class="ex-demo">' + T('את טמפרטורת החימום המוקדם קובעים לפי תקן (למשל ⁦EN 1011-2⁩) עם העובי, הספק החום והמימן, ולא לפי ⁦CE⁩ לבד.', 'Set the preheat from a standard (such as EN 1011-2) with thickness, heat input and hydrogen, not from CE alone.') + '</p></div>';
+  };
+  CALC['bend-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), t = num(c, 't'), R = num(c, 'r'), A = num(c, 'ang'), m = +sel(c, 'mat'), la = num(c, 'la'), lb = num(c, 'lb');
+    if (!(t > 0 && R >= 0 && A > 0 && A < 180 && la > 0 && lb > 0)) { bad(out, 'צריך ערכים חיוביים וזווית בין 0 ל-180.', 'Enter positive values and an angle between 0 and 180.'); return; }
+    var row = R <= t ? 0 : (R <= 3 * t ? 1 : 2), KT = [[0.33, 0.38, 0.40], [0.40, 0.43, 0.45], [0.50, 0.50, 0.50]], K = KT[row][m];
+    var BA = Math.PI * A * (R + K * t) / 180, BD = 2 * (R + t) * Math.tan(A * Math.PI / 360) - BA, L = la + lb - BD;
+    var rowTxt = [T('⁦R⁩ עד ⁦T⁩', 'R up to T'), T('⁦R⁩ בין ⁦T⁩ ל-⁦3T⁩', 'R between T and 3T'), T('⁦R⁩ מעל ⁦3T⁩', 'R above 3T')][row];
+    out.innerHTML =
+      '<div class="ex-step"><h4>' + T('1. מקדם ⁦K⁩ מהטבלה', '1. K factor from the table') + '</h4><p>' + rowTxt + ' → K = ' + K.toFixed(2) + '</p></div>' +
+      '<div class="ex-step"><h4>' + T('2. תוספת כיפוף', '2. Bend allowance') + '</h4>' + fl('', 'BA = π·' + r(A, 0) + '·(' + r(R, 2) + ' + ' + K.toFixed(2) + '·' + r(t, 2) + ')/180 = ' + r(BA, 3) + ' mm') + '</div>' +
+      '<div class="ex-step"><h4>' + T('3. ניכוי כיפוף ואורך פרישה', '3. Bend deduction and flat length') + '</h4>' + fl('', 'BD = 2·(' + r(R, 2) + '+' + r(t, 2) + ')·tan(' + r(A / 2, 1) + '°) − BA = ' + r(BD, 3) + ' mm') + fl('', 'L = ' + r(la, 1) + ' + ' + r(lb, 1) + ' − ' + r(BD, 3) + ' = ' + r(L, 2) + ' mm') + '</div>';
   };
   function runFig(cd) { var k = cd.getAttribute('data-fig'); if (CALC[k]) { CALC[k](cd); } }
   ['input', 'change'].forEach(function (ev) {

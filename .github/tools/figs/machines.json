@@ -1,0 +1,442 @@
+{
+"machine-vmc-3axis": {
+"he": "מרכז עיבוד CNC אנכי בשלושה צירים",
+"en": "3-axis vertical CNC machining centre"
+},
+"machine-cnc-5axis": {
+"he": "מרכז עיבוד CNC בחמישה צירים",
+"en": "5-axis CNC machining centre"
+},
+"machine-hbm-7axis": {
+"he": "כרסומת בורינג אופקית ב-7 צירים",
+"en": "7-axis horizontal boring mill"
+},
+"machine-hmc-pallet": {
+"he": "מרכז עיבוד אופקי עם מחליף פאלטים",
+"en": "Horizontal machining centre with a pallet changer"
+},
+"machine-5axis-robot-cell": {
+"he": "תא אוטומציה: שתי כרסומות 5 צירים ורובוט",
+"en": "Automation cell: two 5-axis mills and a robot"
+},
+"machine-pallet-system": {
+"he": "מערכת פאלטים אוטומטית בתא סגור (10 פאלטים)",
+"en": "Automatic pallet system in an enclosed cell (10 pallets)"
+},
+"machine-gantry-mill": {
+"he": "כרסומת גשר (Gantry)",
+"en": "Gantry milling machine"
+},
+"machine-knee-mill": {
+"he": "כרסומת קונבנציונלית",
+"en": "Conventional knee mill"
+},
+"machine-lathe": {
+"he": "מחרטת CNC",
+"en": "CNC lathe"
+},
+"machine-swiss": {
+"he": "מחרטה שוויצרית (ראש ציר נוסע)",
+"en": "Swiss-type lathe (sliding headstock)"
+},
+"machine-vtl": {
+"he": "מחרטה אנכית VTL",
+"en": "Vertical turning lathe (VTL)"
+},
+"machine-multispindle-lathe": {
+"he": "מחרטה אוטומטית רב-צירית",
+"en": "Multi-spindle automatic lathe"
+},
+"machine-conventional-lathe": {
+"he": "מחרטה קונבנציונלית",
+"en": "Conventional lathe"
+},
+"machine-millturn": {
+"he": "מכונת חריטה-כרסום רב-משימתית",
+"en": "Multi-tasking mill-turn machine"
+},
+"machine-multitask-9axis": {
+"he": "מרכז חריטה-כרסום רב-משימתי ב-9 צירים",
+"en": "9-axis multi-tasking turn-mill centre"
+},
+"machine-twin-turret-9axis": {
+"he": "מרכז חריטה עם שני ספינדלים ושני צריחים (9 צירים)",
+"en": "Twin-spindle, twin-turret turning centre (9 axes)"
+},
+"machine-gun-drilling": {
+"he": "מכונת קידוח עמוק (Gun Drilling)",
+"en": "Gun drilling machine (deep hole drilling)"
+},
+"machine-pillar-drill": {
+"he": "מקדחה עמודית",
+"en": "Pillar drilling machine"
+},
+"machine-gear-hobbing": {
+"he": "מכונת חיתוך גלגלי שיניים (Hobbing)",
+"en": "Gear hobbing machine"
+},
+"machine-broaching": {
+"he": "מכונת broaching אנכית (משיכה פנימית)",
+"en": "Vertical broaching machine (internal pull)"
+},
+"machine-gear-grinder": {
+"he": "משחזת גלגלי שיניים (השחזת פרופיל)",
+"en": "Gear grinding machine (profile grinding)"
+},
+"machine-gear-shaper": {
+"he": "מכונת Gear Shaping לשיניים פנימיות",
+"en": "Gear shaper for internal teeth"
+},
+"machine-slotting": {
+"he": "מכונת חריצה (Slotting)",
+"en": "Slotting machine"
+},
+"machine-cyl-grinder": {
+"he": "משחזת עגולה חיצונית CNC",
+"en": "CNC external cylindrical grinder"
+},
+"machine-surface-grinder": {
+"he": "משחזת שטוחה CNC",
+"en": "CNC surface grinder"
+},
+"machine-honing": {
+"he": "מכונת הונינג אנכית",
+"en": "Vertical honing machine"
+},
+"machine-lapping": {
+"he": "מכונת לפינג שטוח (Lapping)",
+"en": "Flat lapping machine"
+},
+"machine-centerless-grinder": {
+"he": "משחזת centerless בהזנה רציפה",
+"en": "Through-feed centerless grinder"
+},
+"machine-tool-grinder": {
+"he": "משחזת כלים CNC בחמישה צירים",
+"en": "5-axis CNC tool grinder"
+},
+"machine-jig-grinder": {
+"he": "משחזת קואורדינטות (Jig grinder)",
+"en": "Jig grinder"
+},
+"machine-internal-grinder": {
+"he": "משחזת פנים (Internal grinder)",
+"en": "Internal grinder"
+},
+"machine-band-saw": {
+"he": "מסור סרט אופקי אוטומטי",
+"en": "Automatic horizontal band saw"
+},
+"machine-vertical-band-saw": {
+"he": "מסור סרט אנכי",
+"en": "Vertical band saw"
+},
+"machine-cold-saw": {
+"he": "מסור דיסק לחיתוך מוטות (Cold saw)",
+"en": "Cold saw (automatic circular saw for bars)"
+},
+"machine-laser-cutter": {
+"he": "מכונת חיתוך בלייזר סיבי",
+"en": "Fibre laser cutting machine"
+},
+"machine-press-brake": {
+"he": "מכופפת CNC (Press brake)",
+"en": "CNC press brake"
+},
+"machine-turret-punch": {
+"he": "מנקבת צריח CNC (Turret punch)",
+"en": "CNC turret punch press"
+},
+"machine-plate-roll": {
+"he": "מערגלת פחים (4 גלילים)",
+"en": "Plate bending machine (4-roll)"
+},
+"machine-waterjet": {
+"he": "מכונת חיתוך בסילון מים (Waterjet)",
+"en": "Waterjet cutting machine"
+},
+"machine-guillotine-shear": {
+"he": "מספריים גיליוטינה הידראוליות לפח",
+"en": "Hydraulic guillotine shear"
+},
+"machine-plasma-cutter": {
+"he": "מכונת חיתוך פלזמה CNC",
+"en": "CNC plasma cutting machine"
+},
+"machine-deep-drawing-press": {
+"he": "מכבש משיכה עמוקה (Deep Drawing)",
+"en": "Deep drawing press"
+},
+"machine-progressive-die-press": {
+"he": "מכבש עם סטמפה מתקדמת",
+"en": "Progressive die press"
+},
+"machine-laser-tube-cutter": {
+"he": "לייזר לחיתוך צינורות",
+"en": "Laser tube cutter"
+},
+"machine-metal-spinning": {
+"he": "מכונת ספינינג CNC (Metal Spinning)",
+"en": "CNC metal spinning machine"
+},
+"machine-wire-edm": {
+"he": "מכונת EDM חוט (חיתוך חוט)",
+"en": "Wire EDM machine"
+},
+"machine-sinker-edm": {
+"he": "מכונת EDM שיקוע",
+"en": "Sinker EDM machine"
+},
+"machine-edm-hole-drilling": {
+"he": "מכונת חירור בניצוץ",
+"en": "Small hole drilling EDM"
+},
+"machine-ecm": {
+"he": "מכונת עיבוד אלקטרוכימי (ECM)",
+"en": "Electrochemical machining machine (ECM)"
+},
+"machine-die-casting": {
+"he": "מכונת יציקת לחץ (תא קר)",
+"en": "Die casting machine (cold chamber)"
+},
+"machine-injection-molding": {
+"he": "מכונת הזרקת פלסטיק",
+"en": "Injection moulding machine"
+},
+"machine-forging-press": {
+"he": "מכבש חישול הידראולי (חישול חם בתבנית)",
+"en": "Hydraulic forging press (hot die forging)"
+},
+"machine-tube-bender": {
+"he": "מכופפת צינורות CNC",
+"en": "CNC tube bender"
+},
+"machine-thread-rolling": {
+"he": "מכונת גלגול הברגות (Thread Rolling)",
+"en": "Thread rolling machine"
+},
+"machine-extrusion-press": {
+"he": "מכבש אקסטרוזיה (שיחול)",
+"en": "Extrusion press"
+},
+"machine-continuous-casting": {
+"he": "מכונת יציקה רציפה (Continuous Casting)",
+"en": "Continuous casting machine"
+},
+"machine-investment-casting": {
+"he": "יציקה בשעווה נעלמת (Investment Casting)",
+"en": "Investment casting (lost wax)"
+},
+"machine-sand-casting-line": {
+"he": "קו יציקת חול אוטומטי (Sand Casting Line)",
+"en": "Automatic sand casting line"
+},
+"machine-mim": {
+"he": "הזרקת אבקת מתכת (MIM): הוצאת מקשר וסינטור",
+"en": "Metal injection moulding (MIM): debinding and sintering"
+},
+"machine-flow-forming": {
+"he": "מכונת Flow Forming (עיצוב צינורות בגלגלות)",
+"en": "CNC flow forming machine"
+},
+"machine-centrifugal-casting": {
+"he": "מכונת יציקה צנטריפוגלית אופקית",
+"en": "Horizontal centrifugal casting machine"
+},
+"machine-metal-3d-printer": {
+"he": "מדפסת מתכת (L-PBF, מצע אבקה ולייזר)",
+"en": "Metal 3D printer (L-PBF, laser powder bed fusion)"
+},
+"machine-ded-hybrid": {
+"he": "מכונה היברידית: DED וכרסום 5 צירים",
+"en": "Hybrid machine: DED and 5-axis milling"
+},
+"machine-ebm-powder-bed": {
+"he": "מדפסת מתכת בקרן אלקטרונים (EB-PBF)",
+"en": "Electron beam metal printer (EB-PBF)"
+},
+"machine-metal-binder-jetting": {
+"he": "מדפסת מתכת בהתזת חומר מקשר (Binder Jetting)",
+"en": "Metal binder jetting printer"
+},
+"machine-wire-arc-additive": {
+"he": "מכונת ייצור תוספתי בקשת וחוט (WAAM)",
+"en": "Wire arc additive manufacturing machine (WAAM)"
+},
+"machine-fdm-printer": {
+"he": "מדפסת FDM תעשייתית",
+"en": "Industrial FDM printer"
+},
+"machine-sla-printer": {
+"he": "מדפסת SLA (סטריאוליתוגרפיה)",
+"en": "SLA printer (stereolithography)"
+},
+"machine-sls-printer": {
+"he": "מדפסת SLS (סינטור לייזר סלקטיבי)",
+"en": "SLS printer (selective laser sintering)"
+},
+"machine-robot-welding": {
+"he": "תא ריתוך רובוטי (MIG/MAG)",
+"en": "Robotic welding cell (MIG/MAG)"
+},
+"machine-laser-welding": {
+"he": "מכונת ריתוך לייזר CNC (גנטרי)",
+"en": "CNC laser welding machine (gantry)"
+},
+"machine-spot-welder": {
+"he": "מכונת ריתוך נקודתי",
+"en": "Resistance spot welding machine"
+},
+"machine-friction-stir-welding": {
+"he": "מכונת ריתוך FSW (Friction Stir Welding)",
+"en": "Friction stir welding machine (FSW)"
+},
+"machine-electron-beam-welding": {
+"he": "מכונת ריתוך בקרן אלקטרונים (EBW)",
+"en": "Electron beam welding machine (EBW)"
+},
+"machine-vacuum-brazing-furnace": {
+"he": "תנור ואקום להלחמה קשה (Vacuum Brazing)",
+"en": "Vacuum brazing furnace"
+},
+"machine-radial-riveting": {
+"he": "מכונת מסמרות רדיאלית (Radial Riveting)",
+"en": "Radial riveting machine"
+},
+"machine-servo-press-fit": {
+"he": "מכבש סרוו להרכבה בלחץ",
+"en": "Servo press for press-fit assembly"
+},
+"machine-clinching-press": {
+"he": "מכבש לחיבור במעיכה (Clinching)",
+"en": "Clinching press"
+},
+"machine-heat-treat-furnace": {
+"he": "תנור טיפול תרמי (כיבוי אטום והרפיה)",
+"en": "Heat treatment furnace (sealed quench and temper)"
+},
+"machine-induction-hardening": {
+"he": "מכונת הקשיה באינדוקציה (סריקה)",
+"en": "Induction hardening machine (scanner)"
+},
+"machine-vacuum-hardening-furnace": {
+"he": "תנור ואקום להקשיה עם כיבוי בגז",
+"en": "Vacuum hardening furnace with gas quench"
+},
+"machine-pit-carburizing-furnace": {
+"he": "תנור צמנטציה מסוג בור עם רטורטה",
+"en": "Pit carburizing furnace with retort"
+},
+"machine-plasma-nitriding-furnace": {
+"he": "תנור ניטרידציה בפלזמה מסוג פעמון",
+"en": "Plasma nitriding bell furnace"
+},
+"machine-salt-bath-line": {
+"he": "קו אמבטי מלח להקשיה לבייניט",
+"en": "Salt bath line for bainite hardening"
+},
+"machine-vibratory-finishing": {
+"he": "מכונת גימור ויברציה (Vibratory Finishing)",
+"en": "Vibratory finishing machine"
+},
+"machine-shot-peening": {
+"he": "תא Shot Peening רובוטי (ירי כדורים)",
+"en": "Robotic shot peening cell"
+},
+"machine-electropolishing": {
+"he": "אלקטרופוליש",
+"en": "Electropolishing"
+},
+"machine-blast-cabinet": {
+"he": "ארון התזה",
+"en": "Blast cabinet"
+},
+"machine-laser-marking": {
+"he": "מכונת סימון בלייזר",
+"en": "Laser marking machine"
+},
+"machine-anodizing-line": {
+"he": "קו אנודייז אוטומטי",
+"en": "Automatic anodizing line"
+},
+"machine-electroplating-line": {
+"he": "קו ציפוי גלווני (ניקל, כרום, אבץ)",
+"en": "Electroplating line (nickel, chromium, zinc)"
+},
+"machine-pvd-coating": {
+"he": "תא ציפוי PVD (קשת קתודית)",
+"en": "PVD coating unit (cathodic arc)"
+},
+"machine-powder-coating": {
+"he": "קו צביעה באבקה עם תנור קלייה",
+"en": "Powder coating line with curing oven"
+},
+"machine-wet-paint-line": {
+"he": "קו צביעה רטובה בפוליאוריטן",
+"en": "Wet paint line for polyurethane"
+},
+"machine-conversion-coating-line": {
+"he": "קו ציפוי תמורה לאלומיניום (Alodine)",
+"en": "Chromate conversion line for aluminium (Alodine)"
+},
+"machine-passivation-line": {
+"he": "קו פסיבציה לנירוסטה",
+"en": "Passivation line for stainless steel"
+},
+"machine-black-oxide-line": {
+"he": "קו השחרה (Black Oxide)",
+"en": "Black oxide line"
+},
+"machine-cmm": {
+"he": "מכונת מדידה בקואורדינטות (CMM)",
+"en": "Coordinate measuring machine (CMM)"
+},
+"machine-rockwell-hardness-tester": {
+"he": "בודק קשיות Rockwell",
+"en": "Rockwell hardness tester"
+},
+"machine-profile-projector": {
+"he": "פרופיל פרויקטור",
+"en": "Profile projector"
+},
+"machine-contour-roughness-tester": {
+"he": "מד קונטור וחספוס",
+"en": "Contour and surface roughness tester"
+},
+"machine-measuring-arm": {
+"he": "זרוע מדידה ניידת",
+"en": "Portable measuring arm"
+},
+"machine-gear-measuring-center": {
+"he": "מכונת מדידת גלגלי שיניים",
+"en": "Gear measuring centre"
+},
+"machine-tensile-testing-machine": {
+"he": "מכונת בדיקה אוניברסלית (מתיחה)",
+"en": "Universal testing machine (tensile)"
+},
+"machine-ultrasonic-immersion-tank": {
+"he": "מערכת בדיקה אולטרסונית בטבילה (C-scan)",
+"en": "Ultrasonic immersion system (C-scan)"
+},
+"machine-magnetic-particle-bench": {
+"he": "שולחן בדיקה בחלקיקים מגנטיים",
+"en": "Magnetic particle bench"
+},
+"machine-industrial-ct": {
+"he": "מערכת CT תעשייתית",
+"en": "Industrial CT system"
+},
+"machine-hydrostatic-burst-test": {
+"he": "תא בדיקת לחץ הידרוסטטי ופיצוץ",
+"en": "Hydrostatic pressure and burst test chamber"
+},
+"machine-helium-leak-test": {
+"he": "מערכת בדיקת דליפות בהליום (תא ואקום)",
+"en": "Helium leak testing unit (vacuum chamber)"
+},
+"machine-pressure-decay-leak-test": {
+"he": "מכונת בדיקת דליפה בירידת לחץ",
+"en": "Pressure decay leak testing machine"
+}
+}

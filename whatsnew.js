@@ -12,6 +12,26 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "עיבוד שבבי: לשונית גאומטריה וכלים עם פרמטרי חיתוך, כרסום בכיוון ההזנה ונגדו, זוויות הכלי, פעולות חריטה, קוד אינסרט, ודוגמה פתורה לשבב מודלל",
+     "en": "Machining: a geometry and tools tab with cutting parameters, climb and conventional milling, tool angles, turning operations, the insert code, and a worked chip thinning example",
+     "u": "machining.html"
+    },
+    {
+     "he": "ריתוך: סוגי חיבורים, מבנה תפר פינה, הכנות קצה, סמל ריתוך, ודוגמאות פתורות להספק חום ולשווה ערך פחמן",
+     "en": "Welding: joint types, fillet weld anatomy, edge preparations, the welding symbol, and worked heat input and carbon equivalent examples",
+     "u": "welding.html"
+    },
+    {
+     "he": "טכנולוגיות ייצור: תבנית חול בחתך, חישול, כיפוף, משיכה ואקסטרוזיה, ודוגמה פתורה לאורך פרישה בכיפוף",
+     "en": "Manufacturing technologies: sand mould section, forging, bending, drawing and extrusion, and a worked flat-length example",
+     "u": "mfgtech.html"
+    },
+    {
+     "he": "בעיבוד שבבי, בריתוך ובטכנולוגיות ייצור: קישורים מכל תהליך לדגם האינטראקטיבי שלו",
+     "en": "In machining, welding and manufacturing technologies: links from each process to its interactive model",
+     "u": "machines.html"
+    },
+    {
      "he": "ברגים: שרטוטים של ראשי ברגים, אומים, דסקיות, פינים, קשיחים וניט עיוור, דיאגרמת חיבור מוברג, ודוגמה פתורה לכוח הידוק ולמומנט",
      "en": "Fasteners: drawings of screw heads, nuts, washers, pins, inserts and a blind rivet, a bolted joint diagram, and a worked preload and torque example",
      "u": "fasteners.html"
