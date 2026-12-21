@@ -505,6 +505,8 @@ def main():
         b10 = _u.module_from_spec(_spec10); _spec10.loader.exec_module(b10); b10.B = sys.modules[__name__]
         _spec11 = _u.spec_from_file_location('batch11', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch11.py'))
         b11 = _u.module_from_spec(_spec11); _spec11.loader.exec_module(b11); b11.B = sys.modules[__name__]
+        _spec13 = _u.spec_from_file_location('batch13', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch13.py'))
+        b13 = _u.module_from_spec(_spec13); _spec13.loader.exec_module(b13); b13.B = sys.modules[__name__]
         _spec12 = _u.spec_from_file_location('batch12', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch12.py'))
         b12 = _u.module_from_spec(_spec12); _spec12.loader.exec_module(b12); b12.B = sys.modules[__name__]
         global WLD_EXTRA_FIGS, WLD_EXTRA_EX
@@ -517,7 +519,7 @@ def main():
                               (b8, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b8.CSS8),
                               (b9, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b9.CSS9),
                               (b10, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b10.CSS10),
-                              (b11, b11.CSS11)):
+                              (b11, b11.CSS11), (b13, b13.CSS13)):
             for page, btn_anchor, sec_anchor, key, btn, build in mod.pages():
                 for path in (p + page + '.html', p + 'data/' + page + '.html'):
                     path = os.path.join(ROOT, path)

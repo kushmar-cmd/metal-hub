@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "מטלורגיה: לשונית שרטוטים חדשה: עקומת מאמץ–עיבור, יחס פואסון, שלוש שיטות קשיות, עייפות ועקומת S–N, זחילה, מאמץ שיורי, חומרים מרוכבים, התפשטות ומוליכות תרמית ופריכות מימן, עם מחשבונים לניסוי מתיחה, קשיות, התארכות תרמית ומשקל חלק",
+     "en": "Metallurgy: a new drawings tab: the stress–strain curve, Poisson's ratio, three hardness methods, fatigue and the S–N curve, creep, residual stress, composites, thermal expansion and conductivity and hydrogen embrittlement, with calculators for tensile test results, hardness, thermal expansion and part mass",
+     "u": "metallurgy.html"
+    },
+    {
      "he": "ריתוך: שרטוטים חדשים בלשונית השרטוטים: ארבעה תהליכי קשת בחתך, בליטת תיל, האזור המושפע מחום, טיפול חום אחרי ריתוך, ריתוך פקק, חריץ ותפר רציף, פגמים וסדק מימן, סטיית קשת, נענוע, מיגון שורש, ריקוע, הלחמה רכה ועיוות, עם מחשבון חימום מוקדם",
      "en": "Welding: new drawings in the drawings tab: four arc processes in section, stick-out, the heat-affected zone, PWHT, plug, slot and seam welds, defects and hydrogen cracking, arc blow, weaving, back purging, peening, soldering and distortion, with a preheat calculator",
      "u": "welding.html"

@@ -44,8 +44,9 @@ mark('D', '129 563 564')
 # drawing abbreviations
 mark('D', '67 68 73 74 75 138 139 140 141 142 143 144 873 874 875')
 # materials
-mark('D', '76 183 190 191 192 193 194 195 196 197 452 699')
+mark('D', '76 183 190 191 192 193 194 195 196 197 452 699 506')  # 506 hydrogen embrittlement added 2026-12-21
 mark('E', '185 187 700')
+mark('DE', '186')  # thermal conductivity added 2026-12-21
 mark('DE', '182 184 188 189 451')
 # heat treatment
 mark('D', '77 80 81 82 83 84 85 212 213 214 215 217 218 219 498 499 500 501 502 953 954')
@@ -168,6 +169,8 @@ DONE |= set(ids('261 262 264 582 583 679 680 681 682 737 738 771 986 987'))  # s
 DONE |= set(ids('0 3 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 21 22 23 64 65 550 551 552 553 554 842 843 844 845 846 849 850 852 853 854 1025 67 68 73 74 75 138 139 140 141 142 143 144 873 874 875'))  # drawing and abbreviations (batch 11)
 DONE |= set(ids('851'))  # welding symbol: already on the welding page (batch 4)
 DONE |= set(ids('116 117 118 119 200 202 203 204 208 210 475 476 477 478 479 480 968 969 970 971 972'))  # welding (batch 12)
+DONE |= set(ids('76 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 451 452 506 699'))  # materials (batch 13)
+DONE |= set(ids('700'))  # weldability/CE: worked example already on the welding page (batch 4), linked from the metallurgy tab
 PAGE = {'שרטוט ומימוד': 'מילון בלבד', 'GD&T': 'gdt', 'סובלנויות וכוננויות': 'tol', 'טיב פני שטח': 'surface', 'הברגות': 'threads',
         'ריתוך והלחמה': 'welding', 'ניהול שרטוטים ושינויים': 'changes', 'קיצורים בשרטוט': 'מילון בלבד', 'חומרים': 'materials / metallurgy',
         'טיפולי חום': 'heat', 'ציפויים וטיפולי שטח': 'coatings', 'ברגים וחיבורים': 'fasteners / inserts', 'בקרת איכות': 'inspection / fmea',

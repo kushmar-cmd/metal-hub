@@ -11,6 +11,7 @@
    - Pareto, 2² DOE (fmea); Cp/Cpk, DPMO, acceptance sampling (inspection "qfigs"); case depth (heat); WFT/coverage, Faraday
      (coatings); galvanic pair, PREN, corrosion rate and allowance (corrosion) - batch 6.
    - Preheat by EN 1011-2 method B (welding tab "figs") - batch 12.
+   - Tensile test, hardness, thermal expansion and heat flux, mass from density (metallurgy tab "figs") - batch 13.
    Formulas: Sandvik Coromant turning formulas and specific cutting force; kc1/mc from the Sandvik table
    quoted on Wikipedia "Cutting force (machining)". Vc ranges: the carbide turning column of the site's table. */
 (function () {
@@ -800,6 +801,54 @@
       '<p class="ex-res">' + res + '</p>' +
       (warn.length ? '<p class="ex-demo">' + T('מחוץ לתחום התוקף של הנוסחה: ', 'Outside the formula\'s validity range: ') + warn.join(' · ') + '</p>' : '') +
       '<p class="ex-demo">' + T('ככל שה-⁦CET⁩, העובי או המימן עולים, צריך יותר חימום. הספק חום גבוה מאט את הקירור ולכן מוריד את הדרישה.', 'Higher CET, thickness or hydrogen need more preheat. Higher heat input slows cooling and so lowers the requirement.') + '</p>';
+  };
+  /* ---------- batch 13: materials (metallurgy tab "figs") ---------- */
+  var MAT13 = { st: [T('פלדה ⁦1018⁩', '1018 steel'), 7.87, 11.7, 51.9], al: [T('אלומיניום ⁦6061-T6⁩', '6061-T6 aluminium'), 2.70, 23.6, 167], ti: [T('⁦Ti-6Al-4V⁩', 'Ti-6Al-4V'), 4.43, 8.6, 6.7], cu: [T('נחושת ⁦Cu-OF⁩', 'Cu-OF copper'), 8.92, 17, 394] };
+  CALC['tensile-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), d0 = num(c, 'd0'), l0 = num(c, 'l0'), fp = num(c, 'fp'), fm = num(c, 'fm'), lu = num(c, 'lu'), df = num(c, 'df'), dl = num(c, 'dl');
+    if (!(d0 > 0 && l0 > 0 && fp > 0 && fm > 0 && lu > 0 && df > 0 && dl > 0)) { bad(out, 'צריך ערכים חיוביים.', 'Enter positive values.'); return; }
+    var S0 = Math.PI * d0 * d0 / 4, rp = fp * 1000 / S0, rm = fm * 1000 / S0, A = (lu - l0) / l0 * 100, E = (df * 1000 / S0) / (dl / l0), k = l0 / Math.sqrt(S0);
+    out.innerHTML =
+      step(T('1. שטח החתך', '1. Cross-section'), fl('S0', 'π × ' + r(d0, 2) + '² / 4 = ' + r(S0, 2) + ' mm²') + fl(L('L0/√S0'), r(l0, 1) + ' / ' + r(Math.sqrt(S0), 3) + ' = ' + r(k, 2) + T(' (אורך פרופורציוני: ⁦5.65⁩)', ' (proportional: 5.65)'))) +
+      step(T('2. גבול זרימה וחוזק מתיחה', '2. Yield and tensile strength'), fl('Rp0.2', r(fp * 1000, 0) + ' / ' + r(S0, 2) + ' = ' + r(rp, 0) + ' MPa') + fl('Rm', r(fm * 1000, 0) + ' / ' + r(S0, 2) + ' = ' + r(rm, 0) + ' MPa') + fl(L('Rp0.2/Rm'), r(rp / rm, 2))) +
+      step(T('3. התארכות בשבר', '3. Elongation at break'), fl('A', '(' + r(lu, 1) + ' − ' + r(l0, 1) + ') / ' + r(l0, 1) + ' × 100 = ' + r(A, 1) + '%')) +
+      step(T('4. מודול אלסטיות', "4. Young's modulus"), fl('E', '(' + r(df * 1000, 0) + ' / ' + r(S0, 2) + ') / (' + r(dl, 3) + ' / ' + r(l0, 1) + ') = ' + r(E / 1000, 0) + ' GPa')) +
+      '<p class="ex-res">' + T('גבול זרימה ', 'Rp0.2 ') + L(r(rp, 0) + ' MPa') + T(' · חוזק מתיחה ', ' · Rm ') + L(r(rm, 0) + ' MPa') + T(' · התארכות ', ' · A ') + L(r(A, 1) + '%') + '</p>';
+  };
+  CALC['hard-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), bf = num(c, 'bf'), bd = num(c, 'bd'), bdd = num(c, 'bdd'), vf = num(c, 'vf'), v1 = num(c, 'v1'), v2 = num(c, 'v2'), rh = num(c, 'rh');
+    if (!(bf > 0 && bd > 0 && bdd > 0 && bdd < bd && vf > 0 && v1 > 0 && v2 > 0 && rh >= 0)) { bad(out, 'צריך ערכים חיוביים, וקוטר השקע קטן מקוטר הכדור.', 'Enter positive values, with the dent smaller than the ball.'); return; }
+    var root = Math.sqrt(bd * bd - bdd * bdd), hb = 0.102 * 2 * bf / (Math.PI * bd * (bd - root)), ratio = 0.102 * bf / (bd * bd);
+    var dv = (v1 + v2) / 2, hv = 0.1891 * vf / (dv * dv), hrc = 100 - rh / 0.002;
+    out.innerHTML =
+      step(T('1. ברינל', '1. Brinell'), fl('HBW', '0.102 × 2 × ' + r(bf, 0) + ' / (π × ' + r(bd, 2) + ' × (' + r(bd, 2) + ' − ' + r(root, 3) + ')) = ' + r(hb, 0)) + fl(L('0.102·F/D²'), r(ratio, 1))) +
+      step(T('2. ויקרס', '2. Vickers'), fl('d', '(' + r(v1, 3) + ' + ' + r(v2, 3) + ') / 2 = ' + r(dv, 3) + ' mm') + fl('HV', '0.1891 × ' + r(vf, 1) + ' / ' + r(dv, 3) + '² = ' + r(hv, 0))) +
+      step(T('3. רוקוול ⁦C⁩', '3. Rockwell C'), fl('HRC', '100 − ' + r(rh, 3) + ' / 0.002 = ' + r(hrc, 1))) +
+      '<p class="ex-res">' + L(r(hb, 0) + ' HBW') + ' · ' + L(r(hv, 0) + ' HV') + ' · ' + L(r(hrc, 1) + ' HRC') + '</p>' +
+      '<p class="ex-demo">' + T('שלוש המדידות עצמאיות. המרה בין סולמות נעשית רק לפי טבלת המרה של התקן ולחומר המתאים.', 'The three measurements are independent. Converting between scales is done only with the standard\'s conversion table, for the right material.') + '</p>';
+  };
+  CALC['therm-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), m = sel(c, 'm'), l = num(c, 'l'), dt = num(c, 'dt'), t = num(c, 't'), M = MAT13[m];
+    if (!M || !(l > 0 && t > 0) || isNaN(dt)) { bad(out, 'צריך אורך ועובי חיוביים ושינוי טמפרטורה.', 'Enter a positive length and thickness and a temperature change.'); return; }
+    var dL = M[2] * 1e-6 * l * dt, q = M[3] * dt / (t / 1000);
+    var rows = Object.keys(MAT13).map(function (k) { var X = MAT13[k]; return '<tr' + (k === m ? ' style="font-weight:700"' : '') + '><td class="k">' + X[0] + '</td><td>' + r(X[2], 1) + '</td><td>' + r(X[2] * 1e-6 * l * dt, 3) + '</td><td>' + r(X[3], 1) + '</td><td>' + r(X[3] * dt / (t / 1000) / 1000, 1) + '</td></tr>'; }).join('');
+    out.innerHTML =
+      step(T('1. התארכות', '1. Expansion'), fl('ΔL', r(M[2], 1) + '×10⁻⁶ × ' + r(l, 0) + ' × ' + r(dt, 0) + ' = ' + r(dL, 3) + ' mm')) +
+      step(T('2. שטף חום דרך הדופן', '2. Heat flux through the wall'), fl('q', r(M[3], 1) + ' × ' + r(dt, 0) + ' / ' + r(t / 1000, 4) + ' = ' + r(q / 1000, 1) + ' kW/m²')) +
+      '<table class="ex-t"><tr><th>' + T('חומר', 'Material') + '</th><th>α (10⁻⁶/K)</th><th>ΔL (mm)</th><th>k (W/m·K)</th><th>q (kW/m²)</th></tr>' + rows + '</table>' +
+      '<p class="ex-res">' + T('התארכות ', 'ΔL = ') + L(r(dL, 3) + ' mm') + T(' · שטף חום ', ' · q = ') + L(r(q / 1000, 1) + ' kW/m²') + '</p>';
+  };
+  CALC['dens-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), a = num(c, 'a'), b = num(c, 'b'), h = num(c, 'c'), n = num(c, 'n'), hd = num(c, 'hd'), m = sel(c, 'm'), M = MAT13[m];
+    if (!M || !(a > 0 && b > 0 && h > 0 && n >= 0 && hd >= 0)) { bad(out, 'צריך מידות חיוביות.', 'Enter positive dimensions.'); return; }
+    var V0 = a * b * h, Vh = n * Math.PI * hd * hd / 4 * h, V = V0 - Vh;
+    if (!(V > 0)) { bad(out, 'החורים גדולים מהגוש.', 'The holes are larger than the block.'); return; }
+    var rows = Object.keys(MAT13).map(function (k) { var X = MAT13[k]; return '<tr' + (k === m ? ' style="font-weight:700"' : '') + '><td class="k">' + X[0] + '</td><td>' + r(X[1], 2) + '</td><td>' + r(V / 1000 * X[1], 0) + '</td></tr>'; }).join('');
+    out.innerHTML =
+      step(T('1. נפח', '1. Volume'), fl(T('גוש', 'block'), r(a, 0) + ' × ' + r(b, 0) + ' × ' + r(h, 0) + ' = ' + r(V0, 0) + ' mm³') + fl(T('חורים', 'holes'), r(n, 0) + ' × π × ' + r(hd, 1) + '² / 4 × ' + r(h, 0) + ' = ' + r(Vh, 0) + ' mm³') + fl('V', r(V, 0) + ' mm³ = ' + r(V / 1000, 1) + ' cm³')) +
+      step(T('2. מסה', '2. Mass'), fl('m', r(V / 1000, 1) + ' cm³ × ' + r(M[1], 2) + ' g/cm³ = ' + r(V / 1000 * M[1], 0) + ' g')) +
+      '<table class="ex-t"><tr><th>' + T('חומר', 'Material') + '</th><th>ρ (g/cm³)</th><th>' + T('מסה (גרם)', 'mass (g)') + '</th></tr>' + rows + '</table>' +
+      '<p class="ex-res">' + T('מסה ', 'm = ') + L(r(V / 1000 * M[1] / 1000, 3) + ' kg') + '</p>';
   };
   function runFig(cd) { var k = cd.getAttribute('data-fig'); if (CALC[k]) { CALC[k](cd); } }
   ['input', 'change'].forEach(function (ev) {
