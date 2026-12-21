@@ -8,8 +8,10 @@ must be rebuilt whenever terms, items or materials change. build-rel.py runs thi
 keeps both up to date. It can also run on its own: python3 .github/tools/build-suggest.py
 
 Each entry is [label, second line, kind] or [label, second line, kind, extra search words]:
-  kind  m material, t glossary term, x interactive machine model, i other site item
-Choosing an entry opens the smart search with the label as the query.
+  kind  m material, t glossary term, x interactive machine model, i other site item, p topic page
+Choosing an entry opens the smart search with the label as the query. A topic page entry (p) is
+[label, second line, 'p', extra search words, page address, icon] and opens the page itself; the topic
+pages come from CATS in explore.js, so the list follows the smart search.
 """
 import json, re
 
@@ -24,6 +26,18 @@ def load(path):
 def clean(t):
     t = re.sub(r'<[^>]+>', ' ', str(t or ''))
     return re.sub(r'\s+', ' ', t).strip()
+
+
+def topics():
+    s = open('explore.js', encoding='utf8').read()
+    i = s.index('var CATS = [') + len('var CATS = [')
+    j = s.index('].map(', i)
+    out = []
+    for line in s[i:j].strip().splitlines():
+        line = line.strip().rstrip(',')
+        if line:
+            out.append(json.loads(line.replace("'", '"')))
+    return out
 
 
 def build(D, en):
@@ -42,6 +56,16 @@ def build(D, en):
             e.append(extra)
         out.append(e)
 
+    # topic pages first: a label that matches opens the page itself
+    for k, icon, he, en_name, kw in topics():
+        label = en_name if en else he
+        key = clean(label).lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        other = he if en else en_name
+        out.append([clean(label), 'Topic page' if en else '\u05e2\u05de\u05d5\u05d3 \u05e0\u05d5\u05e9\u05d0', 'p',
+                    clean(other + ' ' + kw), ('/en/' if en else '/') + k + '.html', icon])
     # site pages that are not in the smart search data as items
     if en:
         add('Video Courses', 'All 9 courses', 'i', 'course courses video training')

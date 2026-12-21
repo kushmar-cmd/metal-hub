@@ -1,6 +1,7 @@
 /* The search box at the top of every page sends the visitor to the smart search (explore.html), with the query already run there.
-   Typing shows up to 7 suggestions (materials, terms, machine models, site items, from suggest.json, built by
+   Typing shows up to 7 suggestions (topic pages, materials, terms, machine models, site items, from suggest.json, built by
    .github/tools/build-suggest.py) and, last, a line that runs the smart search on what was typed.
+   A topic page whose name matches comes first and opens the page itself.
    Arrow keys move through the list, Enter opens the marked line (or the smart search when nothing is marked).
    The suggestion list is loaded the first time the box gets focus. The old results window is switched off. */
 (function () {
@@ -55,8 +56,8 @@
 
   var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
   var urlOf = function (v) { return base + "?q=" + encodeURIComponent(v); };
-  var ICON = { m: "🧱", t: "📘", x: "⚙️", i: "📄" };
-  var KIND = en ? { m: "Material", t: "Term", x: "Machine model", i: "On the site" } : { m: "חומר", t: "מונח", x: "דגם מכונה", i: "בעמודי האתר" };
+  var ICON = { m: "🧱", t: "📘", x: "⚙️", i: "📄", p: "📂" };
+  var KIND = en ? { m: "Material", t: "Term", x: "Machine model", i: "On the site", p: "Topic page" } : { m: "חומר", t: "מונח", x: "דגם מכונה", i: "בעמודי האתר", p: "עמוד נושא" };
 
   // the same letters match with or without niqqud, final letters, hyphens and case
   var FIN = { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" };
@@ -70,17 +71,17 @@
   function load() {
     if (DATA || loading || !window.fetch) { return; }
     loading = true;
-    fetch(en ? "/en/suggest.json" : "/suggest.json").then(function (r) { return r.ok ? r.json() : []; }).then(function (L) {
+    fetch(en ? "/en/suggest.json?v=3" : "/suggest.json?v=3").then(function (r) { return r.ok ? r.json() : []; }).then(function (L) {
       DATA = L.map(function (e) {
         var lw = words(e[0]);
-        return { l: e[0], s: e[1] || "", k: e[2], nl: norm(e[0]), lw: lw, w: lw.concat(words(e[1]), words(e[3] || "")) };
+        return { l: e[0], s: e[1] || "", k: e[2], u: e[4] || "", ic: e[5] || "", nl: norm(e[0]), lw: lw, w: lw.concat(e[2] === "p" ? [] : words(e[1]), words(e[3] || "")) };
       });
       loading = false;
       if (document.activeElement === inp) { show(); }
     }).catch(function () { loading = false; });
   }
 
-  var RANK = { m: 0, x: 0, t: 1, i: 2 };
+  var RANK = { p: -1, m: 0, x: 0, t: 1, i: 2 };
   function find(v) {
     if (!DATA) { return []; }
     var q = norm(v).replace(/^\s+|\s+$/g, ""), qw = words(v);
@@ -104,7 +105,9 @@
       }
       if (sc >= 0) { res.push({ d: d, sc: sc }); }
     }
-    // whole-label and label-word matches: the shortest name first; matches in the second line only: materials and machines first
+    // a topic page that matches by its name comes first; then whole-label and label-word matches: the shortest name first;
+    // matches in the second line only: materials and machines first
+    res.forEach(function (r) { if (r.d.k === "p" && r.sc <= 2) { r.sc = -1; } });
     res.sort(function (a, b) { return a.sc - b.sc || (a.sc < 3 ? a.d.l.length - b.d.l.length || RANK[a.d.k] - RANK[b.d.k] : RANK[a.d.k] - RANK[b.d.k] || a.d.l.length - b.d.l.length); });
     return res.slice(0, 7).map(function (r) { return r.d; });
   }
@@ -133,7 +136,7 @@
     load();
     var L = find(v), h = "", i;
     for (i = 0; i < L.length; i++) {
-      h += '<a id="gs-o' + i + '" role="option" href="' + esc(urlOf(L[i].l)) + '" title="' + esc(KIND[L[i].k]) + '"><span class="gs-i" aria-hidden="true">' + ICON[L[i].k] + '</span><span class="gs-t"><span class="gs-l">' + esc(L[i].l) + '</span>' +
+      h += '<a id="gs-o' + i + '" role="option" href="' + esc(L[i].u || urlOf(L[i].l)) + '" title="' + esc(KIND[L[i].k]) + '"><span class="gs-i" aria-hidden="true">' + (L[i].ic || ICON[L[i].k]) + '</span><span class="gs-t"><span class="gs-l">' + esc(L[i].l) + '</span>' +
         (L[i].s ? '<span class="gs-s">' + esc(L[i].s) + '</span>' : '') + '</span></a>';
     }
     h += '<a id="gs-o' + L.length + '" role="option" class="gs-go" href="' + esc(urlOf(v)) + '"><span class="gs-i" aria-hidden="true">🔍</span><span class="gs-t"><span class="gs-l">' +

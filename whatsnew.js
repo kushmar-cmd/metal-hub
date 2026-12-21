@@ -12,6 +12,16 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "בחיפוש: מי שמקליד שם של נושא (למשל מסב) מקבל קודם את עמוד הנושא, והכתובת של החיפוש החכם מתעדכנת כדי שאפשר יהיה לשתף או לחזור אחורה",
+     "en": "Search: typing a topic name (for example bearing) shows its topic page first, and the smart search address updates so a search can be shared or undone with Back",
+     "u": "explore.html"
+    },
+    {
+     "he": "בדף דגמי המכונות: סרגל עליון כמו בשאר האתר, עם חיפוש, כפתור נושאים, מצב יום/לילה ונגישות",
+     "en": "Machine models page: the same top bar as the rest of the site, with search, topics, day/night mode and accessibility",
+     "u": "machines.html"
+    },
+    {
      "he": "מחשבון True Position בלשונית המיקום בדף ה-GD&T: חור או פין, MMC, LMC או בלי סימן, עם בונוס, סבולת מותרת, מיקום בפועל ומצב וירטואלי",
      "en": "A True Position calculator in the position tab of the GD&T page: hole or pin, MMC, LMC or no modifier, with bonus, allowed tolerance, actual position and virtual condition",
      "u": "gdt.html"
