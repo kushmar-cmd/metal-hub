@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "תמחיר: בלשונית נוסחאות ומדדים נוספו שרטוטים של עקומת למידה, מבנה הצעת מחיר, מדרגות מחיר לכמות וייצור עצמי או רכש, ומחשבונים לעקומת למידה, הצעת מחיר, מחירון לפי כמויות, הפחתת עלות כלים, תעריף שעת מכונה, תקורה, שיעור פסולת, ייצור או רכש ומשקל חומר גלם",
+     "en": "Costing: the formulas tab now has drawings of the learning curve, quote breakdown, price breaks and make or buy, and calculators for the learning curve, a quote, a price list by quantity, tooling amortization, machine hour rate, overhead, scrap rate, make or buy and raw material weight",
+     "u": "pricing.html"
+    },
+    {
      "he": "הברגות: שרטוטים חדשים בלשונית השרטוטים: הברגה פנימית וחיצונית, גסה ועדינה, NPT, הברגה עגולה, חריץ סיום, אורך השקעה, אחוז עומק חוט, גלם לגלגול, מדי עובר ולא-עובר, מד צעדים, בורג דו-צדדי ומחזור הברגה במחרטה, עם מחשבונים לאחוז עומק חוט, לגלם לגלגול ולאורך השקעה",
      "en": "Threads: new drawings in the drawings tab: internal and external thread, coarse and fine, NPT, round thread, undercut, engagement length, percentage of thread, rolling blank, go and no-go gauges, pitch gauge, stud and the lathe threading cycle, with calculators for percentage of thread, rolling blank and engagement length",
      "u": "threads.html"

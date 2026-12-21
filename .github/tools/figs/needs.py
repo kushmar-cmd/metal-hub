@@ -176,6 +176,7 @@ DONE |= set(ids('774'))  # tap: drawing already on the threads page (batch 3), l
 DONE |= set(ids('20 481 482 483 484 485 789 801 855 858 859 860 861 865'))  # GD&T (batch 15)
 DONE |= set(ids('415 416 417 419 420 421 422 670 671 672 736 745 807 973'))  # DFM (batch 16)
 DONE |= set(ids('56 57 236 510 511 572 594 595 596 597 714 934 937'))  # threads (batch 17)
+DONE |= set(ids('441 443 444 445 448 519 520 522 523 571 976 1021'))  # costing (batch 18)
 PAGE = {'שרטוט ומימוד': 'מילון בלבד', 'GD&T': 'gdt', 'סובלנויות וכוננויות': 'tol', 'טיב פני שטח': 'surface', 'הברגות': 'threads',
         'ריתוך והלחמה': 'welding', 'ניהול שרטוטים ושינויים': 'changes', 'קיצורים בשרטוט': 'מילון בלבד', 'חומרים': 'materials / metallurgy',
         'טיפולי חום': 'heat', 'ציפויים וטיפולי שטח': 'coatings', 'ברגים וחיבורים': 'fasteners / inserts', 'בקרת איכות': 'inspection / fmea',

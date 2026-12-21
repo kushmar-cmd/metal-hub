@@ -1001,6 +1001,101 @@
       step(T('3. כלל האצבע לחומר', '3. Rule of thumb for the material'), fl('Le', r(k, 1) + ' × ' + r(D, 2) + ' = ' + r(Lr, 1) + ' mm')) +
       '<p class="ex-res">' + T('אורך השקעה מומלץ ', 'Recommended engagement ') + L(r(Lm, 1) + ' mm') + '</p>';
   };
+  function ils(x) { return r(x, x >= 100 ? 0 : 2) + ' ₪'; }   // batch 18 money format
+  CALC['lc-ex'] = function (c) {   // batch 18: learning curve, unit (Crawford) model
+    var out = c.querySelector('[data-ex="out"]'), t1 = num(c, 't1'), rr = num(c, 'r'), n = Math.round(num(c, 'n'));
+    if (!(t1 > 0 && rr > 0 && rr <= 100 && n >= 1 && n <= 100000)) { bad(out, 'צריך זמן חיובי, שיעור בין ⁦1⁩ ל-⁦100⁩ ומספר יחידה עד ⁦100,000⁩.', 'Enter a positive time, a rate from 1 to 100 and a unit number up to 100,000.'); return; }
+    var b = Math.log(rr / 100) / Math.LN2, tn = t1 * Math.pow(n, b), tot = 0;
+    for (var i = 1; i <= n; i++) { tot += t1 * Math.pow(i, b); }
+    out.innerHTML =
+      step(T('1. שיפוע העקומה', '1. Curve slope'), fl('b', 'log(' + r(rr / 100, 2) + ') / log 2 = ' + r(b, 4))) +
+      step(T('2. זמן היחידה', '2. Unit time'), fl('Tn', r(t1, 2) + ' × ' + n + '^' + r(b, 4) + ' = ' + r(tn, 2) + ' h')) +
+      step(T('3. זמן כולל וממוצע', '3. Total and average'), fl('Σ', r(tot, 1) + ' h') + fl(T('ממוצע', 'average'), r(tot, 1) + ' / ' + n + ' = ' + r(tot / n, 2) + ' h')) +
+      '<p class="ex-res">' + T('יחידה ⁦' + n + '⁩: ', 'Unit ' + n + ': ') + L(r(tn, 2) + ' h') + '</p>';
+  };
+  CALC['quote-ex'] = function (c) {   // batch 18: quote breakdown with overhead and profit
+    var out = c.querySelector('[data-ex="out"]'), m = num(c, 'mat'), S = num(c, 'set'), cy = num(c, 'cyc'), R = num(c, 'rate'), fi = num(c, 'fin'), ins = num(c, 'insp'), oh = num(c, 'oh'), pr = num(c, 'pr'), q = Math.round(num(c, 'q'));
+    if (!(m >= 0 && S >= 0 && cy >= 0 && R >= 0 && fi >= 0 && ins >= 0 && oh >= 0 && pr >= 0 && q >= 1)) { bad(out, 'צריך ערכים לא שליליים וכמות של לפחות ⁦1⁩.', 'Enter non-negative values and a quantity of at least 1.'); return; }
+    var mach = cy / 60 * R, sq = S / q, iq = ins / q, d = m + sq + mach + fi + iq, full = d * (1 + oh / 100), price = full * (1 + pr / 100);
+    if (!(price > 0)) { bad(out, 'כל הרכיבים אפס.', 'All items are zero.'); return; }
+    var pc = function (x) { return r(x / price * 100, 0) + '%'; };
+    out.innerHTML =
+      step(T('1. עלות ישירה ליחידה', '1. Direct cost per part'), fl(T('העמדה', 'setup'), r(S, 0) + ' / ' + q + ' = ' + ils(sq)) + fl(T('מכונה', 'machine'), r(cy, 1) + '/60 × ' + r(R, 0) + ' = ' + ils(mach)) + fl(T('בדיקה', 'inspection'), r(ins, 0) + ' / ' + q + ' = ' + ils(iq)) +
+        fl(T('ישירה', 'direct'), r(m, 2) + ' + ' + r(sq, 2) + ' + ' + r(mach, 2) + ' + ' + r(fi, 2) + ' + ' + r(iq, 2) + ' = ' + ils(d))) +
+      step(T('2. תקורה ורווח', '2. Overhead and profit'), fl(T('מלאה', 'full'), r(d, 2) + ' × ' + r(1 + oh / 100, 2) + ' = ' + ils(full)) + fl(T('מחיר', 'price'), r(full, 2) + ' × ' + r(1 + pr / 100, 2) + ' = ' + ils(price))) +
+      step(T('3. חלק כל רכיב במחיר', '3. Share of each item'), '<p>' + T('חומר ', 'Material ') + L(pc(m * (1 + oh / 100) * (1 + pr / 100))) + T(', העמדה ', ', setup ') + L(pc(sq * (1 + oh / 100) * (1 + pr / 100))) + T(', מכונה ', ', machine ') + L(pc(mach * (1 + oh / 100) * (1 + pr / 100))) + T(' (כולל תקורה ורווח).', ' (with overhead and profit).') + '</p>') +
+      '<p class="ex-res">' + T('מחיר ליחידה ', 'Unit price ') + L(ils(price)) + T(', להזמנה ', ', order ') + L(ils(price * q)) + '</p>';
+  };
+  CALC['pb-ex'] = function (c) {   // batch 18: price breaks, unit = (F/Q + v)(1 + profit)
+    var out = c.querySelector('[data-ex="out"]'), F = num(c, 'F'), v = num(c, 'v'), pr = num(c, 'pr');
+    if (!(F >= 0 && v >= 0 && pr >= 0 && F + v > 0)) { bad(out, 'צריך ערכים לא שליליים.', 'Enter non-negative values.'); return; }
+    var Q = [1, 10, 50, 100, 500], rows = '', p1 = (F + v) * (1 + pr / 100);
+    Q.forEach(function (q) { var u = (F / q + v) * (1 + pr / 100); rows += fl('Q = ' + q, '(' + r(F, 0) + '/' + q + ' + ' + r(v, 2) + ') × ' + r(1 + pr / 100, 2) + ' = ' + ils(u) + '  (' + r(u / p1 * 100, 0) + '%)'); });
+    var u500 = (F / 500 + v) * (1 + pr / 100);
+    out.innerHTML = step(T('1. מחיר יחידה לכל מדרגה', '1. Unit price per tier'), rows) +
+      step(T('2. הגבול התחתון', '2. The floor'), '<p>' + T('בכמות גדולה מאוד המחיר מתקרב ל-⁦' + ils(v * (1 + pr / 100)) + '⁩: העלות המשתנה עם הרווח.', 'At very large quantities the price approaches ' + ils(v * (1 + pr / 100)) + ': the variable cost with profit.') + '</p>') +
+      '<p class="ex-res">' + T('מ-⁦1⁩ ל-⁦500⁩: ', 'From 1 to 500: ') + L(ils(p1) + ' → ' + ils(u500)) + '</p>';
+  };
+  CALC['amort-ex'] = function (c) {   // batch 18: tooling amortization
+    var out = c.querySelector('[data-ex="out"]'), C = num(c, 'C'), S = num(c, 'S'), N = Math.round(num(c, 'N')), v = num(c, 'v');
+    if (!(C > 0 && S >= 0 && S < C && N >= 1 && v >= 0)) { bad(out, 'צריך עלות כלי חיובית, ערך שייר קטן ממנה ולפחות חלק אחד.', 'Enter a positive tool cost, a salvage value below it and at least one part.'); return; }
+    var a = (C - S) / N, u = v + a;
+    out.innerHTML =
+      step(T('1. הפחתה לחלק', '1. Amortization per part'), fl(T('הפחתה', 'per part'), '(' + r(C, 0) + ' − ' + r(S, 0) + ') / ' + N + ' = ' + ils(a))) +
+      step(T('2. עלות יחידה', '2. Unit cost'), fl(T('יחידה', 'unit'), r(v, 2) + ' + ' + r(a, 2) + ' = ' + ils(u)) + '<p>' + T('הכלי הוא ⁦' + r(a / u * 100, 0) + '%⁩ מעלות היחידה. כשמכפילים את הכמות, החלק שלו יורד לחצי.', 'The tool is ' + r(a / u * 100, 0) + '% of the unit cost. Double the quantity and its share halves.') + '</p>') +
+      '<p class="ex-res">' + T('עלות יחידה ', 'Unit cost ') + L(ils(u)) + '</p>';
+  };
+  CALC['mhr-ex'] = function (c) {   // batch 18: machine hour rate (aPriori components, Symestic energy)
+    var out = c.querySelector('[data-ex="out"]'), P = num(c, 'P'), S = num(c, 'S'), Ly = num(c, 'L'), i = num(c, 'i'), A = num(c, 'A'), ac = num(c, 'ac'), m = num(c, 'm'), kw = num(c, 'kw'), e = num(c, 'e'), h = num(c, 'h');
+    if (!(P > 0 && S >= 0 && S < P && Ly > 0 && i >= 0 && A >= 0 && ac >= 0 && m >= 0 && kw >= 0 && e >= 0 && h > 0)) { bad(out, 'צריך מחיר חיובי, ערך שייר קטן ממנו ושעות חיוביות.', 'Enter a positive price, a salvage value below it and positive hours.'); return; }
+    var dep = (P - S) / Ly, int = (P + S) / 2 * i / 100, sp = A * ac, mt = P * m / 100, en = kw * h * e, tot = dep + int + sp + mt + en, rate = tot / h;
+    var row = function (lb, f, x) { return fl(lb, f + ' = ' + r(x, 0) + ' ₪'); };
+    out.innerHTML =
+      step(T('1. עלויות שנתיות', '1. Annual costs'),
+        row(T('פחת', 'depreciation'), '(' + r(P, 0) + ' − ' + r(S, 0) + ') / ' + r(Ly, 0), dep) + row(T('ריבית', 'interest'), '(' + r(P, 0) + ' + ' + r(S, 0) + ')/2 × ' + r(i, 1) + '%', int) +
+        row(T('מקום', 'space'), r(A, 0) + ' × ' + r(ac, 0), sp) + row(T('תחזוקה', 'maintenance'), r(P, 0) + ' × ' + r(m, 1) + '%', mt) + row(T('אנרגיה', 'energy'), r(kw, 1) + ' × ' + r(h, 0) + ' × ' + r(e, 2), en) + row(T('סה"כ', 'total'), T('סכום', 'sum'), tot)) +
+      step(T('2. התעריף', '2. The rate'), fl(T('תעריף', 'rate'), r(tot, 0) + ' / ' + r(h, 0) + ' = ' + r(rate, 1) + ' ₪/h') + '<p>' + T('בלי שכר המפעיל. פחת וריבית הם ⁦' + r((dep + int) / tot * 100, 0) + '%⁩ מהעלות, ולכן כל שעה יצרנית נוספת מורידה את התעריף.', 'Without operator wages. Depreciation and interest are ' + r((dep + int) / tot * 100, 0) + '% of the cost, so every extra productive hour lowers the rate.') + '</p>') +
+      '<p class="ex-res">' + T('תעריף שעת מכונה ', 'Machine hour rate ') + L(r(rate, 1) + ' ₪/h') + '</p>';
+  };
+  CALC['oh-ex'] = function (c) {   // batch 18: predetermined overhead rate
+    var out = c.querySelector('[data-ex="out"]'), O = num(c, 'O'), H = num(c, 'H'), j = num(c, 'j');
+    if (!(O >= 0 && H > 0 && j >= 0)) { bad(out, 'צריך שעות שנתיות חיוביות.', 'Enter positive annual hours.'); return; }
+    var rt = O / H;
+    out.innerHTML =
+      step(T('1. שיעור התקורה', '1. Overhead rate'), fl(T('שיעור', 'rate'), r(O, 0) + ' / ' + r(H, 0) + ' = ' + r(rt, 2) + ' ₪/h')) +
+      step(T('2. תקורה לעבודה', '2. Overhead on the job'), fl(T('מועמסת', 'applied'), r(rt, 2) + ' × ' + r(j, 2) + ' = ' + ils(rt * j))) +
+      '<p class="ex-res">' + T('תקורה לעבודה ', 'Overhead on the job ') + L(ils(rt * j)) + '</p>';
+  };
+  CALC['scrap-ex'] = function (c) {   // batch 18: scrap rate and quantity to start
+    var out = c.querySelector('[data-ex="out"]'), n = Math.round(num(c, 'n')), s = Math.round(num(c, 's')), g = Math.round(num(c, 'g')), cc = num(c, 'c');
+    if (!(n >= 1 && s >= 0 && s < n && g >= 1 && cc >= 0)) { bad(out, 'צריך פסולת קטנה מהייצור, ולפחות חלק תקין אחד.', 'Enter scrap below production and at least one good part.'); return; }
+    var sr = s / n, st = g / (1 - sr), stc = Math.ceil(st - 1e-9);
+    out.innerHTML =
+      step(T('1. שיעור הפסולת', '1. Scrap rate'), fl('%', s + ' / ' + n + ' = ' + r(sr * 100, 2) + '%')) +
+      step(T('2. כמות להתחלה', '2. Quantity to start'), fl('N', g + ' / (1 − ' + r(sr, 4) + ') = ' + r(st, 1) + ' → ' + stc)) +
+      step(T('3. עלות הפסולת', '3. Cost of scrap'), fl(T('עד עכשיו', 'so far'), s + ' × ' + r(cc, 2) + ' = ' + ils(s * cc)) + fl(T('בהזמנה הבאה', 'next order'), (stc - g) + ' × ' + r(cc, 2) + ' = ' + ils((stc - g) * cc))) +
+      '<p class="ex-res">' + T('שיעור פסולת ', 'Scrap rate ') + L(r(sr * 100, 2) + '%') + T(', להתחיל ', ', start ') + L(String(stc)) + '</p>';
+  };
+  CALC['mob-ex'] = function (c) {   // batch 18: make or buy break-even
+    var out = c.querySelector('[data-ex="out"]'), F = num(c, 'F'), vm = num(c, 'vm'), vb = num(c, 'vb'), q = Math.round(num(c, 'q'));
+    if (!(F >= 0 && vm >= 0 && vb >= 0 && q >= 1)) { bad(out, 'צריך ערכים לא שליליים וכמות חיובית.', 'Enter non-negative values and a positive quantity.'); return; }
+    var Tm = F + vm * q, Tb = vb * q, be = vb > vm ? F / (vb - vm) : Infinity;
+    var dec = Tm < Tb ? T('לייצר', 'make') : (Tm > Tb ? T('לקנות', 'buy') : T('שווה', 'equal'));
+    out.innerHTML =
+      step(T('1. עלות כוללת', '1. Total cost'), fl(T('ייצור', 'make'), r(F, 0) + ' + ' + r(vm, 2) + ' × ' + q + ' = ' + ils(Tm)) + fl(T('רכש', 'buy'), r(vb, 2) + ' × ' + q + ' = ' + ils(Tb))) +
+      step(T('2. כמות האיזון', '2. Break-even quantity'), isFinite(be) ? fl('Q*', r(F, 0) + ' / (' + r(vb, 2) + ' − ' + r(vm, 2) + ') = ' + r(be, 0)) : '<p>' + T('מחיר הרכש לא גבוה מעלות הייצור המשתנה, ולכן הרכש זול בכל כמות.', 'The purchase price is not above the variable making cost, so buying is cheaper at any quantity.') + '</p>') +
+      '<p class="ex-res">' + T('בכמות ⁦' + q + '⁩: ', 'At ' + q + ': ') + L(dec) + T(', הפרש ', ', difference ') + L(ils(Math.abs(Tm - Tb))) + '</p>';
+  };
+  CALC['rmw-ex'] = function (c) {   // batch 18: raw material weight (MAT13 densities)
+    var out = c.querySelector('[data-ex="out"]'), M = MAT13[sel(c, 'm')], sh = sel(c, 'sh'), aa = num(c, 'a'), bb = num(c, 'b'), Lp = num(c, 'L'), fa = num(c, 'fa'), k = num(c, 'k'), q = Math.round(num(c, 'q'));
+    if (!M || !(aa > 0 && Lp > 0 && fa >= 0 && k >= 0 && q >= 1 && (sh === 'rb' || bb > 0))) { bad(out, 'צריך מידות חיוביות ותוספות לא שליליות.', 'Enter positive sizes and non-negative allowances.'); return; }
+    var Lc = Lp + 2 * fa, A = sh === 'rb' ? Math.PI / 4 * aa * aa : aa * bb, V = A * Lc / 1000, m = V * M[1] / 1000, Lb = (Lc + k) * q / 1000, mb = A * (Lc + k) * q * M[1] / 1e6;
+    out.innerHTML =
+      step(T('1. אורך החיתוך', '1. Cut length'), fl('Lc', r(Lp, 1) + ' + 2 × ' + r(fa, 2) + ' = ' + r(Lc, 2) + ' mm')) +
+      step(T('2. משקל הגלם לחלק', '2. Blank mass per part'), fl('A', (sh === 'rb' ? 'π/4 × ' + r(aa, 1) + '²' : r(aa, 1) + ' × ' + r(bb, 1)) + ' = ' + r(A, 1) + ' mm²') + fl('V', r(A, 1) + ' × ' + r(Lc, 2) + ' / 1000 = ' + r(V, 2) + ' cm³') + fl('m', r(V, 2) + ' × ' + r(M[1], 2) + ' g/cm³ = ' + r(m * 1000, 0) + ' g')) +
+      step(T('3. להזמנה', '3. For the order'), fl(T('אורך מוט', 'bar length'), '(' + r(Lc, 2) + ' + ' + r(k, 2) + ') × ' + q + ' = ' + r(Lb, 2) + ' m') + fl(T('משקל', 'mass'), r(mb, 2) + ' kg')) +
+      '<p class="ex-res">' + T('גלם לחלק ', 'Blank per part ') + L(r(m, 3) + ' kg') + T(', להזמנה ', ', order ') + L(r(mb, 1) + ' kg') + '</p>';
+  };
   function runFig(cd) { var k = cd.getAttribute('data-fig'); if (CALC[k]) { CALC[k](cd); } }
   ['input', 'change'].forEach(function (ev) {
     document.addEventListener(ev, function (e) {
