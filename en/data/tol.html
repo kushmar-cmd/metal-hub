@@ -87,28 +87,26 @@ html.light-mode .m-crater{fill:#a5672a}
 <div style="font-size:13px;line-height:1.9">
 ISO 286 defines <b>20 precision grades</b> (IT01, IT0, IT1...IT18) — from IT5 up, each grade is about 1.6 times wider than the one before (10 times every five grades). The grade does <b>not</b> depend on the direction of deviation (+/-), only on the total width of the allowed range.
 </div>
-<div class="note" style="margin-top:10px">
-Approximate formula (ISO 286): i = 0.45×∛D + 0.001×D [μm], where D = the geometric mean diameter of the size range (mm). IT_n = i × a table coefficient based on n.
-</div>
+<div class="note" style="margin-top:10px">The standard's formula, for grades IT5 to IT18 and sizes up to 500 mm:<div dir="ltr" style="text-align:center;margin:6px 0;line-height:1.7"><span style="white-space:nowrap">i = 0.45·∛D + 0.001·D [µm]</span> &nbsp; <span style="white-space:nowrap">D = √(D1·D2)</span></div>D is the geometric mean of the size range in mm. The tolerance is a multiple of i:<div dir="ltr" style="text-align:center;margin:6px 0;line-height:1.7;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px"><span style="white-space:nowrap">IT5 = 7i</span><span style="white-space:nowrap">IT6 = 10i</span><span style="white-space:nowrap">IT7 = 16i</span><span style="white-space:nowrap">IT8 = 25i</span><span style="white-space:nowrap">IT9 = 40i</span><span style="white-space:nowrap">IT10 = 64i</span><span style="white-space:nowrap">IT11 = 100i</span><span style="white-space:nowrap">IT12 = 160i</span><span style="white-space:nowrap">IT13 = 250i</span><span style="white-space:nowrap">IT14 = 400i</span><span style="white-space:nowrap">IT15 = 640i</span><span style="white-space:nowrap">IT16 = 1000i</span><span style="white-space:nowrap">IT17 = 1600i</span><span style="white-space:nowrap">IT18 = 2500i</span></div>Per <a href="https://engineersedge.com/mechanical,045tolerances/formulas_international_tolerance_it_grades__15523.htm" target="_blank" rel="noopener">Engineers Edge</a>. Example for the 18–30 mm range:<div dir="ltr" style="text-align:center;margin:6px 0;line-height:1.7"><span style="white-space:nowrap">D = √(18·30) ≈ 23.2</span> → <span style="white-space:nowrap">i ≈ 1.31 µm</span> → <span style="white-space:nowrap">IT7 = 16i ≈ 20.9 µm</span></div>The standard's table rounds it to 21. Grades IT01 to IT4 use other formulas, so the table is used for them.</div>
 </div>
 
 <div class="card">
 <div class="ctitle">📐 IT Grades — Actual Tolerance Values (μm)</div>
-<table><tr><th>IT</th><th>Usage</th><th>3–6mm</th><th>6–10mm</th><th>18–30mm</th><th>50–80mm</th><th>80–120mm</th></tr>
-<tr><td>IT01–IT1</td><td>Gauge blocks, lab instruments</td><td>0.4–1</td><td>0.4–1</td><td>0.6–1.5</td><td>0.8–2</td><td>1–2.5</td></tr>
-<tr><td>IT2–IT3</td><td>Gauge Blocks, calibration</td><td>1.5–2.5</td><td>1.5–2.5</td><td>2.5–4</td><td>3–5</td><td>4–6</td></tr>
-<tr><td>IT4</td><td>High-precision bearings, spindles</td><td>4</td><td>4</td><td>6</td><td>8</td><td>10</td></tr>
-<tr><td>IT5</td><td>Precision gears, lapping</td><td>5</td><td>6</td><td>9</td><td>13</td><td>15</td></tr>
-<tr><td>IT6</td><td>Engine shaft, H7/f6 fit, grinding</td><td>8</td><td>9</td><td>13</td><td>19</td><td>22</td></tr>
-<tr><td><b style="color:var(--orange)">IT7 ★</b></td><td>Representative fits — the most common</td><td>12</td><td>15</td><td>21</td><td>30</td><td>35</td></tr>
-<tr><td>IT8</td><td>General fits, finish milling</td><td>18</td><td>22</td><td>33</td><td>46</td><td>54</td></tr>
-<tr><td>IT9</td><td>Valves, general equipment</td><td>30</td><td>36</td><td>52</td><td>74</td><td>87</td></tr>
-<tr><td>IT10</td><td>Rough production, ordinary turning</td><td>48</td><td>58</td><td>84</td><td>120</td><td>140</td></tr>
-<tr><td>IT11</td><td>Precision castings, rough cutting</td><td>75</td><td>90</td><td>130</td><td>190</td><td>220</td></tr>
-<tr><td>IT12–IT13</td><td>Sand casting, forging</td><td>120–180</td><td>150–220</td><td>210–330</td><td>300–460</td><td>350–540</td></tr>
-<tr><td>IT14</td><td>Sheet cutting, plate</td><td>300</td><td>360</td><td>520</td><td>740</td><td>870</td></tr>
-<tr><td>IT15–IT18</td><td>Rough sand casting, commercial tolerance</td><td>480–1800</td><td>580–2200</td><td>840–3300</td><td>1200–4600</td><td>1400–5400</td></tr>
-</table><div class="note">Values per ISO 286-1, Table 1 (<a href="https://en.wikipedia.org/wiki/IT_Grade" target="_blank" rel="noopener">Wikipedia, IT Grade</a>). IT01 and IT0 are in Annex A of the standard.</div>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table><tr><th>IT</th><th>Usage</th><th>≤3</th><th>3–6</th><th>6–10</th><th>10–18</th><th>18–30</th><th>30–50</th><th>50–80</th><th>80–120</th></tr>
+<tr><td>IT01–IT1</td><td>Gauge blocks, lab instruments</td><td>0.3–0.8</td><td>0.4–1</td><td>0.4–1</td><td>0.5–1.2</td><td>0.6–1.5</td><td>0.6–1.5</td><td>0.8–2</td><td>1–2.5</td></tr>
+<tr><td>IT2–IT3</td><td>Gauge Blocks, calibration</td><td>1.2–2</td><td>1.5–2.5</td><td>1.5–2.5</td><td>2–3</td><td>2.5–4</td><td>2.5–4</td><td>3–5</td><td>4–6</td></tr>
+<tr><td>IT4</td><td>High-precision bearings, spindles</td><td>3</td><td>4</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>10</td></tr>
+<tr><td>IT5</td><td>Precision gears, lapping</td><td>4</td><td>5</td><td>6</td><td>8</td><td>9</td><td>11</td><td>13</td><td>15</td></tr>
+<tr><td>IT6</td><td>Engine shaft, H7/f6 fit, grinding</td><td>6</td><td>8</td><td>9</td><td>11</td><td>13</td><td>16</td><td>19</td><td>22</td></tr>
+<tr><td><b style="color:var(--orange)">IT7 ★</b></td><td>Representative fits — the most common</td><td>10</td><td>12</td><td>15</td><td>18</td><td>21</td><td>25</td><td>30</td><td>35</td></tr>
+<tr><td>IT8</td><td>General fits, finish milling</td><td>14</td><td>18</td><td>22</td><td>27</td><td>33</td><td>39</td><td>46</td><td>54</td></tr>
+<tr><td>IT9</td><td>Valves, general equipment</td><td>25</td><td>30</td><td>36</td><td>43</td><td>52</td><td>62</td><td>74</td><td>87</td></tr>
+<tr><td>IT10</td><td>Rough production, ordinary turning</td><td>40</td><td>48</td><td>58</td><td>70</td><td>84</td><td>100</td><td>120</td><td>140</td></tr>
+<tr><td>IT11</td><td>Precision castings, rough cutting</td><td>60</td><td>75</td><td>90</td><td>110</td><td>130</td><td>160</td><td>190</td><td>220</td></tr>
+<tr><td>IT12–IT13</td><td>Sand casting, forging</td><td>100–140</td><td>120–180</td><td>150–220</td><td>180–270</td><td>210–330</td><td>250–390</td><td>300–460</td><td>350–540</td></tr>
+<tr><td>IT14</td><td>Sheet cutting, plate</td><td>250</td><td>300</td><td>360</td><td>430</td><td>520</td><td>620</td><td>740</td><td>870</td></tr>
+<tr><td>IT15–IT18</td><td>Rough sand casting, commercial tolerance</td><td>400–1400</td><td>480–1800</td><td>580–2200</td><td>700–2700</td><td>840–3300</td><td>1000–3900</td><td>1200–4600</td><td>1400–5400</td></tr>
+</table></div><div class="note">The ranges are nominal size ranges in mm, as in the standard's table: above the smaller value up to and including the larger one. Every range up to 120 mm is shown, none skipped. On a phone, scroll the table sideways.</div><div class="note">Values per ISO 286-1, Table 1 (<a href="https://en.wikipedia.org/wiki/IT_Grade" target="_blank" rel="noopener">Wikipedia, IT Grade</a>). IT01 and IT0 are in Annex A of the standard.</div>
 <div class="note">Rule of thumb for cost: each step down in grade (e.g. IT8→IT7) ≈ 1.5-2× more expensive to machine. Don't choose a tighter grade than functionally required!</div>
 </div>
 

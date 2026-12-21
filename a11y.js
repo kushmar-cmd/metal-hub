@@ -266,6 +266,9 @@
     /* ---------- statement link in the page footer ---------- */
     (function addStatementLink() {
       if (doc.querySelector('a[data-mh-statement]')) { return; }
+      /* the page already links to the statement (for example in its own footer): no second link */
+      var own = doc.querySelectorAll('a[href$="accessibility.html"]'), k;
+      for (k = 0; k < own.length; k++) { if (!own[k].closest || !own[k].closest('#mh-a11y-panel')) { return; } }
       var f = doc.querySelector('footer');
       var a = el('a', { href: STATEMENT_URL, 'data-mh-statement': '1' }, T.statement);
       if (f) {

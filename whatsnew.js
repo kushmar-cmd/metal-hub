@@ -1262,7 +1262,7 @@
 ];
   var en = /^\/en(\/|$)/.test(location.pathname) || document.documentElement.lang === "en";
   var base = en ? "/en/" : "/";
-  var T = en ? { btn: "What's new?", title: "What's new on METAL HUB", close: "Close", all: "Open" } : { btn: "מה חדש?", title: "מה חדש ב-METAL HUB", close: "סגירה", all: "פתיחה" };
+  var T = en ? { btn: "What's new?", title: "What's new on METAL HUB", close: "Close", all: "Open", openAll: "Open all", closeAll: "Close all", count: function (n) { return n === 1 ? "1 update" : n + " updates"; } } : { btn: "מה חדש?", title: "מה חדש ב-METAL HUB", close: "סגירה", all: "פתיחה", openAll: "לפתוח הכל", closeAll: "לסגור הכל", count: function (n) { return n === 1 ? "עדכון אחד" : n + " עדכונים"; } };
   var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   function fmt(d) { var p = d.split("-"); return en ? Number(p[2]) + " " + MON[Number(p[1]) - 1] + " " + p[0] : Number(p[2]) + "." + Number(p[1]) + "." + p[0]; }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
@@ -1274,9 +1274,9 @@
     "#wn-box header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border)}#wn-box header h2{margin:0;font-size:17px}" +
     "#wn-x{background:none;border:1px solid var(--border);color:var(--text);border-radius:8px;width:32px;height:32px;font-size:16px;cursor:pointer;flex:none}" +
     "#wn-body{overflow:auto;padding:6px 16px 16px;-webkit-overflow-scrolling:touch}" +
-    ".wn-day{margin-top:14px}.wn-date{display:inline-block;font:700 12px var(--font,inherit);letter-spacing:.04em;color:var(--orange,#f08c00);border:1px solid var(--orange,#f08c00);border-radius:999px;padding:2px 10px}" +
+    ".wn-day{margin-top:10px;border:1px solid var(--border);border-radius:10px;padding:0 12px}.wn-day[open]{padding-bottom:10px}.wn-day summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:10px 0}.wn-day summary::-webkit-details-marker{display:none}.wn-day summary::after{content:\"\u25BE\";margin-inline-start:auto;color:var(--muted);transition:transform .15s;order:2}.wn-day[open] summary::after{transform:rotate(180deg)}.wn-n{font-size:12px;font-weight:700;color:var(--text)}.wn-sub{order:3;flex-basis:100%;font-size:12px;color:var(--muted);line-height:1.4;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#wn-all{background:none;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:0 10px;height:32px;font:600 12px var(--font,inherit);cursor:pointer;margin-inline-start:auto;flex:none}.wn-date{display:inline-block;font:700 12px var(--font,inherit);letter-spacing:.04em;color:var(--orange,#f08c00);border:1px solid var(--orange,#f08c00);border-radius:999px;padding:2px 10px}" +
     ".wn-g{margin:10px 0 0}.wn-g h3{margin:0 0 4px;font-size:14px}.wn-g h3 a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)}" +
-    ".wn-g ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.wn-g li{padding:4px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.35}" +
+    ".wn-g ul{margin:0;padding:0;list-style:none;display:block}.wn-g li{padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.5}" +
     ".wn-g li a{color:var(--text);text-decoration:none;display:block}.wn-g li a:hover{color:var(--orange,#f08c00)}@media(max-width:520px){.wn-g ul{grid-template-columns:1fr}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var bar = document.getElementById("topbar");
@@ -1291,8 +1291,11 @@
   try { seen = localStorage.getItem("wn-seen") || ""; } catch (e) {}
   if (latest && seen < latest) btn.classList.add("wn-new");
   var html = "";
-  WN.forEach(function (day) {
-    html += '<section class="wn-day"><span class="wn-date">' + fmt(day.d) + "</span>";
+  /* each date is a section that opens and closes; only the newest date starts open, so the list stays short */
+  WN.forEach(function (day, di) {
+    var n = 0, heads = [];
+    day.g.forEach(function (g) { n += (g.items || []).length; heads.push(en ? g.en : g.he); });
+    html += '<details class="wn-day"' + (di === 0 ? " open" : "") + '><summary><span class="wn-date">' + fmt(day.d) + '</span><span class="wn-n">' + esc(T.count(n)) + '</span><span class="wn-sub">' + esc(heads.join(" · ")) + "</span></summary>";
     day.g.forEach(function (g) {
       var t = esc(en ? g.en : g.he);
       var gu = g.u || (en ? "" : g.uhe);
@@ -1300,11 +1303,11 @@
       (g.items || []).forEach(function (it) { var x = esc(en ? it.en : it.he), iu = it.u || (en ? "" : it.uhe); html += "<li>" + (iu ? '<a href="' + base + iu + '">' + x + "</a>" : x) + "</li>"; });
       html += "</ul></div>";
     });
-    html += "</section>";
+    html += "</details>";
   });
   var ov = document.createElement("div");
   ov.id = "wn-ov";
-  ov.innerHTML = '<div id="wn-box" role="dialog" aria-modal="true" aria-labelledby="wn-title" dir="' + (en ? "ltr" : "rtl") + '"><header><h2 id="wn-title">' + esc(T.title) + '</h2><button id="wn-x" type="button" aria-label="' + esc(T.close) + '">✕</button></header><div id="wn-body">' + html + "</div></div>";
+  ov.innerHTML = '<div id="wn-box" role="dialog" aria-modal="true" aria-labelledby="wn-title" dir="' + (en ? "ltr" : "rtl") + '"><header><h2 id="wn-title">' + esc(T.title) + '</h2><button id="wn-all" type="button">' + esc(T.openAll) + '</button><button id="wn-x" type="button" aria-label="' + esc(T.close) + '">✕</button></header><div id="wn-body">' + html + "</div></div>";
   document.body.appendChild(ov);
   function open() { ov.classList.add("wn-open"); btn.classList.remove("wn-new"); try { localStorage.setItem("wn-seen", latest); } catch (e) {} document.getElementById("wn-x").focus(); }
   function close() { ov.classList.remove("wn-open"); btn.focus(); }
@@ -1313,6 +1316,13 @@
   if (gs) { gs.addEventListener("focus", function () { btn.classList.add("wn-hide"); }); gs.addEventListener("blur", function () { setTimeout(function () { btn.classList.remove("wn-hide"); }, 150); }); }
   btn.addEventListener("click", open);
   document.getElementById("wn-x").addEventListener("click", close);
+  var allBtn = document.getElementById("wn-all");
+  allBtn.addEventListener("click", function () {
+    var ds = ov.querySelectorAll("details.wn-day"), k, any = false;
+    for (k = 0; k < ds.length; k++) { if (!ds[k].open) { any = true; } }
+    for (k = 0; k < ds.length; k++) { ds[k].open = any; }
+    allBtn.textContent = any ? T.closeAll : T.openAll;
+  });
   ov.addEventListener("click", function (e) { if (e.target === ov) close(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("wn-open")) close(); });
 })();

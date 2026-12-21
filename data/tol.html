@@ -85,30 +85,28 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="card">
 <div class="ctitle">📏 IT Grade — מהי דרגת דיוק?</div>
 <div style="font-size:13px;line-height:1.9">
-ISO 286 מגדיר <b>20 דרגות דיוק</b> (IT01, IT0, IT1...IT18) — מ-IT5 ומעלה כל דרגה רחבה בערך פי ⁦1.6⁩ מקודמתה (פי ⁦10⁩ כל חמש דרגות). הדרגה <b>לא</b> תלויה בכיוון החריגה (+/-), רק ברוחב הכולל של הטווח המותר.
+ISO 286 מגדיר <b>20 דרגות דיוק</b> (IT01, IT0, IT1...IT18) — מ-IT5 ומעלה כל דרגה רחבה בערך פי ⁦1.6⁩ מקודמתה (פי ⁦10⁩ כל חמש דרגות). הדרגה <b>לא</b> תלויה בכיוון החריגה (⁦+/-⁩), רק ברוחב הכולל של הטווח המותר.
 </div>
-<div class="note" style="margin-top:10px">
-נוסחה מקורבת (ISO 286): i = 0.45×∛D + 0.001×D [μm], כאשר D = ⌀ ממוצע גיאומטרי של טווח המידה (mm). IT_n = i × מקדם טבלה לפי n.
-</div>
+<div class="note" style="margin-top:10px">הנוסחה של התקן, לדרגות ⁦IT5⁩ עד ⁦IT18⁩ ולמידות עד ⁦500⁩ מ"מ:<div dir="ltr" style="text-align:center;margin:6px 0;line-height:1.7"><span style="white-space:nowrap">i = 0.45·∛D + 0.001·D [µm]</span> &nbsp; <span style="white-space:nowrap">D = √(D1·D2)</span></div>D הוא הממוצע הגיאומטרי של טווח המידה במ"מ. הסובלנות היא כפולה של i:<div dir="ltr" style="text-align:center;margin:6px 0;line-height:1.7;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px"><span style="white-space:nowrap">IT5 = 7i</span><span style="white-space:nowrap">IT6 = 10i</span><span style="white-space:nowrap">IT7 = 16i</span><span style="white-space:nowrap">IT8 = 25i</span><span style="white-space:nowrap">IT9 = 40i</span><span style="white-space:nowrap">IT10 = 64i</span><span style="white-space:nowrap">IT11 = 100i</span><span style="white-space:nowrap">IT12 = 160i</span><span style="white-space:nowrap">IT13 = 250i</span><span style="white-space:nowrap">IT14 = 400i</span><span style="white-space:nowrap">IT15 = 640i</span><span style="white-space:nowrap">IT16 = 1000i</span><span style="white-space:nowrap">IT17 = 1600i</span><span style="white-space:nowrap">IT18 = 2500i</span></div>לפי <a href="https://engineersedge.com/mechanical,045tolerances/formulas_international_tolerance_it_grades__15523.htm" target="_blank" rel="noopener">⁦Engineers Edge⁩</a>. דוגמה לטווח ⁦18–30⁩ מ"מ:<div dir="ltr" style="text-align:center;margin:6px 0;line-height:1.7"><span style="white-space:nowrap">D = √(18·30) ≈ 23.2</span> → <span style="white-space:nowrap">i ≈ 1.31 µm</span> → <span style="white-space:nowrap">IT7 = 16i ≈ 20.9 µm</span></div>בטבלה של התקן הערך מעוגל ל-⁦21⁩. לדרגות ⁦IT01⁩ עד ⁦IT4⁩ יש נוסחאות אחרות, ולכן משתמשים בטבלה.</div>
 </div>
 
 <div class="card">
 <div class="ctitle">📐 IT Grades — ערכי סובלנות בפועל (μm)</div>
-<table><tr><th>IT</th><th>שימוש</th><th>3–6mm</th><th>6–10mm</th><th>18–30mm</th><th>50–80mm</th><th>80–120mm</th></tr>
-<tr><td>IT01–IT1</td><td>בלוקי מדידה, מכשור מעבדה</td><td>0.4–1</td><td>0.4–1</td><td>0.6–1.5</td><td>0.8–2</td><td>1–2.5</td></tr>
-<tr><td>IT2–IT3</td><td>Gauge Blocks, כיול</td><td>1.5–2.5</td><td>1.5–2.5</td><td>2.5–4</td><td>3–5</td><td>4–6</td></tr>
-<tr><td>IT4</td><td>מסבים דיוק גבוה, ספינדלים</td><td>4</td><td>4</td><td>6</td><td>8</td><td>10</td></tr>
-<tr><td>IT5</td><td>גלגלי שיניים דיוק, לאפינג</td><td>5</td><td>6</td><td>9</td><td>13</td><td>15</td></tr>
-<tr><td>IT6</td><td>ציר מנוע, התאמה H7/f6, שחיקה</td><td>8</td><td>9</td><td>13</td><td>19</td><td>22</td></tr>
-<tr><td><b style="color:var(--orange)">IT7 ★</b></td><td>התאמות מועדפות — הנפוץ ביותר</td><td>12</td><td>15</td><td>21</td><td>30</td><td>35</td></tr>
-<tr><td>IT8</td><td>התאמה כלליות, כרסום גמר</td><td>18</td><td>22</td><td>33</td><td>46</td><td>54</td></tr>
-<tr><td>IT9</td><td>שסתומים, ציוד כללי</td><td>30</td><td>36</td><td>52</td><td>74</td><td>87</td></tr>
-<tr><td>IT10</td><td>ייצור גס, חריטה רגילה</td><td>48</td><td>58</td><td>84</td><td>120</td><td>140</td></tr>
-<tr><td>IT11</td><td>יציקות מדויקות, חיתוך גס</td><td>75</td><td>90</td><td>130</td><td>190</td><td>220</td></tr>
-<tr><td>IT12–IT13</td><td>יציקות חול, חישול</td><td>120–180</td><td>150–220</td><td>210–330</td><td>300–460</td><td>350–540</td></tr>
-<tr><td>IT14</td><td>חיתוך גיליון, פח</td><td>300</td><td>360</td><td>520</td><td>740</td><td>870</td></tr>
-<tr><td>IT15–IT18</td><td>יציקת חול גסה, סובלנות מסחרית</td><td>480–1800</td><td>580–2200</td><td>840–3300</td><td>1200–4600</td><td>1400–5400</td></tr>
-</table><div class="note">מקור הערכים: ⁦ISO 286-1⁩, טבלה ⁦1⁩ (<a href="https://en.wikipedia.org/wiki/IT_Grade" target="_blank" rel="noopener">ויקיפדיה, ⁦IT Grade⁩</a>). ⁦IT01⁩ ו-⁦IT0⁩ מופיעים בנספח ⁦A⁩ של התקן.</div>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table><tr><th>IT</th><th>שימוש</th><th>≤3</th><th>3–6</th><th>6–10</th><th>10–18</th><th>18–30</th><th>30–50</th><th>50–80</th><th>80–120</th></tr>
+<tr><td>IT01–IT1</td><td>בלוקי מדידה, מכשור מעבדה</td><td>0.3–0.8</td><td>0.4–1</td><td>0.4–1</td><td>0.5–1.2</td><td>0.6–1.5</td><td>0.6–1.5</td><td>0.8–2</td><td>1–2.5</td></tr>
+<tr><td>IT2–IT3</td><td>Gauge Blocks, כיול</td><td>1.2–2</td><td>1.5–2.5</td><td>1.5–2.5</td><td>2–3</td><td>2.5–4</td><td>2.5–4</td><td>3–5</td><td>4–6</td></tr>
+<tr><td>IT4</td><td>מסבים דיוק גבוה, ספינדלים</td><td>3</td><td>4</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>10</td></tr>
+<tr><td>IT5</td><td>גלגלי שיניים דיוק, לאפינג</td><td>4</td><td>5</td><td>6</td><td>8</td><td>9</td><td>11</td><td>13</td><td>15</td></tr>
+<tr><td>IT6</td><td>ציר מנוע, התאמה H7/f6, שחיקה</td><td>6</td><td>8</td><td>9</td><td>11</td><td>13</td><td>16</td><td>19</td><td>22</td></tr>
+<tr><td><b style="color:var(--orange)">IT7 ★</b></td><td>התאמות מועדפות — הנפוץ ביותר</td><td>10</td><td>12</td><td>15</td><td>18</td><td>21</td><td>25</td><td>30</td><td>35</td></tr>
+<tr><td>IT8</td><td>התאמה כלליות, כרסום גמר</td><td>14</td><td>18</td><td>22</td><td>27</td><td>33</td><td>39</td><td>46</td><td>54</td></tr>
+<tr><td>IT9</td><td>שסתומים, ציוד כללי</td><td>25</td><td>30</td><td>36</td><td>43</td><td>52</td><td>62</td><td>74</td><td>87</td></tr>
+<tr><td>IT10</td><td>ייצור גס, חריטה רגילה</td><td>40</td><td>48</td><td>58</td><td>70</td><td>84</td><td>100</td><td>120</td><td>140</td></tr>
+<tr><td>IT11</td><td>יציקות מדויקות, חיתוך גס</td><td>60</td><td>75</td><td>90</td><td>110</td><td>130</td><td>160</td><td>190</td><td>220</td></tr>
+<tr><td>IT12–IT13</td><td>יציקות חול, חישול</td><td>100–140</td><td>120–180</td><td>150–220</td><td>180–270</td><td>210–330</td><td>250–390</td><td>300–460</td><td>350–540</td></tr>
+<tr><td>IT14</td><td>חיתוך גיליון, פח</td><td>250</td><td>300</td><td>360</td><td>430</td><td>520</td><td>620</td><td>740</td><td>870</td></tr>
+<tr><td>IT15–IT18</td><td>יציקת חול גסה, סובלנות מסחרית</td><td>400–1400</td><td>480–1800</td><td>580–2200</td><td>700–2700</td><td>840–3300</td><td>1000–3900</td><td>1200–4600</td><td>1400–5400</td></tr>
+</table></div><div class="note">הטווחים הם טווחי המידה הנומינלית במ"מ, כמו בטבלת התקן: מעל הערך הקטן ועד הערך הגדול, כולל. כל הטווחים עד ⁦120⁩ מ"מ מופיעים, בלי דילוג. בטלפון גוללים את הטבלה הצידה.</div><div class="note">מקור הערכים: ⁦ISO 286-1⁩, טבלה ⁦1⁩ (<a href="https://en.wikipedia.org/wiki/IT_Grade" target="_blank" rel="noopener">ויקיפדיה, ⁦IT Grade⁩</a>). ⁦IT01⁩ ו-⁦IT0⁩ מופיעים בנספח ⁦A⁩ של התקן.</div>
 <div class="note">כלל אצבע לעלות: כל קפיצת דרגה כלפי מטה (למשל IT8→IT7) ≈ ייקור עיבוד פי 1.5-2. אל תבחר דרגה הדוקה יותר משנדרש פונקציונלית!</div>
 </div>
 
