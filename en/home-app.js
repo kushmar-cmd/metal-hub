@@ -3656,11 +3656,11 @@ const STATIC_INDEX = [
 {t:"Shot Peening — Fatigue Resistance",icon:'🌀',cat:'Springs',he:'Shot Peening — עמידות עייפות',en:'Shot Peening Springs',tab:'springs',def:'Fatigue resistance ↑20-40%. Residual compressive stress in the surface layer. Mandatory for performance springs.'},
 {t:"Spring Buckling — L/D > 4",icon:'🌀',cat:'Springs',he:'Buckling קפיץ — L/D>4',en:'Spring Buckling',tab:'springs',def:'L/D > 4 → risk of buckling. Solution: an internal/external guide.'},
 // ── קורוזיה ──
-{t:"CFRP + Al — Galvanic Corrosion",icon:'⚡',cat:'Corrosion',he:'CFRP + Al — קורוזיה גלוונית',en:'CFRP Aluminum Galvanic Corrosion',tab:'corrosion',def:'A difference of ~950mV! Critical. A glass ply barrier and faying surface sealant mandatory.'},
-{t:"SS + Al — Galvanic Corrosion",icon:'⚡',cat:'Corrosion',he:'SS + Al — קורוזיה גלוונית',en:'Stainless Steel Aluminum Galvanic',tab:'corrosion',def:'A difference of ~670mV. High. Alodine + primer, a nylon washer isolator.'},
+{t:"CFRP + Al — Galvanic Corrosion",icon:'⚡',cat:'Corrosion',he:'CFRP + Al — קורוזיה גלוונית',en:'CFRP Aluminum Galvanic Corrosion',tab:'corrosion',def:'Critical: the graphite in CFRP sits at the cathodic end of the seawater galvanic series. A glass ply barrier and faying surface sealant mandatory.'},
+{t:"SS + Al — Galvanic Corrosion",icon:'⚡',cat:'Corrosion',he:'SS + Al — קורוזיה גלוונית',en:'Stainless Steel Aluminum Galvanic',tab:'corrosion',def:'A difference of 0.40 V in the anodic index. High. Alodine + primer, a nylon washer isolator.'},
 {t:"PREN — Pitting Resistance",icon:'⚡',cat:'Corrosion',he:'PREN — עמידות נקוביות',en:'PREN Pitting Resistance Equivalent',tab:'corrosion',def:'PREN = %Cr + 3.3×%Mo + 16×%N. >35 = marine resistant. >40 = super duplex.'},
-{t:"Galvanic Series",icon:'⚡',cat:'Corrosion',he:'סדרת גלוון — Galvanic Series',en:'Galvanic Series Seawater',tab:'corrosion',def:'Noble: Au, Pt, CFRP, Inconel, SS, Cu. Active: Al, Zn, Mg. A difference >250mV = danger!'},
-{t:"Mg + SS — Critical",icon:'⚡',cat:'Corrosion',he:'Mg + SS — קריטי',en:'Magnesium Stainless Steel Galvanic',tab:'corrosion',def:'A difference of ~1500mV! Never combine! Mg is completely destroyed in a humid environment.'},
+{t:"Galvanic Series",icon:'⚡',cat:'Corrosion',he:'סדרת גלוון — Galvanic Series',en:'Galvanic Series Seawater',tab:'corrosion',def:'Noble: Au, Pt, CFRP, Inconel, SS, Cu. Active: Al, Zn, Mg. Allowed difference in the anodic index: up to 0.15 V in harsh environments, up to 0.25 V in normal ones.'},
+{t:"Mg + SS — Critical",icon:'⚡',cat:'Corrosion',he:'Mg + SS — קריטי',en:'Magnesium Stainless Steel Galvanic',tab:'corrosion',def:'A difference of 1.25 V in the anodic index. Never combine! Mg is completely destroyed in a humid environment.'},
 {t:"Faying Surface Sealant PR-1422",icon:'⚡',cat:'Corrosion',he:'Faying Surface Sealant PR-1422',en:'Faying Sealant Galvanic Isolation',tab:'corrosion',def:'Sealing between dissimilar materials. Prevents galvanic corrosion. Mandatory in aerospace.'},
 // ── הידראוליקה ──
 {t:"Piston Force F = P × A",icon:'💧',cat:'Hydraulics',he:'כוח בוכנה F = P × A',en:'Hydraulic Cylinder Force',tab:'hydraulics',def:'F[N] = P[Pa] × A[m²]. 1 bar = 100,000 Pa. A ⌀63mm piston @200bar = about 62 kN.'},
@@ -3678,7 +3678,7 @@ const STATIC_INDEX = [
 {t:"δ_max Simply Supported Beam — Deflection",icon:'📊',cat:'Stress Analysis',he:'δ_max קורה פשוטה — שקיעה',en:'Beam Deflection Simply Supported',tab:'stress',def:'δ = PL³/(48EI). A cantilever beam: δ=PL³/(3EI). E_steel=200GPa, E_Al=70GPa.'},
 // ── FMEA ──
 {t:"RPN = S × O × D",icon:'⚠️',cat:'FMEA',he:'RPN = S × O × D',en:'Risk Priority Number RPN FMEA',tab:'fmea',def:'RPN maximum=1000. Action threshold: >100 (general) / >50 (defense). S=severity, O=occurrence, D=detection.'},
-{t:"Severity S = 9-10 — Safety",icon:'⚠️',cat:'FMEA',he:'Severity S=9-10 — בטיחות',en:'FMEA Severity Critical',tab:'fmea',def:'S=9: a failure endangering life with no warning. S=10: catastrophic, no warning. Minimum SF 4-10.'},
+{t:"Severity S = 9-10 — Safety",icon:'⚠️',cat:'FMEA',he:'Severity S=9-10 — בטיחות',en:'FMEA Severity Critical',tab:'fmea',def:'S=9: critical, safety without warning (possible hazardous failure). S=10: catastrophic (certain hazardous failure). Only a design change lowers S.'},
 {t:"MIL-STD-1629A — Defense FMEA",icon:'⚠️',cat:'FMEA',he:'MIL-STD-1629A — FMEA ביטחוני',en:'MIL-STD-1629A FMEA Military',tab:'fmea',def:'The defense FMEA standard. Categories I-IV. Criticality analysis. FMECA.'},
 {t:"FTA — Fault Tree Analysis",icon:'⚠️',cat:'FMEA',he:'FTA — ניתוח עץ כשל',en:'Fault Tree Analysis FTA',tab:'fmea',def:'Top-down. AND/OR gates. P(AND)=P₁×P₂. P(OR)=1-(1-P₁)(1-P₂). IEC 61025.'},
 {t:"AIAG VDA 2019 — Automotive FMEA",icon:'⚠️',cat:'FMEA',he:'AIAG VDA 2019 — FMEA אוטומוטיב',en:'AIAG VDA FMEA 2019',tab:'fmea',def:'The new 2019 edition. AP instead of RPN. 7 FMEA steps. Replaces FMEA-4.'},
@@ -4975,7 +4975,7 @@ const STATIC_INDEX = [
   {icon:'🌀',cat:'Springs',he:'Free Length',en:'Free Length',abbr:'Lf',tab:'glossary',def:'Spring length under no load. Ls=Solid Length (fully compressed) = n×d+d (closed ends).'},
   {icon:'🌀',cat:'Springs',he:'Solid Length',en:'Solid Height Length',abbr:'Ls',tab:'glossary',def:'Ls = (n+2)×d (closed ends). The spring can\'t be shorter than this.'},
   {icon:'🌀',cat:'Springs',he:'Buckling קפיץ',en:'Spring Buckling',abbr:'—',tab:'glossary',def:'Sideways buckling when L/D>4. Solution: an internal/external guide. Also splitting into two support columns.'},
-  {icon:'🧪',cat:'Corrosion',he:'קורוזיה גלוונית',en:'Galvanic Corrosion',abbr:'—',tab:'glossary',def:'Rapid corrosion when dissimilar materials touch + an electrolyte. Difference>250mV = danger.'},
+  {icon:'🧪',cat:'Corrosion',he:'קורוזיה גלוונית',en:'Galvanic Corrosion',abbr:'—',tab:'glossary',def:'Rapid corrosion when dissimilar materials touch + an electrolyte. In normal environments, a difference of more than 0.25 V in the anodic index = danger.'},
   {icon:'🧪',cat:'Corrosion',he:'Pitting Corrosion',en:'Pitting Corrosion',abbr:'—',tab:'glossary',def:'Deep localized holes. Stainless in a chloride environment. PREN predicts resistance. Dangerous!'},
   {icon:'🧪',cat:'Corrosion',he:'SCC — שבר קורוזיה-מתח',en:'Stress Corrosion Cracking',abbr:'SCC',tab:'glossary',def:'Fracture under stress+corrosion. Al 7075 = sensitive. SS in KOH. Ti = very resistant.'},
   {icon:'🧪',cat:'Corrosion',he:'Crevice Corrosion',en:'Crevice Corrosion',abbr:'—',tab:'glossary',def:'Corrosion in closed crevices (bolts, contact). Stainless is sensitive. Prevention: sealant.'},

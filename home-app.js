@@ -3658,11 +3658,11 @@ const STATIC_INDEX = [
 {icon:'🌀',cat:'קפיצים',he:'Shot Peening — עמידות עייפות',en:'Shot Peening Springs',tab:'springs',def:'↑עמידות עייפות 20-40%. מאמצי לחיצה שיוריים בשכבת משטח. חובה בקפיצי ביצועים.'},
 {icon:'🌀',cat:'קפיצים',he:'Buckling קפיץ — L/D>4',en:'Spring Buckling',tab:'springs',def:'L/D > 4 → סכנת Buckling (כפיפה). פתרון: מנחה פנימי/חיצוני.'},
 // ── קורוזיה ──
-{icon:'⚡',cat:'קורוזיה',he:'CFRP + Al — קורוזיה גלוונית',en:'CFRP Aluminum Galvanic Corrosion',tab:'corrosion',def:'הפרש ~950mV! קריטי. חובה Glass ply barrier ו-Faying Surface Sealant.'},
-{icon:'⚡',cat:'קורוזיה',he:'SS + Al — קורוזיה גלוונית',en:'Stainless Steel Aluminum Galvanic',tab:'corrosion',def:'הפרש ~670mV. גבוה. Alodine + Primer, בידוד Nylon washer.'},
+{icon:'⚡',cat:'קורוזיה',he:'CFRP + Al — קורוזיה גלוונית',en:'CFRP Aluminum Galvanic Corrosion',tab:'corrosion',def:'קריטי: הגרפיט שב-CFRP נמצא בקצה הקתודי של הסדרה הגלוונית במי ים. חובה Glass ply barrier ו-Faying Surface Sealant.'},
+{icon:'⚡',cat:'קורוזיה',he:'SS + Al — קורוזיה גלוונית',en:'Stainless Steel Aluminum Galvanic',tab:'corrosion',def:'הפרש במדד האנודי 0.40 V. גבוה. Alodine + Primer, בידוד Nylon washer.'},
 {icon:'⚡',cat:'קורוזיה',he:'PREN — עמידות נקוביות',en:'PREN Pitting Resistance Equivalent',tab:'corrosion',def:'PREN = %Cr + 3.3×%Mo + 16×%N. >35 = עמיד ים. >40 = Super Duplex.'},
-{icon:'⚡',cat:'קורוזיה',he:'סדרת גלוון — Galvanic Series',en:'Galvanic Series Seawater',tab:'corrosion',def:'אציל: Au, Pt, CFRP, Inconel, SS, Cu. פעיל: Al, Zn, Mg. הפרש>250mV = סכנה!'},
-{icon:'⚡',cat:'קורוזיה',he:'Mg + SS — קריטי',en:'Magnesium Stainless Steel Galvanic',tab:'corrosion',def:'הפרש ~1500mV! לא לשלב! Mg מושמד לחלוטין בסביבה לחה.'},
+{icon:'⚡',cat:'קורוזיה',he:'סדרת גלוון — Galvanic Series',en:'Galvanic Series Seawater',tab:'corrosion',def:'אציל: Au, Pt, CFRP, Inconel, SS, Cu. פעיל: Al, Zn, Mg. הפרש מותר במדד האנודי: עד 0.15 V בסביבה קשה, עד 0.25 V בסביבה רגילה.'},
+{icon:'⚡',cat:'קורוזיה',he:'Mg + SS — קריטי',en:'Magnesium Stainless Steel Galvanic',tab:'corrosion',def:'הפרש במדד האנודי 1.25 V. לא לשלב! Mg מושמד לחלוטין בסביבה לחה.'},
 {icon:'⚡',cat:'קורוזיה',he:'Faying Surface Sealant PR-1422',en:'Faying Sealant Galvanic Isolation',tab:'corrosion',def:'אטימה בין חומרים שונים. מניעת קורוזיה גלוונית. תעופה חובה.'},
 // ── הידראוליקה ──
 {icon:'💧',cat:'הידראוליקה',he:'כוח בוכנה F = P × A',en:'Hydraulic Cylinder Force',tab:'hydraulics',def:'F[N] = P[Pa] × A[m²]. 1 bar = 100,000 Pa. בוכנה ⌀63mm @200bar = כ-62 kN.'},
@@ -3680,7 +3680,7 @@ const STATIC_INDEX = [
 {icon:'📊',cat:'ניתוח עומסים',he:'δ_max קורה פשוטה — שקיעה',en:'Beam Deflection Simply Supported',tab:'stress',def:'δ = PL³/(48EI). קורה קנטילבר: δ=PL³/(3EI). E_steel=200GPa, E_Al=70GPa.'},
 // ── FMEA ──
 {icon:'⚠️',cat:'FMEA',he:'RPN = S × O × D',en:'Risk Priority Number RPN FMEA',tab:'fmea',def:'RPN מקסימום=1000. סף פעולה: >100 (כללי) / >50 (ביטחוני). S=חומרה, O=תדירות, D=גילוי.'},
-{icon:'⚠️',cat:'FMEA',he:'Severity S=9-10 — בטיחות',en:'FMEA Severity Critical',tab:'fmea',def:'S=9: כשל מסכן חיים ללא אזהרה. S=10: קטסטרופלי בטוח. SF מינימלי 4-10.'},
+{icon:'⚠️',cat:'FMEA',he:'Severity S=9-10 — בטיחות',en:'FMEA Severity Critical',tab:'fmea',def:'S=9: קריטי, בטיחות ללא אזהרה (כשל מסכן חיים אפשרי). S=10: קטסטרופלי (כשל מסכן חיים בטוח). רק שינוי תכן מוריד את S.'},
 {icon:'⚠️',cat:'FMEA',he:'MIL-STD-1629A — FMEA ביטחוני',en:'MIL-STD-1629A FMEA Military',tab:'fmea',def:'תקן FMEA ביטחוני. קטגוריות I-IV. Criticality Analysis. FMECA.'},
 {icon:'⚠️',cat:'FMEA',he:'FTA — ניתוח עץ כשל',en:'Fault Tree Analysis FTA',tab:'fmea',def:'Top-Down. שערי AND/OR. P(AND)=P₁×P₂. P(OR)=1-(1-P₁)(1-P₂). IEC 61025.'},
 {icon:'⚠️',cat:'FMEA',he:'AIAG VDA 2019 — FMEA אוטומוטיב',en:'AIAG VDA FMEA 2019',tab:'fmea',def:'גרסה חדשה 2019. AP במקום RPN. 7 שלבי FMEA. תחליף FMEA-4.'},
@@ -4968,7 +4968,7 @@ const STATIC_INDEX = [
   {icon:'🌀',cat:'קפיצים',he:'Free Length',en:'Free Length',abbr:'Lf',tab:'glossary',def:'אורך קפיץ ללא עומס. Ls=Solid Length (דחיסה מלאה) = n×d+d (קצוות סגורים).'},
   {icon:'🌀',cat:'קפיצים',he:'Solid Length',en:'Solid Height Length',abbr:'Ls',tab:'glossary',def:'Ls = (n+2)×d (קצוות סגורים). הקפיץ לא יכול להיות קצר יותר.'},
   {icon:'🌀',cat:'קפיצים',he:'Buckling קפיץ',en:'Spring Buckling',abbr:'—',tab:'glossary',def:'קיפוף צידי כשL/D>4. פתרון: מנחה פנימי/חיצוני. גם שני עמודות תמיכה.'},
-  {icon:'🧪',cat:'קורוזיה',he:'קורוזיה גלוונית',en:'Galvanic Corrosion',abbr:'—',tab:'glossary',def:'קורוזיה מהירה כשחומרים שונים במגע + אלקטרוליט. הפרש>250mV = סכנה.'},
+  {icon:'🧪',cat:'קורוזיה',he:'קורוזיה גלוונית',en:'Galvanic Corrosion',abbr:'—',tab:'glossary',def:'קורוזיה מהירה כשחומרים שונים במגע + אלקטרוליט. בסביבה רגילה, הפרש של יותר מ-0.25 V במדד האנודי = סכנה.'},
   {icon:'🧪',cat:'קורוזיה',he:'Pitting Corrosion',en:'Pitting Corrosion',abbr:'—',tab:'glossary',def:'חורים עמוקים מקומיים. SS בסביבת כלוריד. PREN מנבא עמידות. מסוכן!'},
   {icon:'🧪',cat:'קורוזיה',he:'SCC — שבר קורוזיה-מתח',en:'Stress Corrosion Cracking',abbr:'SCC',tab:'glossary',def:'שבר תחת מתח+קורוזיה. Al 7075 = רגיש. SS בKOH. Ti = עמיד מאוד.'},
   {icon:'🧪',cat:'קורוזיה',he:'Crevice Corrosion',en:'Crevice Corrosion',abbr:'—',tab:'glossary',def:'קורוזיה בחריצים סגורים (בורגים, מגע). SS רגיש. מניעה: sealant.'},

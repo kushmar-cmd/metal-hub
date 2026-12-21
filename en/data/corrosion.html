@@ -16,42 +16,37 @@
 <div id="corr-galvanic" class="corr-sec active">
 <div class="card" style="background:linear-gradient(135deg,var(--card),#1a1f2e);border-color:var(--red)">
 <div style="display:flex;align-items:center;gap:12px"><span style="font-size:32px">&#9889;</span><div><div style="font-size:18px;font-weight:800;color:var(--red)">Corrosion &amp; Galvanic Compatibility</div><div style="font-size:12px;color:var(--muted)">Galvanic Series · Dangerous Pairs · PREN · Prevention</div></div></div></div>
-<div class="card"><div class="ctitle">&#9889; Galvanic Series (Seawater)</div>
+<div class="card"><div class="ctitle">&#9889; Galvanic Series — Anodic Index</div>
+<div style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.7">One scale for the whole table: voltage relative to gold. The higher the number, the more anodic the metal, and it corrodes when it touches a metal with a lower number.</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
 <div>
 <div style="font-size:11px;color:var(--muted);margin-bottom:8px">&#8593; Cathodic (noble) — protected</div>
-<table><tr><th>Metal/Alloy</th><th>Potential mV</th></tr>
-<tr><td><b>Gold, Platinum</b></td><td>+1200</td></tr>
-<tr><td><b>Graphite/Carbon</b></td><td>+300</td></tr>
-<tr><td><b>CFRP (Carbon)</b></td><td>+200</td></tr>
-<tr><td><b>Hastelloy C</b></td><td>+100</td></tr>
-<tr><td><b>Inconel 625</b></td><td>+50</td></tr>
-<tr><td><b>Monel 400</b></td><td>+20</td></tr>
-<tr><td><b>SS 316L (passive)</b></td><td>-50</td></tr>
-<tr><td><b>SS 304 (passive)</b></td><td>-80</td></tr>
-<tr><td><b>Copper C110</b></td><td>-100</td></tr>
-<tr><td><b>Bronze</b></td><td>-150</td></tr>
-<tr><td><b>Brass</b></td><td>-200</td></tr>
-<tr><td><b>Nickel</b></td><td>-250</td></tr>
-<tr><td><b>SS 304 (active)</b></td><td>-300</td></tr>
-<tr><td><b>Titanium Grade 2</b></td><td>-50 to -300*</td></tr>
-<tr><td><b>Silver (Noble!)</b></td><td>-150</td></tr></table>
+<table><tr><th>Metal/alloy</th><th>Anodic index (V)</th></tr>
+<tr><td><b>Gold, platinum</b></td><td>0.00</td></tr>
+<tr><td><b>Silver, high nickel-copper alloys</b></td><td>0.15</td></tr>
+<tr><td><b>Nickel, titanium alloys, Monel</b></td><td>0.30</td></tr>
+<tr><td><b>Copper, nickel-chromium alloys (such as Inconel)</b></td><td>0.35</td></tr>
+<tr><td><b>Brass and bronze</b></td><td>0.40</td></tr>
+<tr><td><b>High-zinc brass and bronze</b></td><td>0.45</td></tr>
+<tr><td><b>Stainless steel, 18% chromium (304, 316)</b></td><td>0.50</td></tr>
+</table>
 </div>
 <div>
-<div style="font-size:11px;color:var(--muted);margin-bottom:8px">&#8595; Anodic (active) — corroding</div>
-<table><tr><th>Metal/Alloy</th><th>Potential mV</th></tr>
-<tr><td><b>Lead</b></td><td>-450</td></tr>
-<tr><td><b>Steel A36</b></td><td>-600</td></tr>
-<tr><td><b>Cast Iron</b></td><td>-650</td></tr>
-<tr><td><b>Aluminum 7075</b></td><td>-700</td></tr>
-<tr><td><b>Aluminum 6061</b></td><td>-750</td></tr>
-<tr><td><b>Aluminum 1100</b></td><td>-780</td></tr>
-<tr><td><b>Cadmium</b></td><td>-800</td></tr>
-<tr><td><b>Zinc</b></td><td>-900</td></tr>
-<tr><td><b>Magnesium AZ31</b></td><td>-1600</td></tr>
-<tr style="background:var(--surface)"><td colspan="2" style="text-align:center;color:var(--muted);font-size:11px">A difference &gt;250mV = galvanic corrosion risk!
-* Ti = passive (oxide) in normal environments: ~-50mV. Active (no oxide): ~-300mV</td></tr></table>
-<div class="note" style="margin-top:8px"><b>&#9888;&#65039; CFRP + Al</b> = ~950mV difference = severe corrosion! A glass-ply barrier is mandatory.<br><b>&#9888;&#65039; SS + Al</b> = ~650mV difference = corrosion. Isolation or coating required.<a href="https://www.youtube.com/results?search_query=galvanic%20corrosion%20demonstration%20experiment%20explained" target="_blank" class="yt-btn">&#9654; YouTube</a></div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:8px">&#8595; Anodic (active) — corrodes</div>
+<table><tr><th>Metal/alloy</th><th>Anodic index (V)</th></tr>
+<tr><td><b>Chromium plate, tin plate, 12% chromium stainless (410)</b></td><td>0.60</td></tr>
+<tr><td><b>Tin, tin-lead solder</b></td><td>0.65</td></tr>
+<tr><td><b>Lead</b></td><td>0.70</td></tr>
+<tr><td><b>Aluminum, 2000 series (2024)</b></td><td>0.75</td></tr>
+<tr><td><b>Iron, cast iron, carbon and low-alloy steel</b></td><td>0.85</td></tr>
+<tr><td><b>Aluminum, non-2000 series (6061, 7075)</b></td><td>0.90</td></tr>
+<tr><td><b>Cast aluminum without silicon, cadmium plate</b></td><td>0.95</td></tr>
+<tr><td><b>Hot-dip galvanized steel</b></td><td>1.20</td></tr>
+<tr><td><b>Zinc, zinc die castings, zinc plate</b></td><td>1.25</td></tr>
+<tr><td><b>Magnesium and magnesium alloys</b></td><td>1.75</td></tr>
+<tr style="background:var(--surface)"><td colspan="2" style="text-align:center;color:var(--muted);font-size:11px">Allowed difference between the two metals: up to 0.15 V in harsh environments (outdoors, humidity, salt), up to 0.25 V in normal environments, up to 0.50 V in controlled environments.</td></tr></table>
+<div class="note" style="margin-top:8px"><b>&#9888;&#65039; CFRP + Al</b>: graphite and CFRP are not in the index. In the MIL-STD-889 seawater galvanic series graphite sits at the cathodic end, after gold, so the pair is critical. A glass-ply barrier is mandatory.<br><b>&#9888;&#65039; Stainless + Al</b>: a 0.40 V difference. Isolation or coating required.<br><span style="font-size:11px;color:var(--muted)">Sources: the anodic index table at <a href="https://www.engineersedge.com/galvanic_capatability.htm" target="_blank" rel="noopener">Engineers Edge</a>; the index is based on MIL-F-14072 and also appears in <a href="https://online.flippingbook.com/view/954192180/615" target="_blank" rel="noopener">Machinery's Handbook, 31st edition</a>; the place of graphite per the MIL-STD-889 series at <a href="https://www.rfcafe.com/references/general/galvanic-series.htm" target="_blank" rel="noopener">RF Cafe</a>.</span><a href="https://www.youtube.com/results?search_query=galvanic%20corrosion%20demonstration%20experiment%20explained" target="_blank" class="yt-btn">&#9654; YouTube</a></div>
+
 </div>
 </div>
 </div>
@@ -60,15 +55,15 @@
 <!-- ============ DANGEROUS PAIRS (existing) ============ -->
 <div id="corr-pairs" class="corr-sec">
 <div class="card"><div class="ctitle">&#128680; Dangerous Pairs — What Not to Combine</div>
-<table><tr><th>Joint</th><th>mV Difference</th><th>Risk</th><th>Prevention</th></tr>
-<tr><td>CFRP + Al</td><td>~950</td><td style="color:var(--red)">Critical!</td><td>Glass ply barrier, sealant</td></tr>
-<tr><td>SS 304 + Al</td><td>~670</td><td style="color:var(--red)">High</td><td>Alodine + primer, isolation</td></tr>
-<tr><td>SS 304 + Mg</td><td>~1500</td><td style="color:var(--red)">Critical!</td><td>Never combine! Mg destroyed</td></tr>
-<tr><td>Copper + Al</td><td>~650</td><td style="color:var(--red)">High</td><td>Nylon washer isolation</td></tr>
-<tr><td>SS + Steel</td><td>~520</td><td style="color:var(--orange)">Medium</td><td>Zinc plating, paint</td></tr>
-<tr><td>Al 7075 + Al 6061</td><td>~50</td><td style="color:var(--green)">Low</td><td>Generally acceptable</td></tr>
-<tr><td>Ti + SS</td><td>~250</td><td style="color:var(--yellow)">Borderline</td><td>Isolation in marine environments</td></tr>
-<tr><td>Cd + SS</td><td>~550</td><td style="color:var(--orange)">Medium</td><td>Popular in aerospace intentionally (Cd=anodic)</td></tr></table><a href="https://www.youtube.com/results?search_query=dissimilar%20metal%20corrosion%20failure%20examples" target="_blank" class="yt-btn">&#9654; YouTube</a></div>
+<table><tr><th>Joint</th><th>Difference (V)</th><th>Risk</th><th>Prevention</th></tr>
+<tr><td>CFRP + Al</td><td>Not in the index (graphite: most cathodic)</td><td style="color:var(--red)">Critical!</td><td>Glass ply barrier, sealant</td></tr>
+<tr><td>SS 304 + Al 6061</td><td>0.40</td><td style="color:var(--red)">High</td><td>Alodine + primer, isolation</td></tr>
+<tr><td>SS 304 + Mg</td><td>1.25</td><td style="color:var(--red)">Critical!</td><td>Never combine! Mg destroyed</td></tr>
+<tr><td>Copper + Al 6061</td><td>0.55</td><td style="color:var(--red)">High</td><td>Nylon washer isolation</td></tr>
+<tr><td>Stainless + steel</td><td>0.35</td><td style="color:var(--orange)">Medium</td><td>Zinc plating, paint</td></tr>
+<tr><td>Al 7075 + Al 6061</td><td>0.00</td><td style="color:var(--green)">Low</td><td>Generally acceptable</td></tr>
+<tr><td>Titanium + stainless</td><td>0.20</td><td style="color:var(--yellow)">Borderline</td><td>Isolate at sea</td></tr>
+<tr><td>Cadmium + stainless</td><td>0.45</td><td style="color:var(--orange)">Medium</td><td>Used on purpose in aerospace (Cd is anodic)</td></tr></table><a href="https://www.youtube.com/results?search_query=dissimilar%20metal%20corrosion%20failure%20examples" target="_blank" class="yt-btn">&#9654; YouTube</a></div>
 <div class="card"><div class="ctitle">&#128208; The Area Ratio Rule</div>
 <div style="font-size:13px;line-height:1.9">
 A critical rule many overlook: <b>it's not only the potential difference that matters — the area ratio matters too!</b><br><br>
@@ -93,7 +88,7 @@ PREN = %Cr + 3.3&#215;%Mo + 16&#215;%N
 <tr><td>SS 2507 Super</td><td>&gt;40</td><td>Severe marine</td></tr>
 <tr><td>904L</td><td>~36</td><td>Acid</td></tr>
 <tr><td>Hastelloy C276</td><td>~70+</td><td>Everything</td></tr></table>
-<div class="note">PREN&gt;35 = pitting-resistant in marine environments. PREN&gt;40 = Super Duplex = the harshest conditions.<a href="https://www.youtube.com/results?search_query=pitting%20crevice%20corrosion%20stainless%20steel%20identification%20examples" target="_blank" class="yt-btn">&#9654; YouTube</a></div></div>
+<div class="note">Above PREN 32 a steel may resist pitting in seawater, but only under good conditions. Seawater service usually calls for above PREN 40, because crevice corrosion is a risk too, per <a href="https://en.wikipedia.org/wiki/Pitting_resistance_equivalent_number" target="_blank" rel="noopener">Wikipedia</a>. <a href="https://www.youtube.com/results?search_query=pitting%20crevice%20corrosion%20stainless%20steel%20identification%20examples" target="_blank" class="yt-btn">&#9654; YouTube</a></div></div>
 <div class="card"><div class="ctitle">&#127777;&#65039; Critical Pitting Temperature (CPT)</div>
 <div style="font-size:13px;line-height:1.9">
 The most practical measure for comparing stainless steels: the temperature above which pitting begins in a standard FeCl&#8323; solution (ASTM G48). The higher, the more resistant.
@@ -110,7 +105,7 @@ The most practical measure for comparing stainless steels: the temperature above
 <div id="corr-prevent" class="corr-sec">
 <div class="card"><div class="ctitle">&#128737;&#65039; Corrosion Prevention Methods</div>
 <div class="grid3">
-<div><h3 style="color:var(--blue)">Material Selection</h3><div style="font-size:12px;color:var(--muted);line-height:2">&#9989; SS 316L instead of 304 for marine environments<br>&#9989; Ti-Grade 2 — resistant to everything<br>&#9989; Al 5083 for marine environments<br>&#9989; PREN&gt;35 for open sea</div></div>
+<div><h3 style="color:var(--blue)">Material Selection</h3><div style="font-size:12px;color:var(--muted);line-height:2">&#9989; SS 316L instead of 304 for marine environments<br>&#9989; Ti-Grade 2 — resistant to everything<br>&#9989; Al 5083 for marine environments<br>&#9989; Above PREN 40 for seawater service</div></div>
 <div><h3 style="color:var(--green)">Protective Coatings</h3><div style="font-size:12px;color:var(--muted);line-height:2">&#9989; Zinc (sacrificial) for steel<br>&#9989; Alodine + primer for Al<br>&#9989; Passivation for SS<br>&#9989; Cadmium for aerospace<br>&#9989; HDG for exterior use</div></div>
 <div><h3 style="color:var(--orange)">Galvanic Isolation</h3><div style="font-size:12px;color:var(--muted);line-height:2">&#9989; Nylon washer between materials<br>&#9989; Glass ply barrier (CFRP+Al)<br>&#9989; Faying surface sealant<br>&#9989; Anodize + sealant<br>&#9989; PR-1422 / PR-1776</div><a href="https://www.youtube.com/results?search_query=corrosion%20prevention%20coating%20galvanic%20isolation%20methods" target="_blank" class="yt-btn">&#9654; YouTube</a></div>
 </div></div>

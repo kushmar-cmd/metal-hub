@@ -16,42 +16,37 @@
 <div id="corr-galvanic" class="corr-sec active">
 <div class="card" style="background:linear-gradient(135deg,var(--card),#1a1f2e);border-color:var(--red)">
 <div style="display:flex;align-items:center;gap:12px"><span style="font-size:32px">⚡</span><div><div style="font-size:18px;font-weight:800;color:var(--red)">קורוזיה ותאימות גלוונית</div><div style="font-size:12px;color:var(--muted)">סדרת גלוון · זוגות מסוכנים · PREN · מניעה</div></div></div></div>
-<div class="card"><div class="ctitle">⚡ סדרת גלוון — Galvanic Series (מים ים)</div>
+<div class="card"><div class="ctitle">⚡ סדרת גלוון — מדד אנודי (Anodic Index)</div>
+<div style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.7">סולם אחד לכל הטבלה: מתח ביחס לזהב, בוולט. ככל שהמספר גבוה יותר, המתכת אנודית יותר ונאכלת כשהיא במגע עם מתכת בעלת מספר נמוך יותר.</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
 <div>
-<div style="font-size:11px;color:var(--muted);margin-bottom:8px">↑ קתודי (אציל) — הגנה</div>
-<table><tr><th>מתכת/סגסוגת</th><th>פוטנציאל mV</th></tr>
-<tr><td><b>זהב, פלטינה</b></td><td>+1200</td></tr>
-<tr><td><b>גרפיט/פחמן</b></td><td>+300</td></tr>
-<tr><td><b>CFRP (פחמן)</b></td><td>+200</td></tr>
-<tr><td><b>Hastelloy C</b></td><td>+100</td></tr>
-<tr><td><b>Inconel 625</b></td><td>+50</td></tr>
-<tr><td><b>Monel 400</b></td><td>+20</td></tr>
-<tr><td><b>SS 316L (passive)</b></td><td>-50</td></tr>
-<tr><td><b>SS 304 (passive)</b></td><td>-80</td></tr>
-<tr><td><b>נחושת C110</b></td><td>-100</td></tr>
-<tr><td><b>ברונזה</b></td><td>-150</td></tr>
-<tr><td><b>פליז</b></td><td>-200</td></tr>
-<tr><td><b>ניקל</b></td><td>-250</td></tr>
-<tr><td><b>SS 304 (active)</b></td><td>-300</td></tr>
-<tr><td><b>טיטניום Grade 2</b></td><td>-50 עד -300*</td></tr>
-<tr><td><b>כסף (Noble!)</b></td><td>-150</td></tr></table>
+<div style="font-size:11px;color:var(--muted);margin-bottom:8px">↑ קתודי (אציל) — מוגן</div>
+<table><tr><th>מתכת/סגסוגת</th><th>מדד אנודי (V)</th></tr>
+<tr><td><b>זהב, פלטינה</b></td><td>0.00</td></tr>
+<tr><td><b>כסף, סגסוגות ניקל-נחושת עשירות בניקל</b></td><td>0.15</td></tr>
+<tr><td><b>ניקל, סגסוגות טיטניום, ⁦Monel⁩</b></td><td>0.30</td></tr>
+<tr><td><b>נחושת, סגסוגות ניקל-כרום כמו ⁦Inconel⁩</b></td><td>0.35</td></tr>
+<tr><td><b>פליז וברונזה</b></td><td>0.40</td></tr>
+<tr><td><b>פליז וברונזה עשירים באבץ</b></td><td>0.45</td></tr>
+<tr><td><b>נירוסטה עם ⁦18%⁩ כרום, כמו ⁦304⁩ ו-⁦316⁩</b></td><td>0.50</td></tr>
+</table>
 </div>
 <div>
-<div style="font-size:11px;color:var(--muted);margin-bottom:8px">↓ אנודי (פעיל) — קורוזיה</div>
-<table><tr><th>מתכת/סגסוגת</th><th>פוטנציאל mV</th></tr>
-<tr><td><b>Lead (עופרת)</b></td><td>-450</td></tr>
-<tr><td><b>פלדה A36</b></td><td>-600</td></tr>
-<tr><td><b>פלדת יצוק</b></td><td>-650</td></tr>
-<tr><td><b>אלומיניום 7075</b></td><td>-700</td></tr>
-<tr><td><b>אלומיניום 6061</b></td><td>-750</td></tr>
-<tr><td><b>אלומיניום 1100</b></td><td>-780</td></tr>
-<tr><td><b>קדמיום</b></td><td>-800</td></tr>
-<tr><td><b>אבץ (Zinc)</b></td><td>-900</td></tr>
-<tr><td><b>מגנזיום AZ31</b></td><td>-1600</td></tr>
-<tr style="background:var(--surface)"><td colspan="2" style="text-align:center;color:var(--muted);font-size:11px">הפרש >250mV = סכנת קורוזיה גלוונית!
-* Ti = passive (oxide) בסביבה רגילה: ~-50mV. Active (ללא oxide): ~-300mV</td></tr></table>
-<div class="note" style="margin-top:8px"><b>⚠️ CFRP + Al</b> = הפרש ~950mV = קורוזיה קשה! חובה Glass ply barrier.<br><b>⚠️ SS + Al</b> = הפרש ~650mV = קורוזיה. בידוד או ציפוי.<a href="https://www.youtube.com/results?search_query=galvanic%20corrosion%20demonstration%20experiment%20explained" target="_blank" class="yt-btn">▶ YouTube</a></div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:8px">↓ אנודי (פעיל) — נאכל</div>
+<table><tr><th>מתכת/סגסוגת</th><th>מדד אנודי (V)</th></tr>
+<tr><td><b>ציפוי כרום, ציפוי בדיל, נירוסטה עם ⁦12%⁩ כרום, כמו ⁦410⁩</b></td><td>0.60</td></tr>
+<tr><td><b>בדיל, הלחמת בדיל-עופרת</b></td><td>0.65</td></tr>
+<tr><td><b>עופרת</b></td><td>0.70</td></tr>
+<tr><td><b>אלומיניום מסדרה ⁦2000⁩, כמו ⁦2024⁩</b></td><td>0.75</td></tr>
+<tr><td><b>ברזל, ברזל יצוק, פלדת פחמן ופלדה דלת סגסוגת</b></td><td>0.85</td></tr>
+<tr><td><b>אלומיניום שאינו מסדרה ⁦2000⁩, כמו ⁦6061⁩ ו-⁦7075⁩</b></td><td>0.90</td></tr>
+<tr><td><b>יציקות אלומיניום בלי סיליקון, ציפוי קדמיום</b></td><td>0.95</td></tr>
+<tr><td><b>פלדה מגולוונת בטבילה חמה</b></td><td>1.20</td></tr>
+<tr><td><b>אבץ, יציקות אבץ, ציפוי אבץ</b></td><td>1.25</td></tr>
+<tr><td><b>מגנזיום וסגסוגות מגנזיום</b></td><td>1.75</td></tr>
+<tr style="background:var(--surface)"><td colspan="2" style="text-align:center;color:var(--muted);font-size:11px">הפרש מותר בין שתי המתכות: עד ⁦0.15 V⁩ בסביבה קשה (חוץ, לחות, מלח), עד ⁦0.25 V⁩ בסביבה רגילה, עד ⁦0.50 V⁩ בסביבה מבוקרת.</td></tr></table>
+<div class="note" style="margin-top:8px"><b>⚠️ CFRP + Al</b>: גרפיט ו-⁦CFRP⁩ לא מופיעים במדד. בסדרה הגלוונית במי ים של ⁦MIL-STD-889⁩ הגרפיט נמצא בקצה הקתודי, אחרי הזהב, ולכן הזוג קריטי. חובה שכבת בידוד מסיבי זכוכית.<br><b>⚠️ נירוסטה + Al</b>: הפרש ⁦0.40 V⁩. נדרש בידוד או ציפוי.<br><span style="font-size:11px;color:var(--muted)">מקורות: טבלת המדד האנודי ב-<a href="https://www.engineersedge.com/galvanic_capatability.htm" target="_blank" rel="noopener">⁦Engineers Edge⁩</a>; המדד מבוסס על ⁦MIL-F-14072⁩ ומופיע גם ב-<a href="https://online.flippingbook.com/view/954192180/615" target="_blank" rel="noopener">⁦Machinery's Handbook⁩, מהדורה ⁦31⁩</a>; מקום הגרפיט לפי הסדרה של ⁦MIL-STD-889⁩ ב-<a href="https://www.rfcafe.com/references/general/galvanic-series.htm" target="_blank" rel="noopener">⁦RF Cafe⁩</a>.</span><a href="https://www.youtube.com/results?search_query=galvanic%20corrosion%20demonstration%20experiment%20explained" target="_blank" class="yt-btn">▶ YouTube</a></div>
+
 </div>
 </div>
 </div>
@@ -60,15 +55,15 @@
 <!-- ============ DANGEROUS PAIRS (existing) ============ -->
 <div id="corr-pairs" class="corr-sec">
 <div class="card"><div class="ctitle">🚨 זוגות מסוכנים — מה לא לשלב</div>
-<table><tr><th>חיבור</th><th>הפרש mV</th><th>סיכון</th><th>מניעה</th></tr>
-<tr><td>CFRP + Al</td><td>~950</td><td style="color:var(--red)">קריטי!</td><td>Glass ply barrier, Sealant</td></tr>
-<tr><td>SS 304 + Al</td><td>~670</td><td style="color:var(--red)">גבוה</td><td>Alodine + Primer, בידוד</td></tr>
-<tr><td>SS 304 + Mg</td><td>~1500</td><td style="color:var(--red)">קריטי!</td><td>לא לשלב! Mg מושמד</td></tr>
-<tr><td>נחושת + Al</td><td>~650</td><td style="color:var(--red)">גבוה</td><td>בידוד Nylon washer</td></tr>
-<tr><td>SS + פלדה</td><td>~520</td><td style="color:var(--orange)">בינוני</td><td>Zinc plate, צבע</td></tr>
-<tr><td>Al 7075 + Al 6061</td><td>~50</td><td style="color:var(--green)">נמוך</td><td>בד"כ מקובל</td></tr>
-<tr><td>Ti + SS</td><td>~250</td><td style="color:var(--yellow)">גבולי</td><td>בסביבת ים — בידוד</td></tr>
-<tr><td>Cd + SS</td><td>~550</td><td style="color:var(--orange)">בינוני</td><td>פופולרי בתעופה בכוונה (Cd=אנודי)</td></tr></table><a href="https://www.youtube.com/results?search_query=dissimilar%20metal%20corrosion%20failure%20examples" target="_blank" class="yt-btn">▶ YouTube</a></div>
+<table><tr><th>חיבור</th><th>הפרש במדד (V)</th><th>סיכון</th><th>מניעה</th></tr>
+<tr><td>CFRP + Al</td><td>לא במדד (הגרפיט קתודי ביותר)</td><td style="color:var(--red)">קריטי!</td><td>Glass ply barrier, Sealant</td></tr>
+<tr><td>SS 304 + Al 6061</td><td>0.40</td><td style="color:var(--red)">גבוה</td><td>Alodine + Primer, בידוד</td></tr>
+<tr><td>SS 304 + Mg</td><td>1.25</td><td style="color:var(--red)">קריטי!</td><td>לא לשלב! Mg מושמד</td></tr>
+<tr><td>נחושת + Al 6061</td><td>0.55</td><td style="color:var(--red)">גבוה</td><td>בידוד Nylon washer</td></tr>
+<tr><td>נירוסטה + פלדה</td><td>0.35</td><td style="color:var(--orange)">בינוני</td><td>Zinc plate, צבע</td></tr>
+<tr><td>Al 7075 + Al 6061</td><td>0.00</td><td style="color:var(--green)">נמוך</td><td>בד"כ מקובל</td></tr>
+<tr><td>טיטניום + נירוסטה</td><td>0.20</td><td style="color:var(--yellow)">גבולי</td><td>בסביבת ים — בידוד</td></tr>
+<tr><td>קדמיום + נירוסטה</td><td>0.45</td><td style="color:var(--orange)">בינוני</td><td>פופולרי בתעופה בכוונה (Cd=אנודי)</td></tr></table><a href="https://www.youtube.com/results?search_query=dissimilar%20metal%20corrosion%20failure%20examples" target="_blank" class="yt-btn">▶ YouTube</a></div>
 <div class="card"><div class="ctitle">📐 חוק שטח היחס (Area Ratio Rule)</div>
 <div style="font-size:13px;line-height:1.9">
 כלל קריטי שרבים מתעלמים ממנו: <b>לא רק ההפרש בפוטנציאל קובע — גם היחס בין השטחים!</b><br><br>
@@ -93,7 +88,7 @@ PREN = %Cr + 3.3×%Mo + 16×%N
 <tr><td>SS 2507 Super</td><td>>40</td><td>ים קשה</td></tr>
 <tr><td>904L</td><td>~36</td><td>חומצה</td></tr>
 <tr><td>Hastelloy C276</td><td>~70+</td><td>הכל</td></tr></table>
-<div class="note">PREN>35 = עמיד Pitting בסביבת ים. PREN>40 = Super Duplex = תנאים קשים ביותר.<a href="https://www.youtube.com/results?search_query=pitting%20crevice%20corrosion%20stainless%20steel%20identification%20examples" target="_blank" class="yt-btn">▶ YouTube</a></div></div>
+<div class="note">מעל ⁦PREN 32⁩ הפלדה עשויה לעמוד ב-Pitting במי ים, אבל רק בתנאים טובים. לשירות במי ים דורשים בדרך כלל מעל ⁦PREN 40⁩, כי גם קורוזיית סדק היא סיכון, לפי <a href="https://en.wikipedia.org/wiki/Pitting_resistance_equivalent_number" target="_blank" rel="noopener">⁦Wikipedia⁩</a>. <a href="https://www.youtube.com/results?search_query=pitting%20crevice%20corrosion%20stainless%20steel%20identification%20examples" target="_blank" class="yt-btn">▶ YouTube</a></div></div>
 <div class="card"><div class="ctitle">🌡️ Critical Pitting Temperature (CPT)</div>
 <div style="font-size:13px;line-height:1.9">
 המדד המעשי ביותר להשוואת נירוסטות: הטמפרטורה שמעליה מתחילה Pitting בתמיסת FeCl₃ סטנדרטית (ASTM G48). ככל שגבוה יותר — עמיד יותר.
@@ -110,7 +105,7 @@ PREN = %Cr + 3.3×%Mo + 16×%N
 <div id="corr-prevent" class="corr-sec">
 <div class="card"><div class="ctitle">🛡️ שיטות מניעת קורוזיה</div>
 <div class="grid3">
-<div><h3 style="color:var(--blue)">בחירת חומר</h3><div style="font-size:12px;color:var(--muted);line-height:2">✅ SS 316L במקום 304 לסביבת ים<br>✅ Ti-Grade 2 — עמיד לכל<br>✅ Al 5083 לסביבת ים<br>✅ PREN>35 לים פתוח</div></div>
+<div><h3 style="color:var(--blue)">בחירת חומר</h3><div style="font-size:12px;color:var(--muted);line-height:2">✅ SS 316L במקום 304 לסביבת ים<br>✅ Ti-Grade 2 — עמיד לכל<br>✅ Al 5083 לסביבת ים<br>✅ מעל ⁦PREN 40⁩ לשירות במי ים</div></div>
 <div><h3 style="color:var(--green)">ציפויים הגנתיים</h3><div style="font-size:12px;color:var(--muted);line-height:2">✅ Zinc (קרבני) לפלדה<br>✅ Alodine + Primer לAl<br>✅ Passivation לSS<br>✅ Cadmium לתעופה<br>✅ HDG לחיצוני</div></div>
 <div><h3 style="color:var(--orange)">בידוד גלוונית</h3><div style="font-size:12px;color:var(--muted);line-height:2">✅ Nylon washer בין חומרים<br>✅ Glass ply barrier (CFRP+Al)<br>✅ Faying Surface Sealant<br>✅ Anodize + Sealant<br>✅ PR-1422 / PR-1776</div><a href="https://www.youtube.com/results?search_query=corrosion%20prevention%20coating%20galvanic%20isolation%20methods" target="_blank" class="yt-btn">▶ YouTube</a></div>
 </div></div>
