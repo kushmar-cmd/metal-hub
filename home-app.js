@@ -16,7 +16,7 @@ const GDT_DATA=[
   {sym:"↗",name:"זריקה",en:"Runout",cat:"זריקה",anim:"runout",detail:"מגדיר נדנוד מרבי בחתך יחיד בסיבוב. Datum חובה.\n\nשימוש: גל מנוע, ספינדל, גלגל שיניים.\n\nמדידה פשוטה: מד גלגולים על ציר המסתובב."},
 ];
 let GLOSSARY=[];
-fetch('data/glossary.json?v=14').then(r=>r.json()).then(d=>{GLOSSARY=d;if(document.getElementById('sec-glossary')&&document.getElementById('sec-glossary').classList.contains('active')){filterG();}}).catch(e=>console.error('glossary load failed',e));
+fetch('data/glossary.json?v=15').then(r=>r.json()).then(d=>{GLOSSARY=d;if(document.getElementById('sec-glossary')&&document.getElementById('sec-glossary').classList.contains('active')){filterG();}}).catch(e=>console.error('glossary load failed',e));
 GLOSSARY.sort((a,b)=>a.he.localeCompare(b.he,'he'));
 const PITCHES={3:.5,4:.7,5:.8,6:1,8:1.25,10:1.5,12:1.75,14:2,16:2,20:2.5,24:3,27:3,30:3.5,33:3.5,36:4,39:4,42:4.5,45:4.5,48:5,52:5,56:5.5,60:5.5,64:6};
 const MATS=[
@@ -1264,7 +1264,7 @@ det:'<b>הרכב:</b> 0.7-1.3%C · 0.25%Mn<br><b>שימוש:</b> סכינים, �
 {id:'t15',name:'T15 HSS — Cobalt',group:'פלדת כלים — HSS',color:'#ffc078',props:{RM:'—',Rp0:'—',HB:'277 (ann)',E:'207 GPa',A:'—',ρ:'8.19'},
 mach:'30%',weld:'גרועה',
 equiv:{EN:"HS12-1-5-5 (1.3202)",JIS:"SKH10"},stds:'ASTM A600',forms:'מוט',makers:'Crucible · Nachi',
-det:'<b>הרכב:</b> 1.5%C · 12%W · 5%V · 5%Co<br><b>שימוש:</b> כלי חיתוך לחומרים קשים מאוד, ברזים, כלי שחיקה, מסורים. החזקה ביותר ב-HSS.<br><b>יתרון:</b> קובלט = Red Hardness 600°C+. וונדיום = שחיקה מצוינת.<br><b>ט\"ח:</b> Austenitize 1275°C → HRC 65-67. יקר!'},
+det:'<b>הרכב:</b> 1.5%C · 12%W · 5%V · 5%Co<br><b>שימוש:</b> כלי חיתוך לחומרים קשים מאוד, מברזים, כלי שחיקה, מסורים. החזקה ביותר ב-HSS.<br><b>יתרון:</b> קובלט = Red Hardness 600°C+. וונדיום = שחיקה מצוינת.<br><b>ט\"ח:</b> Austenitize 1275°C → HRC 65-67. יקר!'},
 {id:'cpm10v',name:'CPM 10V',group:'פלדת כלים — PM',color:'#ffc078',props:{RM:'—',Rp0:'—',HB:'280 (ann)',E:'210 GPa',A:'—',ρ:'7.66'},
 mach:'20%',weld:'גרועה',
 equiv:{ASTM:"A11 (סיווג AISI)"},stds:'Crucible Spec',forms:'מוט · בלוק',makers:'Crucible Industries',
@@ -4585,13 +4585,13 @@ const STATIC_INDEX = [
   // === INSERTS ===
   {icon:'🔩',cat:'קשיחים',he:'מהו Helicoil?',en:'Helicoil STI Pull-out Insert Phosphor Bronze Inconel',tab:'inserts',sub:'helicoil',def:'NASM 21209 עקרון: חוט נירוסטה סלילי מוחדר לקדח STI → הברגה חדשה · חוזק: גבוה מההברגה המקורית ב-Al! ×1.5-2 Pull'},
   {icon:'🔩',cat:'קשיחים',he:'STI Tap Drill — קדחי Helicoil',en:'STI Tap Drill Helicoil Standard',tab:'inserts',sub:'helicoil',def:'גדול מרגיל! ⚠️ חשוב: STI Tap = גדול מ-Standard! לפי טבלה בלבד'},
-  {icon:'🔩',cat:'קשיחים',he:'תהליך התקנה',en:'STI Tap Drill Helicoil Insertion Tool Insert',tab:'inserts',sub:'helicoil',def:'5 שלבים 1. קדח: STI Tap Drill — לפי טבלה · 2. ברז STI: ברז Helicoil (לא רגיל!) · 3. הכנסה: כלי הכנסה (Insert'},
+  {icon:'🔩',cat:'קשיחים',he:'תהליך התקנה',en:'STI Tap Drill Helicoil Insertion Tool Insert',tab:'inserts',sub:'helicoil',def:'5 שלבים 1. קדח: STI Tap Drill — לפי טבלה · 2. מברז STI: מברז Helicoil (לא רגיל!) · 3. הכנסה: כלי הכנסה (Insert'},
   {icon:'🔩',cat:'קשיחים',he:'Tangless Helicoil — ללא לשון',en:'Tangless Helicoil',tab:'inserts',sub:'helicoil',def:'NASM 21209-3T תעופה יתרון: ללא לשון לשבור → ↓זמן · ↓סיכון · הכנסה: כלי הכנסה מיוחד ← ← · פירוק: ניתן לפרק ← כל'},
   {icon:'🔩',cat:'קשיחים',he:'Recoil — מקביל ל-Helicoil',en:'Recoil Helicoil Snap-on Industrial STI Taps vs. Tangless',tab:'inserts',sub:'helicoil',def:'אוסטרליה תואם STI יצרן: Recoil — אוסטרליה · Snap-on Industrial · תאימות: תואם Helicoil ← אותם STI Taps! · יתרו'},
   {icon:'🔩',cat:'קשיחים',he:'יישומי Helicoil',en:'Helicoil Al/Mg Steel Insert',tab:'inserts',sub:'helicoil',def:'מתי להשתמש תיקון הברגה: בורג שנתפס/קרע → Helicoil = כחדש · Al/Mg → Steel: בורג פלדה ב-Al → Helicoil מגן! · ראש'},
   {icon:'🔩',cat:'קשיחים',he:'מהו Keensert?',en:'Keensert Insert Keys Pull-out vs. Helicoil',tab:'inserts',sub:'keensert',def:'מוצק! NASM 33537 עקרון: Insert מוצק מנירוסטה עם מפתחות נעילה (Keys) · נעילה: 4 מפתחות (Keys) נכנסים לחומר האם'},
   {icon:'🔩',cat:'קשיחים',he:'Keensert Drill Chart',en:'Keensert Drill Chart',tab:'inserts',sub:'keensert',def:'קדח מיוחד!'},
-  {icon:'🔩',cat:'קשיחים',he:'תהליך התקנה Keensert',en:'Keensert Drill Size Tap STI Standard',tab:'inserts',sub:'keensert',def:'4 שלבים 1. קדח: Keensert Drill Size · 2. ברז: Keensert Tap (לא STI ולא Standard!) · 3. הכנסה: מברג הכנסה מיוח'},
+  {icon:'🔩',cat:'קשיחים',he:'תהליך התקנה Keensert',en:'Keensert Drill Size Tap STI Standard',tab:'inserts',sub:'keensert',def:'4 שלבים 1. קדח: Keensert Drill Size · 2. מברז: Keensert Tap (לא STI ולא Standard!) · 3. הכנסה: מברג הכנסה מיוח'},
   {icon:'🔩',cat:'קשיחים',he:'Keensert vs Helicoil',en:'Keensert Helicoil Pull-out vs.',tab:'inserts',sub:'keensert',def:'השוואה Pull-out חוזק: Keensert ↑↑ vs. Helicoil · תיקון מידה: שניהם — Helicoil קל יותר · פירוק: Helicoil ✅ · Ke'},
   {icon:'🔩',cat:'קשיחים',he:'Time-Sert — Insert מוצק עם Flange',en:'Time-Sert Insert Flange',tab:'inserts',sub:'timesert',def:'תיקון ראשי מנוע עקרון: Insert מוצק + Flange → נועל בקצה · נעילה: Flange מתרחב בהתקנה → נועל מכנית · חוזק: גבוה'},
   {icon:'🔩',cat:'קשיחים',he:'ENSAT — Böllhoff Solid Insert',en:'ENSAT llhoff Solid Insert Type Hex Drive Slot DIN',tab:'inserts',sub:'timesert',def:'DIN 16903 נפוץ באירופה סוגים: Type 140 (Hex Drive) · Type 302 (Slot Drive) · Type 160 · DIN 16903: תקן ENSAT א'},
@@ -5020,7 +5020,7 @@ const STATIC_INDEX = [
   {icon:'📝',cat:'תעופה/ביטחוני',he:'EAR — בקרת יצוא אזרחי',en:'Export Administration Regulations',abbr:'EAR',tab:'glossary',def:'כפול שימוש ואזרחי. ECCN. Commerce Control List. חופשי/מוגבל/אסור.'},
   {icon:'📝',cat:'ניהול שינויים',he:'MIL-STD-100',en:'MIL-STD-100 Engineering Drawing',abbr:'—',tab:'glossary',def:'תקן ביטחוני לשרטוטים הנדסיים. כותרת, REV, אותיות אסורות, סמלים.'},
   {icon:'🔩',cat:'קשיחים',he:'קשיח חוט',en:'Wire Thread Insert',abbr:'STI',tab:'glossary',def:'Insert סלילי מנירוסטה המוחדר לקדח STI - מחזק הברגה ב-Al ומגן מפני קורוזיה גלוואנית.'},
-  {icon:'🔩',cat:'קשיחים',he:'ברז STI',en:'STI Tap',abbr:'STI',tab:'glossary',def:'ברז מיוחד להברזת חורי Helicoil - גדול מסטנדרט. אסור להשתמש בברז רגיל!'},
+  {icon:'🔩',cat:'קשיחים',he:'מברז STI',en:'STI Tap',abbr:'STI',tab:'glossary',def:'מברז מיוחד להברזת חורי Helicoil - גדול מסטנדרט. אסור להשתמש במברז רגיל!'},
   {icon:'🔩',cat:'קשיחים',he:'קשיח מוצק',en:'Solid Insert / Keensert',tab:'glossary',def:'Insert מוצק מנירוסטה עם מפתחות נעילה הנדחסים לחומר המארח - חוזק Pull-out גבוה מ-Helicoil.'},
   {icon:'🔩',cat:'קשיחים',he:'מפתחות נעילה',en:'Locking Keys',tab:'glossary',def:'ארבעה מפתחות בקשיח Keensert הנדחסים פנימה אחרי הכנסה ומונעים סיבוב או שליפה.'},
   {icon:'🔩',cat:'קשיחים',he:'אום עיוור',en:'Rivet Nut / Blind Nut',tab:'glossary',def:'קשיח המוחדר מצד אחד בלבד - מתרחב מאחורי הלוח ויוצר הברגה בחומר דק ללא גישה לצד האחר.'},
@@ -5073,7 +5073,7 @@ const STATIC_INDEX = [
   {icon:'📊',cat:'SPC/איכות',he:'PPAP',en:'Production Part Approval Process',abbr:'PPAP',tab:'glossary',def:'תהליך אישור חלק לייצור ברכב (IATF) - 18 אלמנטים כולל PFMEA, Control Plan, MSA, Cpk.'},
   {icon:'📊',cat:'SPC/איכות',he:'Control Plan',en:'Control Plan',tab:'glossary',def:'תוכנית בקרה המתארת אמצעי ניטור ובקרה בכל שלב ייצור - חלק מ-APQP/PPAP.'},
   {icon:'📊',cat:'SPC/איכות',he:'APQP',en:'Advanced Product Quality Planning',abbr:'APQP',tab:'glossary',def:'מתודולוגיית תכנון איכות מוצר מתקדמת ברכב - 5 שלבים מרעיון לייצור המוני.'},
-  {icon:'✂️',cat:'כלי חיתוך',he:'HSS',en:'High Speed Steel',abbr:'HSS',tab:'glossary',def:'פלדת כלים במהירות גבוהה M2/M42 - עד 600 מעלות. זול מקרביד, מתאים למקדחות, פרזות, ברזים.'},
+  {icon:'✂️',cat:'כלי חיתוך',he:'HSS',en:'High Speed Steel',abbr:'HSS',tab:'glossary',def:'פלדת כלים במהירות גבוהה M2/M42 - עד 600 מעלות. זול מקרביד, מתאים למקדחות, פרזות, מברזים.'},
   {icon:'✂️',cat:'כלי חיתוך',he:'קרביד מצוקד',en:'Cemented Carbide / Hardmetal',abbr:'WC-Co',tab:'glossary',def:'כלי WC-Co - קשה פי 3 מ-HSS, עד 1000 מעלות. משמש להשחלות, מסרקים ומקדחות מוצקות.'},
   {icon:'✂️',cat:'כלי חיתוך',he:'CBN',en:'Cubic Boron Nitride',abbr:'CBN',tab:'glossary',def:'כלי חיתוך לפלדות קשות מעל 45HRC - קשיות שנייה ליהלום. ל-Hard Turning Hard Turning.'},
   {icon:'✂️',cat:'כלי חיתוך',he:'PCD',en:'Polycrystalline Diamond',abbr:'PCD',tab:'glossary',def:'כלי יהלום פוליקריסטלי לחומרים לא פרוסים: Al, Cu, CFRP, פלסטיק. אסור לפלדה כי C מגיב.'},
@@ -5310,12 +5310,12 @@ const STATIC_INDEX = [
   {icon:'🔩',cat:'הברגות',he:'הברגת באטרס',en:'Buttress Thread',tab:'glossary',def:'פרופיל א-סימטרי (7°/45°): חזק בכיוון אחד. ברגי יציקת לחץ, תותחים.'},
   {icon:'🔩',cat:'הברגות',he:'הברגה מרובעת',en:'Square Thread',tab:'glossary',def:'פרופיל ריבועי 0° — יעילות מרבית להעברת כוח. קשה לייצור, הוחלפה ב-ACME.'},
   {icon:'🔩',cat:'הברגות',he:'הברגת נוקל',en:'Knuckle Thread',tab:'glossary',def:'פרופיל עגול — עמיד לפגיעות ולכלוך. פקקי בקבוקים, ציוד כבד, רכבות.'},
-  {icon:'🔩',cat:'הברגות',he:'חריץ הפגת הברגה',en:'Thread Relief / Undercut',tab:'glossary',def:'חריץ צר בסוף ההברגה המאפשר לברז/כלי לצאת נקי. DIN 76.'},
+  {icon:'🔩',cat:'הברגות',he:'חריץ הפגת הברגה',en:'Thread Relief / Undercut',tab:'glossary',def:'חריץ צר בסוף ההברגה המאפשר למברז/כלי לצאת נקי. DIN 76.'},
   {icon:'🔩',cat:'הברגות',he:'אורך השקעת הברגה',en:'Thread Engagement Length',abbr:'Le',tab:'glossary',def:'אורך ההברגה הפעיל בין בורג לאום. 1D פלדה, 1.5D אלומיניום, 2D פלסטיק.'},
   {icon:'🔩',cat:'הברגות',he:'Galling — נעילה בהברגה',en:'Thread Galling Cold Welding',tab:'glossary',def:'ריתוך קר בין בורג לאום (במיוחד נירוסטה!) — נתקע לצמיתות. מניעה: שימון!'},
   {icon:'🔩',cat:'הברגות',he:'Stud Bolt — בורג דו-ראשי',en:'Stud Bolt Double End',tab:'glossary',def:'מוט מוברג משני הצדדים ללא ראש — לאוגנים ולהרכבות חוזרות תכופות.'},
-  {icon:'🔩',cat:'הברגות',he:'ברז ספירלי',en:'Spiral Point Tap Gun Tap',tab:'glossary',def:'ברז עם חריצי שבב קדימה — דוחף שבבים לפני הברז. מצוין לחורים עוברים.'},
-  {icon:'🔩',cat:'הברגות',he:'ברז חליל ספירלי',en:'Spiral Flute Tap',tab:'glossary',def:'ברז עם חריצים מפותלים — מושך שבבים למעלה. לחורים עיוורים בלבד.'},
+  {icon:'🔩',cat:'הברגות',he:'מברז ספירלי',en:'Spiral Point Tap Gun Tap',tab:'glossary',def:'מברז עם חריצי שבב קדימה — דוחף שבבים לפני המברז. מצוין לחורים עוברים.'},
+  {icon:'🔩',cat:'הברגות',he:'מברז חליל ספירלי',en:'Spiral Flute Tap',tab:'glossary',def:'מברז עם חריצים מפותלים — מושך שבבים למעלה. לחורים עיוורים בלבד.'},
   {icon:'🏭',cat:'יציקה',he:'יציקת שעווה אבודה',en:'Investment Casting / Lost Wax',tab:'glossary',def:'דגם שעווה → מעטפת קרמית → יציקת מתכת. דיוק ±0.1mm, צורות מורכבות, כמעט כל סגסוגת.'},
   {icon:'🏭',cat:'יציקה',he:'יציקת לחץ',en:'Die Casting',tab:'glossary',def:'הזרקת מתכת נמסה לתבנית פלדה בלחץ גבוה. סדרות גדולות, דיוק גבוה, Al/Zn/Mg.'},
   {icon:'🏭',cat:'יציקה',he:'יציקת חול',en:'Sand Casting',tab:'glossary',def:'יציקה לתבנית חול — הזולה ביותר, כל גודל וכל סגסוגת. סובלנות ±1-3mm.'},
@@ -5507,7 +5507,7 @@ const STATIC_INDEX = [
   {icon:'⚙️',cat:'עיבוד שבבי',he:'Climb vs Conventional Milling',en:'Climb Milling vs Conventional Milling',tab:'glossary',def:'Climb (מטפס): שבב עבה→דק, גימור טוב, מועדף ב-CNC. Conventional: דק→עבה, בטוח בידני.'},
   {icon:'⚙️',cat:'עיבוד שבבי',he:'Chip Load',en:'Chip Load per Tooth / Feed per Tooth',abbr:'fz',tab:'glossary',def:'fz = F/(n×Z). עובי שבב לשן. מתחת למינימום = Rubbing ← חום ← כלי שבור!'},
   {icon:'⚙️',cat:'עיבוד שבבי',he:'Coolant Through Tool',en:'Through Spindle Coolant TSC',abbr:'TSC',tab:'glossary',def:'קירור דרך הספינדל והכלי ← נוזל/אוויר מגיע ישירות לקצה החיתוך. 20-70 bar.'},
-  {icon:'⚙️',cat:'עיבוד שבבי',he:'Tap — ברז',en:'Tapping Hand Machine Forming',tab:'glossary',def:'כלי לחיתוך הברגה פנימית: Hand (חריצים ישרים), Machine (ספירלי), Form (ללא שבב!).'},
+  {icon:'⚙️',cat:'עיבוד שבבי',he:'Tap — מברז',en:'Tapping Hand Machine Forming',tab:'glossary',def:'כלי לחיתוך הברגה פנימית: Hand (חריצים ישרים), Machine (ספירלי), Form (ללא שבב!).'},
   {icon:'🧱',cat:'חומרים',he:'Duplex SS — נירוסטה דו-פאזית',en:'Duplex Stainless Steel 2205',tab:'glossary',def:'50% אוסטניט + 50% פריט = חוזק כפול מ-316L + עמידות Pitting מצוינת. כימי, ימי.'},
   {icon:'🧱',cat:'חומרים',he:'PEEK',en:'Polyether Ether Ketone',abbr:'PEEK',tab:'glossary',def:'הפלסטיק ההנדסי הגבוה: 260°C רציף, כימי, רפואי. מחליף מתכת! יקר מאוד.'},
   {icon:'🧱',cat:'חומרים',he:'Tungsten Carbide',en:'Cemented Carbide WC-Co',abbr:'WC',tab:'glossary',def:'WC + קובלט מלחם: HV 1500+, E=600GPa. כלי חיתוך, תבניות שחיקה, שסתומים.'},

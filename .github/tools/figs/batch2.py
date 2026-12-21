@@ -173,8 +173,8 @@ def making_fig():
             o.append('<path class="m-arrow" d="M80,10 L100,10"/><path class="m-arrowhead" d="M100,10 l-8,-4 v8z"/>')
         o.append('</svg>')
         return ''.join(o)
-    items = [('cut', T('ברז חותך', 'Cutting tap'), T('מסיר שבבים. ברז עם חוד ספירלי דוחף אותם קדימה (חור עובר), וברז עם חריצים ספירליים מעלה אותם החוצה (חור עיוור).', 'Removes chips: a spiral point tap pushes them ahead (through hole), a spiral flute tap lifts them out (blind hole).')),
-             ('form', T('ברז מעצב', 'Forming tap'), T('בלי שבבים: דוחק את החומר לצורת השן. מתאים לחומרים רקיעים, ודורש קדח גדול יותר מברז חותך.', 'No chips: displaces the material into the thread. Suits ductile materials and needs a larger hole than a cutting tap.')),
+    items = [('cut', T('מברז חותך', 'Cutting tap'), T('מסיר שבבים. מברז עם חוד ספירלי דוחף אותם קדימה (חור עובר), ומברז עם חריצים ספירליים מעלה אותם החוצה (חור עיוור).', 'Removes chips: a spiral point tap pushes them ahead (through hole), a spiral flute tap lifts them out (blind hole).')),
+             ('form', T('מברז מעצב', 'Forming tap'), T('בלי שבבים: דוחק את החומר לצורת השן. מתאים לחומרים רקיעים, ודורש קדח גדול יותר ממברז חותך.', 'No chips: displaces the material into the thread. Suits ductile materials and needs a larger hole than a cutting tap.')),
              ('roll', T('גלגול הברגה', 'Thread rolling'), T('שתי תבניות לוחצות את הגלם לצורת ההברגה. הסיבים לא נחתכים, ולכן ההברגה חזקה יותר בעייפות.', 'Two dies press the blank into the thread. Grain is not cut, so the thread resists fatigue better.')),
              ('sp', T('חריטת הברגה', 'Single-point turning'), T('סכין אחת בצורת השן, כמה מעברים בעומק עולה, בהזנה של צעד אחד לסיבוב.', 'One tool of the thread form, several passes of growing depth, fed one pitch per revolution.'))]
     return '<div class="ct-grid">' + ''.join('<div class="ct">%s<b>%s</b>%s</div>' % (m(k), n, d) for k, n, d in items) + '</div>'
@@ -203,7 +203,7 @@ def threads_tab():
              '<label>' + T('או חוטים לאינץ׳ (TPI)', 'or threads per inch (TPI)') + '<input data-ex="tpi" type="number" value="" step="1" min="2" inputmode="decimal" placeholder="—"></label>' +
              '<label>' + T('מספר התחלות', 'Number of starts') + '<input data-ex="n" type="number" value="1" step="1" min="1" max="6" inputmode="numeric"></label></div>' +
              '<div data-ex="out" aria-live="polite"></div>' +
-             src('P = 25.4/TPI (הגדרת האינץ׳); קידוח ≈ D − P כקירוב, ו-D − 1.0825·P קוטר הליבה הבסיסי, לפי ' + a('https://en.wikipedia.org/wiki/ISO_metric_screw_thread', 'ויקיפדיה, ISO metric screw thread') + '. הקידוח הסופי נלקח מטבלת יצרן הברז, לפי סוג הברז והחומר.',
+             src('P = 25.4/TPI (הגדרת האינץ׳); קידוח ≈ D − P כקירוב, ו-D − 1.0825·P קוטר הליבה הבסיסי, לפי ' + a('https://en.wikipedia.org/wiki/ISO_metric_screw_thread', 'ויקיפדיה, ISO metric screw thread') + '. הקידוח הסופי נלקח מטבלת יצרן המברז, לפי סוג המברז והחומר.',
                  'P = 25.4/TPI (definition of the inch); drill ≈ D − P as an approximation, and D − 1.0825·P the basic minor diameter, per ' + a('https://en.wikipedia.org/wiki/ISO_metric_screw_thread', 'Wikipedia, ISO metric screw thread') + '. The final drill comes from the tap maker\'s table, by tap type and material.') + '</div>')
     h.append('</div></div>')
     return bidi_he(B.svg_text_fix(''.join(h)))

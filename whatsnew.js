@@ -52,7 +52,7 @@
      "u": "fasteners.html"
     },
     {
-     "he": "קשיחים: לשונית חדשה עם שרטוטים של ברגים מבריגים, ברז ⁦STI⁩, קשיח ללא לשון, ⁦Spiralock⁩, אום חרוט, מחבר לחיצה וקשיחים לפלסטיק, ומחשבון כוח שליפה",
+     "he": "קשיחים: לשונית חדשה עם שרטוטים של ברגים מבריגים, מברז ⁦STI⁩, קשיח ללא לשון, ⁦Spiralock⁩, אום חרוט, מחבר לחיצה וקשיחים לפלסטיק, ומחשבון כוח שליפה",
      "en": "Inserts: a new tab with drawings of self-tapping screws, the STI tap, tangless inserts, Spiralock, rivet nuts, self-clinching fasteners and plastic inserts, and a pull-out strength calculator",
      "u": "inserts.html"
     }

@@ -124,7 +124,7 @@
       (tpi > 0 ? '<div class="ex-step"><h4>' + T('1. צעד מתוך TPI', '1. Pitch from TPI') + '</h4>' + fl('', 'P = 25.4 / ' + r(tpi, 0) + ' = ' + r(P, 4) + ' mm') + '</div>' : '') +
       '<div class="ex-step"><h4>' + T('קוטר קידוח מקורב', 'Approximate tap drill') + '</h4>' + fl('', 'D − P = ' + r(D, 2) + ' − ' + r(P, 3) + ' = ' + r(drill, 2) + ' mm') + '</div>' +
       '<div class="ex-step"><h4>' + T('קוטר ליבה בסיסי ועומק שן', 'Basic minor diameter and thread depth') + '</h4>' + fl('', 'D − 1.0825·P = ' + r(minor, 3) + ' mm') + fl('', '0.54125·P = ' + r(depth, 3) + ' mm') +
-      '<p>' + T('הקידוח המקורב גדול מקוטר הליבה הבסיסי, כך שהברז לא חותך את מלוא עומק השן. זה מקל על ההברזה ומשאיר חוזק מספיק.', 'The approximate drill is larger than the basic minor diameter, so the tap does not cut the full thread depth: easier tapping, enough strength.') + '</p></div>' +
+      '<p>' + T('הקידוח המקורב גדול מקוטר הליבה הבסיסי, כך שהמברז לא חותך את מלוא עומק השן. זה מקל על ההברזה ומשאיר חוזק מספיק.', 'The approximate drill is larger than the basic minor diameter, so the tap does not cut the full thread depth: easier tapping, enough strength.') + '</p></div>' +
       '<div class="ex-step"><h4>' + T('הליכה', 'Lead') + '</h4>' + fl('', 'L = n·P = ' + n + '·' + r(P, 3) + ' = ' + r(lead, 3) + ' mm/rev') + '</div>';
   };
   var FITS = { H7: [25, 0], g6: [-9, -25], h6: [0, -16], k6: [18, 2], p6: [42, 26] };

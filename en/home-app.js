@@ -16,7 +16,7 @@ const GDT_DATA=[
   {sym:"↗",name:"Runout",en:"Runout",cat:"Runout",anim:"runout",detail:"Defines maximum wobble in a single cross-section during rotation. Datum mandatory.\n\nUse: an engine shaft, a spindle axis, a gear.\n\nSimple measurement: a dial indicator on the rotating axis."},
 ];
 let GLOSSARY=[];
-fetch('/en/glossary_en.json?v=14').then(r=>r.json()).then(d=>{GLOSSARY=d;if(document.getElementById('sec-glossary')&&document.getElementById('sec-glossary').classList.contains('active')){filterG();}}).catch(e=>console.error('glossary load failed',e));
+fetch('/en/glossary_en.json?v=15').then(r=>r.json()).then(d=>{GLOSSARY=d;if(document.getElementById('sec-glossary')&&document.getElementById('sec-glossary').classList.contains('active')){filterG();}}).catch(e=>console.error('glossary load failed',e));
 GLOSSARY.sort((a,b)=>a.he.localeCompare(b.he,'he'));
 const PITCHES={3:.5,4:.7,5:.8,6:1,8:1.25,10:1.5,12:1.75,14:2,16:2,20:2.5,24:3,27:3,30:3.5,33:3.5,36:4,39:4,42:4.5,45:4.5,48:5,52:5,56:5.5,60:5.5,64:6};
 const MATS=[
@@ -5027,7 +5027,7 @@ const STATIC_INDEX = [
   {icon:'📝',cat:'Aerospace/Defense',he:'EAR — בקרת יצוא אזרחי',en:'Export Administration Regulations',abbr:'EAR',tab:'glossary',def:'Dual-use and civilian. ECCN. Commerce Control List. Free/restricted/prohibited.'},
   {icon:'📝',cat:'Change Management',he:'MIL-STD-100',en:'MIL-STD-100 Engineering Drawing',abbr:'—',tab:'glossary',def:'A defense standard for engineering drawings. Title block, Rev, forbidden letters, symbols.'},
   {icon:'🔩',cat:'Inserts',he:'קשיח חוט',en:'Wire Thread Insert',abbr:'STI',tab:'glossary',def:'A stainless coil insert installed into an STI bore — strengthens threads in Al and protects against galvanic corrosion.'},
-  {icon:'🔩',cat:'Inserts',he:'ברז STI',en:'STI Tap',abbr:'STI',tab:'glossary',def:'A special tap for drilling Helicoil holes — larger than standard. Never use a regular tap!'},
+  {icon:'🔩',cat:'Inserts',he:'מברז STI',en:'STI Tap',abbr:'STI',tab:'glossary',def:'A special tap for drilling Helicoil holes — larger than standard. Never use a regular tap!'},
   {icon:'🔩',cat:'Inserts',he:'קשיח מוצק',en:'Solid Insert / Keensert',tab:'glossary',def:'A solid stainless insert with locking keys pressed into the host material — higher pull-out strength than a Helicoil.'},
   {icon:'🔩',cat:'Inserts',he:'מפתחות נעילה',en:'Locking Keys',tab:'glossary',def:'Four keys in a Keensert insert pressed inward after installation, preventing rotation or pull-out.'},
   {icon:'🔩',cat:'Inserts',he:'אום עיוור',en:'Rivet Nut / Blind Nut',tab:'glossary',def:'An insert installed from one side only — expands behind the panel and creates a thread in thin material without access to the other side.'},
@@ -5321,8 +5321,8 @@ const STATIC_INDEX = [
   {icon:'🔩',cat:'Threads & Fasteners',he:'אורך השקעת הברגה',en:'Thread Engagement Length',abbr:'Le',tab:'glossary',def:'The active thread length between bolt and nut. 1D steel, 1.5D aluminum, 2D plastic.'},
   {icon:'🔩',cat:'Threads & Fasteners',he:'Galling — נעילה בהברגה',en:'Thread Galling Cold Welding',tab:'glossary',def:'Cold welding between bolt and nut (especially stainless!) — jams permanently. Prevention: lubrication!'},
   {icon:'🔩',cat:'Threads & Fasteners',he:'Stud Bolt — בורג דו-ראשי',en:'Stud Bolt Double End',tab:'glossary',def:'A rod threaded on both ends with no head — for flanges and frequent re-assembly.'},
-  {icon:'🔩',cat:'Threads & Fasteners',he:'ברז ספירלי',en:'Spiral Point Tap Gun Tap',tab:'glossary',def:'A tap with chip flutes pointing forward — pushes chips ahead of the tap. Excellent for through holes.'},
-  {icon:'🔩',cat:'Threads & Fasteners',he:'ברז חליל ספירלי',en:'Spiral Flute Tap',tab:'glossary',def:'A tap with twisted flutes — pulls chips upward. For blind holes only.'},
+  {icon:'🔩',cat:'Threads & Fasteners',he:'מברז ספירלי',en:'Spiral Point Tap Gun Tap',tab:'glossary',def:'A tap with chip flutes pointing forward — pushes chips ahead of the tap. Excellent for through holes.'},
+  {icon:'🔩',cat:'Threads & Fasteners',he:'מברז חליל ספירלי',en:'Spiral Flute Tap',tab:'glossary',def:'A tap with twisted flutes — pulls chips upward. For blind holes only.'},
   {icon:'🏭',cat:'Casting',he:'יציקת שעווה אבודה',en:'Investment Casting / Lost Wax',tab:'glossary',def:'A wax pattern → a ceramic shell → metal casting. Accuracy ±0.1mm, complex shapes, almost any alloy.'},
   {icon:'🏭',cat:'Casting',he:'יציקת לחץ',en:'Die Casting',tab:'glossary',def:'Injecting molten metal into a steel mold under high pressure. Large runs, high precision, Al/Zn/Mg.'},
   {icon:'🏭',cat:'Casting',he:'יציקת חול',en:'Sand Casting',tab:'glossary',def:'Casting into a sand mold — the cheapest, any size and any alloy. Tolerance ±1-3mm.'},
@@ -5514,7 +5514,7 @@ const STATIC_INDEX = [
   {icon:'⚙️',cat:'Machining',he:'Climb vs Conventional Milling',en:'Climb Milling vs Conventional Milling',tab:'glossary',def:'Climb: chip thick→thin, good finish, preferred on CNC. Conventional: thin→thick, safer manually.'},
   {icon:'⚙️',cat:'Machining',he:'Chip Load',en:'Chip Load per Tooth / Feed per Tooth',abbr:'fz',tab:'glossary',def:'fz = F/(n×Z). The chip thickness per tooth. Below the minimum = rubbing ← heat ← a broken tool!'},
   {icon:'⚙️',cat:'Machining',he:'Coolant Through Tool',en:'Through Spindle Coolant TSC',abbr:'TSC',tab:'glossary',def:'Coolant through the spindle and tool ← fluid/air reaches the cutting edge directly. 20-70 bar.'},
-  {icon:'⚙️',cat:'Machining',he:'Tap — ברז',en:'Tapping Hand Machine Forming',tab:'glossary',def:'A tool for cutting internal threads: hand (straight flutes), machine (spiral), form (no chips!).'},
+  {icon:'⚙️',cat:'Machining',he:'Tap — מברז',en:'Tapping Hand Machine Forming',tab:'glossary',def:'A tool for cutting internal threads: hand (straight flutes), machine (spiral), form (no chips!).'},
   {icon:'🧱',cat:'Materials',he:'Duplex SS — נירוסטה דו-פאזית',en:'Duplex Stainless Steel 2205',tab:'glossary',def:'50% austenite + 50% ferrite = double the strength of 316L + excellent pitting resistance. Chemical, marine.'},
   {icon:'🧱',cat:'Materials',he:'PEEK',en:'Polyether Ether Ketone',abbr:'PEEK',tab:'glossary',def:'The high-end engineering plastic: 260°C continuous, chemical, medical. Replaces metal! Very expensive.'},
   {icon:'🧱',cat:'Materials',he:'Tungsten Carbide',en:'Cemented Carbide WC-Co',abbr:'WC',tab:'glossary',def:'WC + brazed cobalt: HV 1500+, E=600GPa. Cutting tools, wear molds, valves.'},
