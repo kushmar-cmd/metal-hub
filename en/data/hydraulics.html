@@ -39,7 +39,7 @@
 <div><span style="color:var(--orange)">F</span> = P × A &nbsp;&nbsp;<span style="color:var(--muted)">// Force [N]. P=[Pa], A=[m²]</span></div>
 <div><span style="color:var(--orange)">P</span> = F / A &nbsp;&nbsp;<span style="color:var(--muted)">// Pressure [Pa=N/m²]</span></div>
 <div style="color:var(--blue)">// Convenient pressure conversions</div>
-<div><span style="color:var(--muted)">1 bar = 100,000 Pa = 10.2 kgf/cm² = 14.5 PSI</span></div>
+<div><span style="color:var(--muted)">1 bar = 100,000 Pa = 1.02 kgf/cm² = 14.5 PSI</span></div>
 <div><span style="color:var(--muted)">1 MPa = 10 bar = 145 PSI</span></div>
 <div style="color:var(--blue)">// Flow rate and velocity</div>
 <div><span style="color:var(--orange)">Q</span> = A × v &nbsp;&nbsp;<span style="color:var(--muted)">// [m³/s] → ×60000 = [L/min]</span></div>
@@ -50,7 +50,7 @@
 <div><span style="color:var(--orange)">A_ext</span> = π×D²/4 &nbsp;&nbsp;<span style="color:var(--muted)">// Extend area (full)</span></div>
 <div><span style="color:var(--orange)">A_ret</span> = π(D²−d²)/4 &nbsp;&nbsp;<span style="color:var(--muted)">// Retract area (minus rod)</span></div>
 </div>
-<div class="tip-box">▸ Retract area is always smaller than extend area → faster retract speed at the same flow rate, but lower force!<br>▸ Typical area ratio (Regeneration): 1.6:1 to 2:1</div>
+<div class="tip-box">▸ Retract area is always smaller than extend area → faster retract speed at the same flow rate, but lower force!<br>▸ Typical area ratio (Regeneration): 1.6:1 to 2:1 (a common value, not checked against a source)</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20formulas%20pressure%20flow%20force%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -338,10 +338,12 @@ Reservoir → Suction filter → Pump → Relief valve (protection) → Directio
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Temperature Control</div>
-<div class="spec-row"><span class="spec-key">Operating Range</span><span class="spec-val">30-60°C ideal</span></div>
-<div class="spec-row"><span class="spec-key">Above 70°C</span><span class="spec-val">Accelerated oxidation, seal wear</span></div>
-<div class="spec-row"><span class="spec-key">Below 10°C</span><span class="spec-val">High viscosity — cavitation at suction</span></div>
-<div class="spec-row"><span class="spec-key">Oil Cooler</span><span class="spec-val">Air/Water Cooler — required above 15kW loss</span></div>
+<div class="spec-row"><span class="spec-key">Typical Range</span><span class="spec-val">43–66°C in industrial systems</span></div>
+<div class="spec-row"><span class="spec-key">Above 82°C</span><span class="spec-val">Damages most seal compounds, faster oil breakdown</span></div>
+<div class="spec-row"><span class="spec-key">Every 10°C</span><span class="spec-val">Oxidation rate roughly doubles (Arrhenius)</span></div>
+<div class="spec-row"><span class="spec-key">Cold</span><span class="spec-val">High viscosity — cavitation at suction; the limit depends on the oil grade</span></div>
+<div class="spec-row"><span class="spec-key">Oil Cooler</span><span class="spec-val">Air/Water Cooler — when the tank and lines cannot shed the heat of the losses</span></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: typical range 110–150°F per <a href="https://www.mobil.com/lubricants/-/media/project/wep/mobil/mobil-row-us-1/new-pdf/hydraulic-system-care-and-maintenance.pdf" target="_blank" rel="noopener">Mobil</a>; above 82°C per <a href="https://www.machinerylubrication.com/Articles/Print/772?id=772" target="_blank" rel="noopener">Machinery Lubrication</a>; oxidation doubling every 10°C per <a href="https://www.hydraulicspneumatics.com/hydraulic-fluids/grave-danger-energy-contamination" target="_blank" rel="noopener">Hydraulics &amp; Pneumatics</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20system%20temperature%20control%20cooling%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -355,10 +357,11 @@ Reservoir → Suction filter → Pump → Relief valve (protection) → Directio
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Comparison to Hydraulics</div>
 <div class="spec-row"><span class="spec-key">Operating Pressure</span><span class="spec-val">4-8 bar (vs. 150-350 in hydraulics)</span></div>
-<div class="spec-row"><span class="spec-key">Efficiency</span><span class="spec-val">~40% (hydraulics ~90%) — compressed air</span></div>
+<div class="spec-row"><span class="spec-key">Efficiency</span><span class="spec-val">Low: often only 10–15% of the electricity becomes useful work</span></div>
 <div class="spec-row"><span class="spec-key">Force</span><span class="spec-val">F=P×A — same formula, lower pressure</span></div>
 <div class="spec-row"><span class="spec-key">Advantages</span><span class="spec-val">Clean, safe (no fluid burst risk), fast, cheap</span></div>
 <div class="spec-row"><span class="spec-key">Disadvantages</span><span class="spec-val">Low force, noisy, imprecise (air compressibility)</span></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: compressed air system efficiency of 10–15% per the <a href="https://www.energy.gov/sites/prod/files/2014/05/f16/compressed_air1.pdf" target="_blank" rel="noopener">US Department of Energy (DOE)</a>. The pressure ranges are common values, not checked against a source.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=pneumatics%20vs%20hydraulics%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 

@@ -774,7 +774,8 @@ function calcOring(){
   const orArea=Math.PI*(d2/2)**2;
   const fill=(orArea/glandArea*100);
   const isStatic = type.indexOf('static')===0;
-  const sqOk = isStatic ? (squeeze>=15&&squeeze<=25) : (squeeze>=10&&squeeze<=20);
+  const sqR = ({static_internal:[18,25],static_face:[20,30],dynamic_axial:[10,20],dynamic_rotary:[0,10]})[type] || [10,20];   // squeeze ranges per Marco Rubber (see the squeeze card)
+  const sqOk = squeeze>=sqR[0] && squeeze<=sqR[1];
   const oid=parseFloat(document.getElementById('or-id').value)||25;
   const gid=parseFloat(document.getElementById('or-gid').value)||25.5;
   const stretch=(gid-oid)/oid*100;
@@ -783,7 +784,7 @@ function calcOring(){
   const sqColor = sqOk?'var(--green)':'var(--red)';
   const fillColor = fillOk?'var(--green)':'var(--red)';
   document.getElementById('or-result').innerHTML=
-    `לחיצה: <b style="color:${sqColor}">${squeeze.toFixed(1)}%</b> ${sqOk?'✅':'⚠️'} · מילוי: <b style="color:${fillColor}">${fill.toFixed(1)}%</b> ${fillOk?'✅':'⚠️'}<br>עומק חריץ h=<b>${h}mm</b> · חוט d₂=<b>${d2}mm</b><br>מתיחה: <b style="color:${stOk?'var(--green)':'var(--red)'}">${stretch.toFixed(1)}%</b> ${stOk?'✅':'⚠️'} <small style="color:var(--muted)">(טווח מומלץ ${isStatic?'15–25':'10–20'}% ללחיצה, 1–5% למתיחה, לפי הטבלאות בדף האטמים)</small>`;
+    `לחיצה: <b style="color:${sqColor}">${squeeze.toFixed(1)}%</b> ${sqOk?'✅':'⚠️'} · מילוי: <b style="color:${fillColor}">${fill.toFixed(1)}%</b> ${fillOk?'✅':'⚠️'}<br>עומק חריץ h=<b>${h}mm</b> · חוט d₂=<b>${d2}mm</b><br>מתיחה: <b style="color:${stOk?'var(--green)':'var(--red)'}">${stretch.toFixed(1)}%</b> ${stOk?'✅':'⚠️'} <small style="color:var(--muted)">(טווח מומלץ ${sqR[0]}–${sqR[1]}% ללחיצה, 1–5% למתיחה, לפי הטבלאות בדף האטמים)</small>`;
 }
 return {calcOring:calcOring};
 });

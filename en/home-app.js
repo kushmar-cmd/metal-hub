@@ -3638,14 +3638,14 @@ const STATIC_INDEX = [
 {t:"Al/SiC MMC — Metal Matrix Composite",icon:'⬛',cat:'Composites',he:'Al/SiC MMC — מרוכב מתכת-קרמיקה',en:'Aluminum Silicon Carbide Metal Matrix Composite',tab:'materials',def:'RM=400-500MPa · E=100-120GPa · ρ=2.80. E 50% higher than Al! Low CTE. PCD for machining.'},
 {t:"Basalt Fiber",icon:'⬛',cat:'Composites',he:'Basalt Fiber — בזלת',en:'Basalt Fiber Composite',tab:'materials',def:'RM=1000-1100MPa · E=45-50GPa · Tmax=700°C · ρ=1.90. Cheaper than CFRP, more resistant than GFRP.'},
 // ── אטמים ──
-{t:"O-ring AS568",icon:'🔵',cat:'Seals',he:'O-ring AS568 — אטם עגול',en:'O-ring AS568 Standard',tab:'seals',def:'Squeeze calculation 15-25% (static) · 10-20% (dynamic). Fill ≤80%. AS568 standard sizes.'},
+{t:"O-ring AS568",icon:'🔵',cat:'Seals',he:'O-ring AS568 — אטם עגול',en:'O-ring AS568 Standard',tab:'seals',def:'Squeeze calculation 18-30% (static) · 10-20% (reciprocating). Fill ≤80%. AS568 standard sizes.'},
 {t:"Buna-N NBR — Oil O-ring Material",icon:'🔵',cat:'Seals',he:'Buna-N NBR — חומר O-ring שמן',en:'NBR Buna-N O-ring Material',tab:'seals',def:'-40 to +120°C. Excellent for mineral oil and fuel. The most common. Not for water+steam.'},
 {t:"Viton FKM — High-Temperature O-ring Material",icon:'🔵',cat:'Seals',he:'Viton FKM — חומר O-ring חום',en:'Viton FKM O-ring Material',tab:'seals',def:'-20 to +200°C. Defense, chemical, high temp. Acid resistant.'},
 {t:"EPDM — Water O-ring Material",icon:'🔵',cat:'Seals',he:'EPDM — חומר O-ring מים',en:'EPDM O-ring Material',tab:'seals',def:'-50 to +150°C. Water, steam, brakes. Not for mineral oil!'},
 {t:"PTFE — Universal Seal Material",icon:'🔵',cat:'Seals',he:'PTFE — חומר O-ring אוניברסלי',en:'PTFE Encapsulated O-ring',tab:'seals',def:'-200 to +260°C. Aggressive chemicals, universal. FFKM (Kalrez) = most expensive.'},
 {t:"Backup Ring PTFE — High Pressure",icon:'🔵',cat:'Seals',he:'Backup Ring PTFE — לחץ גבוה',en:'Backup Ring High Pressure',tab:'seals',def:'Mandatory above 70 bar! PTFE. Prevents O-ring extrusion.'},
 {t:"U-Cup Wiper — Piston Seal",icon:'🔵',cat:'Seals',he:'U-Cup Wiper — אטם פיסטון',en:'U-Cup Piston Seal',tab:'seals',def:'Piston and rod. One-directional. Polyurethane. Up to 400 bar.'},
-{t:"Squeeze — O-ring Design",icon:'🔵',cat:'Seals',he:'לחיצה Squeeze — עיצוב O-ring',en:'O-ring Squeeze Design',tab:'seals',def:'Static 15-25% · dynamic axial 10-20% · rotary 5-15%. Fill 65-80%.'},
+{t:"Squeeze — O-ring Design",icon:'🔵',cat:'Seals',he:'לחיצה Squeeze — עיצוב O-ring',en:'O-ring Squeeze Design',tab:'seals',def:'Face seal 20-30% · static radial 18-25% · reciprocating 10-20% · rotary 0-10%. Nominal fill about 75%.'},
 // ── קפיצים ──
 {t:"Spring Rate k",icon:'🌀',cat:'Springs',he:'קצב קפיץ k — Spring Rate',en:'Spring Rate Stiffness',tab:'springs',def:'k = Gd⁴/(8D³n) [N/mm]. G=shear modulus. d=wire. D=mean diameter. n=active coils.'},
 {t:"Wahl Factor — Spring Stress Concentration",icon:'🌀',cat:'Springs',he:'Wahl Factor — ריכוז מאמצים קפיץ',en:'Wahl Correction Factor',tab:'springs',def:'Kw = (4C-1)/(4C-4) + 0.615/C. C=D/d. Corrects for curvature + direct shear.'},
@@ -4962,7 +4962,7 @@ const STATIC_INDEX = [
   {icon:'⚙️',cat:'Gears',he:'Lewis Stress — מאמץ שן Lewis',en:'Lewis Bending Stress',abbr:'σ',tab:'glossary',def:'σ = Ft×Kv/(b×m×Y). Y=form factor (0.245-0.422). Kv=dynamic factor.'},
   {icon:'⚙️',cat:'Gears',he:'Profile Shift — הזזת פרופיל',en:'Profile Shift',abbr:'x',tab:'glossary',def:'Shifting the tool relative to the gear. x>0 = outward. x<0 = inward. Prevents undercutting.'},
   {icon:'⚙️',cat:'Gears',he:'AGMA Quality',en:'AGMA Gear Quality Standard',abbr:'AGMA',tab:'glossary',def:'Q6-Q13. Q6=general, Q10=precision, Q13=ultra. DIN 1-12 (reversed).'},
-  {icon:'💧',cat:'Seals',he:'O-ring Squeeze',en:'O-ring Compression Squeeze',abbr:'—',tab:'glossary',def:'Percent squeeze = (d2−h)/d2×100. Static 15-25%, dynamic 10-20%.'},
+  {icon:'💧',cat:'Seals',he:'O-ring Squeeze',en:'O-ring Compression Squeeze',abbr:'—',tab:'glossary',def:'Percent squeeze = (d2−h)/d2×100. Static 18-30%, reciprocating 10-20%.'},
   {icon:'💧',cat:'Seals',he:'O-ring Fill',en:'O-ring Groove Fill',abbr:'—',tab:'glossary',def:'O-ring volume as a percent of groove volume. 65-80%. Above 80% = extrusion under heat.'},
   {icon:'💧',cat:'Seals',he:'AS568',en:'AS568 O-ring Standard Size',abbr:'AS568',tab:'glossary',def:'The American standard for O-ring sizes. -006 to -475. d1=inner diameter, d2=cord.'},
   {icon:'💧',cat:'Seals',he:'Backup Ring',en:'Backup Ring Anti-Extrusion',abbr:'—',tab:'glossary',def:'PTFE. Mandatory above 70 bar! Prevents O-ring extrusion into the groove corner.'},
@@ -6166,7 +6166,8 @@ function calcOring(){
   const glandArea=h*w;
   const orArea=Math.PI*(d2/2)**2;
   const fill=(orArea/glandArea*100);
-  const sqOk = type==='static' ? (squeeze>=15&&squeeze<=25) : (squeeze>=10&&squeeze<=20);
+  const sqR = ({static_internal:[18,25],static_face:[20,30],dynamic_axial:[10,20],dynamic_rotary:[0,10]})[type] || [10,20];   // squeeze ranges per Marco Rubber (see the squeeze card)
+  const sqOk = squeeze>=sqR[0] && squeeze<=sqR[1];
   const fillOk = fill<=80;
   const sqColor = sqOk?'var(--green)':'var(--red)';
   const fillColor = fillOk?'var(--green)':'var(--red)';

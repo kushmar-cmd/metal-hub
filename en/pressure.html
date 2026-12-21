@@ -271,13 +271,14 @@ A complete engineering guide to pressure testing and cryogenic engineering: <b>h
 <div class="mc-title" style="color:var(--cyan,#67e8f9)">Pneumatic Principles</div>
 <div><span class="mc-badge b-red">High Risk!</span><span class="mc-badge b-blue">Air / N₂</span></div>
 <div class="spec-row"><span class="spec-key">Principle</span><span class="spec-val">Raising pressure with air/inert gas — high stored energy!</span></div>
-<div class="spec-row"><span class="spec-key">Test Pressure</span><span class="spec-val">1.1 × Design Pressure (ASME B31.3) — lower than hydro!</span></div>
+<div class="spec-row"><span class="spec-key">Test Pressure</span><span class="spec-val">At least 1.1 × design pressure and no more than 1.33 × (ASME B31.3) — lower than hydro!</span></div>
 <div class="spec-row"><span class="spec-key">When Required</span><span class="spec-val">When water isn't allowed (catalyst, O₂ lines, drying not feasible)</span></div>
-<div class="spec-row"><span class="spec-key">Danger!</span><span class="spec-val">Compressed gas = explosion! ×1000 the energy of liquid!</span></div>
+<div class="spec-row"><span class="spec-key">Danger!</span><span class="spec-val">Compressed gas = explosion! It stores far more energy than liquid at the same pressure and volume</span></div>
 <div class="spec-row"><span class="spec-key">Protection</span><span class="spec-val">Barricade / safety distance / remote monitoring</span></div>
-<div class="spec-row"><span class="spec-key">Pressurization</span><span class="spec-val">Gradual! 25% → 50% → 75% → 100% with a hold at each step</span></div>
+<div class="spec-row"><span class="spec-key">Pressurization</span><span class="spec-val">Gradual: up to half the test pressure or 170 kPa (whichever is lower), a preliminary check of the joints, then in steps</span></div>
 <div class="spec-row"><span class="spec-key">Inert Gas</span><span class="spec-val">N₂ preferred — ← ← prevents oxidation + safe</span></div>
-<div class="tip-box">▸ <b>Prohibited:</b> pneumatic testing without safety engineer approval!<br>▸ <b>Relief Valve:</b> mandatory at 1.1× test pressure<br>▸ <b>Stored Energy:</b> E = P×V — a ⌀6" pipe 100m long at 10 bar = like TNT!<br>▸ <b>Sensitive Leak Test:</b> soap solution / Snoop — bubble testing</div>
+<div class="tip-box">▸ <b>Prohibited:</b> pneumatic testing without safety engineer approval!<br>▸ <b>Relief Valve:</b> mandatory. Set no higher than the test pressure plus the lesser of 345 kPa or 10% of it<br>▸ <b>Sensitive Leak Test:</b> soap solution / Snoop — bubble testing</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: test pressure and relief device per ASME B31.3 paras 345.5.2 and 345.5.4, as given by <a href="https://industrialmonitordirect.com/blogs/knowledgebase/asme-b313-pneumatic-test-psv-sizing-34552-requirements" target="_blank" rel="noopener">Industrial Monitor Direct</a>; pressurization steps per para 345.5.5 (<a href="https://www.scribd.com/document/362452280/345-docx" target="_blank" rel="noopener">text of the paragraph</a>).</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=pneumatic+pressure+test+safety+procedure+nitrogen+piping" target="_blank">🔎 Search YouTube</a>
 </div>
 
@@ -412,10 +413,11 @@ A complete engineering guide to pressure testing and cryogenic engineering: <b>h
 <div><span class="mc-badge b-blue">ASTM E23</span><span class="mc-badge b-orange">Low Temp.</span></div>
 <div class="spec-row"><span class="spec-key">Principle</span><span class="spec-val">A pendulum hammer → a V-Notch specimen → fracture energy (Joules)</span></div>
 <div class="spec-row"><span class="spec-key">Temperature</span><span class="spec-val">Tested at MDMT or lower</span></div>
-<div class="spec-row"><span class="spec-key">Minimum Value</span><span class="spec-val">20J–27J for carbon steels (ASME VIII UCS-66)</span></div>
+<div class="spec-row"><span class="spec-key">Minimum Value</span><span class="spec-val">Carbon steel, full-size specimen: 20J average and 14J for a single specimen (ASME VIII, UG-84)</span></div>
 <div class="spec-row"><span class="spec-key">Specimen</span><span class="spec-val">10×10×55mm · V-Notch 2mm depth, 45°</span></div>
 <div class="spec-row"><span class="spec-key">Transition Curve</span><span class="spec-val">The ductile→brittle transition curve — DBTT</span></div>
 <div class="spec-row"><span class="spec-key">Use</span><span class="spec-val">Cryogenics, LNG, pressure vessels, bridges</span></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: minimum values per <a href="https://blog.projectmaterials.com/quick-answers/epc/what-is-impact-testing/" target="_blank" rel="noopener">Project Materials</a>. The UCS-66 exemption decides whether a test is needed at all; the acceptance values are in UG-84.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=Charpy+impact+test+V+notch+transition+temperature+brittle+ductile" target="_blank">🔎 Search YouTube</a>
 </div>
 
@@ -428,8 +430,8 @@ A complete engineering guide to pressure testing and cryogenic engineering: <b>h
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--cyan,#67e8f9)">Cryogenic Temperatures — Scale</div>
-<div><span class="mc-badge b-blue">Below 120K</span></div>
-<div class="spec-row"><span class="spec-key">Definition</span><span class="spec-val">Cryogenic = below 120K (−150°C)</span></div>
+<div><span class="mc-badge b-blue">Below about 120K</span></div>
+<div class="spec-row"><span class="spec-key">Definition</span><span class="spec-val">Cryogenic = below about 120K (−153°C)</span></div>
 <div class="spec-row"><span class="spec-key">LNG</span><span class="spec-val">−162°C (111K) — liquid methane</span></div>
 <div class="spec-row"><span class="spec-key">LOX</span><span class="spec-val">−183°C (90K) — liquid oxygen</span></div>
 <div class="spec-row"><span class="spec-key">LN₂</span><span class="spec-val">−196°C (77K) — liquid nitrogen</span></div>
@@ -437,6 +439,7 @@ A complete engineering guide to pressure testing and cryogenic engineering: <b>h
 <div class="spec-row"><span class="spec-key">LH₂</span><span class="spec-val">−253°C (20K) — liquid hydrogen</span></div>
 <div class="spec-row"><span class="spec-key">LHe</span><span class="spec-val">−269°C (4K) — liquid helium</span></div>
 <div class="spec-row"><span class="spec-key">Absolute Zero</span><span class="spec-val">0K = −273.15°C — absolute zero</span></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: the cryogenic range and normal boiling points per <a href="https://www.nist.gov/document/cryogenicsiipdf" target="_blank" rel="noopener">NIST, About Cryogenics</a>. Values are rounded.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=cryogenic%20temperatures%20materials%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -474,9 +477,10 @@ A complete engineering guide to pressure testing and cryogenic engineering: <b>h
 <div class="spec-row"><span class="spec-key">Principle</span><span class="spec-val">Cooling to −196°C ← converts retained austenite → martensite</span></div>
 <div class="spec-row"><span class="spec-key">Deep Cryo</span><span class="spec-val">−196°C for 24–36h → slow warming</span></div>
 <div class="spec-row"><span class="spec-key">Shallow Cryo</span><span class="spec-val">−80°C (CO₂) — less effective</span></div>
-<div class="spec-row"><span class="spec-key">Advantages</span><span class="spec-val">↑tool life ×2–5 · ↑wear resistance · ↑dimensional stability</span></div>
+<div class="spec-row"><span class="spec-key">Advantages</span><span class="spec-val">↑tool life · ↑wear resistance · ↑dimensional stability</span></div>
 <div class="spec-row"><span class="spec-key">Use</span><span class="spec-val">HSS/carbide cutting tools, F1 engines, gears, valves</span></div>
 <div class="spec-row"><span class="spec-key">Materials</span><span class="spec-val">D2, M2, H13, 52100, 440C — tool and bearing steels</span></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">The temperatures and soak times are common values, not checked against a source. The gain in tool life varies widely with material and process.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=cryogenic+treatment+tool+steel+retained+austenite+deep+cryo+process" target="_blank">🔎 Search YouTube</a>
 </div>
 

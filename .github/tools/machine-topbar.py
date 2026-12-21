@@ -4,7 +4,9 @@ the smart search box, the "topics" menu (menu.js), and the accessibility button 
 
 The page's own bar (<nav class="cn-site">) is kept: it gets id="topbar", so menu.js and the accessibility
 scripts treat it like the top bar of the other pages, and the search box takes the place of its spacer.
-The model's own day/night control stays as it is.
+The model's own day/night control stays as it is, but the page now starts in the theme the visitor chose
+on the rest of the site (localStorage "mh-theme", or the system setting), and a change made with the model's
+control is saved there too, so the whole site stays in one theme (script id="mh-theme-sync").
 
 Safe to run again: a page that already has the search box is skipped. Run it from the repository root
 after building a new machine page:
@@ -45,13 +47,32 @@ def patch(path, he):
     return True
 
 
+SYNC = ('<script id="mh-theme-sync">(function(){var b=document.body,L;try{L=localStorage.getItem(\'mh-theme\');}catch(e){}'
+        'if(L!==\'light\'&&L!==\'dark\'){L=(window.matchMedia&&window.matchMedia(\'(prefers-color-scheme: light)\').matches)?\'light\':\'dark\';}'
+        'b.dataset.theme=L;try{new MutationObserver(function(){var t=b.dataset.theme;if(t===\'light\'||t===\'dark\'){try{localStorage.setItem(\'mh-theme\',t);}catch(e){}}})'
+        '.observe(b,{attributes:true,attributeFilter:[\'data-theme\']});}catch(e){}})();</script>')
+
+
+def theme_sync(path):
+    s = open(path, encoding='utf8').read()
+    if 'id="mh-theme-sync"' in s:
+        return False
+    tag = '<body class="iso" data-theme="light">'
+    i = s.index(tag)   # the first one is the page's body; the model's code holds a template of it later
+    s = s[:i + len(tag)] + SYNC + s[i + len(tag):]
+    open(path, 'w', encoding='utf8').write(s)
+    return True
+
+
 def main():
-    n = 0
+    n = t = 0
     for p in sorted(glob.glob('machine-*.html')):
         n += patch(p, True)
+        t += theme_sync(p)
     for p in sorted(glob.glob('en/machine-*.html')):
         n += patch(p, False)
-    print('patched', n)
+        t += theme_sync(p)
+    print('patched', n, 'theme sync', t)
 
 
 if __name__ == '__main__':

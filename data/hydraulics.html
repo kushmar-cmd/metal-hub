@@ -39,7 +39,7 @@
 <div><span style="color:var(--orange)">F</span> = P × A &nbsp;&nbsp;<span style="color:var(--muted)">// כוח [N]. P=[Pa], A=[m²]</span></div>
 <div><span style="color:var(--orange)">P</span> = F / A &nbsp;&nbsp;<span style="color:var(--muted)">// לחץ [Pa=N/m²]</span></div>
 <div style="color:var(--blue)">// המרות לחץ נוחות</div>
-<div><span style="color:var(--muted)">1 bar = 100,000 Pa = 10.2 kgf/cm² = 14.5 PSI</span></div>
+<div><span style="color:var(--muted)">1 bar = 100,000 Pa = 1.02 kgf/cm² = 14.5 PSI</span></div>
 <div><span style="color:var(--muted)">1 MPa = 10 bar = 145 PSI</span></div>
 <div style="color:var(--blue)">// ספיקה ומהירות</div>
 <div><span style="color:var(--orange)">Q</span> = A × v &nbsp;&nbsp;<span style="color:var(--muted)">// [m³/s] → ×60000 = [L/min]</span></div>
@@ -50,7 +50,7 @@
 <div><span style="color:var(--orange)">A_ext</span> = π×D²/4 &nbsp;&nbsp;<span style="color:var(--muted)">// שטח הרחבה (מלא)</span></div>
 <div><span style="color:var(--orange)">A_ret</span> = π(D²−d²)/4 &nbsp;&nbsp;<span style="color:var(--muted)">// שטח כיווץ (מינוס מוט)</span></div>
 </div>
-<div class="tip-box">▸ שטח הכיווץ תמיד קטן מההרחבה → מהירות כיווץ מהירה יותר באותה ספיקה, אך כוח נמוך יותר!<br>▸ יחס שטחים טיפוסי (Regeneration): 1.6:1 עד 2:1</div>
+<div class="tip-box">▸ שטח הכיווץ תמיד קטן מההרחבה → מהירות כיווץ מהירה יותר באותה ספיקה, אך כוח נמוך יותר!<br>▸ יחס שטחים טיפוסי (Regeneration): 1.6:1 עד 2:1 (ערך מקובל, לא נבדק מול מקור)</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20formulas%20pressure%20flow%20force%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -338,10 +338,12 @@ html.light-mode .m-crater{fill:#a5672a}
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">בקרת טמפרטורה</div>
-<div class="spec-row"><span class="spec-key">טווח עבודה</span><span class="spec-val">30-60°C אידיאלי</span></div>
-<div class="spec-row"><span class="spec-key">מעל 70°C</span><span class="spec-val">חמצון מואץ, אטמים נשחקים</span></div>
-<div class="spec-row"><span class="spec-key">מתחת 10°C</span><span class="spec-val">צמיגות גבוהה — Cavitation ביניקה</span></div>
-<div class="spec-row"><span class="spec-key">מקרר שמן</span><span class="spec-val">Air/Water Cooler — נדרש מעל 15kW הפסד</span></div>
+<div class="spec-row"><span class="spec-key">טווח טיפוסי</span><span class="spec-val">43–66°C במערכות תעשייתיות</span></div>
+<div class="spec-row"><span class="spec-key">מעל 82°C</span><span class="spec-val">נזק לרוב תרכובות האטמים, פירוק מואץ של השמן</span></div>
+<div class="spec-row"><span class="spec-key">כל 10°C</span><span class="spec-val">קצב החמצון בערך מוכפל (חוק ארניוס)</span></div>
+<div class="spec-row"><span class="spec-key">בקור</span><span class="spec-val">צמיגות גבוהה — Cavitation ביניקה; הגבול תלוי בדרגת השמן</span></div>
+<div class="spec-row"><span class="spec-key">מקרר שמן</span><span class="spec-val">Air/Water Cooler — כשהמכל והצנרת לא מפזרים את חום ההפסדים</span></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: טווח טיפוסי של 110–150°F לפי <a href="https://www.mobil.com/lubricants/-/media/project/wep/mobil/mobil-row-us-1/new-pdf/hydraulic-system-care-and-maintenance.pdf" target="_blank" rel="noopener">Mobil</a>; מעל 82°C לפי <a href="https://www.machinerylubrication.com/Articles/Print/772?id=772" target="_blank" rel="noopener">Machinery Lubrication</a>; הכפלת קצב החמצון בכל 10°C לפי <a href="https://www.hydraulicspneumatics.com/hydraulic-fluids/grave-danger-energy-contamination" target="_blank" rel="noopener">Hydraulics &amp; Pneumatics</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20system%20temperature%20control%20cooling%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -355,10 +357,11 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">השוואה להידראוליקה</div>
 <div class="spec-row"><span class="spec-key">לחץ עבודה</span><span class="spec-val">4-8 bar (לעומת 150-350 בהידראוליקה)</span></div>
-<div class="spec-row"><span class="spec-key">יעילות</span><span class="spec-val">~40% (הידראוליקה ~90%) — אוויר דחיס</span></div>
+<div class="spec-row"><span class="spec-key">יעילות</span><span class="spec-val">נמוכה: בדרך כלל רק 10–15% מהחשמל הופך לעבודה מועילה</span></div>
 <div class="spec-row"><span class="spec-key">כוח</span><span class="spec-val">F=P×A — אותה נוסחה, לחץ נמוך יותר</span></div>
 <div class="spec-row"><span class="spec-key">יתרונות</span><span class="spec-val">נקי, בטוח (אין פיצוץ נוזל), מהיר, זול</span></div>
 <div class="spec-row"><span class="spec-key">חסרונות</span><span class="spec-val">כוח נמוך, רועש, לא מדויק (דחיסות אוויר)</span></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: יעילות מערכת אוויר דחוס של 10–15% לפי <a href="https://www.energy.gov/sites/prod/files/2014/05/f16/compressed_air1.pdf" target="_blank" rel="noopener">משרד האנרגיה האמריקאי (DOE)</a>. טווחי הלחץ הם ערכים מקובלים ולא נבדקו מול מקור.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=pneumatics%20vs%20hydraulics%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 

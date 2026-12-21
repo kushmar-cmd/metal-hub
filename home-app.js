@@ -3640,14 +3640,14 @@ const STATIC_INDEX = [
 {icon:'⬛',cat:'מרוכבים',he:'Al/SiC MMC — מרוכב מתכת-קרמיקה',en:'Aluminum Silicon Carbide Metal Matrix Composite',tab:'materials',def:'RM=400-500MPa · E=100-120GPa · ρ=2.80. E גבוה מ-Al ב-50%! CTE נמוך. PCD לעיבוד.'},
 {icon:'⬛',cat:'מרוכבים',he:'Basalt Fiber — בזלת',en:'Basalt Fiber Composite',tab:'materials',def:'RM=1000-1100MPa · E=45-50GPa · Tmax=700°C · ρ=1.90. זול מ-CFRP, עמיד יותר מ-GFRP.'},
 // ── אטמים ──
-{icon:'🔵',cat:'אטמים',he:'O-ring AS568 — אטם עגול',en:'O-ring AS568 Standard',tab:'seals',def:'חישוב לחיצה 15-25% (סטטי) · 10-20% (דינמי). מילוי ≤80%. AS568 גדלים סטנדרטיים.'},
+{icon:'🔵',cat:'אטמים',he:'O-ring AS568 — אטם עגול',en:'O-ring AS568 Standard',tab:'seals',def:'חישוב לחיצה 18-30% (סטטי) · 10-20% (הלוכי). מילוי ≤80%. AS568 גדלים סטנדרטיים.'},
 {icon:'🔵',cat:'אטמים',he:'Buna-N NBR — חומר O-ring שמן',en:'NBR Buna-N O-ring Material',tab:'seals',def:'−40 עד +120°C. מצוין לשמן מינרלי ודלק. הנפוץ ביותר. לא למים+קיטור.'},
 {icon:'🔵',cat:'אטמים',he:'Viton FKM — חומר O-ring חום',en:'Viton FKM O-ring Material',tab:'seals',def:'−20 עד +200°C. ביטחוני, כימיה, טמפ. גבוהה. עמיד חומצות.'},
 {icon:'🔵',cat:'אטמים',he:'EPDM — חומר O-ring מים',en:'EPDM O-ring Material',tab:'seals',def:'−50 עד +150°C. מים, קיטור, בלמים. לא לשמן מינרלי!'},
 {icon:'🔵',cat:'אטמים',he:'PTFE — חומר O-ring אוניברסלי',en:'PTFE Encapsulated O-ring',tab:'seals',def:'−200 עד +260°C. כימיה אגרסיבית, universal. FFKM (Kalrez) = יקר ביותר.'},
 {icon:'🔵',cat:'אטמים',he:'Backup Ring PTFE — לחץ גבוה',en:'Backup Ring High Pressure',tab:'seals',def:'חובה מעל 70 bar! PTFE. מניעת Extrusion של O-ring.'},
 {icon:'🔵',cat:'אטמים',he:'U-Cup Wiper — אטם פיסטון',en:'U-Cup Piston Seal',tab:'seals',def:'פיסטון ומוט. חד-כיווני. פוליאורתן. עד 400 bar.'},
-{icon:'🔵',cat:'אטמים',he:'לחיצה Squeeze — עיצוב O-ring',en:'O-ring Squeeze Design',tab:'seals',def:'סטטי 15-25% · דינמי צירי 10-20% · רוטרי 5-15%. Fill 65-80%.'},
+{icon:'🔵',cat:'אטמים',he:'לחיצה Squeeze — עיצוב O-ring',en:'O-ring Squeeze Design',tab:'seals',def:'Face Seal 20-30% · סטטי רדיאלי 18-25% · הלוכי 10-20% · רוטרי 0-10%. מילוי נומינלי כ-75%.'},
 // ── קפיצים ──
 {icon:'🌀',cat:'קפיצים',he:'קצב קפיץ k — Spring Rate',en:'Spring Rate Stiffness',tab:'springs',def:'k = Gd⁴/(8D³n) [N/mm]. G=מודול גזירה. d=חוט. D=קוטר ממוצע. n=כריכות פעילות.'},
 {icon:'🌀',cat:'קפיצים',he:'Wahl Factor — ריכוז מאמצים קפיץ',en:'Wahl Correction Factor',tab:'springs',def:'Kw = (4C-1)/(4C-4) + 0.615/C. C=D/d. מתקן עבור עקמומיות + גזירה ישירה.'},
@@ -4955,7 +4955,7 @@ const STATIC_INDEX = [
   {icon:'⚙️',cat:'גלגלי שיניים',he:'Lewis Stress — מאמץ שן Lewis',en:'Lewis Bending Stress',abbr:'σ',tab:'glossary',def:'σ = Ft×Kv/(b×m×Y). Y=מקדם צורה (0.245-0.422). Kv=דינמי.'},
   {icon:'⚙️',cat:'גלגלי שיניים',he:'Profile Shift — הזזת פרופיל',en:'Profile Shift',abbr:'x',tab:'glossary',def:'הזזת הכלי ביחס לגלגל. x>0 = הוצאה. x<0 = הכנסה. מונעת Undercutting.'},
   {icon:'⚙️',cat:'גלגלי שיניים',he:'AGMA Quality',en:'AGMA Gear Quality Standard',abbr:'AGMA',tab:'glossary',def:'Q6-Q13. Q6=כללי, Q10=דיוק, Q13=אולטרא. DIN 1-12 (הפוך).'},
-  {icon:'💧',cat:'אטמים',he:'O-ring Squeeze',en:'O-ring Compression Squeeze',abbr:'—',tab:'glossary',def:'לחיצה אחוזית = (d2−h)/d2×100. סטטי 15-25%, דינמי 10-20%.'},
+  {icon:'💧',cat:'אטמים',he:'O-ring Squeeze',en:'O-ring Compression Squeeze',abbr:'—',tab:'glossary',def:'לחיצה אחוזית = (d2−h)/d2×100. סטטי 18-30%, הלוכי 10-20%.'},
   {icon:'💧',cat:'אטמים',he:'O-ring Fill',en:'O-ring Groove Fill',abbr:'—',tab:'glossary',def:'אחוז נפח O-ring מנפח החריץ. 65-80%. מעל 80% = Extrusion בחום.'},
   {icon:'💧',cat:'אטמים',he:'AS568',en:'AS568 O-ring Standard Size',abbr:'AS568',tab:'glossary',def:'תקן אמריקאי לגדלי O-ring. -006 עד -475. d1=קוטר פנימי, d2=חוט.'},
   {icon:'💧',cat:'אטמים',he:'Backup Ring',en:'Backup Ring Anti-Extrusion',abbr:'—',tab:'glossary',def:'PTFE. חובה מעל 70 bar! מונע Extrusion של O-ring לפינת החריץ.'},
@@ -6160,7 +6160,8 @@ function calcOring(){
   const glandArea=h*w;
   const orArea=Math.PI*(d2/2)**2;
   const fill=(orArea/glandArea*100);
-  const sqOk = type==='static' ? (squeeze>=15&&squeeze<=25) : (squeeze>=10&&squeeze<=20);
+  const sqR = ({static_internal:[18,25],static_face:[20,30],dynamic_axial:[10,20],dynamic_rotary:[0,10]})[type] || [10,20];   // squeeze ranges per Marco Rubber (see the squeeze card)
+  const sqOk = squeeze>=sqR[0] && squeeze<=sqR[1];
   const fillOk = fill<=80;
   const sqColor = sqOk?'var(--green)':'var(--red)';
   const fillColor = fillOk?'var(--green)':'var(--red)';
