@@ -182,7 +182,8 @@ def build(D):
     ivec = tfidf(itext)
     kwsegs = [set(norm(x).lower() for x in str(it.get('kw', '')).split(' · ')) for it in I]   # a whole kw segment equal to a term name
     figlike = [k for k, it in enumerate(I) if re.search(r'figs$', it.get('sub') or '') or it.get('al')
-               or (it.get('tab', '') + '/' + (it.get('sub') or '')) in ('machining/pics', 'machining/geom', 'machining/example', 'heat/diag')]
+               or (it.get('tab', '') + '/' + (it.get('sub') or '')) in ('machining/pics', 'machining/geom', 'machining/example', 'heat/diag')
+               or (it.get('tab') == 'machining' and it.get('sub') == 'cnc' and it.get('icon') in ('📐', '🧮'))]   # batch 14 drawings in the CNC tab
     items_by_tab = defaultdict(list)
     for k, it in enumerate(I):
         items_by_tab[(it.get('tab', ''), it.get('cat', ''))].append(k)

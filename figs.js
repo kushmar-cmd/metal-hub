@@ -850,6 +850,68 @@
       '<table class="ex-t"><tr><th>' + T('חומר', 'Material') + '</th><th>ρ (g/cm³)</th><th>' + T('מסה (גרם)', 'mass (g)') + '</th></tr>' + rows + '</table>' +
       '<p class="ex-res">' + T('מסה ', 'm = ') + L(r(V / 1000 * M[1] / 1000, 3) + ' kg') + '</p>';
   };
+  CALC['mrr-ex'] = function (c) {   // batch 14: material removal rate (Sandvik formulas)
+    var out = c.querySelector('[data-ex="out"]'), m = sel(c, 'm'), vc = num(c, 'vc'), ap = num(c, 'ap'), fn = num(c, 'fn'), ae = num(c, 'ae'), D = num(c, 'D'), z = num(c, 'z'), fz = num(c, 'fz'), V = num(c, 'V');
+    if (!(vc > 0 && ap > 0 && V > 0)) { bad(out, 'צריך ערכים חיוביים.', 'Enter positive values.'); return; }
+    var Q, h = '';
+    if (m === 't') {
+      if (!(fn > 0)) { bad(out, 'צריך הזנה לסיבוב חיובית.', 'Enter a positive feed per revolution.'); return; }
+      Q = vc * ap * fn;
+      h = step(T('1. קצב הסרה בחריטה', '1. Turning removal rate'), fl('Q', 'vc · ap · fn = ' + r(vc, 0) + ' × ' + r(ap, 2) + ' × ' + r(fn, 3) + ' = ' + r(Q, 1) + ' cm³/min'));
+    } else {
+      if (!(ae > 0 && D > 0 && z >= 1 && fz > 0)) { bad(out, 'צריך ⁦ae⁩, ⁦D⁩, ⁦z⁩ ו-⁦fz⁩ חיוביים.', 'Enter positive ae, D, z and fz.'); return; }
+      if (ae > D) { bad(out, '⁦ae⁩ לא יכול להיות גדול מהקוטר.', 'ae cannot exceed the diameter.'); return; }
+      var n = 1000 * vc / (Math.PI * D), vf = fz * z * n;
+      Q = ap * ae * vf / 1000;
+      h = step(T('1. סל"ד והזנת שולחן', '1. Spindle speed and table feed'), fl('n', '1000 · ' + r(vc, 0) + ' / (π · ' + r(D, 1) + ') = ' + r(n, 0) + ' rpm') + fl('vf', r(fz, 3) + ' × ' + r(z, 0) + ' × ' + r(n, 0) + ' = ' + r(vf, 0) + ' mm/min')) +
+          step(T('2. קצב הסרה בכרסום', '2. Milling removal rate'), fl('Q', 'ap · ae · vf / 1000 = ' + r(ap, 2) + ' × ' + r(ae, 2) + ' × ' + r(vf, 0) + ' / 1000 = ' + r(Q, 1) + ' cm³/min'));
+    }
+    var t = V / Q;
+    out.innerHTML = h + step(T((m === 't' ? '2' : '3') + '. זמן להסרת הנפח', (m === 't' ? '2' : '3') + '. Time to remove the volume'), fl('t', r(V, 1) + ' / ' + r(Q, 1) + ' = ' + r(t, 2) + ' min')) +
+      '<p class="ex-res">Q = ' + L(r(Q, 1) + ' cm³/min') + ' · ' + T('זמן ', 't = ') + L(r(t, 2) + ' min') + '</p>' +
+      '<p class="ex-demo">' + T('זמן חיתוך תאורטי בלבד.', 'Theoretical cutting time only.') + '</p>';
+  };
+  CALC['defl-ex'] = function (c) {   // batch 14: cantilever deflection of an end mill (Mitsubishi Materials)
+    var out = c.querySelector('[data-ex="out"]'), D = num(c, 'D'), Lh = num(c, 'L'), F = num(c, 'F'), E = +sel(c, 'E');
+    if (!(D > 0 && Lh > 0 && F > 0 && E > 0)) { bad(out, 'צריך ערכים חיוביים.', 'Enter positive values.'); return; }
+    var Em = E * 1000, rows = [0.8, 0.7].map(function (k) { var De = k * D, I = Math.PI * Math.pow(De, 4) / 64, y = F * Math.pow(Lh, 3) / (3 * Em * I); return [k, De, I, y]; });
+    var y2 = F * Math.pow(Lh / 2, 3) / (3 * Em * Math.PI * Math.pow(0.8 * D, 4) / 64);
+    out.innerHTML =
+      step(T('1. קוטר שקול ומומנט התמד', '1. Equivalent diameter and second moment'), rows.map(function (q) { return fl(T('ב-', 'at ') + r(q[0] * 100, 0) + '%', 'D = ' + r(q[1], 2) + ' mm, I = π·D⁴/64 = ' + r(q[2], 1) + ' mm⁴'); }).join('')) +
+      step(T('2. כפיפה בקצה', '2. Tip deflection'), fl('δ', 'F·L³ / (3·E·I), E = ' + r(E, 0) + ' GPa = ' + r(Em, 0) + ' N/mm²') + rows.map(function (q) { return fl(r(q[0] * 100, 0) + '%', r(F, 0) + ' × ' + r(Lh, 0) + '³ / (3 × ' + r(Em, 0) + ' × ' + r(q[2], 1) + ') = ' + r(q[3] * 1000, 1) + ' µm'); }).join('')) +
+      step(T('3. אם מקצרים את הבליטה בחצי', '3. Halving the overhang'), fl('δ', r(y2 * 1000, 1) + ' µm') + '<p>' + T('פי ⁦8⁩ פחות, כי הכפיפה תלויה ב-⁦L³⁩.', '8 times less, because deflection goes with L³.') + '</p>') +
+      '<p class="ex-res">δ ≈ ' + L(r(rows[0][3] * 1000, 0) + '–' + r(rows[1][3] * 1000, 0) + ' µm') + '</p>';
+  };
+  CALC['runout-ex'] = function (c) {   // batch 14: two-flute chip load with runout (geometry)
+    var out = c.querySelector('[data-ex="out"]'), fz = num(c, 'fz'), t = num(c, 'tir');
+    if (!(fz > 0 && t >= 0)) { bad(out, 'צריך הזנה חיובית וזריקה לא שלילית.', 'Enter a positive feed and a non-negative runout.'); return; }
+    var hi = fz + t, lo = fz - t, cut = lo > 0;
+    if (!cut) { hi = 2 * fz; lo = 0; }
+    out.innerHTML =
+      step(T('1. עומס כל שן', '1. Load on each tooth'), fl(T('ארוכה', 'long'), (cut ? r(fz, 3) + ' + ' + r(t, 3) + ' = ' : '2 × ' + r(fz, 3) + ' = ') + r(hi, 3) + ' mm') +
+        fl(T('קצרה', 'short'), cut ? r(fz, 3) + ' − ' + r(t, 3) + ' = ' + r(lo, 3) + ' mm' : '<span dir="' + (EN ? 'ltr' : 'rtl') + '">' + T('לא חותכת (⁦TIR ≥ fz⁩)', 'does not cut (TIR ≥ fz)') + '</span>')) +
+      step(T('2. השוואה לכלי בלי זריקה', '2. Against a tool with no runout'), fl(T('שן ארוכה', 'long tooth'), r(hi / fz * 100, 0) + '% ' + T('מ-⁦fz⁩', 'of fz')) +
+        (cut ? fl(T('יחס', 'ratio'), r(hi / lo, 2) + ' : 1') : '')) +
+      '<p class="ex-res">' + T('השן הארוכה נושאת ', 'The long tooth carries ') + L(r(hi / (hi + lo) * 100, 0) + '%') + T(' מהעבודה', ' of the work') + '</p>';
+  };
+  CALC['g83-ex'] = function (c) {   // batch 14: G83 peck sequence (Haas)
+    var out = c.querySelector('[data-ex="out"]'), z = num(c, 'z'), R = num(c, 'r'), q = num(c, 'q'), F = num(c, 'f'), d = num(c, 'd');
+    if (!(z > 0 && R >= 0 && q > 0 && F > 0 && d >= 0)) { bad(out, 'צריך ערכים חיוביים.', 'Enter positive values.'); return; }
+    if (d >= q) { bad(out, 'מרווח החזרה צריך להיות קטן מעומק הניקור.', 'The return clearance must be smaller than the peck depth.'); return; }
+    var depths = [], zz = R;
+    while (zz > -z + 1e-9 && depths.length < 200) { zz = Math.max(zz - q, -z); depths.push(zz); }
+    if (depths.length >= 200) { bad(out, 'יותר מדי ניקורים. הגדל את ⁦Q⁩.', 'Too many pecks. Increase Q.'); return; }
+    var n = depths.length, feed = (R + z) + (n - 1) * d, moves = 1 + n + (n - 1) * 2 + 1;
+    var g = function (x) { var t = String(+(+x).toFixed(3)); return t.indexOf('.') < 0 ? t + '.' : t; };
+    var list = depths.map(function (v) { return 'Z' + g(v); }).join('  ');
+    out.innerHTML =
+      step(T('1. השורה בתוכנית', '1. The program line'), fl('', 'G98 G83 Z-' + g(z) + ' R' + g(R) + ' Q' + g(q) + ' F' + r(F, 0))) +
+      step(T('2. עומק כל ניקור', '2. Depth of each peck'), fl('n = ' + n, list)) +
+      step(T('3. אורך וזמן בהזנה', '3. Feed length and time'), fl(T('אורך', 'length'), '(' + r(R, 2) + ' + ' + r(z, 2) + ') + (' + n + ' − 1) × ' + r(d, 2) + ' = ' + r(feed, 2) + ' mm') +
+        fl(T('זמן', 'time'), r(feed, 2) + ' / ' + r(F, 0) + ' = ' + r(feed / F * 60, 1) + ' s')) +
+      step(T('4. כמה תנועות השורה מחליפה', '4. How many moves the line replaces'), '<p>' + T('ירידה ל-⁦R⁩, ', 'rapid to R, ') + L(n) + T(' קידוחים, ', ' feeds, ') + L(2 * (n - 1)) + T(' נסיגות וחזרות וחזרה סופית: ', ' retracts and returns, and a final return: ') + L(moves) + T(' תנועות', ' moves') + '</p>') +
+      '<p class="ex-res">' + L(n) + T(' ניקורים · ', ' pecks · ') + L(r(feed / F * 60, 1) + ' s') + T(' בהזנה', ' at feed') + '</p>';
+  };
   function runFig(cd) { var k = cd.getAttribute('data-fig'); if (CALC[k]) { CALC[k](cd); } }
   ['input', 'change'].forEach(function (ev) {
     document.addEventListener(ev, function (e) {

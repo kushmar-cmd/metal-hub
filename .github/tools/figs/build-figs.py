@@ -509,6 +509,11 @@ def main():
         b13 = _u.module_from_spec(_spec13); _spec13.loader.exec_module(b13); b13.B = sys.modules[__name__]
         _spec12 = _u.spec_from_file_location('batch12', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch12.py'))
         b12 = _u.module_from_spec(_spec12); _spec12.loader.exec_module(b12); b12.B = sys.modules[__name__]
+        _spec14 = _u.spec_from_file_location('batch14', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch14.py'))
+        b14 = _u.module_from_spec(_spec14); _spec14.loader.exec_module(b14); b14.B = sys.modules[__name__]
+        global MCH_EXTRA_FIGS, MCH_EXTRA_EX
+        MCH_EXTRA_FIGS = b14.mch_extra_figs   # batch 14 cards inside batch 4's machining tab
+        MCH_EXTRA_EX = b14.mch_extra_ex
         global WLD_EXTRA_FIGS, WLD_EXTRA_EX
         WLD_EXTRA_FIGS = b12.wld_extra_figs   # batch 12 cards inside batch 4's welding tab
         WLD_EXTRA_EX = b12.wld_extra_ex
@@ -519,7 +524,7 @@ def main():
                               (b8, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b8.CSS8),
                               (b9, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b9.CSS9),
                               (b10, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b10.CSS10),
-                              (b11, b11.CSS11), (b13, b13.CSS13)):
+                              (b11, b11.CSS11), (b13, b13.CSS13), (b14, b14.CSS14)):
             for page, btn_anchor, sec_anchor, key, btn, build in mod.pages():
                 for path in (p + page + '.html', p + 'data/' + page + '.html'):
                     path = os.path.join(ROOT, path)

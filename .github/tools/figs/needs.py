@@ -171,6 +171,8 @@ DONE |= set(ids('851'))  # welding symbol: already on the welding page (batch 4)
 DONE |= set(ids('116 117 118 119 200 202 203 204 208 210 475 476 477 478 479 480 968 969 970 971 972'))  # welding (batch 12)
 DONE |= set(ids('76 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 451 452 506 699'))  # materials (batch 13)
 DONE |= set(ids('700'))  # weldability/CE: worked example already on the welding page (batch 4), linked from the metallurgy tab
+DONE |= set(ids('164 403 405 410 411 466 468 470 471 773 810 819 820 904 905 915 916 917 179 402 469 661 662 663 664 665 666 829 831 832 834 926 927 928 929 1015 1016'))  # machining and CNC (batch 14)
+DONE |= set(ids('774'))  # tap: drawing already on the threads page (batch 3), linked by kw
 PAGE = {'שרטוט ומימוד': 'מילון בלבד', 'GD&T': 'gdt', 'סובלנויות וכוננויות': 'tol', 'טיב פני שטח': 'surface', 'הברגות': 'threads',
         'ריתוך והלחמה': 'welding', 'ניהול שרטוטים ושינויים': 'changes', 'קיצורים בשרטוט': 'מילון בלבד', 'חומרים': 'materials / metallurgy',
         'טיפולי חום': 'heat', 'ציפויים וטיפולי שטח': 'coatings', 'ברגים וחיבורים': 'fasteners / inserts', 'בקרת איכות': 'inspection / fmea',

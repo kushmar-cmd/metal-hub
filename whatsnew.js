@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "עיבוד שבבי: שרטוטים ודוגמאות חדשים בלשונית גאומטריה וכלים: קצב הסרת חומר, כפיפת כלי וזריקה, כרסום טרוכואידי, רמפה וכרסום פנים, קידוח מרכוז וקירור דרך הכלי, שובר שבבים, מהירות פני שטח קבועה, עודף לגמר, סופר-פיניש, יישור צירים ואיזון דינמי. בלשונית תכנות CNC: מסלול הכלי ב-G83, אפס מכונה ואפס עבודה, אינטרפולציה וכרסום הברגה, גשש ומכשיר כיוון כלים, אחיזת חלקים, קולט ER ומחזיק כיווץ, כלים מונעים וציר רביעי והתפשטות תרמית. מחשבונים לקצב הסרה, כפיפה, זריקה ו-G83",
+     "en": "Machining: new drawings and examples in the geometry and tools tab: material removal rate, tool deflection and runout, trochoidal milling, ramping and face milling, spot drilling and through-tool coolant, chip breakers, constant surface speed, finishing allowance, superfinishing, shaft straightening and dynamic balancing. In the CNC programming tab: the G83 tool path, machine zero and work offsets, interpolation and thread milling, probes and tool presetters, workholding, ER collets and shrink-fit holders, live tooling and the fourth axis, and thermal growth. Calculators for removal rate, deflection, runout and G83",
+     "u": "machining.html"
+    },
+    {
      "he": "מטלורגיה: לשונית שרטוטים חדשה: עקומת מאמץ–עיבור, יחס פואסון, שלוש שיטות קשיות, עייפות ועקומת S–N, זחילה, מאמץ שיורי, חומרים מרוכבים, התפשטות ומוליכות תרמית ופריכות מימן, עם מחשבונים לניסוי מתיחה, קשיות, התארכות תרמית ומשקל חלק",
      "en": "Metallurgy: a new drawings tab: the stress–strain curve, Poisson's ratio, three hardness methods, fatigue and the S–N curve, creep, residual stress, composites, thermal expansion and conductivity and hydrogen embrittlement, with calculators for tensile test results, hardness, thermal expansion and part mass",
      "u": "metallurgy.html"

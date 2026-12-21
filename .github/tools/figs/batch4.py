@@ -195,6 +195,8 @@ def machining_tab():
         p('דוגמה: ⁦CNMG 120408⁩. ארבע האותיות מתארות צורה, זווית חופש, סבולת וסוג הקיבוע ושובר השבבים. שלושת זוגות הספרות הם גודל, עובי ורדיוס החוד: ⁦08⁩ הוא ⁦0.8⁩ מ"מ. ⁦N⁩ פירושו אינסרט שלילי, בלי זווית חופש באינסרט עצמו.', 'Example: CNMG 120408. The four letters give shape, clearance, tolerance and the fixing and chipbreaker type. The three digit pairs are size, thickness and nose radius: 08 is 0.8 mm. N means a negative insert with no clearance on the insert itself.') +
         src('מבנה הקוד לפי ⁦ISO 1832⁩, כמוסבר ב-' + a('https://www.protool-ltd.co.uk/blogs/blog/iso-turning-insert-nomenclature', 'Protool') + '; ⁦N⁩ = זווית חופש ⁦0°⁩ לפי ' + a('https://mscdirect.com/betterMRO/msc-generate-pdf/17741', 'MSC') + '. ערך מדויק לכל אות בטבלת היצרן.',
             'code layout per ISO 1832, as explained by ' + a('https://www.protool-ltd.co.uk/blogs/blog/iso-turning-insert-nomenclature', 'Protool') + '; N = 0° clearance per ' + a('https://mscdirect.com/betterMRO/msc-generate-pdf/17741', 'MSC') + '. Exact values for each letter in the maker\'s table.')))
+    if getattr(B, 'MCH_EXTRA_FIGS', None):  # batch 14 adds its machining drawings here
+        h.append(B.MCH_EXTRA_FIGS())
     h.append(models([('חריטה', 'Turning', [('lathe', 'מחרטת ⁦CNC⁩'), ('conventional-lathe', 'מחרטה קונבנציונלית'), ('swiss', 'מחרטה שוויצרית'), ('vtl', 'מחרטה אנכית'), ('multispindle-lathe', 'מחרטה רב-צירית'), ('millturn', 'חריטה-כרסום')]),
                      ('כרסום', 'Milling', [('vmc-3axis', 'מרכז עיבוד אנכי'), ('cnc-5axis', 'חמישה צירים'), ('knee-mill', 'כרסומת קונבנציונלית'), ('gantry-mill', 'כרסומת גשר'), ('hmc-pallet', 'מרכז עיבוד אופקי'), ('hbm-7axis', 'כרסומת בורינג')]),
                      ('קידוח', 'Drilling', [('pillar-drill', 'מקדחה עמודית'), ('gun-drilling', 'קידוח עמוק')]),
@@ -212,6 +214,8 @@ def machining_tab():
              '<div data-ex="out" aria-live="polite"></div>' +
              src('השבב המרבי שווה להזנה לשן כש-⁦ae⁩ גדול מהרדיוס, וקטן ממנה כש-⁦ae⁩ קטן מהרדיוס, לפי ' + a('https://www.machiningdoctor.com/calculators/chip-thinning-calculator/', 'Machining Doctor') + '; ⁦hex = fz · sin κr⁩ (פי ⁦1.4⁩ בזווית ⁦45°⁩) לפי ' + a('https://www.sandvik.coromant.com/en-us/knowledge/milling/entering-angle-and-chip-thickness', 'Sandvik Coromant') + '; ⁦n = 1000·Vc/(π·D)⁩ ו-⁦vf = fz·z·n⁩ לפי ' + a('https://www.directools.com/documents/all/Sandvik_5747275_Catalog.pdf', 'קטלוג ⁦Sandvik⁩') + '. ⁦√(1 − (1 − 2ae/D)²)⁩ הוא הסינוס של זווית הכניסה של השן, מגאומטריה.',
                  'the maximum chip equals the feed per tooth when ae is above the radius and falls below it when ae is under the radius, per ' + a('https://www.machiningdoctor.com/calculators/chip-thinning-calculator/', 'Machining Doctor') + '; hex = fz · sin κr (×1.4 at 45°) per ' + a('https://www.sandvik.coromant.com/en-us/knowledge/milling/entering-angle-and-chip-thickness', 'Sandvik Coromant') + '; n = 1000·Vc/(π·D) and vf = fz·z·n per a ' + a('https://www.directools.com/documents/all/Sandvik_5747275_Catalog.pdf', 'Sandvik catalog') + '. √(1 − (1 − 2ae/D)²) is the sine of the tooth engagement angle, from geometry.') + '</div>')
+    if getattr(B, 'MCH_EXTRA_EX', None):  # batch 14 worked examples after chip thinning
+        h.append(B.MCH_EXTRA_EX())
     h.append('</div></div>')
     return B.svg_text_fix(''.join(h))
 
