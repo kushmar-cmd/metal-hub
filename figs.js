@@ -926,6 +926,49 @@
       step(T('3. מה זה לא', '3. What it is not'), '<p>' + T('זה לא בונוס: הסבולת של החורים בדוגמה לא גדלה. כל הדוגמה זזה יחד ביחס ל-⁦Datum B⁩.', 'Not a bonus: the pattern holes\' tolerance does not grow. The whole pattern moves together relative to datum B.') + '</p>') +
       '<p class="ex-res">' + T('הזזה ', 'Shift ') + L('Ø' + r(sh, 3) + ' mm') + '</p>';
   };
+  CALC['btf-ex'] = function (c) {   // batch 16: buy-to-fly ratio
+    var out = c.querySelector('[data-ex="out"]'), a = num(c, 'a'), b = num(c, 'b'), h = num(c, 'c'), M = MAT13[sel(c, 'm')], mp = num(c, 'mp'), pr = num(c, 'pr');
+    if (!M || !(a > 0 && b > 0 && h > 0 && mp > 0 && pr >= 0)) { bad(out, 'צריך ערכים חיוביים.', 'Enter positive values.'); return; }
+    var V = a * b * h / 1000, mr = V * M[1] / 1000;
+    if (mp >= mr) { bad(out, 'החלק כבד מחומר הגלם. בדקו את המידות.', 'The part is heavier than the blank. Check the sizes.'); return; }
+    var rt = mr / mp, ch = mr - mp;
+    out.innerHTML =
+      step(T('1. משקל הגלם', '1. Blank mass'), fl('V', r(a, 0) + ' × ' + r(b, 0) + ' × ' + r(h, 0) + ' = ' + r(V, 0) + ' cm³') + fl('m', r(V, 0) + ' × ' + r(M[1], 2) + ' g/cm³ = ' + r(mr, 2) + ' kg')) +
+      step(T('2. היחס', '2. The ratio'), fl('B/F', r(mr, 2) + ' / ' + r(mp, 2) + ' = ' + r(rt, 1))) +
+      step(T('3. שבבים', '3. Chips'), fl(T('משקל', 'mass'), r(ch, 2) + ' kg = ' + r(ch / mr * 100, 0) + '%') + fl(T('עלות', 'cost'), r(ch, 2) + ' × ' + r(pr, 0) + ' = ' + r(ch * pr, 0) + ' ₪')) +
+      '<p class="ex-res">' + T('יחס ', 'Ratio ') + L(r(rt, 1) + ' : 1') + '</p>';
+  };
+  CALC['rma-ex'] = function (c) {   // batch 16: raw casting size per ISO 8062
+    var out = c.querySelector('[data-ex="out"]'), k = sel(c, 'k'), F = num(c, 'F'), A = num(c, 'rma'), C = num(c, 'ct');
+    if (!(F > 0 && A >= 0 && C >= 0)) { bad(out, 'צריך ערכים חיוביים.', 'Enter positive values.'); return; }
+    var R, f;
+    if (k === 'int2') { R = F - 2 * A - C / 2; f = 'F − 2·RMA − CT/2 = ' + r(F, 2) + ' − 2×' + r(A, 2) + ' − ' + r(C, 2) + '/2'; }
+    else if (k === 'ext1') { R = F + A + C / 2; f = 'F + RMA + CT/2 = ' + r(F, 2) + ' + ' + r(A, 2) + ' + ' + r(C, 2) + '/2'; }
+    else { R = F + 2 * A + C / 2; f = 'F + 2·RMA + CT/2 = ' + r(F, 2) + ' + 2×' + r(A, 2) + ' + ' + r(C, 2) + '/2'; }
+    if (!(R > 0)) { bad(out, 'התוצאה לא חיובית. בדקו את הערכים.', 'The result is not positive. Check the values.'); return; }
+    out.innerHTML =
+      step(T('1. גודל היציקה', '1. Raw casting size'), fl('R', f + ' = ' + r(R, 2) + ' mm')) +
+      step(T('2. הסבולת על היציקה', '2. Tolerance on the casting'), fl('R', r(R, 2) + ' ± ' + r(C / 2, 2) + ' mm')) +
+      '<p class="ex-res">' + T('גודל היציקה ', 'R = ') + L(r(R, 2) + ' mm') + '</p>';
+  };
+  var KT16 = { air: { soft: [0.33, 0.40, 0.50], med: [0.38, 0.43, 0.50], hard: [0.40, 0.45, 0.50] },
+               bot: { soft: [0.42, 0.46, 0.50], med: [0.44, 0.47, 0.50], hard: [0.46, 0.48, 0.50] },
+               coin: { soft: [0.38, 0.44, 0.50], med: [0.41, 0.46, 0.50], hard: [0.44, 0.47, 0.50] } };
+  CALC['kfac-ex'] = function (c) {   // batch 16: bend allowance and flat length (METU table, SOLIDWORKS formula)
+    var out = c.querySelector('[data-ex="out"]'), t = num(c, 't'), R = num(c, 'r'), A = num(c, 'ang'), l1 = num(c, 'l1'), l2 = num(c, 'l2'), km = num(c, 'km');
+    if (!(t > 0 && R >= 0 && A > 0 && A < 180 && l1 > 0 && l2 > 0)) { bad(out, 'צריך ערכים חיוביים וזווית בין ⁦0⁩ ל-⁦180⁩.', 'Enter positive values and an angle between 0 and 180.'); return; }
+    var row = KT16[sel(c, 'meth')][sel(c, 'mat')], q = R / t, ki = q <= 1 ? 0 : (q <= 3 ? 1 : 2), K = row[ki], man = km >= 0 && km <= 1 && String(c.querySelector('[data-ex="km"]').value) !== '';
+    if (man) K = km;
+    var BA = Math.PI * (R + K * t) * A / 180, OS = Math.tan(A * Math.PI / 360) * (R + t), BD = 2 * OS - BA, Lf = l1 + l2 - BD;
+    if (!(Lf > 0)) { bad(out, 'השפות קצרות מדי לכיפוף הזה.', 'The flanges are too short for this bend.'); return; }
+    var rng = [T('עד ⁦T⁩', 'up to T'), T('בין ⁦T⁩ ל-⁦3T⁩', 'T to 3T'), T('מעל ⁦3T⁩', 'over 3T')][ki];
+    out.innerHTML =
+      step(T('1. מקדם ⁦K⁩', '1. K-factor'), fl('R/T', r(R, 2) + ' / ' + r(t, 2) + ' = ' + r(q, 2)) + '<p>' + (man ? T('⁦K⁩ שהוזן ידנית.', 'K entered by hand.') : T('מהטבלה, טווח ', 'from the table, range ') + rng + '.') + '</p>' + fl('K', r(K, 2))) +
+      step(T('2. תוספת הכיפוף', '2. Bend allowance'), fl('BA', 'π·(' + r(R, 2) + ' + ' + r(K, 2) + '×' + r(t, 2) + ')·' + r(A, 0) + '/180 = ' + r(BA, 2) + ' mm')) +
+      step(T('3. ניכוי הכיפוף', '3. Bend deduction'), fl('OSSB', 'tan(' + r(A / 2, 1) + '°)·(' + r(R, 2) + ' + ' + r(t, 2) + ') = ' + r(OS, 2) + ' mm') + fl('BD', '2×' + r(OS, 2) + ' − ' + r(BA, 2) + ' = ' + r(BD, 2) + ' mm')) +
+      step(T('4. אורך הפריסה', '4. Flat length'), fl('L', r(l1, 1) + ' + ' + r(l2, 1) + ' − ' + r(BD, 2) + ' = ' + r(Lf, 2) + ' mm')) +
+      '<p class="ex-res">' + T('אורך פריסה ', 'Flat length ') + L(r(Lf, 2) + ' mm') + '</p>';
+  };
   function runFig(cd) { var k = cd.getAttribute('data-fig'); if (CALC[k]) { CALC[k](cd); } }
   ['input', 'change'].forEach(function (ev) {
     document.addEventListener(ev, function (e) {

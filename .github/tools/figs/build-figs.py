@@ -513,6 +513,8 @@ def main():
         b14 = _u.module_from_spec(_spec14); _spec14.loader.exec_module(b14); b14.B = sys.modules[__name__]
         _spec15 = _u.spec_from_file_location('batch15', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch15.py'))
         b15 = _u.module_from_spec(_spec15); _spec15.loader.exec_module(b15); b15.B = sys.modules[__name__]
+        _spec16 = _u.spec_from_file_location('batch16', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch16.py'))
+        b16 = _u.module_from_spec(_spec16); _spec16.loader.exec_module(b16); b16.B = sys.modules[__name__]
         global GD_EXTRA_FIGS, GD_EXTRA_EX
         GD_EXTRA_FIGS = b15.gd_extra_figs   # batch 15 cards inside batch 3's GD&T tab
         GD_EXTRA_EX = b15.gd_extra_ex
@@ -529,7 +531,7 @@ def main():
                               (b8, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b8.CSS8),
                               (b9, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b9.CSS9),
                               (b10, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b10.CSS10),
-                              (b11, b11.CSS11), (b13, b13.CSS13), (b14, b14.CSS14)):
+                              (b11, b11.CSS11), (b13, b13.CSS13), (b14, b14.CSS14), (b16, b16.CSS16)):
             for page, btn_anchor, sec_anchor, key, btn, build in mod.pages():
                 for path in (p + page + '.html', p + 'data/' + page + '.html'):
                     path = os.path.join(ROOT, path)

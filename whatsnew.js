@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "תכן לייצור (DFM): לשונית שרטוטים ודוגמאות חדשה: כללי תכן לעיבוד CNC, פינה פנימית והקלת פינה, מאפיין חתור, זווית שחרור, קרוב לצורה סופית, תוספת עיבוד ליציקה, שיפוע או רדיוס בקצוות, מניעת טעויות, מרווחים להרכבה ומקדם K בכיפוף פח, עם מחשבונים ליחס חומר גלם לחלק, לגודל יציקה ולאורך פריסה של פח",
+     "en": "Design for manufacture (DFM): a new drawings and examples tab: CNC design rules, inside corners and corner relief, undercuts, draft angle, near net shape, machining allowance on castings, chamfer or fillet on edges, mistake-proofing, assembly clearance and the K-factor in sheet bending, with calculators for buy-to-fly ratio, raw casting size and sheet flat length",
+     "u": "dfm.html"
+    },
+    {
      "he": "GD&T: שרטוטים חדשים בלשונית השרטוטים: מידה בסיסית וסמל מאפיין ייחוס, מדמה Datum, גבול חומר מרבי והזזת Datum, מסגרת בקרה מורכבת, דרישה בו-זמנית, הסימונים מסביב, \"בין\", CF, CZ ו-UF, ומצב חופשי, מצב מרוסן ומישור משיק, עם מחשבון הזזת Datum",
      "en": "GD&T: new drawings in the drawings tab: basic dimension and datum feature symbol, datum feature simulator, maximum material boundary and datum shift, the composite feature control frame, simultaneous requirement, the all-around, between, CF, CZ and UF symbols, and free state, restrained state and tangent plane, with a datum shift calculator",
      "u": "gdt.html"
