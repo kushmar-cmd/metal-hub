@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "תהליכי ייצור: שרטוטים חדשים בלשונית השרטוטים: חישול חם, קר ומדויק, זרימת גרגר, גלגול טבעות, הידרופורמינג, מטלורגיית אבקה, כרסום כימי, אלקטרופורמינג, והסרת גרדים ושפות בהקפאה",
+     "en": "Manufacturing processes: new drawings in the drawings tab: hot, cold and precision forging, grain flow, ring rolling, hydroforming, powder metallurgy, chemical milling, electroforming, and deburring and cryogenic deflashing",
+     "u": "mfgtech.html"
+    },
+    {
      "he": "תמחיר: בלשונית נוסחאות ומדדים נוספו שרטוטים של עקומת למידה, מבנה הצעת מחיר, מדרגות מחיר לכמות וייצור עצמי או רכש, ומחשבונים לעקומת למידה, הצעת מחיר, מחירון לפי כמויות, הפחתת עלות כלים, תעריף שעת מכונה, תקורה, שיעור פסולת, ייצור או רכש ומשקל חומר גלם",
      "en": "Costing: the formulas tab now has drawings of the learning curve, quote breakdown, price breaks and make or buy, and calculators for the learning curve, a quote, a price list by quantity, tooling amortization, machine hour rate, overhead, scrap rate, make or buy and raw material weight",
      "u": "pricing.html"

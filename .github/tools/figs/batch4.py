@@ -348,7 +348,7 @@ def sand_mold():
     o.append('<rect class="sm-metal" x="330" y="40" width="34" height="75" rx="10"/>')     # riser
     o.append('<rect class="sm-metal" x="320" y="100" width="12" height="15"/>')
     for x, y, lab, anc in ((80, 14, T('תעלת יציקה', 'sprue'), 'middle'), (120, 128, T('מוביל ושער', 'runner and gate'), 'middle'), (240, 160, T('חלל החלק', 'part cavity'), 'middle'),
-                           (240, 96, T('ליבה', 'core'), 'middle'), (347, 34, T('מזין', 'riser'), 'middle'), (424, 110, T('קו חלוקה', 'parting line'), 'end')):
+                           (240, 119, T('ליבה', 'core'), 'middle'), (347, 34, T('מזין', 'riser'), 'middle'), (424, 110, T('קו חלוקה', 'parting line'), 'end')):
         o.append(text(x, y, lab, 'dg-lab', anc))
     o.append(text(30, 40, T('חצי עליון', 'cope'), 'dg-ax')); o.append(text(30, 200, T('חצי תחתון', 'drag'), 'dg-ax'))
     o.append('</svg>')
@@ -402,6 +402,8 @@ def mfgtech_tab():
     h.append(card(T('כיפוף פח', 'Sheet bending'), bend_fig() +
         p('בכיפוף החוץ נמתח והפנים נלחץ, וביניהם יש שכבה שאורכה לא משתנה: הציר הניטרלי. מקדם ⁦K⁩ קובע איפה היא נמצאת. לפיו מחשבים את אורך הפח הפרוש.', 'In bending the outside stretches and the inside compresses; between them is a layer whose length does not change, the neutral axis. The K factor sets where it lies, and the flat length is worked out from it.') +
         src('ההגדרה ⁦K = t/T⁩ לפי ' + a('https://www.thefabricator.com/thefabricator/article/bending/analyzing-the-k-factor-in-sheet-metal-bending-part-ii', 'The Fabricator') + '. השרטוט סכמטי.', 'the definition K = t/T per ' + a('https://www.thefabricator.com/thefabricator/article/bending/analyzing-the-k-factor-in-sheet-metal-bending-part-ii', 'The Fabricator') + '. The drawing is schematic.')))
+    if getattr(B, 'MFG_EXTRA_FIGS', None):  # batch 19 adds its process drawings here
+        h.append(B.MFG_EXTRA_FIGS())
     h.append(models([('יציקה', 'Casting', [('sand-casting-line', 'יציקת חול'), ('investment-casting', 'יציקה בשעווה אבודה'), ('die-casting', 'יציקה בלחץ'), ('centrifugal-casting', 'יציקה צנטריפוגלית'), ('continuous-casting', 'יציקה רציפה')]),
                      ('עיצוב במתכת', 'Forming', [('forging-press', 'מכבש חישול'), ('extrusion-press', 'אקסטרוזיה'), ('thread-rolling', 'גלגול הברגות'), ('flow-forming', 'עיצוב בגלגלות'), ('metal-spinning', 'ריקוע סיבובי'), ('plate-roll', 'מערגלת פחים'), ('tube-bender', 'מכופפת צינורות')]),
                      ('עיבוד פח', 'Sheet metal', [('press-brake', 'מכופפת'), ('turret-punch', 'מנקבת צריח'), ('guillotine-shear', 'מספריים גיליוטינה'), ('deep-drawing-press', 'משיכה עמוקה'), ('progressive-die-press', 'סטמפה מתקדמת'), ('clinching-press', 'חיבור במעיכה')]),
@@ -427,7 +429,7 @@ CSS4 = '''<style>
 .m-tool2{fill:var(--card);stroke:var(--muted);stroke-dasharray:4 3}.m-weld{fill:var(--orange);opacity:.85;stroke:var(--orange)}.m-pen{fill:var(--red);opacity:.7}
 .m-dim2{stroke:var(--red);stroke-width:2}.ic-box{fill:var(--surface);stroke:var(--orange)}.ic-code{font:700 20px ui-monospace,Menlo,Consolas,monospace;fill:var(--text)}
 .ws-all{fill:none;stroke:var(--text);stroke-width:1.5}.ws-flag{fill:var(--text)}
-.sm-sand{fill:#c8b48a;opacity:.55;stroke:var(--muted)}.sm-pl{stroke:var(--blue);stroke-width:2;stroke-dasharray:8 4}.sm-metal{fill:var(--orange);opacity:.75}.sm-core{fill:#b89a62;stroke:var(--muted)}
+.sm-sand{fill:#d8c69c;stroke:var(--muted)}svg[aria-labelledby^="sm-t"] text:not(:first-of-type){fill:#1f2328}.sm-pl{stroke:var(--blue);stroke-width:2;stroke-dasharray:8 4}.sm-metal{fill:var(--orange);opacity:.75}.sm-core{fill:#b89a62;stroke:var(--muted)}
 .mdl-groups{display:grid;gap:10px}.mdl-g b{display:block;font-size:13px;margin-bottom:6px;color:var(--text)}.mdl-links{display:flex;flex-wrap:wrap;gap:6px}
 .mdl-a{display:inline-block;padding:5px 10px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--blue);font-size:12.5px;text-decoration:none}
 .mdl-a:hover,.mdl-a:focus-visible{border-color:var(--blue)}
