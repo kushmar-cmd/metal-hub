@@ -732,27 +732,29 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">מדדי ביצוע — KPIs</div>
 <div class="spec-row"><span class="spec-key">OEE</span><span class="spec-val">= Availability × Performance × Quality</span></div>
-<div class="spec-row"><span class="spec-key">OEE World Class</span><span class="spec-val">≥ 85%</span></div>
+<div class="spec-row"><span class="spec-key">OEE World Class</span><span class="spec-val">≥ 85%: זמינות 90%, ביצועים 95%, איכות 99.9%</span></div>
 <div class="spec-row"><span class="spec-key">Scrap Rate</span><span class="spec-val">= פסולת / כמות ייצור. יעד: < 2%</span></div>
 <div class="spec-row"><span class="spec-key">On-Time Delivery</span><span class="spec-val">≥ 95%. < 90% = בעיה!</span></div>
 <div class="spec-row"><span class="spec-key">Setup Ratio</span><span class="spec-val">= זמן Setup / זמן ייצור. יעד: < 15%</span></div>
 <div class="spec-row"><span class="spec-key">Spindle Utilization</span><span class="spec-val">שעות Spindle / שעות זמינות. יעד: > 60%</span></div>
 <div class="spec-row"><span class="spec-key">Cost/Part Trend</span><span class="spec-val">↓ עם Learning Curve — Wright's Law: C_n = C₁ × n^b</span></div>
 <div class="tip-box">▸ <b>Learning Curve:</b> 80% LC = כל הכפלת כמות ← ↓20% עלות<br>▸ <b>Wright's Law:</b> b = log(LC)/log(2) = log(0.8)/log(2) = −0.322</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: יעד ה-OEE ופירוקו לשלושת הגורמים לפי Seiichi Nakajima, Introduction to TPM (1984), כפי שמובא ב-<a href="https://oee.com/world-class-oee" target="_blank" rel="noopener">OEE.com</a>. יעדי הפסולת, האספקה בזמן, יחס ה-Setup וניצול הציר הם הערכה ולא נבדקו מול מקור.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=manufacturing%20KPIs%20OEE%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">תקורה — מה כולל?</div>
 <div class="spec-row"><span class="spec-key">שכירות / פחת</span><span class="spec-val">בניין, מכונות, ציוד</span></div>
-<div class="spec-row"><span class="spec-key">חשמל + מים</span><span class="spec-val">CNC = 15–40 kW × ₪0.5/kWh</span></div>
-<div class="spec-row"><span class="spec-key">Coolant + שמנים</span><span class="spec-val">החלפה כל 3–6 חודשים</span></div>
-<div class="spec-row"><span class="spec-key">כלי חיתוך</span><span class="spec-val">בדרך כלל 5–15% מעלות העיבוד</span></div>
+<div class="spec-row"><span class="spec-key">חשמל + מים</span><span class="spec-val">הספק המכונה × שעות × מחיר לקוט"ש</span></div>
+<div class="spec-row"><span class="spec-key">Coolant + שמנים</span><span class="spec-val">החלפה ותוספת לפי מצב הנוזל</span></div>
+<div class="spec-row"><span class="spec-key">כלי חיתוך</span><span class="spec-val">כ-3% מעלות החלק; בטיטניום עד כ-15%</span></div>
 <div class="spec-row"><span class="spec-key">ביטוח</span><span class="spec-val">מבנה + ציוד + אחריות מוצר</span></div>
 <div class="spec-row"><span class="spec-key">אדמיניסטרציה</span><span class="spec-val">הנה"ח, רכש, הנהלה</span></div>
 <div class="spec-row"><span class="spec-key">תחזוקה</span><span class="spec-val">Preventive + Corrective + חלפים</span></div>
 <div class="spec-row"><span class="spec-key">סה"כ טיפוסי</span><span class="spec-val">25–45% מהעלות הישירה</span></div>
-<div class="tip-box">▸ <b>מפעל קטן:</b> תקורה 25–35%<br>▸ <b>מפעל בינוני:</b> 30–40%<br>▸ <b>מפעל גדול + AS9100:</b> 35–50%<br>▸ <b>כלי חיתוך:</b> חשב 8–12% מעלות שעת מכונה</div>
+<div class="tip-box">▸ <b>מפעל קטן:</b> תקורה 25–35%<br>▸ <b>מפעל בינוני:</b> 30–40%<br>▸ <b>מפעל גדול + AS9100:</b> 35–50%</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: התעריף האחיד במתח נמוך הוא 53.83 אגורות לקוט"ש לפני מע"מ, מ-1.7.2026, לפי <a href="https://www.gov.il/BlobFolder/generalpage/tarriffbook/he/sefer_tariff_07_2026.pdf" target="_blank" rel="noopener">ספר לוחות התעריפים של רשות החשמל</a> (לוח 5.3-1, כפי שמובא ב-<a href="https://www.supermarker.themarker.com/bills/guides/time-of-use-electricity-tariff" target="_blank" rel="noopener">TheMarker</a>). מי שצרך יותר מ-40,000 קוט"ש בשנה, או מחובר ב-⁦3×200⁩ אמפר ומעלה, משלם לפי תעו"ז, שמשתנה לפי שעה ועונה. כלי חיתוך: כ-3% מעלות החלק בסקר של Sandvik Coromant לפי <a href="https://www.mmsonline.com/articles/cutting-costs-with-cutting-tools-instead-of-life-or-price-look-to-capability" target="_blank" rel="noopener">Modern Machine Shop</a>; במעבר מפלדה לטיטניום החלק יכול לעלות לכ-15% לפי <a href="https://www.secotools.com/article/122479" target="_blank" rel="noopener">Seco Tools</a>. אחוזי התקורה הכוללים ולפי גודל המפעל הם הערכה ולא נבדקו מול מקור.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=manufacturing%20overhead%20rate%20explained%20cost%20accounting" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 

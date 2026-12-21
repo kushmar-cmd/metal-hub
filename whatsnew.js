@@ -1289,7 +1289,7 @@
   var btn = document.createElement("button");
   btn.id = "wn-btn"; btn.type = "button"; btn.setAttribute("aria-haspopup", "dialog");
   btn.innerHTML = '<span class="wn-dot" aria-hidden="true"></span>' + esc(T.btn);
-  var anchor = bar.querySelector('a[title]') || bar.querySelector(".night-toggle");
+  var anchor = bar.querySelector(".night-toggle") || bar.querySelector('a[title]');
   bar.insertBefore(btn, anchor);
   var latest = WN.length ? WN[0].d : "";
   var seen = "";
