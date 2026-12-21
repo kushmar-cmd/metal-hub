@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "צנרת בדף ההידראוליקה: צינור מול צנרת וסקדיול, אוגן ואטם, ריתוך שקע מול ריתוך קצה, חיבורי צינורות, דיאגרמת ⁦P&ID⁩, מלכודת קיטור ומכת מים, עם שתי דוגמאות פתורות",
+     "en": "Piping on the hydraulics page: tube vs pipe and schedule, flange and gasket, socket vs butt weld, tube fittings, a P&ID, a steam trap and water hammer, with two worked examples",
+     "u": "hydraulics.html"
+    },
+    {
      "he": "יציקה וייצור תוספתי: שרטוטים חדשים בדף טכנולוגיות הייצור: ארבע שיטות יציקה, תוספת התכווצות (עם מחשבון מידת דגם), נקבוביות ביציקה, היתוך לייזר במיטת אבקה, זווית תלייה ותמיכות, מבנה סריג, כבישה איזוסטטית חמה וחספוס של חלקים מודפסים",
      "en": "Casting and additive manufacturing: new drawings on the manufacturing page: four casting methods, shrinkage allowance (with a pattern size calculator), casting porosity, laser powder bed fusion, overhang angle and supports, lattice structures, hot isostatic pressing and as-built roughness",
      "u": "mfgtech.html"

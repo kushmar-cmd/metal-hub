@@ -523,6 +523,10 @@ def main():
         b19 = _u.module_from_spec(_spec19); _spec19.loader.exec_module(b19); b19.B = sys.modules[__name__]
         _spec20 = _u.spec_from_file_location('batch20', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch20.py'))
         b20 = _u.module_from_spec(_spec20); _spec20.loader.exec_module(b20); b20.B = sys.modules[__name__]
+        _spec21 = _u.spec_from_file_location('batch21', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch21.py'))
+        b21 = _u.module_from_spec(_spec21); _spec21.loader.exec_module(b21); b21.B = sys.modules[__name__]
+        global HY_EXTRA_FIGS
+        HY_EXTRA_FIGS = b21.hy_extra_figs   # batch 21 cards inside batch 5's hydraulics tab
         global MFG_EXTRA_FIGS2
         MFG_EXTRA_FIGS2 = b20.mfg_extra_figs2   # batch 20 cards inside batch 4's mfgtech tab
         global MFG_EXTRA_FIGS

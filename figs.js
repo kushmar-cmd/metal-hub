@@ -1107,6 +1107,27 @@
       step(T('2. מידת הדגם', '2. Pattern size'), '<p>' + (man ? T('שיעור שהוזן ידנית.', 'Rate entered by hand.') : T('השיעור מהטבלה.', 'Rate from the table.')) + '</p>' + fl(T('דגם', 'pattern'), r(Lc, 2) + ' × ' + r(1 + s / 100, 4) + ' = ' + r(P, 2) + ' mm') + fl(T('הפרש', 'difference'), r(P - Lc, 2) + ' mm')) +
       '<p class="ex-res">' + T('מידת הדגם ', 'Pattern size ') + L(r(P, 2) + ' mm') + '</p>';
   };
+  CALC['sch-ex'] = function (c) {   // batch 21: pipe size and weight (ASME B36.10M via Project Materials, HT Pipe)
+    var out = c.querySelector('[data-ex="out"]'), n = sel(c, 'n'), sc = sel(c, 's'), Lm = num(c, 'L');
+    var tb = { '0.5': [21.3, 2.77, 3.73], '1': [33.4, 3.38, 4.55], '2': [60.3, 3.91, 5.54], '4': [114.3, 6.02, 8.56], '6': [168.3, 7.11, 10.97] }[n];
+    if (!tb || !(Lm >= 0)) { bad(out, 'צריך אורך לא שלילי.', 'Enter a non-negative length.'); return; }
+    var D = tb[0], t = sc === '80' ? tb[2] : tb[1], d = D - 2 * t, A = Math.PI * d * d / 4, w = Math.PI * (D - t) * t * 7.85 / 1000;
+    out.innerHTML =
+      step(T('1. מהטבלה', '1. From the table'), fl('OD', r(D, 1) + ' mm') + fl('t', r(t, 2) + ' mm')) +
+      step(T('2. קוטר פנימי ושטח זרימה', '2. Bore and flow area'), fl('ID', r(D, 1) + ' − 2 × ' + r(t, 2) + ' = ' + r(d, 2) + ' mm') + fl('A', 'π × ' + r(d, 2) + '² / 4 = ' + r(A, 0) + ' mm²')) +
+      step(T('3. משקל', '3. Weight'), fl('w', 'π × (' + r(D, 1) + ' − ' + r(t, 2) + ') × ' + r(t, 2) + ' × 7.85 / 1000 = ' + r(w, 2) + ' kg/m') + fl(T('משקל כולל', 'total'), r(w, 2) + ' × ' + r(Lm, 2) + ' = ' + r(w * Lm, 1) + ' kg')) +
+      '<p class="ex-res">' + T('קוטר פנימי ', 'Bore ') + L(r(d, 2) + ' mm') + T(', משקל ', ', weight ') + L(r(w, 2) + ' kg/m') + '</p>';
+  };
+  CALC['wh-ex'] = function (c) {   // batch 21: Joukowsky water hammer (Wikipedia, SimScale, COMSOL)
+    var out = c.querySelector('[data-ex="out"]'), v = num(c, 'v'), a = num(c, 'a'), rho = num(c, 'rho'), Lp = num(c, 'L'), tc = num(c, 'tc');
+    if (!(v > 0 && a > 0 && rho > 0 && Lp > 0 && tc >= 0)) { bad(out, 'צריך ערכים חיוביים וזמן סגירה לא שלילי.', 'Enter positive values and a non-negative closure time.'); return; }
+    var tcr = 2 * Lp / a, dp = rho * a * v, fast = tc <= tcr;
+    out.innerHTML =
+      step(T('1. זמן הסגירה הקריטי', '1. Critical closure time'), fl('2L/a', '2 × ' + r(Lp, 1) + ' / ' + r(a, 0) + ' = ' + r(tcr, 3) + ' s')) +
+      step(T('2. קפיצת הלחץ המלאה', '2. Full pressure jump'), fl('Δp', r(rho, 0) + ' × ' + r(a, 0) + ' × ' + r(v, 2) + ' = ' + r(dp / 1e6, 3) + ' MPa = ' + r(dp / 1e5, 1) + ' bar')) +
+      step(T('3. בדיקה', '3. Check'), '<p>' + (fast ? T('זמן הסגירה קצר מ-⁦2L/a⁩, ולכן הקפיצה המלאה חלה.', 'Closure is shorter than 2L/a, so the full jump applies.') : T('זמן הסגירה ארוך מ-⁦2L/a⁩. הקפיצה בפועל קטנה יותר, והערך כאן הוא רק גבול עליון.', 'Closure is longer than 2L/a. The real jump is smaller; the value here is only an upper bound.')) + '</p>') +
+      '<p class="ex-res">' + (fast ? T('קפיצת לחץ ', 'Pressure jump ') : T('גבול עליון ', 'Upper bound ')) + L(r(dp / 1e5, 1) + ' bar') + '</p>';
+  };
   function runFig(cd) { var k = cd.getAttribute('data-fig'); if (CALC[k]) { CALC[k](cd); } }
   ['input', 'change'].forEach(function (ev) {
     document.addEventListener(ev, function (e) {

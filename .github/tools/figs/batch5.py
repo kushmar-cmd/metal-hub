@@ -350,7 +350,7 @@ def pascal_fig():
     o.append('<rect class="m-tool" x="252" y="100" width="146" height="12"/><rect class="bb-ring" x="290" y="62" width="70" height="38"/>')
     o.append(farrow(90, 4, 90, 24)); o.append(text(98, 16, 'F1', 'dg-name'))
     o.append(farrow(325, 58, 325, 30)); o.append(text(333, 40, 'F2', 'dg-name'))
-    o.append(text(90, 130, 'A1', 'dg-name', 'middle')); o.append(text(325, 150, 'A2', 'dg-name', 'middle'))
+    o.append(text(90, 130, 'A1', 'dg-lab', 'middle')); o.append(text(325, 150, 'A2', 'dg-lab', 'middle'))
     o.append(text(235, 210, T('אותו לחץ ⁦p⁩ בכל הנוזל', 'the same pressure p everywhere'), 'dg-lab', 'middle'))
     o.append(arrow(124, 60, 124, 80)); o.append(text(130, 74, 's1', 'dg-lab'))
     o.append(arrow(414, 112, 414, 98)); o.append(text(420, 110, 's2', 'dg-lab'))
@@ -671,6 +671,8 @@ def hydraulics_tab():
     h.append(card(T('מחולל ואקום ונטורי', 'Venturi vacuum generator'), venturi_fig() +
         p('אוויר דחוס עובר דרך פיה צרה ומאיץ. בצוואר המהירות גבוהה והלחץ נמוך, ולכן אוויר נשאב מהפתח הצדדי ונוצר ואקום בכוס היניקה. אין חלקים נעים, וזה מקור הוואקום הנפוץ בתפיסת מוצרים.', 'Compressed air passes through a narrow nozzle and speeds up. At the throat the speed is high and the pressure low, so air is drawn in from the side port and a vacuum forms in the suction cup. There are no moving parts, which makes it the common vacuum source for picking parts.') +
         src(a('https://en.wikipedia.org/wiki/Vacuum_ejector', 'ויקיפדיה, ⁦Vacuum ejector⁩') + '; ' + a('https://en.wikipedia.org/wiki/Venturi_effect', 'ויקיפדיה, ⁦Venturi effect⁩') + '.', a('https://en.wikipedia.org/wiki/Vacuum_ejector', 'Wikipedia, Vacuum ejector') + '; ' + a('https://en.wikipedia.org/wiki/Venturi_effect', 'Wikipedia, Venturi effect') + '.')))
+    if getattr(B, 'HY_EXTRA_FIGS', None):  # batch 21 piping drawings
+        h.append(B.HY_EXTRA_FIGS())
     h.append('</div></div>')
     return B.svg_text_fix(''.join(h))
 
