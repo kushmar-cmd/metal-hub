@@ -99,7 +99,7 @@ header{background:var(--surface);border-bottom:1px solid var(--border);padding:1
 table{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:13px}
 th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--border);unicode-bidi:plaintext}
 th{color:var(--blue);font-weight:700;background:var(--surface)}
-.cg{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.cg{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}.cg>div{min-width:0;max-width:100%}.cg select{max-width:100%}
 .cg label{font-size:11px;color:var(--muted);display:block;margin-bottom:3px}
 .cg input,.cg select{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:5px;padding:6px 8px;font-size:12px;font-family:inherit}
 .res{background:var(--surface);border:1px solid var(--green);border-radius:7px;padding:10px 14px;margin-top:8px;font-size:13px;color:var(--green)}
@@ -1520,7 +1520,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>זמן הכנה (Setup דקות)</label><input id="pr-setup" type="number" value="20" oninput="calcPricingFull()"></div>
   <div><label>כמות בהפקה</label><input id="pr-qty" type="number" value="50" oninput="calcPricingFull()"></div>
   <div><label>תקורה (%)</label><input id="pr-oh" type="number" value="30" oninput="calcPricingFull()"></div>
-  <div><label>רווח (%)</label><input id="pr-mg" type="number" value="20" oninput="calcPricingFull()"></div>
+  <div><label>תוספת רווח על העלות (%)</label><input id="pr-mg" type="number" value="20" oninput="calcPricingFull()"></div>
 </div>
 <div class="res" id="pr-res1">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=machined%20part%20cost%20estimation%20how%20to%20price%20CNC%20parts" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
@@ -1815,18 +1815,19 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">💰 שלב 4 — סיכום ומחיר</div>
 <div style="font-size:10px;color:var(--muted);margin-bottom:8px;line-height:1.6">
-<b>תקורה</b> = עלויות שלא קשורות ישירות לחלק: שכירות, חשמל, ביטוח, הנהלה, Coolant. בדרך כלל 25-40%.<br>
-<b>רווח</b> = מה שנשאר למפעל אחרי כל ההוצאות. 15-25% טיפוסי בישראל.
+<b>תקורה</b> = עלויות שלא קשורות ישירות לחלק: שכירות, חשמל, ביטוח, הנהלה, Coolant.<br>
+<b>רווח</b> = אחוז שמוסיפים לעלות המלאה (אחרי התקורה). זה לא אחוז מהמחיר: תוספת של 15% על העלות היא רווח של כ-13% מהמחיר <a href="https://www.thefabricator.com/thefabricator/article/shopmanagement/bidding-101-for-the-metal-fabrication-job-shop-in-new-now" target="_blank" rel="noopener">לפי The Fabricator</a>.<br>
+אחוזי התקורה והרווח בשדות הם ערכי הדגמה ולא נבדקו מול מקור ישראלי.
 </div>
 <div class="cg">
   <div>
     <label>תקורה (%)</label>
-    <div style="font-size:9px;color:var(--muted)">מפעל קטן ~25%. בינוני ~30%. גדול/תעופה ~35-45%.</div>
+    <div style="font-size:9px;color:var(--muted)">אחוז שמוסיפים לעלות הישירה. ערך הדגמה.</div>
     <input id="cx-pc-oh" type="number" value="30" data-cx-input="calcFullPrice()" oninput="cxR(this,event)">
   </div>
   <div>
     <label>תוספת רווח על העלות (%)</label>
-    <div style="font-size:9px;color:var(--muted)">אחוז שמוסיפים לעלות המלאה. הרווח מתוך המחיר מוצג בסיכום. 15% = תחרותי. 20% = סביר. 25%+ = פרימיום/תעופה.</div>
+    <div style="font-size:9px;color:var(--muted)">אחוז שמוסיפים לעלות המלאה. הרווח מתוך המחיר מוצג בסיכום. ערך הדגמה.</div>
     <input id="cx-pc-margin" type="number" value="20" data-cx-input="calcFullPrice()" oninput="cxR(this,event)">
   </div>
 </div>
@@ -2543,7 +2544,7 @@ function calcFatigueGoodman(){
   const sfColor = SF>=2?'var(--green)':(SF>=1?'var(--yellow)':'var(--red)');
   document.getElementById('fat-result').innerHTML=
     `יחס ניצול Goodman: <b>${(usage*100).toFixed(1)}%</b><br>`+
-    `מקדם בטיחות עייפות (SF): <b style="color:${sfColor};font-size:16px;font-weight:800">${SF.toFixed(2)}</b>${SF<1?' ⚠️ כשל עייפות צפוי!':''}`;
+    `מקדם בטיחות עייפות (SF): <b style="color:${sfColor};font-size:16px;font-weight:800">${isFinite(SF)?SF.toFixed(2):'∞'}</b>${SF<1?' ⚠️ כשל עייפות צפוי!':''}`;
 }
 
 function calcFitCentral(){
@@ -3143,7 +3144,7 @@ function calcVonMisesCentral(){
   const sfColor = SF>=2?'var(--green)':(SF>=1.2?'var(--yellow)':'var(--red)');
   document.getElementById('vm2-result').innerHTML=
     `מאמץ Von Mises (σv): <b>${sv.toFixed(1)}</b> MPa<br>`+
-    `מקדם בטיחות (SF): <b style="color:${sfColor}">${SF.toFixed(2)}</b>${SF<1?' ⚠️ כשל!':''}`;
+    `מקדם בטיחות (SF): <b style="color:${sfColor}">${isFinite(SF)?SF.toFixed(2):'∞'}</b>${SF<1?' ⚠️ כשל!':''}`;
 }
 
 function calcWtNew(){
@@ -3593,7 +3594,7 @@ if(document.readyState==='complete')run();else window.addEventListener('load',ru
 <script src="/a11y-fix.js?v=8" defer></script>
 <script src="/fasteners-calc.js?v=1" defer></script>
 <script src="/stress-calc.js?v=1" defer></script>
-<script src="/calc-extra.js?v=4" defer></script>
+<script src="/calc-extra.js?v=6" defer></script>
 <script src="/mfg-calc.js?v=1"></script>
 <script src="/calc-init.js?v=1" defer></script>
 </body>

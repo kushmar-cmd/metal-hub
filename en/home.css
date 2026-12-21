@@ -123,7 +123,7 @@ tr:hover td{background:var(--surface)}
 
 .btn{background:var(--blue);color:#0d1117;border:none;border-radius:6px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer}
 .btn:hover{opacity:.85}
-.cg{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.cg{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}.cg>div{min-width:0;max-width:100%}.cg select{max-width:100%}
 .cg>div{display:flex;flex-direction:column;gap:3px}
 .cg label{font-size:11px;color:var(--muted)}
 .cg input,.cg select{background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:6px 9px;color:var(--text);font-size:12px}

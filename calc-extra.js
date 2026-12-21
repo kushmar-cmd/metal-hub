@@ -202,7 +202,7 @@ function calcVonMises(){
   const sfColor = SF>=2?'var(--green)':(SF>=1.2?'var(--yellow)':'var(--red)');
   document.getElementById('vm-result').innerHTML=
     `מאמץ Von Mises (σv): <b>${sv.toFixed(1)}</b> MPa<br>`+
-    `מקדם בטיחות (SF): <b style="color:${sfColor}">${SF.toFixed(2)}</b>${SF<1?' ⚠️ כשל!':''}`;
+    `מקדם בטיחות (SF): <b style="color:${sfColor}">${isFinite(SF)?SF.toFixed(2):'∞'}</b>${SF<1?' ⚠️ כשל!':''}`;
 }
 return {calcVonMises:calcVonMises,calcStrBuckling:calcStrBuckling,calcShaft:calcShaft,calcBeam:calcBeam};
 });
@@ -379,6 +379,7 @@ function calcBearing(){
   const L10rev = Math.pow(ratio, p) * 1e6;
   const L10h = L10rev / (60*n);
   const el = document.getElementById('br-result');
+  if(!(P>0) || !(C>0)){ el.innerHTML = 'הזן עומס (Fr או Fa) ודירוג עומס C גדולים מ-0.'; return; }
   el.innerHTML = `עומס שקול P = <b>${P.toFixed(0)} N</b> · L10 = <b>${Math.round(L10h).toLocaleString()} שעות</b> · C/P = <b>${ratio.toFixed(2)}</b><br><small style="color:var(--muted)">L10(מיליון סיבובים) = ${(L10rev/1e6).toFixed(1)}M</small>`;
 }
 function calcBearFull(){
@@ -654,8 +655,8 @@ function calcFullPrice(){
   document.getElementById('pc-r1').innerHTML=
     '<b>חומר:</b> '+wt+'ק\"ג × '+btf+' (BTF) × '+matPrice+'₪/ק\"ג = <b style=\"color:var(--green)\">'+matCost.toFixed(0)+'₪</b>';
   document.getElementById('pc-r2').innerHTML=
-    '<b>Setup/חלק:</b> '+(setupMin)+' דק × '+rate+'₪/hr ÷ '+qty+' = '+setupCost.toFixed(0)+'₪ · '+
-    '<b>מכונה:</b> '+machMin+' דק × '+rate+'₪/hr = '+machCost.toFixed(0)+'₪ · '+
+    '<b>Setup/חלק:</b> '+(setupMin)+' דק × '+rate+' ₪ לשעה ÷ '+qty+' = '+setupCost.toFixed(0)+'₪ · '+
+    '<b>מכונה:</b> '+machMin+' דק × '+rate+' ₪ לשעה = '+machCost.toFixed(0)+'₪ · '+
     '<b style=\"color:var(--green)\">סה\"כ '+(setupCost+machCost).toFixed(0)+'₪</b>';
   document.getElementById('pc-r3').innerHTML=
     'ציפוי '+coat+'₪ + חום '+ht+'₪ + בדיקה '+insp+'₪ + Deburr '+deb+'₪ = <b style=\"color:var(--green)\">'+finishCost.toFixed(0)+'₪</b>';

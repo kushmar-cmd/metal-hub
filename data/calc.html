@@ -1442,7 +1442,7 @@
   <div><label>זמן הכנה (Setup דקות)</label><input id="pr-setup" type="number" value="20" oninput="calcPricingFull()"></div>
   <div><label>כמות בהפקה</label><input id="pr-qty" type="number" value="50" oninput="calcPricingFull()"></div>
   <div><label>תקורה (%)</label><input id="pr-oh" type="number" value="30" oninput="calcPricingFull()"></div>
-  <div><label>רווח (%)</label><input id="pr-mg" type="number" value="20" oninput="calcPricingFull()"></div>
+  <div><label>תוספת רווח על העלות (%)</label><input id="pr-mg" type="number" value="20" oninput="calcPricingFull()"></div>
 </div>
 <div class="res" id="pr-res1">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=machined%20part%20cost%20estimation%20how%20to%20price%20CNC%20parts" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
@@ -1670,18 +1670,19 @@
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">💰 שלב 4 — סיכום ומחיר</div>
 <div style="font-size:10px;color:var(--muted);margin-bottom:8px;line-height:1.6">
-<b>תקורה</b> = עלויות שלא קשורות ישירות לחלק: שכירות, חשמל, ביטוח, הנהלה, Coolant. בדרך כלל 25-40%.<br>
-<b>רווח</b> = מה שנשאר למפעל אחרי כל ההוצאות. 15-25% טיפוסי בישראל.
+<b>תקורה</b> = עלויות שלא קשורות ישירות לחלק: שכירות, חשמל, ביטוח, הנהלה, Coolant.<br>
+<b>רווח</b> = אחוז שמוסיפים לעלות המלאה (אחרי התקורה). זה לא אחוז מהמחיר: תוספת של 15% על העלות היא רווח של כ-13% מהמחיר <a href="https://www.thefabricator.com/thefabricator/article/shopmanagement/bidding-101-for-the-metal-fabrication-job-shop-in-new-now" target="_blank" rel="noopener">לפי The Fabricator</a>.<br>
+אחוזי התקורה והרווח בשדות הם ערכי הדגמה ולא נבדקו מול מקור ישראלי.
 </div>
 <div class="cg">
   <div>
     <label>תקורה (%)</label>
-    <div style="font-size:9px;color:var(--muted)">מפעל קטן ~25%. בינוני ~30%. גדול/תעופה ~35-45%.</div>
+    <div style="font-size:9px;color:var(--muted)">אחוז שמוסיפים לעלות הישירה. ערך הדגמה.</div>
     <input id="cx-pc-oh" type="number" value="30" data-cx-input="calcFullPrice()" oninput="cxR(this,event)">
   </div>
   <div>
-    <label>רווח (%)</label>
-    <div style="font-size:9px;color:var(--muted)">רווח גולמי על המחיר. 15% = תחרותי. 20% = סביר. 25%+ = פרימיום/תעופה.</div>
+    <label>תוספת רווח על העלות (%)</label>
+    <div style="font-size:9px;color:var(--muted)">אחוז שמוסיפים לעלות המלאה. הרווח מתוך המחיר מוצג בסיכום. ערך הדגמה.</div>
     <input id="cx-pc-margin" type="number" value="20" data-cx-input="calcFullPrice()" oninput="cxR(this,event)">
   </div>
 </div>

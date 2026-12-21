@@ -202,7 +202,7 @@ function calcVonMises(){
   const sfColor = SF>=2?'var(--green)':(SF>=1.2?'var(--yellow)':'var(--red)');
   document.getElementById('vm-result').innerHTML=
     `Von Mises Stress (σv): <b>${sv.toFixed(1)}</b> MPa<br>`+
-    `Safety Factor (SF): <b style="color:${sfColor}">${SF.toFixed(2)}</b>${SF<1?' ⚠️ Failure!':''}`;
+    `Safety Factor (SF): <b style="color:${sfColor}">${isFinite(SF)?SF.toFixed(2):'∞'}</b>${SF<1?' ⚠️ Failure!':''}`;
 }
 return {calcVonMises:calcVonMises,calcStrBuckling:calcStrBuckling,calcShaft:calcShaft,calcBeam:calcBeam};
 });
@@ -373,6 +373,7 @@ function calcBearing(){
   const L10rev = Math.pow(ratio, p) * 1e6;
   const L10h = L10rev / (60*n);
   const el = document.getElementById('br-result');
+  if(!(P>0) || !(C>0)){ el.innerHTML = 'Enter a load (Fr or Fa) and a load rating C greater than 0.'; return; }
   el.innerHTML = `Equivalent load P = <b>${P.toFixed(0)} N</b> · L10 = <b>${Math.round(L10h).toLocaleString()} hours</b> · C/P = <b>${ratio.toFixed(2)}</b><br><small style="color:var(--muted)">L10 (million revolutions) = ${(L10rev/1e6).toFixed(1)}M</small>`;
 }
 function calcBearFull(){

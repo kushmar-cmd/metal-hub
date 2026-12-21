@@ -1441,7 +1441,7 @@
   <div><label>Setup Time (minutes)</label><input id="pr-setup" type="number" value="20" oninput="calcPricingFull()"></div>
   <div><label>Production Quantity</label><input id="pr-qty" type="number" value="50" oninput="calcPricingFull()"></div>
   <div><label>Overhead (%)</label><input id="pr-oh" type="number" value="30" oninput="calcPricingFull()"></div>
-  <div><label>Margin (%)</label><input id="pr-mg" type="number" value="20" oninput="calcPricingFull()"></div>
+  <div><label>Markup on cost (%)</label><input id="pr-mg" type="number" value="20" oninput="calcPricingFull()"></div>
 </div>
 <div class="res" id="pr-res1">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=machined%20part%20cost%20estimation%20how%20to%20price%20CNC%20parts" target="_blank" rel="noopener">🔎 Search YouTube</a>
@@ -1669,18 +1669,19 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">💰 Step 4 — Summary &amp; Price</div>
 <div style="font-size:10px;color:var(--muted);margin-bottom:8px;line-height:1.6">
-<b>Overhead</b> = costs not directly tied to the part: rent, electricity, insurance, management, coolant. Typically 25-40%.<br>
-<b>Margin</b> = what's left for the shop after all expenses. 15-25% is typical in Israel.
+<b>Overhead</b> = costs not directly tied to the part: rent, electricity, insurance, management, coolant.<br>
+<b>Profit</b> = a percentage added to the full cost (after overhead). It is not a share of the price: a 15% markup on cost is about a 13% margin on the price. Per <a href="https://www.thefabricator.com/thefabricator/article/shopmanagement/bidding-101-for-the-metal-fabrication-job-shop-in-new-now" target="_blank" rel="noopener">The Fabricator</a>.<br>
+The overhead and profit percentages in the fields are demo values, not checked against an Israeli source.
 </div>
 <div class="cg">
   <div>
     <label>Overhead (%)</label>
-    <div style="font-size:9px;color:var(--muted)">A small shop ~25%. Medium ~30%. Large/aerospace ~35-45%.</div>
+    <div style="font-size:9px;color:var(--muted)">Added to the direct cost. Demo value.</div>
     <input id="cx-pc-oh" type="number" value="30" data-cx-input="calcFullPrice()" oninput="cxR(this,event)">
   </div>
   <div>
-    <label>Margin (%)</label>
-    <div style="font-size:9px;color:var(--muted)">Gross margin on the price. 15% = competitive. 20% = reasonable. 25%+ = premium/aerospace.</div>
+    <label>Markup on cost (%)</label>
+    <div style="font-size:9px;color:var(--muted)">Added to the full cost. The margin on the price is shown in the summary. Demo value.</div>
     <input id="cx-pc-margin" type="number" value="20" data-cx-input="calcFullPrice()" oninput="cxR(this,event)">
   </div>
 </div>

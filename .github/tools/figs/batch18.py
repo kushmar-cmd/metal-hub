@@ -184,7 +184,7 @@ def prc_tab():
         [inp('חומר ליחידה (₪)', 'Material per part (₪)', 'mat', '40', 'any', '0'), inp('העמדה להזמנה (₪)', 'Setup per order (₪)', 'set', '500', 'any', '0'),
          inp('זמן מחזור (דקות)', 'Cycle time (min)', 'cyc', '12', 'any', '0'), inp('תעריף מכונה (₪ לשעה)', 'Machine rate (₪/h)', 'rate', '360', 'any', '0'),
          inp('גמר ליחידה (₪)', 'Finishing per part (₪)', 'fin', '15', 'any', '0'), inp('בדיקה להזמנה (₪)', 'Inspection per order (₪)', 'insp', '200', 'any', '0'),
-         inp('תקורה (%)', 'Overhead (%)', 'oh', '30', 'any', '0'), inp('רווח (%)', 'Profit (%)', 'pr', '15', 'any', '0'), inp('כמות', 'Quantity', 'q', '10', '1', '1')],
+         inp('תקורה (%)', 'Overhead (%)', 'oh', '30', 'any', '0'), inp('תוספת רווח על העלות (%)', 'Markup on cost (%)', 'pr', '15', 'any', '0'), inp('כמות', 'Quantity', 'q', '10', '1', '1')],
         src('הנוסחאות הבסיסיות שבלשונית הזו: עלות ישירה, עלות מלאה עם תקורה ומחיר עם רווח; ההעמדה מתחלקת על הכמות לפי ' + a(RAPID, 'RapidDirect') + '.',
             'the basic formulas in this tab: direct cost, full cost with overhead and price with profit; setup divided over the quantity per ' + a(RAPID, 'RapidDirect') + '.')))
     h.append(card(T('מדרגות מחיר לכמות', 'Price breaks'), pb_fig() +
@@ -194,7 +194,7 @@ def prc_tab():
     h.append(ex_card('pb-ex', T('דוגמה פתורה: מחירון לפי כמויות', 'Worked example: a price list by quantity'),
         p('מכניסים עלות קבועה להזמנה, עלות משתנה ליחידה ואחוז רווח, ומקבלים מחיר יחידה לכל מדרגה.', 'Enter the fixed cost per order, the variable cost per part and the profit to get a unit price for each tier.') + DEMO(),
         [inp('עלות קבועה להזמנה (₪)', 'Fixed cost per order (₪)', 'F', '700', 'any', '0'), inp('עלות משתנה ליחידה (₪)', 'Variable cost per part (₪)', 'v', '127', 'any', '0'),
-         inp('רווח (%)', 'Profit (%)', 'pr', '15', 'any', '0')],
+         inp('תוספת רווח על העלות (%)', 'Markup on cost (%)', 'pr', '15', 'any', '0')],
         src('עלות ליחידה ⁦= F/Q + v⁩ לפי ' + a(RAPID, 'RapidDirect') + ' ו-' + a(FICTIV, 'Fictiv') + '.', 'unit cost = F/Q + v per ' + a(RAPID, 'RapidDirect') + ' and ' + a(FICTIV, 'Fictiv') + '.')))
     h.append(ex_card('amort-ex', T('דוגמה פתורה: הפחתת עלות כלים', 'Worked example: tooling amortization'),
         p('<b>הפחתת עלות כלים</b> פורסת עלות חד-פעמית, כמו תבנית או מתקן, על מספר החלקים התקינים שהכלי ייצר. מכניסים את עלות הכלי, ערך השייר, מספר החלקים ועלות היחידה בלי הכלי.',
