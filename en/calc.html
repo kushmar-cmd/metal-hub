@@ -10,14 +10,14 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Engineering Calculators — 118 Live Tools | METAL HUB</title>
-<meta name="description" content="118 live engineering calculators: machining, tolerances and GD&amp;T, mechanics, gears, bearings, springs, hydraulics, pricing and units.">
+<title>Engineering Calculators — 96 Live Tools | METAL HUB</title>
+<meta name="description" content="96 live engineering calculators: machining, tolerances and GD&amp;T, mechanics, gears, bearings, springs, hydraulics, pricing and units.">
 <meta name="keywords" content="engineering calculator, GD&T calculator, gear ratio calculator, bearing life calculator, Cpk calculator, machining RPM calculator, unit converter engineering, spring rate calculator">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://metal.kushmar.com/en/calc.html">
-<meta property="og:title" content="Engineering Calculators — 118 Live Tools | METAL HUB">
-<meta property="og:description" content="118 live engineering calculators: machining, GD&T, mechanics, gears, bearings, springs, quality, pricing, fluids, and units.">
+<meta property="og:title" content="Engineering Calculators — 96 Live Tools | METAL HUB">
+<meta property="og:description" content="96 live engineering calculators: machining, GD&T, mechanics, gears, bearings, springs, quality, pricing, fluids, and units.">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="he_IL">
 <meta property="og:site_name" content="METAL HUB">
@@ -31,8 +31,8 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Engineering Calculators — 118 Live Tools",
-  "description": "118 live engineering calculators: machining, tolerances/GD&T, mechanics, gears, bearings, springs, quality/SPC, pricing, fluids, bonding, inserts, and units",
+  "headline": "Engineering Calculators — 96 Live Tools",
+  "description": "96 live engineering calculators: machining, tolerances/GD&T, mechanics, gears, bearings, springs, quality/SPC, pricing, fluids, bonding, inserts, and units",
   "about": ["Engineering Calculators", "GD&T Calculator", "Gear Calculator", "Bearing Life Calculator", "Cpk Calculator", "Machining Calculator"],
   "url": "https://metal.kushmar.com/en/calc.html",
   "inLanguage": "en",
@@ -168,7 +168,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="card">
 <h1 style="font-size:28px;font-weight:800;color:var(--text);margin-bottom:10px">Engineering Calculators</h1>
 <p style="font-size:13px;line-height:1.9;color:var(--muted)">
-118 live engineering calculators in one place: <b>machining</b>, tolerances and GD&amp;T, mechanics, gears, bearings, springs, quality/SPC, pricing, fluids, bonding, and inserts — with <b>linked workflows</b> that pass values between calculators.
+96 live engineering calculators in one place: <b>machining</b>, tolerances and GD&amp;T, mechanics, gears, bearings, springs, quality/SPC, pricing, fluids, bonding, and inserts — with <b>linked workflows</b> that pass values between calculators.
 </p>
 </div>
 
@@ -429,13 +429,6 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="cx-wrap">
 <div class="cx-h">New surface finish calculators</div>
 <div class="machine-grid">
-<div class="machine-card">
-<div class="mc-title">Theoretical turning finish: Ra and Rz</div>
-<div style="font-size:12px;color:var(--muted);margin-bottom:8px"><span dir="ltr" style="white-space:nowrap">Ra = fn² / (32·rε)</span> and <span dir="ltr" style="white-space:nowrap">Rz = fn² / (8·rε)</span>. Geometric value only: no tool wear, vibration or built-up edge.</div>
-<div class="cg"><div><label>fn — feed per rev (mm/rev)</label><input id="cxn-ra-fn" type="number" value="0.15" step="0.01" min="0" oninput="cxnRa()"></div><div><label>rε — nose radius (mm)</label><input id="cxn-ra-r" type="number" value="0.8" step="0.1" min="0" oninput="cxnRa()"></div></div>
-<div class="res" id="cxn-ra-res">—</div>
-<div style="font-size:11px;color:var(--muted);margin-top:8px"><b>Sources:</b> <a href="https://www.firgelliauto.com/blogs/engineering-calculators/surface-finish-calculator-theoretical-ra" target="_blank" rel="noopener" style="color:var(--blue)">Firgelli, Theoretical Ra</a> · Childs et al., Surface finishes from turning and facing with round nosed tools (CIRP Annals)</div>
-</div>
 <div class="machine-card">
 <div class="mc-title">Maximum feed for a required Ra in turning</div>
 <div style="font-size:12px;color:var(--muted);margin-bottom:8px">The inverse calculation: <span dir="ltr" style="white-space:nowrap">fn = √(32·rε·Ra)</span>. This is the theoretical maximum feed; in practice choose lower.</div>
@@ -915,20 +908,6 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 </div>
 </div>
-<div class="cx-blk" data-cx-s="stress" data-cx-init="calcVonMises()">
-<div class="card"><div class="ctitle">🧮 Von Mises Calculator — Combined Loading</div>
-<div class="machine-grid">
-<div class="machine-card">
-<div class="cg">
-  <div><label>σ — Normal Stress (MPa)</label><input id="cx-vm-s" type="number" value="150" step="5" data-cx-input="calcVonMises()" oninput="cxR(this,event)"></div>
-  <div><label>τ — Shear Stress (MPa)</label><input id="cx-vm-t" type="number" value="60" step="5" data-cx-input="calcVonMises()" oninput="cxR(this,event)"></div>
-  <div><label>Sy — Yield Strength (MPa)</label><input id="cx-vm-sy" type="number" value="350" step="10" data-cx-input="calcVonMises()" oninput="cxR(this,event)"></div>
-</div>
-<div id="cx-vm-result" class="res" style="margin-top:10px">—</div>
-</div>
-</div>
-</div>
-</div>
 <div class="cx-h">From <a href="fasteners.html">Fasteners</a></div>
 <div class="cx-blk fx" data-cx-s="fasteners" data-cx-init="fxCalcT()">
 <div class="card"><div class="ctitle">1 · Tightening torque from preload</div><p>Pick a bolt, a class and a percentage of the proof load. The calculator gives the torque from <span dir="ltr" class="fx-m">T = K·Fi·d</span> and the preload range to expect in practice for the tightening method.</p><div class="fx-cg"><div><label>Size (coarse thread)</label><select id="cx-fx1-size" data-cx-change="fxCalcT()" onchange="cxR(this,event)"><option value="3,0.5">M3 × 0.5</option><option value="4,0.7">M4 × 0.7</option><option value="5,0.8">M5 × 0.8</option><option value="6,1">M6 × 1</option><option value="8,1.25">M8 × 1.25</option><option value="10,1.5" selected>M10 × 1.5</option><option value="12,1.75">M12 × 1.75</option><option value="14,2">M14 × 2</option><option value="16,2">M16 × 2</option><option value="20,2.5">M20 × 2.5</option><option value="24,3">M24 × 3</option><option value="30,3.5">M30 × 3.5</option></select></div><div><label>Property class</label><select id="cx-fx1-cls" data-cx-change="fxCalcT()" onchange="cxR(this,event)"><option value="4.6">4.6</option><option value="5.8">5.8</option><option value="8.8" selected>8.8</option><option value="10.9">10.9</option><option value="12.9">12.9</option></select></div><div><label>Preload, % of proof load</label><input id="cx-fx1-pct" type="number" value="75" min="1" max="100" step="5" data-cx-input="fxCalcT()" oninput="cxR(this,event)"></div><div><label>Nut factor K</label><select id="cx-fx1-k" data-cx-change="fxCalcT()" onchange="cxR(this,event)"><option value="0.30">0.30 · nonplated, black</option><option value="0.20" selected>0.20 · zinc-plated / unknown</option><option value="0.18">0.18 · lubricated</option><option value="0.16">0.16 · cadmium-plated</option><option value="0.12">0.12 · anti-seize</option><option value="c">Custom value</option></select></div><div id="cx-fx1-kc-wrap" style="display:none"><label>Custom K</label><input id="cx-fx1-kc" type="number" value="0.15" min="0.05" max="0.5" step="0.01" data-cx-input="fxCalcT()" oninput="cxR(this,event)"></div><div><label>Tightening method</label><select id="cx-fx1-m" data-cx-change="fxCalcT()" onchange="cxR(this,event)"><option value="25" selected>Torque wrench ±25%</option><option value="15">Turn of the nut ±15%</option><option value="10">Load-indicating washers ±10%</option><option value="5">Elongation measurement ±5%</option><option value="1">Strain gages ±1%</option><option value="35">Feel ±35%</option></select></div></div><div class="fx-res" id="cx-fx1-res">—</div><div class="fx-note">The 75% default is the Shigley recommendation for a joint that is taken apart and reused. For a permanent joint: 90%. The result is a starting point: on a critical joint, <span dir="ltr" class="fx-m">K</span> is found by test.</div><div class="fx-src"><b>Sources:</b> <span dir="ltr"><a href="https://optimas.com/technical-resources/mechanical-physical-properties-steel-fasteners/" target="_blank" rel="noopener">ISO 898-1, values as tabulated by Optimas</a></span> · <span dir="ltr">Budynas &amp; Nisbett, Shigley's Mechanical Engineering Design, ch. 8</span> · <span dir="ltr"><a href="https://ntrs.nasa.gov/citations/19900009424" target="_blank" rel="noopener">NASA RP-1228, Fastener Design Manual (Barrett, 1990)</a></span></div></div>
@@ -1151,105 +1130,6 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 
 </div><!-- CX:start gears -->
-<div class="cx-wrap">
-<div class="cx-h">From <a href="gears.html">Gears</a></div>
-<div class="cx-blk" data-cx-s="gears" data-cx-init="calcGear()">
-<div class="machine-card" style="grid-column:span 2">
-<div class="mc-title" style="color:var(--green)">Gear Geometry Calculator</div>
-<div class="cg">
-<div><label>Module m</label>
-<select id="cx-gr-m" data-cx-change="calcGear()" onchange="cxR(this,event)">
-<option value="0.5">0.5</option><option value="0.8">0.8</option><option value="1">1</option>
-<option value="1.25">1.25</option><option value="1.5">1.5</option><option value="2" selected>2</option>
-<option value="2.5">2.5</option><option value="3">3</option><option value="4">4</option>
-<option value="5">5</option><option value="6">6</option><option value="8">8</option><option value="10">10</option>
-</select></div>
-<div><label>z — Number of Teeth</label><input id="cx-gr-z" type="number" value="20" min="6" data-cx-input="calcGear()" oninput="cxR(this,event)"></div>
-<div><label>Pressure Angle α</label>
-<select id="cx-gr-a" data-cx-change="calcGear()" onchange="cxR(this,event)">
-<option value="20" selected>20° (Standard)</option>
-<option value="14.5">14.5° (Old)</option>
-<option value="25">25° (Heavy)</option>
-</select></div>
-<div><label>Tooth Width b (mm)</label><input id="cx-gr-b" type="number" value="30" data-cx-input="calcGear()" oninput="cxR(this,event)"></div>
-</div>
-<div id="cx-gr-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20geometry%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
-<div class="cx-blk" data-cx-s="gears" data-cx-init="calcGearPair()">
-<div class="machine-card" style="grid-column:span 2">
-<div class="mc-title" style="color:var(--green)">Gear Pair Calculator</div>
-<div class="cg">
-<div><label>Module m</label>
-<select id="cx-gp-m" data-cx-change="calcGearPair()" onchange="cxR(this,event)">
-<option value="1">1</option><option value="1.5">1.5</option><option value="2" selected>2</option>
-<option value="2.5">2.5</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
-</select></div>
-<div><label>z₁ — Pinion</label><input id="cx-gp-z1" type="number" value="18" min="6" data-cx-input="calcGearPair()" oninput="cxR(this,event)"></div>
-<div><label>z₂ — Gear</label><input id="cx-gp-z2" type="number" value="54" min="6" data-cx-input="calcGearPair()" oninput="cxR(this,event)"></div>
-<div><label>n₁ — Input RPM</label><input id="cx-gp-n1" type="number" value="1450" data-cx-input="calcGearPair()" oninput="cxR(this,event)"></div>
-</div>
-<div id="cx-gp-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20pair%20calculation%20center%20distance%20explained" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
-<div class="cx-blk" data-cx-s="gears" data-cx-init="calcGearLewis()">
-<div class="machine-card" style="grid-column:span 2">
-<div class="mc-title" style="color:var(--green)">Tooth Strength Calculator — Lewis</div>
-<div class="cg">
-<div><label>Module m</label><input id="cx-gl-m" type="number" value="2" step="0.5" data-cx-input="calcGearLewis()" oninput="cxR(this,event)"></div>
-<div><label>Tooth Width b (mm)</label><input id="cx-gl-b" type="number" value="30" data-cx-input="calcGearLewis()" oninput="cxR(this,event)"></div>
-<div><label>Tangential Force Ft (N)</label><input id="cx-gl-ft" type="number" value="2000" data-cx-input="calcGearLewis()" oninput="cxR(this,event)"></div>
-<div><label>Form Factor Y</label>
-<select id="cx-gl-y" data-cx-change="calcGearLewis()" onchange="cxR(this,event)">
-<option value="0.245">z=12 → Y=0.245</option><option value="0.261">z=14 → Y=0.261</option>
-<option value="0.277">z=16 → Y=0.277</option><option value="0.290">z=18 → Y=0.290</option>
-<option value="0.308" selected>z=20 → Y=0.308</option><option value="0.322">z=25 → Y=0.322</option>
-<option value="0.340">z=30 → Y=0.340</option><option value="0.355">z=35 → Y=0.355</option>
-<option value="0.369">z=40 → Y=0.369</option><option value="0.390">z=50 → Y=0.390</option>
-<option value="0.408">z=75 → Y=0.408</option><option value="0.422">z=∞ → Y=0.422</option>
-</select></div>
-<div><label>Dynamic Factor Kv</label>
-<select id="cx-gl-kv" data-cx-change="calcGearLewis()" onchange="cxR(this,event)">
-<option value="1.1">1.1 — fast, high precision</option>
-<option value="1.3" selected>1.3 — medium</option>
-<option value="1.5">1.5 — slow, coarse</option>
-</select></div>
-</div>
-<div id="cx-gl-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Lewis%20gear%20tooth%20strength%20explained" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
-<div class="cx-blk" data-cx-s="gears" data-cx-init="calcRack()">
-<div class="machine-card" style="grid-column:span 2">
-<div class="mc-title" style="color:var(--green)">Rack &amp; Pinion Calculator</div>
-<div class="cg">
-<div><label>Module m</label>
-<select id="cx-rp-m" data-cx-change="calcRack()" onchange="cxR(this,event)">
-<option value="1">1</option><option value="2" selected>2</option><option value="3">3</option>
-<option value="4">4</option><option value="5">5</option>
-</select></div>
-<div><label>z — Pinion Teeth</label><input id="cx-rp-z" type="number" value="20" data-cx-input="calcRack()" oninput="cxR(this,event)"></div>
-<div><label>n — RPM</label><input id="cx-rp-n" type="number" value="100" data-cx-input="calcRack()" oninput="cxR(this,event)"></div>
-</div>
-<div id="cx-rp-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=rack%20and%20pinion%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
-<div class="cx-blk" data-cx-s="gears" data-cx-init="calcPlanetary()">
-<div class="machine-card" style="grid-column:span 2">
-<div class="mc-title" style="color:var(--green)">Planetary Gearbox Calculator</div>
-<div class="cg">
-<div><label>zS — Sun Teeth</label><input id="cx-pl-zs" type="number" value="20" data-cx-input="calcPlanetary()" oninput="cxR(this,event)"></div>
-<div><label>zP — Planet Teeth</label><input id="cx-pl-zp" type="number" value="20" data-cx-input="calcPlanetary()" oninput="cxR(this,event)"></div>
-<div><label>n1 — Input RPM (Sun)</label><input id="cx-pl-n" type="number" value="1450" data-cx-input="calcPlanetary()" oninput="cxR(this,event)"></div>
-</div>
-<div id="cx-pl-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=planetary%20gearbox%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
-</div>
 <!-- CX:end -->
 </div>
 
@@ -1310,78 +1190,6 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 
 </div><!-- CX:start bearings -->
-<div class="cx-wrap">
-<div class="cx-h">From <a href="bearings.html">Bearings</a></div>
-<div class="cx-blk" data-cx-s="bearings" data-cx-init="decodeBearing()">
-<div class="machine-card">
-<div class="mc-title" style="color:var(--orange)">Bearing Number Decoder</div>
-<div><span class="mc-badge b-green">Quick Tool</span></div>
-<div class="cg">
-<div><label>Bearing Number</label><input type="text" id="cx-br-num" value="6205" placeholder="6205 / 7310B / NU208" data-cx-input="decodeBearing()" oninput="cxR(this,event)"></div>
-</div>
-<div id="cx-br-decode" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:8px;font-size:12px;line-height:2;color:var(--muted)">Enter a bearing number to decode</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20number%20decoder%20explained" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
-<div class="cx-blk" data-cx-s="bearings" data-cx-init="calcBearing()">
-<div class="machine-card">
-<div class="mc-title" style="color:var(--orange)">L10h Calculator</div>
-<div class="cg">
-<div><label>C — Dynamic Load (kN)</label><input id="cx-br-c" type="number" value="25.5" step="0.1" data-cx-input="calcBearing()" oninput="cxR(this,event)"></div>
-<div><label>Fr — Radial (N)</label><input id="cx-br-fr" type="number" value="5000" data-cx-input="calcBearing()" oninput="cxR(this,event)"></div>
-<div><label>Fa — Axial (N)</label><input id="cx-br-fa" type="number" value="1000" data-cx-input="calcBearing()" oninput="cxR(this,event)"></div>
-<div><label>e (from catalog)</label><input id="cx-br-e" type="number" value="0.30" step="0.01" data-cx-input="calcBearing()" oninput="cxR(this,event)"></div>
-<div><label>Y (from catalog)</label><input id="cx-br-y" type="number" value="1.8" step="0.1" data-cx-input="calcBearing()" oninput="cxR(this,event)"></div>
-<div><label>n — Speed (RPM)</label><input id="cx-br-n" type="number" value="1450" data-cx-input="calcBearing()" oninput="cxR(this,event)"></div>
-<div><label>Type</label><select id="cx-br-type" data-cx-change="calcBearing()" onchange="cxR(this,event)"><option value="3">Ball (p=3)</option><option value="3.333">Roller (p=10/3)</option></select></div>
-</div>
-<div class="res" id="cx-br-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20life%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
-<div class="cx-blk" data-cx-s="bearings" data-cx-init="calcBearFull()">
-<div class="machine-card" style="grid-column:span 2">
-<div class="mc-title" style="color:var(--orange)">L10h Calculator — Bearing Life</div>
-<div class="cg">
-<div><label>C — Dynamic Load (kN)</label><input id="cx-bc-c" type="number" value="25.5" step="0.1" data-cx-input="calcBearFull()" oninput="cxR(this,event)"></div>
-<div><label>Fr — Radial Load (N)</label><input id="cx-bc-fr" type="number" value="5000" data-cx-input="calcBearFull()" oninput="cxR(this,event)"></div>
-<div><label>Fa — Axial Load (N)</label><input id="cx-bc-fa" type="number" value="1000" data-cx-input="calcBearFull()" oninput="cxR(this,event)"></div>
-<div><label>e (from catalog, 0.22-0.44)</label><input id="cx-bc-e" type="number" value="0.30" step="0.01" data-cx-input="calcBearFull()" oninput="cxR(this,event)"></div>
-<div><label>Y (from catalog, 1.4-2.5)</label><input id="cx-bc-y" type="number" value="1.8" step="0.1" data-cx-input="calcBearFull()" oninput="cxR(this,event)"></div>
-<div><label>n — Speed (RPM)</label><input id="cx-bc-n" type="number" value="1450" data-cx-input="calcBearFull()" oninput="cxR(this,event)"></div>
-<div><label>Bearing Type</label>
-<select id="cx-bc-type" data-cx-change="calcBearFull()" onchange="cxR(this,event)">
-<option value="3">Ball (p=3)</option>
-<option value="3.333">Roller (p=10/3)</option>
-</select></div>
-</div>
-<div id="cx-bc-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20life%20calculator%20L10h%20explained" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
-<div class="cx-blk" data-cx-s="bearings" data-cx-init="calcNdm()">
-<div class="machine-card" style="grid-column:span 2">
-<div class="mc-title" style="color:var(--orange)">ndm Calculator — Maximum Speed</div>
-<div class="cg">
-<div><label>d — Bore Diameter (mm)</label><input id="cx-ndm-d" type="number" value="25" data-cx-input="calcNdm()" oninput="cxR(this,event)"></div>
-<div><label>D — Outer Diameter (mm)</label><input id="cx-ndm-D" type="number" value="52" data-cx-input="calcNdm()" oninput="cxR(this,event)"></div>
-<div><label>n — Speed (RPM)</label><input id="cx-ndm-n" type="number" value="12000" data-cx-input="calcNdm()" oninput="cxR(this,event)"></div>
-</div>
-<div id="cx-ndm-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20speed%20limit%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
-<div class="cx-blk" data-cx-s="bearings" data-cx-init="decodeBearFull()">
-<div class="machine-card" style="grid-column:span 2">
-<div class="mc-title" style="color:var(--orange)">Bearing Number Decoder</div>
-<div class="cg">
-<div><label>Bearing Number (e.g.: 6205-2RS-C3)</label>
-<input id="cx-bc-num" type="text" value="6205" placeholder="6205 / 7310B / NU208" data-cx-input="decodeBearFull()" oninput="cxR(this,event)"></div>
-</div>
-<div id="cx-bc-decode" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:8px;font-size:12px;line-height:2;color:var(--muted)">Enter a bearing number to decode</div>
-</div>
-</div>
-</div>
 <!-- CX:end -->
 </div>
 
@@ -1456,45 +1264,6 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 
 </div><!-- CX:start springs -->
-<div class="cx-wrap">
-<div class="cx-h">From <a href="springs.html">Springs</a></div>
-<div class="cx-blk" data-cx-s="springs" data-cx-init="calcSpringFull()">
-<div class="machine-card" style="grid-column:span 2">
-<div class="mc-title" style="color:var(--blue)">Compression / Extension Spring Calculator</div>
-<div class="cg">
-<div><label>d — Wire Diameter (mm)</label><input id="cx-sp-d" type="number" value="3" step="0.1" data-cx-input="calcSpringFull()" oninput="cxR(this,event)"></div>
-<div><label>D — Mean Diameter (mm)</label><input id="cx-sp-D" type="number" value="25" data-cx-input="calcSpringFull()" oninput="cxR(this,event)"></div>
-<div><label>n — Active Coils</label><input id="cx-sp-n" type="number" value="8" data-cx-input="calcSpringFull()" oninput="cxR(this,event)"></div>
-<div><label>G — Shear Modulus (GPa)</label>
-<select id="cx-sp-G" data-cx-change="calcSpringFull()" onchange="cxR(this,event)">
-<option value="80">C Steel / Cr-V / Cr-Si (80)</option>
-<option value="69">SS 302/304 (69)</option>
-<option value="72">SS 17-7PH (72)</option>
-<option value="77">Inconel 718 (77)</option>
-<option value="44">Phosphor Bronze (44)</option>
-<option value="48">Beryllium Cu (48)</option>
-</select></div>
-<div><label>F — Load (N)</label><input id="cx-sp-f" type="number" value="100" data-cx-input="calcSpringFull()" oninput="cxR(this,event)"></div>
-</div>
-<div id="cx-sp-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=compression%20spring%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
-<div class="cx-blk" data-cx-s="springs" data-cx-init="calcTorsionSpr()">
-<div class="machine-card" style="grid-column:span 2">
-<div class="mc-title" style="color:var(--blue)">Torsion Spring Calculator</div>
-<div class="cg">
-<div><label>d — Wire Diameter (mm)</label><input id="cx-st-d" type="number" value="3" step="0.1" data-cx-input="calcTorsionSpr()" oninput="cxR(this,event)"></div>
-<div><label>D — Mean Diameter (mm)</label><input id="cx-st-D" type="number" value="25" data-cx-input="calcTorsionSpr()" oninput="cxR(this,event)"></div>
-<div><label>n — Active Coils</label><input id="cx-st-n" type="number" value="8" data-cx-input="calcTorsionSpr()" oninput="cxR(this,event)"></div>
-<div><label>E — Elastic Modulus (GPa)</label><input id="cx-st-E" type="number" value="207" data-cx-input="calcTorsionSpr()" oninput="cxR(this,event)"></div>
-<div><label>T — Moment (N·mm)</label><input id="cx-st-T" type="number" value="500" data-cx-input="calcTorsionSpr()" oninput="cxR(this,event)"></div>
-</div>
-<div id="cx-st-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=torsion%20spring%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
-</div>
 <!-- CX:end -->
 </div>
 
@@ -1707,19 +1476,6 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 </div></div></div>
 </div>
-<div class="cx-blk" data-cx-s="inspection" data-cx-init="calcCpk()">
-<div class="machine-card" style="grid-column:span 2">
-<div class="mc-title" style="color:var(--blue)">Cpk Calculator — Process Capability</div>
-<div class="cg">
-<div><label>USL (upper limit)</label><input type="number" id="cx-cpk-usl" value="10.05" step="0.001" data-cx-input="calcCpk()" oninput="cxR(this,event)"></div>
-<div><label>LSL (lower limit)</label><input type="number" id="cx-cpk-lsl" value="9.95" step="0.001" data-cx-input="calcCpk()" oninput="cxR(this,event)"></div>
-<div><label>Process Mean μ</label><input type="number" id="cx-cpk-mean" value="10.01" step="0.001" data-cx-input="calcCpk()" oninput="cxR(this,event)"></div>
-<div><label>Standard Deviation σ</label><input type="number" id="cx-cpk-sigma" value="0.008" step="0.001" data-cx-input="calcCpk()" oninput="cxR(this,event)"></div>
-</div>
-<div id="cx-cpk-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Cpk%20process%20capability%20explained" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
 <div class="cx-blk" data-cx-s="inspection" data-cx-init="calcGRR()">
 <div class="machine-card" style="grid-column:span 2">
 <div class="mc-title" style="color:var(--blue)">Quick Gage R&amp;R Calculator</div>
@@ -1731,68 +1487,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=gauge%20R%26R%20quick%20method%20explained" target="_blank" rel="noopener">▶ YouTube</a>
 </div>
 </div>
-<div class="cx-blk" data-cx-s="inspection" data-cx-init="calcTUR()">
-<div class="machine-card" style="grid-column:span 2">
-<div class="mc-title" style="color:var(--blue)">TUR Calculator — Test Uncertainty Ratio</div>
-<div class="cg">
-<div><label>Part Tolerance T (mm)</label><input type="number" id="cx-tur-tol" value="0.1" step="0.001" data-cx-input="calcTUR()" oninput="cxR(this,event)"></div>
-<div><label>Calibration Uncertainty U (mm)</label><input type="number" id="cx-tur-u" value="0.008" step="0.001" data-cx-input="calcTUR()" oninput="cxR(this,event)"></div>
-</div>
-<div id="cx-tur-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=TUR%20test%20uncertainty%20ratio%20explained" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
-<div class="cx-blk" data-cx-s="inspection" data-cx-init="calcDPMO()">
-<div class="machine-card" style="grid-column:span 2">
-<div class="mc-title" style="color:var(--blue)">DPMO &amp; Sigma Level Calculator</div>
-<div class="cg">
-<div><label>Total Units Inspected</label><input type="number" id="cx-dpm-total" value="1000" data-cx-input="calcDPMO()" oninput="cxR(this,event)"></div>
-<div><label>Defects Found</label><input type="number" id="cx-dpm-def" value="5" data-cx-input="calcDPMO()" oninput="cxR(this,event)"></div>
-<div><label>Opportunities per Unit</label><input type="number" id="cx-dpm-opp" value="1" data-cx-input="calcDPMO()" oninput="cxR(this,event)"></div>
-</div>
-<div id="cx-dpm-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=sigma%20level%20DPMO%20explained" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
-<div class="cx-blk" data-cx-s="inspection" data-cx-init="calcSineBar()">
-<div class="machine-card" style="grid-column:span 2">
-<div class="mc-title" style="color:var(--blue)">Sine Bar Calculator — Precise Angle</div>
-<div class="cg">
-<div><label>Sine Bar Length L (mm)</label>
-<select id="cx-sb-l" data-cx-change="calcSineBar()" onchange="cxR(this,event)">
-<option value="100">100mm</option>
-<option value="200" selected>200mm</option>
-<option value="300">300mm</option>
-</select></div>
-<div><label>Desired Angle θ (°)</label><input type="number" id="cx-sb-angle" value="15" step="0.5" data-cx-input="calcSineBar()" oninput="cxR(this,event)"></div>
-</div>
-<div id="cx-sb-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=sine%20bar%20calculation%20angle%20explained" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
 <div class="cx-h">From <a href="fmea.html">FMEA</a></div>
-<div class="cx-blk" data-cx-s="fmea" data-cx-init="calcFMEA()">
-<div class="card"><div class="ctitle">🧮 RPN Calculator</div>
-<div class="cg">
-<div><label>S — Severity (1-10)</label><select id="cx-fm-s" data-cx-change="calcFMEA()" onchange="cxR(this,event)">
-<option value="1">1 — No effect</option><option value="2">2 — Minimal</option><option value="3">3 — Slight</option>
-<option value="4">4 — Mild-moderate</option><option value="5" selected>5 — Moderate</option><option value="6">6 — Significant</option>
-<option value="7">7 — High</option><option value="8">8 — Very high</option><option value="9">9 — Critical</option>
-<option value="10">10 — Hazardous, life-threatening</option></select></div>
-<div><label>O — Occurrence (1-10)</label><select id="cx-fm-o" data-cx-change="calcFMEA()" onchange="cxR(this,event)">
-<option value="1">1 — Almost impossible</option><option value="2">2 — Very rare</option><option value="3" selected>3 — Rare</option>
-<option value="4">4 — Occasional</option><option value="5">5 — Low</option><option value="6">6 — Moderate</option>
-<option value="7">7 — Moderately high</option><option value="8">8 — High</option><option value="9">9 — Very high</option>
-<option value="10">10 — Almost certain</option></select></div>
-<div><label>D — Detection (1-10)</label><select id="cx-fm-d" data-cx-change="calcFMEA()" onchange="cxR(this,event)">
-<option value="1">1 — Certain detection</option><option value="2">2 — Almost certain</option><option value="3">3 — High</option>
-<option value="4" selected>4 — Moderately high</option><option value="5">5 — Moderate</option><option value="6">6 — Low-moderate</option>
-<option value="7">7 — Low</option><option value="8">8 — Very low</option><option value="9">9 — Remote</option>
-<option value="10">10 — Almost impossible to detect</option></select></div>
-</div>
-<div id="cx-fm-result" class="res">—</div>
-<div class="note">RPN = S × O × D · Maximum = 1000 · Action threshold: RPN&gt;100 (general) / &gt;50 (safety)</div></div>
-</div>
 </div>
 <!-- CX:end -->
 </div>
@@ -2126,8 +1821,8 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
     <input id="cx-pc-oh" type="number" value="30" data-cx-input="calcFullPrice()" oninput="cxR(this,event)">
   </div>
   <div>
-    <label>Margin (%)</label>
-    <div style="font-size:9px;color:var(--muted)">Gross margin on the price. 15% = competitive. 20% = reasonable. 25%+ = premium/aerospace.</div>
+    <label>Markup on cost (%)</label>
+    <div style="font-size:9px;color:var(--muted)">Added to the full cost. The margin on the price is shown in the summary. 15% = competitive. 20% = reasonable. 25%+ = premium/aerospace.</div>
     <input id="cx-pc-margin" type="number" value="20" data-cx-input="calcFullPrice()" oninput="cxR(this,event)">
   </div>
 </div>
@@ -2535,63 +2230,6 @@ Purpose: remove free Fe → resistant Cr2O3 layer
 </div>
 
 </div><!-- CX:start inserts -->
-<div class="cx-wrap">
-<div class="cx-h">From <a href="inserts.html">Inserts</a></div>
-<div class="cx-blk" data-cx-s="inserts" data-cx-init="calcInsDrill()">
-<div class="machine-card" style="grid-column:span 2">
-<div class="mc-title" style="color:var(--purple,#bc8cff)">STI Drill Calculator — Helicoil</div>
-<div class="cg">
-<div><label>Metric Size</label>
-<select id="cx-ins-size" data-cx-change="calcInsDrill()" onchange="cxR(this,event)">
-<option value="3,0.5,3.6">M3 × 0.5</option>
-<option value="4,0.7,4.7">M4 × 0.7</option>
-<option value="5,0.8,5.9">M5 × 0.8</option>
-<option value="6,1.0,7.0" selected>M6 × 1.0</option>
-<option value="8,1.25,9.2">M8 × 1.25</option>
-<option value="10,1.5,11.3">M10 × 1.5</option>
-<option value="12,1.75,13.5">M12 × 1.75</option>
-<option value="16,2.0,17.7">M16 × 2.0</option>
-<option value="20,2.5,22.0">M20 × 2.5</option>
-</select></div>
-<div><label>Insert Depth</label>
-<select id="cx-ins-depth-mult" data-cx-change="calcInsDrill()" onchange="cxR(this,event)">
-<option value="1">1D — minimum</option>
-<option value="1.5" selected>1.5D — recommended</option>
-<option value="2">2D — heavy</option>
-<option value="2.5">2.5D — aerospace</option>
-<option value="3">3D — maximum</option>
-</select></div>
-</div>
-<div id="cx-ins-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Helicoil%20drill%20size%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
-<div class="cx-blk" data-cx-s="inserts" data-cx-init="calcRivetNut()">
-<div class="machine-card" style="grid-column:span 2">
-<div class="mc-title" style="color:var(--purple,#bc8cff)">Rivet Nut Calculator — Hole Size</div>
-<div class="cg">
-<div><label>Size</label>
-<select id="cx-rn-size" data-cx-change="calcRivetNut()" onchange="cxR(this,event)">
-<option value="3,5.4">M3 (5.4mm)</option>
-<option value="4,6.4">M4 (6.4mm)</option>
-<option value="5,7.7" selected>M5 (7.7mm)</option>
-<option value="6,9.0">M6 (9.0mm)</option>
-<option value="8,11.5">M8 (11.5mm)</option>
-<option value="10,14.0">M10 (14.0mm)</option>
-<option value="12,16.5">M12 (16.5mm)</option>
-</select></div>
-<div><label>Type</label>
-<select id="cx-rn-type" data-cx-change="calcRivetNut()" onchange="cxR(this,event)">
-<option value="round">Round Body</option>
-<option value="hex">Hex Body</option>
-</select></div>
-<div><label>Material Thickness (mm)</label><input id="cx-rn-thick" type="number" value="2.0" step="0.5" min="0.5" data-cx-input="calcRivetNut()" oninput="cxR(this,event)"></div>
-</div>
-<div id="cx-rn-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=rivet%20nut%20hole%20size%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
-</div>
 <!-- CX:end -->
 </div>
 
@@ -2661,40 +2299,6 @@ Purpose: remove free Fe → resistant Cr2O3 layer
 
 </div>
 <!-- CX:start tolgdt -->
-<div class="cx-wrap">
-<div class="cx-h">From <a href="tol.html">Tolerances</a></div>
-<div class="cx-blk" data-cx-s="tol" data-cx-init="calcFit()">
-<div class="machine-card">
-<div class="mc-title" style="color:var(--blue)">Calculate Hole and Shaft Limits</div>
-<div style="font-size:11px;color:var(--muted);margin-bottom:8px">Enter a nominal size and deviations (μm) to calculate limits and the actual fit</div>
-<div class="cg">
-  <div><label>Nominal Size (mm)</label><input id="cx-ft-nom" type="number" value="50" step="0.1" data-cx-input="calcFit()" oninput="cxR(this,event)"></div>
-  <div><label>Hole Upper Deviation ES (μm)</label><input id="cx-ft-es" type="number" value="25" step="1" data-cx-input="calcFit()" oninput="cxR(this,event)"></div>
-  <div><label>Hole Lower Deviation EI (μm)</label><input id="cx-ft-ei" type="number" value="0" step="1" data-cx-input="calcFit()" oninput="cxR(this,event)"></div>
-  <div><label>Shaft Upper Deviation es (μm)</label><input id="cx-ft-esh" type="number" value="-25" step="1" data-cx-input="calcFit()" oninput="cxR(this,event)"></div>
-  <div><label>Shaft Lower Deviation ei (μm)</label><input id="cx-ft-eih" type="number" value="-50" step="1" data-cx-input="calcFit()" oninput="cxR(this,event)"></div>
-</div>
-<div id="cx-ft-result" class="res" style="margin-top:10px">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=calculate%20hole%20and%20shaft%20limits%20ISO%20fits%20tolerance" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
-<div class="cx-blk" data-cx-s="tol" data-cx-init="calcStackup()">
-<div class="machine-card">
-<div class="mc-title" style="color:var(--blue)">⛓️ Stack-up Calculator (up to 5 links)</div>
-<div style="font-size:11px;color:var(--muted);margin-bottom:8px">Enter the ± tolerance for each link (mm) — 0 = unused</div>
-<div class="cg">
-  <div><label>Link 1</label><input id="cx-su-1" type="number" value="0.10" step="0.01" data-cx-input="calcStackup()" oninput="cxR(this,event)"></div>
-  <div><label>Link 2</label><input id="cx-su-2" type="number" value="0.05" step="0.01" data-cx-input="calcStackup()" oninput="cxR(this,event)"></div>
-  <div><label>Link 3</label><input id="cx-su-3" type="number" value="0.08" step="0.01" data-cx-input="calcStackup()" oninput="cxR(this,event)"></div>
-  <div><label>Link 4</label><input id="cx-su-4" type="number" value="0" step="0.01" data-cx-input="calcStackup()" oninput="cxR(this,event)"></div>
-  <div><label>Link 5</label><input id="cx-su-5" type="number" value="0" step="0.01" data-cx-input="calcStackup()" oninput="cxR(this,event)"></div>
-</div>
-<div id="cx-su-result" class="res" style="margin-top:10px">—</div>
-<div class="tip-box">▸ Worst Case = Σ|ti| (direct sum)<br>▸ RSS = √(Σti²) (root sum of squares — valid only in a statistically controlled process)</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=tolerance%20stack-up%20calculator%20explained%20step%20by%20step" target="_blank" rel="noopener">▶ YouTube</a>
-</div>
-</div>
-</div>
 <!-- CX:end -->
 </div>
 </div>
@@ -3885,7 +3489,7 @@ if(document.readyState==='complete')run();else window.addEventListener('load',ru
 <script src="/a11y-fix.js?v=7" defer></script>
 <script src="/fasteners-calc.js?v=1" defer></script>
 <script src="/stress-calc.js?v=1" defer></script>
-<script src="/en/calc-extra.js?v=1" defer></script>
+<script src="/en/calc-extra.js?v=2" defer></script>
 <script src="/mfg-calc.js?v=1"></script>
 <script src="/calc-init.js?v=1" defer></script>
 </body>

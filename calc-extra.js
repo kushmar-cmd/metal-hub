@@ -669,7 +669,7 @@ function calcFullPrice(){
     '<tr style=\"border-top:1px solid var(--border)\"><td><b>עלות ישירה</b></td><td style=\"text-align:left\"><b>'+directCost.toFixed(0)+'₪</b></td></tr>'+
     '<tr><td>תקורה '+(oh*100).toFixed(0)+'%</td><td style=\"text-align:left\">'+overheadAmt.toFixed(0)+'₪</td></tr>'+
     '<tr style=\"border-top:1px solid var(--border)\"><td><b>עלות מלאה</b></td><td style=\"text-align:left\"><b>'+fullCost.toFixed(0)+'₪</b></td></tr>'+
-    '<tr><td>רווח '+(margin*100).toFixed(0)+'%</td><td style=\"text-align:left\">'+profitAbs.toFixed(0)+'₪</td></tr>'+
+    '<tr><td>רווח: תוספת '+(margin*100).toFixed(0)+'% על העלות, שהם '+(profitAbs/sellPrice*100).toFixed(1)+'% מהמחיר</td><td style=\"text-align:left\">'+profitAbs.toFixed(0)+'₪</td></tr>'+
     '</table>'+
     '<div style=\"margin-top:10px;padding:12px;background:var(--bg);border-radius:6px;text-align:center\">'+
     '<div style=\"font-size:28px;font-weight:900;color:var(--green)\">₪'+sellPrice.toFixed(0)+' / חלק</div>'+
@@ -772,12 +772,17 @@ function calcOring(){
   const glandArea=h*w;
   const orArea=Math.PI*(d2/2)**2;
   const fill=(orArea/glandArea*100);
-  const sqOk = type==='static' ? (squeeze>=15&&squeeze<=25) : (squeeze>=10&&squeeze<=20);
+  const isStatic = type.indexOf('static')===0;
+  const sqOk = isStatic ? (squeeze>=15&&squeeze<=25) : (squeeze>=10&&squeeze<=20);
+  const oid=parseFloat(document.getElementById('or-id').value)||25;
+  const gid=parseFloat(document.getElementById('or-gid').value)||25.5;
+  const stretch=(gid-oid)/oid*100;
+  const stOk = stretch>=1&&stretch<=5;
   const fillOk = fill<=80;
   const sqColor = sqOk?'var(--green)':'var(--red)';
   const fillColor = fillOk?'var(--green)':'var(--red)';
   document.getElementById('or-result').innerHTML=
-    `לחיצה: <b style="color:${sqColor}">${squeeze.toFixed(1)}%</b> ${sqOk?'✅':'⚠️'} · מילוי: <b style="color:${fillColor}">${fill.toFixed(1)}%</b> ${fillOk?'✅':'⚠️'}<br>עומק חריץ h=<b>${h}mm</b> · חוט d₂=<b>${d2}mm</b>`;
+    `לחיצה: <b style="color:${sqColor}">${squeeze.toFixed(1)}%</b> ${sqOk?'✅':'⚠️'} · מילוי: <b style="color:${fillColor}">${fill.toFixed(1)}%</b> ${fillOk?'✅':'⚠️'}<br>עומק חריץ h=<b>${h}mm</b> · חוט d₂=<b>${d2}mm</b><br>מתיחה: <b style="color:${stOk?'var(--green)':'var(--red)'}">${stretch.toFixed(1)}%</b> ${stOk?'✅':'⚠️'} <small style="color:var(--muted)">(טווח מומלץ ${isStatic?'15–25':'10–20'}% ללחיצה, 1–5% למתיחה, לפי הטבלאות בדף האטמים)</small>`;
 }
 return {calcOring:calcOring};
 });

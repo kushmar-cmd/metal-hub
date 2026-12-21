@@ -1,6 +1,6 @@
 # METAL HUB
 
-> Free mechanical manufacturing engineering knowledge portal in Hebrew (default, right-to-left) and English: about 500 engineering materials with standard equivalents, interactive GD&T, ISO fits and tolerances, 118 live engineering calculators, a 1,000-term English–Hebrew glossary, interactive machine models and video courses.
+> Free mechanical manufacturing engineering knowledge portal in Hebrew (default, right-to-left) and English: about 500 engineering materials with standard equivalents, interactive GD&T, ISO fits and tolerances, 96 live engineering calculators, a 1,026-term English–Hebrew glossary, interactive machine models and video courses.
 
 - Hebrew pages live at the site root (https://metal.kushmar.com/page.html); English pages at /en/ (https://metal.kushmar.com/en/page.html).
 - Markdown summaries of the homepage: [Hebrew](https://metal.kushmar.com/index.md), [English](https://metal.kushmar.com/en/index.md). Requesting the homepage with `Accept: text/markdown` returns them.
@@ -45,9 +45,9 @@
 
 ## Tools
 
-- [Engineering Calculators — 118 Live Tools](https://metal.kushmar.com/en/calc.html): 118 live engineering calculators: machining, tolerances and GD&T, mechanics, gears, bearings, springs, hydraulics, pricing and units.
-- [Engineering Glossary — 1000 Terms, EN & HE](https://metal.kushmar.com/en/glossary.html): Engineering glossary: 1000 terms in English and Hebrew across mechanical engineering — GD&T, materials, machining, tolerances, quality — searchable.
-- [Smart Search — Materials, Terms & Links](https://metal.kushmar.com/en/explore.html): Bilingual smart search across 500 engineering materials, 1,000 terms and 1,217 items from the site pages, with standard equivalents, linked concepts and a learning trail.
+- [Engineering Calculators — 96 Live Tools](https://metal.kushmar.com/en/calc.html): 96 live engineering calculators: machining, tolerances and GD&T, mechanics, gears, bearings, springs, hydraulics, pricing and units.
+- [Engineering Glossary — 1026 Terms, EN & HE](https://metal.kushmar.com/en/glossary.html): Engineering glossary: 1026 terms in English and Hebrew across mechanical engineering — GD&T, materials, machining, tolerances, quality — searchable.
+- [Smart Search — Materials, Terms & Links](https://metal.kushmar.com/en/explore.html): Bilingual smart search across 500 engineering materials, 1,026 terms and 1,217 items from the site pages, with standard equivalents, linked concepts and a learning trail.
 - [Interactive machines](https://metal.kushmar.com/en/machines.html): Interactive models of production machines on METAL HUB: run them, take them apart and read what every component does.
 
 ## Video courses

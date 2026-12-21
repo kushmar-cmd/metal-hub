@@ -1,6 +1,6 @@
 # METAL HUB — Engineering Portal: GD&T, Materials, Calculators
 
-> Mechanical engineering knowledge hub: 500 materials, interactive GD&T, ISO tolerances, 118 calculators, a 1000-term glossary, FMEA and change management.
+> Mechanical engineering knowledge hub: 500 materials, interactive GD&T, ISO tolerances, 96 calculators, a 1026-term glossary, FMEA and change management.
 
 METAL HUB is a free mechanical manufacturing engineering portal in Hebrew and English, built and maintained by Alex Kushmar.
 
@@ -11,9 +11,9 @@ METAL HUB is a free mechanical manufacturing engineering portal in Hebrew and En
 - [Engineering Materials Database — 500 Materials](https://metal.kushmar.com/en/materials.html): Database of 500 engineering materials: steels, aluminum, titanium, nickel, copper, cast iron, polymers — properties, machinability, weldability.
 - [GD&T Guide — Symbols, Datums, True Position](https://metal.kushmar.com/en/gdt.html): Interactive GD&T guide: all 14 ASME Y14.5 / ISO 1101 characteristics, feature control frames, datums, MMC/LMC/RFS, true position and stack-up.
 - [Engineering Fits & Tolerances — ISO 286 Fit Chart, IT Grades](https://metal.kushmar.com/en/tol.html): Engineering fits explained: clearance, transition and interference fits, ISO 286 fit chart (H7/g6), IT grade table, ISO 2768 and tolerance stack-up.
-- [Engineering Calculators — 118 Live Tools](https://metal.kushmar.com/en/calc.html): 118 live engineering calculators: machining, tolerances and GD&T, mechanics, gears, bearings, springs, hydraulics, pricing and units.
-- [Engineering Glossary — 1000 Terms, EN & HE](https://metal.kushmar.com/en/glossary.html): Engineering glossary: 1000 terms in English and Hebrew across mechanical engineering — GD&T, materials, machining, tolerances, quality — searchable.
-- [Smart Search — Materials, Terms & Links](https://metal.kushmar.com/en/explore.html): Bilingual smart search across 500 engineering materials, 1,000 terms and 1,217 items from the site pages, with standard equivalents, linked concepts and a learning trail.
+- [Engineering Calculators — 96 Live Tools](https://metal.kushmar.com/en/calc.html): 96 live engineering calculators: machining, tolerances and GD&T, mechanics, gears, bearings, springs, hydraulics, pricing and units.
+- [Engineering Glossary — 1026 Terms, EN & HE](https://metal.kushmar.com/en/glossary.html): Engineering glossary: 1026 terms in English and Hebrew across mechanical engineering — GD&T, materials, machining, tolerances, quality — searchable.
+- [Smart Search — Materials, Terms & Links](https://metal.kushmar.com/en/explore.html): Bilingual smart search across 500 engineering materials, 1,026 terms and 1,217 items from the site pages, with standard equivalents, linked concepts and a learning trail.
 - [Interactive machines](https://metal.kushmar.com/en/machines.html): Interactive models of production machines on METAL HUB: run them, take them apart and read what every component does.
 - [Surface Finish — Ra, Rz, N-Grade, ISO 1302](https://metal.kushmar.com/en/surface.html): Surface finish guide: Ra/Rz/Rq parameters, N-Grade table (ISO 1302), drawing symbols, achievable Ra by process and measurement methods.
 - [Thread Standards — ISO Metric, UNC/UNF, NPT, BSP](https://metal.kushmar.com/en/threads.html): Thread reference: ISO metric, UNC/UNF, BSP, NPT, Acme, tap drill size charts, tapping speeds, bolt torque and property classes.
