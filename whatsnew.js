@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "יציקה וייצור תוספתי: שרטוטים חדשים בדף טכנולוגיות הייצור: ארבע שיטות יציקה, תוספת התכווצות (עם מחשבון מידת דגם), נקבוביות ביציקה, היתוך לייזר במיטת אבקה, זווית תלייה ותמיכות, מבנה סריג, כבישה איזוסטטית חמה וחספוס של חלקים מודפסים",
+     "en": "Casting and additive manufacturing: new drawings on the manufacturing page: four casting methods, shrinkage allowance (with a pattern size calculator), casting porosity, laser powder bed fusion, overhang angle and supports, lattice structures, hot isostatic pressing and as-built roughness",
+     "u": "mfgtech.html"
+    },
+    {
      "he": "תהליכי ייצור: שרטוטים חדשים בלשונית השרטוטים: חישול חם, קר ומדויק, זרימת גרגר, גלגול טבעות, הידרופורמינג, מטלורגיית אבקה, כרסום כימי, אלקטרופורמינג, והסרת גרדים ושפות בהקפאה",
      "en": "Manufacturing processes: new drawings in the drawings tab: hot, cold and precision forging, grain flow, ring rolling, hydroforming, powder metallurgy, chemical milling, electroforming, and deburring and cryogenic deflashing",
      "u": "mfgtech.html"

@@ -404,6 +404,8 @@ def mfgtech_tab():
         src('ההגדרה ⁦K = t/T⁩ לפי ' + a('https://www.thefabricator.com/thefabricator/article/bending/analyzing-the-k-factor-in-sheet-metal-bending-part-ii', 'The Fabricator') + '. השרטוט סכמטי.', 'the definition K = t/T per ' + a('https://www.thefabricator.com/thefabricator/article/bending/analyzing-the-k-factor-in-sheet-metal-bending-part-ii', 'The Fabricator') + '. The drawing is schematic.')))
     if getattr(B, 'MFG_EXTRA_FIGS', None):  # batch 19 adds its process drawings here
         h.append(B.MFG_EXTRA_FIGS())
+    if getattr(B, 'MFG_EXTRA_FIGS2', None):  # batch 20 casting and additive drawings
+        h.append(B.MFG_EXTRA_FIGS2())
     h.append(models([('יציקה', 'Casting', [('sand-casting-line', 'יציקת חול'), ('investment-casting', 'יציקה בשעווה אבודה'), ('die-casting', 'יציקה בלחץ'), ('centrifugal-casting', 'יציקה צנטריפוגלית'), ('continuous-casting', 'יציקה רציפה')]),
                      ('עיצוב במתכת', 'Forming', [('forging-press', 'מכבש חישול'), ('extrusion-press', 'אקסטרוזיה'), ('thread-rolling', 'גלגול הברגות'), ('flow-forming', 'עיצוב בגלגלות'), ('metal-spinning', 'ריקוע סיבובי'), ('plate-roll', 'מערגלת פחים'), ('tube-bender', 'מכופפת צינורות')]),
                      ('עיבוד פח', 'Sheet metal', [('press-brake', 'מכופפת'), ('turret-punch', 'מנקבת צריח'), ('guillotine-shear', 'מספריים גיליוטינה'), ('deep-drawing-press', 'משיכה עמוקה'), ('progressive-die-press', 'סטמפה מתקדמת'), ('clinching-press', 'חיבור במעיכה')]),

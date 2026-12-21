@@ -1096,6 +1096,17 @@
       step(T('3. להזמנה', '3. For the order'), fl(T('אורך מוט', 'bar length'), '(' + r(Lc, 2) + ' + ' + r(k, 2) + ') × ' + q + ' = ' + r(Lb, 2) + ' m') + fl(T('משקל', 'mass'), r(mb, 2) + ' kg')) +
       '<p class="ex-res">' + T('גלם לחלק ', 'Blank per part ') + L(r(m, 3) + ' kg') + T(', להזמנה ', ', order ') + L(r(mb, 1) + ' kg') + '</p>';
   };
+  CALC['shr-ex'] = function (c) {   // batch 20: pattern size from shrinkage allowance (MIT 2.008, Scribd table)
+    var out = c.querySelector('[data-ex="out"]'), Lp = num(c, 'L'), ma = num(c, 'ma'), m = sel(c, 'm'), smv = String(c.querySelector('[data-ex="sm"]').value).trim(), sm = num(c, 'sm');
+    var s = { al: 1.3, gi: 1.0, st: 2.0 }[m] || 1.3, man = smv !== '' && sm >= 0 && sm < 10;
+    if (man) { s = sm; }
+    if (!(Lp > 0 && ma >= 0)) { bad(out, 'צריך מידה חיובית ותוספת לא שלילית.', 'Enter a positive size and a non-negative allowance.'); return; }
+    var Lc = Lp + 2 * ma, P = Lc * (1 + s / 100);
+    out.innerHTML =
+      step(T('1. מידת היציקה', '1. Casting size'), fl(T('יציקה', 'casting'), r(Lp, 2) + ' + 2 × ' + r(ma, 2) + ' = ' + r(Lc, 2) + ' mm')) +
+      step(T('2. מידת הדגם', '2. Pattern size'), '<p>' + (man ? T('שיעור שהוזן ידנית.', 'Rate entered by hand.') : T('השיעור מהטבלה.', 'Rate from the table.')) + '</p>' + fl(T('דגם', 'pattern'), r(Lc, 2) + ' × ' + r(1 + s / 100, 4) + ' = ' + r(P, 2) + ' mm') + fl(T('הפרש', 'difference'), r(P - Lc, 2) + ' mm')) +
+      '<p class="ex-res">' + T('מידת הדגם ', 'Pattern size ') + L(r(P, 2) + ' mm') + '</p>';
+  };
   function runFig(cd) { var k = cd.getAttribute('data-fig'); if (CALC[k]) { CALC[k](cd); } }
   ['input', 'change'].forEach(function (ev) {
     document.addEventListener(ev, function (e) {

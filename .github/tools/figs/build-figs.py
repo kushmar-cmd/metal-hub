@@ -521,6 +521,10 @@ def main():
         b18 = _u.module_from_spec(_spec18); _spec18.loader.exec_module(b18); b18.B = sys.modules[__name__]
         _spec19 = _u.spec_from_file_location('batch19', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch19.py'))
         b19 = _u.module_from_spec(_spec19); _spec19.loader.exec_module(b19); b19.B = sys.modules[__name__]
+        _spec20 = _u.spec_from_file_location('batch20', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch20.py'))
+        b20 = _u.module_from_spec(_spec20); _spec20.loader.exec_module(b20); b20.B = sys.modules[__name__]
+        global MFG_EXTRA_FIGS2
+        MFG_EXTRA_FIGS2 = b20.mfg_extra_figs2   # batch 20 cards inside batch 4's mfgtech tab
         global MFG_EXTRA_FIGS
         MFG_EXTRA_FIGS = b19.mfg_extra_figs   # batch 19 cards inside batch 4's mfgtech tab
         global THR_EXTRA_FIGS, THR_EXTRA_EX
