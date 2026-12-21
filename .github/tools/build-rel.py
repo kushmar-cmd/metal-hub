@@ -15,6 +15,7 @@ Rules (every link is a real one: a mention, or the same family with shared wordi
          i  site items that mention the term's name, items on the term's own page first
          m  materials whose name, id or equivalent grades contain the term's name or alloy code
          c  calculators whose title or description mention the term
+                drawings and machine models with the term's exact name as a kw segment (' · ') come first, also for a one-word name
   item   t  terms whose name appears in the item
          i  items of the same page and category with the most similar wording
   mat    i  site items that mention the material's alloy code or name
@@ -179,6 +180,9 @@ def build(D):
         bycat[t.get('cat', '')].append(i)
 
     ivec = tfidf(itext)
+    kwsegs = [set(norm(x).lower() for x in str(it.get('kw', '')).split(' · ')) for it in I]   # a whole kw segment equal to a term name
+    figlike = [k for k, it in enumerate(I) if re.search(r'figs$', it.get('sub') or '') or it.get('al')
+               or (it.get('tab', '') + '/' + (it.get('sub') or '')) in ('machining/pics', 'machining/geom', 'machining/example', 'heat/diag')]
     items_by_tab = defaultdict(list)
     for k, it in enumerate(I):
         items_by_tab[(it.get('tab', ''), it.get('cat', ''))].append(k)
@@ -196,8 +200,11 @@ def build(D):
         fam = lambda x: norm(x.get('he', '')).split(' ')[0]
         sims = sorted(((fam(G[j]) == fam(t) and len(fam(t)) > 2, cos(gvec[i], gvec[j]), j) for j in bycat[t.get('cat', '')] if j != i and j not in p and j not in n), reverse=True)
         s = [j for same, sc, j in sims if (same and sc >= 0.05) or sc >= 0.12][:6]
-        its = [k for k in range(len(I)) if ((gpat[i] and hits(gpat[i], itext[k])) or (gcodes[i] and hits(gcodes[i], itext[k]))) and (not oneword[i] or I[k].get('tab') == t.get('pk'))]
-        its.sort(key=lambda k: (I[k].get('tab') != t.get('pk'), k))
+        # a drawing or machine model that lists the term's exact name in its search words (kw, ' · ' segments) shows it: such items come first, also for a one-word name
+        names = set(norm(x).lower() for x in (t.get('he', ''), t.get('en', '')) if norm(x))
+        pri = set(k for k in figlike if names & kwsegs[k])
+        its = [k for k in range(len(I)) if k in pri or (((gpat[i] and hits(gpat[i], itext[k])) or (gcodes[i] and hits(gcodes[i], itext[k]))) and (not oneword[i] or I[k].get('tab') == t.get('pk')))]
+        its.sort(key=lambda k: (k not in pri, I[k].get('tab') != t.get('pk'), k))
         its = dedupe(its, lambda k: item_key(I[k]))[:6]
         mats = [k for k in range(len(M)) if (gcodes[i] and hits(gcodes[i], mtext[k])) or (gpat[i] and hits(gpat[i], M[k].get('name', '')))][:5]
         calcs = [k for k in range(len(C)) if gpat[i] and hits(gpat[i], ctext[k])][:3]
