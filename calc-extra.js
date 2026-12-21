@@ -844,7 +844,7 @@ function calcInsDrill(){
   document.getElementById('ins-result').innerHTML=
     '<b>M'+d+'×'+pitch+'</b><br>'+
     '🔩 <b>STI Drill:</b> <span style="color:var(--green);font-size:16px;font-weight:800">'+sti+'mm</span><br>'+
-    '📏 <b>Standard Drill:</b> <span style="color:var(--muted)">'+std+'mm (לא לSTI!)</span><br>'+
+    '📏 <b>Standard Drill:</b> <span style="color:var(--muted)">'+std+'mm (לא ל-STI!)</span><br>'+
     '📐 <b>עומק '+mult+'D:</b> <span style="color:var(--blue);font-weight:700">'+depth+'mm</span><br>'+
     '<small style="color:var(--muted)">STI Tap בלבד! Standard Tap לא יתאים</small>';
 }

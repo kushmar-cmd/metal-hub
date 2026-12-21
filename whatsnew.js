@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "בכל דפי דגמי המכונות: חיפוש חכם, כפתור נושאים וכפתור נגישות בסרגל העליון",
+     "en": "On every machine model page: smart search, topics menu and accessibility button in the top bar",
+     "u": "machines.html"
+    },
+    {
      "he": "בחיפוש: מי שמקליד שם של נושא (למשל מסב) מקבל קודם את עמוד הנושא, והכתובת של החיפוש החכם מתעדכנת כדי שאפשר יהיה לשתף או לחזור אחורה",
      "en": "Search: typing a topic name (for example bearing) shows its topic page first, and the smart search address updates so a search can be shared or undone with Back",
      "u": "explore.html"

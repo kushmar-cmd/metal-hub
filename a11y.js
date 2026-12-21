@@ -69,7 +69,7 @@
     var curClick = 'url("data:image/svg+xml,' + encodeURIComponent(arrowYSvg) + '") 4 2, pointer';
 
     var css = [
-      '#mh-a11y-root{position:fixed;left:14px;bottom:14px;z-index:2147483000;font:14px/1.4 Arial,Helvetica,sans-serif;color:#e6edf3}',
+      '#mh-a11y-root{position:fixed;left:14px;bottom:14px;transition:bottom .2s ease;z-index:2147483000;font:14px/1.4 Arial,Helvetica,sans-serif;color:#e6edf3}',
       '#mh-a11y-root *{box-sizing:border-box}',
       '#mh-a11y-btn{display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border-radius:50%;border:2px solid #fff;background:#1f6feb;color:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.5)}',
       '#mh-a11y-btn:hover{background:#388bfd}',
@@ -116,7 +116,7 @@
         '#mh-a11y-btn svg{width:22px;height:22px}',
         '#mh-a11y-root.mh-peek #mh-a11y-btn{transform:translateX(-68%);opacity:.75}',
       '}',
-      '@media(prefers-reduced-motion:reduce){#mh-a11y-btn{transition:none}}',
+      '@media(prefers-reduced-motion:reduce){#mh-a11y-btn,#mh-a11y-root{transition:none}}',
       /* ----- opt-in modes ----- */
       'html.mh-a11y-z1 body{zoom:1.15}',
       'html.mh-a11y-z2 body{zoom:1.3}',
@@ -234,6 +234,38 @@
     /* the first tap on a parked button only brings it out; the next tap opens the panel */
     root.addEventListener('click', function (e) { if (root.classList.contains('mh-peek') && (e.target === btn || btn.contains(e.target))) { e.preventDefault(); e.stopPropagation(); setPeek(false); peekLater(4000); } }, true);
     btn.addEventListener('focus', function () { clearTimeout(peekT); setPeek(false); });
+    /* the button moves up when it would sit on a link, a button or a form field (a selector, the page's report link...) */
+    var SEL = 'a[href],button,input,select,textarea,label,summary,[onclick],[role="button"],[tabindex]:not([tabindex="-1"])';
+    var baseBottom = null, dodgeQ = false;
+    function covers(bottom) {
+      var r = btn.getBoundingClientRect(), vh = window.innerHeight || doc.documentElement.clientHeight;
+      var top = vh - bottom - r.height;
+      var L = root.getBoundingClientRect().left, W = r.width, H = r.height, pts = [[.5, .5], [.15, .15], [.85, .15], [.15, .85], [.85, .85]], i, j, els;
+      if (top < 60) { return false; }
+      for (i = 0; i < pts.length; i++) {
+        els = doc.elementsFromPoint ? doc.elementsFromPoint(L + W * pts[i][0], top + H * pts[i][1]) : [];
+        for (j = 0; j < els.length; j++) {
+          if (root.contains(els[j])) { continue; }
+          if (els[j] === doc.body || els[j] === doc.documentElement) { break; }
+          if (els[j].closest && els[j].closest(SEL)) { return true; }
+        }
+      }
+      return false;
+    }
+    function dodge() {
+      dodgeQ = false;
+      if (!panel.hidden) { return; }
+      if (baseBottom === null) { root.style.bottom = ''; baseBottom = parseFloat(getComputedStyle(root).bottom) || 10; }
+      var step = btn.getBoundingClientRect().height + 8, b = baseBottom, k;
+      for (k = 0; k < 8 && covers(b); k++) { b += step; }
+      if (k === 8) { b = baseBottom; }
+      root.style.bottom = b + 'px';
+    }
+    function dodgeSoon() { if (!dodgeQ) { dodgeQ = true; (window.requestAnimationFrame || setTimeout)(dodge); } }
+    window.addEventListener('scroll', dodgeSoon, { passive: true });
+    window.addEventListener('resize', function () { baseBottom = null; dodgeSoon(); });
+    doc.addEventListener('click', function () { setTimeout(dodgeSoon, 50); });
+    setTimeout(dodgeSoon, 300);
     btn.addEventListener('blur', function () { peekLater(1500); });
     doc.addEventListener('keydown', function (e) {
       if ((e.key === 'Escape' || e.key === 'Esc') && !panel.hidden) { closePanel(true); }
