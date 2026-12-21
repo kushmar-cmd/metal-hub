@@ -341,7 +341,7 @@ html.light-mode .m-crater{fill:#a5672a}
 <tr><td>Gray Cast Iron</td><td>20-30</td><td>80-150</td><td>15-25</td><td>60-120</td><td>25-35</td><td>Can run dry</td></tr>
 <tr><td>Tool Steel D2</td><td>8-12</td><td>40-70</td><td>5-8</td><td>30-50</td><td>8-12</td><td>Machine before hardening</td></tr>
 <tr><td>Inconel 718</td><td>2-4</td><td>15-30</td><td>1-3</td><td>10-20</td><td>3-5</td><td>Carbide+TiAlN mandatory, flood coolant</td></tr>
-<tr><td>Copper/Bronze</td><td>50-80</td><td>150-300</td><td>40-60</td><td>120-250</td><td>50-80</td><td>No coolant needed</td></tr></table>
+<tr><td>Copper/Bronze</td><td>50-80</td><td>150-300</td><td>40-60</td><td>120-250</td><td>50-80</td><td>No coolant needed</td></tr></table><div class="note mh-src" style="font-size:12px">The values are typical starting ranges, not checked against a single source. For working data, use the tool maker's recommendations by material group (ISO P, M, K, N, S, H), for example <a href="https://www.haascnc.com/content/dam/haascnc/ecommerce-assets/linedrawings/lathe_tooling/turning_inserts/speeds-n-feeds/Turning%20Inserts%2C%20Speeds%20and%20Feeds.pdf" target="_blank" rel="noopener">Haas starting tables for turning</a>.</div>
 <div class="note">⚠️ These values are a starting point only! They depend on tool diameter, depth of cut, machine condition, and tool coating. Always verify in practice and refine based on chip performance.</div></div>
 
 <div class="card"><div class="ctitle">📉 Taylor's Tool Life Equation — Tool Life vs. Speed</div>
@@ -362,7 +362,7 @@ html.light-mode .m-crater{fill:#a5672a}
 <tr><td>Stainless</td><td>0.03-0.05</td><td>0.05-0.08</td><td>0.08-0.12</td><td>Too fine = work hardening!</td></tr>
 <tr><td>Titanium</td><td>0.02-0.04</td><td>0.04-0.07</td><td>0.06-0.10</td><td>Keep constant, don't reduce too much (heat)</td></tr>
 <tr><td>Inconel/Superalloy</td><td>0.02-0.03</td><td>0.03-0.05</td><td>0.05-0.08</td><td>Hard on the tool — Trochoidal preferred</td></tr>
-</table>
+</table><div class="note mh-src" style="font-size:12px">The values are typical starting ranges, not checked against a single source. For working data, use the tool maker's recommendations by material group (ISO P, M, K, N, S, H), for example <a href="https://www.haascnc.com/content/dam/haascnc/ecommerce-assets/linedrawings/lathe_tooling/turning_inserts/speeds-n-feeds/Turning%20Inserts%2C%20Speeds%20and%20Feeds.pdf" target="_blank" rel="noopener">Haas starting tables for turning</a>.</div>
 <div class="note">⚠️ Minimum fz is critical! Below the minimum = rubbing (instead of cutting) → heat → work hardening → premature tool failure.</div></div>
 
 <div class="card"><div class="ctitle">➡️ Feed per Revolution (fn) — Turning [mm/rev]</div>
@@ -371,7 +371,7 @@ html.light-mode .m-crater{fill:#a5672a}
 <tr><td>General</td><td>0.1-0.3</td><td>1.6-3.2μm</td></tr>
 <tr><td>Finishing</td><td>0.05-0.15</td><td>0.8-1.6μm</td></tr>
 <tr><td>Fine Finish + Wiper</td><td>0.15-0.3</td><td>0.4-0.8μm</td></tr>
-</table>
+</table><div class="note mh-src" style="font-size:12px">The values are typical starting ranges, not checked against a single source. For working data, use the tool maker's recommendations by material group (ISO P, M, K, N, S, H), for example <a href="https://www.haascnc.com/content/dam/haascnc/ecommerce-assets/linedrawings/lathe_tooling/turning_inserts/speeds-n-feeds/Turning%20Inserts%2C%20Speeds%20and%20Feeds.pdf" target="_blank" rel="noopener">Haas starting tables for turning</a>.</div>
 <div class="note">Formula: Ra ≈ fn²/(32×Rε)×1000 [μm], and Rz (peak to valley) ≈ fn²/(8×Rε)×1000 [μm], where Rε = tool nose radius (mm). A Wiper Insert allows double the fn at the same Ra!</div></div>
 
 <div class="card"><div class="ctitle">🌀 Chip Thinning — Feed Compensation in Partial Side Milling</div>
@@ -390,20 +390,22 @@ When ae (radial depth) is less than 50% of the tool diameter, the actual chip th
 <tr><td>RPM</td><td>n = (Vc × 1000) / (π × D)</td><td>rev/min</td></tr>
 <tr><td>Table Feed Vf</td><td>Vf = fz × z × n</td><td>mm/min</td></tr>
 <tr><td>MRR (Material Removal Rate)</td><td>MRR = ae × ap × Vf</td><td>mm³/min</td></tr>
-<tr><td>Cutting Force Fc</td><td>Fc = kc × ap × fz × z</td><td>N</td></tr>
-<tr><td>Power P</td><td>P = Fc × Vc / 60000</td><td>kW</td></tr>
-<tr><td>Turning Time Tm</td><td>Tm = L / (f × n)</td><td>minutes</td></tr></table>
+<tr><td>Turning cutting force Fc</td><td>Fc = kc × ap × fn</td><td>N</td></tr>
+<tr><td>Turning net power Pc</td><td>Pc = Fc × Vc / 60000</td><td>kW</td></tr>
+<tr><td>Milling net power Pc</td><td>Pc = ap × ae × Vf × kc / (60×10⁶)</td><td>kW</td></tr>
+<tr><td>Turning Time Tm</td><td>Tm = L / (f × n)</td><td>minutes</td></tr></table><div class="note mh-src" style="font-size:12px">Formulas per <a href="https://www.sandvik.coromant.com/en-gb/knowledge/machining-formulas-definitions/general-turning-formulas-definitions" target="_blank" rel="noopener">Sandvik Coromant, turning formulas</a> and <a href="https://cdn.sandvik.coromant.com/files/sitecollectiondocuments/services/metal-cutting-e-learning/formulas-and-definitions/formulas-and-deinitions-for-milling-metric-enu.pdf" target="_blank" rel="noopener">milling formulas</a>.</div>
 <div style="font-size:11px;color:var(--muted);margin-top:8px">fz=feed per tooth(mm) · z=number of teeth · ae=radial depth · ap=axial depth · kc=specific cutting force</div></div>
 
 <div class="card"><div class="ctitle">🧭 kc — Specific Cutting Force by Material [N/mm²]</div>
-<table><tr><th>Material</th><th>kc</th></tr>
-<tr><td>Aluminum</td><td>500-900</td></tr>
-<tr><td>Mild Steel</td><td>1800-2200</td></tr>
-<tr><td>Hardened Steel</td><td>2500-3200</td></tr>
-<tr><td>Stainless</td><td>2200-2800</td></tr>
-<tr><td>Titanium</td><td>1800-2400</td></tr>
-<tr><td>Inconel</td><td>2800-3500</td></tr>
-</table>
+<table><tr><th>Material</th><th>kc1 (N/mm²)</th><th>mc</th></tr>
+<tr><td>Wrought aluminum (non-hardenable / hardenable)</td><td>700–800</td><td>0.25</td></tr>
+<tr><td>Mild steel, under 0.25% C</td><td>1350</td><td>0.21</td></tr>
+<tr><td>Low-alloy steel, quenched and tempered</td><td>1675–1800</td><td>0.24</td></tr>
+<tr><td>Hardened steel, 55–60 HRC</td><td>4600–4700</td><td>—</td></tr>
+<tr><td>Austenitic and duplex stainless</td><td>2150</td><td>0.20</td></tr>
+<tr><td>Titanium (pure / α+β hardened)</td><td>1700–2110</td><td>0.22–0.23</td></tr>
+<tr><td>Nickel and cobalt alloys (Inconel)</td><td>3300</td><td>0.24</td></tr>
+</table><div class="note mh-src" style="font-size:12px">kc1 and mc per the <a href="https://www.iscar.com/lms/wp-content/uploads/2021/04/Materials-group.pdf" target="_blank" rel="noopener">ISCAR material groups (per VDI 3323)</a>. In practice kc = kc1 × hm^(−mc): at an average chip thickness of 0.2 mm and mc = 0.25, kc is about 1.5 times kc1.</div>
 <div class="note">kc directly determines the required force and power — important to check against spindle power for roughing operations!</div></div>
 </div>
 
@@ -432,12 +434,12 @@ When ae (radial depth) is less than 50% of the tool diameter, the actual chip th
 <div id="mch-tools" class="mch-sec">
 <div class="card"><div class="ctitle">🔩 Tool Coatings and Their Applications</div>
 <table><tr><th>Coating</th><th>Hardness HV</th><th>Tmax °C</th><th>Best Application</th></tr>
-<tr><td>TiN (Titanium Nitride)</td><td>2300</td><td>500</td><td>Steel turning, default choice</td></tr>
+<tr><td>TiN (Titanium Nitride)</td><td>2300</td><td>500–600</td><td>Steel turning, default choice</td></tr>
 <tr><td>TiCN</td><td>3000</td><td>400</td><td>Hard steel, coolant</td></tr>
-<tr><td>TiAlN</td><td>3300</td><td>800</td><td>High-speed milling, dry, SS</td></tr>
+<tr><td>TiAlN</td><td>3300</td><td>700–900</td><td>High-speed milling, dry, SS</td></tr>
 <tr><td>AlCrN</td><td>3200</td><td>1100</td><td>Hard alloys, Inconel</td></tr>
 <tr><td>DLC</td><td>3000-5000</td><td>300</td><td>Al, Cu — anti-adhesion</td></tr>
-<tr><td>CVD Al₂O₃</td><td>2400</td><td>1200</td><td>High-speed turning</td></tr></table>
+<tr><td>CVD Al₂O₃</td><td>2400</td><td>1200</td><td>High-speed turning</td></tr></table><div class="note mh-src" style="font-size:12px">The values vary between coating suppliers. For example TiN 2300 HV up to 500°C and TiAlN 3300 HV up to 900°C per the <a href="https://www.ijs.si/ijs/dept/f3/TrdePrevleke_A.htm" target="_blank" rel="noopener">Jožef Stefan Institute</a>; at <a href="https://www.oerlikon.com/balzers/be/en/markets/medical-components-dental-instruments-and-tools" target="_blank" rel="noopener">Oerlikon Balzers</a> the maximum service temperature is 600°C for TiN and 700°C for TiAlN. The other values have not been checked against a single source.</div>
 </div>
 
 <div class="card"><div class="ctitle">💎 Insert Geometry — Quick Selection</div>
@@ -472,7 +474,7 @@ Example: <b>CNMG 120408</b> → C(shape: 80° diamond) N(clearance: 0°) M(toler
 <tr><td>Titanium Milling</td><td>Ti</td><td>Flood emulsion 8-10%</td></tr>
 <tr><td>Coated Carbide</td><td>—</td><td>Dry is usually preferable</td></tr>
 <tr><td>HSS Turning</td><td>—</td><td>Emulsion always</td></tr>
-<tr><td>Cast Iron</td><td>Cast</td><td>Dry preferred</td></tr></table>
+<tr><td>Cast Iron</td><td>Cast</td><td>Dry preferred</td></tr></table><div class="note mh-src" style="font-size:12px">General recommendations. Set the concentration from the coolant's data sheet.</div>
 </div>
 
 <div class="card"><div class="ctitle">🚿 Coolant Delivery Methods</div>
@@ -839,7 +841,7 @@ html.light-mode .m-crater{fill:#a5672a}
 
 </div>
 
-<footer>METAL HUB · Mechanical Engineering Knowledge Portal · <a class="home-link" href="https://metal.kushmar.com/" style="display:inline">Back to main site</a></footer>
+<footer>METAL HUB · Mechanical Engineering Knowledge Portal · <span class="mh-updated">Last updated: 21 December 2026</span> · <a class="home-link" href="https://metal.kushmar.com/" style="display:inline">Back to main site</a></footer>
 
 <script>
 function showMch(id,btn){
