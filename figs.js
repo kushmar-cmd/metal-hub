@@ -191,6 +191,27 @@
       '<p class="ex-res">' + (ok ? T('תקין: המיקום בתוך הסבולת המותרת.', 'Pass: position is within the allowed tolerance.') : T('לא תקין: המיקום חורג מהסבולת המותרת.', 'Fail: position exceeds the allowed tolerance.')) + '</p>' +
       '<p class="ex-demo">' + T('המצב הווירטואלי לא משתנה: ⁦⌀9.8⁩. כך המד הפונקציונלי נשאר אותו פין.', 'The virtual condition does not change: ⌀9.8. That is why the functional gauge stays the same pin.') + '</p></div>';
   };
+  /* True Position calculator in the gdt.html position tab */
+  CALC['tp-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), feat = sel(c, 'feat'), mod = sel(c, 'mod');
+    var lo = num(c, 'lo'), hi = num(c, 'hi'), tol = num(c, 'tol'), sz = num(c, 'size'), dx = num(c, 'dx'), dy = num(c, 'dy');
+    if (![lo, hi, tol, sz, dx, dy].every(isFinite) || !(hi > lo) || !(tol >= 0)) { bad(out, 'צריך מידה מינימלית קטנה מהמקסימלית, וסבולת לא שלילית.', 'The minimum size must be below the maximum, and the tolerance not negative.'); return; }
+    var hole = feat === 'hole', mmc = hole ? lo : hi, lmc = hole ? hi : lo, pos = 2 * Math.sqrt(dx * dx + dy * dy);
+    if (sz < lo - 1e-9 || sz > hi + 1e-9) {
+      out.innerHTML = '<div class="ex-step"><h4>' + T('גבולות המידה', 'Size limits') + '</h4>' + fl('', r(lo, 3) + ' … ' + r(hi, 3) + ' mm') +
+        '<p class="ex-res">' + T('המידה שנמדדה מחוץ לגבולות, והחלק נפסל עוד לפני בדיקת המיקום.', 'The measured size is outside its limits, so the part fails before position is checked.') + '</p></div>'; return;
+    }
+    var bonus = mod === 'mmc' ? Math.abs(sz - mmc) : mod === 'lmc' ? Math.abs(lmc - sz) : 0, allow = tol + bonus, ok = pos <= allow + 1e-9;
+    var bt = mod === 'rfs' ? T('בלי סימן במסגרת אין בונוס: הסבולת זהה בכל גודל.', 'With no modifier there is no bonus: the tolerance is the same at any size.')
+      : fl('', '|' + r(sz, 3) + ' − ' + r(mod === 'mmc' ? mmc : lmc, 3) + '| = ' + r(bonus, 3) + ' mm');
+    var vc = mod === 'mmc' ? (hole ? mmc - tol : mmc + tol) : mod === 'lmc' ? (hole ? lmc + tol : lmc - tol) : NaN;
+    out.innerHTML =
+      '<div class="ex-step"><h4>' + T('1. בונוס', '1. Bonus') + '</h4>' + (mod === 'rfs' ? '<p>' + bt + '</p>' : bt) + '</div>' +
+      '<div class="ex-step"><h4>' + T('2. סבולת מיקום מותרת', '2. Allowed position tolerance') + '</h4>' + fl('', '⌀' + r(tol, 3) + ' + ' + r(bonus, 3) + ' = ⌀' + r(allow, 3) + ' mm') + '</div>' +
+      '<div class="ex-step"><h4>' + T('3. מיקום בפועל', '3. Actual position') + '</h4>' + fl('', '⌀ = 2·√(' + r(dx, 3) + '² + ' + r(dy, 3) + '²) = ⌀' + r(pos, 3) + ' mm') +
+      '<p class="ex-res">' + (ok ? T('תקין: המיקום בתוך הסבולת המותרת.', 'Pass: position is within the allowed tolerance.') : T('לא תקין: המיקום חורג מהסבולת המותרת.', 'Fail: position exceeds the allowed tolerance.')) + '</p>' +
+      (isFinite(vc) ? '<p class="ex-demo">' + T('המצב הווירטואלי: ', 'Virtual condition: ') + '⌀' + r(vc, 3) + ' mm</p>' : '') + '</div>';
+  };
   CALC['sine-ex'] = function (c) {
     var out = c.querySelector('[data-ex="out"]'), L = +sel(c, 'L'), A = num(c, 'ang');
     if (!(A >= 0 && A <= 60)) { bad(out, 'זווית בין 0 ל-60 מעלות.', 'Angle between 0 and 60 degrees.'); return; }

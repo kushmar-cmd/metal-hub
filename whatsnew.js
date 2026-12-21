@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "מחשבון True Position בלשונית המיקום בדף ה-GD&T: חור או פין, MMC, LMC או בלי סימן, עם בונוס, סבולת מותרת, מיקום בפועל ומצב וירטואלי",
+     "en": "A True Position calculator in the position tab of the GD&T page: hole or pin, MMC, LMC or no modifier, with bonus, allowed tolerance, actual position and virtual condition",
+     "u": "gdt.html"
+    },
+    {
      "he": "ב-GD&T: גרף של סבולת מיקום ללא תלות בגודל (⁦RFS⁩) מול ⁦MMC⁩, וסובלנות חד-צדדית ודו-צדדית על ציר אחד",
      "en": "In GD&T: a graph of position tolerance regardless of feature size (RFS) against MMC, and unilateral and bilateral tolerances on one scale",
      "u": "gdt.html"
