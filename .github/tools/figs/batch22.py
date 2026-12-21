@@ -79,7 +79,7 @@ def basis_fig():
 
 
 def hf_fig():
-    s = svg_open(440, 230, 'hf', T('כוננות ⁦H7/f6⁩ בקוטר 25', 'H7/f6 fit at Ø25'))
+    s = svg_open(440, 230, 'hf', T('התאמה ⁦H7/f6⁩ בקוטר 25', 'H7/f6 fit at Ø25'))
     y0 = 100; k = 3
     Y = lambda um: y0 - um * k
     s += line(20, y0, 420, y0, 'p22-zero') + txt(24, y0 - 6, T('קו האפס Ø25', 'zero line Ø25'), 'dg-ax', 'start')
@@ -136,7 +136,7 @@ def ind_fig():
 
 
 def shrink_fig():
-    s = svg_open(440, 230, 'shr', T('כוננות כיווץ: חימום, הכנסה וקירור', 'Shrink fit: heat, insert, cool'))
+    s = svg_open(440, 230, 'shr', T('התאמת כיווץ: חימום, הכנסה וקירור', 'Shrink fit: heat, insert, cool'))
     for cx, hot, rb, rs, lab in ((75, True, 36, None, T('1. מחממים את הרכזת', '1. Heat the hub')),
                                  (220, True, 36, 33, T('2. מכניסים את הציר', '2. Insert the shaft')),
                                  (365, False, 32, 33, T('3. מתקררת: לחץ', '3. It cools: pressure'))):
@@ -169,15 +169,15 @@ def ex_open(key, he, en):
 def tol_extra_figs():
     h = [CSS22]
     h.append(card(T('שיטת בסיס-חור ושיטת בסיס-ציר', 'Hole basis and shaft basis systems'), basis_fig() +
-        p('ב<b>שיטת בסיס-חור</b> החור הוא ⁦H⁩, עם סטייה תחתונה אפס, ובוחרים את הכוננות לפי האות של הציר. ב<b>שיטת בסיס-ציר</b> ההפך: הציר הוא ⁦h⁩, עם סטייה עליונה אפס, והכוננות נקבעת לפי האות של החור. עם אותם מספרים מקבלים אותה כוננות: ⁦H7/f6⁩ ו-⁦F7/h6⁩ נותנים שתיהן מרווח של ⁦25⁩ עד ⁦66⁩ מיקרומטר בקוטר ⁦40⁩.',
+        p('ב<b>שיטת בסיס-חור</b> החור הוא ⁦H⁩, עם סטייה תחתונה אפס, ובוחרים את ההתאמה לפי האות של הציר. ב<b>שיטת בסיס-ציר</b> ההפך: הציר הוא ⁦h⁩, עם סטייה עליונה אפס, וההתאמה נקבעת לפי האות של החור. עם אותם מספרים מקבלים אותה התאמה: ⁦H7/f6⁩ ו-⁦F7/h6⁩ נותנים שתיהן מרווח של ⁦25⁩ עד ⁦66⁩ מיקרומטר בקוטר ⁦40⁩.',
           'In the <b>hole basis system</b> the hole is H, with a zero lower deviation, and the fit is chosen by the shaft letter. In the <b>shaft basis system</b> it is the other way round: the shaft is h, with a zero upper deviation, and the hole letter sets the fit. The same numbers give the same fit: H7/f6 and F7/h6 both give a 25 to 66 µm clearance at Ø40.') +
-        src('⁦H7⁩, ⁦F7⁩, ⁦K7⁩, ⁦P7⁩, ⁦f6⁩, ⁦h6⁩ בתחום ⁦30–40⁩ לפי ' + a(SB, 'Simply Bearings, ISO 286') + '; ⁦k6⁩ ו-⁦p6⁩ לפי ' + a(SCR, T('טבלת סובלנויות (סקריבד)', 'Tolerance Chart (Scribd)')) + '; ⁦H⁩ עם סטייה תחתונה אפס וכוננות לפי אות הציר לפי ' + a(WEV_H7, 'Wevolver') + '.',
+        src('⁦H7⁩, ⁦F7⁩, ⁦K7⁩, ⁦P7⁩, ⁦f6⁩, ⁦h6⁩ בתחום ⁦30–40⁩ לפי ' + a(SB, 'Simply Bearings, ISO 286') + '; ⁦k6⁩ ו-⁦p6⁩ לפי ' + a(SCR, T('טבלת סובלנויות (סקריבד)', 'Tolerance Chart (Scribd)')) + '; ⁦H⁩ עם סטייה תחתונה אפס והתאמה לפי אות הציר לפי ' + a(WEV_H7, 'Wevolver') + '.',
             'H7, F7, K7, P7, f6, h6 in the 30–40 band per ' + a(SB, 'Simply Bearings, ISO 286') + '; k6 and p6 per ' + a(SCR, 'Tolerance Chart (Scribd)') + '; H with a zero lower deviation and the fit set by the shaft letter per ' + a(WEV_H7, 'Wevolver') + '.')))
-    h.append(card(T('כוננות ⁦H7/f6⁩', 'H7/f6 running fit'), hf_fig() +
-        p('כוננות חופשית: הציר תמיד קטן מהחור, ולכן הוא מסתובב או מחליק בתוכו. בקוטר ⁦25⁩ החור ⁦H7⁩ הוא ⁦0⁩ עד ⁦+21⁩ מיקרומטר והציר ⁦f6⁩ הוא ⁦−20⁩ עד ⁦−33⁩. לכן המרווח הקטן ביותר הוא ⁦20⁩ מיקרומטר והגדול ביותר ⁦54⁩ מיקרומטר.',
+    h.append(card(T('התאמה ⁦H7/f6⁩', 'H7/f6 running fit'), hf_fig() +
+        p('התאמה חופשית: הציר תמיד קטן מהחור, ולכן הוא מסתובב או מחליק בתוכו. בקוטר ⁦25⁩ החור ⁦H7⁩ הוא ⁦0⁩ עד ⁦+21⁩ מיקרומטר והציר ⁦f6⁩ הוא ⁦−20⁩ עד ⁦−33⁩. לכן המרווח הקטן ביותר הוא ⁦20⁩ מיקרומטר והגדול ביותר ⁦54⁩ מיקרומטר.',
           'A clearance fit: the shaft is always smaller than the hole, so it turns or slides in it. At Ø25 the H7 hole is 0 to +21 µm and the f6 shaft is −20 to −33. The smallest clearance is 0 − (−20) = 20 and the largest 21 − (−33) = 54 µm.') +
         src('הסטיות בתחום ⁦18–30⁩ לפי ' + a(SB, 'Simply Bearings, ISO 286') + '; מרווח מרבי ומזערי לפי ' + a(FIRG, 'FIRGELLI') + '.', 'deviations in the 18–30 band per ' + a(SB, 'Simply Bearings, ISO 286') + '; maximum and minimum clearance per ' + a(FIRG, 'FIRGELLI') + '.')))
-    h.append(ex_open('hf-ex', 'דוגמה פתורה: כוננות ⁦H7/f6⁩', 'Worked example: H7/f6 fit') +
+    h.append(ex_open('hf-ex', 'דוגמה פתורה: התאמה ⁦H7/f6⁩', 'Worked example: H7/f6 fit') +
              p('בוחרים תחום קטרים ומכניסים קוטר נומינלי, ומקבלים את גבולות החור והציר ואת המרווח הקטן והגדול.', 'Pick a size band and enter a nominal size to get the hole and shaft limits and the smallest and largest clearance.') +
              '<div class="ex-in">' + selbox('תחום קטרים (מ"מ)', 'Size band (mm)', 'b', [('10', '10–18'), ('18', '18–30'), ('30', '30–40'), ('50', '50–65')], '18') + inp('קוטר נומינלי (מ"מ)', 'Nominal size (mm)', 'd', '25', 'any', '0') + '</div><div data-ex="out" aria-live="polite"></div>' +
              src('הסטיות לפי ' + a(SB, 'Simply Bearings, ISO 286') + '. בתחום ⁦30–40⁩ הקוטר ⁦40⁩ עצמו כלול.', 'deviations per ' + a(SB, 'Simply Bearings, ISO 286') + '. The 30–40 band includes 40 itself.') + '</div>')
@@ -205,11 +205,11 @@ def tol_extra_figs():
           'Under the <b>independence principle</b> of ISO 8015 every tolerance on the drawing is checked on its own unless a relationship is specified. The size tolerance does not control form, so a bent pin whose local sizes are all within limits passes. ASME Y14.5 has the opposite default: the <b>envelope principle</b> (Rule #1) requires the feature to fit an envelope of perfect form at maximum material size. In ISO the envelope is asked for with the symbol Ⓔ after the dimension.') +
         src('עקרון העצמאות ועקרון המעטפת לפי ' + a(KEY, 'Keyence') + '; הסימן ⁦Ⓔ⁩ והגדרת המעטפת לפי ' + a(GSPEC, 'GlobalSpec, Envelope Requirement') + '; מעטפת בצורה מושלמת ב-⁦MMC⁩ לפי ' + a(NIST, 'NIST') + '.',
             'independence and envelope per ' + a(KEY, 'Keyence') + '; the Ⓔ symbol and the envelope definition per ' + a(GSPEC, 'GlobalSpec, Envelope Requirement') + '; perfect form at MMC per ' + a(NIST, 'NIST') + '.')))
-    h.append(card(T('כוננות כיווץ', 'Shrink fit'), shrink_fig() +
-        p('בכוננות כיווץ הציר גדול מהקדח, ולכן לא נכנס בטמפרטורת החדר. מחממים את הרכזת עד שהקדח מתרחב יותר מהלחץ, מכניסים את הציר בלי כוח, והרכזת מתקררת ונצמדת אליו. אפשר גם לקרר את הציר.',
+    h.append(card(T('התאמת כיווץ', 'Shrink fit'), shrink_fig() +
+        p('בהתאמת כיווץ הציר גדול מהקדח, ולכן לא נכנס בטמפרטורת החדר. מחממים את הרכזת עד שהקדח מתרחב יותר מהלחץ, מכניסים את הציר בלי כוח, והרכזת מתקררת ונצמדת אליו. אפשר גם לקרר את הציר.',
           'In a shrink fit the shaft is larger than the bore, so it will not go in at room temperature. The hub is heated until the bore expands more than the interference, the shaft goes in with no force, and the hub cools and grips it. The shaft can also be cooled instead.') +
         src('החימום והקירור לפי ' + a(ETB_SHR, 'Engineering ToolBox, Shrink-Fits') + ' ו-' + WL('https://www.Wikipedia.org/wiki/Press_fitting', 'Interference fit') + '.', 'heating and cooling per ' + a(ETB_SHR, 'Engineering ToolBox, Shrink-Fits') + ' and ' + WL('https://www.Wikipedia.org/wiki/Press_fitting', 'Interference fit') + '.')))
-    h.append(ex_open('shrink-ex', 'דוגמה פתורה: טמפרטורת חימום לכוננות כיווץ', 'Worked example: heating temperature for a shrink fit') +
+    h.append(ex_open('shrink-ex', 'דוגמה פתורה: טמפרטורת חימום להתאמת כיווץ', 'Worked example: heating temperature for a shrink fit') +
              p('מכניסים קוטר, לחץ מרבי ומרווח הרכבה, ומקבלים בכמה מעלות לחמם את הרכזת.', 'Enter the diameter, the largest interference and the assembly clearance to get how far to heat the hub.') +
              '<p class="dg-p" style="font-size:12px;color:var(--muted)">' + T('מרווח ההרכבה הוא ערך הדגמה. הלחץ ⁦42⁩ מיקרומטר הוא הלחץ המרבי של ⁦H7/p6⁩ בקוטר ⁦40⁩ מהטבלה בלשונית הזאת.', 'The assembly clearance is a demo value. The 42 µm interference is the largest of H7/p6 at Ø40, from the table in this tab.') + '</p>' +
              '<div class="ex-in">' + inp('קוטר הקדח (מ"מ)', 'Bore diameter (mm)', 'd', '40', 'any', '0') + inp('לחץ מרבי (מיקרומטר)', 'Largest interference (µm)', 'dl', '42', 'any', '0') +

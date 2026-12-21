@@ -193,7 +193,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <span style="font-size:36px">🧮</span>
   <div>
     <div style="font-size:20px;font-weight:800;color:var(--yellow,#fde047)">מחשבונים הנדסיים</div>
-    <div style="font-size:12px;color:var(--muted)">עיבוד מכני · מכניקה · גירים · מסבים · קפיצים · איכות SPC · תמחיר · נוזלים · הדבקות · קשיחים</div>
+    <div style="font-size:12px;color:var(--muted)">עיבוד מכני · מכניקה · גלגלי שיניים · מסבים · קפיצים · איכות SPC · תמחיר · נוזלים · הדבקות · קשיחים</div>
   </div>
 </div>
 </div>
@@ -575,14 +575,14 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <!-- לחץ Hertz -->
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">3 · לחץ Hertz — מגע</div>
-<div style="font-size:11px;color:var(--muted);margin-bottom:6px">כדור/גלגורת על משטח/ציר</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:6px">כדור/גליל על משטח/ציר</div>
 <div class="cg">
   <div><label>סוג מגע</label>
   <select id="hz-type" onchange="calcHertz()">
     <option value="sphere_flat">כדור על משטח שטוח</option>
     <option value="sphere_sphere">כדור על כדור</option>
-    <option value="cyl_flat">גלגורת על משטח שטוח</option>
-    <option value="cyl_cyl">גלגורת על גלגורת</option>
+    <option value="cyl_flat">גליל על משטח שטוח</option>
+    <option value="cyl_cyl">גליל על גליל</option>
   </select></div>
   <div><label>F — עומס (N)</label><input id="hz-f" type="number" value="1000" oninput="calcHertz()"></div>
   <div><label>R₁ — רדיוס 1 (mm)</label><input id="hz-r1" type="number" value="10" oninput="calcHertz()"></div>
@@ -692,7 +692,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">8 · Press-Fit / Shrink-Fit — חימום להרכבה</div>
-<div style="font-size:11px;color:var(--muted);margin-bottom:6px">ΔT נדרש לחימום הבית לפני הרכבת כוננת לחץ</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:6px">ΔT נדרש לחימום הבית לפני הרכבת התאמת לחץ</div>
 <div class="cg">
   <div><label>חפיפה δ (מ"מ, סה"כ קוטרי)</label><input id="pf-delta" type="number" value="0.04" step="0.005" oninput="calcPressFit()"></div>
   <div><label>⌀ נומינלי D (mm)</label><input id="pf-d" type="number" value="50" step="1" oninput="calcPressFit()"></div>
@@ -1000,13 +1000,13 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <span style="color:var(--muted);font-size:11px">זרימה: </span>
   <span class="flow-step">1 מודול + שיניים</span>
   <span class="flow-arrow">→</span>
-  <span class="flow-step">2 זוג גירים + יחס</span>
+  <span class="flow-step">2 זוג גלגלי שיניים + יחס</span>
   <span class="flow-arrow">→</span>
   <span class="flow-step">3 Ft מזוג 2 ↓</span>
   <span class="flow-arrow">→</span>
   <span class="flow-step">4 חוזק Lewis</span>
   <span class="flow-arrow">→</span>
-  <span class="flow-step">5 כוכבית / Rack</span>
+  <span class="flow-step">5 פלנטרית / Rack</span>
   <span class="flow-arrow">→</span>
   <span class="flow-step">6+7 בקרת עובי שן</span>
 </div>
@@ -1014,7 +1014,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="machine-grid">
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--yellow,#fde047)">1 · גיאומטריית גיר</div>
+<div class="mc-title" style="color:var(--yellow,#fde047)">1 · גיאומטריית גלגל שיניים</div>
 <div class="cg">
   <div><label>מודול m</label>
   <select id="c-gr-m" onchange="calcGearNew()">
@@ -1035,7 +1035,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--yellow,#fde047)">2 · זוג גירים ← מ-1</div>
+<div class="mc-title" style="color:var(--yellow,#fde047)">2 · זוג גלגלי שיניים ← מ-1</div>
 <div style="font-size:11px;color:var(--muted);margin-bottom:6px">מחשב Ft ← ← מחשבון 3 ישתמש בו</div>
 <div class="cg">
   <div><label>m (ממחשבון 1)</label>
@@ -1092,7 +1092,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--yellow,#fde047)">5 · כוכבית Planetary</div>
+<div class="mc-title" style="color:var(--yellow,#fde047)">5 · ממסרה פלנטרית</div>
 <div class="cg">
   <div><label>zS — Sun</label><input id="c-pl-zs" type="number" value="20" oninput="calcPlanetaryNew()"></div>
   <div><label>zP — Planet</label><input id="c-pl-zp" type="number" value="20" oninput="calcPlanetaryNew()"></div>
@@ -1165,7 +1165,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>n — מהירות (RPM)</label><input id="c-bc-n" type="number" value="1450" oninput="calcBearFull2()"></div>
   <div><label>סוג מסב</label>
   <select id="c-bc-type" onchange="calcBearFull2()">
-    <option value="3">כדורים (p=3)</option><option value="3.333">גלגורת (p=10/3)</option>
+    <option value="3">כדורים (p=3)</option><option value="3.333">גלילים (p=10/3)</option>
   </select></div>
 </div>
 <div class="res" id="br-res1">—</div>
@@ -2242,8 +2242,8 @@ m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
 <div class="machine-grid">
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--yellow,#fde047)">1 · גבולות כוננת (Fit Limits)</div>
-<div style="font-size:11px;color:var(--muted);margin-bottom:6px">חישוב גבולות חור/ציר וסוג כוננת מ-ES/EI/es/ei</div>
+<div class="mc-title" style="color:var(--yellow,#fde047)">1 · גבולות התאמה (Fit Limits)</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:6px">חישוב גבולות חור/ציר וסוג התאמה מ-ES/EI/es/ei</div>
 <div class="cg">
   <div><label>מידה נומינלית (mm)</label><input id="ft2-nom" type="number" value="50" step="0.1" oninput="calcFitCentral()"></div>
   <div><label>סטייה עליונה חור ES (μm)</label><input id="ft2-es" type="number" value="25" step="1" oninput="calcFitCentral()"></div>
@@ -2551,8 +2551,8 @@ function calcFitCentral(){
   const fitColor = isClearance?'var(--green)':(isInterference?'var(--red)':'var(--blue)');
   document.getElementById('ft2-result').innerHTML=
     `חור: <b>⌀${holeMin.toFixed(3)} – ${holeMax.toFixed(3)}mm</b> · ציר: <b>⌀${shaftMin.toFixed(3)} – ${shaftMax.toFixed(3)}mm</b><br>`+
-    `טווח כוננת: <b>${clearMin>=0?'+':''}${(clearMin*1000).toFixed(0)}μm עד ${clearMax>=0?'+':''}${(clearMax*1000).toFixed(0)}μm</b><br>`+
-    `סוג כוננת: <b style="color:${fitColor}">${fitType}</b>`;
+    `טווח התאמה: <b>${clearMin>=0?'+':''}${(clearMin*1000).toFixed(0)}μm עד ${clearMax>=0?'+':''}${(clearMax*1000).toFixed(0)}μm</b><br>`+
+    `סוג התאמה: <b style="color:${fitColor}">${fitType}</b>`;
 }
 
 function calcGRRFull(){
@@ -3577,12 +3577,12 @@ if(document.readyState==='complete')run();else window.addEventListener('load',ru
 })();
 </script>
 <script src="/analytics.js" defer></script>
-<script src="/menu.js?v=13" defer></script><script src="/gsearch.js?v=3" defer></script>
+<script src="/menu.js?v=13" defer></script><script src="/gsearch.js?v=4" defer></script>
 <script src="/a11y.js?v=4" defer></script>
 <script src="/a11y-fix.js?v=7" defer></script>
 <script src="/fasteners-calc.js?v=1" defer></script>
 <script src="/stress-calc.js?v=1" defer></script>
-<script src="/calc-extra.js?v=2" defer></script>
+<script src="/calc-extra.js?v=3" defer></script>
 <script src="/mfg-calc.js?v=1"></script>
 <script src="/calc-init.js?v=1" defer></script>
 </body>

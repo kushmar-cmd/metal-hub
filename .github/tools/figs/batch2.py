@@ -254,9 +254,9 @@ def fit_types_fig():
             o.append('<circle cx="55" cy="35" r="23" fill="none" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="3 2"/>')
         o.append('</svg>')
         return ''.join(o)
-    items = [('cl', T('כוננות חופשית', 'Clearance fit'), T('הציר תמיד קטן מהחור: תמיד יש מרווח.', 'The shaft is always smaller than the hole: there is always a gap.')),
-             ('tr', T('כוננות מעבר', 'Transition fit'), T('לפי המידות בפועל יוצא מרווח קטן או לחץ קטן.', 'Depending on the actual sizes, a small gap or a small interference.')),
-             ('in', T('כוננות לחץ', 'Interference fit'), T('הציר תמיד גדול מהחור: מרכיבים בלחיצה או בחימום.', 'The shaft is always larger than the hole: assembled by pressing or heating.'))]
+    items = [('cl', T('התאמה חופשית', 'Clearance fit'), T('הציר תמיד קטן מהחור: תמיד יש מרווח.', 'The shaft is always smaller than the hole: there is always a gap.')),
+             ('tr', T('התאמת מעבר', 'Transition fit'), T('לפי המידות בפועל יוצא מרווח קטן או לחץ קטן.', 'Depending on the actual sizes, a small gap or a small interference.')),
+             ('in', T('התאמת לחץ', 'Interference fit'), T('הציר תמיד גדול מהחור: מרכיבים בלחיצה או בחימום.', 'The shaft is always larger than the hole: assembled by pressing or heating.'))]
     return '<div class="ct-grid">' + ''.join('<div class="ct">%s<b>%s</b>%s</div>' % (m(k), n, d) for k, n, d in items) + '</div>'
 
 
@@ -282,15 +282,15 @@ def stack_fig():
 def tol_tab():
     h = ['<div id="tol-figs" class="tol-sec"><div class="dg-col">']
     h.append(card(T('שדות סובלנות וקו האפס', 'Tolerance zones and the zero line'), tol_zone_fig() +
-        p('כל שדה הוא מלבן בין הסטייה העליונה לתחתונה. החור H7 מתחיל בקו האפס (סטייה תחתונה 0) ועולה ' + lr('25 µm') + '. האות של הציר קובעת את מקום השדה שלו (הסטייה היסודית), והמספר את רוחבו. ציר מתחת לחור נותן מרווח, ציר מעליו נותן לחץ, וציר שחופף לחור נותן כוננות מעבר.',
+        p('כל שדה הוא מלבן בין הסטייה העליונה לתחתונה. החור H7 מתחיל בקו האפס (סטייה תחתונה 0) ועולה ' + lr('25 µm') + '. האות של הציר קובעת את מקום השדה שלו (הסטייה היסודית), והמספר את רוחבו. ציר מתחת לחור נותן מרווח, ציר מעליו נותן לחץ, וציר שחופף לחור נותן התאמת מעבר.',
           'Each zone is a band between the upper and lower deviation. Hole H7 starts on the zero line (lower deviation 0) and rises 25 µm. The shaft\'s letter sets where its zone sits (the fundamental deviation) and the number sets its width. A shaft below the hole gives clearance, above it interference, and an overlap a transition fit.') +
         src('ערכי H7 לקוטר ' + lr('30–50') + ' לפי ' + a('https://www.mikipulley.co.jp/en/resources/standards-fitting-tolerances', 'Miki Pulley, JIS B 0401') + ' (זהה ל-ISO 286); g6, h6, k6, p6 לפי טבלת ' + a('https://www.scribd.com/document/56167012/Tolerance-Chart', 'Misumi, Tolerance chart') + ' (טווח ' + lr('30–40') + ' ו-' + lr('40–50') + '). השדות משורטטים בקנה מידה.',
             'H7 values for 30–50 per ' + a('https://www.mikipulley.co.jp/en/resources/standards-fitting-tolerances', 'Miki Pulley, JIS B 0401') + ' (identical to ISO 286); g6, h6, k6, p6 per the ' + a('https://www.scribd.com/document/56167012/Tolerance-Chart', 'Misumi tolerance chart') + ' (ranges 30–40 and 40–50). The zones are drawn to scale.')))
-    h.append(card(T('שלושה סוגי כוננות', 'Three kinds of fit'), fit_types_fig()))
+    h.append(card(T('שלושה סוגי התאמה', 'Three kinds of fit'), fit_types_fig()))
     opts = ''.join('<option value="%s"%s>H7/%s</option>' % (k, ' selected' if k == 'g6' else '', k) for k in ('g6', 'h6', 'k6', 'p6'))
-    h.append('<div class="machine-card" data-fig="fit-ex"><div class="mc-title" style="color:var(--orange)">' + T('דוגמה פתורה: כוננות בקוטר 40', 'Worked example: a fit at Ø40') + '</div>' +
-             p('בוחרים ציר, ומקבלים את גבולות החור והציר, את המרווח או הלחץ הגדולים והקטנים ביותר, ואת סוג הכוננות.', 'Pick a shaft to get the hole and shaft limits, the largest and smallest clearance or interference, and the kind of fit.') +
-             '<div class="ex-in"><label>' + T('כוננות', 'Fit') + '<select data-ex="fit">' + opts + '</select></label></div><div data-ex="out" aria-live="polite"></div>' +
+    h.append('<div class="machine-card" data-fig="fit-ex"><div class="mc-title" style="color:var(--orange)">' + T('דוגמה פתורה: התאמה בקוטר 40', 'Worked example: a fit at Ø40') + '</div>' +
+             p('בוחרים ציר, ומקבלים את גבולות החור והציר, את המרווח או הלחץ הגדולים והקטנים ביותר, ואת סוג ההתאמה.', 'Pick a shaft to get the hole and shaft limits, the largest and smallest clearance or interference, and the kind of fit.') +
+             '<div class="ex-in"><label>' + T('התאמה', 'Fit') + '<select data-ex="fit">' + opts + '</select></label></div><div data-ex="out" aria-live="polite"></div>' +
              src('כמו בשרטוט למעלה. מרווח מרבי = גבול עליון של החור פחות גבול תחתון של הציר; מרווח מזערי = גבול תחתון של החור פחות גבול עליון של הציר; מספר שלילי הוא לחץ.',
                  'as in the drawing above. Maximum clearance = hole upper limit minus shaft lower limit; minimum clearance = hole lower limit minus shaft upper limit; a negative number is interference.') + '</div>')
     h.append('<div class="machine-card" data-fig="stack-ex"><div class="mc-title" style="color:var(--orange)">' + T('דוגמה פתורה: שרשרת סובלנות', 'Worked example: tolerance stack-up') + '</div>' + stack_fig() +

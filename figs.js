@@ -26,9 +26,9 @@
       'Cooling is fast enough to pass left of the nose of the start curve, and the austenite turns to martensite below Ms: hard and brittle, so tempering must follow.')],
     o: [T('כיבוי בשמן', 'Oil quench'), T('בפלדת פחמן אאוטקטואידית העקומה נוגעת באף: חלק מהאוסטניט הופך לפרליט דק והשאר למרטנזיט. פלדות מסוגסגות מזיזות את האף ימינה, ולכן מתקשות גם בשמן.',
       'In a plain eutectoid steel the curve touches the nose: some austenite turns to fine pearlite and the rest to martensite. Alloy steels move the nose to the right, so they harden in oil too.')],
-    a: [T('קירור באוויר (נרמול)', 'Air cooling (normalizing)'), T('העקומה חוצה את אזור הפרליט בטמפרטורה בינונית: פרליט דק, חזק וקשה יותר מאחרי אניל.',
+    a: [T('קירור באוויר (נרמול)', 'Air cooling (normalizing)'), T('העקומה חוצה את אזור הפרליט בטמפרטורה בינונית: פרליט דק, חזק וקשה יותר מאחרי ריכוך.',
       'The curve crosses the pearlite region at a middle temperature: fine pearlite, stronger and harder than after annealing.')],
-    fu: [T('קירור בתנור (אניל מלא)', 'Furnace cooling (full annealing)'), T('הקירור האיטי חוצה את העקומות קרוב ל-A1: פרליט גס, המבנה הרך ביותר, נוח לעיבוד שבבי.',
+    fu: [T('קירור בתנור (ריכוך מלא)', 'Furnace cooling (full annealing)'), T('הקירור האיטי חוצה את העקומות קרוב ל-A1: פרליט גס, המבנה הרך ביותר, נוח לעיבוד שבבי.',
       'The slow cooling crosses the curves close to A1: coarse pearlite, the softest structure, easy to machine.')]
   };
   document.addEventListener('click', function (e) {
@@ -132,7 +132,7 @@
     var out = c.querySelector('[data-ex="out"]'), k = c.querySelector('[data-ex="fit"]').value, H = FITS.H7, S = FITS[k], D = 40;
     var hU = D + H[0] / 1000, hL = D + H[1] / 1000, sU = D + S[0] / 1000, sL = D + S[1] / 1000;
     var cmax = H[0] - S[1], cmin = H[1] - S[0];
-    var kind = cmin >= 0 ? T('כוננות חופשית: תמיד יש מרווח', 'clearance fit: always a gap') : (cmax <= 0 ? T('כוננות לחץ: תמיד יש לחץ', 'interference fit: always interference') : T('כוננות מעבר: לפעמים מרווח ולפעמים לחץ', 'transition fit: sometimes a gap, sometimes interference'));
+    var kind = cmin >= 0 ? T('התאמה חופשית: תמיד יש מרווח', 'clearance fit: always a gap') : (cmax <= 0 ? T('התאמת לחץ: תמיד יש לחץ', 'interference fit: always interference') : T('התאמת מעבר: לפעמים מרווח ולפעמים לחץ', 'transition fit: sometimes a gap, sometimes interference'));
     function um(v) { return (v > 0 ? '+' : '') + v + ' µm'; }
     out.innerHTML =
       '<div class="ex-step"><h4>' + T('גבולות', 'Limits') + '</h4>' + fl(T('חור H7', 'Hole H7'), r(hL, 3) + ' … ' + r(hU, 3) + ' mm') + fl(T('ציר ', 'Shaft ') + k, r(sL, 3) + ' … ' + r(sU, 3) + ' mm') + '</div>' +
@@ -744,7 +744,7 @@
   };
   CALC['plan-ex'] = function (c) {
     var out = c.querySelector('[data-ex="out"]'), zs = Math.round(num(c, 'zs')), zp = Math.round(num(c, 'zp')), N = Math.round(num(c, 'np')), fx = sel(c, 'fix'), n = num(c, 'n');
-    if (!(zs >= 6 && zp >= 6 && N >= 2 && N <= 8 && n >= 0)) { bad(out, 'צריך לפחות ⁦6⁩ שיניים בשמש ובכוכב, ובין ⁦2⁩ ל-⁦8⁩ כוכבים.', 'Enter at least 6 teeth on the sun and planet, and 2 to 8 planets.'); return; }
+    if (!(zs >= 6 && zp >= 6 && N >= 2 && N <= 8 && n >= 0)) { bad(out, 'צריך לפחות ⁦6⁩ שיניים בשמש ובפלנטה, ובין ⁦2⁩ ל-⁦8⁩ פלנטות.', 'Enter at least 6 teeth on the sun and planet, and 2 to 8 planets.'); return; }
     var zr = zs + 2 * zp, i, f, dir;
     if (fx === 'ring') { i = 1 + zr / zs; f = '1 + ' + zr + ' / ' + zs; dir = T('אותו כיוון', 'same direction'); }
     else if (fx === 'sun') { i = 1 + zs / zr; f = '1 + ' + zs + ' / ' + zr; dir = T('אותו כיוון', 'same direction'); }
@@ -755,7 +755,7 @@
       step(T('2. יחס ומהירות יציאה', '2. Ratio and output speed'), fl('i', f + ' = ' + r(i, 3)) + fl(T('יציאה', 'output'), r(n, 0) + ' / ' + r(i, 3) + ' = ' + r(n / i, 1) + T(' סל"ד, ', ' rpm, ') + dir)) +
       step(T('3. בדיקות הרכבה', '3. Assembly checks'), fl(T('פיזור שווה', 'equal spacing'), '(' + zs + ' + ' + zr + ') / ' + N + ' = ' + r(asm, 2) + (okA ? ' ✓' : T(' · לא שלם ✗', ' · not whole ✗'))) +
         fl(T('שכנות', 'adjacency'), (zp + 2) + ' < (' + zs + ' + ' + zp + ') × sin(180°/' + N + ') = ' + r(rhs, 2) + (okB ? ' ✓' : ' ✗'))) +
-      '<p class="ex-res">i = ' + L(r(i, 3)) + (okA && okB ? '' : T(' · הכוכבים לא נכנסים כך: שנו מספרי שיניים או מספר כוכבים', ' · the planets do not fit like this: change the tooth counts or the number of planets')) + '</p>';
+      '<p class="ex-res">i = ' + L(r(i, 3)) + (okA && okB ? '' : T(' · הפלנטות לא נכנסות כך: שנו מספרי שיניים או מספר פלנטות', ' · the planets do not fit like this: change the tooth counts or the number of planets')) + '</p>';
   };
   CALC['spring-ex'] = function (c) {
     var out = c.querySelector('[data-ex="out"]'), d = num(c, 'd'), D = num(c, 'D'), na = num(c, 'na'), l0 = num(c, 'l0'), F = num(c, 'f'), G = num(c, 'g'), ends = sel(c, 'ends'), al = +sel(c, 'alpha'), ta = num(c, 'ta');

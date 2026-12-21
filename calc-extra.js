@@ -881,8 +881,8 @@ function calcFit(){
   const fitColor = isClearance?'var(--green)':(isInterference?'var(--red)':'var(--blue)');
   document.getElementById('ft-result').innerHTML=
     `חור: <b>⌀${holeMin.toFixed(3)} – ${holeMax.toFixed(3)}mm</b> · ציר: <b>⌀${shaftMin.toFixed(3)} – ${shaftMax.toFixed(3)}mm</b><br>`+
-    `טווח כוננת: <b>${clearMin>=0?'+':''}${(clearMin*1000).toFixed(0)}μm עד ${clearMax>=0?'+':''}${(clearMax*1000).toFixed(0)}μm</b><br>`+
-    `סוג כוננת: <b style="color:${fitColor}">${fitType}</b>`;
+    `טווח התאמה: <b>${clearMin>=0?'+':''}${(clearMin*1000).toFixed(0)}μm עד ${clearMax>=0?'+':''}${(clearMax*1000).toFixed(0)}μm</b><br>`+
+    `סוג התאמה: <b style="color:${fitColor}">${fitType}</b>`;
 }
 function calcStackup(){
   const vals=[1,2,3,4,5].map(i=>parseFloat(document.getElementById('su-'+i).value)||0).filter(v=>v!==0);

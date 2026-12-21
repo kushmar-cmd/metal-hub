@@ -336,7 +336,7 @@ def pair_fig():
 
 
 def planet_fig():
-    o = [svg_open(440, 260, 'gplan', T('ממסרה כוכבית: שמש, כוכבים, טבעת ונושא', 'Planetary set: sun, planets, ring and carrier'))]
+    o = [svg_open(440, 260, 'gplan', T('ממסרה פלנטרית: שמש, פלנטות, טבעת ונושא', 'Planetary set: sun, planets, ring and carrier'))]
     cx, cy = 150, 130
     zs, zp = 18, 18; zr = zs + 2 * zp; s = 3.0
     rs, rp, rr = zs * s / 2, zp * s / 2, zr * s / 2
@@ -351,7 +351,7 @@ def planet_fig():
     o.append(teeth_circle(cx, cy, rs - 3, zs, 6, 'p9-sun', math.pi / zs))
     o.append(circ(cx, cy, 7, 'p9-hub'))
     lx = 292
-    for i, (cls, he, en) in enumerate((('p9-sun', 'שמש ⁦zS⁩', 'sun zS'), ('p9-planet', 'כוכבים ⁦zP⁩', 'planets zP'), ('p9-ringteeth', 'טבעת ⁦zR⁩', 'ring zR'), ('p9-carrierk', 'נושא (זרוע)', 'carrier (arm)'))):
+    for i, (cls, he, en) in enumerate((('p9-sun', 'שמש ⁦zS⁩', 'sun zS'), ('p9-planet', 'פלנטות ⁦zP⁩', 'planets zP'), ('p9-ringteeth', 'טבעת ⁦zR⁩', 'ring zR'), ('p9-carrierk', 'נושא (זרוע)', 'carrier (arm)'))):
         y = 40 + i * 22
         o.append(rect(lx, y - 10, 14, 12, cls)); o.append(text(lx + 20, y, T(he, en), 'dg-lab'))
     o.append(text(lx, 140, 'zR = zS + 2·zP', 'dg-name'))
@@ -393,12 +393,12 @@ def gear_minis():
         (m('spur'), T('גלגל שיניים ישר', 'Spur gear'), T('השיניים מקבילות לציר. פשוט לייצור ולא יוצר כוח צירי, אבל השן נכנסת למגע בבת אחת ולכן הוא רועש יותר במהירות גבוהה.', 'The teeth are parallel to the axis. Simple to make and it creates no axial force, but each tooth comes into contact all at once, so it is noisier at high speed.')),
         (m('helical'), T('גלגל שיניים הליקלי (משופע)', 'Helical gear'), T('השיניים בזווית לציר ונכנסות למגע בהדרגה, ולכן הוא חלק ושקט יותר. בתמורה הוא יוצר כוח צירי שמסבים צריכים לשאת. בשיניים כפולות בצורת חץ הכוח מתקזז.', 'The teeth are at an angle to the axis and engage gradually, so it runs smoother and quieter. In return it produces axial thrust that the bearings must carry. Double helical (herringbone) teeth cancel it.')),
         (m('bevel'), T('גלגל שיניים קוני', 'Bevel gear'), T('לצירים שנחתכים בזווית. כל גלגל הוא חלק מחרוט שקודקודו בנקודת החיתוך של הצירים. כששני הגלגלים זהים והזווית ⁦90°⁩ קוראים להם ⁦miter⁩.', 'For axes that intersect at an angle. Each gear is a slice of a cone whose apex is where the axes meet. With equal tooth counts at 90° they are called miter gears.')),
-        (m('internal'), T('גלגל שיניים פנימי', 'Internal gear'), T('השיניים פונות פנימה, אל הציר. גלגל קטן שמשתלב בתוכו מסתובב באותו כיוון, וזה הבסיס של ממסרה כוכבית.', 'The teeth point inwards, towards the axis. A small gear meshing inside it turns in the same direction, which is the basis of a planetary set.')),
+        (m('internal'), T('גלגל שיניים פנימי', 'Internal gear'), T('השיניים פונות פנימה, אל הציר. גלגל קטן שמשתלב בתוכו מסתובב באותו כיוון, וזה הבסיס של ממסרה פלנטרית.', 'The teeth point inwards, towards the axis. A small gear meshing inside it turns in the same direction, which is the basis of a planetary set.')),
         (m('face'), T('גלגל שיניים פני (כתר)', 'Face (crown) gear'), T('השיניים בולטות מפני הדיסקה בזווית ישרה למישור שלה, ומשתלבות בגלגל ישר שצירו מאונך.', 'The teeth project from the face of the disc at right angles to its plane, and mesh with a spur pinion on a perpendicular axis.')),
         (m('rack'), T('מסרק וגלגל שיניים', 'Rack and pinion'), T('המסרק הוא מוט ישר עם שיניים. כשהגלגל מסתובב המסרק נע בקו ישר: בכל סיבוב הוא עובר את היקף מעגל החלוקה, ⁦π·m·z⁩. משמש למשל בהגה של רכב.', 'The rack is a straight toothed bar. When the pinion turns, the rack moves in a straight line: π·d = π·m·z per turn. Used, for example, in car steering.')),
         (m('worm'), T('תולעת וגלגל תולעת', 'Worm and worm wheel'), T('בתולעת עם התחלה אחת, כל סיבוב שלה מקדם את הגלגל בשן אחת, כך שהיחס הוא מספר השיניים של הגלגל חלקי מספר ההתחלות. לרוב הגלגל לא יכול לסובב את התולעת (נעילה עצמית), אבל זה תלוי בזווית ההובלה ובחיכוך, ובתולעת עם כמה התחלות זה לא מובטח. החיכוך גם מוריד את הנצילות.', 'With a single-start worm, each turn advances the wheel by one tooth, so the ratio is the wheel teeth over the number of starts. Often the wheel cannot drive the worm (self-locking), but that depends on the lead angle and friction and is not assured with multi-start worms. The friction also lowers the efficiency.')),
         (m('strain'), T('ממסרת גל מתיחה (⁦Harmonic⁩)', 'Strain wave gear (harmonic)'), T('מחולל גל אליפטי מעוות שרוול גמיש עם שיניים חיצוניות, והוא משתלב בטבעת קשיחה בשני אזורים בלבד. לשרוול בדרך כלל שתי שיניים פחות מהטבעת, ולכן בכל סיבוב של המחולל הוא זז שתי שיניים: עם ⁦100⁩ ו-⁦98⁩ שיניים היחס הוא ⁦49⁩ (⁦98⁩ חלקי ⁦2⁩). כמעט בלי חופש.', 'An elliptical wave generator deforms a flexible spline with external teeth, which meshes with a rigid circular spline in two zones only. The flexspline usually has two teeth fewer, so each turn of the generator walks it by two teeth: with 100 and 98 teeth the ratio is 98/2 = 49. Almost no backlash.')),
-        (m('planet'), T('ממסרה כוכבית (פלנטרית)', 'Planetary gear set'), T('שמש במרכז, כמה כוכבים סביבה וטבעת פנימית. מחזיקים אחד משלושת האיברים, ומקבלים יחס שונה לפי מה שמוחזק. הכוח מתחלק בין הכוכבים, ולכן היא קומפקטית לעומס שהיא מעבירה.', 'A sun in the middle, several planets around it and an internal ring. One of the three members is held, and the ratio depends on which. The load is shared between the planets, so it is compact for the torque it carries.'))])
+        (m('planet'), T('ממסרה פלנטרית', 'Planetary gear set'), T('שמש במרכז, כמה פלנטות סביבה וטבעת פנימית. מחזיקים אחד משלושת האיברים, ומקבלים יחס שונה לפי מה שמוחזק. הכוח מתחלק בין הפלנטות, ולכן היא קומפקטית לעומס שהיא מעבירה.', 'A sun in the middle, several planets around it and an internal ring. One of the three members is held, and the ratio depends on which. The load is shared between the planets, so it is compact for the torque it carries.'))])
 
 
 def gears_tab():
@@ -449,14 +449,14 @@ def gears_tab():
          inp('מאמץ מותר (מגה-פסקל)', 'Allowable stress (MPa)', 'sa', '200', 5, 1)],
         src('הנוסחה, מקדם הצורה ⁦Y⁩ ומקדם המהירות ⁦Kv⁩ לפי ' + SH + '. המאמץ המותר הוא ערך הדגמה: הכניסו את הערך של החומר שלכם. לואיס הוא הערכה ראשונה; לתכנון מלא משתמשים ב-⁦AGMA⁩ או ב-⁦ISO 6336⁩.',
             'equation, form factor Y and velocity factor Kv per ' + SH + '. The allowable stress is a demo value: enter your material\'s. Lewis is a first estimate; full design uses AGMA or ISO 6336.')))
-    KHKP = a('https://www.scribd.com/document/505568955/Section-3', T('⁦KHK⁩, תנאי מספר שיניים בממסרה כוכבית', 'KHK, tooth-count conditions for planetary sets'))
+    KHKP = a('https://www.scribd.com/document/505568955/Section-3', T('⁦KHK⁩, תנאי מספר שיניים בממסרה פלנטרית', 'KHK, tooth-count conditions for planetary sets'))
     CMS = a('https://doc.comsol.com/6.4/doc/com.comsol.help.models.mbd.planetary_gear_train/models.mbd.planetary_gear_train.pdf', T('⁦COMSOL⁩, טבלת יחסים', 'COMSOL, ratio table'))
-    h.append(card(T('ממסרה כוכבית', 'Planetary gear set'), planet_fig() +
-        p('כשהטבעת קבועה, השמש נכנסת והנושא יוצא, מתקבל היחס הגבוה ביותר ⁦1 + zR/zS⁩, והכיוון נשמר. כשהשמש קבועה והטבעת נכנסת, היחס ⁦1 + zS/zR⁩. כשהנושא קבוע, הטבעת מסתובבת הפוך מהשמש ביחס ⁦zR/zS⁩. כדי שהגלגלים ייכנסו זה לזה, ⁦zR = zS + 2·zP⁩, וכדי לפזר ⁦N⁩ כוכבים במרווחים שווים, ⁦(zS + zR)/N⁩ חייב להיות מספר שלם.', 'With the ring fixed, the sun in and the carrier out, the ratio is the highest, 1 + zR/zS, and the direction is kept. With the sun fixed and the ring in, the ratio is 1 + zS/zR. With the carrier fixed, the ring turns against the sun by zR/zS. For the gears to mesh, zR = zS + 2·zP, and to space N planets equally, (zS + zR)/N must be a whole number.') +
+    h.append(card(T('ממסרה פלנטרית', 'Planetary gear set'), planet_fig() +
+        p('כשהטבעת קבועה, השמש נכנסת והנושא יוצא, מתקבל היחס הגבוה ביותר ⁦1 + zR/zS⁩, והכיוון נשמר. כשהשמש קבועה והטבעת נכנסת, היחס ⁦1 + zS/zR⁩. כשהנושא קבוע, הטבעת מסתובבת הפוך מהשמש ביחס ⁦zR/zS⁩. כדי שהגלגלים ייכנסו זה לזה, ⁦zR = zS + 2·zP⁩, וכדי לפזר ⁦N⁩ פלנטות במרווחים שווים, ⁦(zS + zR)/N⁩ חייב להיות מספר שלם.', 'With the ring fixed, the sun in and the carrier out, the ratio is the highest, 1 + zR/zS, and the direction is kept. With the sun fixed and the ring in, the ratio is 1 + zS/zR. With the carrier fixed, the ring turns against the sun by zR/zS. For the gears to mesh, zR = zS + 2·zP, and to space N planets equally, (zS + zR)/N must be a whole number.') +
         src(CMS + '; ' + KHKP + '; ' + a('https://www.tec-science.com/?p=5351', '⁦tec-science⁩') + '. השרטוט סכמטי.', CMS + '; ' + KHKP + '; ' + a('https://www.tec-science.com/?p=5351', 'tec-science') + '. The drawing is schematic.')))
-    h.append(ex_card('plan-ex', T('דוגמה פתורה: יחס בממסרה כוכבית', 'Worked example: planetary ratio'),
-        p('מכניסים את מספר השיניים של השמש ושל הכוכבים, את מספר הכוכבים ואת האיבר הקבוע. החישוב מוצא את הטבעת, את היחס, את מהירות היציאה ובודק שהכוכבים נכנסים ולא נוגעים זה בזה.', 'Enter the sun and planet tooth counts, the number of planets and the fixed member. The calculation finds the ring, the ratio and the output speed, and checks that the planets fit and do not touch each other.'),
-        [inp('שיניים בשמש ⁦zS⁩', 'Sun teeth zS', 'zs', '18', 1, 6), inp('שיניים בכוכב ⁦zP⁩', 'Planet teeth zP', 'zp', '18', 1, 6), inp('מספר כוכבים ⁦N⁩', 'Planets N', 'np', '3', 1, 2, 8),
+    h.append(ex_card('plan-ex', T('דוגמה פתורה: יחס בממסרה פלנטרית', 'Worked example: planetary ratio'),
+        p('מכניסים את מספר השיניים של השמש ושל הפלנטות, את מספר הפלנטות ואת האיבר הקבוע. החישוב מוצא את הטבעת, את היחס, את מהירות היציאה ובודק שהפלנטות נכנסות ולא נוגעות זו בזו.', 'Enter the sun and planet tooth counts, the number of planets and the fixed member. The calculation finds the ring, the ratio and the output speed, and checks that the planets fit and do not touch each other.'),
+        [inp('שיניים בשמש ⁦zS⁩', 'Sun teeth zS', 'zs', '18', 1, 6), inp('שיניים בפלנטה ⁦zP⁩', 'Planet teeth zP', 'zp', '18', 1, 6), inp('מספר פלנטות ⁦N⁩', 'Planets N', 'np', '3', 1, 2, 8),
          selbox('איבר קבוע', 'Fixed member', 'fix', [('ring', T('טבעת (שמש נכנסת, נושא יוצא)', 'ring (sun in, carrier out)')), ('sun', T('שמש (טבעת נכנסת, נושא יוצא)', 'sun (ring in, carrier out)')), ('carrier', T('נושא (שמש נכנסת, טבעת יוצאת)', 'carrier (sun in, ring out)'))], 'ring'),
          inp('מהירות כניסה (סל"ד)', 'Input speed (rpm)', 'n', '1450', 10, 0)],
         src('יחסים לפי ' + CMS + '; תנאי ההרכבה והשכנות לפי ' + KHKP + '. המודול זהה לכל הגלגלים, בלי הסטת פרופיל.', 'ratios per ' + CMS + '; assembly and adjacency conditions per ' + KHKP + '. Same module for all gears, no profile shift.')))

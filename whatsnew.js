@@ -62,7 +62,7 @@
      "u": "surface.html"
     },
     {
-     "he": "סובלנויות וכוננויות: שיטת בסיס-ציר מול בסיס-חור, כוננות ⁦H7/f6⁩, מאפיין גודל וגודל בפועל, עקרון העצמאות מול המעטפת וכוננות כיווץ, עם ארבע דוגמאות פתורות: ⁦H7/f6⁩, דרגת ⁦IT⁩ מהנוסחה, ⁦ISO 2768⁩ וטמפרטורת חימום",
+     "he": "סובלנויות והתאמות: שיטת בסיס-ציר מול בסיס-חור, התאמה ⁦H7/f6⁩, מאפיין גודל וגודל בפועל, עקרון העצמאות מול המעטפת והתאמת כיווץ, עם ארבע דוגמאות פתורות: ⁦H7/f6⁩, דרגת ⁦IT⁩ מהנוסחה, ⁦ISO 2768⁩ וטמפרטורת חימום",
      "en": "Tolerances and fits: shaft basis vs hole basis, the H7/f6 fit, feature of size and actual size, independence vs envelope, and shrink fits, with four worked examples: H7/f6, an IT grade from the formula, ISO 2768 and heating temperature",
      "u": "tol.html"
     },
@@ -127,7 +127,7 @@
      "u": "seals.html"
     },
     {
-     "he": "גלגלי שיניים: לשונית חדשה עם שרטוטים של מידות השן וזווית הלחץ, חופש, אינבולוטה, יחס מגע, חיתוך תחתי והסטת פרופיל, סוגי גלגלים וממסרה כוכבית, עם מחשבונים לזוג גלגלים, למאמץ כפיפה לפי לואיס וליחס בממסרה כוכבית",
+     "he": "גלגלי שיניים: לשונית חדשה עם שרטוטים של מידות השן וזווית הלחץ, חופש, אינבולוטה, יחס מגע, חיתוך תחתי והסטת פרופיל, סוגי גלגלים וממסרה פלנטרית, עם מחשבונים לזוג גלגלים, למאמץ כפיפה לפי לואיס וליחס בממסרה פלנטרית",
      "en": "Gears: a new tab with drawings of tooth dimensions and pressure angle, backlash, the involute, contact ratio, undercut and profile shift, gear types and a planetary set, with gear pair, Lewis bending stress and planetary ratio calculators",
      "u": "gears.html"
     },
@@ -248,7 +248,7 @@
      "u": "threads.html"
     },
     {
-     "he": "סובלנויות: שדות סובלנות בקנה מידה, סוגי כוננות, ודוגמאות פתורות לכוננות H7 בקוטר 40 ולשרשרת סובלנות",
+     "he": "סובלנויות: שדות סובלנות בקנה מידה, סוגי התאמה, ודוגמאות פתורות להתאמה H7 בקוטר 40 ולשרשרת סובלנות",
      "en": "Tolerances: tolerance zones to scale, kinds of fit, and worked examples of an H7 fit at Ø40 and a tolerance stack-up",
      "u": "tol.html"
     },
@@ -601,7 +601,7 @@
       "u": "machine-industrial-ct.html"
      },
      {
-      "he": "מקדחה עמודית עם ראש גיר: חור מוברג M24 בארבעה שלבים, עם סיבובים לפי הקוטר",
+      "he": "מקדחה עמודית עם ראש הילוכים: חור מוברג M24 בארבעה שלבים, עם סיבובים לפי הקוטר",
       "en": "Geared pillar drill: an M24 threaded hole in four steps, with the speed chosen by the diameter",
       "u": "machine-pillar-drill.html"
      },

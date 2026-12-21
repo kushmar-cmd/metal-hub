@@ -225,16 +225,16 @@ def jominy():
 
 def heat_tab():
     leg = ('<div class="dg-leg"><span><i style="color:var(--red)"></i>' +
-           T('אניל מלא והקשחה: כ-' + lr('50°C') + ' מעל A3, ומעל A1 בפלדה שמעל ' + lr('0.76%'),
+           T('ריכוך מלא והקשחה: כ-' + lr('50°C') + ' מעל A3, ומעל A1 בפלדה שמעל ' + lr('0.76%'),
              'Full annealing and hardening: about 50°C above A3, above A1 for steel over 0.76%') +
            '</span><span><i style="color:var(--green)"></i>' +
            T('נרמול: כ-' + lr('55°C') + ' מעל A3 או Acm', 'Normalizing: about 55°C above A3 or Acm') + '</span></div>')
     src_fe = T('מקורות: ', 'Sources: ') + T(
         'נקודות הדיאגרמה (' + lr('727°C') + ', ' + lr('0.76%') + ', ' + lr('1147°C') + ', ' + lr('2.14%') + ', ' + lr('912°C') + ') לפי Callister, Materials Science and Engineering, פרק 9 (' +
         a('https://www3.nd.edu/~amoukasi/CBE30361/Lecture_Phase_Diagram_2014.pdf', 'סיכום הרצאה, Notre Dame') + '); ' + lr('1493°C') + ' ו-' + lr('1538°C') + ' לפי ' +
-        a('https://www.slideshare.net/slideshow/fe-cdiagram/28397100', 'MANIT') + ' ו-' + a('https://swh.princeton.edu/~maelabs/hpt/materials/mater_39.htm', 'Princeton') + '. אניל מלא: ' +
+        a('https://www.slideshare.net/slideshow/fe-cdiagram/28397100', 'MANIT') + ' ו-' + a('https://swh.princeton.edu/~maelabs/hpt/materials/mater_39.htm', 'Princeton') + '. ריכוך מלא: ' +
         a('https://www.nuclear-power.com/nuclear-engineering/metals-what-are-metals/heat-treatment-of-metals/thermal-annealing/annealing-thermal-cycle-annealing-temperature', 'nuclear-power.com') +
-        '; נרמול: ' + a('https://static.asminternational.org/amp/202303/57/', 'ASM, Heat Treat Basics') + '; טמפרטורת הקשחה כמו באניל: ' + a('https://www.totalmateria.com/articles/annealing/', 'Total Materia') +
+        '; נרמול: ' + a('https://static.asminternational.org/amp/202303/57/', 'ASM, Heat Treat Basics') + '; טמפרטורת הקשחה כמו בריכוך: ' + a('https://www.totalmateria.com/articles/annealing/', 'Total Materia') +
         '. קווי הנוזל והמוצק בין הנקודות, ואזור δ, משורטטים כצורה בלבד.',
         'diagram points (727°C, 0.76%, 1147°C, 2.14%, 912°C) per Callister, Materials Science and Engineering, chapter 9 (' +
         a('https://www3.nd.edu/~amoukasi/CBE30361/Lecture_Phase_Diagram_2014.pdf', 'lecture summary, Notre Dame') + '); 1493°C and 1538°C per ' +
@@ -242,7 +242,7 @@ def heat_tab():
         a('https://www.nuclear-power.com/nuclear-engineering/metals-what-are-metals/heat-treatment-of-metals/thermal-annealing/annealing-thermal-cycle-annealing-temperature', 'nuclear-power.com') +
         '; normalizing: ' + a('https://static.asminternational.org/amp/202303/57/', 'ASM, Heat Treat Basics') + '; hardening temperature as for annealing: ' + a('https://www.totalmateria.com/articles/annealing/', 'Total Materia') +
         '. Liquidus and solidus between the points, and the δ region, are drawn as shape only.')
-    cool = [('w', T('כיבוי במים', 'Water quench')), ('o', T('כיבוי בשמן', 'Oil quench')), ('a', T('קירור באוויר (נרמול)', 'Air cooling (normalizing)')), ('fu', T('קירור בתנור (אניל מלא)', 'Furnace cooling (full annealing)'))]
+    cool = [('w', T('כיבוי במים', 'Water quench')), ('o', T('כיבוי בשמן', 'Oil quench')), ('a', T('קירור באוויר (נרמול)', 'Air cooling (normalizing)')), ('fu', T('קירור בתנור (ריכוך מלא)', 'Furnace cooling (full annealing)'))]
     btns = ''.join('<button class="dg-btn" type="button" data-c="%s" aria-pressed="false">%s</button>' % (k, n) for k, n in cool)
     src_ttt = T('מקורות: ', 'Sources: ') + T(
         'A1 ' + lr('725–727°C') + ' והאף ב-' + lr('540°C') + ' לפי ' + a('https://sistemas.eel.usp.br/docentes/arquivos/3577649/PPGEMDF/PhaseDiagrams_UnderstandingtheBasics_ch15.pdf', 'ASM, Phase Diagrams: Understanding the Basics, פרק 15') +
