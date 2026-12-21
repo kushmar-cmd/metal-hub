@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "ב-GD&T: גרף של סבולת מיקום ללא תלות בגודל (⁦RFS⁩) מול ⁦MMC⁩, וסובלנות חד-צדדית ודו-צדדית על ציר אחד",
+     "en": "In GD&T: a graph of position tolerance regardless of feature size (RFS) against MMC, and unilateral and bilateral tolerances on one scale",
+     "u": "gdt.html"
+    },
+    {
      "he": "תעופה בדף התקנים, בלשונית הביטחוני: מחבר ⁦Hi-Lok⁩ לפני ואחרי שבירת המשושה, ניט עיוור ⁦CherryMAX⁩ בשלושה שלבים, ורצועת אלמן עם מד ועקומת רוויה",
      "en": "Aerospace on the standards page, defence tab: the Hi-Lok fastener before and after the hex shears, the CherryMAX blind rivet in three stages, and the Almen strip with its gauge and saturation curve",
      "u": "standards.html"

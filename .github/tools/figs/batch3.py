@@ -267,6 +267,8 @@ def gdt_tab():
           'When a whole surface is not good enough to be a datum, as on a casting or forging, small points, lines or patches are defined for the part to rest on in inspection and machining.')))
     if getattr(B, 'GD_EXTRA_FIGS', None):  # batch 15 adds its GD&T drawings here
         h.append(B.GD_EXTRA_FIGS())
+    if getattr(B, 'GD_EXTRA_FIGS2', None):  # batch 29 adds RFS and unilateral/bilateral tolerances here
+        h.append(B.GD_EXTRA_FIGS2())
     h.append('<div class="machine-card" data-fig="gdpos-ex"><div class="mc-title" style="color:var(--orange)">' + T('דוגמה פתורה: מיקום חור עם מצב חומר מרבי', 'Worked example: hole position at MMC') + '</div>' +
              p('חור ⁦⌀10 +0.2/0⁩, מיקום ⁦⌀0.2 Ⓜ⁩. מכניסים את קוטר החור שנמדד ואת הסטייה שלו מהמיקום האמיתי, ומקבלים את הבונוס, את הסבולת המותרת ואת התוצאה.', 'Hole ⌀10 +0.2/0, position ⌀0.2 Ⓜ. Enter the measured hole size and its offset from true position to get the bonus, the allowed tolerance and the verdict.') +
              '<div class="ex-in"><label>' + T('קוטר החור שנמדד (מ"מ)', 'Measured hole size (mm)') + '<input data-ex="size" type="number" value="10.12" step="0.01" inputmode="decimal"></label>' +
