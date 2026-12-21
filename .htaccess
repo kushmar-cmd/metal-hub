@@ -20,6 +20,12 @@ AddType "text/markdown; charset=utf-8" .md
 AddType "text/plain; charset=utf-8" .txt
 AddType "application/manifest+json; charset=utf-8" .webmanifest
 
+# Old address of the power transmission page
+RewriteRule ^(en/)?power\.html$ /$1powertrans.html [R=301,L]
+
+# A missing address gets the site's own 404 page (Hebrew, or English under /en/), with search and topic links
+ErrorDocument 404 /404.html
+
 # Workflow files left on the server by an old manual deploy are not part of the site: 403
 RewriteRule ^\.github(/|$) - [F,L]
 

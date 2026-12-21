@@ -110,7 +110,13 @@
         '.card{padding:14px}',
         '.card,.machine-card{overflow-x:auto}',
         '.card table,.machine-card table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}',
+        /* the floating button on a phone: smaller, and once the page is scrolled it slides to the edge so it does not cover controls; the first tap brings it back */
+        '#mh-a11y-root{left:6px;bottom:10px}',
+        '#mh-a11y-btn{width:40px;height:40px;transition:transform .25s ease,opacity .25s ease}',
+        '#mh-a11y-btn svg{width:22px;height:22px}',
+        '#mh-a11y-root.mh-peek #mh-a11y-btn{transform:translateX(-68%);opacity:.75}',
       '}',
+      '@media(prefers-reduced-motion:reduce){#mh-a11y-btn{transition:none}}',
       /* ----- opt-in modes ----- */
       'html.mh-a11y-z1 body{zoom:1.15}',
       'html.mh-a11y-z2 body{zoom:1.3}',
@@ -219,6 +225,16 @@
     function openPanel() { panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); panel.focus(); }
     function closePanel(refocus) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (refocus) { btn.focus(); } }
     btn.addEventListener('click', function () { if (panel.hidden) { openPanel(); } else { closePanel(true); } });
+    /* phone: park the button at the screen edge while the page is scrolled, so it does not sit on top of inputs and links */
+    var peekMq = window.matchMedia ? window.matchMedia('(max-width:700px)') : null, peekT = null;
+    function canPeek() { return peekMq && peekMq.matches && panel.hidden && (window.pageYOffset || doc.documentElement.scrollTop || 0) > 120 && doc.activeElement !== btn; }
+    function setPeek(on) { if (on) { root.classList.add('mh-peek'); } else { root.classList.remove('mh-peek'); } }
+    function peekLater(ms) { clearTimeout(peekT); peekT = setTimeout(function () { setPeek(canPeek()); }, ms); }
+    window.addEventListener('scroll', function () { if (canPeek()) { setPeek(true); } else if ((window.pageYOffset || 0) <= 120) { setPeek(false); } }, { passive: true });
+    /* the first tap on a parked button only brings it out; the next tap opens the panel */
+    root.addEventListener('click', function (e) { if (root.classList.contains('mh-peek') && (e.target === btn || btn.contains(e.target))) { e.preventDefault(); e.stopPropagation(); setPeek(false); peekLater(4000); } }, true);
+    btn.addEventListener('focus', function () { clearTimeout(peekT); setPeek(false); });
+    btn.addEventListener('blur', function () { peekLater(1500); });
     doc.addEventListener('keydown', function (e) {
       if ((e.key === 'Escape' || e.key === 'Esc') && !panel.hidden) { closePanel(true); }
     });

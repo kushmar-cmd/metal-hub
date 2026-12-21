@@ -151,6 +151,6 @@ v.addEventListener("timeupdate", () => {
 addEventListener("hashchange", () => { const i = parseInt(location.hash.slice(1), 10); if (!isNaN(i) && i !== cur) go(i, false); });
 const h = parseInt(location.hash.slice(1), 10); go(isNaN(h) ? 0 : Math.min(Math.max(h, 0), CH.length - 1), false);
 </script>
-<script src="/a11y-fix.js?v=6" defer></script>
+<script src="/a11y-fix.js?v=7" defer></script>
 </body>
 </html>

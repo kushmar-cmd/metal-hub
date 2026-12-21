@@ -90,6 +90,8 @@
     '@media (max-width:400px){#topbar{gap:3px!important;padding-left:5px!important;padding-right:5px!important}#topbar>.logo{font-size:12px!important}#topbar>a{padding-left:2px!important;padding-right:2px!important}#theme-btn{padding:4px!important}#wn-btn{padding:4px 5px!important}#gsearch{min-width:32px;padding-left:6px;padding-right:6px}}',
     /* two side-by-side tables stack on a phone */
     '@media (max-width:600px){div[style*="grid-template-columns:1fr 1fr"]:has(table){grid-template-columns:minmax(0,1fr)!important}}',
+    /* topic banners fade from the card colour into a dark tint; in the light theme that left the title and subtitle on a half-dark background */
+    'body.light-mode .card[style*="linear-gradient(135deg,var(--card),#"]{background:var(--card)!important}',
     ''
   ].join('\n');
   var st = d.createElement('style'); st.id = 'mh-a11y-fix-css'; st.textContent = css; (d.head || html).appendChild(st);
