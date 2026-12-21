@@ -969,6 +969,38 @@
       step(T('4. אורך הפריסה', '4. Flat length'), fl('L', r(l1, 1) + ' + ' + r(l2, 1) + ' − ' + r(BD, 2) + ' = ' + r(Lf, 2) + ' mm')) +
       '<p class="ex-res">' + T('אורך פריסה ', 'Flat length ') + L(r(Lf, 2) + ' mm') + '</p>';
   };
+  CALC['pct-ex'] = function (c) {   // batch 17: percentage of thread (Sandvik Coromant, cutting tap)
+    var out = c.querySelector('[data-ex="out"]'), D = num(c, 'd'), P = num(c, 'p'), dr = num(c, 'dr'), pc = num(c, 'pc');
+    if (!(D > 0 && P > 0 && dr > 0 && pc > 0)) { bad(out, 'צריך ערכים חיוביים.', 'Enter positive values.'); return; }
+    if (dr >= D) { bad(out, 'הקדח גדול מהקוטר הנומינלי.', 'The drill is larger than the nominal diameter.'); return; }
+    var pct = 76.98 * (D - dr) / P, dt = D - pc * P / 76.98, d1 = D - 1.0825 * P;
+    var note = pct > 100 ? T('מעל ⁦100%⁩: הקדח קטן מדי, והמברז יחתוך יותר מהשן המלאה.', 'Over 100%: the drill is too small and the tap cuts beyond the full tooth.') : '';
+    out.innerHTML =
+      step(T('1. אחוז עומק החוט', '1. Percentage of thread'), fl('%', '76.98 × (' + r(D, 2) + ' − ' + r(dr, 2) + ') / ' + r(P, 2) + ' = ' + r(pct, 1) + '%') + (note ? '<p>' + note + '</p>' : '')) +
+      step(T('2. קדח לאחוז הרצוי', '2. Drill for the target'), fl(T('קדח', 'drill'), r(D, 2) + ' − ' + r(pc, 0) + ' × ' + r(P, 2) + ' / 76.98 = ' + r(dt, 2) + ' mm')) +
+      step(T('3. להשוואה', '3. For comparison'), fl('D₁', r(D, 2) + ' − 1.0825 × ' + r(P, 2) + ' = ' + r(d1, 3) + ' mm') + fl(T('אחוז ב-⁦D₁⁩', '% at D₁'), r(76.98 * 1.0825, 1) + '%')) +
+      '<p class="ex-res">' + T('אחוז עומק החוט ', 'Percentage of thread ') + L(r(pct, 1) + '%') + '</p>';
+  };
+  CALC['roll-ex'] = function (c) {   // batch 17: rolling blank close to the pitch diameter
+    var out = c.querySelector('[data-ex="out"]'), d = num(c, 'd'), P = num(c, 'p');
+    if (!(d > 0 && P > 0 && P < d / 2)) { bad(out, 'צריך קוטר וצעד חיוביים, וצעד קטן מחצי הקוטר.', 'Enter a positive diameter and a pitch under half of it.'); return; }
+    var d2 = d - 0.6495 * P, d1 = d - 1.0825 * P;
+    out.innerHTML =
+      step(T('1. קוטר הפסיעה', '1. Pitch diameter'), fl('d₂', r(d, 2) + ' − 0.6495 × ' + r(P, 2) + ' = ' + r(d2, 3) + ' mm')) +
+      step(T('2. הגלם', '2. The blank'), '<p>' + T('בגלגול: קרוב ל-⁦' + r(d2, 2) + '⁩ מ"מ, ומכוונים בניסיון. בחריטה: ⁦' + r(d, 2) + '⁩ מ"מ.', 'Rolling: close to ' + r(d2, 2) + ' mm, tuned by trial. Cutting: ' + r(d, 2) + ' mm.') + '</p>' + fl('d − d₂', r(d - d2, 3) + ' mm')) +
+      step(T('3. קוטר הליבה', '3. Minor diameter'), fl('d₁', r(d, 2) + ' − 1.0825 × ' + r(P, 2) + ' = ' + r(d1, 3) + ' mm')) +
+      '<p class="ex-res">' + T('גלם לגלגול ≈ ', 'Rolling blank ≈ ') + L(r(d2, 2) + ' mm') + '</p>';
+  };
+  CALC['eng-ex'] = function (c) {   // batch 17: minimum engagement length (RoyMech; ISO 898-1 stress area)
+    var out = c.querySelector('[data-ex="out"]'), D = num(c, 'd'), P = num(c, 'p'), m = sel(c, 'm');
+    if (!(D > 0 && P > 0 && P < D / 2)) { bad(out, 'צריך קוטר וצעד חיוביים, וצעד קטן מחצי הקוטר.', 'Enter a positive diameter and a pitch under half of it.'); return; }
+    var k = { st: 1, ci: 1.5, al: 2 }[m] || 1, At = 0.7854 * Math.pow(D - 0.9382 * P, 2), d2 = D - 0.64952 * P, Le = 2 * At / (0.5 * Math.PI * d2), Lr = k * D, Lm = Math.max(Le, Lr);
+    out.innerHTML =
+      step(T('1. שטח המאמץ של הבורג', '1. Bolt stress area'), fl('At', '0.7854 × (' + r(D, 2) + ' − 0.9382 × ' + r(P, 2) + ')² = ' + r(At, 1) + ' mm²')) +
+      step(T('2. אורך שבו הגזירה כפולה מהמתיחה', '2. Length for twice the shear area'), fl('d₂', r(D, 2) + ' − 0.64952 × ' + r(P, 2) + ' = ' + r(d2, 3) + ' mm') + fl('Le', '2 × ' + r(At, 1) + ' / (0.5 × π × ' + r(d2, 3) + ') = ' + r(Le, 1) + ' mm')) +
+      step(T('3. כלל האצבע לחומר', '3. Rule of thumb for the material'), fl('Le', r(k, 1) + ' × ' + r(D, 2) + ' = ' + r(Lr, 1) + ' mm')) +
+      '<p class="ex-res">' + T('אורך השקעה מומלץ ', 'Recommended engagement ') + L(r(Lm, 1) + ' mm') + '</p>';
+  };
   function runFig(cd) { var k = cd.getAttribute('data-fig'); if (CALC[k]) { CALC[k](cd); } }
   ['input', 'change'].forEach(function (ev) {
     document.addEventListener(ev, function (e) {

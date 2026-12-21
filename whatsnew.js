@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "הברגות: שרטוטים חדשים בלשונית השרטוטים: הברגה פנימית וחיצונית, גסה ועדינה, NPT, הברגה עגולה, חריץ סיום, אורך השקעה, אחוז עומק חוט, גלם לגלגול, מדי עובר ולא-עובר, מד צעדים, בורג דו-צדדי ומחזור הברגה במחרטה, עם מחשבונים לאחוז עומק חוט, לגלם לגלגול ולאורך השקעה",
+     "en": "Threads: new drawings in the drawings tab: internal and external thread, coarse and fine, NPT, round thread, undercut, engagement length, percentage of thread, rolling blank, go and no-go gauges, pitch gauge, stud and the lathe threading cycle, with calculators for percentage of thread, rolling blank and engagement length",
+     "u": "threads.html"
+    },
+    {
      "he": "תכן לייצור (DFM): לשונית שרטוטים ודוגמאות חדשה: כללי תכן לעיבוד CNC, פינה פנימית והקלת פינה, מאפיין חתור, זווית שחרור, קרוב לצורה סופית, תוספת עיבוד ליציקה, שיפוע או רדיוס בקצוות, מניעת טעויות, מרווחים להרכבה ומקדם K בכיפוף פח, עם מחשבונים ליחס חומר גלם לחלק, לגודל יציקה ולאורך פריסה של פח",
      "en": "Design for manufacture (DFM): a new drawings and examples tab: CNC design rules, inside corners and corner relief, undercuts, draft angle, near net shape, machining allowance on castings, chamfer or fillet on edges, mistake-proofing, assembly clearance and the K-factor in sheet bending, with calculators for buy-to-fly ratio, raw casting size and sheet flat length",
      "u": "dfm.html"

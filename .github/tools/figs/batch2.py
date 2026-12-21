@@ -196,6 +196,8 @@ def threads_tab():
         src('זווית הדפנות: מטרית ' + lr('60°') + ' (' + a('https://en.wikipedia.org/wiki/ISO_metric_screw_thread', 'ויקיפדיה') + '); ויטוורת׳ ' + lr('55°') + ' עם פסגה מעוגלת (' + a('https://en.wikipedia.org/wiki/British_Standard_Whitworth', 'ויקיפדיה') + '); ACME ' + lr('29°') + ' וטרפזית ' + lr('30°') + ' (' + a('https://en.wikipedia.org/wiki/Trapezoidal_thread_form', 'ויקיפדיה') + '); שן מסור ' + lr('7°/45°') + ' לפי ASME B1.9 (בטבלה בלשונית "מיוחדות"). השרטוטים מראים צורה ולא קנה מידה.',
             'flank angles: metric 60° (' + a('https://en.wikipedia.org/wiki/ISO_metric_screw_thread', 'Wikipedia') + '); Whitworth 55° with rounded crests (' + a('https://en.wikipedia.org/wiki/British_Standard_Whitworth', 'Wikipedia') + '); ACME 29° and trapezoidal 30° (' + a('https://en.wikipedia.org/wiki/Trapezoidal_thread_form', 'Wikipedia') + '); buttress 7°/45° per ASME B1.9 (table in the "Special" tab). The drawings show shape, not scale.')))
     h.append(card(T('איך מייצרים הברגה', 'How threads are made'), making_fig()))
+    if getattr(B, 'THR_EXTRA_FIGS', None):  # batch 17 adds its thread drawings here
+        h.append(B.THR_EXTRA_FIGS())
     h.append('<div class="machine-card" data-fig="thr-ex"><div class="mc-title" style="color:var(--orange)">' + T('דוגמה פתורה: קוטר קידוח להברזה', 'Worked example: tap drill size') + '</div>' +
              p('מכניסים קוטר וצעד (או מספר חוטים לאינץ׳) ומקבלים את קוטר הקידוח המקורב, את קוטר הליבה הבסיסי ואת עומק השן.', 'Enter a diameter and a pitch (or threads per inch) to get the approximate tap drill, the basic minor diameter and the thread depth.') +
              '<div class="ex-in"><label>' + T('קוטר נומינלי D (מ"מ)', 'Nominal diameter D (mm)') + '<input data-ex="d" type="number" value="10" step="0.5" min="1" inputmode="decimal"></label>' +
@@ -205,6 +207,8 @@ def threads_tab():
              '<div data-ex="out" aria-live="polite"></div>' +
              src('P = 25.4/TPI (הגדרת האינץ׳); קידוח ≈ D − P כקירוב, ו-D − 1.0825·P קוטר הליבה הבסיסי, לפי ' + a('https://en.wikipedia.org/wiki/ISO_metric_screw_thread', 'ויקיפדיה, ISO metric screw thread') + '. הקידוח הסופי נלקח מטבלת יצרן המברז, לפי סוג המברז והחומר.',
                  'P = 25.4/TPI (definition of the inch); drill ≈ D − P as an approximation, and D − 1.0825·P the basic minor diameter, per ' + a('https://en.wikipedia.org/wiki/ISO_metric_screw_thread', 'Wikipedia, ISO metric screw thread') + '. The final drill comes from the tap maker\'s table, by tap type and material.') + '</div>')
+    if getattr(B, 'THR_EXTRA_EX', None):  # batch 17 worked examples after the tap-drill example
+        h.append(B.THR_EXTRA_EX())
     h.append('</div></div>')
     return bidi_he(B.svg_text_fix(''.join(h)))
 

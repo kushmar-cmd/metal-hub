@@ -515,6 +515,11 @@ def main():
         b15 = _u.module_from_spec(_spec15); _spec15.loader.exec_module(b15); b15.B = sys.modules[__name__]
         _spec16 = _u.spec_from_file_location('batch16', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch16.py'))
         b16 = _u.module_from_spec(_spec16); _spec16.loader.exec_module(b16); b16.B = sys.modules[__name__]
+        _spec17 = _u.spec_from_file_location('batch17', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch17.py'))
+        b17 = _u.module_from_spec(_spec17); _spec17.loader.exec_module(b17); b17.B = sys.modules[__name__]
+        global THR_EXTRA_FIGS, THR_EXTRA_EX
+        THR_EXTRA_FIGS = b17.thr_extra_figs   # batch 17 cards inside batch 2's threads tab
+        THR_EXTRA_EX = b17.thr_extra_ex
         global GD_EXTRA_FIGS, GD_EXTRA_EX
         GD_EXTRA_FIGS = b15.gd_extra_figs   # batch 15 cards inside batch 3's GD&T tab
         GD_EXTRA_EX = b15.gd_extra_ex
