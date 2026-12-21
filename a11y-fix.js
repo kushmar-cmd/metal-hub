@@ -316,3 +316,61 @@
   }
   if (d.body) { start(); } else { d.addEventListener('DOMContentLoaded', start); }
 })();
+
+/* Hebrew pages: a number with a Latin unit after a space ("4-8 bar", "600 GPa", "0.004 mm") and a range with an en dash
+   ("0.1–0.3mm", "2–4 שבועות") show reversed inside Hebrew text ("bar 4-8", "0.3mm–0.1"), because the space or the dash takes
+   the paragraph's right-to-left direction. Each such run is put in an isolated left-to-right span, also in results that
+   calculators write later. */
+(function () {
+  'use strict';
+  var d = document;
+  if (!/^he/i.test(d.documentElement.getAttribute('lang') || '')) { return; }
+  var N = '\\d[\\d.,]*[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]*';
+  var RE = new RegExp('(^|[^\\w.\\u2066\\u2068])((?:[±≈<>~×₪⌀−]\\s?)?' + N + '(?:\\s?[-–~]\\s?' + N + ')*(?: ?[×x] ?' + N + ')*(?:[A-Za-zµμΩ°%²³]+[A-Za-z0-9µμΩ°%²³]*(?:/[A-Za-z0-9]+)*|/[A-Za-z]+)?)(?: ([A-Za-zµμΩ°%][A-Za-z0-9µμΩ°%²³·&\\-]*(?:/[A-Za-z0-9]+)*))?', 'g');
+  var TEST = /\d \S|\d\s?–\s?\d/;
+  var SKIP = 'script,style,textarea,input,select,option,svg,code,pre,[dir="ltr"],.mh-ltr,[contenteditable="true"]';
+  function fix(t) {
+    var p = t.parentNode, txt = t.nodeValue;
+    if (!p || p.nodeType !== 1 || !TEST.test(txt) || txt.indexOf('\u2066') >= 0) { return; }
+    if (p.closest && p.closest(SKIP)) { return; }
+    RE.lastIndex = 0;
+    var m, last = 0, parts = [];
+    while ((m = RE.exec(txt))) {
+      var s = m.index + m[1].length, e = m.index + m[0].length;
+      if (!m[3] && !/\d\s?–\s?\d/.test(m[2])) { continue; }   /* only a Latin unit after a space, or an en-dash range, turns around */
+      if (/[A-Za-z]/.test(txt.charAt(e))) { continue; }
+      parts.push([s, e]);
+    }
+    if (!parts.length) { return; }
+    try { if (getComputedStyle(p).direction !== 'rtl') { return; } } catch (x) { return; }
+    var frag = d.createDocumentFragment(), k;
+    for (k = 0; k < parts.length; k++) {
+      if (parts[k][0] > last) { frag.appendChild(d.createTextNode(txt.slice(last, parts[k][0]))); }
+      var sp = d.createElement('span'); sp.className = 'mh-ltr'; sp.dir = 'ltr'; sp.textContent = txt.slice(parts[k][0], parts[k][1]);
+      frag.appendChild(sp); last = parts[k][1];
+    }
+    if (last < txt.length) { frag.appendChild(d.createTextNode(txt.slice(last))); }
+    p.replaceChild(frag, t);
+  }
+  function scan(root) {
+    if (!root) { return; }
+    if (root.nodeType === 3) { fix(root); return; }
+    if (root.nodeType !== 1 || (root.closest && root.closest(SKIP)) || !TEST.test(root.textContent || '')) { return; }
+    var w = d.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false), l = [], x;
+    while ((x = w.nextNode())) { if (TEST.test(x.nodeValue)) { l.push(x); } }
+    for (x = 0; x < l.length; x++) { fix(l[x]); }
+  }
+  function start() {
+    scan(d.body);
+    if (window.MutationObserver) {
+      new MutationObserver(function (ms) {
+        var i, j;
+        for (i = 0; i < ms.length; i++) {
+          if (ms[i].type === 'characterData') { fix(ms[i].target); continue; }
+          for (j = 0; j < ms[i].addedNodes.length; j++) { var a = ms[i].addedNodes[j]; if (!(a.nodeType === 1 && a.className === 'mh-ltr')) { scan(a); } }
+        }
+      }).observe(d.body, { childList: true, subtree: true, characterData: true });
+    }
+  }
+  if (d.body) { start(); } else { d.addEventListener('DOMContentLoaded', start); }
+})();
