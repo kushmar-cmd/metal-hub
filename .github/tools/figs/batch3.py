@@ -265,6 +265,8 @@ def gdt_tab():
     h.append(card(T('יעדי ייחוס', 'Datum targets'), datum_targets() +
         p('כשהמשטח לא מספיק טוב כדי לשמש ייחוס כולו, למשל ביציקה או בחישול, מגדירים נקודות, קווים או שטחים קטנים שעליהם החלק נשען במדידה ובעיבוד.',
           'When a whole surface is not good enough to be a datum, as on a casting or forging, small points, lines or patches are defined for the part to rest on in inspection and machining.')))
+    if getattr(B, 'GD_EXTRA_FIGS', None):  # batch 15 adds its GD&T drawings here
+        h.append(B.GD_EXTRA_FIGS())
     h.append('<div class="machine-card" data-fig="gdpos-ex"><div class="mc-title" style="color:var(--orange)">' + T('דוגמה פתורה: מיקום חור עם מצב חומר מרבי', 'Worked example: hole position at MMC') + '</div>' +
              p('חור ⁦⌀10 +0.2/0⁩, מיקום ⁦⌀0.2 Ⓜ⁩. מכניסים את קוטר החור שנמדד ואת הסטייה שלו מהמיקום האמיתי, ומקבלים את הבונוס, את הסבולת המותרת ואת התוצאה.', 'Hole ⌀10 +0.2/0, position ⌀0.2 Ⓜ. Enter the measured hole size and its offset from true position to get the bonus, the allowed tolerance and the verdict.') +
              '<div class="ex-in"><label>' + T('קוטר החור שנמדד (מ"מ)', 'Measured hole size (mm)') + '<input data-ex="size" type="number" value="10.12" step="0.01" inputmode="decimal"></label>' +
@@ -273,6 +275,8 @@ def gdt_tab():
              '<div data-ex="out" aria-live="polite"></div>' +
              src('הבונוס שווה להתרחקות החור ממצב החומר המרבי, לפי ' + a('https://www.efunda.com/designstandards/gdt/2D_bonus_tol.cfm', 'eFunda, ⁦Bonus tolerance⁩') + '; קוטר אזור המיקום שנוצל = פעמיים המרחק של מרכז החור מהמיקום האמיתי.',
                  'bonus equals the hole\'s departure from MMC, per ' + a('https://www.efunda.com/designstandards/gdt/2D_bonus_tol.cfm', 'eFunda, Bonus tolerance') + '; the position zone used = twice the distance of the hole centre from true position.') + '</div>')
+    if getattr(B, 'GD_EXTRA_EX', None):  # batch 15 worked example after the hole position example
+        h.append(B.GD_EXTRA_EX())
     h.append('</div></div>')
     return B.svg_text_fix(''.join(h))
 

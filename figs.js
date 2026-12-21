@@ -912,6 +912,20 @@
       step(T('4. כמה תנועות השורה מחליפה', '4. How many moves the line replaces'), '<p>' + T('ירידה ל-⁦R⁩, ', 'rapid to R, ') + L(n) + T(' קידוחים, ', ' feeds, ') + L(2 * (n - 1)) + T(' נסיגות וחזרות וחזרה סופית: ', ' retracts and returns, and a final return: ') + L(moves) + T(' תנועות', ' moves') + '</p>') +
       '<p class="ex-res">' + L(n) + T(' ניקורים · ', ' pecks · ') + L(r(feed / F * 60, 1) + ' s') + T(' בהזנה', ' at feed') + '</p>';
   };
+  CALC['dshift-ex'] = function (c) {   // batch 15: datum shift at MMB (Eng-Tips example)
+    var out = c.querySelector('[data-ex="out"]'), k = sel(c, 'k'), mmc = num(c, 'mmc'), t = num(c, 't'), act = num(c, 'act');
+    if (!(mmc > 0 && t >= 0 && act > 0)) { bad(out, 'צריך ערכים חיוביים.', 'Enter positive values.'); return; }
+    var hole = k !== 's', mmb = hole ? mmc - t : mmc + t, sh = hole ? act - mmb : mmb - act;
+    if (hole && act < mmc - 1e-9) { bad(out, 'קדח קטן ממצב החומר המרבי שלו נפסל במידה.', 'A hole smaller than its maximum material size fails on size.'); return; }
+    if (!hole && act > mmc + 1e-9) { bad(out, 'פין גדול ממצב החומר המרבי שלו נפסל במידה.', 'A pin larger than its maximum material size fails on size.'); return; }
+    out.innerHTML =
+      step(T('1. גבול החומר המרבי', '1. Maximum material boundary'), fl('MMB', (hole ? r(mmc, 3) + ' − ' + r(t, 3) : r(mmc, 3) + ' + ' + r(t, 3)) + ' = Ø' + r(mmb, 3) + ' mm') +
+        '<p>' + T('זה הקוטר של ' + (hole ? 'פין' : 'תותב') + ' המדמה.', 'That is the diameter of the simulator ' + (hole ? 'pin' : 'bushing') + '.') + '</p>') +
+      step(T('2. ההזזה המותרת', '2. Allowed shift'), fl(T('קוטר', 'diameter'), (hole ? r(act, 3) + ' − ' + r(mmb, 3) : r(mmb, 3) + ' − ' + r(act, 3)) + ' = Ø' + r(sh, 3) + ' mm') +
+        fl(T('לכל כיוון', 'each way'), r(sh, 3) + ' / 2 = ' + r(sh / 2, 3) + ' mm')) +
+      step(T('3. מה זה לא', '3. What it is not'), '<p>' + T('זה לא בונוס: הסבולת של החורים בדוגמה לא גדלה. כל הדוגמה זזה יחד ביחס ל-⁦Datum B⁩.', 'Not a bonus: the pattern holes\' tolerance does not grow. The whole pattern moves together relative to datum B.') + '</p>') +
+      '<p class="ex-res">' + T('הזזה ', 'Shift ') + L('Ø' + r(sh, 3) + ' mm') + '</p>';
+  };
   function runFig(cd) { var k = cd.getAttribute('data-fig'); if (CALC[k]) { CALC[k](cd); } }
   ['input', 'change'].forEach(function (ev) {
     document.addEventListener(ev, function (e) {
