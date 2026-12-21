@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "תעופה בדף התקנים, בלשונית הביטחוני: מחבר ⁦Hi-Lok⁩ לפני ואחרי שבירת המשושה, ניט עיוור ⁦CherryMAX⁩ בשלושה שלבים, ורצועת אלמן עם מד ועקומת רוויה",
+     "en": "Aerospace on the standards page, defence tab: the Hi-Lok fastener before and after the hex shears, the CherryMAX blind rivet in three stages, and the Almen strip with its gauge and saturation curve",
+     "u": "standards.html"
+    },
+    {
      "he": "ניהול שרטוטים בדף השינויים: עץ שרטוטים עם תתי-מכלולים ורשימת חלקים, ושרטוט טבלאי של משפחת פינים עם טבלת מק\"טים",
      "en": "Drawing management on the changes page: a drawing tree with sub-assemblies and a parts list, and a tabulated drawing of a pin family with its part number table",
      "u": "changes.html"
