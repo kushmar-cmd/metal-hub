@@ -49,6 +49,9 @@ Current figures
   springs.html    tab "figs"     compression spring dimensions, rate and Wahl factor, buckling, spring types, spring example (batch9.py)
   seals.html      tab "figs"     O-ring gland and backup ring + example, lip seal, mechanical seal, labyrinth, ferrofluidic,
                                  rod and piston seals, V-ring, PTFE spring-energized, spiral wound, metal C-ring, gasket (batch10.py)
+  drawing-course.html  section "dc-figs" under the chapter list: sheet and title block, first/third angle, line types,
+                                 sections, isometric/detail/auxiliary views, exploded view, dimensioning methods, hole and
+                                 thread callouts, mold lines, dimensioning symbols (batch11.py; no data/ copy of this page)
 
 Each is written into the page, its English twin under en/, and the lazy-loaded copies under data/ and en/data/
 (the old one-page home app loads those). The buttons work through /figs.js (no inline scripts, so they also work
@@ -500,16 +503,21 @@ def main():
         b9 = _u.module_from_spec(_spec9); _spec9.loader.exec_module(b9); b9.B = sys.modules[__name__]
         _spec10 = _u.spec_from_file_location('batch10', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch10.py'))
         b10 = _u.module_from_spec(_spec10); _spec10.loader.exec_module(b10); b10.B = sys.modules[__name__]
+        _spec11 = _u.spec_from_file_location('batch11', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch11.py'))
+        b11 = _u.module_from_spec(_spec11); _spec11.loader.exec_module(b11); b11.B = sys.modules[__name__]
         global FST_EXTRA
         FST_EXTRA = lambda: b8.fst_extra(b6.CSS6 + b7.CSS7)  # batch 8 cards inside batch 3's fasteners tab
         for mod, extra_css in ((b2, b2.CSS2), (b3, b2.CSS2 + b3.CSS3), (b4, b2.CSS2 + b3.CSS3 + b4.CSS4), (b5, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5),
                               (b6, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6), (b7, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7),
                               (b8, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b8.CSS8),
                               (b9, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b9.CSS9),
-                              (b10, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b10.CSS10)):
+                              (b10, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b10.CSS10),
+                              (b11, b11.CSS11)):
             for page, btn_anchor, sec_anchor, key, btn, build in mod.pages():
                 for path in (p + page + '.html', p + 'data/' + page + '.html'):
                     path = os.path.join(ROOT, path)
+                    if not os.path.exists(path):
+                        continue
                     put(path, key + '-btn', btn(), btn_anchor)
                     put(path, key + '-figs', CSS + extra_css + b2.bidi_he(build()), sec_anchor)
         print(LANG, 'ok')

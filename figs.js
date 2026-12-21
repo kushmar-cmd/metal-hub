@@ -786,6 +786,10 @@
     Object.keys(CALC).forEach(function (k) { document.querySelectorAll('[data-fig="' + k + '"]').forEach(function (c) { if (!c.dataset.done) { c.dataset.done = '1'; runFig(c); } }); });
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initAll); } else { initAll(); }
+  (function () {   // drawing course page: #sub=figs scrolls to the drawings section
+    var go = function () { var el = document.getElementById('dc-figs'); if (el && /(^|[#&])sub=figs/.test(location.hash)) { el.scrollIntoView({ block: 'start' }); } };
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 300); }); } else { setTimeout(go, 300); }
+  })();
   if (window.MutationObserver) {   // sections inserted later (lazy tabs)
     var t = null;
     new MutationObserver(function () { clearTimeout(t); t = setTimeout(initAll, 50); }).observe(document.body || document.documentElement, { childList: true, subtree: true });

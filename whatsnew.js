@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "קורס קריאת שרטוט: מקטע שרטוטים חדש מתחת לפרקים: גיליון וכותרת, היטל בזווית ראשונה ושלישית, סוגי קווים, חתכים, מבטים, מבט מפורק, שיטות מימוד, ציוני חורים והברגות, קווי תבנית וסמלי מימוד",
+     "en": "Drawing reading course: a new drawings section under the chapters: sheet and title block, first and third angle projection, line types, sections, views, exploded view, dimensioning methods, hole and thread callouts, mold lines and dimensioning symbols",
+     "u": "drawing-course.html"
+    },
+    {
      "he": "אטמים: לשונית חדשה עם שרטוטים של טבעת ⁦O⁩ בחריץ וטבעת גיבוי, אטם שפה, אטם מכני, אטם מבוך, אטם נוזל מגנטי, אטמי מוט ובוכנה ואטמים נוספים, עם מחשבון לחריץ של טבעת ⁦O⁩",
      "en": "Seals: a new tab with drawings of an O-ring gland and backup ring, lip seal, mechanical seal, labyrinth seal, ferrofluidic seal, rod and piston seals and more, with an O-ring gland calculator",
      "u": "seals.html"
