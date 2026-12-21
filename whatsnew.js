@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "טיב פני שטח: שרטוטים חדשים בלשונית השרטוטים: אורך סינון ⁦λc⁩ ואורך מדידה, ⁦Rq⁩ ו-⁦Rt⁩, אסימטריה ויחס חומר (עקומת אבוט), שטח מגע אמיתי, כוויית השחזה וסוגי גרדים",
+     "en": "Surface texture: new drawings in the drawings tab: cutoff λc and evaluation length, Rq and Rt, skewness and material ratio (Abbott curve), real contact area, grinding burn and burr types",
+     "u": "surface.html"
+    },
+    {
      "he": "סובלנויות וכוננויות: שיטת בסיס-ציר מול בסיס-חור, כוננות ⁦H7/f6⁩, מאפיין גודל וגודל בפועל, עקרון העצמאות מול המעטפת וכוננות כיווץ, עם ארבע דוגמאות פתורות: ⁦H7/f6⁩, דרגת ⁦IT⁩ מהנוסחה, ⁦ISO 2768⁩ וטמפרטורת חימום",
      "en": "Tolerances and fits: shaft basis vs hole basis, the H7/f6 fit, feature of size and actual size, independence vs envelope, and shrink fits, with four worked examples: H7/f6, an IT grade from the formula, ISO 2768 and heating temperature",
      "u": "tol.html"

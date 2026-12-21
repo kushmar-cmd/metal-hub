@@ -417,6 +417,8 @@ def surface_tab():
              '<div data-ex="out" aria-live="polite"></div>' +
              src('Rz ≈ f²/(8r) הוא הערך הקינמטי, והחספוס בפועל שווה לו או גדול ממנו, לפי ' + a('https://escholarship.org/content/qt9mp099gw/qt9mp099gw_noSplash_18258fd40840c87d16b1f03d3a55792a.pdf', 'Sata ואחרים, CIRP Annals (UC)') + '; h = R − √(R² − (ae/2)²) והקירוב ' + lr('h ≈ ae²/(8R)') + ' לפי ' + a('https://cms.imcousa.com/wp-content/uploads/2021/01/Adjustments-for-Ball-Nose-Endmills.pdf', 'IMCO, Adjustments for ball nose end mills') + '.',
                  'Rz ≈ f²/(8r) is the kinematic value; the actual roughness equals or exceeds it, per ' + a('https://escholarship.org/content/qt9mp099gw/qt9mp099gw_noSplash_18258fd40840c87d16b1f03d3a55792a.pdf', 'CIRP Annals paper (UC eScholarship)') + '; h = R − √(R² − (ae/2)²) and the approximation h ≈ ae²/(8R) per ' + a('https://cms.imcousa.com/wp-content/uploads/2021/01/Adjustments-for-Ball-Nose-Endmills.pdf', 'IMCO, Adjustments for ball nose end mills') + '.') + '</div>')
+    if getattr(B, 'SRF_EXTRA_FIGS', None):  # batch 23 surface drawings
+        h.append(B.SRF_EXTRA_FIGS())
     h.append('</div></div>')
     return bidi_he(B.svg_text_fix(''.join(h)))
 
