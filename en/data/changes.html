@@ -4,8 +4,8 @@
 <div style="display:flex;flex-wrap:wrap;gap:6px">
   <button class="chg-tab active" onclick="showChg('eco',this)">📋 ECO/ECN Process</button>
   <button class="chg-tab" onclick="showChg('rev',this)">🔤 REV System</button>
-  <button class="chg-tab" onclick="showChg('title',this)">📐 Title Block</button>
-  <button class="chg-tab" onclick="showChg('plm',this)">💾 PLM &amp; Config Management</button>
+  <!--figs:chg27b-btn--><!--/figs:chg27b-btn--><button class="chg-tab" onclick="showChg('title',this)">📐 Title Block</button>
+  <!--figs:chg27a-btn--><!--/figs:chg27a-btn--><button class="chg-tab" onclick="showChg('plm',this)">💾 PLM &amp; Config Management</button>
   <button class="chg-tab" onclick="showChg('deviation',this)">📝 Deviation / Waiver</button>
   <button class="chg-tab" onclick="showChg('mrb',this)">🔍 MRB</button>
 </div>
@@ -111,7 +111,64 @@ Before any ECO — the first question: <b>where else does this part live?</b> A 
 <tr><td>Installation Drawing</td><td>How the assembly installs into the larger system</td></tr>
 <tr><td>Tabulated Drawing</td><td>A family of similar parts in one table (Dash Numbers)</td></tr></table>
 </div>
-</div>
+<!--figs:chg27b-figs--><style>
+.dg-col{display:grid;gap:14px;max-width:720px;margin:0 auto}
+.dg{display:block;width:100%;max-width:620px;height:auto;margin:6px auto 4px;font-family:inherit;direction:ltr}
+.dg text{fill:var(--text)}.dg .dg-ax{font-size:11px;fill:var(--muted)}
+.dg-mini text{fill:var(--text)}.dg-mini .dg-ax{fill:var(--muted)}.dg-mini .dg-name{fill:var(--orange);font-weight:800}.dg-mini .dg-lab{font-weight:600}.dg-mini .dg-lab.dark{fill:#10161d}.dg .dg-lab{font-size:11px;font-weight:600}
+.dg .dg-reg{font-size:12.5px;font-weight:700;fill:var(--blue)}.dg .dg-reg.small{font-size:11px}.dg .dg-name{font-size:12px;font-weight:800;fill:var(--orange)}
+.dg .dg-reg.dark,.dg .dg-lab.dark{fill:#10161d}.dg .dg-reg.bad{fill:var(--red)}
+.dg .dg-note{font-size:10.5px;fill:var(--muted);font-style:italic}
+.dg-grid{stroke:var(--border);stroke-width:.6;opacity:.6}.dg-frame{fill:none;stroke:var(--muted);stroke-width:1}
+.dg-ln{fill:none;stroke:var(--text);stroke-width:2;stroke-linejoin:round}.dg-ln.thin{stroke-width:1.2}
+.dg-dash{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}.dg-pt{fill:var(--orange)}
+.dg-ht{fill:none;stroke-width:2.2;stroke-dasharray:7 4}.dg-an{stroke:var(--red)}.dg-no{stroke:var(--green)}
+.dg-cool{fill:none;stroke:var(--muted);stroke-width:1.6;opacity:.35;stroke-dasharray:5 3;transition:opacity .2s}
+.dg-cool.on{opacity:1;stroke-width:2.6;stroke-dasharray:none;stroke:var(--orange)}
+.dg-bar{fill:var(--surface);stroke:var(--text);stroke-width:1.5}.dg-fix{fill:var(--muted)}.dg-tick{stroke:var(--muted)}
+.dg-jet{stroke:var(--blue);stroke-width:2;stroke-linecap:round}
+.dg-j1{fill:none;stroke:var(--red);stroke-width:2.4}.dg-j2{fill:none;stroke:var(--blue);stroke-width:2.4}.dg .j1{fill:var(--red)}.dg .j2{fill:var(--blue)}
+.dg-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:4px 0 6px}
+.dg-leg i{display:inline-block;width:22px;height:0;border-top:2.5px dashed;vertical-align:middle;margin-inline-end:5px}
+.dg-src{font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px}.dg-src a{color:var(--blue)}
+.dg-btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.dg-btn{padding:6px 12px;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text);font:600 12px inherit;font-family:inherit;cursor:pointer;min-height:32px}
+.dg-btn[aria-pressed="true"]{border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange)}
+.dg-out{font-size:13px;line-height:1.7;background:var(--surface);border-radius:8px;padding:8px 12px;min-height:3em}
+.dg-p{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 6px}.dg-p b{color:var(--text)}
+.m-work{fill:var(--surface);stroke:var(--muted);stroke-width:1.2}.m-old{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}
+.m-tool{fill:#8b98a9;stroke:var(--text);stroke-width:1.4}.m-tool2{fill:#b8c2cf;stroke:var(--text);stroke-width:1.2}.m-tool3{fill:#6e7b8c;stroke:var(--text);stroke-width:1.2}
+.m-chip{fill:var(--orange);stroke:var(--text);stroke-width:1;opacity:.9}.m-shear{stroke:var(--red);stroke-width:2.2;stroke-dasharray:5 3}
+.m-ref{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}.m-ang{fill:none;stroke:var(--blue);stroke-width:1.6}
+.m-dim{stroke:var(--text);stroke-width:1.2}.m-lead{stroke:var(--muted);stroke-width:1}
+.m-arrow{fill:none;stroke:var(--blue);stroke-width:2}.m-arrowhead{fill:var(--blue)}
+.m-vb{fill:var(--orange);opacity:.75}.m-crater{fill:#3d2a14;opacity:.55;stroke:var(--orange)}.m-notch{fill:var(--red)}.m-chipping{fill:var(--card);stroke:var(--red);stroke-width:1.2}
+.m-bue{fill:var(--red);opacity:.85}.m-curve{fill:none;stroke:var(--orange);stroke-width:2.6}.m-lim{stroke:var(--red);stroke-width:1.6;stroke-dasharray:7 4}
+.m-stable{fill:var(--green);opacity:.16}.m-lobe{fill:none;stroke:var(--text);stroke-width:2}.m-bad{fill:var(--red)}.m-good{fill:var(--green)}
+.m-feedmark{stroke:var(--muted);stroke-width:1}.m-chatmark{fill:none;stroke:var(--muted);stroke-width:1.2}
+.dg-mini{display:block;width:100%;max-width:150px;height:auto;margin:0 auto 4px}
+.ct-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.ct{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:12px;line-height:1.6;color:var(--muted)}.ct b{display:block;color:var(--text);font-size:13px;margin-bottom:2px}
+.ex-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0 10px}
+.ex-in label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.ex-in input,.ex-in select{font:inherit;font-size:14px;padding:6px 8px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);min-width:0}
+.ex-step{border-inline-start:3px solid var(--orange);padding:6px 10px;margin:8px 0;background:var(--surface);border-radius:0 6px 6px 0}
+.ex-step h4{margin:0 0 4px;font-size:13.5px;color:var(--text)}.ex-step p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.ex-fl{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:3px 0}.ex-lb{font-size:12px;color:var(--muted);min-width:3.5em}
+.ex-f{display:block;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--text);white-space:pre-wrap;word-break:break-word}
+.ex-t{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}.ex-t th,.ex-t td{border:1px solid var(--border);padding:5px 6px;text-align:center}
+.ex-t th{background:var(--card);color:var(--muted);font-weight:600}.ex-t td.k{text-align:start;color:var(--muted)}
+.ex-res{font-size:15px;font-weight:800;color:var(--orange)}.ex-demo{font-size:11px;color:var(--muted)}
+html.light-mode .m-crater{fill:#a5672a}
+@media (prefers-reduced-motion:reduce){.dg-cool{transition:none}}
+</style><div class="dg-col" style="margin-top:14px"><style>
+.p27-box{fill:var(--surface);stroke:var(--muted);stroke-width:1}.p27-sub{fill:var(--surface);stroke:var(--orange);stroke-width:2}.p27-top{fill:var(--surface);stroke:var(--blue);stroke-width:2}
+.p27-chg{fill:var(--surface);stroke:var(--red);stroke-width:2.2}.p27-buy{fill:var(--surface);stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}
+.p27-link{fill:none;stroke:var(--muted);stroke-width:1.2}.p27-used{fill:none;stroke:var(--red);stroke-width:2.6}
+.p27-pin{fill:#b8c2cf;stroke:var(--text);stroke-width:1.4}.p27-edge{stroke:var(--text);stroke-width:1}.p27-hole{fill:var(--card);stroke:var(--text);stroke-width:1;stroke-dasharray:3 2}
+.p27-cl{stroke:var(--muted);stroke-width:.8;stroke-dasharray:10 3 2 3}.p27-ext{stroke:var(--muted);stroke-width:.8}.p27-dim{stroke:var(--text);stroke-width:1}.p27-dimh{fill:var(--text)}.p27-lead{stroke:var(--muted);stroke-width:.9}
+.dg .p27-var{font-size:14px;font-weight:800;fill:var(--orange)}
+</style><div class="machine-card"><div class="mc-title" style="color:var(--orange)">Tabulated drawing</div><svg class="dg" viewBox="0 0 440 200" role="img" aria-labelledby="tabd-t-en"><title id="tabd-t-en">Tabulated drawing of a pin</title><polygon class="p27-pin" points="85,66 325,66 330,71 330,113 325,118 85,118 80,113 80,71"/><line class="p27-edge" x1="85" y1="66" x2="85" y2="118"/><line class="p27-edge" x1="325" y1="66" x2="325" y2="118"/><line class="p27-cl" x1="66" y1="92" x2="344" y2="92"/><rect class="p27-hole" x="283" y="66" width="14" height="52"/><line class="p27-cl" x1="290" y1="56" x2="290" y2="128"/><line class="p27-ext" x1="80" y1="122" x2="80" y2="154"/><line class="p27-ext" x1="330" y1="122" x2="330" y2="154"/><line class="p27-dim" x1="80" y1="148" x2="330" y2="148"/><path class="p27-dimh" d="M330,148 L323.6,150.7 L323.6,145.3 Z"/><path class="p27-dimh" d="M80,148 L86.4,145.3 L86.4,150.7 Z"/><text class="p27-var" x="205" y="143" text-anchor="middle">L</text><line class="p27-ext" x1="76" y1="66" x2="48" y2="66"/><line class="p27-ext" x1="76" y1="118" x2="48" y2="118"/><line class="p27-dim" x1="54" y1="66" x2="54" y2="118"/><path class="p27-dimh" d="M54,66 L56.7,72.4 L51.3,72.4 Z"/><path class="p27-dimh" d="M54,118 L51.3,111.6 L56.7,111.6 Z"/><text class="p27-var" x="48" y="97" text-anchor="end">ØD</text><line class="p27-ext" x1="290" y1="38" x2="290" y2="54"/><line class="p27-ext" x1="330" y1="38" x2="330" y2="62"/><line class="p27-dim" x1="290" y1="44" x2="330" y2="44"/><path class="p27-dimh" d="M330,44 L323.6,46.7 L323.6,41.3 Z"/><path class="p27-dimh" d="M290,44 L296.4,41.3 L296.4,46.7 Z"/><text class="dg-lab" x="310" y="39" text-anchor="middle">8</text><text class="dg-lab" x="278" y="32" text-anchor="end">Ø3</text><line class="p27-lead" x1="280" y1="36" x2="286" y2="64"/><text class="dg-lab" x="120" y="32" text-anchor="middle">1×45°</text><line class="p27-lead" x1="110" y1="36" x2="83" y2="68"/><text class="dg-ax" x="220" y="186" text-anchor="middle">Orange letter: varies by the table. Number: the same for the whole family.</text></svg><div style="overflow-x:auto;margin:6px 0"><table><tr><th>Part no.</th><th>L</th><th>ØD</th></tr><tr><td>4711-001</td><td>20</td><td>6</td></tr><tr><td>4711-002</td><td>30</td><td>6</td></tr><tr><td>4711-003</td><td>30</td><td>8</td></tr></table></div><div class="dg-p" style="font-size:12px">The tabulation block (example values, mm).</div><p class="dg-p">A <b>tabulated drawing</b> draws a family of similar parts once. Each dimension that differs between versions gets a letter, and a table on the drawing gives its value for each part number. The part number is the drawing number plus a dash number, for example 4711-001. Fixed dimensions are written as usual, so changing one changes the whole family at once, and every row has to be checked. CAD programs build this from a design table.</p><div class="dg-src">Sources: letters and the table per <a href="https://engineeringtechnology.org/?p=5631" target="_blank" rel="noopener">engineeringtechnology.org</a>; dash numbers per <a href="https://www.eng-tips.com/viewthread.cfm?qid=325228" target="_blank" rel="noopener">Eng-Tips</a>; the Tabulation clause of <a href="https://www.asme.org/getmedia/2d6774a6-0321-4321-9875-67deec5f0341/Y14-24-2020-Table-of-Contents.pdf" target="_blank" rel="noopener">ASME Y14.24-2020</a>, per <a href="https://eng-tips.com/threads/whats-the-proper-way-to-call-out-a-tabulation-block.422119" target="_blank" rel="noopener">Eng-Tips</a>; design tables in SOLIDWORKS per <a href="https://www.cati.com/?p=131965" target="_blank" rel="noopener">CATI</a>.</div></div></div><!--/figs:chg27b-figs--></div>
 
 <!-- ============ PLM / CONFIG MGMT ============ -->
 <div id="chg-plm" class="chg-sec">
@@ -134,7 +191,64 @@ The system that holds everything in one place: versioned CAD files, BOM, electro
 <b style="color:var(--blue)">Baseline</b> — an approved configuration anchor point. Types: FBL (Functional — requirements), ABL (Allocated), PBL (Product — the full manufacturing documentation). Once fixed — every change goes only through an ECO.<br><br>
 <b style="color:var(--orange)">Configuration Audit</b> — compares: what's documented (Baseline) against what was actually built (As-Built). Mandatory before handing over a critical project.
 </div></div>
-</div>
+<!--figs:chg27a-figs--><style>
+.dg-col{display:grid;gap:14px;max-width:720px;margin:0 auto}
+.dg{display:block;width:100%;max-width:620px;height:auto;margin:6px auto 4px;font-family:inherit;direction:ltr}
+.dg text{fill:var(--text)}.dg .dg-ax{font-size:11px;fill:var(--muted)}
+.dg-mini text{fill:var(--text)}.dg-mini .dg-ax{fill:var(--muted)}.dg-mini .dg-name{fill:var(--orange);font-weight:800}.dg-mini .dg-lab{font-weight:600}.dg-mini .dg-lab.dark{fill:#10161d}.dg .dg-lab{font-size:11px;font-weight:600}
+.dg .dg-reg{font-size:12.5px;font-weight:700;fill:var(--blue)}.dg .dg-reg.small{font-size:11px}.dg .dg-name{font-size:12px;font-weight:800;fill:var(--orange)}
+.dg .dg-reg.dark,.dg .dg-lab.dark{fill:#10161d}.dg .dg-reg.bad{fill:var(--red)}
+.dg .dg-note{font-size:10.5px;fill:var(--muted);font-style:italic}
+.dg-grid{stroke:var(--border);stroke-width:.6;opacity:.6}.dg-frame{fill:none;stroke:var(--muted);stroke-width:1}
+.dg-ln{fill:none;stroke:var(--text);stroke-width:2;stroke-linejoin:round}.dg-ln.thin{stroke-width:1.2}
+.dg-dash{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}.dg-pt{fill:var(--orange)}
+.dg-ht{fill:none;stroke-width:2.2;stroke-dasharray:7 4}.dg-an{stroke:var(--red)}.dg-no{stroke:var(--green)}
+.dg-cool{fill:none;stroke:var(--muted);stroke-width:1.6;opacity:.35;stroke-dasharray:5 3;transition:opacity .2s}
+.dg-cool.on{opacity:1;stroke-width:2.6;stroke-dasharray:none;stroke:var(--orange)}
+.dg-bar{fill:var(--surface);stroke:var(--text);stroke-width:1.5}.dg-fix{fill:var(--muted)}.dg-tick{stroke:var(--muted)}
+.dg-jet{stroke:var(--blue);stroke-width:2;stroke-linecap:round}
+.dg-j1{fill:none;stroke:var(--red);stroke-width:2.4}.dg-j2{fill:none;stroke:var(--blue);stroke-width:2.4}.dg .j1{fill:var(--red)}.dg .j2{fill:var(--blue)}
+.dg-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:4px 0 6px}
+.dg-leg i{display:inline-block;width:22px;height:0;border-top:2.5px dashed;vertical-align:middle;margin-inline-end:5px}
+.dg-src{font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px}.dg-src a{color:var(--blue)}
+.dg-btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.dg-btn{padding:6px 12px;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text);font:600 12px inherit;font-family:inherit;cursor:pointer;min-height:32px}
+.dg-btn[aria-pressed="true"]{border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange)}
+.dg-out{font-size:13px;line-height:1.7;background:var(--surface);border-radius:8px;padding:8px 12px;min-height:3em}
+.dg-p{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 6px}.dg-p b{color:var(--text)}
+.m-work{fill:var(--surface);stroke:var(--muted);stroke-width:1.2}.m-old{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}
+.m-tool{fill:#8b98a9;stroke:var(--text);stroke-width:1.4}.m-tool2{fill:#b8c2cf;stroke:var(--text);stroke-width:1.2}.m-tool3{fill:#6e7b8c;stroke:var(--text);stroke-width:1.2}
+.m-chip{fill:var(--orange);stroke:var(--text);stroke-width:1;opacity:.9}.m-shear{stroke:var(--red);stroke-width:2.2;stroke-dasharray:5 3}
+.m-ref{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}.m-ang{fill:none;stroke:var(--blue);stroke-width:1.6}
+.m-dim{stroke:var(--text);stroke-width:1.2}.m-lead{stroke:var(--muted);stroke-width:1}
+.m-arrow{fill:none;stroke:var(--blue);stroke-width:2}.m-arrowhead{fill:var(--blue)}
+.m-vb{fill:var(--orange);opacity:.75}.m-crater{fill:#3d2a14;opacity:.55;stroke:var(--orange)}.m-notch{fill:var(--red)}.m-chipping{fill:var(--card);stroke:var(--red);stroke-width:1.2}
+.m-bue{fill:var(--red);opacity:.85}.m-curve{fill:none;stroke:var(--orange);stroke-width:2.6}.m-lim{stroke:var(--red);stroke-width:1.6;stroke-dasharray:7 4}
+.m-stable{fill:var(--green);opacity:.16}.m-lobe{fill:none;stroke:var(--text);stroke-width:2}.m-bad{fill:var(--red)}.m-good{fill:var(--green)}
+.m-feedmark{stroke:var(--muted);stroke-width:1}.m-chatmark{fill:none;stroke:var(--muted);stroke-width:1.2}
+.dg-mini{display:block;width:100%;max-width:150px;height:auto;margin:0 auto 4px}
+.ct-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.ct{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:12px;line-height:1.6;color:var(--muted)}.ct b{display:block;color:var(--text);font-size:13px;margin-bottom:2px}
+.ex-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0 10px}
+.ex-in label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.ex-in input,.ex-in select{font:inherit;font-size:14px;padding:6px 8px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);min-width:0}
+.ex-step{border-inline-start:3px solid var(--orange);padding:6px 10px;margin:8px 0;background:var(--surface);border-radius:0 6px 6px 0}
+.ex-step h4{margin:0 0 4px;font-size:13.5px;color:var(--text)}.ex-step p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.ex-fl{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:3px 0}.ex-lb{font-size:12px;color:var(--muted);min-width:3.5em}
+.ex-f{display:block;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--text);white-space:pre-wrap;word-break:break-word}
+.ex-t{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}.ex-t th,.ex-t td{border:1px solid var(--border);padding:5px 6px;text-align:center}
+.ex-t th{background:var(--card);color:var(--muted);font-weight:600}.ex-t td.k{text-align:start;color:var(--muted)}
+.ex-res{font-size:15px;font-weight:800;color:var(--orange)}.ex-demo{font-size:11px;color:var(--muted)}
+html.light-mode .m-crater{fill:#a5672a}
+@media (prefers-reduced-motion:reduce){.dg-cool{transition:none}}
+</style><div class="dg-col" style="margin-top:14px"><style>
+.p27-box{fill:var(--surface);stroke:var(--muted);stroke-width:1}.p27-sub{fill:var(--surface);stroke:var(--orange);stroke-width:2}.p27-top{fill:var(--surface);stroke:var(--blue);stroke-width:2}
+.p27-chg{fill:var(--surface);stroke:var(--red);stroke-width:2.2}.p27-buy{fill:var(--surface);stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}
+.p27-link{fill:none;stroke:var(--muted);stroke-width:1.2}.p27-used{fill:none;stroke:var(--red);stroke-width:2.6}
+.p27-pin{fill:#b8c2cf;stroke:var(--text);stroke-width:1.4}.p27-edge{stroke:var(--text);stroke-width:1}.p27-hole{fill:var(--card);stroke:var(--text);stroke-width:1;stroke-dasharray:3 2}
+.p27-cl{stroke:var(--muted);stroke-width:.8;stroke-dasharray:10 3 2 3}.p27-ext{stroke:var(--muted);stroke-width:.8}.p27-dim{stroke:var(--text);stroke-width:1}.p27-dimh{fill:var(--text)}.p27-lead{stroke:var(--muted);stroke-width:.9}
+.dg .p27-var{font-size:14px;font-weight:800;fill:var(--orange)}
+</style><div class="machine-card"><div class="mc-title" style="color:var(--orange)">Drawing tree and sub-assemblies</div><svg class="dg" viewBox="0 0 440 270" role="img" aria-labelledby="dtree-t-en"><title id="dtree-t-en">Drawing tree with two sub-assemblies</title><path class="p27-link" d="M220,52 L220,78 L105,78 L105,104"/><path class="p27-link" d="M220,52 L220,78 L270,78 L270,104"/><path class="p27-link" d="M220,52 L220,78 L385,78 L385,104"/><path class="p27-link" d="M105,142 L105,166 L40,166 L40,192"/><path class="p27-link" d="M105,142 L105,166 L105,166 L105,192"/><path class="p27-link" d="M105,142 L105,166 L170,166 L170,192"/><path class="p27-link" d="M270,142 L270,166 L238,166 L238,192"/><path class="p27-link" d="M270,142 L270,166 L302,166 L302,192"/><path class="p27-used" d="M105,192 L105,142 M105,104 L105,78"/><path class="p27-used" d="M105,78 L220,78 L220,52"/><rect class="p27-top" x="155" y="14" width="130" height="38" rx="5"/><text class="dg-lab" x="220" y="29" text-anchor="middle">top assembly</text><text class="dg-ax" x="220" y="44" text-anchor="middle">100-000</text><rect class="p27-sub" x="57" y="104" width="96" height="38" rx="5"/><text class="dg-lab" x="105" y="119" text-anchor="middle">sub-assembly</text><text class="dg-ax" x="105" y="134" text-anchor="middle">110-000</text><rect class="p27-sub" x="222" y="104" width="96" height="38" rx="5"/><text class="dg-lab" x="270" y="119" text-anchor="middle">sub-assembly</text><text class="dg-ax" x="270" y="134" text-anchor="middle">120-000</text><rect class="p27-box" x="337" y="104" width="96" height="38" rx="5"/><text class="dg-lab" x="385" y="119" text-anchor="middle">part</text><text class="dg-ax" x="385" y="134" text-anchor="middle">130-001</text><rect class="p27-box" x="9" y="192" width="62" height="38" rx="5"/><text class="dg-lab" x="40" y="207" text-anchor="middle">part</text><text class="dg-ax" x="40" y="222" text-anchor="middle">111-001</text><rect class="p27-chg" x="74" y="192" width="62" height="38" rx="5"/><text class="dg-lab" x="105" y="207" text-anchor="middle">part</text><text class="dg-ax" x="105" y="222" text-anchor="middle">111-002</text><rect class="p27-buy" x="139" y="192" width="62" height="38" rx="5"/><text class="dg-lab" x="170" y="207" text-anchor="middle">screw</text><text class="dg-ax" x="170" y="222" text-anchor="middle">MS24693</text><rect class="p27-box" x="207" y="192" width="62" height="38" rx="5"/><text class="dg-lab" x="238" y="207" text-anchor="middle">part</text><text class="dg-ax" x="238" y="222" text-anchor="middle">121-001</text><rect class="p27-box" x="271" y="192" width="62" height="38" rx="5"/><text class="dg-lab" x="302" y="207" text-anchor="middle">part</text><text class="dg-ax" x="302" y="222" text-anchor="middle">121-002</text><text class="dg-lab" x="220" y="252" text-anchor="middle">Red: a change to part 111-002 touches everything above it</text><text class="dg-ax" x="220" y="266" text-anchor="middle">Drawing numbers are examples.</text></svg><div style="overflow-x:auto;margin:6px 0"><table><tr><th>Item</th><th>Part no.</th><th>Description</th><th>Qty</th></tr><tr><td>1</td><td>110-000</td><td>Sub-assembly</td><td>1</td></tr><tr><td>2</td><td>120-000</td><td>Sub-assembly</td><td>1</td></tr><tr><td>3</td><td>130-001</td><td>Part</td><td>2</td></tr></table></div><div class="dg-p" style="font-size:12px">Parts list of 100-000 (example): each sub-assembly is one line, and its parts are in its own list.</div><p class="dg-p">The <b>drawing tree</b> shows all the drawings of a product from the top down: the top assembly, the sub-assemblies and the parts, with a line from each item to the one that contains it. A <b>sub-assembly</b> is an assembly that goes into a larger assembly as one item, so in the top assembly's parts list it is a single line. The tree answers "where is this part used": when a part changes, you climb the tree and check every assembly above it.</p><div class="dg-src">Sources: top-down drawing tree per <a href="https://www.scribd.com/document/466752784/Engineering-Drawing-Tree" target="_blank" rel="noopener">Engineering Drawing Tree, data item</a> and <a href="https://www.eng-tips.com/viewthread.cfm?qid=350850" target="_blank" rel="noopener">Eng-Tips</a>; the Drawing Tree section of <a href="https://www.asme.org/getmedia/34e2519d-90be-43a0-939f-af778c266be2/34420.pdf" target="_blank" rel="noopener">ASME Y14.24-2012</a>; sub-assembly per <a href="https://www.mcgill.ca/engineeringdesign/node/642" target="_blank" rel="noopener">McGill Engineering Design</a> and <a href="https://help.bricsys.com/document/_guides--MCAD_assembly_design--GD_bottomupandtopdownassemblydesign/V22/PL_PL" target="_blank" rel="noopener">Bricsys</a>; parts list per <a href="https://highered.mheducation.com/sites/0073655988/student_view0/chapter19/chapter_outline.html" target="_blank" rel="noopener">McGraw-Hill, Technical Graphics</a>; hierarchical product structure in PLM per <a href="https://support.ptc.com/help/windchill/r13.0.2.0/en/Windchill_Help_Center/WADM/WADMProductStructure.html" target="_blank" rel="noopener">PTC Windchill</a>.</div></div></div><!--/figs:chg27a-figs--></div>
 
 <!-- ============ DEVIATION/WAIVER ============ -->
 <div id="chg-deviation" class="chg-sec">

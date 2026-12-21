@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "ניהול שרטוטים בדף השינויים: עץ שרטוטים עם תתי-מכלולים ורשימת חלקים, ושרטוט טבלאי של משפחת פינים עם טבלת מק\"טים",
+     "en": "Drawing management on the changes page: a drawing tree with sub-assemblies and a parts list, and a tabulated drawing of a pin family with its part number table",
+     "u": "changes.html"
+    },
+    {
      "he": "רכיבים אלקטרומכניים: רצועת שיניים ומצמדי צירים בדף ההעברות, בורג כדורים ובורג הובלה, מסילה ליניארית ומקודד סיבובי בלשונית ה-⁦CNC⁩, וחיישן ⁦LVDT⁩ בשרטוטי המדידה",
      "en": "Electromechanical parts: timing belt and shaft couplings on the power transmission page, ball and lead screws, linear guide and rotary encoder in the CNC tab, and the LVDT in the measurement drawings",
      "u": "powertrans.html"

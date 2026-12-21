@@ -545,6 +545,8 @@ def main():
         b26 = _u.module_from_spec(_spec26); _spec26.loader.exec_module(b26); b26.B = sys.modules[__name__]
         global INS_EXTRA_FIGS
         INS_EXTRA_FIGS = b26.ins_extra_figs   # batch 26 LVDT inside batch 7's inspection tab
+        _spec27 = _u.spec_from_file_location('batch27', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch27.py'))
+        b27 = _u.module_from_spec(_spec27); _spec27.loader.exec_module(b27); b27.B = sys.modules[__name__]
         global HY_EXTRA_FIGS
         HY_EXTRA_FIGS = b21.hy_extra_figs   # batch 21 cards inside batch 5's hydraulics tab
         global MFG_EXTRA_FIGS2
@@ -570,7 +572,7 @@ def main():
                               (b8, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b8.CSS8),
                               (b9, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b9.CSS9),
                               (b10, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b10.CSS10),
-                              (b11, b11.CSS11), (b13, b13.CSS13), (b14, b14.CSS14), (b16, b16.CSS16), (b18, b18.CSS18), (b26, '')):
+                              (b11, b11.CSS11), (b13, b13.CSS13), (b14, b14.CSS14), (b16, b16.CSS16), (b18, b18.CSS18), (b26, ''), (b27, '')):
             for page, btn_anchor, sec_anchor, key, btn, build in mod.pages():
                 for path in (p + page + '.html', p + 'data/' + page + '.html'):
                     path = os.path.join(ROOT, path)

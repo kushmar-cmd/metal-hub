@@ -185,6 +185,7 @@ DONE |= set(ids('107 158 159 409 573 574 575 932 1013'))  # surface (batch 23)
 DONE |= set(ids('435 436 439 440 576 669 734 735'))  # cryogenics and vacuum (batch 24)
 DONE |= set(ids('376 380 785 828 920 924 925'))  # cutting tools (batch 25)
 DONE |= set(ids('646 647 650 651 840 991 993'))  # electromechanical (batch 26)
+DONE |= set(ids('129 563 564'))  # drawing management (batch 27)
 PAGE = {'שרטוט ומימוד': 'מילון בלבד', 'GD&T': 'gdt', 'סובלנויות וכוננויות': 'tol', 'טיב פני שטח': 'surface', 'הברגות': 'threads',
         'ריתוך והלחמה': 'welding', 'ניהול שרטוטים ושינויים': 'changes', 'קיצורים בשרטוט': 'מילון בלבד', 'חומרים': 'materials / metallurgy',
         'טיפולי חום': 'heat', 'ציפויים וטיפולי שטח': 'coatings', 'ברגים וחיבורים': 'fasteners / inserts', 'בקרת איכות': 'inspection / fmea',
