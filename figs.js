@@ -755,6 +755,25 @@
       '<p class="ex-res">k ≈ ' + L(r(k, 2) + ' N/mm') + ' · τ ≈ ' + L(r(tau, 0) + ' MPa') + (tau <= ta ? '' : T(' · מעל המותר', ' · above the allowable')) + '</p>' +
       (notes.length ? '<p class="ex-demo">' + notes.join(' ') + '</p>' : '');
   };
+  CALC['oring-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), kind = sel(c, 'kind'), cs = num(c, 'cs'), id = num(c, 'id'), gd = num(c, 'gd'), h = num(c, 'h'), w = num(c, 'w'), p = num(c, 'p'), sh = sel(c, 'sh'), gap = num(c, 'gap');
+    if (!(cs > 0 && id > 0 && gd > 0 && h > 0 && w > 0 && p >= 0 && gap >= 0)) { bad(out, 'צריך ערכים חיוביים.', 'Enter positive values.'); return; }
+    var st = (gd - id) / id * 100, stMax = kind === 'face' ? 2 : 5;
+    var R = [1, 0.989, 0.983, 0.976, 0.972, 0.966], sc = Math.max(0, Math.min(5, st)), i0 = Math.floor(sc), fr = sc - i0, ratio = i0 >= 5 ? R[5] : R[i0] + (R[i0 + 1] - R[i0]) * fr;
+    var cs2 = st > 0 ? cs * ratio : cs, sq = cs2 - h, sqp = sq / cs2 * 100, fill = Math.PI * cs2 * cs2 / 4 / (h * w) * 100;
+    var lim = kind === 'face' ? [10, 25, 35] : [5, 20, 30];
+    var PR = [34.5, 51.7, 68.9, 86.2, 103.4], G = { '70': [0.38, 0.28, 0.20, 0.10, 0.05], '80': [0.51, 0.41, 0.30, 0.23, 0.18], '90': [0.64, 0.58, 0.46, 0.38, 0.30] }, row = -1;
+    for (var k = 0; k < PR.length; k++) { if (p <= PR[k] + 1e-9) { row = k; break; } }
+    var ok = function (b) { return b ? ' ✓' : ' ✗'; };
+    var gapTxt = row < 0 ? T('מעל ⁦103⁩ בר הטבלה נגמרת: לפנות ליצרן, ולרוב להוסיף טבעת גיבוי.', 'Above 103 bar the table ends: ask the maker, and usually add a backup ring.')
+      : T('מותר עד ⁦' + r(G[sh][row], 2) + '⁩ מ"מ ב-⁦' + r(PR[row], 0) + '⁩ בר', 'allowed up to ' + r(G[sh][row], 2) + ' mm at ' + r(PR[row], 0) + ' bar') + ok(gap <= G[sh][row]);
+    out.innerHTML =
+      step(T('1. מתיחה', '1. Stretch'), fl(T('מתיחה', 'stretch'), '(' + r(gd, 2) + ' − ' + r(id, 2) + ') / ' + r(id, 2) + ' = ' + r(st, 1) + '%' + (st < 0 ? T(' · הטבעת גדולה מהחריץ', ' · the ring is larger than the groove') : ok(st <= stMax) + T(' (עד ⁦' + stMax + '%⁩)', ' (max ' + stMax + '%)'))) + fl(T('חתך אחרי מתיחה', 'section after stretch'), r(cs, 2) + ' × ' + r(st > 0 ? ratio : 1, 3) + ' = ' + r(cs2, 2) + ' mm')) +
+      step(T('2. לחיצה', '2. Squeeze'), fl(T('לחיצה', 'squeeze'), r(cs2, 2) + ' − ' + r(h, 2) + ' = ' + r(sq, 2) + ' mm' + ok(sq > 0.1)) + fl('%', r(sq, 2) + ' / ' + r(cs2, 2) + ' = ' + r(sqp, 1) + '%' + ok(sqp >= lim[0] && sqp <= lim[2]) + T(' (⁦' + lim[0] + '–' + lim[2] + '%⁩, יעד ⁦' + lim[1] + '%⁩)', ' (' + lim[0] + '–' + lim[2] + '%, target ' + lim[1] + '%)'))) +
+      step(T('3. מילוי', '3. Gland fill'), fl(T('מילוי', 'fill'), 'π × ' + r(cs2, 2) + '² / 4 / (' + r(h, 2) + ' × ' + r(w, 2) + ') = ' + r(fill, 1) + '%' + ok(fill >= 65 && fill <= 85) + T(' (⁦65–85%⁩, יעד ⁦75%⁩)', ' (65–85%, target 75%)'))) +
+      step(T('4. שחילה', '4. Extrusion'), fl(T('רווח ⁦' + r(gap, 2) + '⁩ מ"מ', 'gap ' + r(gap, 2) + ' mm'), gapTxt)) +
+      '<p class="ex-res">' + T('לחיצה ', 'Squeeze ') + L(r(sqp, 1) + '%') + ' · ' + T('מילוי ', 'fill ') + L(r(fill, 0) + '%') + '</p>';
+  };
   function runFig(cd) { var k = cd.getAttribute('data-fig'); if (CALC[k]) { CALC[k](cd); } }
   ['input', 'change'].forEach(function (ev) {
     document.addEventListener(ev, function (e) {

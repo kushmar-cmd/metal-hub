@@ -47,6 +47,8 @@ Current figures
   gears.html      tab "figs"     tooth geometry and backlash, involute, contact ratio, undercut and profile shift, gear types,
                                  gear ratio, pair example, Lewis + example, planetary set + example                      (batch9.py)
   springs.html    tab "figs"     compression spring dimensions, rate and Wahl factor, buckling, spring types, spring example (batch9.py)
+  seals.html      tab "figs"     O-ring gland and backup ring + example, lip seal, mechanical seal, labyrinth, ferrofluidic,
+                                 rod and piston seals, V-ring, PTFE spring-energized, spiral wound, metal C-ring, gasket (batch10.py)
 
 Each is written into the page, its English twin under en/, and the lazy-loaded copies under data/ and en/data/
 (the old one-page home app loads those). The buttons work through /figs.js (no inline scripts, so they also work
@@ -399,7 +401,8 @@ def mch_example_tab():
 CSS = '''<style>
 .dg-col{display:grid;gap:14px;max-width:720px;margin:0 auto}
 .dg{display:block;width:100%;max-width:620px;height:auto;margin:6px auto 4px;font-family:inherit;direction:ltr}
-.dg text{fill:var(--text)}.dg .dg-ax{font-size:11px;fill:var(--muted)}.dg .dg-lab{font-size:11px;font-weight:600}
+.dg text{fill:var(--text)}.dg .dg-ax{font-size:11px;fill:var(--muted)}
+.dg-mini text{fill:var(--text)}.dg-mini .dg-ax{fill:var(--muted)}.dg-mini .dg-name{fill:var(--orange);font-weight:800}.dg-mini .dg-lab{font-weight:600}.dg-mini .dg-lab.dark{fill:#10161d}.dg .dg-lab{font-size:11px;font-weight:600}
 .dg .dg-reg{font-size:12.5px;font-weight:700;fill:var(--blue)}.dg .dg-reg.small{font-size:11px}.dg .dg-name{font-size:12px;font-weight:800;fill:var(--orange)}
 .dg .dg-reg.dark,.dg .dg-lab.dark{fill:#10161d}.dg .dg-reg.bad{fill:var(--red)}
 .dg .dg-note{font-size:10.5px;fill:var(--muted);font-style:italic}
@@ -495,12 +498,15 @@ def main():
         b8 = _u.module_from_spec(_spec8); _spec8.loader.exec_module(b8); b8.B = sys.modules[__name__]
         _spec9 = _u.spec_from_file_location('batch9', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch9.py'))
         b9 = _u.module_from_spec(_spec9); _spec9.loader.exec_module(b9); b9.B = sys.modules[__name__]
+        _spec10 = _u.spec_from_file_location('batch10', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch10.py'))
+        b10 = _u.module_from_spec(_spec10); _spec10.loader.exec_module(b10); b10.B = sys.modules[__name__]
         global FST_EXTRA
         FST_EXTRA = lambda: b8.fst_extra(b6.CSS6 + b7.CSS7)  # batch 8 cards inside batch 3's fasteners tab
         for mod, extra_css in ((b2, b2.CSS2), (b3, b2.CSS2 + b3.CSS3), (b4, b2.CSS2 + b3.CSS3 + b4.CSS4), (b5, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5),
                               (b6, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6), (b7, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7),
                               (b8, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b8.CSS8),
-                              (b9, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b9.CSS9)):
+                              (b9, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b9.CSS9),
+                              (b10, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b10.CSS10)):
             for page, btn_anchor, sec_anchor, key, btn, build in mod.pages():
                 for path in (p + page + '.html', p + 'data/' + page + '.html'):
                     path = os.path.join(ROOT, path)

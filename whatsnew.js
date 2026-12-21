@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "אטמים: לשונית חדשה עם שרטוטים של טבעת ⁦O⁩ בחריץ וטבעת גיבוי, אטם שפה, אטם מכני, אטם מבוך, אטם נוזל מגנטי, אטמי מוט ובוכנה ואטמים נוספים, עם מחשבון לחריץ של טבעת ⁦O⁩",
+     "en": "Seals: a new tab with drawings of an O-ring gland and backup ring, lip seal, mechanical seal, labyrinth seal, ferrofluidic seal, rod and piston seals and more, with an O-ring gland calculator",
+     "u": "seals.html"
+    },
+    {
      "he": "גלגלי שיניים: לשונית חדשה עם שרטוטים של מידות השן וזווית הלחץ, חופש, אינבולוטה, יחס מגע, חיתוך תחתי והסטת פרופיל, סוגי גלגלים וממסרה כוכבית, עם מחשבונים לזוג גלגלים, למאמץ כפיפה לפי לואיס וליחס בממסרה כוכבית",
      "en": "Gears: a new tab with drawings of tooth dimensions and pressure angle, backlash, the involute, contact ratio, undercut and profile shift, gear types and a planetary set, with gear pair, Lewis bending stress and planetary ratio calculators",
      "u": "gears.html"

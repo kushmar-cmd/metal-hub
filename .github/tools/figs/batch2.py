@@ -264,7 +264,7 @@ def stack_fig():
     names = ['A', 'B', 'C']
     for i in range(3):
         o.append('<rect class="tz-part p%d" x="%d" y="50" width="%d" height="40"/>' % (i, xs[i], xs[i + 1] - xs[i] - 2))
-        o.append(text((xs[i] + xs[i + 1]) / 2, 75, names[i], 'dg-name', 'middle'))
+        o.append(text((xs[i] + xs[i + 1]) / 2, 75, names[i], 'dg-lab dark', 'middle'))
         o.append('<line class="m-dim" x1="%d" y1="125" x2="%d" y2="125"/>' % (xs[i], xs[i + 1] - 2))
         o.append(text((xs[i] + xs[i + 1]) / 2, 140, names[i], 'dg-ax', 'middle'))
     o.append('<line class="m-dim" x1="40" y1="20" x2="400" y2="20"/>')

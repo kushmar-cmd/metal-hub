@@ -596,7 +596,7 @@ def spring_minis():
             o = ''.join(circ(55, 40, 14 - k * 0.01, 'p9-wire') for k in range(1)) + circ(55, 40, 18, 'p9-wire') + line(55, 22, 100, 10, 'p9-leg') + line(55, 58, 104, 58, 'p9-leg')
             o += path('M92,20 A38,38 0 0,1 100,40', 'm-arrow') + text(18, 30, 'M', 'dg-name') + text(102, 36, 'θ', 'dg-name')
         elif kind == 'gas':
-            o = rect(8, 26, 62, 22, 'p9-cyl') + rect(70, 33, 34, 8, 'p9-rod') + rect(56, 28, 10, 18, 'p9-piston') + text(36, 41, 'N₂', 'dg-lab', 'middle')
+            o = rect(8, 26, 62, 22, 'p9-cyl') + rect(70, 33, 34, 8, 'p9-rod') + rect(56, 28, 10, 18, 'p9-piston') + text(36, 41, 'N₂', 'dg-lab dark', 'middle')
             o += arrow(106, 62, 80, 62, 'p9-force') + text(38, 66, 'F ≈ p · A', 'dg-lab', 'middle')
         elif kind == 'die':
             o = ''.join(rect(8 + k * 25, 14, 18, 46, 'p9-die%d' % k) + ''.join(line(8 + k * 25, 18 + j * 9, 26 + k * 25, 22 + j * 9, 'p9-diel') for j in range(5)) for k in range(4))

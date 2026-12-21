@@ -75,7 +75,7 @@ def instr_minis():
             o += circ(55, 43, 2, 'm7-hub') + circ(55, 61, 2, 'm7-hub')
         elif kind == 'snap':
             o = path('M20,10 H90 V64 H74 V24 H36 V64 H20 Z', 'c6-steel') + rect(38, 24, 8, 8, 'm7-go') + rect(64, 24, 8, 14, 'm7-nogo')
-            o += circ(55, 50, 10, 'q-part') + text(42, 21, 'GO', 'dg-ax', 'middle') + text(68, 21, 'NO', 'dg-ax', 'middle')
+            o += circ(55, 50, 10, 'q-part') + text(42, 21, 'GO', 'dg-lab dark', 'middle') + text(68, 21, 'NO', 'dg-lab dark', 'middle')
         elif kind == 'pins':
             for k in range(6):
                 w = 3 + k * 1.4; x = 12 + k * 15

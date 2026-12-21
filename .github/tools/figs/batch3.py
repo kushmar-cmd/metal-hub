@@ -298,7 +298,7 @@ def vernier_fig():
         ln = 14 if k % 5 == 0 else 9
         cls = 'vn-hit' if k == 19 else 'vn-t'
         o.append('<line class="%s" x1="%s" y1="76" x2="%s" y2="%d"/>' % (cls, f(x), f(x), 76 + ln))
-        if k % 10 == 0: o.append(text(x, 104, str(k // 10 * 2) if k else '0', 'dg-ax', 'middle'))
+        if k % 10 == 0: o.append(text(x, 104, str(k // 10 * 2) if k else '0', 'dg-lab dark', 'middle'))
     o.append('<line class="vn-hit" x1="%s" y1="60" x2="%s" y2="76"/>' % (f(X(44)), f(X(44))))
     o.append(text(X(read) - 4, 134, T('אפס הנוניוס אחרי ⁦25⁩', 'vernier zero past 25'), 'dg-lab'))
     o.append(text(X(44), 150, T('הקו ה-⁦19⁩ מתלכד', 'line 19 lines up'), 'dg-lab', 'middle'))
@@ -329,8 +329,8 @@ def micrometer_fig():
         if 34 < y < 126:
             ln = 16 if v % 5 == 0 else 9
             o.append('<line class="%s" x1="%s" y1="%d" x2="%s" y2="%d"/>' % ('vn-hit' if v == 23 else 'vn-t', f(xt), y, f(xt + ln), y))
-            if v % 5 == 0: o.append(text(xt + 22, y + 4, str(v), 'dg-ax'))
-    o.append(text(xt + 44, 84, '← 23', 'dg-lab'))
+            if v % 5 == 0: o.append(text(xt + 22, y + 4, str(v), 'dg-lab dark'))
+    o.append(text(xt + 44, 84, '← 23', 'dg-lab dark'))
     o.append(text(W / 2, 154, T('שרוול ⁦7.5⁩ + תוף ⁦23 × 0.01⁩ = ⁦7.73⁩ מ"מ', 'sleeve 7.5 + thimble 23 × 0.01 = 7.73 mm'), 'dg-name', 'middle'))
     o.append(text(30, 24, T('שרוול: מ"מ מעל הקו, חצאי מ"מ מתחתיו', 'sleeve: mm above the line, half mm below'), 'dg-ax'))
     o.append('</svg>')
