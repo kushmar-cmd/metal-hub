@@ -254,7 +254,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <span class="flow-arrow">→</span>
   <span class="flow-step" onclick="document.getElementById('tc-len').focus()">3 זמן עיבוד</span>
   <span class="flow-arrow">→</span>
-  <span class="flow-step" onclick="document.getElementById('fc-ft').focus()">4 כוח חיתוך</span>
+  <span class="flow-step" onclick="document.getElementById('fc-fn').focus()">4 כוח חיתוך</span>
   <span class="flow-arrow">→</span>
   <span class="flow-step" onclick="document.getElementById('dr-d').focus()">5 קידוח והברזה</span>
 </div>
@@ -279,7 +279,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>ap — עומק חיתוך (mm)</label><input id="m-ap" type="number" value="2" step="0.5" oninput="calcMachining()"></div>
 </div>
 <div class="res" id="m-res1">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=cutting%20speed%20RPM%20formula%20turning%20milling%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=cutting%20speed%20RPM%20formula%20turning%20milling%20calculation" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <!-- 2: זמן עיבוד -->
@@ -294,26 +294,26 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 <div class="res" id="m-res2">—</div>
 <button class="copy-btn" onclick="copyRpmToTime()">⬆ קבל RPM ממחשבון 1</button>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=machining%20time%20calculation%20turning%20milling%20feed%20rate%20formula" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=machining%20time%20calculation%20turning%20milling%20feed%20rate%20formula" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <!-- 3: כוח חיתוך -->
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">3 · כוח חיתוך וצריכת חשמל</div>
 <div class="cg">
-  <div><label>kc — כוח ספציפי (N/mm²)</label>
-  <select id="fc-kc" onchange="calcCuttingForce()">
-    <option value="1500">פלדה C45 — 1500</option><option value="2200">פלדה 4140 — 2200</option>
-    <option value="2000">SS 304 — 2000</option><option value="700">Al 6061 — 700</option>
-    <option value="1100">Ti-6Al-4V — 1100</option><option value="900">Cast Iron — 900</option>
-  </select></div>
-  <div><label>Ft — שטח חתך (mm²) = ap × fn</label><input id="fc-ft" type="number" value="0.4" step="0.05" oninput="calcCuttingForce()"></div>
+  <div><label>חומר (⁦kc1⁩ ו-⁦mc⁩)</label>
+  <select id="fc-kc" onchange="calcCuttingForce()"><option value="1500" data-mc="0.22">פלדה ⁦C45⁩, מרוככת (⁦kc1 1500, mc 0.22⁩)</option><option value="1725" data-mc="0.24">פלדה ⁦4140⁩, משופרת (⁦kc1 1725, mc 0.24⁩)</option><option value="2150" data-mc="0.20">נירוסטה ⁦304/316⁩ (⁦kc1 2150, mc 0.20⁩)</option><option value="800" data-mc="0.25">אלומיניום ⁦6061/7075⁩ (⁦kc1 800, mc 0.25⁩)</option><option value="2110" data-mc="0.22">⁦Ti-6Al-4V⁩ (⁦kc1 2110, mc 0.22⁩)</option><option value="1350" data-mc="0.28">יצוק אפור, פרליטי (⁦kc1 1350, mc 0.28⁩)</option><option value="3300" data-mc="0.24">⁦Inconel 718⁩ (⁦kc1 3300, mc 0.24⁩)</option></select></div>
+  <div><label>⁦fn⁩ — הזנה לסיבוב (מ"מ)</label><input id="fc-fn" type="number" value="0.2" step="0.01" min="0.01" oninput="calcCuttingForce()"></div>
+  <div><label>⁦ap⁩ — עומק חיתוך (מ"מ)</label><input id="fc-ap" type="number" value="2" step="0.1" min="0.01" oninput="calcCuttingForce()"></div>
+  <div><label>⁦κr⁩ — זווית כניסה (°)</label><input id="fc-kr" type="number" value="90" step="1" min="10" max="90" oninput="calcCuttingForce()"></div>
   <div><label>Vc (m/min) ← ממחשבון 1</label><input id="fc-vc" type="number" value="120" oninput="calcCuttingForce()"></div>
   <div><label>η — יעילות ספינדל (%)</label><input id="fc-eta" type="number" value="80" oninput="calcCuttingForce()"></div>
 </div>
 <div class="res" id="m-res3">—</div>
+<div class="note mh-src" style="font-size:12px">⁦kc1⁩ ו-⁦mc⁩ לפי קבוצות החומר של <a href="https://www.iscar.com/lms/wp-content/uploads/2021/04/Materials-group.pdf" target="_blank" rel="noopener">⁦ISCAR⁩</a>. הנוסחאות לפי <a href="https://www.sandvik.coromant.com/en-gb/knowledge/machining-formulas-definitions/general-turning-formulas-definitions" target="_blank" rel="noopener">⁦Sandvik Coromant⁩</a>. התוצאה היא הערכה לכלי עם זווית שיפוע ⁦0°⁩; בזווית חיובית הכוח קטן יותר.</div>
+
 <button class="copy-btn" onclick="copyVcToForce()">⬆ קבל Vc ממחשבון 1</button>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=cutting%20force%20power%20consumption%20calculation%20machining%20specific%20cutting%20force" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=cutting%20force%20power%20consumption%20calculation%20machining%20specific%20cutting%20force" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <!-- 4: Sin Bar -->
@@ -328,7 +328,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>α — זווית נדרשת (°)</label><input id="sb-a" type="number" value="30" step="0.01" oninput="calcSineBarNew()"></div>
 </div>
 <div class="res" id="m-res4">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=sine%20bar%20angle%20calculation%20gauge%20blocks%20height" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=sine%20bar%20angle%20calculation%20gauge%20blocks%20height" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <!-- 5: קידוח והברזה -->
@@ -356,7 +356,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </select></div>
 </div>
 <div class="res" id="m-res5">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=drill%20and%20tap%20size%20chart%20how%20to%20calculate%20tap%20drill" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=drill%20and%20tap%20size%20chart%20how%20to%20calculate%20tap%20drill" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <!-- 6: RPM → Vc (הפוך) -->
@@ -367,7 +367,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>D — קוטר (mm)</label><input id="rv-d" type="number" value="50" oninput="calcRpmToVc()"></div>
 </div>
 <div class="res" id="m-res6">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=cutting%20speed%20from%20RPM%20formula%20surface%20speed%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=cutting%20speed%20from%20RPM%20formula%20surface%20speed%20calculation" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -383,7 +383,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </select></div>
 </div>
 <div class="res" id="tap-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=tap%20drill%20size%20calculation%20thread%20percentage%20formula" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=tap%20drill%20size%20calculation%20thread%20percentage%20formula" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -394,7 +394,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>Rε — רדיוס חוד הכלי (mm)</label><input id="raf-r" type="number" value="0.8" step="0.1" oninput="calcRaFinish()"></div>
 </div>
 <div class="res" id="raf-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=turning%20surface%20finish%20Ra%20theoretical%20formula%20feed%20nose%20radius" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=turning%20surface%20finish%20Ra%20theoretical%20formula%20feed%20nose%20radius" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -410,7 +410,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </select></div>
 </div>
 <div class="res" id="tl-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Taylor%20tool%20life%20equation%20machining%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Taylor%20tool%20life%20equation%20machining%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -426,7 +426,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>זווית הגשה κr</label><select id="ct-k" style="max-width:100%" onchange="mhCalcChip()"><option value="90" selected>90°</option><option value="75">75°</option><option value="60">60°</option><option value="45">45°</option></select></div>
 </div>
 <div class="res" id="ct-res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=radial%20chip%20thinning%20milling%20feed%20compensation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=radial%20chip%20thinning%20milling%20feed%20compensation" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 </div><!-- CX:start machining -->
@@ -461,7 +461,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>רוחב חיתוך ae (mm)</label><input id="cx-mc-ae" type="number" value="5" step="0.5" data-cx-input="calcMchSpeedFeed()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-mc-result" class="res" style="margin-top:10px">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20cutting%20parameters%20calculation%20speeds%20and%20feeds%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20cutting%20parameters%20calculation%20speeds%20and%20feeds%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 </div>
 <div class="cx-h">מקטגוריית <a href="surface.html">טיב שטח</a></div>
@@ -492,7 +492,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="machine-card" style="grid-column:span 2">
 <div class="mc-title" style="color:var(--green)">תוצאות — כל הפרמטרים השווים</div>
 <div class="res" id="cx-sc-result" style="font-size:13px">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=surface%20roughness%20Ra%20Rz%20Rq%20equivalent%20parameters%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=surface%20roughness%20Ra%20Rz%20Rq%20equivalent%20parameters%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 </div>
 
@@ -543,7 +543,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>SF — מקדם בטיחות</label><input id="sh-sf" type="number" value="2" step="0.5" oninput="calcShaftFull()"></div>
 </div>
 <div class="res" id="mec-res1">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=shaft%20torque%20power%20calculation%20formula%20engineering" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=shaft%20torque%20power%20calculation%20formula%20engineering" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <!-- קורה -->
@@ -569,7 +569,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>c — מרחק ממרכז (mm) לσ</label><input id="bm-c" type="number" value="25" oninput="calcBeamFull()"></div>
 </div>
 <div class="res" id="mec-res2">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=beam%20bending%20deflection%20calculation%20formula%20simply%20supported" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=beam%20bending%20deflection%20calculation%20formula%20simply%20supported" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <!-- לחץ Hertz -->
@@ -595,7 +595,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>ν — Poisson</label><input id="hz-nu" type="number" value="0.3" step="0.01" oninput="calcHertz()"></div>
 </div>
 <div class="res" id="mec-res3">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Hertz%20contact%20stress%20explained%20rolling%20contact" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Hertz%20contact%20stress%20explained%20rolling%20contact" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <!-- משקל -->
@@ -631,7 +631,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </select></div>
 </div>
 <div class="res" id="mec-res4">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=how%20to%20calculate%20material%20weight%20steel%20plate%20round%20bar" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=how%20to%20calculate%20material%20weight%20steel%20plate%20round%20bar" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <!-- מומנט הידוק בורג -->
@@ -662,7 +662,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>% מהDowel Load</label><input id="tq-pct" type="number" value="70" min="50" max="90" oninput="calcTorque()"></div>
 </div>
 <div class="res" id="mec-res5">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=bolt%20tightening%20torque%20calculation%20preload%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bolt%20tightening%20torque%20calculation%20preload%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -674,7 +674,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>Sy — גבול זרימה (MPa)</label><input id="vm2-sy" type="number" value="350" step="10" oninput="calcVonMisesCentral()"></div>
 </div>
 <div class="res" id="vm2-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=von%20Mises%20equivalent%20stress%20explained%20yield%20criterion" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=von%20Mises%20equivalent%20stress%20explained%20yield%20criterion" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -687,7 +687,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>Sut — חוזק קרע (MPa)</label><input id="fat-sut" type="number" value="600" step="10" oninput="calcFatigueGoodman()"></div>
 </div>
 <div class="res" id="fat-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=fatigue%20Goodman%20diagram%20explained%20mean%20stress" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=fatigue%20Goodman%20diagram%20explained%20mean%20stress" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -705,7 +705,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>מרווח בטיחות נוסף (°C)</label><input id="pf-margin" type="number" value="30" step="5" oninput="calcPressFit()"></div>
 </div>
 <div class="res" id="pf-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=press%20fit%20shrink%20fit%20calculation%20heating%20temperature%20interference" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=press%20fit%20shrink%20fit%20calculation%20heating%20temperature%20interference" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -718,7 +718,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>זווית כיסוי (°, 360=מעגל מלא)</label><input id="bc-span" type="number" value="360" step="1" oninput="calcBoltCircle()"></div>
 </div>
 <div class="res" id="bc-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=bolt%20circle%20PCD%20coordinates%20calculation%20machining" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bolt%20circle%20PCD%20coordinates%20calculation%20machining" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -737,7 +737,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>ΔT — שינוי טמפרטורה (°C)</label><input id="te-dt" type="number" value="60" step="5" oninput="calcThermalExp()"></div>
 </div>
 <div class="res" id="te-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=thermal%20expansion%20calculation%20metal%20length%20change%20formula" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=thermal%20expansion%20calculation%20metal%20length%20change%20formula" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -750,7 +750,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>ρ — צפיפות (kg/m³)</label><input id="nf-rho" type="number" value="7850" step="50" oninput="calcNatFreq()"></div>
 </div>
 <div class="res" id="nf-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=shaft%20natural%20frequency%20critical%20speed%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=shaft%20natural%20frequency%20critical%20speed%20calculation" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -767,7 +767,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </select></div>
 </div>
 <div class="res" id="hi-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=welding%20heat%20input%20calculation%20formula%20kJ/mm" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=welding%20heat%20input%20calculation%20formula%20kJ/mm" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -779,7 +779,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
 </div>
 <div class="res" id="hc-res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=hardness%20conversion%20HRC%20HV%20HB%20tensile%20strength" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=hardness%20conversion%20HRC%20HV%20HB%20tensile%20strength" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -798,7 +798,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>קלט חום Q (kJ/mm)</label><input id="ph-q" type="number" value="1.5" step="0.1" oninput="mhCalcPreheat()"></div>
 </div>
 <div class="res" id="ph-res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=preheat%20temperature%20calculation%20carbon%20equivalent%20CET%20EN%201011-2" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=preheat%20temperature%20calculation%20carbon%20equivalent%20CET%20EN%201011-2" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -812,7 +812,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>לחץ מותר ברכזת (MPa)</label><input id="ky-pa" type="number" value="100" step="5" oninput="mhCalcKey()"></div>
 </div>
 <div class="res" id="ky-res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=parallel%20key%20calculation%20surface%20pressure%20shear%20DIN%206885" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=parallel%20key%20calculation%20surface%20pressure%20shear%20DIN%206885" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -830,7 +830,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>אורך כיפוף (mm)</label><input id="bn-lb" type="number" value="1000" step="50" oninput="mhCalcBend()"></div>
 </div>
 <div class="res" id="bn-res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=sheet%20metal%20bend%20allowance%20K%20factor%20press%20brake%20tonnage" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=sheet%20metal%20bend%20allowance%20K%20factor%20press%20brake%20tonnage" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -847,7 +847,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>יחס גזירה למתיחה</label><input id="pu-k" type="number" value="0.8" step="0.05" oninput="mhCalcPunch()"></div>
 </div>
 <div class="res" id="pu-res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=punching%20force%20calculation%20sheet%20metal%20shear%20strength" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=punching%20force%20calculation%20sheet%20metal%20shear%20strength" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 </div><!-- CX:start mechanics -->
@@ -944,7 +944,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div><label>סל"ד מניע (N1)</label><input id="cx-pt-n1" type="number" value="1450" data-cx-input="calcPTRatio()" oninput="cxR(this,event)"></div>
 </div>
 <div class="pt-res" id="cx-pt-ratio-r">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=belt%20chain%20speed%20ratio%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=belt%20chain%20speed%20ratio%20calculation%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="mc-item">
@@ -954,7 +954,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div><label>סל"ד</label><input id="cx-pt-rpm" type="number" value="1450" data-cx-input="calcPTPower()" oninput="cxR(this,event)"></div>
 </div>
 <div class="pt-res" id="cx-pt-power-r">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=power%20torque%20RPM%20relationship%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=power%20torque%20RPM%20relationship%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="mc-item">
@@ -967,7 +967,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div><label>אורך מפתח (mm)</label><input id="cx-pt-kl" type="number" value="30" data-cx-input="calcPTKey()" oninput="cxR(this,event)"></div>
 </div>
 <div class="pt-res" id="cx-pt-key-r">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=key%20shear%20bearing%20stress%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=key%20shear%20bearing%20stress%20calculation%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="mc-item">
@@ -977,7 +977,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div><label>סל"ד</label><input id="cx-pt-erpm" type="number" value="1450" data-cx-input="calcPTEnergy()" oninput="cxR(this,event)"></div>
 </div>
 <div class="pt-res" id="cx-pt-energy-r">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=clutch%20brake%20kinetic%20energy%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=clutch%20brake%20kinetic%20energy%20calculation%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 </div>
 </div>
@@ -1031,7 +1031,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>רוחב שיניים b (mm)</label><input id="c-gr-b" type="number" value="30" oninput="calcGearNew()"></div>
 </div>
 <div class="res" id="gr-res1">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=spur%20gear%20geometry%20module%20pitch%20diameter%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=spur%20gear%20geometry%20module%20pitch%20diameter%20calculation" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1049,7 +1049,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>n₁ — RPM כניסה</label><input id="c-gp-n1" type="number" value="1450" oninput="calcGearPairNew()"></div>
 </div>
 <div class="res" id="gr-res2">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20pair%20center%20distance%20contact%20ratio%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20pair%20center%20distance%20contact%20ratio%20calculation" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1073,7 +1073,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 <div class="res" id="gr-res3">—</div>
 <button class="copy-btn" onclick="copyFtToLewis()">⬆ קבל Ft ממחשבון 2</button>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Lewis%20bending%20strength%20gear%20tooth%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Lewis%20bending%20strength%20gear%20tooth%20calculation" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1088,7 +1088,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>n — RPM</label><input id="c-rp-n" type="number" value="100" oninput="calcRackNew()"></div>
 </div>
 <div class="res" id="gr-res4">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=rack%20and%20pinion%20design%20calculation%20force%20speed" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=rack%20and%20pinion%20design%20calculation%20force%20speed" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1100,7 +1100,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>P — הספק (kW)</label><input id="pl-p" type="number" value="5" oninput="calcPlanetaryNew()"></div>
 </div>
 <div class="res" id="gr-res5">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=planetary%20gearbox%20ratio%20calculation%20sun%20ring%20carrier" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=planetary%20gearbox%20ratio%20calculation%20sun%20ring%20carrier" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1115,7 +1115,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
 </div>
 <div class="res" id="gw-res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20span%20measurement%20over%20teeth%20Wildhaber%20micrometer" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20span%20measurement%20over%20teeth%20Wildhaber%20micrometer" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1130,7 +1130,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
 </div>
 <div class="res" id="gm-res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20measurement%20over%20pins%20balls%20tooth%20thickness" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20measurement%20over%20pins%20balls%20tooth%20thickness" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 </div><!-- CX:start gears -->
@@ -1169,7 +1169,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </select></div>
 </div>
 <div class="res" id="br-res1">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20L10%20life%20calculation%20basic%20rating%20life" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20L10%20life%20calculation%20basic%20rating%20life" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1181,7 +1181,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>n — RPM</label><input id="c-ndm-n" type="number" value="12000" oninput="calcNdm2()"></div>
 </div>
 <div class="res" id="br-res2">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20speed%20limit%20ndm%20parameter%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20speed%20limit%20ndm%20parameter%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1190,7 +1190,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>מספר מסב</label><input type="text" id="bc-num2" value="6205-2RS-C3" placeholder="6205 / NU208 / 7310B" oninput="decodeBear2()"></div>
 </div>
 <div id="br-res3" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:8px;font-size:12px;line-height:2;color:var(--muted)">הכנס מספר מסב</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20designation%20decoder%20number%20meaning" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20designation%20decoder%20number%20meaning" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 </div><!-- CX:start bearings -->
@@ -1229,7 +1229,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>Lf — אורך חופשי (mm)</label><input id="sp2-lf" type="number" value="80" oninput="calcSpringComp()"></div>
 </div>
 <div class="res" id="sp-res1">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=compression%20spring%20design%20calculation%20rate%20stress" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=compression%20spring%20design%20calculation%20rate%20stress" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1245,7 +1245,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>T — מומנט (N·mm)</label><input id="st2-T" type="number" value="500" oninput="calcTorsionSprNew()"></div>
 </div>
 <div class="res" id="sp-res2">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=torsion%20spring%20design%20calculation%20torque%20angle" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=torsion%20spring%20design%20calculation%20torque%20angle" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1264,7 +1264,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </select></div>
 </div>
 <div class="res" id="sp-res3">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Belleville%20washer%20disc%20spring%20design%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Belleville%20washer%20disc%20spring%20design%20calculation" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 </div><!-- CX:start springs -->
@@ -1298,7 +1298,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>σ — סטיית תקן</label><input id="cpk-std" type="number" value="0.015" step="0.001" oninput="calcCpkFull()"></div>
 </div>
 <div class="res" id="qc-res1">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Cp%20Cpk%20process%20capability%20explained%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Cp%20Cpk%20process%20capability%20explained%20calculation" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1310,7 +1310,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 <div class="res" id="qc-res2">—</div>
 <button class="copy-btn" onclick="copyCpkToDpmo()">⬆ קבל Cpk ממחשבון 1</button>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=DPMO%20sigma%20level%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=DPMO%20sigma%20level%20calculation%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1323,7 +1323,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>Tolerance — פס סובלנות</label><input id="c-grr-tol" type="number" value="0.2" step="0.01" oninput="calcGRRFull()"></div>
 </div>
 <div class="res" id="qc-res3">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=gauge%20R%26R%20measurement%20system%20analysis%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=gauge%20R%26R%20measurement%20system%20analysis%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1334,7 +1334,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>U — אי-ודאות מדידה (mm)</label><input id="c-tur-u" type="number" value="0.005" step="0.001" oninput="calcTURFull()"></div>
 </div>
 <div class="res" id="qc-res4">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=test%20uncertainty%20ratio%20TUR%20calibration%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=test%20uncertainty%20ratio%20TUR%20calibration%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1355,7 +1355,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </select></div>
 </div>
 <div class="res" id="qc-res5">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=AQL%20sampling%20plan%20explained%20ANSI%20Z1.4" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=AQL%20sampling%20plan%20explained%20ANSI%20Z1.4" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1366,7 +1366,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>D — גילוי (1-10)</label><input id="c-fm-d" type="number" value="6" min="1" max="10" oninput="calcFMEAFull()"></div>
 </div>
 <div class="res" id="qc-res6">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=FMEA%20RPN%20risk%20priority%20number%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=FMEA%20RPN%20risk%20priority%20number%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 </div><!-- CX:start quality -->
@@ -1384,7 +1384,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="spec-row"><span class="spec-key">AQL 1.0</span><span class="spec-val">הנפוץ — תעשייה כללית</span></div>
 <div class="spec-row"><span class="spec-key">AQL 4.0</span><span class="spec-val">ייצור המוני — איכות ירודה</span></div>
 <div class="spec-row"><span class="spec-key">רמות בדיקה</span><span class="spec-val">I=מופחתת · II=נורמלית · III=מחמירה</span></div>
-<a href="https://www.youtube.com/results?search_query=AQL%20acceptable%20quality%20level%20sampling%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">&#9654; YouTube</a></div>
+<a href="https://www.youtube.com/results?search_query=AQL%20acceptable%20quality%20level%20sampling%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Letter Code + Sample Size</div>
@@ -1395,7 +1395,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="spec-row"><span class="spec-key">N 281-500 → Code H</span><span class="spec-val">n=50</span></div>
 <div class="spec-row"><span class="spec-key">N 1201-3200 → Code K</span><span class="spec-val">n=125</span></div>
 <div class="spec-row"><span class="spec-key">N &gt;500,000 → Code R</span><span class="spec-val">n=2000</span></div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=AQL%20sampling%20code%20letter%20sample%20size%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=AQL%20sampling%20code%20letter%20sample%20size%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1406,7 +1406,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="spec-row"><span class="spec-key">Normal → Reduced</span><span class="spec-val">10 לוטים רצופים עברו</span></div>
 <div class="spec-row"><span class="spec-key">Reduced → Normal</span><span class="spec-val">דחייה / ציון מחוץ לגבולות</span></div>
 <div style="font-size:11px;margin-top:6px;color:var(--muted)">Tightened = n גדול יותר ← ↑עלות בדיקה!</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=AQL%20switching%20rules%20normal%20tightened%20reduced%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=AQL%20switching%20rules%20normal%20tightened%20reduced%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 </div>
 
@@ -1443,7 +1443,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="spec-row"><span class="spec-key">תנאי</span><span class="spec-val">ידוע σ (נוסחה Z) או לא (נוסחה S)</span></div>
 <div class="spec-row"><span class="spec-key">מגבלה</span><span class="spec-val">נורמליות חובה!</span></div>
 <div style="font-size:11px;margin-top:6px;color:var(--muted)">↓עלות בדיקה משמעותית לפרמטרים מדידים</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=ISO%203951%20variables%20sampling%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=ISO%203951%20variables%20sampling%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1454,7 +1454,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="spec-row"><span class="spec-key">יתרון</span><span class="spec-val">↑הגנה · פשוט · ללא מעבר Tightened</span></div>
 <div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">רפואי · ביטחוני · סיכוני חיים</span></div>
 <div style="font-size:11px;margin-top:6px;color:var(--muted)">ISO 2859-1 רגיל: c=1 · Zero Acceptance: c=0 (מחמיר)</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=zero%20acceptance%20sampling%20c%3D0%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=zero%20acceptance%20sampling%20c%3D0%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1465,7 +1465,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="spec-row"><span class="spec-key">k=2</span><span class="spec-val">בדוק 50% מהאצוות</span></div>
 <div class="spec-row"><span class="spec-key">ביטול</span><span class="spec-val">פגם 1 → חזרה לבדיקה רגילה</span></div>
 <div style="font-size:11px;margin-top:6px;color:var(--muted)">דורש: AVL מאושר + היסטוריה נקייה + ISO 9001</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=skip-lot%20sampling%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=skip-lot%20sampling%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1476,7 +1476,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="spec-row"><span class="spec-key">β (סיכון צרכן)</span><span class="spec-val">P(accept LTPD lot) = 0.10 (10%)</span></div>
 <div class="spec-row"><span class="spec-key">LTPD</span><span class="spec-val">Lot Tolerance Percent Defective</span></div>
 <div style="font-size:11px;margin-top:6px;color:var(--muted)">↑n → OC Curve חדה יותר → ↑הגנה · ↑עלות<br>תמיד ↑n = ↓β (סיכון צרכן)</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=OC%20curve%20operating%20characteristic%20sampling%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=OC%20curve%20operating%20characteristic%20sampling%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 </div></div></div>
 </div>
@@ -1488,7 +1488,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div><label>סטיית R&R (σ_rr)</label><input type="number" id="cx-grr-sigma" value="0.006" step="0.001" data-cx-input="calcGRR()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-grr-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=gauge%20R%26R%20quick%20method%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=gauge%20R%26R%20quick%20method%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 </div>
 <div class="cx-h">מקטגוריית <a href="fmea.html">FMEA</a></div>
@@ -1523,7 +1523,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>רווח (%)</label><input id="pr-mg" type="number" value="20" oninput="calcPricingFull()"></div>
 </div>
 <div class="res" id="pr-res1">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=machined%20part%20cost%20estimation%20how%20to%20price%20CNC%20parts" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=machined%20part%20cost%20estimation%20how%20to%20price%20CNC%20parts" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1536,7 +1536,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>% פסולת</label><input id="bm2-scr" type="number" value="3" oninput="calcBOMFull()"></div>
 </div>
 <div class="res" id="pr-res2">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=bill%20of%20materials%20BOM%20cost%20calculation%20manufacturing" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bill%20of%20materials%20BOM%20cost%20calculation%20manufacturing" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1549,7 +1549,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 <div class="res" id="pr-res3">—</div>
 <button class="copy-btn" onclick="copyProdToCost()">⬆ קבל עלות ממחשבון 1</button>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=unit%20cost%20calculation%20manufacturing%20cost%20per%20part" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=unit%20cost%20calculation%20manufacturing%20cost%20per%20part" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1567,7 +1567,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>מחיר ליחידת שטח (₪/cm²)</label><input id="ca-price" type="number" value="0.15" step="0.01" oninput="calcCoatingArea()"></div>
 </div>
 <div class="res" id="ca-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=coating%20plating%20surface%20area%20cost%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=coating%20plating%20surface%20area%20cost%20calculation" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1595,7 +1595,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
 </div>
 <div class="res" id="mr-res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=machine%20hour%20rate%20calculation%20CNC%20cost%20per%20hour" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=machine%20hour%20rate%20calculation%20CNC%20cost%20per%20hour" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1616,7 +1616,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
 </div>
 <div class="res" id="rs-res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=raw%20material%20stock%20size%20machining%20allowance%20cost" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=raw%20material%20stock%20size%20machining%20allowance%20cost" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 </div><!-- CX:start costs -->
@@ -1698,7 +1698,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </div>
 </div>
 <div class="res" id="cx-pc-r1" style="margin-top:8px">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20raw%20material%20cost%20estimating%20bar%20stock%20plate" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20raw%20material%20cost%20estimating%20bar%20stock%20plate" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <!-- ===== כרטיס 2: עיבוד שבבי ===== -->
@@ -1746,7 +1746,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </div>
 </div>
 <div class="res" id="cx-pc-r2" style="margin-top:8px">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20machining%20cost%20estimating%20cycle%20time%20machine%20hour%20rate" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20machining%20cost%20estimating%20cycle%20time%20machine%20hour%20rate" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <!-- ===== כרטיס 3: גמר ותוספות ===== -->
@@ -1808,7 +1808,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </div>
 </div>
 <div class="res" id="cx-pc-r3" style="margin-top:8px">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20job%20quote%20finishing%20inspection%20extras%20cost%20estimating" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20job%20quote%20finishing%20inspection%20extras%20cost%20estimating" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <!-- ===== כרטיס 4: סיכום ===== -->
@@ -1831,7 +1831,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </div>
 </div>
 <div id="cx-pc-summary" style="background:var(--surface);border:1px solid var(--orange,#fb923c);border-radius:8px;padding:14px;margin-top:10px;font-size:13px;line-height:2.2">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20machining%20quote%20price%20calculation%20steps" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20machining%20quote%20price%20calculation%20steps" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 </div></div>
@@ -1858,7 +1858,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>η — יעילות (%)</label><input id="hy-eta" type="number" value="85" oninput="calcHydroFull()"></div>
 </div>
 <div class="res" id="fl-res1">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20pressure%20flow%20calculation%20cylinder%20pump" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20pressure%20flow%20calculation%20cylinder%20pump" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1878,7 +1878,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </select></div>
 </div>
 <div class="res" id="fl-res2">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=O-ring%20groove%20squeeze%20calculation%20design" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=O-ring%20groove%20squeeze%20calculation%20design" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1895,7 +1895,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>שטח ציפוי (cm²)</label><input id="c-far-a" type="number" value="100" oninput="calcFaradayFull()"></div>
 </div>
 <div class="res" id="fl-res3">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Faraday%20law%20electroplating%20thickness%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Faraday%20law%20electroplating%20thickness%20calculation" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1909,7 +1909,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>לחץ לחישוב עובי (bar, לא חובה)</label><input id="bp-p" type="number" value="" oninput="mhCalcPipe()"></div>
 </div>
 <div class="res" id="bp-res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Barlow%20formula%20pipe%20wall%20thickness%20pressure" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Barlow%20formula%20pipe%20wall%20thickness%20pressure" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 </div><!-- CX:start fluids -->
@@ -1926,7 +1926,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>ספיקה Q (L/min)</label><input id="cx-hy-q" type="number" value="40" data-cx-input="calcHydro()" oninput="cxR(this,event)"></div>
 </div>
 <div class="res" id="cx-hy-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20cylinder%20force%20speed%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20cylinder%20force%20speed%20calculation%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="hydraulics" data-cx-init="calcHydroPower()">
@@ -1939,7 +1939,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>יעילות משאבה (%)</label><input id="cx-hy-eff" type="number" value="90" data-cx-input="calcHydroPower()" oninput="cxR(this,event)"></div>
 </div>
 <div class="res" id="cx-hy-result2">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20flow%20power%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20flow%20power%20calculation%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="hydraulics" data-cx-init="calcBuckling()">
@@ -1959,7 +1959,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>כוח מופעל F (kN)</label><input id="cx-hy-bf" type="number" value="30" data-cx-input="calcBuckling()" oninput="cxR(this,event)"></div>
 </div>
 <div class="res" id="cx-hy-result3">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20cylinder%20rod%20buckling%20explained%20Euler" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20cylinder%20rod%20buckling%20explained%20Euler" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="hydraulics" data-cx-init="calcAccumulator()">
@@ -1973,7 +1973,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>Pre-Charge P0 (bar)</label><input id="cx-hy-p0" type="number" value="135" data-cx-input="calcAccumulator()" oninput="cxR(this,event)"></div>
 </div>
 <div class="res" id="cx-hy-result4">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20accumulator%20sizing%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20accumulator%20sizing%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 </div>
 <div class="cx-h">מקטגוריית <a href="seals.html">אטמים</a></div>
@@ -1996,7 +1996,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>קוטר חריץ ID (mm)</label><input id="cx-or-gid" type="number" value="25.5" step="0.1" data-cx-input="calcOring()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-or-result" class="res" style="margin-top:10px">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=O-ring%20squeeze%20fill%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=O-ring%20squeeze%20fill%20calculation%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 </div>
 </div>
@@ -2027,7 +2027,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </select></div>
 </div>
 <div class="res" id="ad-res1">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Loctite%20thread%20locker%20breakaway%20torque" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Loctite%20thread%20locker%20breakaway%20torque" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -2049,7 +2049,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>עומס נדרש (N)</label><input id="ad-load" type="number" value="3000" oninput="calcAdhesiveFull()"></div>
 </div>
 <div class="res" id="ad-res2">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=adhesive%20bonding%20joint%20strength%20lap%20shear%20area%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=adhesive%20bonding%20joint%20strength%20lap%20shear%20area%20calculation" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 </div><!-- CX:start adhesives -->
@@ -2071,7 +2071,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </select></div>
 </div>
 <div id="cx-adh-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=adhesive%20quantity%20bonding%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=adhesive%20quantity%20bonding%20calculation%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="chem" data-cx-init="calcLoctite()">
@@ -2088,7 +2088,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </select></div>
 </div>
 <div id="cx-ltk-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Loctite%20thread%20locker%20selection%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Loctite%20thread%20locker%20selection%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="chem" data-cx-init="calcFaraday()">
@@ -2109,7 +2109,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <span style="color:var(--red)">⚠️</span> H2SO4 + חשמל = H2 מתפתח! אוורור חובה
 </div>
 <div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div><a href="https://www.youtube.com/results?search_query=anodizing%20process%20aluminum%20electrochemical%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">&#9654; YouTube</a></div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div><a href="https://www.youtube.com/results?search_query=anodizing%20process%20aluminum%20electrochemical%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">ציפוי אלקטרוליטי — Electroplating</div>
 <div class="spec-row"><span class="spec-key">Zinc (אבץ)</span><span class="spec-val">ZnSO4/ZnCl2 — 50-100 g/L, pH 4-6</span></div>
@@ -2124,7 +2124,7 @@ m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
 <span style="color:var(--red)">⚠️</span> Hex Chrome = Cr6+ — סרטני! REACH/RoHS
 </div>
 <div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div><a href="https://www.youtube.com/results?search_query=electroplating%20process%20how%20it%20works" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">&#9654; YouTube</a></div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div><a href="https://www.youtube.com/results?search_query=electroplating%20process%20how%20it%20works" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Electroless Nickel — EN</div>
 <div><span class="mc-badge b-green">ללא חשמל</span><span class="mc-badge b-blue">אחיד 100%</span></div>
@@ -2138,7 +2138,7 @@ m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
 <span style="color:var(--green)">✓</span> ↑עמידות בלאי, ↑קשיות, ↑קורוזיה
 </div>
 <div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a> · <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a></div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a> · <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a></div><a href="https://www.youtube.com/results?search_query=electroless%20nickel%20plating%20process%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">&#9654; YouTube</a></div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a> · <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a></div><a href="https://www.youtube.com/results?search_query=electroless%20nickel%20plating%20process%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">פסיבציה — Passivation</div>
 <div><span class="mc-badge b-blue">נירוסטה</span><span class="mc-badge b-orange">AMS 2700</span></div>
@@ -2151,7 +2151,7 @@ m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
 מטרה: הסרת Fe חופשי → שכבת Cr2O3 עמידה
 </div>
 <div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.chemetall.com" target="_blank" style="color:var(--blue)">Chemetall</a> · <a href="https://www.henkel.com" target="_blank" style="color:var(--blue)">Henkel / Bonderite</a></div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.chemetall.com" target="_blank" style="color:var(--blue)">Chemetall</a> · <a href="https://www.henkel.com" target="_blank" style="color:var(--blue)">Henkel / Bonderite</a></div><a href="https://www.youtube.com/results?search_query=stainless%20steel%20passivation%20process%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">&#9654; YouTube</a></div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.chemetall.com" target="_blank" style="color:var(--blue)">Chemetall</a> · <a href="https://www.henkel.com" target="_blank" style="color:var(--blue)">Henkel / Bonderite</a></div><a href="https://www.youtube.com/results?search_query=stainless%20steel%20passivation%20process%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 </div>
 <div style="margin-top:14px">
 <div class="ctitle" style="font-size:14px">🧮 מחשבון פאראדיי — עובי ציפוי</div>
@@ -2199,7 +2199,7 @@ m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
   </select></div>
 </div>
 <div class="res" id="ins-res1">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Helicoil%20STI%20drill%20size%20installation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Helicoil%20STI%20drill%20size%20installation" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -2218,7 +2218,7 @@ m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
   <div><label>עובי חומר (mm)</label><input id="rn2-thick" type="number" value="2.0" step="0.5" oninput="calcRivetNutFull()"></div>
 </div>
 <div class="res" id="ins-res2">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=rivet%20nut%20hole%20size%20installation%20guide" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=rivet%20nut%20hole%20size%20installation%20guide" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -2230,7 +2230,7 @@ m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
   <div><label>סביבה</label><select id="ga-env" style="max-width:100%" onchange="mhCalcGalv()"><option value="0.15">קשה: חוץ, לחות, מלח</option><option value="0.25" selected>רגילה: מחסן בלי בקרת אקלים</option><option value="0.50">מבוקרת: מיזוג ובקרת לחות</option></select></div>
 </div>
 <div class="res" id="ga-res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=galvanic%20corrosion%20anodic%20index%20dissimilar%20metals" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=galvanic%20corrosion%20anodic%20index%20dissimilar%20metals" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 </div><!-- CX:start inserts -->
@@ -2252,7 +2252,7 @@ m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
   <div><label>סטייה תחתונה ציר ei (μm)</label><input id="ft2-eih" type="number" value="-50" step="1" oninput="calcFitCentral()"></div>
 </div>
 <div class="res" id="ft2-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=ISO%20fits%20limits%20calculation%20hole%20shaft%20tolerance" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=ISO%20fits%20limits%20calculation%20hole%20shaft%20tolerance" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -2266,7 +2266,7 @@ m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
   <div><label>חוליה 5 (mm)</label><input id="su2-5" type="number" value="0" step="0.01" oninput="calcStackupCentral()"></div>
 </div>
 <div class="res" id="su2-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=tolerance%20stack-up%20analysis%20explained%20worst%20case" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=tolerance%20stack-up%20analysis%20explained%20worst%20case" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -2282,7 +2282,7 @@ m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
   </select></div>
 </div>
 <div class="res" id="gdz-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=GD%26T%20position%20MMC%20bonus%20tolerance%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=GD%26T%20position%20MMC%20bonus%20tolerance%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -2298,7 +2298,7 @@ m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
   <div><label>טמפ': °C ↔ °F</label><input id="uc2-c" type="number" value="20" step="1" oninput="calcUnitConv('temp','c')"></div>
   <div><label>&nbsp;</label><input id="uc2-f" type="number" value="68" step="1" oninput="calcUnitConv('temp','f')"></div>
 </div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=engineering%20unit%20conversion%20metric%20imperial%20machinist" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=engineering%20unit%20conversion%20metric%20imperial%20machinist" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 </div>
@@ -2450,17 +2450,27 @@ function calcCpkFull(){
 }
 
 function calcCuttingForce(){
-  const kc=parseFloat(document.getElementById('fc-kc').value)||1500;
-  const ft=parseFloat(document.getElementById('fc-ft').value)||0.4;
+  const sel=document.getElementById('fc-kc');
+  const kc1=parseFloat(sel.value)||1500;
+  const mc=parseFloat(sel.options[sel.selectedIndex].getAttribute('data-mc'))||0.25;
+  const fn=parseFloat(document.getElementById('fc-fn').value)||0.2;
+  const ap=parseFloat(document.getElementById('fc-ap').value)||2;
+  const kr=Math.min(90,Math.max(10,parseFloat(document.getElementById('fc-kr').value)||90));
   const vc=parseFloat(document.getElementById('fc-vc').value)||120;
   const eta=(parseFloat(document.getElementById('fc-eta').value)||80)/100;
-  const Fc=kc*ft;
-  const Pc=(Fc*vc)/60000/eta;
-  const col=Pc>15?'var(--red)':Pc>7?'var(--orange)':'var(--green)';
+  // Sandvik: chip thickness hm = fn·sin(κr), kc = kc1·hm^(−mc); Fc = kc·ap·fn; Pc = vc·ap·fn·kc / (60·10³)
+  const hm=fn*Math.sin(kr*Math.PI/180);
+  const kc=kc1*Math.pow(hm,-mc);
+  const Fc=kc*ap*fn;
+  const Pc=vc*ap*fn*kc/60000;
+  const Pm=Pc/eta;
+  const col=Pm>15?'var(--red)':Pm>7?'var(--orange)':'var(--green)';
   document.getElementById('m-res3').innerHTML=
-    `<b>Fc:</b> <span style="color:var(--green);font-size:16px;font-weight:800">${Fc.toFixed(0)} N</span><br>
-     <b>Pc נדרש:</b> <span style="color:${col};font-weight:700">${Pc.toFixed(2)} kW</span><br>
-     <small style="color:var(--muted)">Fc = kc × ap × fn = kc × A_chip</small>`;
+    `<b>kc:</b> ${kc.toFixed(0)} N/mm² <small style="color:var(--muted)">(hm = ${hm.toFixed(3)} mm)</small><br>
+     <b>Fc:</b> <span style="color:var(--green);font-size:16px;font-weight:800">${Fc.toFixed(0)} N</span><br>
+     <b>הספק נטו בחיתוך:</b> ⁦${Pc.toFixed(2)} kW⁩<br>
+     <b>הספק נדרש מהמנוע:</b> <span style="color:${col};font-weight:700">⁦${Pm.toFixed(2)} kW⁩</span><br>
+     <small style="color:var(--muted)">kc = kc1 × hm^(−mc) · Fc = kc × ap × fn · Pc = Vc × ap × fn × kc / 60000</small>`;
 }
 
 function calcDPMOFull(){
@@ -2719,7 +2729,8 @@ function calcMachining(){
   document.getElementById('tc-rpm').value=rpm.toFixed(0);
   document.getElementById('tc-fn').value=fn;
   document.getElementById('fc-vc').value=vc;
-  document.getElementById('fc-ft').value=(fn*ap).toFixed(3);
+  document.getElementById('fc-fn').value=fn;
+  document.getElementById('fc-ap').value=ap;
   calcMachiningTime();   // the values copied above must also refresh calculators 2 and 4
   if(typeof calcCuttingForce==='function') calcCuttingForce();
 }

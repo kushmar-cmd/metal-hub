@@ -6919,7 +6919,7 @@ function calcMachining(){
   document.getElementById('tc-rpm').value=rpm.toFixed(0);
   document.getElementById('tc-fn').value=fn;
   document.getElementById('fc-vc').value=vc;
-  document.getElementById('fc-ft').value=(fn*ap).toFixed(3);
+  if(document.getElementById('fc-fn')){document.getElementById('fc-fn').value=fn;document.getElementById('fc-ap').value=ap;}
 }
 
 function calcMachiningTime(){
@@ -6938,17 +6938,27 @@ function calcMachiningTime(){
 }
 
 function calcCuttingForce(){
-  const kc=parseFloat(document.getElementById('fc-kc').value)||1500;
-  const ft=parseFloat(document.getElementById('fc-ft').value)||0.4;
+  const sel=document.getElementById('fc-kc');
+  const kc1=parseFloat(sel.value)||1500;
+  const mc=parseFloat(sel.options[sel.selectedIndex].getAttribute('data-mc'))||0.25;
+  const fn=parseFloat(document.getElementById('fc-fn').value)||0.2;
+  const ap=parseFloat(document.getElementById('fc-ap').value)||2;
+  const kr=Math.min(90,Math.max(10,parseFloat(document.getElementById('fc-kr').value)||90));
   const vc=parseFloat(document.getElementById('fc-vc').value)||120;
   const eta=(parseFloat(document.getElementById('fc-eta').value)||80)/100;
-  const Fc=kc*ft;
-  const Pc=(Fc*vc)/60000/eta;
-  const col=Pc>15?'var(--red)':Pc>7?'var(--orange)':'var(--green)';
+  // Sandvik: chip thickness hm = fn·sin(κr), kc = kc1·hm^(−mc); Fc = kc·ap·fn; Pc = vc·ap·fn·kc / (60·10³)
+  const hm=fn*Math.sin(kr*Math.PI/180);
+  const kc=kc1*Math.pow(hm,-mc);
+  const Fc=kc*ap*fn;
+  const Pc=vc*ap*fn*kc/60000;
+  const Pm=Pc/eta;
+  const col=Pm>15?'var(--red)':Pm>7?'var(--orange)':'var(--green)';
   document.getElementById('m-res3').innerHTML=
-    `<b>Fc:</b> <span style="color:var(--green);font-size:16px;font-weight:800">${Fc.toFixed(0)} N</span><br>
-     <b>Required Pc:</b> <span style="color:${col};font-weight:700">${Pc.toFixed(2)} kW</span><br>
-     <small style="color:var(--muted)">Fc = kc × ap × fn = kc × A_chip</small>`;
+    `<b>kc:</b> ${kc.toFixed(0)} N/mm² <small style="color:var(--muted)">(hm = ${hm.toFixed(3)} mm)</small><br>
+     <b>Fc:</b> <span style="color:var(--green);font-size:16px;font-weight:800">${Fc.toFixed(0)} N</span><br>
+     <b>Net cutting power:</b> ${Pc.toFixed(2)} kW<br>
+     <b>Required motor power:</b> <span style="color:${col};font-weight:700">${Pm.toFixed(2)} kW</span><br>
+     <small style="color:var(--muted)">kc = kc1 × hm^(−mc) · Fc = kc × ap × fn · Pc = Vc × ap × fn × kc / 60000</small>`;
 }
 
 function calcSineBarNew(){

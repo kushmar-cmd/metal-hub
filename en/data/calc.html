@@ -76,7 +76,7 @@
   <span class="flow-arrow">→</span>
   <span class="flow-step" onclick="document.getElementById('tc-len').focus()">3 Machining Time</span>
   <span class="flow-arrow">→</span>
-  <span class="flow-step" onclick="document.getElementById('fc-ft').focus()">4 Cutting Force</span>
+  <span class="flow-step" onclick="document.getElementById('fc-fn').focus()">4 Cutting Force</span>
   <span class="flow-arrow">→</span>
   <span class="flow-step" onclick="document.getElementById('dr-d').focus()">5 Drilling &amp; Tapping</span>
 </div>
@@ -101,7 +101,7 @@
   <div><label>ap — Depth of Cut (mm)</label><input id="m-ap" type="number" value="2" step="0.5" oninput="calcMachining()"></div>
 </div>
 <div class="res" id="m-res1">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=cutting%20speed%20RPM%20formula%20turning%20milling%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=cutting%20speed%20RPM%20formula%20turning%20milling%20calculation" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <!-- 2: זמן עיבוד -->
@@ -116,26 +116,26 @@
 </div>
 <div class="res" id="m-res2">—</div>
 <button class="copy-btn" onclick="copyRpmToTime()">⬆ Get RPM from calculator 1</button>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=machining%20time%20calculation%20turning%20milling%20feed%20rate%20formula" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=machining%20time%20calculation%20turning%20milling%20feed%20rate%20formula" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <!-- 3: כוח חיתוך -->
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">3 · Cutting Force &amp; Power Consumption</div>
 <div class="cg">
-  <div><label>kc — Specific Force (N/mm²)</label>
-  <select id="fc-kc" onchange="calcCuttingForce()">
-    <option value="1500">Steel C45 — 1500</option><option value="2200">Steel 4140 — 2200</option>
-    <option value="2000">SS 304 — 2000</option><option value="700">Al 6061 — 700</option>
-    <option value="1100">Ti-6Al-4V — 1100</option><option value="900">Cast Iron — 900</option>
-  </select></div>
-  <div><label>Ft — Chip Cross-Section (mm²) = ap × fn</label><input id="fc-ft" type="number" value="0.4" step="0.05" oninput="calcCuttingForce()"></div>
+  <div><label>Material (kc1 and mc)</label>
+  <select id="fc-kc" onchange="calcCuttingForce()"><option value="1500" data-mc="0.22">Steel C45, annealed — kc1 1500, mc 0.22</option><option value="1725" data-mc="0.24">Steel 4140, Q&T — kc1 1725, mc 0.24</option><option value="2150" data-mc="0.20">Stainless 304/316 — kc1 2150, mc 0.20</option><option value="800" data-mc="0.25">Aluminum 6061/7075 — kc1 800, mc 0.25</option><option value="2110" data-mc="0.22">Ti-6Al-4V — kc1 2110, mc 0.22</option><option value="1350" data-mc="0.28">Grey cast iron, pearlitic — kc1 1350, mc 0.28</option><option value="3300" data-mc="0.24">Inconel 718 — kc1 3300, mc 0.24</option></select></div>
+  <div><label>fn — feed per revolution (mm)</label><input id="fc-fn" type="number" value="0.2" step="0.01" min="0.01" oninput="calcCuttingForce()"></div>
+  <div><label>ap — depth of cut (mm)</label><input id="fc-ap" type="number" value="2" step="0.1" min="0.01" oninput="calcCuttingForce()"></div>
+  <div><label>κr — entering angle (°)</label><input id="fc-kr" type="number" value="90" step="1" min="10" max="90" oninput="calcCuttingForce()"></div>
   <div><label>Vc (m/min) ← from calculator 1</label><input id="fc-vc" type="number" value="120" oninput="calcCuttingForce()"></div>
   <div><label>η — Spindle Efficiency (%)</label><input id="fc-eta" type="number" value="80" oninput="calcCuttingForce()"></div>
 </div>
 <div class="res" id="m-res3">—</div>
+<div class="note mh-src" style="font-size:12px">kc1 and mc per the <a href="https://www.iscar.com/lms/wp-content/uploads/2021/04/Materials-group.pdf" target="_blank" rel="noopener">ISCAR material groups</a>. Formulas per <a href="https://www.sandvik.coromant.com/en-gb/knowledge/machining-formulas-definitions/general-turning-formulas-definitions" target="_blank" rel="noopener">Sandvik Coromant</a>. The result is an estimate for a tool with a 0° rake angle; with a positive rake the force is lower.</div>
+
 <button class="copy-btn" onclick="copyVcToForce()">⬆ Get Vc from calculator 1</button>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=cutting%20force%20power%20consumption%20calculation%20machining%20specific%20cutting%20force" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=cutting%20force%20power%20consumption%20calculation%20machining%20specific%20cutting%20force" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <!-- 4: Sin Bar -->
@@ -150,7 +150,7 @@
   <div><label>α — Required Angle (°)</label><input id="sb-a" type="number" value="30" step="0.01" oninput="calcSineBarNew()"></div>
 </div>
 <div class="res" id="m-res4">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=sine%20bar%20angle%20calculation%20gauge%20blocks%20height" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=sine%20bar%20angle%20calculation%20gauge%20blocks%20height" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <!-- 5: קידוח והברזה -->
@@ -178,7 +178,7 @@
   </select></div>
 </div>
 <div class="res" id="m-res5">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=drill%20and%20tap%20size%20chart%20how%20to%20calculate%20tap%20drill" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=drill%20and%20tap%20size%20chart%20how%20to%20calculate%20tap%20drill" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <!-- 6: RPM → Vc (הפוך) -->
@@ -189,7 +189,7 @@
   <div><label>D — Diameter (mm)</label><input id="rv-d" type="number" value="50" oninput="calcRpmToVc()"></div>
 </div>
 <div class="res" id="m-res6">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=cutting%20speed%20from%20RPM%20formula%20surface%20speed%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=cutting%20speed%20from%20RPM%20formula%20surface%20speed%20calculation" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -205,7 +205,7 @@
   </select></div>
 </div>
 <div class="res" id="tap-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=tap%20drill%20size%20calculation%20thread%20percentage%20formula" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=tap%20drill%20size%20calculation%20thread%20percentage%20formula" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -216,7 +216,7 @@
   <div><label>Rε — Tool Nose Radius (mm)</label><input id="raf-r" type="number" value="0.8" step="0.1" oninput="calcRaFinish()"></div>
 </div>
 <div class="res" id="raf-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=turning%20surface%20finish%20Ra%20theoretical%20formula%20feed%20nose%20radius" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=turning%20surface%20finish%20Ra%20theoretical%20formula%20feed%20nose%20radius" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 </div><!-- CX:start machining -->
@@ -258,7 +258,7 @@
   <div><label>Radial Depth ae (mm)</label><input id="cx-mc-ae" type="number" value="5" step="0.5" data-cx-input="calcMchSpeedFeed()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-mc-result" class="res" style="margin-top:10px">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20cutting%20parameters%20calculation%20speeds%20and%20feeds%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20cutting%20parameters%20calculation%20speeds%20and%20feeds%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-h">From <a href="surface.html">Surface Finish</a></div>
@@ -289,7 +289,7 @@
 <div class="machine-card" style="grid-column:span 2">
 <div class="mc-title" style="color:var(--green)">Results — All Equivalent Parameters</div>
 <div class="res" id="cx-sc-result" style="font-size:13px">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=surface%20roughness%20Ra%20Rz%20Rq%20equivalent%20parameters%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=surface%20roughness%20Ra%20Rz%20Rq%20equivalent%20parameters%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 
@@ -340,7 +340,7 @@
   <div><label>SF — Safety Factor</label><input id="sh-sf" type="number" value="2" step="0.5" oninput="calcShaftFull()"></div>
 </div>
 <div class="res" id="mec-res1">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=shaft%20torque%20power%20calculation%20formula%20engineering" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=shaft%20torque%20power%20calculation%20formula%20engineering" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <!-- קורה -->
@@ -366,7 +366,7 @@
   <div><label>c — Distance from Center (mm) for σ</label><input id="bm-c" type="number" value="25" oninput="calcBeamFull()"></div>
 </div>
 <div class="res" id="mec-res2">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=beam%20bending%20deflection%20calculation%20formula%20simply%20supported" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=beam%20bending%20deflection%20calculation%20formula%20simply%20supported" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <!-- לחץ Hertz -->
@@ -392,7 +392,7 @@
   <div><label>ν — Poisson's Ratio</label><input id="hz-nu" type="number" value="0.3" step="0.01" oninput="calcHertz()"></div>
 </div>
 <div class="res" id="mec-res3">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Hertz%20contact%20stress%20explained%20rolling%20contact" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Hertz%20contact%20stress%20explained%20rolling%20contact" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <!-- משקל -->
@@ -428,7 +428,7 @@
   </select></div>
 </div>
 <div class="res" id="mec-res4">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=how%20to%20calculate%20material%20weight%20steel%20plate%20round%20bar" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=how%20to%20calculate%20material%20weight%20steel%20plate%20round%20bar" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <!-- מומנט הידוק בורג -->
@@ -459,7 +459,7 @@
   <div><label>% of Proof Load</label><input id="tq-pct" type="number" value="70" min="50" max="90" oninput="calcTorque()"></div>
 </div>
 <div class="res" id="mec-res5">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=bolt%20tightening%20torque%20calculation%20preload%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bolt%20tightening%20torque%20calculation%20preload%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -471,7 +471,7 @@
   <div><label>Sy — Yield Strength (MPa)</label><input id="vm2-sy" type="number" value="350" step="10" oninput="calcVonMisesCentral()"></div>
 </div>
 <div class="res" id="vm2-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=von%20Mises%20equivalent%20stress%20explained%20yield%20criterion" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=von%20Mises%20equivalent%20stress%20explained%20yield%20criterion" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -484,7 +484,7 @@
   <div><label>Sut — Ultimate Strength (MPa)</label><input id="fat-sut" type="number" value="600" step="10" oninput="calcFatigueGoodman()"></div>
 </div>
 <div class="res" id="fat-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=fatigue%20Goodman%20diagram%20explained%20mean%20stress" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=fatigue%20Goodman%20diagram%20explained%20mean%20stress" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -502,7 +502,7 @@
   <div><label>Additional Safety Margin (°C)</label><input id="pf-margin" type="number" value="30" step="5" oninput="calcPressFit()"></div>
 </div>
 <div class="res" id="pf-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=press%20fit%20shrink%20fit%20calculation%20heating%20temperature%20interference" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=press%20fit%20shrink%20fit%20calculation%20heating%20temperature%20interference" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 </div><!-- CX:start mechanics -->
@@ -613,7 +613,7 @@
 <div><label>Driver RPM (N1)</label><input id="cx-pt-n1" type="number" value="1450" data-cx-input="calcPTRatio()" oninput="cxR(this,event)"></div>
 </div>
 <div class="pt-res" id="cx-pt-ratio-r">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=belt%20chain%20speed%20ratio%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=belt%20chain%20speed%20ratio%20calculation%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="mc-item">
@@ -623,7 +623,7 @@
 <div><label>RPM</label><input id="cx-pt-rpm" type="number" value="1450" data-cx-input="calcPTPower()" oninput="cxR(this,event)"></div>
 </div>
 <div class="pt-res" id="cx-pt-power-r">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=power%20torque%20RPM%20relationship%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=power%20torque%20RPM%20relationship%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="mc-item">
@@ -636,7 +636,7 @@
 <div><label>Key length (mm)</label><input id="cx-pt-kl" type="number" value="30" data-cx-input="calcPTKey()" oninput="cxR(this,event)"></div>
 </div>
 <div class="pt-res" id="cx-pt-key-r">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=key%20shear%20bearing%20stress%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=key%20shear%20bearing%20stress%20calculation%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="mc-item">
@@ -646,7 +646,7 @@
 <div><label>RPM</label><input id="cx-pt-erpm" type="number" value="1450" data-cx-input="calcPTEnergy()" oninput="cxR(this,event)"></div>
 </div>
 <div class="pt-res" id="cx-pt-energy-r">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=clutch%20brake%20kinetic%20energy%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=clutch%20brake%20kinetic%20energy%20calculation%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 </div>
@@ -698,7 +698,7 @@
   <div><label>Tooth Width b (mm)</label><input id="c-gr-b" type="number" value="30" oninput="calcGearNew()"></div>
 </div>
 <div class="res" id="gr-res1">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=spur%20gear%20geometry%20module%20pitch%20diameter%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=spur%20gear%20geometry%20module%20pitch%20diameter%20calculation" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -716,7 +716,7 @@
   <div><label>n₁ — Input RPM</label><input id="c-gp-n1" type="number" value="1450" oninput="calcGearPairNew()"></div>
 </div>
 <div class="res" id="gr-res2">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20pair%20center%20distance%20contact%20ratio%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20pair%20center%20distance%20contact%20ratio%20calculation" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -740,7 +740,7 @@
 </div>
 <div class="res" id="gr-res3">—</div>
 <button class="copy-btn" onclick="copyFtToLewis()">⬆ Get Ft from calculator 2</button>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Lewis%20bending%20strength%20gear%20tooth%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Lewis%20bending%20strength%20gear%20tooth%20calculation" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -755,7 +755,7 @@
   <div><label>n — RPM</label><input id="c-rp-n" type="number" value="100" oninput="calcRackNew()"></div>
 </div>
 <div class="res" id="gr-res4">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=rack%20and%20pinion%20design%20calculation%20force%20speed" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=rack%20and%20pinion%20design%20calculation%20force%20speed" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -767,7 +767,7 @@
   <div><label>P — Power (kW)</label><input id="pl-p" type="number" value="5" oninput="calcPlanetaryNew()"></div>
 </div>
 <div class="res" id="gr-res5">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=planetary%20gearbox%20ratio%20calculation%20sun%20ring%20carrier" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=planetary%20gearbox%20ratio%20calculation%20sun%20ring%20carrier" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 </div><!-- CX:start gears -->
@@ -794,7 +794,7 @@
 <div><label>Tooth Width b (mm)</label><input id="cx-gr-b" type="number" value="30" data-cx-input="calcGear()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-gr-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20geometry%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20geometry%20calculation%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="gears" data-cx-init="calcGearPair()">
@@ -811,7 +811,7 @@
 <div><label>n₁ — Input RPM</label><input id="cx-gp-n1" type="number" value="1450" data-cx-input="calcGearPair()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-gp-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20pair%20calculation%20center%20distance%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=gear%20pair%20calculation%20center%20distance%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="gears" data-cx-init="calcGearLewis()">
@@ -838,7 +838,7 @@
 </select></div>
 </div>
 <div id="cx-gl-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Lewis%20gear%20tooth%20strength%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Lewis%20gear%20tooth%20strength%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="gears" data-cx-init="calcRack()">
@@ -854,7 +854,7 @@
 <div><label>n — RPM</label><input id="cx-rp-n" type="number" value="100" data-cx-input="calcRack()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-rp-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=rack%20and%20pinion%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=rack%20and%20pinion%20calculation%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="gears" data-cx-init="calcPlanetary()">
@@ -866,7 +866,7 @@
 <div><label>n1 — Input RPM (Sun)</label><input id="cx-pl-n" type="number" value="1450" data-cx-input="calcPlanetary()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-pl-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=planetary%20gearbox%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=planetary%20gearbox%20calculation%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 </div>
@@ -905,7 +905,7 @@
   </select></div>
 </div>
 <div class="res" id="br-res1">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20L10%20life%20calculation%20basic%20rating%20life" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20L10%20life%20calculation%20basic%20rating%20life" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -917,7 +917,7 @@
   <div><label>n — RPM</label><input id="c-ndm-n" type="number" value="12000" oninput="calcNdm2()"></div>
 </div>
 <div class="res" id="br-res2">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20speed%20limit%20ndm%20parameter%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20speed%20limit%20ndm%20parameter%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -926,7 +926,7 @@
   <div><label>Bearing Number</label><input type="text" id="bc-num2" value="6205-2RS-C3" placeholder="6205 / NU208 / 7310B" oninput="decodeBear2()"></div>
 </div>
 <div id="br-res3" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:8px;font-size:12px;line-height:2;color:var(--muted)">Enter a bearing number</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20designation%20decoder%20number%20meaning" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20designation%20decoder%20number%20meaning" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 </div><!-- CX:start bearings -->
@@ -940,7 +940,7 @@
 <div><label>Bearing Number</label><input type="text" id="cx-br-num" value="6205" placeholder="6205 / 7310B / NU208" data-cx-input="decodeBearing()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-br-decode" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:8px;font-size:12px;line-height:2;color:var(--muted)">Enter a bearing number to decode</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20number%20decoder%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20number%20decoder%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="bearings" data-cx-init="calcBearing()">
@@ -956,7 +956,7 @@
 <div><label>Type</label><select id="cx-br-type" data-cx-change="calcBearing()" onchange="cxR(this,event)"><option value="3">Ball (p=3)</option><option value="3.333">Roller (p=10/3)</option></select></div>
 </div>
 <div class="res" id="cx-br-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20life%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20life%20calculation%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="bearings" data-cx-init="calcBearFull()">
@@ -976,7 +976,7 @@
 </select></div>
 </div>
 <div id="cx-bc-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20life%20calculator%20L10h%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20life%20calculator%20L10h%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="bearings" data-cx-init="calcNdm()">
@@ -988,7 +988,7 @@
 <div><label>n — Speed (RPM)</label><input id="cx-ndm-n" type="number" value="12000" data-cx-input="calcNdm()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-ndm-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20speed%20limit%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20speed%20limit%20calculation%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="bearings" data-cx-init="decodeBearFull()">
@@ -1037,7 +1037,7 @@
   <div><label>Lf — Free Length (mm)</label><input id="sp2-lf" type="number" value="80" oninput="calcSpringComp()"></div>
 </div>
 <div class="res" id="sp-res1">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=compression%20spring%20design%20calculation%20rate%20stress" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=compression%20spring%20design%20calculation%20rate%20stress" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1053,7 +1053,7 @@
   <div><label>T — Torque (N·mm)</label><input id="st2-T" type="number" value="500" oninput="calcTorsionSprNew()"></div>
 </div>
 <div class="res" id="sp-res2">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=torsion%20spring%20design%20calculation%20torque%20angle" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=torsion%20spring%20design%20calculation%20torque%20angle" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1072,7 +1072,7 @@
   </select></div>
 </div>
 <div class="res" id="sp-res3">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Belleville%20washer%20disc%20spring%20design%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Belleville%20washer%20disc%20spring%20design%20calculation" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 </div><!-- CX:start springs -->
@@ -1097,7 +1097,7 @@
 <div><label>F — Load (N)</label><input id="cx-sp-f" type="number" value="100" data-cx-input="calcSpringFull()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-sp-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=compression%20spring%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=compression%20spring%20calculation%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="springs" data-cx-init="calcTorsionSpr()">
@@ -1111,7 +1111,7 @@
 <div><label>T — Moment (N·mm)</label><input id="cx-st-T" type="number" value="500" data-cx-input="calcTorsionSpr()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-st-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=torsion%20spring%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=torsion%20spring%20calculation%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 </div>
@@ -1145,7 +1145,7 @@
   <div><label>σ — Standard Deviation</label><input id="cpk-std" type="number" value="0.015" step="0.001" oninput="calcCpkFull()"></div>
 </div>
 <div class="res" id="qc-res1">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Cp%20Cpk%20process%20capability%20explained%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Cp%20Cpk%20process%20capability%20explained%20calculation" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1157,7 +1157,7 @@
 </div>
 <div class="res" id="qc-res2">—</div>
 <button class="copy-btn" onclick="copyCpkToDpmo()">⬆ Get Cpk from calculator 1</button>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=DPMO%20sigma%20level%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=DPMO%20sigma%20level%20calculation%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1170,7 +1170,7 @@
   <div><label>Tolerance — Tolerance Band</label><input id="c-grr-tol" type="number" value="0.2" step="0.01" oninput="calcGRRFull()"></div>
 </div>
 <div class="res" id="qc-res3">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=gauge%20R%26R%20measurement%20system%20analysis%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=gauge%20R%26R%20measurement%20system%20analysis%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1181,7 +1181,7 @@
   <div><label>U — Measurement Uncertainty (mm)</label><input id="c-tur-u" type="number" value="0.005" step="0.001" oninput="calcTURFull()"></div>
 </div>
 <div class="res" id="qc-res4">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=test%20uncertainty%20ratio%20TUR%20calibration%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=test%20uncertainty%20ratio%20TUR%20calibration%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1202,7 +1202,7 @@
   </select></div>
 </div>
 <div class="res" id="qc-res5">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=AQL%20sampling%20plan%20explained%20ANSI%20Z1.4" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=AQL%20sampling%20plan%20explained%20ANSI%20Z1.4" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1213,7 +1213,7 @@
   <div><label>D — Detection (1-10)</label><input id="c-fm-d" type="number" value="6" min="1" max="10" oninput="calcFMEAFull()"></div>
 </div>
 <div class="res" id="qc-res6">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=FMEA%20RPN%20risk%20priority%20number%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=FMEA%20RPN%20risk%20priority%20number%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 </div><!-- CX:start quality -->
@@ -1231,7 +1231,7 @@
 <div class="spec-row"><span class="spec-key">AQL 1.0</span><span class="spec-val">most common — general industry</span></div>
 <div class="spec-row"><span class="spec-key">AQL 4.0</span><span class="spec-val">mass production — lower quality</span></div>
 <div class="spec-row"><span class="spec-key">Inspection Levels</span><span class="spec-val">I=reduced · II=normal · III=tightened</span></div>
-<a href="https://www.youtube.com/results?search_query=AQL%20acceptable%20quality%20level%20sampling%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">&#9654; YouTube</a></div>
+<a href="https://www.youtube.com/results?search_query=AQL%20acceptable%20quality%20level%20sampling%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Letter Code + Sample Size</div>
@@ -1242,7 +1242,7 @@
 <div class="spec-row"><span class="spec-key">N 281-500 → Code H</span><span class="spec-val">n=50</span></div>
 <div class="spec-row"><span class="spec-key">N 1201-3200 → Code K</span><span class="spec-val">n=125</span></div>
 <div class="spec-row"><span class="spec-key">N &gt;500,000 → Code R</span><span class="spec-val">n=2000</span></div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=AQL%20sampling%20code%20letter%20sample%20size%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=AQL%20sampling%20code%20letter%20sample%20size%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1253,7 +1253,7 @@
 <div class="spec-row"><span class="spec-key">Normal → Reduced</span><span class="spec-val">10 consecutive lots passed</span></div>
 <div class="spec-row"><span class="spec-key">Reduced → Normal</span><span class="spec-val">rejection / out-of-bounds score</span></div>
 <div style="font-size:11px;margin-top:6px;color:var(--muted)">Tightened = larger n ← ↑inspection cost!</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=AQL%20switching%20rules%20normal%20tightened%20reduced%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=AQL%20switching%20rules%20normal%20tightened%20reduced%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 
@@ -1290,7 +1290,7 @@
 <div class="spec-row"><span class="spec-key">Condition</span><span class="spec-val">σ known (Z formula) or unknown (S formula)</span></div>
 <div class="spec-row"><span class="spec-key">Limitation</span><span class="spec-val">normality is mandatory!</span></div>
 <div style="font-size:11px;margin-top:6px;color:var(--muted)">↓significant inspection cost for measurable parameters</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=ISO%203951%20variables%20sampling%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=ISO%203951%20variables%20sampling%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1301,7 +1301,7 @@
 <div class="spec-row"><span class="spec-key">Advantage</span><span class="spec-val">↑protection · simple · no Tightened switching</span></div>
 <div class="spec-row"><span class="spec-key">Use</span><span class="spec-val">medical · defense · life-safety risk</span></div>
 <div style="font-size:11px;margin-top:6px;color:var(--muted)">Standard ISO 2859-1: c=1 · Zero Acceptance: c=0 (stricter)</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=zero%20acceptance%20sampling%20c%3D0%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=zero%20acceptance%20sampling%20c%3D0%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1312,7 +1312,7 @@
 <div class="spec-row"><span class="spec-key">k=2</span><span class="spec-val">inspect 50% of lots</span></div>
 <div class="spec-row"><span class="spec-key">Cancellation</span><span class="spec-val">1 defect → return to standard inspection</span></div>
 <div style="font-size:11px;margin-top:6px;color:var(--muted)">Requires: approved AVL + clean history + ISO 9001</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=skip-lot%20sampling%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=skip-lot%20sampling%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1323,7 +1323,7 @@
 <div class="spec-row"><span class="spec-key">β (Consumer's Risk)</span><span class="spec-val">P(accept LTPD lot) = 0.10 (10%)</span></div>
 <div class="spec-row"><span class="spec-key">LTPD</span><span class="spec-val">Lot Tolerance Percent Defective</span></div>
 <div style="font-size:11px;margin-top:6px;color:var(--muted)">↑n → sharper OC Curve → ↑protection · ↑cost<br>Always: ↑n = ↓β (consumer's risk)</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=OC%20curve%20operating%20characteristic%20sampling%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=OC%20curve%20operating%20characteristic%20sampling%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div></div></div>
 </div>
@@ -1337,7 +1337,7 @@
 <div><label>Standard Deviation σ</label><input type="number" id="cx-cpk-sigma" value="0.008" step="0.001" data-cx-input="calcCpk()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-cpk-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Cpk%20process%20capability%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Cpk%20process%20capability%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="inspection" data-cx-init="calcGRR()">
@@ -1348,7 +1348,7 @@
 <div><label>R&amp;R Std. Dev. (σ_rr)</label><input type="number" id="cx-grr-sigma" value="0.006" step="0.001" data-cx-input="calcGRR()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-grr-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=gauge%20R%26R%20quick%20method%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=gauge%20R%26R%20quick%20method%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="inspection" data-cx-init="calcTUR()">
@@ -1359,7 +1359,7 @@
 <div><label>Calibration Uncertainty U (mm)</label><input type="number" id="cx-tur-u" value="0.008" step="0.001" data-cx-input="calcTUR()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-tur-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=TUR%20test%20uncertainty%20ratio%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=TUR%20test%20uncertainty%20ratio%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="inspection" data-cx-init="calcDPMO()">
@@ -1371,7 +1371,7 @@
 <div><label>Opportunities per Unit</label><input type="number" id="cx-dpm-opp" value="1" data-cx-input="calcDPMO()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-dpm-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=sigma%20level%20DPMO%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=sigma%20level%20DPMO%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="inspection" data-cx-init="calcSineBar()">
@@ -1387,7 +1387,7 @@
 <div><label>Desired Angle θ (°)</label><input type="number" id="cx-sb-angle" value="15" step="0.5" data-cx-input="calcSineBar()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-sb-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=sine%20bar%20calculation%20angle%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=sine%20bar%20calculation%20angle%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-h">From <a href="fmea.html">FMEA</a></div>
@@ -1444,7 +1444,7 @@
   <div><label>Margin (%)</label><input id="pr-mg" type="number" value="20" oninput="calcPricingFull()"></div>
 </div>
 <div class="res" id="pr-res1">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=machined%20part%20cost%20estimation%20how%20to%20price%20CNC%20parts" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=machined%20part%20cost%20estimation%20how%20to%20price%20CNC%20parts" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1457,7 +1457,7 @@
   <div><label>Scrap %</label><input id="bm2-scr" type="number" value="3" oninput="calcBOMFull()"></div>
 </div>
 <div class="res" id="pr-res2">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=bill%20of%20materials%20BOM%20cost%20calculation%20manufacturing" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=bill%20of%20materials%20BOM%20cost%20calculation%20manufacturing" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1470,7 +1470,7 @@
 </div>
 <div class="res" id="pr-res3">—</div>
 <button class="copy-btn" onclick="copyProdToCost()">⬆ Get cost from calculator 1</button>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=unit%20cost%20calculation%20manufacturing%20cost%20per%20part" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=unit%20cost%20calculation%20manufacturing%20cost%20per%20part" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 </div><!-- CX:start costs -->
@@ -1552,7 +1552,7 @@ How much material do you need to buy to produce one part? The finished part's we
   </div>
 </div>
 <div class="res" id="cx-pc-r1" style="margin-top:8px">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20raw%20material%20cost%20estimating%20bar%20stock%20plate" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20raw%20material%20cost%20estimating%20bar%20stock%20plate" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <!-- ===== CARD 2: MACHINING ===== -->
@@ -1600,7 +1600,7 @@ How long it takes to set up the machine (Setup) and how long the machine runs on
   </div>
 </div>
 <div class="res" id="cx-pc-r2" style="margin-top:8px">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20machining%20cost%20estimating%20cycle%20time%20machine%20hour%20rate" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20machining%20cost%20estimating%20cycle%20time%20machine%20hour%20rate" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <!-- ===== CARD 3: FINISH AND EXTRAS ===== -->
@@ -1662,7 +1662,7 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
   </div>
 </div>
 <div class="res" id="cx-pc-r3" style="margin-top:8px">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20job%20quote%20finishing%20inspection%20extras%20cost%20estimating" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20job%20quote%20finishing%20inspection%20extras%20cost%20estimating" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <!-- ===== CARD 4: SUMMARY ===== -->
@@ -1685,7 +1685,7 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
   </div>
 </div>
 <div id="cx-pc-summary" style="background:var(--surface);border:1px solid var(--orange,#fb923c);border-radius:8px;padding:14px;margin-top:10px;font-size:13px;line-height:2.2">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20machining%20quote%20price%20calculation%20steps" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20machining%20quote%20price%20calculation%20steps" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 </div></div>
@@ -1712,7 +1712,7 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
   <div><label>η — Efficiency (%)</label><input id="hy-eta" type="number" value="85" oninput="calcHydroFull()"></div>
 </div>
 <div class="res" id="fl-res1">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20pressure%20flow%20calculation%20cylinder%20pump" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20pressure%20flow%20calculation%20cylinder%20pump" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1732,7 +1732,7 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
   </select></div>
 </div>
 <div class="res" id="fl-res2">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=O-ring%20groove%20squeeze%20calculation%20design" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=O-ring%20groove%20squeeze%20calculation%20design" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1749,7 +1749,7 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
   <div><label>Coating Area (cm²)</label><input id="c-far-a" type="number" value="100" oninput="calcFaradayFull()"></div>
 </div>
 <div class="res" id="fl-res3">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Faraday%20law%20electroplating%20thickness%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Faraday%20law%20electroplating%20thickness%20calculation" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 </div><!-- CX:start fluids -->
@@ -1766,7 +1766,7 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
   <div><label>Flow Rate Q (L/min)</label><input id="cx-hy-q" type="number" value="40" data-cx-input="calcHydro()" oninput="cxR(this,event)"></div>
 </div>
 <div class="res" id="cx-hy-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20cylinder%20force%20speed%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20cylinder%20force%20speed%20calculation%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="hydraulics" data-cx-init="calcHydroPower()">
@@ -1779,7 +1779,7 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
   <div><label>Pump Efficiency (%)</label><input id="cx-hy-eff" type="number" value="90" data-cx-input="calcHydroPower()" oninput="cxR(this,event)"></div>
 </div>
 <div class="res" id="cx-hy-result2">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20flow%20power%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20flow%20power%20calculation%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="hydraulics" data-cx-init="calcBuckling()">
@@ -1799,7 +1799,7 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
   <div><label>Applied Force F (kN)</label><input id="cx-hy-bf" type="number" value="30" data-cx-input="calcBuckling()" oninput="cxR(this,event)"></div>
 </div>
 <div class="res" id="cx-hy-result3">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20cylinder%20rod%20buckling%20explained%20Euler" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20cylinder%20rod%20buckling%20explained%20Euler" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="hydraulics" data-cx-init="calcAccumulator()">
@@ -1813,7 +1813,7 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
   <div><label>Pre-Charge P0 (bar)</label><input id="cx-hy-p0" type="number" value="135" data-cx-input="calcAccumulator()" oninput="cxR(this,event)"></div>
 </div>
 <div class="res" id="cx-hy-result4">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20accumulator%20sizing%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20accumulator%20sizing%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-h">From <a href="seals.html">Seals</a></div>
@@ -1836,7 +1836,7 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
   <div><label>Groove Diameter ID (mm)</label><input id="cx-or-gid" type="number" value="25.5" step="0.1" data-cx-input="calcOring()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-or-result" class="res" style="margin-top:10px">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=O-ring%20squeeze%20fill%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=O-ring%20squeeze%20fill%20calculation%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 </div>
@@ -1867,7 +1867,7 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
   </select></div>
 </div>
 <div class="res" id="ad-res1">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Loctite%20thread%20locker%20breakaway%20torque" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Loctite%20thread%20locker%20breakaway%20torque" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -1889,7 +1889,7 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
   <div><label>Required Load (N)</label><input id="ad-load" type="number" value="3000" oninput="calcAdhesiveFull()"></div>
 </div>
 <div class="res" id="ad-res2">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=adhesive%20bonding%20joint%20strength%20lap%20shear%20area%20calculation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=adhesive%20bonding%20joint%20strength%20lap%20shear%20area%20calculation" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 </div><!-- CX:start adhesives -->
@@ -1911,7 +1911,7 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
 </select></div>
 </div>
 <div id="cx-adh-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=adhesive%20quantity%20bonding%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=adhesive%20quantity%20bonding%20calculation%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="chem" data-cx-init="calcLoctite()">
@@ -1928,7 +1928,7 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
 </select></div>
 </div>
 <div id="cx-ltk-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Loctite%20thread%20locker%20selection%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Loctite%20thread%20locker%20selection%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="chem" data-cx-init="calcFaraday()">
@@ -1949,7 +1949,7 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
 <span style="color:var(--red)">⚠️</span> H2SO4 + electricity = H2 evolves! ventilation mandatory
 </div>
 <div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div><a href="https://www.youtube.com/results?search_query=anodizing%20process%20aluminum%20electrochemical%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">▶ YouTube</a></div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div><a href="https://www.youtube.com/results?search_query=anodizing%20process%20aluminum%20electrochemical%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Electroplating</div>
 <div class="spec-row"><span class="spec-key">Zinc</span><span class="spec-val">ZnSO4/ZnCl2 — 50-100 g/L, pH 4-6</span></div>
@@ -1964,7 +1964,7 @@ m=weight[g], M=molar mass, I=current[A], t=time[s], n=valence, F=96485<br>
 <span style="color:var(--red)">⚠️</span> Hex Chrome = Cr6+ — carcinogenic! REACH/RoHS
 </div>
 <div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div><a href="https://www.youtube.com/results?search_query=electroplating%20process%20how%20it%20works" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">▶ YouTube</a></div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div><a href="https://www.youtube.com/results?search_query=electroplating%20process%20how%20it%20works" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Electroless Nickel — EN</div>
 <div><span class="mc-badge b-green">No Electricity</span><span class="mc-badge b-blue">100% Uniform</span></div>
@@ -1978,7 +1978,7 @@ Advantage: uniform thickness on holes/slots/complex parts<br>
 <span style="color:var(--green)">✓</span> ↑wear resistance, ↑hardness, ↑corrosion resistance
 </div>
 <div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a> · <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a></div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a> · <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a></div><a href="https://www.youtube.com/results?search_query=electroless%20nickel%20plating%20process%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">▶ YouTube</a></div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a> · <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a></div><a href="https://www.youtube.com/results?search_query=electroless%20nickel%20plating%20process%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Passivation</div>
 <div><span class="mc-badge b-blue">Stainless</span><span class="mc-badge b-orange">AMS 2700</span></div>
@@ -1991,7 +1991,7 @@ Standard: AMS 2700 / ASTM A967 / MIL-DTL-14538<br>
 Purpose: remove free Fe → resistant Cr2O3 layer
 </div>
 <div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.chemetall.com" target="_blank" style="color:var(--blue)">Chemetall</a> · <a href="https://www.henkel.com" target="_blank" style="color:var(--blue)">Henkel / Bonderite</a></div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.chemetall.com" target="_blank" style="color:var(--blue)">Chemetall</a> · <a href="https://www.henkel.com" target="_blank" style="color:var(--blue)">Henkel / Bonderite</a></div><a href="https://www.youtube.com/results?search_query=stainless%20steel%20passivation%20process%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">▶ YouTube</a></div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.chemetall.com" target="_blank" style="color:var(--blue)">Chemetall</a> · <a href="https://www.henkel.com" target="_blank" style="color:var(--blue)">Henkel / Bonderite</a></div><a href="https://www.youtube.com/results?search_query=stainless%20steel%20passivation%20process%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
 </div>
 <div style="margin-top:14px">
 <div class="ctitle" style="font-size:14px">🧮 Faraday Calculator — Plating Thickness</div>
@@ -2039,7 +2039,7 @@ Purpose: remove free Fe → resistant Cr2O3 layer
   </select></div>
 </div>
 <div class="res" id="ins-res1">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Helicoil%20STI%20drill%20size%20installation" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Helicoil%20STI%20drill%20size%20installation" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -2058,7 +2058,7 @@ Purpose: remove free Fe → resistant Cr2O3 layer
   <div><label>Material Thickness (mm)</label><input id="rn2-thick" type="number" value="2.0" step="0.5" oninput="calcRivetNutFull()"></div>
 </div>
 <div class="res" id="ins-res2">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=rivet%20nut%20hole%20size%20installation%20guide" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=rivet%20nut%20hole%20size%20installation%20guide" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 </div><!-- CX:start inserts -->
@@ -2090,7 +2090,7 @@ Purpose: remove free Fe → resistant Cr2O3 layer
 </select></div>
 </div>
 <div id="cx-ins-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=Helicoil%20drill%20size%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=Helicoil%20drill%20size%20calculation%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="inserts" data-cx-init="calcRivetNut()">
@@ -2115,7 +2115,7 @@ Purpose: remove free Fe → resistant Cr2O3 layer
 <div><label>Material Thickness (mm)</label><input id="cx-rn-thick" type="number" value="2.0" step="0.5" min="0.5" data-cx-input="calcRivetNut()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-rn-result" class="res">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=rivet%20nut%20hole%20size%20calculation%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=rivet%20nut%20hole%20size%20calculation%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 </div>
@@ -2137,7 +2137,7 @@ Purpose: remove free Fe → resistant Cr2O3 layer
   <div><label>Shaft Lower Deviation ei (μm)</label><input id="ft2-eih" type="number" value="-50" step="1" oninput="calcFitCentral()"></div>
 </div>
 <div class="res" id="ft2-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=ISO%20fits%20limits%20calculation%20hole%20shaft%20tolerance" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=ISO%20fits%20limits%20calculation%20hole%20shaft%20tolerance" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -2151,7 +2151,7 @@ Purpose: remove free Fe → resistant Cr2O3 layer
   <div><label>Link 5 (mm)</label><input id="su2-5" type="number" value="0" step="0.01" oninput="calcStackupCentral()"></div>
 </div>
 <div class="res" id="su2-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=tolerance%20stack-up%20analysis%20explained%20worst%20case" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=tolerance%20stack-up%20analysis%20explained%20worst%20case" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -2167,7 +2167,7 @@ Purpose: remove free Fe → resistant Cr2O3 layer
   </select></div>
 </div>
 <div class="res" id="gdz-result">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=GD%26T%20position%20MMC%20bonus%20tolerance%20explained" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=GD%26T%20position%20MMC%20bonus%20tolerance%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -2183,7 +2183,7 @@ Purpose: remove free Fe → resistant Cr2O3 layer
   <div><label>Temp: °C ↔ °F</label><input id="uc2-c" type="number" value="20" step="1" oninput="calcUnitConv('temp','c')"></div>
   <div><label>&nbsp;</label><input id="uc2-f" type="number" value="68" step="1" oninput="calcUnitConv('temp','f')"></div>
 </div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=engineering%20unit%20conversion%20metric%20imperial%20machinist" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=engineering%20unit%20conversion%20metric%20imperial%20machinist" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 </div>
@@ -2202,7 +2202,7 @@ Purpose: remove free Fe → resistant Cr2O3 layer
   <div><label>Shaft Lower Deviation ei (μm)</label><input id="cx-ft-eih" type="number" value="-50" step="1" data-cx-input="calcFit()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-ft-result" class="res" style="margin-top:10px">—</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=calculate%20hole%20and%20shaft%20limits%20ISO%20fits%20tolerance" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=calculate%20hole%20and%20shaft%20limits%20ISO%20fits%20tolerance" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 <div class="cx-blk" data-cx-s="tol" data-cx-init="calcStackup()">
@@ -2218,7 +2218,7 @@ Purpose: remove free Fe → resistant Cr2O3 layer
 </div>
 <div id="cx-su-result" class="res" style="margin-top:10px">—</div>
 <div class="tip-box">▸ Worst Case = Σ|ti| (direct sum)<br>▸ RSS = √(Σti²) (root sum of squares — valid only in a statistically controlled process)</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=tolerance%20stack-up%20calculator%20explained%20step%20by%20step" target="_blank" rel="noopener">▶ YouTube</a>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=tolerance%20stack-up%20calculator%20explained%20step%20by%20step" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
 </div>
