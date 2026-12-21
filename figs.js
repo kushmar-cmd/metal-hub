@@ -689,6 +689,72 @@
       '<p class="ex-res">' + (Fs > Fb ? T('הבורג ייקרע לפני שההברגה תיתלש', 'The bolt breaks before the thread strips') : T('ההברגה תיתלש לפני שהבורג ייקרע', 'The thread strips before the bolt breaks')) + '</p>' +
       '<p class="ex-demo">' + T('אורך ההברגה שבו שני הכוחות שווים: ⁦' + r(need, 1) + '⁩ מ"מ.', 'Engagement at which the two forces are equal: ' + r(need, 1) + ' mm.') + '</p>';
   };
+  CALC['pair-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), m = num(c, 'm'), z1 = Math.round(num(c, 'z1')), z2 = Math.round(num(c, 'z2')), ad = +sel(c, 'al'), n1 = num(c, 'n1');
+    if (!(m > 0 && z1 >= 6 && z2 >= 6 && ad > 0 && n1 >= 0)) { bad(out, 'צריך מודול חיובי ולפחות ⁦6⁩ שיניים בכל גלגל.', 'Enter a positive module and at least 6 teeth on each gear.'); return; }
+    var al = ad * Math.PI / 180, d1 = z1 * m, d2 = z2 * m, a = (z1 + z2) * m / 2, i = z2 / z1;
+    var ra1 = d1 / 2 + m, ra2 = d2 / 2 + m, rb1 = d1 / 2 * Math.cos(al), rb2 = d2 / 2 * Math.cos(al);
+    var g = Math.sqrt(ra1 * ra1 - rb1 * rb1) + Math.sqrt(ra2 * ra2 - rb2 * rb2) - a * Math.sin(al), pb = Math.PI * m * Math.cos(al), e = g / pb;
+    var row = function (lb, v1, v2) { return fl(lb, r(v1, 3) + ' · ' + r(v2, 3) + ' mm'); };
+    var warn = '';
+    if (ad === 20 && Math.min(z1, z2) < 17) { warn += '<p class="ex-demo">' + T('פחות מ-⁦17⁩ שיניים ב-⁦20°⁩: צפוי חיתוך תחתי. שקלו הסטת פרופיל.', 'Fewer than 17 teeth at 20°: undercut is expected. Consider profile shift.') + '</p>'; }
+    out.innerHTML =
+      step(T('1. קטרים (קטן · גדול)', '1. Diameters (pinion · gear)'), row('d = z·m', d1, d2) + row('da = d + 2m', d1 + 2 * m, d2 + 2 * m) + row('df = d − 2.5m', d1 - 2.5 * m, d2 - 2.5 * m) + row('db = d·cos α', 2 * rb1, 2 * rb2)) +
+      step(T('2. מרחק מרכזים ויחס', '2. Centre distance and ratio'), fl('a', '(' + z1 + ' + ' + z2 + ') × ' + r(m, 2) + ' / 2 = ' + r(a, 3) + ' mm') + fl('i', z2 + ' / ' + z1 + ' = ' + r(i, 3)) + fl('n₂', r(n1, 0) + ' / ' + r(i, 3) + ' = ' + r(n1 / i, 1) + T(' סל"ד', ' rpm'))) +
+      step(T('3. יחס מגע', '3. Contact ratio'), fl(T('אורך המגע', 'path of contact'), '√(' + r(ra1, 2) + '² − ' + r(rb1, 2) + '²) + √(' + r(ra2, 2) + '² − ' + r(rb2, 2) + '²) − ' + r(a, 2) + ' × sin ' + ad + '° = ' + r(g, 3) + ' mm') + fl('εα', r(g, 3) + ' / ' + r(pb, 3) + ' = ' + r(e, 3))) +
+      '<p class="ex-res">εα ≈ ' + L(r(e, 2)) + (e >= 1.4 ? T(' · מעל ⁦1.4⁩', ' · above 1.4') : e >= 1.15 ? T(' · בין ⁦1.15⁩ ל-⁦1.4⁩: רק במקרים קיצוניים', ' · between 1.15 and 1.4: extreme cases only') : T(' · נמוך מדי', ' · too low')) + '</p>' + warn;
+  };
+  CALC['lewis-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), t = num(c, 't'), n = num(c, 'n'), m = num(c, 'm'), b = num(c, 'b'), yz = sel(c, 'y').split('|'), Y = +yz[0], z = +yz[1], kv = sel(c, 'kv'), sa = num(c, 'sa');
+    if (!(t > 0 && n >= 0 && m > 0 && b > 0 && sa > 0)) { bad(out, 'צריך ערכים חיוביים.', 'Enter positive values.'); return; }
+    var d = z * m, Ft = 2000 * t / d, V = Math.PI * d * n / 60000, K, kf;
+    if (kv === 'cast') { K = (3.05 + V) / 3.05; kf = '(3.05 + ' + r(V, 2) + ') / 3.05'; }
+    else if (kv === 'cut') { K = (6.1 + V) / 6.1; kf = '(6.1 + ' + r(V, 2) + ') / 6.1'; }
+    else if (kv === 'hob') { K = (3.56 + Math.sqrt(V)) / 3.56; kf = '(3.56 + √' + r(V, 2) + ') / 3.56'; }
+    else { K = Math.sqrt((5.56 + Math.sqrt(V)) / 5.56); kf = '√((5.56 + √' + r(V, 2) + ') / 5.56)'; }
+    var s = K * Ft / (b * m * Y);
+    out.innerHTML =
+      step(T('1. קוטר וכוח משיקי', '1. Diameter and tangential force'), fl('d', z + ' × ' + r(m, 2) + ' = ' + r(d, 1) + ' mm') + fl('Ft', '2000 × ' + r(t, 1) + ' / ' + r(d, 1) + ' = ' + r(Ft, 0) + ' N')) +
+      step(T('2. מהירות היקפית ומקדם מהירות', '2. Pitch-line speed and velocity factor'), fl('V', 'π × ' + r(d, 1) + ' × ' + r(n, 0) + ' / 60000 = ' + r(V, 2) + ' m/s') + fl('Kv', kf + ' = ' + r(K, 3))) +
+      step(T('3. מאמץ לפי לואיס', '3. Lewis stress'), fl('σ', r(K, 3) + ' × ' + r(Ft, 0) + ' / (' + r(b, 1) + ' × ' + r(m, 2) + ' × ' + r(Y, 3) + ') = ' + r(s, 1) + ' MPa')) +
+      '<p class="ex-res">σ ≈ ' + L(r(s, 0) + ' MPa') + (s <= sa ? T(' · מתחת למותר (מקדם ⁦' + r(sa / s, 2) + '⁩)', ' · below the allowable (factor ' + r(sa / s, 2) + ')') : T(' · מעל המותר: להגדיל מודול או רוחב', ' · above the allowable: increase the module or width')) + '</p>';
+  };
+  CALC['plan-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), zs = Math.round(num(c, 'zs')), zp = Math.round(num(c, 'zp')), N = Math.round(num(c, 'np')), fx = sel(c, 'fix'), n = num(c, 'n');
+    if (!(zs >= 6 && zp >= 6 && N >= 2 && N <= 8 && n >= 0)) { bad(out, 'צריך לפחות ⁦6⁩ שיניים בשמש ובכוכב, ובין ⁦2⁩ ל-⁦8⁩ כוכבים.', 'Enter at least 6 teeth on the sun and planet, and 2 to 8 planets.'); return; }
+    var zr = zs + 2 * zp, i, f, dir;
+    if (fx === 'ring') { i = 1 + zr / zs; f = '1 + ' + zr + ' / ' + zs; dir = T('אותו כיוון', 'same direction'); }
+    else if (fx === 'sun') { i = 1 + zs / zr; f = '1 + ' + zs + ' / ' + zr; dir = T('אותו כיוון', 'same direction'); }
+    else { i = zr / zs; f = zr + ' / ' + zs; dir = T('כיוון הפוך', 'opposite direction'); }
+    var asm = (zs + zr) / N, okA = Math.abs(asm - Math.round(asm)) < 1e-9, lhs = zp + 2, rhs = (zs + zp) * Math.sin(Math.PI / N), okB = lhs < rhs;
+    out.innerHTML =
+      step(T('1. טבעת', '1. Ring'), fl('zR', zs + ' + 2 × ' + zp + ' = ' + zr)) +
+      step(T('2. יחס ומהירות יציאה', '2. Ratio and output speed'), fl('i', f + ' = ' + r(i, 3)) + fl(T('יציאה', 'output'), r(n, 0) + ' / ' + r(i, 3) + ' = ' + r(n / i, 1) + T(' סל"ד, ', ' rpm, ') + dir)) +
+      step(T('3. בדיקות הרכבה', '3. Assembly checks'), fl(T('פיזור שווה', 'equal spacing'), '(' + zs + ' + ' + zr + ') / ' + N + ' = ' + r(asm, 2) + (okA ? ' ✓' : T(' · לא שלם ✗', ' · not whole ✗'))) +
+        fl(T('שכנות', 'adjacency'), (zp + 2) + ' < (' + zs + ' + ' + zp + ') × sin(180°/' + N + ') = ' + r(rhs, 2) + (okB ? ' ✓' : ' ✗'))) +
+      '<p class="ex-res">i = ' + L(r(i, 3)) + (okA && okB ? '' : T(' · הכוכבים לא נכנסים כך: שנו מספרי שיניים או מספר כוכבים', ' · the planets do not fit like this: change the tooth counts or the number of planets')) + '</p>';
+  };
+  CALC['spring-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), d = num(c, 'd'), D = num(c, 'D'), na = num(c, 'na'), l0 = num(c, 'l0'), F = num(c, 'f'), G = num(c, 'g'), ends = sel(c, 'ends'), al = +sel(c, 'alpha'), ta = num(c, 'ta');
+    if (!(d > 0 && D > d && na > 0 && l0 > 0 && F >= 0 && G > 0 && ta > 0)) { bad(out, 'צריך ערכים חיוביים, וקוטר ממוצע גדול מקוטר החוט.', 'Enter positive values, with the mean diameter larger than the wire.'); return; }
+    var C = D / d, Kw = (4 * C - 1) / (4 * C - 4) + 0.615 / C, k = G * Math.pow(d, 4) / (8 * Math.pow(D, 3) * na), dl = F / k, tau = Kw * 8 * F * D / (Math.PI * Math.pow(d, 3));
+    var nt = ends === 'pg' ? na + 1 : ends === 'p' ? na : na + 2, ls = (ends === 'cg' || ends === 'pg') ? d * nt : d * (nt + 1), lsf = (ends === 'cg' || ends === 'pg') ? 'd × Nt' : 'd × (Nt + 1)';
+    var tr = l0 - ls;
+    if (!(tr > 0)) { bad(out, 'האורך החופשי קצר מהאורך המוצק (⁦' + r(ls, 1) + '⁩ מ"מ).', 'The free length is shorter than the solid length (' + r(ls, 1) + ' mm).'); return; }
+    var Fs = k * tr, ts = Kw * 8 * Fs * D / (Math.PI * Math.pow(d, 3)), lim = 2.63 / al, sl = l0 / D;
+    var notes = [];
+    if (C < 4 || C > 12) { notes.push(T('האינדקס מחוץ לתחום ⁦4–12⁩.', 'The index is outside 4–12.')); }
+    if (dl >= tr) { notes.push(T('הכוח בעבודה דוחס את הקפיץ עד המוצק.', 'The working force compresses the spring to solid.')); }
+    if (ts > ta) { notes.push(T('במוצק המאמץ ⁦' + r(ts, 0) + '⁩ מגה-פסקל, מעל המותר: אם הקפיץ יכול להגיע למוצק הוא עלול לקבל שקיעה קבועה.', 'At solid the stress is ' + r(ts, 0) + ' MPa, above the allowable: if the spring can reach solid it may take a set.')); }
+    out.innerHTML =
+      step(T('1. אינדקס ומקדם ⁦Wahl⁩', '1. Index and Wahl factor'), fl('C', r(D, 1) + ' / ' + r(d, 2) + ' = ' + r(C, 2)) + fl('Kw', '(4×' + r(C, 2) + ' − 1)/(4×' + r(C, 2) + ' − 4) + 0.615/' + r(C, 2) + ' = ' + r(Kw, 3))) +
+      step(T('2. קבוע ושקיעה', '2. Rate and deflection'), fl('k', r(G, 0) + ' × ' + r(d, 2) + '⁴ / (8 × ' + r(D, 1) + '³ × ' + r(na, 1) + ') = ' + r(k, 3) + ' N/mm') + fl('δ', r(F, 0) + ' / ' + r(k, 3) + ' = ' + r(dl, 2) + ' mm')) +
+      step(T('3. מאמץ בעבודה', '3. Working stress'), fl('τ', r(Kw, 3) + ' × 8 × ' + r(F, 0) + ' × ' + r(D, 1) + ' / (π × ' + r(d, 2) + '³) = ' + r(tau, 0) + ' MPa')) +
+      step(T('4. אורך מוצק ומהלך', '4. Solid length and travel'), fl('Nt', r(nt, 1)) + fl('Ls', lsf + ' = ' + r(ls, 1) + ' mm') + fl(T('מהלך עד מוצק', 'travel to solid'), r(l0, 1) + ' − ' + r(ls, 1) + ' = ' + r(tr, 1) + ' mm')) +
+      step(T('5. קריסה', '5. Buckling'), fl('L0/D', r(l0, 1) + ' / ' + r(D, 1) + ' = ' + r(sl, 2) + (sl < lim ? ' < ' + r(lim, 2) + T(' · יציב', ' · stable') : ' ≥ ' + r(lim, 2) + T(' · צריך מוט מוביל או שרוול', ' · needs a guide rod or sleeve')))) +
+      '<p class="ex-res">k ≈ ' + L(r(k, 2) + ' N/mm') + ' · τ ≈ ' + L(r(tau, 0) + ' MPa') + (tau <= ta ? '' : T(' · מעל המותר', ' · above the allowable')) + '</p>' +
+      (notes.length ? '<p class="ex-demo">' + notes.join(' ') + '</p>' : '');
+  };
   function runFig(cd) { var k = cd.getAttribute('data-fig'); if (CALC[k]) { CALC[k](cd); } }
   ['input', 'change'].forEach(function (ev) {
     document.addEventListener(ev, function (e) {

@@ -12,6 +12,16 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "גלגלי שיניים: לשונית חדשה עם שרטוטים של מידות השן וזווית הלחץ, חופש, אינבולוטה, יחס מגע, חיתוך תחתי והסטת פרופיל, סוגי גלגלים וממסרה כוכבית, עם מחשבונים לזוג גלגלים, למאמץ כפיפה לפי לואיס וליחס בממסרה כוכבית",
+     "en": "Gears: a new tab with drawings of tooth dimensions and pressure angle, backlash, the involute, contact ratio, undercut and profile shift, gear types and a planetary set, with gear pair, Lewis bending stress and planetary ratio calculators",
+     "u": "gears.html"
+    },
+    {
+     "he": "קפיצים: לשונית חדשה עם שרטוטים של מידות קפיץ לחיצה, קבוע ומקדם ⁦Wahl⁩, קריסה צידית וסוגי קפיצים, עם מחשבון לקפיץ לחיצה",
+     "en": "Springs: a new tab with drawings of compression spring dimensions, rate and the Wahl factor, buckling and spring types, with a compression spring calculator",
+     "u": "springs.html"
+    },
+    {
      "he": "חיבורים: שרטוטים לשיטות הידוק, נעילה וסימון, מהדקים מיוחדים, תלישה והתרופפות, סדר הידוק ויישור אוגנים, מפתח מומנט ומותחן, מפתח מקבילי ותותב חרוטי, הדבקה וחורי מעבר, עם מחשבונים למקדם ההידוק, התארכות בורג, כוח לחיצה, חימום מסבים וקוטר מעגל ברגים",
      "en": "Fasteners: drawings of tightening methods, locking and marking, special fasteners, stripping and loosening, tightening sequence and flange alignment, torque wrench and tensioner, parallel key and taper bush, bonding and clearance holes, with tightening factor, bolt elongation, press force, bearing heating and bolt circle calculators",
      "u": "fasteners.html"

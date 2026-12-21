@@ -44,6 +44,9 @@ Current figures
                                  torque wrench, tensioner, elongation + example, key, taper bush, press fit + example,
                                  bearing heating + example, adhesive joints, clearance holes, bolt circle + example        (batch8.py)
   inserts.html    tab "figs"     screws and inserts, pull-out strength example                                           (batch8.py)
+  gears.html      tab "figs"     tooth geometry and backlash, involute, contact ratio, undercut and profile shift, gear types,
+                                 gear ratio, pair example, Lewis + example, planetary set + example                      (batch9.py)
+  springs.html    tab "figs"     compression spring dimensions, rate and Wahl factor, buckling, spring types, spring example (batch9.py)
 
 Each is written into the page, its English twin under en/, and the lazy-loaded copies under data/ and en/data/
 (the old one-page home app loads those). The buttons work through /figs.js (no inline scripts, so they also work
@@ -490,11 +493,14 @@ def main():
         b7 = _u.module_from_spec(_spec7); _spec7.loader.exec_module(b7); b7.B = sys.modules[__name__]
         _spec8 = _u.spec_from_file_location('batch8', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch8.py'))
         b8 = _u.module_from_spec(_spec8); _spec8.loader.exec_module(b8); b8.B = sys.modules[__name__]
+        _spec9 = _u.spec_from_file_location('batch9', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch9.py'))
+        b9 = _u.module_from_spec(_spec9); _spec9.loader.exec_module(b9); b9.B = sys.modules[__name__]
         global FST_EXTRA
         FST_EXTRA = lambda: b8.fst_extra(b6.CSS6 + b7.CSS7)  # batch 8 cards inside batch 3's fasteners tab
         for mod, extra_css in ((b2, b2.CSS2), (b3, b2.CSS2 + b3.CSS3), (b4, b2.CSS2 + b3.CSS3 + b4.CSS4), (b5, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5),
                               (b6, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6), (b7, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7),
-                              (b8, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b8.CSS8)):
+                              (b8, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b8.CSS8),
+                              (b9, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5 + b6.CSS6 + b7.CSS7 + b9.CSS9)):
             for page, btn_anchor, sec_anchor, key, btn, build in mod.pages():
                 for path in (p + page + '.html', p + 'data/' + page + '.html'):
                     path = os.path.join(ROOT, path)
