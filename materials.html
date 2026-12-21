@@ -2393,7 +2393,9 @@ function openCompareModal(){
     mats.map(m=>`<th style="color:${m.color}">${m.name}</th>`).join('')+
     '</tr></thead><tbody>';
   rows.forEach(([label,fn])=>{
-    html+=`<tr><td>${label}</td>${mats.map(m=>`<td>${fn(m)}</td>`).join('')}</tr>`;
+    // numeric ranges such as 485–620 MPa are isolated left to right, or they read backwards in this right-to-left table
+    const ltr=/\(|^(קשיות|מודול|התארכות|צפיפות|חוזק|גבול)/.test(label)&&!/עיבודיות|ריתוכיות|קבוצה|תקנים|צורות/.test(label);
+    html+=`<tr><td>${label}</td>${mats.map(m=>`<td>${ltr?'<bdi dir="ltr">'+fn(m)+'</bdi>':fn(m)}</td>`).join('')}</tr>`;
   });
   html+='</tbody></table>';
   document.getElementById('compareContent').innerHTML=html;
@@ -2647,7 +2649,7 @@ function buildMats(){
     });
   }
     const qRaw=matQ?matQ.value.trim():'';matQLast=qRaw;
-    const qWords=qRaw.split(/\s+/).map(matNorm).filter(Boolean);
+    const qWords=qRaw.split(/[\s,\/()·;:"'״׳+]+/).map(matNorm).filter(Boolean);   // the same separators as the names, so "AISI 316 / 316L" finds itself
     let qWide=false;
     if(qWords.length){
       const hit=(m)=>{const k=matKey(m);return qWords.every(w=>k.some(t=>t.startsWith(w)));};

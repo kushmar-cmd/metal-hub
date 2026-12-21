@@ -2573,7 +2573,7 @@ function buildMats(){
     });
   }
     const qRaw=matQ?matQ.value.trim():'';matQLast=qRaw;
-    const qWords=qRaw.split(/\s+/).map(matNorm).filter(Boolean);
+    const qWords=qRaw.split(/[\s,\/()·;:"'״׳+]+/).map(matNorm).filter(Boolean);   // the same separators as the names, so "AISI 316 / 316L" finds itself
     let qWide=false;
     if(qWords.length){
       const hit=(m)=>{const k=matKey(m);return qWords.every(w=>k.some(t=>t.startsWith(w)));};

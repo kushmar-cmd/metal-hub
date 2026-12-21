@@ -3116,6 +3116,8 @@ function calcMachining(){
   document.getElementById('tc-fn').value=fn;
   document.getElementById('fc-vc').value=vc;
   document.getElementById('fc-ft').value=(fn*ap).toFixed(3);
+  calcMachiningTime();   // the values copied above must also refresh calculators 2 and 4
+  if(typeof calcCuttingForce==='function') calcCuttingForce();
 }
 
 function calcMachiningTime(){
@@ -3129,8 +3131,8 @@ function calcMachiningTime(){
   const tcSec=(tc*60).toFixed(1);
   document.getElementById('m-res2').innerHTML=
     `<b>Vf:</b> ${vf.toFixed(0)} mm/min<br>
-     <b>זמן עיבוד:</b> <span style="color:var(--green);font-size:16px;font-weight:800">${tcMin} דקות</span> (${tcSec} שניות)<br>
-     <b>${passes} מעברים:</b> סה"כ ${(tc*passes).toFixed(2)} דקות`;
+     <b>זמן עיבוד כולל:</b> <span style="color:var(--green);font-size:16px;font-weight:800">${tcMin} דקות</span> (${tcSec} שניות)<br>
+     <b>${passes} מעברים:</b> ${(tc/passes).toFixed(2)} דקות כל מעבר`;
 }
 
 function calcNdm2(){
@@ -3474,13 +3476,16 @@ function calcTorsionSprNew(){
   const n=parseFloat(document.getElementById('st2-n').value)||8;
   const E=parseFloat(document.getElementById('st2-E').value)||207;
   const T=parseFloat(document.getElementById('st2-T').value)||500;
-  const k=(E*1000*Math.pow(d,4))/(64*D*n);
-  const theta=T/k*180/Math.PI;
-  const sigma=(32*T)/(Math.PI*Math.pow(d,3));
+  const C=D/d;
+  const Ki=(4*C*C-C-1)/(4*C*(C-1));
+  const kTurn=(E*1000*Math.pow(d,4))/(10.8*D*n);   // N·mm per turn (360°), 10.8 as on the springs page
+  const kDeg=kTurn/360;
+  const theta=T/kDeg;
+  const sigma=Ki*(32*T)/(Math.PI*Math.pow(d,3));
   document.getElementById('sp-res2').innerHTML=
-    `<b>k_T:</b> ${k.toFixed(2)} N·mm/°<br>
-     <b>θ בT=${T}N·mm:</b> ${theta.toFixed(2)}°<br>
-     <b>σ:</b> ${sigma.toFixed(0)} MPa`;
+    `<b>k_T:</b> ${kDeg.toFixed(2)} N·mm/° (${kTurn.toFixed(0)} N·mm/סיבוב)<br>
+     <b>θ ב-T=${T} N·mm:</b> ${theta.toFixed(1)}°<br>
+     <b>σ:</b> ${sigma.toFixed(0)} MPa (Ki=${Ki.toFixed(3)})`;
 }
 
 function calcUCFull(){

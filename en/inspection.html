@@ -2614,19 +2614,28 @@ function calcTUR(){
     '<small style="color:var(--muted)">Tolerance='+tol+'mm | U='+u+'mm | TUR=T/(2U)</small>';
 }
 
+function normInv(p){ // Acklam's rational approximation of the inverse standard normal CDF
+  var a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],
+      b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],
+      c=[-0.007784894002430293,-0.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],
+      d=[0.007784695709041462,0.3224671290700398,2.445134137142996,3.754408661907416],q,r;
+  if(p<0.02425){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  if(p>1-0.02425){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  q=p-0.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+}
 function calcDPMO(){
   var total=parseInt(document.getElementById('dpm-total').value)||1000;
   var def=parseInt(document.getElementById('dpm-def').value)||5;
   var opp=parseInt(document.getElementById('dpm-opp').value)||1;
   var dpmo=(def/(total*opp))*1000000;
   var fpy=((total-def)/total*100);
-  var sigma_levels=[[3.4,6.0],[233,5.0],[6210,4.0],[66807,3.0],[308538,2.0],[691462,1.0]];
-  var sigma=0;
-  for(var s of sigma_levels){if(dpmo>=s[0]){sigma=s[1];break;}}
+  // short-term sigma level with the usual 1.5σ shift, the same convention as the table above (6σ = 3.4 DPMO)
+  var pd=Math.min(Math.max(dpmo/1e6,1e-12),1-1e-12);
+  var sigma=(normInv(1-pd)+1.5).toFixed(2);
   document.getElementById('dpm-result').innerHTML=
     '<b>DPMO =</b> '+Math.round(dpmo).toLocaleString()+' &nbsp;|&nbsp; <b>FPY =</b> '+fpy.toFixed(2)+'%<br>'+
     '<b>Sigma Level ≈</b> <span style="color:var(--green);font-size:16px;font-weight:800">'+sigma+'σ</span><br>'+
-    '<small style="color:var(--muted)">'+def+' defects / '+total+' units / '+opp+' opportunities</small>';
+    '<small style="color:var(--muted)">'+def+' defects / '+total+' units / '+opp+' opportunities</small>'+'<br><small style="color:var(--muted)">From the normal distribution with the 1.5σ shift, as in the table.</small>';
 }
 
 function toggleTheme(){

@@ -1005,7 +1005,9 @@ function decodeBearingNum(num,targetId){
   if(!num||num.length<3){el.innerHTML='הכנס מספר מסב';return;}
   let out=[];
   // Bore decode
-  const boreCode=num.replace(/[^0-9]/g,'').slice(-2);
+  const base=(num.match(/^[A-Z]*\d+/)||[num])[0];   // the basic number only, so the digits of 2RS or C3 are not read as the bore
+  const dg=base.replace(/[^0-9]/g,'');
+  const boreCode=dg.slice(-2);
   const boreNum=parseInt(boreCode);
   let bore='?';
   if(boreNum<=3){bore=['10','12','15','17'][boreNum]+'mm';}
@@ -1025,7 +1027,7 @@ function decodeBearingNum(num,targetId){
   else if(num.startsWith('NK'))type='Needle Roller (ללא טבעת פנימית)';
   // Series
   let series='?';
-  const s=num.replace(/[^0-9]/g,'')[0];
+  const s=dg.length>=4?dg[1]:dg[0];   // 6205: series digit is the 2; NU208: the 2
   if(s==='0'||s==='1')series='קל מיוחד';
   else if(s==='2')series='קל';
   else if(s==='3')series='בינוני';
@@ -1105,7 +1107,8 @@ function decodeBearing(){
   const num = document.getElementById('br-num').value.trim().toUpperCase();
   const el = document.getElementById('br-decode');
   let type='', series='', bore='', note='';
-  const match = num.match(/^([A-Z]*)(\d)(\d)(\d{2})(.*)$/);
+  const m3 = num.match(/^([A-Z]+)(\d)(\d{2})(.*)$/);   // NU208: letters, series digit, bore code
+  const match = m3 ? [m3[0],m3[1],'',m3[2],m3[3],m3[4]] : num.match(/^([A-Z]*)(\d)(\d)(\d{2})(.*)$/);
   if(!match){el.innerHTML='<span style="color:var(--red)">פורמט לא מזוהה</span>';return;}
   const prefix=match[1], w=match[2], d=match[3], boreCode=match[4], suffix=match[5];
   const types={'6':'Deep Groove Ball','7':'Angular Contact Ball','1':'Self-Aligning Ball','2':'Spherical Roller','3':'Tapered Roller (שורה ראשונה)','N':'Cylindrical Roller NU','NU':'Cylindrical NU','NJ':'Cylindrical NJ','51':'Thrust Ball'};
@@ -1115,7 +1118,7 @@ function decodeBearing(){
   else bore=(boreN*5)+'mm';
   const fullType=prefix||w;
   const suffixMap={ZZ:'שני מגני מתכת',RS:'אטם גומי אחד','2RS':'שני אטמי גומי',C3:'לוז גדול (C3)',C4:'לוז גדול מאוד',B:'זווית קשר 40°',P5:'דיוק P5',P6:'דיוק P6'};
-  const suffixDesc=Object.entries(suffixMap).filter(([k])=>suffix.includes(k)).map(([,v])=>v).join(' · ')||'Standard';
+  const suffixDesc=Object.entries(suffixMap).filter(([k])=>k==='RS'?(suffix.includes('RS')&&!suffix.includes('2RS')):k==='B'?(w==='7'&&/B/.test(suffix)):suffix.includes(k)).map(([,v])=>v).join(' · ')||'Standard';
   el.innerHTML=`
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
       <div><b style="color:var(--blue)">סוג:</b> ${types[fullType]||types[w]||'—'}</div>
@@ -1245,5 +1248,6 @@ function toggleTheme(){
 <script src="/a11y.js?v=3" defer></script>
 <script src="/a11y-fix.js?v=6" defer></script>
 <script src="/calc-init.js?v=1" defer></script>
+<script>/* decode the default bearing numbers on load */(function(){function go(){try{decodeBearing();}catch(e){}try{decodeBearFull();}catch(e){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
 </body>
 </html>

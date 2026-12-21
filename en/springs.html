@@ -237,7 +237,7 @@ A complete engineering reference for springs: <b>compression</b>, extension, tor
 <div class="mc-title" style="color:var(--blue)">Torsion Spring</div>
 <div><span class="mc-badge b-blue">Moment</span><span class="mc-badge b-orange">Bending!</span></div>
 <div class="spec-row"><span class="spec-key">Principle</span><span class="spec-val">Bending stress (not shear!) · T = k_θ × θ</span></div>
-<div class="spec-row"><span class="spec-key">k_θ</span><span class="spec-val">k_θ = E×d⁴ / (10.8×D×n) [N·mm/°]</span></div>
+<div class="spec-row"><span class="spec-key">k_θ</span><span class="spec-val">k_θ = E×d⁴ / (10.8×D×n) [N·mm per turn]</span></div>
 <div class="spec-row"><span class="spec-key">Winding Direction</span><span class="spec-val">RH (Right Hand) · LH — direction matters!</span></div>
 <div class="spec-row"><span class="spec-key">⚠️ Tightening</span><span class="spec-val">D shrinks under load → ↑stress</span></div>
 <div class="spec-row"><span class="spec-key">Uses</span><span class="spec-val">Hinges · gun hammers · clutches · control mechanisms</span></div>
@@ -416,7 +416,7 @@ A complete engineering reference for springs: <b>compression</b>, extension, tor
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Torsion Spring Formulas</div>
 <div><span class="mc-badge b-blue">Bending, Not Shear!</span></div>
-<div class="spec-row"><span class="spec-key">k_θ = E×d⁴/(10.8×D×n)</span><span class="spec-val">Rate [N·mm/°]</span></div>
+<div class="spec-row"><span class="spec-key">k_θ = E×d⁴/(10.8×D×n)</span><span class="spec-val">Rate, N·mm per full turn (divide by 360 for per degree)</span></div>
 <div class="spec-row"><span class="spec-key">T = k_θ × θ</span><span class="spec-val">Moment [N·mm], θ=[°]</span></div>
 <div class="spec-row"><span class="spec-key">Ki = (4C²-C-1)/(4C(C-1))</span><span class="spec-val">Bending concentration factor</span></div>
 <div class="spec-row"><span class="spec-key">σ = Ki × 32T/(πd³)</span><span class="spec-val">Bending stress [MPa]</span></div>
@@ -1009,14 +1009,16 @@ function calcTorsionSpr(){
   const T=parseFloat(document.getElementById('st-T').value)||500;
   const C=D/d;
   const Ki=(4*C*C-C-1)/(4*C*(C-1));
-  const k_theta=E*1000*Math.pow(d,4)/(10.8*D*n);
-  const theta=T/k_theta;
+  const k_turn=E*1000*Math.pow(d,4)/(10.8*D*n);   // N·mm per turn (360°)
+  const k_deg=k_turn/360;
+  const theta=T/k_deg;
   const sigma=Ki*32*T/(Math.PI*Math.pow(d,3));
   const col=sigma<600?'var(--green)':sigma<900?'var(--orange)':'var(--red)';
   document.getElementById('st-result').innerHTML=
-    '<b>Ki =</b> '+Ki.toFixed(3)+' &nbsp;|&nbsp; <b>k_θ =</b> '+k_theta.toFixed(2)+' N·mm/°<br>'+
+    '<b>Ki =</b> '+Ki.toFixed(3)+' &nbsp;|&nbsp; <b>k_θ =</b> '+k_turn.toFixed(0)+' N·mm/turn = '+k_deg.toFixed(2)+' N·mm/°<br>'+
     '<b>θ =</b> '+theta.toFixed(1)+'° &nbsp;|&nbsp; '+
-    '<b>σ =</b> <span style="color:'+col+';font-size:16px;font-weight:800">'+sigma.toFixed(0)+'</span> MPa';
+    '<b>σ =</b> <span style="color:'+col+';font-size:16px;font-weight:800">'+sigma.toFixed(0)+'</span> MPa<br>'+
+    '<small style="color:var(--muted)">The 10.8 constant instead of the theoretical 10.2, per <a href="https://www.acxesspring.com/torsion-spring-rate-force-constant.html" target="_blank" rel="noopener">Acxess Spring</a>, because it is closer to measured results.</small>';
 }
 
 function toggleTheme(){
@@ -1040,5 +1042,6 @@ function toggleTheme(){
 <script src="/a11y.js?v=3" defer></script>
 <script src="/a11y-fix.js?v=6" defer></script>
 <script src="/calc-init.js?v=1" defer></script>
+<script>/* fill the calculators with their default values on load */(function(){function go(){try{if(typeof calcSpringFull==='function')calcSpringFull();}catch(e){}try{if(typeof calcTorsionSpr==='function')calcTorsionSpr();}catch(e){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
 </body>
 </html>
