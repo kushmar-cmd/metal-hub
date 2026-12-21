@@ -130,7 +130,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 /* nav strip removed: keep the content clear of the fixed top bar */
 #main{padding-top:76px}
 </style>
-<!--app--><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png"><meta name="theme-color" content="#0d1117"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="METAL HUB"><script src="/pwa.js?v=2" defer></script><script src="/report.js?v=1" defer></script><!--/app-->
+<!--app--><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png"><meta name="theme-color" content="#0d1117"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="METAL HUB"><script src="/pwa.js?v=2" defer></script><script src="/report.js?v=1" defer></script><script src="/figs.js?v=8" defer></script><!--/app-->
 </head>
 <body>
 <div id="engBg" aria-hidden="true">
@@ -206,7 +206,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <button class="ins-tab" onclick="showIns('plastic_insert',this)">🔵 לפלסטיק</button>
   <button class="ins-tab" onclick="showIns('rosan',this)">✈️ Rosan / תעופה</button>
   <button class="ins-tab" onclick="showIns('ezlok',this)">🟢 E-Z Lok</button>
-  <button class="ins-tab" onclick="showIns('comparison',this)">📊 השוואה</button>
+  <!--figs:ins-btn--><button class="ins-tab" onclick="showIns('figs',this)">📐 שרטוטים ודוגמה</button><!--/figs:ins-btn--><button class="ins-tab" onclick="showIns('comparison',this)">📊 השוואה</button>
   <button class="ins-tab" onclick="showIns('calc_ins',this)">🧮 מחשבונים</button>
 </div>
 
@@ -636,7 +636,180 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div></div></div>
 
 <!-- ===== COMPARISON ===== -->
-<div id="ins-comparison" class="ins-sec">
+<!--figs:ins-figs--><style>
+.dg-col{display:grid;gap:14px;max-width:720px;margin:0 auto}
+.dg{display:block;width:100%;max-width:620px;height:auto;margin:6px auto 4px;font-family:inherit;direction:ltr}
+.dg text{fill:var(--text)}.dg .dg-ax{font-size:11px;fill:var(--muted)}.dg .dg-lab{font-size:11px;font-weight:600}
+.dg .dg-reg{font-size:12.5px;font-weight:700;fill:var(--blue)}.dg .dg-reg.small{font-size:11px}.dg .dg-name{font-size:12px;font-weight:800;fill:var(--orange)}
+.dg .dg-reg.dark,.dg .dg-lab.dark{fill:#10161d}.dg .dg-reg.bad{fill:var(--red)}
+.dg .dg-note{font-size:10.5px;fill:var(--muted);font-style:italic}
+.dg-grid{stroke:var(--border);stroke-width:.6;opacity:.6}.dg-frame{fill:none;stroke:var(--muted);stroke-width:1}
+.dg-ln{fill:none;stroke:var(--text);stroke-width:2;stroke-linejoin:round}.dg-ln.thin{stroke-width:1.2}
+.dg-dash{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}.dg-pt{fill:var(--orange)}
+.dg-ht{fill:none;stroke-width:2.2;stroke-dasharray:7 4}.dg-an{stroke:var(--red)}.dg-no{stroke:var(--green)}
+.dg-cool{fill:none;stroke:var(--muted);stroke-width:1.6;opacity:.35;stroke-dasharray:5 3;transition:opacity .2s}
+.dg-cool.on{opacity:1;stroke-width:2.6;stroke-dasharray:none;stroke:var(--orange)}
+.dg-bar{fill:var(--surface);stroke:var(--text);stroke-width:1.5}.dg-fix{fill:var(--muted)}.dg-tick{stroke:var(--muted)}
+.dg-jet{stroke:var(--blue);stroke-width:2;stroke-linecap:round}
+.dg-j1{fill:none;stroke:var(--red);stroke-width:2.4}.dg-j2{fill:none;stroke:var(--blue);stroke-width:2.4}.dg .j1{fill:var(--red)}.dg .j2{fill:var(--blue)}
+.dg-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:4px 0 6px}
+.dg-leg i{display:inline-block;width:22px;height:0;border-top:2.5px dashed;vertical-align:middle;margin-inline-end:5px}
+.dg-src{font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px}.dg-src a{color:var(--blue)}
+.dg-btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.dg-btn{padding:6px 12px;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text);font:600 12px inherit;font-family:inherit;cursor:pointer;min-height:32px}
+.dg-btn[aria-pressed="true"]{border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange)}
+.dg-out{font-size:13px;line-height:1.7;background:var(--surface);border-radius:8px;padding:8px 12px;min-height:3em}
+.dg-p{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 6px}.dg-p b{color:var(--text)}
+.m-work{fill:var(--surface);stroke:var(--muted);stroke-width:1.2}.m-old{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}
+.m-tool{fill:#8b98a9;stroke:var(--text);stroke-width:1.4}.m-tool2{fill:#b8c2cf;stroke:var(--text);stroke-width:1.2}.m-tool3{fill:#6e7b8c;stroke:var(--text);stroke-width:1.2}
+.m-chip{fill:var(--orange);stroke:var(--text);stroke-width:1;opacity:.9}.m-shear{stroke:var(--red);stroke-width:2.2;stroke-dasharray:5 3}
+.m-ref{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}.m-ang{fill:none;stroke:var(--blue);stroke-width:1.6}
+.m-dim{stroke:var(--text);stroke-width:1.2}.m-lead{stroke:var(--muted);stroke-width:1}
+.m-arrow{fill:none;stroke:var(--blue);stroke-width:2}.m-arrowhead{fill:var(--blue)}
+.m-vb{fill:var(--orange);opacity:.75}.m-crater{fill:#3d2a14;opacity:.55;stroke:var(--orange)}.m-notch{fill:var(--red)}.m-chipping{fill:var(--card);stroke:var(--red);stroke-width:1.2}
+.m-bue{fill:var(--red);opacity:.85}.m-curve{fill:none;stroke:var(--orange);stroke-width:2.6}.m-lim{stroke:var(--red);stroke-width:1.6;stroke-dasharray:7 4}
+.m-stable{fill:var(--green);opacity:.16}.m-lobe{fill:none;stroke:var(--text);stroke-width:2}.m-bad{fill:var(--red)}.m-good{fill:var(--green)}
+.m-feedmark{stroke:var(--muted);stroke-width:1}.m-chatmark{fill:none;stroke:var(--muted);stroke-width:1.2}
+.dg-mini{display:block;width:100%;max-width:150px;height:auto;margin:0 auto 4px}
+.ct-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.ct{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:12px;line-height:1.6;color:var(--muted)}.ct b{display:block;color:var(--text);font-size:13px;margin-bottom:2px}
+.ex-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0 10px}
+.ex-in label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.ex-in input,.ex-in select{font:inherit;font-size:14px;padding:6px 8px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);min-width:0}
+.ex-step{border-inline-start:3px solid var(--orange);padding:6px 10px;margin:8px 0;background:var(--surface);border-radius:0 6px 6px 0}
+.ex-step h4{margin:0 0 4px;font-size:13.5px;color:var(--text)}.ex-step p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.ex-fl{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:3px 0}.ex-lb{font-size:12px;color:var(--muted);min-width:3.5em}
+.ex-f{display:block;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--text);white-space:pre-wrap;word-break:break-word}
+.ex-t{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}.ex-t th,.ex-t td{border:1px solid var(--border);padding:5px 6px;text-align:center}
+.ex-t th{background:var(--card);color:var(--muted);font-weight:600}.ex-t td.k{text-align:start;color:var(--muted)}
+.ex-res{font-size:15px;font-weight:800;color:var(--orange)}.ex-demo{font-size:11px;color:var(--muted)}
+html.light-mode .m-crater{fill:#a5672a}
+@media (prefers-reduced-motion:reduce){.dg-cool{transition:none}}
+</style><style>
+.dg-ref2{stroke:var(--blue);stroke-width:1;stroke-dasharray:6 3}
+.m-helix{stroke-width:2.2}.m-helix.s0{stroke:var(--orange)}.m-helix.s1{stroke:var(--blue)}
+.tz-hole{fill:var(--blue);opacity:.35;stroke:var(--blue)}.tz-shaft{fill:var(--orange);opacity:.45;stroke:var(--orange)}
+.tz-shaftc{fill:var(--orange);opacity:.55;stroke:var(--orange)}
+.tz-part{stroke:var(--text);stroke-width:1}.tz-part.p0{fill:#8b98a9}.tz-part.p1{fill:#b8c2cf}.tz-part.p2{fill:#6e7b8c}.tz-gap{fill:var(--green);opacity:.35}
+.pr-meas{fill:none;stroke:var(--text);stroke-width:1.4}.pr-wav{fill:none;stroke:var(--blue);stroke-width:2}
+.pr-rough{fill:none;stroke:var(--orange);stroke-width:1.4}.pr-ra{fill:var(--orange);opacity:.22}.pr-rz{stroke:var(--red);stroke-width:2.4}
+.sym-slot{fill:var(--surface);stroke:var(--orange)}
+</style><style>
+.m-hole{fill:var(--bg)}.m-hole2{fill:var(--bg);stroke:var(--muted)}.m-card{fill:var(--card)}
+.jd-bolt{fill:none;stroke:var(--orange);stroke-width:2.6}.jd-part{fill:none;stroke:var(--blue);stroke-width:2.6}.jd-pt{fill:var(--text)}
+.gd-env{fill:none;stroke:var(--blue);stroke-width:1.6;stroke-dasharray:6 3}.gd-zone{fill:var(--orange);opacity:.35;stroke:var(--orange)}
+.gd-vc{fill:none;stroke:var(--green);stroke-width:2.2}.gd-pz{fill:var(--orange);opacity:.3;stroke:var(--orange)}
+.gd-x{stroke:var(--red);stroke-width:2;fill:none}.gd-tg{fill:var(--card);stroke:var(--text)}
+.vn-t{stroke:var(--text);stroke-width:1}.vn-hit{stroke:var(--red);stroke-width:2.2}
+</style><style>
+.m-tool2{fill:var(--card);stroke:var(--muted);stroke-dasharray:4 3}.m-weld{fill:var(--orange);opacity:.85;stroke:var(--orange)}.m-pen{fill:var(--red);opacity:.7}
+.m-dim2{stroke:var(--red);stroke-width:2}.ic-box{fill:var(--surface);stroke:var(--orange)}.ic-code{font:700 20px ui-monospace,Menlo,Consolas,monospace;fill:var(--text)}
+.ws-all{fill:none;stroke:var(--text);stroke-width:1.5}.ws-flag{fill:var(--text)}
+.sm-sand{fill:#c8b48a;opacity:.55;stroke:var(--muted)}.sm-pl{stroke:var(--blue);stroke-width:2;stroke-dasharray:8 4}.sm-metal{fill:var(--orange);opacity:.75}.sm-core{fill:#b89a62;stroke:var(--muted)}
+.mdl-groups{display:grid;gap:10px}.mdl-g b{display:block;font-size:13px;margin-bottom:6px;color:var(--text)}.mdl-links{display:flex;flex-wrap:wrap;gap:6px}
+.mdl-a{display:inline-block;padding:5px 10px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--blue);font-size:12.5px;text-decoration:none}
+.mdl-a:hover,.mdl-a:focus-visible{border-color:var(--blue)}
+</style><style>
+.bb-ring{fill:#b8c2cf;stroke:var(--text);stroke-width:1.1}.bb-ball{fill:#6e7b8c;stroke:var(--text);stroke-width:1}
+.bb-cl{stroke:var(--blue);stroke-width:1.4;stroke-dasharray:4 3}.bb-hous{fill:var(--card);stroke:var(--muted);stroke-width:1.2}.bb-bush{fill:#c99a4b;stroke:var(--text);stroke-width:1}
+.bb-shield{fill:var(--muted)}.bb-seal{fill:#2b2f36;stroke:var(--text);stroke-width:.8}.bb-wear{stroke:var(--red);stroke-width:2}
+.bb-mark{fill:var(--red);opacity:.55}.bb-gall{fill:var(--red);opacity:.75}.bb-track{fill:none;stroke:var(--orange);stroke-width:4;opacity:.7}.bb-cell{fill:var(--blue);opacity:.6}
+.hz-p{fill:var(--orange);opacity:.35;stroke:var(--orange)}.hz-tau{fill:var(--red)}
+.st-f{stroke:var(--red);stroke-width:2.2}.st-fh{fill:var(--red)}.st-mom{stroke:var(--red);stroke-width:2}
+.st-wall{fill:var(--card);stroke:none}.st-hatch{stroke:var(--muted);stroke-width:1}.st-sup{fill:var(--card);stroke:var(--text);stroke-width:1.2}
+.st-v{fill:var(--blue);opacity:.28;stroke:var(--blue)}.st-m{fill:var(--orange);opacity:.32;stroke:var(--orange)}
+.st-c{fill:var(--blue);opacity:.35;stroke:var(--blue)}.st-t{fill:var(--red);opacity:.35;stroke:var(--red)}
+.st-mohr{fill:var(--orange);fill-opacity:.1;stroke:var(--orange);stroke-width:2}.st-flow{fill:none;stroke:var(--blue);stroke-width:1}
+.st-hot{fill:var(--red);opacity:.75}.st-hotbar{fill:var(--red);opacity:.45;stroke:var(--text)}.st-col{fill:none;stroke:var(--orange);stroke-width:2.6}
+.st-mesh{stroke:var(--muted);stroke-width:.6}.st-mesh.fine{stroke-width:.4}.st-heat{fill:var(--red);opacity:.35}
+.st-mode{fill:none;stroke-width:2.2}.md1{stroke:var(--orange)}.md2{stroke:var(--blue)}.md3{stroke:var(--green)}
+.dg .dg-lab.md1{fill:var(--orange)}.dg .dg-lab.md2{fill:var(--blue)}.dg .dg-lab.md3{fill:var(--green)}
+.st-rough{fill:none;stroke:var(--text);stroke-width:1.2}
+.hy-oil{fill:#d9a441;opacity:.5}.hy-oilhi{fill:var(--red);opacity:.45}.hy-air{fill:var(--blue);opacity:.22}.hy-airhi{fill:var(--blue);opacity:.45}
+.hy-vac{fill:var(--green);opacity:.35}.hy-gas{fill:var(--blue);opacity:.25;stroke:var(--blue)}.hy-water{fill:var(--blue);opacity:.45}
+.hy-body{fill:var(--card);stroke:var(--text);stroke-width:1.3}.hy-wall{stroke:var(--text);stroke-width:2.4;fill:none}.hy-spring{fill:none;stroke:var(--text);stroke-width:1.3}
+.hy-gear{fill:#8b98a9;stroke:var(--text);stroke-width:1}.hy-bub{fill:var(--surface);stroke:var(--blue);stroke-width:1}
+.hy-sym{fill:none;stroke:var(--text);stroke-width:1.4}.hy-symln{stroke:var(--text);stroke-width:1.4}.hy-symfill{fill:var(--text)}
+.hy-sol{fill:var(--card);stroke:var(--text);stroke-width:1.2}.hy-diaph{stroke:var(--text);stroke-width:3}
+.hy-pline{stroke:var(--text);stroke-width:2;fill:none}.hy-ls{stroke:var(--orange);stroke-width:1.8;stroke-dasharray:6 4}
+.hy-tube{fill:#3a3f47;stroke:var(--text)}.hy-braid{fill:#a9b3bf;stroke:var(--text)}.hy-wire{stroke:#5d6875;stroke-width:1}.hy-rub{fill:#4d535c;stroke:var(--text)}.hy-cover{fill:#23272d;stroke:var(--text)}
+.hy-bowl{fill:var(--surface);stroke:var(--text);stroke-width:1.2;fill-opacity:.6}.hy-gauge{fill:var(--surface);stroke:var(--text);stroke-width:1.3}
+.hy-vane{stroke:var(--text);stroke-width:3}
+</style><style>
+.q-box{fill:var(--card);stroke:var(--text);stroke-width:1.2}.q-gate{fill:var(--surface);stroke:var(--text);stroke-width:1.4}.q-ev{fill:var(--surface);stroke:var(--orange);stroke-width:1.6}
+.q-bone{stroke:var(--text);stroke-width:1.4}.q-spine{stroke:var(--text);stroke-width:3}
+.q-bar{fill:var(--blue);fill-opacity:.45;stroke:var(--blue)}.q-bar.hi{fill:var(--orange);fill-opacity:.6;stroke:var(--orange)}
+.q-cum{fill:none;stroke:var(--red);stroke-width:2}.q-cumpt{fill:var(--red)}
+.q-za{fill:var(--red);opacity:.09}.q-zb{fill:var(--orange);opacity:.09}.q-zc{fill:var(--green);opacity:.09}
+.q-cl{fill:none;stroke:var(--text);stroke-width:1.4}.q-lim{stroke:var(--red);stroke-width:1.4;stroke-dasharray:6 3}.q-sig{stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 3}
+.q-run{fill:none;stroke:var(--blue);stroke-width:1.4}.q-pt{fill:var(--blue)}.q-bad{fill:var(--red)}
+.q-curve{fill:var(--blue);fill-opacity:.16;stroke:var(--blue);stroke-width:1.8}.q-curve2{fill:none;stroke:var(--orange);stroke-width:1.8;stroke-dasharray:5 3}
+.q-tail{fill:var(--red);opacity:.6}.q-oc{fill:none;stroke:var(--orange);stroke-width:2.4}
+.q-part{fill:var(--surface);stroke:var(--text);stroke-width:1.3}.q-ball{fill:var(--card);stroke:var(--orange);stroke-width:1.4}.dg .q-balltx{font-size:10.5px;font-weight:800;fill:var(--orange)}
+.q-tbl{fill:none;stroke:var(--border);stroke-width:1}
+.h6-curve{fill:none;stroke:var(--orange);stroke-width:2.4;stroke-linejoin:round}.h6-curve2{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-dasharray:6 3}.h6-curve3{fill:none;stroke:var(--green);stroke-width:2.4}
+.h6-c{fill:none;stroke:var(--text);stroke-width:1.6}.h6-case{fill:var(--orange);opacity:.55}.h6-core{fill:#8b98a9;fill-opacity:.55;stroke:var(--text);stroke-width:1}
+.h6-white{fill:#e8edf2;stroke:var(--text);stroke-width:.8}
+.h6-diff0{fill:var(--orange);opacity:.8}.h6-diff1{fill:var(--orange);opacity:.7}.h6-diff2{fill:var(--orange);opacity:.6}.h6-diff3{fill:var(--orange);opacity:.5}
+.h6-diff4{fill:var(--orange);opacity:.4}.h6-diff5{fill:var(--orange);opacity:.3}.h6-diff6{fill:var(--orange);opacity:.2}.h6-diff7{fill:var(--orange);opacity:.12}
+.h6-coil{fill:none;stroke:#c97a2b;stroke-width:2.6}.h6-flame{fill:var(--red);opacity:.55}.h6-spray{stroke:var(--blue);stroke-width:1.6;stroke-dasharray:2 3}
+.h6-atom{fill:var(--orange)}.h6-atomn{fill:var(--blue)}
+.c6-al{fill:#b8c2cf;stroke:var(--text);stroke-width:1}.c6-ox{fill:#d9c9a3;stroke:var(--text);stroke-width:.7}.c6-pore{fill:var(--surface);stroke:var(--text);stroke-width:.5}.c6-barrier{fill:#a89060;stroke:var(--text);stroke-width:.6}
+.c6-bath{fill:var(--blue);opacity:.16}.c6-tank{fill:none;stroke:var(--text);stroke-width:1.8}
+.c6-wet{fill:var(--blue);fill-opacity:.35;stroke:var(--blue)}.c6-dry{fill:var(--orange);fill-opacity:.5;stroke:var(--text);stroke-width:.8}.c6-ghost{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.c6-cut{stroke:var(--text);stroke-width:1}.c6-flake{fill:var(--surface);stroke:var(--red);stroke-width:1}.c6-glue{fill:#e2c27a;stroke:var(--text);stroke-width:.6}
+.c6-shot{fill:#6e7b8c;stroke:var(--text);stroke-width:.8}.c6-comp{fill:var(--blue);opacity:.28}
+.c6-splat{fill:#c99a4b;stroke:var(--text);stroke-width:.6}.c6-pore2{fill:var(--surface);stroke:var(--text);stroke-width:.6}.c6-ion{fill:var(--orange);stroke:var(--text);stroke-width:.6}.c6-gas{fill:var(--green)}
+.c6-steel{fill:#b8c2cf;stroke:var(--text);stroke-width:1.1}.c6-ni{fill:#9aa3ad;stroke:var(--text);stroke-width:1}.c6-plate{fill:none;stroke:var(--orange);stroke-width:3}
+.c6-arh{fill:var(--red)}.c6-ar{stroke:var(--red);stroke-width:1.6}
+.c6-l1{fill:#a5694a;stroke:var(--text);stroke-width:.6}.c6-l2{fill:#8f9aa6;stroke:var(--text);stroke-width:.6}.c6-l3{fill:var(--blue);fill-opacity:.55;stroke:var(--text);stroke-width:.6}
+.c6-mask{fill:#2f8f5b;stroke:var(--text);stroke-width:1}.c6-maskln{fill:none;stroke:#2f8f5b;stroke-width:3}.c6-coatbox{fill:var(--orange);fill-opacity:.55;stroke:none}
+.m-hole2{fill:var(--card);stroke:var(--text);stroke-width:1}.c6-brass{fill:#c9a640;stroke:var(--text);stroke-width:1}
+.r6-al{fill:#c4ccd6;stroke:var(--text);stroke-width:1}.r6-al2{fill:#aab4c0;stroke:var(--text);stroke-width:1}.r6-ss{fill:#6f7a88;stroke:var(--text);stroke-width:1}
+.r6-water{fill:var(--blue);fill-opacity:.25;stroke:var(--blue)}.r6-rust{fill:#a2522a;opacity:.85}.r6-pit{fill:var(--card);stroke:var(--red);stroke-width:1.3}
+.r6-crack{fill:none;stroke:var(--red);stroke-width:1.5}.r6-grain{fill:none;stroke:var(--muted);stroke-width:.9}.r6-gb{fill:none;stroke:var(--red);stroke-width:2}
+.r6-gap{fill:var(--card)}.r6-film{stroke:var(--green);stroke-width:3}.r6-cu{fill:#b4562e;opacity:.85;stroke:var(--text);stroke-width:.6}
+.r6-seal{fill:#7b5aa6}.r6-sealln{stroke:#7b5aa6;stroke-width:2}.r6-zn{fill:#9aa8b5;stroke:var(--text);stroke-width:1}
+.r6-bar{fill:var(--blue);fill-opacity:.5}.r6-soil{fill:#8a6a43;opacity:.22}
+.r6-e{stroke:var(--orange);stroke-width:1.8}.r6-eh{fill:var(--orange)}
+</style><style>
+.m7-face{fill:var(--card);stroke:var(--text);stroke-width:1.2}.m7-tick{stroke:var(--text);stroke-width:.8}.m7-needle{stroke:var(--red);stroke-width:1.6;stroke-linecap:round}.m7-hub{fill:var(--text)}
+.m7-plate{fill:#5d6670;stroke:var(--text);stroke-width:1}.m7-go{fill:var(--green);fill-opacity:.55;stroke:var(--text);stroke-width:.8}.m7-nogo{fill:var(--red);fill-opacity:.55;stroke:var(--text);stroke-width:.8}
+.m7-leaf{fill:#c9a640;fill-opacity:.55;stroke:var(--text);stroke-width:1}.m7-ecc{fill:none;stroke:var(--orange);stroke-width:1.2;stroke-dasharray:3 2}
+.m7-pipe{stroke:var(--text);stroke-width:2.4;fill:none}.m7-bore{fill:var(--card);stroke:none}.m7-jet{stroke:var(--blue);stroke-width:1.6}.m7-jeth{fill:var(--blue)}
+.m7-lamp{fill:#f2c94c;stroke:var(--text);stroke-width:.6}.m7-reticle{stroke:var(--text);stroke-width:1.4;stroke-dasharray:2 2}.m7-lens{fill:var(--blue);fill-opacity:.25;stroke:var(--blue);stroke-width:1}
+.m7-beam{stroke:var(--red);stroke-width:1.4}.m7-beam2{stroke:var(--orange);stroke-width:1.4;stroke-dasharray:5 3}.m7-bs{fill:var(--blue);fill-opacity:.2;stroke:var(--text);stroke-width:1}
+.m7-bar{stroke:var(--text);stroke-width:4;stroke-linecap:round}.m7-light{fill:#f2c94c;opacity:.22}.m7-stripe{stroke:#f2c94c;stroke-width:2}.m7-glass{fill:var(--blue);fill-opacity:.2;stroke:var(--text);stroke-width:.8}
+.m7-unc{fill:var(--orange);fill-opacity:.55}.m7-dashc{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}
+.p7-shell{fill:var(--surface);stroke:var(--text);stroke-width:2}.p7-water{fill:var(--blue);fill-opacity:.28}.p7-he{fill:#7b5aa6}.m7-gun{stroke:var(--text);stroke-width:3;stroke-linecap:round}
+.p7-valve{stroke:var(--text);stroke-width:1.6;fill:none}.p7-red{fill:var(--red);opacity:.6}.p7-dev{fill:var(--muted)}
+.p7-yoke{fill:none;stroke:var(--text);stroke-width:5}.p7-pole{fill:var(--red);opacity:.7}.p7-field{fill:none;stroke:var(--blue);stroke-width:1;stroke-dasharray:3 2}.p7-mp{fill:var(--orange)}
+.p7-scan{fill:none;stroke:var(--green);stroke-width:1.2}.p7-el{stroke:var(--text);stroke-width:.8}.p7-src{fill:var(--orange);stroke:var(--text);stroke-width:.8}
+.p7-film{fill:#d6dbe0;stroke:var(--text);stroke-width:.6}.p7-dark{fill:#2b3138}.p7-coil{stroke:#c97a2b;stroke-width:1.8;fill:none}.p7-eddy{fill:none;stroke:var(--orange);stroke-width:1}
+.p7-scope{fill:none;stroke:var(--text);stroke-width:3;stroke-linecap:round}
+.p7-arm{stroke:var(--text);stroke-width:2.4}.p7-ghost{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}.p7-ghostc{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 2}
+.p7-notch{fill:var(--card);stroke:var(--text);stroke-width:1}.p7-band{fill:var(--orange);opacity:.12}.p7-spec{fill:#b8c2cf;stroke:var(--text);stroke-width:1}
+</style><style>
+.p8-seat{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 3}.p8-band{fill:var(--orange);opacity:.12}
+.p8-nylon{fill:#e8d9a8;stroke:var(--text);stroke-width:.8}.p8-hole{fill:var(--card);stroke:var(--text);stroke-width:.8}.p8-thr{stroke:var(--text);stroke-width:.7}
+.p8-serr{fill:none;stroke:var(--text);stroke-width:.9}.p8-wire{fill:none;stroke:#c97a2b;stroke-width:2}.p8-twist{stroke:#c97a2b;stroke-width:1}
+.p8-paint{stroke:var(--red);stroke-width:2.4}.p8-bump{fill:var(--orange);stroke:var(--text);stroke-width:.8}.p8-feeler{fill:var(--blue)}
+.p8-collar{fill:#c9a640;stroke:var(--text);stroke-width:.8}.p8-break{fill:none;stroke:var(--red);stroke-width:1.4}.p8-pin{fill:var(--muted)}
+.p8-spring{fill:none;stroke:var(--blue);stroke-width:1.6}.p8-shim{fill:#c9a640;stroke:var(--text);stroke-width:.6}
+.p8-tooth{fill:none;stroke:var(--text);stroke-width:1}.p8-shear{stroke:var(--red);stroke-width:2;stroke-dasharray:5 3}
+.p8-good{fill:none;stroke:var(--green);stroke-width:2}.p8-bore{fill:var(--card);stroke:var(--text);stroke-width:1}.p8-path{stroke:var(--orange);stroke-width:1.4;stroke-dasharray:4 3}
+.p8-ghost{fill:none;stroke:var(--red);stroke-width:.8;stroke-dasharray:2 2}
+.p8-coil{fill:none;stroke:var(--blue);stroke-width:1.6}.p8-bridge{fill:var(--surface);stroke:var(--text);stroke-width:1}.p8-window{fill:var(--card);stroke:var(--text);stroke-width:.8}
+.p8-cyl{fill:#9aa7b6;stroke:var(--text);stroke-width:1}.p8-piston{fill:var(--orange);fill-opacity:.6;stroke:var(--text);stroke-width:.8}
+.p8-pulse{stroke:var(--green);stroke-width:1.6;stroke-dasharray:6 3}.p8-key{fill:#c9a640;stroke:var(--text);stroke-width:1}
+.p8-shaft{fill:#8d99a8;stroke:var(--text);stroke-width:.8}.p8-split{stroke:var(--red);stroke-width:1.2;stroke-dasharray:3 2}.p8-screw{fill:var(--muted);stroke:var(--text);stroke-width:.8}
+.p8-ring{fill:#b8c2cf;stroke:var(--text);stroke-width:1}.p8-heat{fill:none;stroke:var(--red);stroke-width:1.4}
+.p8-glue{fill:#e8c34a}.p8-glueline{stroke:#e8c34a;stroke-width:3}.p8-flex{fill:none;stroke:var(--text);stroke-width:4}
+.p8-chip{fill:var(--orange)}.p8-coilw{fill:#c9cfd6;stroke:var(--text);stroke-width:.7}.p8-coilw2{fill:none;stroke:var(--text);stroke-width:2}
+.p8-tang{stroke:var(--red);stroke-width:2}.p8-notch{fill:var(--red)}.p8-ramp{stroke:var(--red);stroke-width:2}
+.p8-flow{fill:none;stroke:var(--orange);stroke-width:1.4}.p8-plastic{fill:#7fa7c9;fill-opacity:.45;stroke:var(--text);stroke-width:.8}
+.p8-tip{fill:var(--red);fill-opacity:.6;stroke:var(--text);stroke-width:.8}.p8-melt{fill:none;stroke:var(--red);stroke-width:1.2}.p8-ring2{fill:#c9a640;stroke:var(--text);stroke-width:.8}
+</style><div id="ins-figs" class="ins-sec"><div class="dg-col"><div class="machine-card"><div class="mc-title" style="color:var(--orange)">ברגים וקשיחים: איך כל אחד נאחז</div><div class="ct-grid"><div class="ct"><svg class="dg-mini" viewBox="0 0 110 74" aria-hidden="true"><rect class="q-part" x="8" y="18" width="40" height="38"/><rect class="c6-steel" x="20" y="8" width="16" height="48"/><path class="p8-tooth" d="M20,22 l-6,4 l6,4"/><path class="p8-tooth" d="M20,30 l-6,4 l6,4"/><path class="p8-tooth" d="M20,38 l-6,4 l6,4"/><path class="p8-tooth" d="M20,46 l-6,4 l6,4"/><text class="dg-ax" x="28" y="69" text-anchor="middle">⁧יוצר⁩</text><rect class="q-part" x="62" y="18" width="40" height="38"/><rect class="c6-steel" x="74" y="8" width="16" height="48"/><rect class="p8-hole" x="80" y="30" width="4" height="20"/><circle class="p8-chip" cx="94" cy="52" r="1.4"/><circle class="p8-chip" cx="97" cy="52" r="1.4"/><circle class="p8-chip" cx="100" cy="52" r="1.4"/><text class="dg-ax" x="82" y="69" text-anchor="middle">⁧חותך⁩</text></svg><b>בורג מבריג עצמית</b>בורג יוצר דוחק את החומר סביב קדח המוצא בלי שבבים. בורג חותך מסיר חומר כמו מברז, ומתאים כשמומנט ההכנסה של בורג יוצר גבוה מדי.</div><div class="ct"><svg class="dg-mini" viewBox="0 0 110 74" aria-hidden="true"><rect class="q-part" x="8" y="22" width="44" height="46"/><rect class="p8-bore" x="22" y="22" width="16" height="46"/><text class="dg-ax" x="30" y="16" text-anchor="middle">⁧רגיל⁩</text><rect class="q-part" x="58" y="22" width="44" height="46"/><rect class="p8-bore" x="68" y="22" width="24" height="46"/><circle class="p8-coilw" cx="70" cy="27" r="2.6"/><circle class="p8-coilw" cx="90" cy="31" r="2.6"/><circle class="p8-coilw" cx="70" cy="35" r="2.6"/><circle class="p8-coilw" cx="90" cy="39" r="2.6"/><circle class="p8-coilw" cx="70" cy="43" r="2.6"/><circle class="p8-coilw" cx="90" cy="47" r="2.6"/><circle class="p8-coilw" cx="70" cy="51" r="2.6"/><circle class="p8-coilw" cx="90" cy="55" r="2.6"/><circle class="p8-coilw" cx="70" cy="59" r="2.6"/><circle class="p8-coilw" cx="90" cy="63" r="2.6"/><text class="dg-ax" x="80" y="16" text-anchor="middle">STI</text></svg><b>ברז ⁦STI⁩</b>ברז להכנת חור לקשיח סליל: החור גדול יותר, כך שאחרי התקנת הקשיח מתקבלת הברגה בגודל הנומינלי. ברז רגיל לא מתאים.</div><div class="ct"><svg class="dg-mini" viewBox="0 0 110 74" aria-hidden="true"><path class="p8-coilw2" d="M24,16 q10,10 0,20 q-10,10 0,20"/><path class="p8-coilw2" d="M33,16 q10,10 0,20 q-10,10 0,20"/><path class="p8-coilw2" d="M42,16 q10,10 0,20 q-10,10 0,20"/><path class="p8-tang" d="M22,14 l-8,-8"/><text class="dg-ax" x="30" y="69" text-anchor="middle">⁧עם לשון⁩</text><path class="p8-coilw2" d="M68,16 q10,10 0,20 q-10,10 0,20"/><path class="p8-coilw2" d="M77,16 q10,10 0,20 q-10,10 0,20"/><path class="p8-coilw2" d="M86,16 q10,10 0,20 q-10,10 0,20"/><rect class="p8-notch" x="66" y="12" width="6" height="4"/><text class="dg-ax" x="80" y="69" text-anchor="middle">⁧בלי לשון⁩</text></svg><b>קשיח סליל ללא לשון</b>במקום לשון שצריך לשבור ולאסוף, יש חריץ הנעה בקצה הסליל. מתאים במקומות שבהם שבב או לשון שנשארה עלולים לגרום נזק.</div><div class="ct"><svg class="dg-mini" viewBox="0 0 110 74" aria-hidden="true"><rect class="q-part" x="8" y="8" width="94" height="26"/><path class="c6-steel" d="M10,34 l8,-14 l8,14"/><path class="c6-steel" d="M26,34 l8,-14 l8,14"/><path class="c6-steel" d="M42,34 l8,-14 l8,14"/><path class="c6-steel" d="M58,34 l8,-14 l8,14"/><path class="c6-steel" d="M74,34 l8,-14 l8,14"/><path class="c6-steel" d="M90,34 l8,-14 l8,14"/><line class="p8-ramp" x1="18" y1="20" x2="26" y2="16"/><line class="p8-ramp" x1="34" y1="20" x2="42" y2="16"/><line class="p8-ramp" x1="50" y1="20" x2="58" y2="16"/><line class="p8-ramp" x1="66" y1="20" x2="74" y2="16"/><line class="p8-ramp" x1="82" y1="20" x2="90" y2="16"/><line class="p8-ramp" x1="98" y1="20" x2="106" y2="16"/><text class="dg-ax" x="55" y="52" text-anchor="middle">⁧רמפה ⁦30°⁩ בשורש⁩</text></svg><b>הברגה נועלת ⁦Spiralock⁩</b>בשורש ההברגה הפנימית יש רמפה ב-⁦30°⁩. כשמגיע כוח הידוק, ראש השן של הבורג נלחץ אל הרמפה לאורך כל ההברגה, והמרווח הרדיאלי שמאפשר התרופפות נעלם. הבורג עצמו רגיל.</div><div class="ct"><svg class="dg-mini" viewBox="0 0 110 74" aria-hidden="true"><rect class="q-part" x="8" y="30" width="30" height="8"/><rect class="q-part" x="8" y="46" width="30" height="8"/><rect class="c6-steel" x="18" y="22" width="10" height="40"/><line class="m-arrow" x1="42" y1="42" x2="50" y2="42"/><path class="m-arrowhead" d="M50,42 L42.6,45.1 L42.6,38.9 Z"/><rect class="q-part" x="56" y="30" width="30" height="8"/><rect class="q-part" x="56" y="46" width="30" height="8"/><rect class="c6-steel" x="66" y="22" width="10" height="24"/><path class="c6-steel" d="M66,54 Q60,50 64,46 H78 Q82,50 76,54 Z"/><rect class="c6-steel" x="68" y="46" width="6" height="10"/></svg><b>אום חרוט עיוור</b>מתקינים מצד אחד בלבד: מבריגים כלי לתוך האום ומושכים, והגוף מתנפח מאחורי הלוח ונתפס בו. מתקבלת הברגה בפח דק או בפרופיל סגור.</div><div class="ct"><svg class="dg-mini" viewBox="0 0 110 74" aria-hidden="true"><rect class="q-part" x="8" y="40" width="94" height="10"/><rect class="c6-steel" x="36" y="22" width="38" height="18"/><rect class="c6-steel" x="44" y="40" width="22" height="18"/><path class="p8-flow" d="M44,46 l-5,3 l5,3 M66,46 l5,3 l-5,3"/><rect class="p8-hole" x="48" y="22" width="14" height="36"/></svg><b>מחבר לחיצה לפח</b>לוחצים אותו לחור בפח רקיע. החומר סביב החור זורם לתוך שקע בגוף המחבר, ושיניים או משושה מונעים סיבוב. הצד השני של הפח נשאר שטוח.</div><div class="ct"><svg class="dg-mini" viewBox="0 0 110 74" aria-hidden="true"><rect class="p8-plastic" x="8" y="30" width="94" height="36"/><rect class="c6-steel" x="42" y="30" width="26" height="30"/><line class="p8-thr" x1="42" y1="34" x2="68" y2="37"/><line class="p8-thr" x1="42" y1="40" x2="68" y2="43"/><line class="p8-thr" x1="42" y1="46" x2="68" y2="49"/><line class="p8-thr" x1="42" y1="52" x2="68" y2="55"/><rect class="p8-tip" x="46" y="6" width="18" height="22"/><path class="p8-melt" d="M36,30 q4,8 0,16 M74,30 q-4,8 0,16"/></svg><b>קשיח בהטמנה בחום</b>ראש חם מחמם את הקשיח, והפלסטיק סביבו נמס, זורם לתוך החריצים ומתקשה. מתאים לתרמופלסטיים בלבד.</div><div class="ct"><svg class="dg-mini" viewBox="0 0 110 74" aria-hidden="true"><rect class="p8-plastic" x="8" y="30" width="94" height="36"/><rect class="c6-steel" x="42" y="26" width="26" height="34"/><path class="p8-tooth" d="M42,32 l-3,3 l3,3 M68,32 l3,3 l-3,3"/><path class="p8-tooth" d="M42,39 l-3,3 l3,3 M68,39 l3,3 l-3,3"/><path class="p8-tooth" d="M42,46 l-3,3 l3,3 M68,46 l3,3 l-3,3"/><path class="p8-tooth" d="M42,53 l-3,3 l3,3 M68,53 l3,3 l-3,3"/><line class="m-arrow" x1="55" y1="6" x2="55" y2="22"/><path class="m-arrowhead" d="M55,22 L51.9,14.6 L58.1,14.6 Z"/></svg><b>קשיח לפלסטיק בלחיצה</b>נלחץ לחור בלי חימום, ונאחז בגלל החפיפה והגמישות של הפלסטיק. מהיר וזול, אבל אחיזה חלשה יותר מהטמנה בחום. גם קשיח על-קולי עובד כמו הטמנה בחום: רטט ממיס את הפלסטיק סביבו.</div><div class="ct"><svg class="dg-mini" viewBox="0 0 110 74" aria-hidden="true"><rect class="q-part" x="8" y="30" width="94" height="36"/><rect class="c6-steel" x="40" y="30" width="30" height="36"/><rect class="p8-ring2" x="34" y="30" width="42" height="10"/><line class="p8-thr" x1="36" y1="30" x2="36" y2="40"/><line class="p8-thr" x1="41" y1="30" x2="41" y2="40"/><line class="p8-thr" x1="46" y1="30" x2="46" y2="40"/><line class="p8-thr" x1="51" y1="30" x2="51" y2="40"/><line class="p8-thr" x1="56" y1="30" x2="56" y2="40"/><line class="p8-thr" x1="61" y1="30" x2="61" y2="40"/><line class="p8-thr" x1="66" y1="30" x2="66" y2="40"/><line class="p8-thr" x1="71" y1="30" x2="71" y2="40"/><rect class="p8-hole" x="48" y="30" width="14" height="36"/></svg><b>קשיח עם טבעת נעילה</b>מבריגים את הקשיח, ואז דוחפים טבעת משוננת סביב ראשו. השיניים הפנימיות של הטבעת תופסות את הקשיח, והחיצוניות ננעצות בחומר ומונעות סיבוב.</div></div><div class="dg-src">מקורות: <a href="https://www.machinedesign.com/fastening-joining/article/21834323/whats-the-difference-between-threadforming-and-threadcutting-tapping-screws" target="_blank" rel="noopener">⁦Machine Design⁩</a>; <a href="https://www.albanycountyfasteners.com/media/72/90/ce/1764685703/thread-repair-installation-guide.pdf" target="_blank" rel="noopener">מדריך התקנה ⁦HeliCoil⁩</a>; <a href="https://stanleyengineeredfastening.com/fasteners/inserts/wire-threaded-inserts/helicoil-tangless-screw-thread-inserts" target="_blank" rel="noopener">⁦STANLEY, Tangless⁩</a>; <a href="https://www.stanleyengineeredfastening.com/brands/optia/spiralock/technology" target="_blank" rel="noopener">⁦Spiralock⁩</a>; <a href="https://en.wikipedia.org/wiki/Rivet_nut" target="_blank" rel="noopener">ויקיפדיה, ⁦Rivet nut⁩</a>; <a href="https://www.pemnet.com/engineering-services/what-is-self-clinching-technology/" target="_blank" rel="noopener">⁦PEM⁩</a>; <a href="https://www.pemnet.com/products-overview/products-threaded-inserts/threaded-inserts-ultrasonic-heat-staking-inserts/" target="_blank" rel="noopener">⁦PEM⁩, קשיחים לפלסטיק</a>; <a href="https://www.pemnet.com/products/engineering-guides/four-ways-to-tackle-threaded-inserts-for-plastics/" target="_blank" rel="noopener">⁦PEM⁩, ארבע שיטות</a>; <a href="https://brevets-patents.ic.gc.ca/opic-cipo/cpd/eng/patent/1220370/summary.html" target="_blank" rel="noopener">פטנט ⁦Rosan⁩</a>. השרטוטים סכמטיים.</div></div><div class="machine-card"><div class="mc-title" style="color:var(--orange)">כוח שליפה</div><svg class="dg" viewBox="0 0 440 170" role="img" aria-labelledby="pul-t-he"><title id="pul-t-he">כוח שליפה: תלישה מול קריעת הבורג</title><rect class="q-part" x="30" y="60" width="180" height="100"/><rect class="c6-steel" x="102" y="20" width="36" height="140"/><path class="p8-tooth" d="M102,70 l-8,6 l8,6"/><path class="p8-tooth" d="M138,70 l8,6 l-8,6"/><path class="p8-tooth" d="M102,82 l-8,6 l8,6"/><path class="p8-tooth" d="M138,82 l8,6 l-8,6"/><path class="p8-tooth" d="M102,94 l-8,6 l8,6"/><path class="p8-tooth" d="M138,94 l8,6 l-8,6"/><path class="p8-tooth" d="M102,106 l-8,6 l8,6"/><path class="p8-tooth" d="M138,106 l8,6 l-8,6"/><path class="p8-tooth" d="M102,118 l-8,6 l8,6"/><path class="p8-tooth" d="M138,118 l8,6 l-8,6"/><path class="p8-tooth" d="M102,130 l-8,6 l8,6"/><path class="p8-tooth" d="M138,130 l8,6 l-8,6"/><path class="p8-tooth" d="M102,142 l-8,6 l8,6"/><path class="p8-tooth" d="M138,142 l8,6 l-8,6"/><line class="p8-shear" x1="94" y1="64" x2="94" y2="156"/><line class="p8-shear" x1="146" y1="64" x2="146" y2="156"/><line class="m-arrow" x1="120" y1="18" x2="120" y2="2"/><path class="m-arrowhead" d="M120,2 L123.1,9.4 L116.9,9.4 Z"/><text class="dg-name" x="130" y="12" text-anchor="start">F</text><line class="m-dim" x1="220" y1="66" x2="220" y2="156"/><text class="dg-name" x="226" y="114" text-anchor="start">Le</text><text class="dg-ax" x="260" y="60" text-anchor="start">⁧תלישה:⁩</text><text class="dg-lab" x="260" y="82" text-anchor="start">⁦F = τ · 0.5·π·Le·(d − 0.6495·P)⁩</text><text class="dg-ax" x="260" y="116" text-anchor="start">⁧קריעת הבורג:⁩</text><text class="dg-lab" x="260" y="138" text-anchor="start">⁦F = Rm · As⁩</text></svg><p class="dg-p">בורג בחור מוברג יכול להיכשל בשתי דרכים: ההברגה נתלשת, או הבורג נקרע. רוצים שהבורג ייקרע קודם, כי זה גלוי ולא משאיר חור הרוס. בחומר רך מאריכים את ההברגה, או מתקינים קשיח שמגדיל את קוטר הגזירה.</p></div><div class="machine-card" data-fig="pull-ex"><div class="mc-title" style="color:var(--orange)">דוגמה פתורה: מה ייכשל קודם</div><p class="dg-p">בורג ⁦M6⁩ בדרגה ⁦8.8⁩ בחור מוברג. מכניסים את חוזק הגזירה של החומר ואת אורך ההברגה. עם קשיח, מכניסים את הקוטר החיצוני של הקשיח במקום קוטר הבורג.</p><div class="ex-in"><label>קוטר שבו נגזרת ההברגה (מ"מ)<input data-ex="d" type="number" value="6" step="0.1" min="1" inputmode="decimal"></label><label>פסיעה (מ"מ)<input data-ex="p" type="number" value="1" step="0.05" min="0.2" inputmode="decimal"></label><label>אורך הברגה ⁦Le⁩ (מ"מ)<input data-ex="le" type="number" value="9" step="0.5" min="1" inputmode="decimal"></label><label>חוזק גזירה של החומר (מגה-פסקל)<input data-ex="tau" type="number" value="200" step="5" min="10" inputmode="decimal"></label><label>בורג<select data-ex="size"><option value="5|0.8">M5</option><option value="6|1" selected>M6</option><option value="8|1.25">M8</option><option value="10|1.5">M10</option><option value="12|1.75">M12</option></select></label><label>דרגת חוזק<select data-ex="cls"><option value="800" selected>8.8</option><option value="1040">10.9</option><option value="1220">12.9</option></select></label></div><div data-ex="out" aria-live="polite"></div><div class="dg-src">מקורות: שטח הגזירה ⁦0.5·π·Le·(d − 0.6495·P)⁩ לפי <a href="https://ns1.engineersedge.com/thread_strength/thread_bolt_stress_area_iso.htm" target="_blank" rel="noopener">⁦Engineers Edge⁩, ⁦ISO 898⁩</a>; ⁦Rm⁩ המזערי לפי ⁦ISO 898-1⁩ ב-<a href="https://optimas.com/technical-resources/mechanical-physical-properties-steel-fasteners/" target="_blank" rel="noopener">Optimas</a>; שטח המאמץ לפי <a href="https://help.solidworks.com/2017/English/SolidWorks/cworks/r_Tensile_Stress_Area_Bolt.htm" target="_blank" rel="noopener">SOLIDWORKS</a>. חוזק הגזירה של החומר הוא ערך הדגמה: הכניסו את הערך של החומר שלכם. השטח הוא גאומטרי, והשטח האפקטיבי קטן ממנו מעט.</div></div></div></div><!--/figs:ins-figs--><div id="ins-comparison" class="ins-sec">
 <div class="card"><div class="ctitle">📊 טבלת השוואה — כל סוגי הקשיחים</div>
 <div style="overflow-x:auto">
 <table>

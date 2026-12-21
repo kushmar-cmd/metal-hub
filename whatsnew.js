@@ -5,6 +5,27 @@
 (function () {
   var WN = [
 {
+ "d": "2026-12-21",
+ "g": [
+  {
+   "he": "עדכונים באתר",
+   "en": "Site updates",
+   "items": [
+    {
+     "he": "חיבורים: שרטוטים לשיטות הידוק, נעילה וסימון, מהדקים מיוחדים, תלישה והתרופפות, סדר הידוק ויישור אוגנים, מפתח מומנט ומותחן, מפתח מקבילי ותותב חרוטי, הדבקה וחורי מעבר, עם מחשבונים למקדם ההידוק, התארכות בורג, כוח לחיצה, חימום מסבים וקוטר מעגל ברגים",
+     "en": "Fasteners: drawings of tightening methods, locking and marking, special fasteners, stripping and loosening, tightening sequence and flange alignment, torque wrench and tensioner, parallel key and taper bush, bonding and clearance holes, with tightening factor, bolt elongation, press force, bearing heating and bolt circle calculators",
+     "u": "fasteners.html"
+    },
+    {
+     "he": "קשיחים: לשונית חדשה עם שרטוטים של ברגים מבריגים, ברז ⁦STI⁩, קשיח ללא לשון, ⁦Spiralock⁩, אום חרוט, מחבר לחיצה וקשיחים לפלסטיק, ומחשבון כוח שליפה",
+     "en": "Inserts: a new tab with drawings of self-tapping screws, the STI tap, tangless inserts, Spiralock, rivet nuts, self-clinching fasteners and plastic inserts, and a pull-out strength calculator",
+     "u": "inserts.html"
+    }
+   ]
+  }
+ ]
+},
+{
  "d": "2026-12-20",
  "g": [
   {

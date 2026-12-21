@@ -627,6 +627,68 @@
     out.innerHTML = step(T('עובי', 'Thickness'), fl('d', r(V, 0) + ' × ' + r(t, 2) + ' × 10⁻⁶ / 2 = ' + r(d / 1000, 5) + ' m')) +
       '<p class="ex-res">d ≈ ' + L(r(d, 2) + ' mm') + '</p>';
   };
+  // ---- batch 8: fasteners, assembly, inserts
+  function asOf(d, P) { return 0.7854 * Math.pow(d - 0.9382 * P, 2); }
+  CALC['alpha-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), mv = sel(c, 'm'), aA = parseFloat(mv), fmin = num(c, 'fmin'), sz = sel(c, 'size').split('|'), d = +sz[0], P = +sz[1], Rp = +sel(c, 'cls');
+    if (!(fmin > 0)) { bad(out, 'צריך כוח הידוק מזערי חיובי.', 'Enter a positive minimum preload.'); return; }
+    var As = asOf(d, P), fmax = aA * fmin, lim = 0.9 * Rp * As / 1000, ok = fmax <= lim;
+    out.innerHTML =
+      step(T('1. הכוח המרבי שהשיטה עלולה לתת', '1. The highest preload the method may give'), fl('Fmax', r(aA, 1) + ' × ' + r(fmin, 1) + ' = ' + r(fmax, 1) + ' kN')) +
+      step(T('2. גבול השוואה לבורג', '2. Comparison limit for the bolt'), fl('As', '0.7854·(' + d + ' − 0.9382·' + P + ')² = ' + r(As, 1) + ' mm²') + fl('0.9·Rp0.2·As', '0.9 × ' + Rp + ' × ' + r(As, 1) + ' = ' + r(lim, 1) + ' kN')) +
+      '<p class="ex-res">Fmax ≈ ' + L(r(fmax, 1) + ' kN') + (ok ? T(' · בתוך הגבול', ' · within the limit') : T(' · מעל הגבול: בורג גדול יותר, דרגה גבוהה יותר או שיטה מדויקת יותר', ' · over the limit: a larger bolt, a higher class or a more accurate method')) + '</p>';
+  };
+  CALC['stretch-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), F = num(c, 'f'), sz = sel(c, 'size').split('|'), d = +sz[0], P = +sz[1], Lf = num(c, 'l'), E = num(c, 'e');
+    if (!(F > 0 && Lf > 0 && E > 0)) { bad(out, 'צריך כוח, אורך ומודול חיוביים.', 'Enter a positive force, length and modulus.'); return; }
+    var As = asOf(d, P), dl = F * 1000 * Lf / (E * 1000 * As), sg = F * 1000 / As;
+    out.innerHTML =
+      step(T('1. שטח מאמץ', '1. Stress area'), fl('As', '0.7854·(' + d + ' − 0.9382·' + P + ')² = ' + r(As, 1) + ' mm²')) +
+      step(T('2. התארכות', '2. Elongation'), fl('ΔL', r(F * 1000, 0) + ' × ' + r(Lf, 0) + ' / (' + r(E * 1000, 0) + ' × ' + r(As, 1) + ') = ' + r(dl, 4) + ' mm')) +
+      step(T('3. מאמץ בבורג', '3. Bolt stress'), fl('σ', r(F * 1000, 0) + ' / ' + r(As, 1) + ' = ' + r(sg, 0) + ' MPa')) +
+      '<p class="ex-res">ΔL ≈ ' + L(r(dl * 1000, 0) + ' µm') + '</p>';
+  };
+  CALC['press-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), d = num(c, 'd'), D = num(c, 'dd'), Lc = num(c, 'l'), dl = num(c, 'dl'), E = num(c, 'e'), mu = num(c, 'mu');
+    if (!(d > 0 && D > d && Lc > 0 && dl > 0 && E > 0 && mu > 0)) { bad(out, 'צריך ערכים חיוביים וקוטר רכזת גדול מקוטר הציר.', 'Enter positive values and a hub diameter larger than the shaft.'); return; }
+    var p = E * 1000 * (dl / 1000) * (D * D - d * d) / (2 * d * D * D), F = Math.PI * d * Lc * mu * p, Tq = F * d / 2 / 1000;
+    out.innerHTML =
+      step(T('1. לחץ מגע', '1. Contact pressure'), fl('p', r(E * 1000, 0) + ' × ' + r(dl / 1000, 3) + ' × (' + r(D, 0) + '² − ' + r(d, 0) + '²) / (2 × ' + r(d, 0) + ' × ' + r(D, 0) + '²) = ' + r(p, 1) + ' MPa')) +
+      step(T('2. כוח לחיצה', '2. Press force'), fl('F', 'π × ' + r(d, 0) + ' × ' + r(Lc, 0) + ' × ' + r(mu, 2) + ' × ' + r(p, 1) + ' = ' + r(F / 1000, 1) + ' kN')) +
+      step(T('3. מומנט שהחיבור מעביר', '3. Torque the joint carries'), fl('T', r(F / 1000, 1) + ' kN × ' + r(d / 2, 1) + ' mm = ' + r(Tq, 0) + ' N·m')) +
+      '<p class="ex-res">F ≈ ' + L(r(F / 1000, 1) + ' kN') + ' · T ≈ ' + L(r(Tq, 0) + ' N·m') + '</p>';
+  };
+  CALC['heat-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), d = num(c, 'd'), dl = num(c, 'dl'), ta = num(c, 'ta'), al = num(c, 'al'), lim = +sel(c, 'kind');
+    if (!(d > 0 && dl >= 0 && al > 0 && ta > -30 && ta < 60)) { bad(out, 'צריך קוטר ומקדם חיוביים, חפיפה של אפס ומעלה וטמפרטורת חדר סבירה.', 'Enter a positive diameter and coefficient, an interference of zero or more and a sensible room temperature.'); return; }
+    var dT = (dl / 1000) / (al * 1e-6 * d), Tt = ta + dT + 30;
+    out.innerHTML =
+      step(T('1. עלייה שמבטלת את החפיפה', '1. Rise that cancels the interference'), fl('ΔT', r(dl / 1000, 3) + ' / (' + r(al, 1) + '×10⁻⁶ × ' + r(d, 0) + ') = ' + r(dT, 0) + ' K')) +
+      step(T('2. עם מרווח ביטחון', '2. With the safety margin'), fl('T', r(ta, 0) + ' + ' + r(dT, 0) + ' + 30 = ' + r(Tt, 0) + ' °C')) +
+      '<p class="ex-res">T ≈ ' + L(r(Tt, 0) + ' °C') + (Tt <= lim ? T(' · בתוך המגבלה', ' · within the limit') : T(' · מעל המגבלה של ⁦' + lim + '°C⁩: לבדוק שוב את החפיפה או לבחור שיטה אחרת', ' · over the ' + lim + ' °C limit: recheck the fit or use another method')) + '</p>';
+  };
+  CALC['bcd-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), D = num(c, 'bcd'), n = Math.round(num(c, 'n')), a0 = num(c, 'a0');
+    if (!(D > 0 && n >= 2 && n <= 24)) { bad(out, 'צריך קוטר חיובי ומספר חורים בין ⁦2⁩ ל-⁦24⁩.', 'Enter a positive diameter and 2 to 24 holes.'); return; }
+    var R = D / 2, rows = '';
+    for (var i = 0; i < n; i++) {
+      var a = (a0 + 360 * i / n) * Math.PI / 180, x = R * Math.cos(a), y = R * Math.sin(a);
+      rows += fl(T('חור ', 'hole ') + (i + 1), 'X = ' + r(Math.abs(x) < 5e-4 ? 0 : x, 3) + ' · Y = ' + r(Math.abs(y) < 5e-4 ? 0 : y, 3));
+    }
+    var ch = D * Math.sin(Math.PI / n);
+    out.innerHTML = step(T('קואורדינטות מהמרכז (מ"מ)', 'Coordinates from the centre (mm)'), rows) +
+      '<p class="ex-res">' + T('בין חורים סמוכים', 'Between adjacent holes') + ' ' + L(r(ch, 3) + ' mm') + '</p>';
+  };
+  CALC['pull-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), d = num(c, 'd'), P = num(c, 'p'), le = num(c, 'le'), tau = num(c, 'tau'), sz = sel(c, 'size').split('|'), db = +sz[0], Pb = +sz[1], Rm = +sel(c, 'cls');
+    if (!(d > 0 && P > 0 && le > 0 && tau > 0 && d > 0.65 * P)) { bad(out, 'צריך ערכים חיוביים.', 'Enter positive values.'); return; }
+    var Ath = 0.5 * Math.PI * le * (d - 0.6495 * P), Fs = tau * Ath / 1000, As = asOf(db, Pb), Fb = Rm * As / 1000, need = le * Fb / Fs;
+    out.innerHTML =
+      step(T('1. תלישת ההברגה', '1. Thread stripping'), fl('Ath', '0.5 × π × ' + r(le, 1) + ' × (' + r(d, 2) + ' − 0.6495 × ' + r(P, 2) + ') = ' + r(Ath, 1) + ' mm²') + fl('Fs', r(tau, 0) + ' × ' + r(Ath, 1) + ' = ' + r(Fs, 1) + ' kN')) +
+      step(T('2. קריעת הבורג', '2. Bolt fracture'), fl('As', r(As, 1) + ' mm²') + fl('Fb', r(Rm, 0) + ' × ' + r(As, 1) + ' = ' + r(Fb, 1) + ' kN')) +
+      '<p class="ex-res">' + (Fs > Fb ? T('הבורג ייקרע לפני שההברגה תיתלש', 'The bolt breaks before the thread strips') : T('ההברגה תיתלש לפני שהבורג ייקרע', 'The thread strips before the bolt breaks')) + '</p>' +
+      '<p class="ex-demo">' + T('אורך ההברגה שבו שני הכוחות שווים: ⁦' + r(need, 1) + '⁩ מ"מ.', 'Engagement at which the two forces are equal: ' + r(need, 1) + ' mm.') + '</p>';
+  };
   function runFig(cd) { var k = cd.getAttribute('data-fig'); if (CALC[k]) { CALC[k](cd); } }
   ['input', 'change'].forEach(function (ev) {
     document.addEventListener(ev, function (e) {
