@@ -1185,6 +1185,16 @@
       step(T('3. הפרש', '3. Difference'), fl('Δ', r(dA, 3) + ' − ' + r(dB, 3) + ' = ' + r(dA - dB, 3) + ' mm')) +
       '<p class="ex-res">' + T('הפרש בין החלקים ', 'Mismatch ') + L(r(Math.abs(dA - dB), 2) + ' mm') + '</p>';
   };
+  CALC['taylor-ex'] = function (c) {   // batch 25: Taylor tool life (Machinery's Handbook; KSU example)
+    var out = c.querySelector('[data-ex="out"]'), v1 = num(c, 'v1'), t1 = num(c, 't1'), n = num(c, 'n'), v2 = num(c, 'v2');
+    if (!(v1 > 0 && t1 > 0 && n > 0 && n < 1 && v2 > 0)) { bad(out, 'צריך מהירויות וזמן חיוביים, ו-⁦n⁩ בין ⁦0⁩ ל-⁦1⁩.', 'Enter positive speeds and time, and n between 0 and 1.'); return; }
+    var C = v1 * Math.pow(t1, n), t2 = Math.pow(C / v2, 1 / n);
+    out.innerHTML =
+      step(T('1. הקבוע ⁦C⁩', '1. The constant C'), fl('C', r(v1, 0) + ' × ' + r(t1, 2) + '^' + r(n, 2) + ' = ' + r(C, 1) + ' m/min')) +
+      step(T('2. חיי הכלי במהירות החדשה', '2. Tool life at the new speed'), fl('T2', '(' + r(C, 1) + ' / ' + r(v2, 0) + ')^(1/' + r(n, 2) + ') = ' + r(t2, 1) + ' min')) +
+      step(T('3. השוואה', '3. Comparison'), fl('T2/T1', r(t2 / t1, 2))) +
+      '<p class="ex-res">' + T('חיי כלי ', 'Tool life ') + L(r(t2, 1) + ' min') + '</p>';
+  };
   function runFig(cd) { var k = cd.getAttribute('data-fig'); if (CALC[k]) { CALC[k](cd); } }
   ['input', 'change'].forEach(function (ev) {
     document.addEventListener(ev, function (e) {

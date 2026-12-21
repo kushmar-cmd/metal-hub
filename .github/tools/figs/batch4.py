@@ -73,7 +73,7 @@ def milling_params():
     o.append('<line class="m-dim" x1="%d" y1="60" x2="%d" y2="80"/>' % (cx + R + 10, cx + R + 10)); o.append(text(cx + R + 14, 74, 'ae', 'dg-name'))
     o.append(arrow(cx - 20, cy + 70, cx + 30, cy + 70)); o.append(text(cx + 5, cy + 88, 'vf = fz · z · n', 'dg-lab', 'middle'))
     o.append('<path class="m-ang" d="M%d,%d A40,40 0 0,1 %d,%d" fill="none"/>' % (cx - 28, cy + 28, cx + 28, cy + 28))
-    o.append(text(cx, cy + 4, 'n', 'dg-name', 'middle'))
+    o.append(text(cx, cy + 4, 'n', 'dg-name m4-on', 'middle'))
     o.append(text(330, 210, T('מבט מלמעלה', 'top view'), 'dg-ax', 'middle'))
     o.append('</svg>')
     return ''.join(o)
@@ -113,7 +113,7 @@ def tool_angles():
     o.append('<path class="m-tool" d="M120,130 L150,40 L96,40 Z"/>')
     o.append('<path class="m-chip" d="M120,130 Q132,96 150,70 L162,78 Q140,104 126,132 Z"/>')
     o.append('<line class="dg-dash" x1="120" y1="130" x2="120" y2="30"/><line class="dg-dash" x1="120" y1="130" x2="200" y2="130"/>')
-    o.append(text(138, 50, 'γ', 'dg-name')); o.append(text(103, 92, 'β', 'dg-name')); o.append(text(76, 118, 'α', 'dg-name'))
+    o.append(text(138, 50, 'γ', 'dg-name m4-on')); o.append(text(103, 92, 'β', 'dg-name m4-on')); o.append(text(76, 118, 'α', 'dg-name'))
     o.append('<line class="dg-dash" x1="120" y1="130" x2="40" y2="130"/>')
     o.append(text(120, 210, T('חתך בכלי', 'section through the edge'), 'dg-ax', 'middle'))
     # plan view: entering angle and nose radius
@@ -121,7 +121,7 @@ def tool_angles():
     o.append('<line class="dg-dash" x1="250" y1="130" x2="430" y2="130"/>')
     o.append('<path class="m-ang" d="M286,130 A30,30 0 0,1 293,104" fill="none"/>')
     o.append(text(270, 122, 'κr', 'dg-name'))
-    o.append('<circle class="dg-dash" cx="330" cy="112" r="18" fill="none"/>'); o.append(text(330, 160, 'rε', 'dg-name', 'middle'))
+    o.append('<circle class="dg-dash" cx="330" cy="112" r="18" fill="none"/>'); o.append(text(330, 146, 'rε', 'dg-name', 'middle'))
     o.append(arrow(400, 160, 300, 160)); o.append(text(350, 178, T('הזנה', 'feed'), 'dg-ax', 'middle'))
     o.append(text(345, 210, T('מבט מלמעלה על קצה הכלי', 'top view of the tool tip'), 'dg-ax', 'middle'))
     o.append('</svg>')
@@ -197,6 +197,8 @@ def machining_tab():
             'code layout per ISO 1832, as explained by ' + a('https://www.protool-ltd.co.uk/blogs/blog/iso-turning-insert-nomenclature', 'Protool') + '; N = 0° clearance per ' + a('https://mscdirect.com/betterMRO/msc-generate-pdf/17741', 'MSC') + '. Exact values for each letter in the maker\'s table.')))
     if getattr(B, 'MCH_EXTRA_FIGS', None):  # batch 14 adds its machining drawings here
         h.append(B.MCH_EXTRA_FIGS())
+    if getattr(B, 'MCH_EXTRA_FIGS2', None):  # batch 25 cutting tools
+        h.append(B.MCH_EXTRA_FIGS2())
     h.append(models([('חריטה', 'Turning', [('lathe', 'מחרטת ⁦CNC⁩'), ('conventional-lathe', 'מחרטה קונבנציונלית'), ('swiss', 'מחרטה שוויצרית'), ('vtl', 'מחרטה אנכית'), ('multispindle-lathe', 'מחרטה רב-צירית'), ('millturn', 'חריטה-כרסום')]),
                      ('כרסום', 'Milling', [('vmc-3axis', 'מרכז עיבוד אנכי'), ('cnc-5axis', 'חמישה צירים'), ('knee-mill', 'כרסומת קונבנציונלית'), ('gantry-mill', 'כרסומת גשר'), ('hmc-pallet', 'מרכז עיבוד אופקי'), ('hbm-7axis', 'כרסומת בורינג')]),
                      ('קידוח', 'Drilling', [('pillar-drill', 'מקדחה עמודית'), ('gun-drilling', 'קידוח עמוק')]),
@@ -428,6 +430,7 @@ def mfgtech_tab():
 
 
 CSS4 = '''<style>
+.dg text.m4-on{fill:#1f2328}
 .m-tool2{fill:var(--card);stroke:var(--muted);stroke-dasharray:4 3}.m-weld{fill:var(--orange);opacity:.85;stroke:var(--orange)}.m-pen{fill:var(--red);opacity:.7}
 .m-dim2{stroke:var(--red);stroke-width:2}.ic-box{fill:var(--surface);stroke:var(--orange)}.ic-code{font:700 20px ui-monospace,Menlo,Consolas,monospace;fill:var(--text)}
 .ws-all{fill:none;stroke:var(--text);stroke-width:1.5}.ws-flag{fill:var(--text)}

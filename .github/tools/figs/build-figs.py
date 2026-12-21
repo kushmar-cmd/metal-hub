@@ -290,7 +290,7 @@ def chip():
             '<line class="m-dim" x1="40" y1="150" x2="40" y2="180"/><line class="m-dim" x1="34" y1="150" x2="46" y2="150"/><line class="m-dim" x1="34" y1="180" x2="46" y2="180"/>' +
             text(52, 170, 'h') + text(140, 235, lab('חומר העבודה', 'workpiece'), 'dg-reg', 'middle') + text(390, 112, lab('כלי', 'tool'), 'dg-reg dark', 'middle') +
             text(278, 30, lab('שבב', 'chip'), 'dg-reg', 'middle') + text(228, 196, lab('מישור גזירה φ', 'shear plane φ'), 'dg-lab', 'end') +
-            '<line class="m-lead" x1="232" y1="190" x2="262" y2="166"/>' + text(318, 132, 'γ') + text(378, 176, 'α') +
+            '<line class="m-lead" x1="232" y1="190" x2="262" y2="166"/>' + text(318, 132, 'γ', 'dg-lab dark') + text(380, 197, 'α') +
             '<path class="m-arrow" d="M150,120 L90,120"/><path class="m-arrowhead" d="M90,120 l9,-5 v10z"/>' +
             text(120, 112, lab('תנועת הכלי', 'tool motion'), 'dg-lab', 'middle') + '</svg>')
 
@@ -537,6 +537,10 @@ def main():
         b24 = _u.module_from_spec(_spec24); _spec24.loader.exec_module(b24); b24.B = sys.modules[__name__]
         global PRS_EXTRA_FIGS
         PRS_EXTRA_FIGS = b24.prs_extra_figs   # batch 24 cards inside batch 7's pressure tab
+        _spec25 = _u.spec_from_file_location('batch25', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch25.py'))
+        b25 = _u.module_from_spec(_spec25); _spec25.loader.exec_module(b25); b25.B = sys.modules[__name__]
+        global MCH_EXTRA_FIGS2
+        MCH_EXTRA_FIGS2 = b25.mch_extra_figs2   # batch 25 cards inside batch 4's machining tab
         global HY_EXTRA_FIGS
         HY_EXTRA_FIGS = b21.hy_extra_figs   # batch 21 cards inside batch 5's hydraulics tab
         global MFG_EXTRA_FIGS2

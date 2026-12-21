@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "כלי חיתוך בלשונית הגאומטריה והכלים: מקדח לולייני, מרחיב, סוגי כרסומי קצה, אינסרט ⁦Wiper⁩, מוט חריטה פנימית, קונוס ⁦BT⁩ מול ⁦HSK⁩ ומשוואת טיילור עם מחשבון חיי כלי",
+     "en": "Cutting tools in the geometry and tools tab: twist drill, reamer, end mill types, wiper insert, boring bar, BT against HSK tapers and the Taylor equation with a tool life calculator",
+     "u": "machining.html"
+    },
+    {
      "he": "קריוגניקה וואקום בדף הלחץ: מבנה גבישי ומעבר משיך-שביר, בידוד רב-שכבתי, שסתום עם מכסה מוארך, חיבורי ⁦KF⁩ ו-⁦CF⁩ ומשאבת ואקום, עם מחשבון כיווץ תרמי בקור",
      "en": "Cryogenics and vacuum on the pressure page: crystal structure and the ductile-brittle transition, multi-layer insulation, the extended bonnet valve, KF and CF fittings and a vacuum pump, with a cryogenic contraction calculator",
      "u": "pressure.html"
