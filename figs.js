@@ -1174,6 +1174,17 @@
       step(T('3. טמפרטורת החימום', '3. Heating temperature'), fl('T', r(t0, 0) + ' + ' + r(dT, 0) + ' = ' + r(t0 + dT, 0) + ' °C')) +
       '<p class="ex-res">' + T('לחמם את הרכזת עד בערך ', 'Heat the hub to about ') + L(r(t0 + dT, 0) + ' °C') + '</p>';
   };
+  CALC['cc-ex'] = function (c) {   // batch 24: cryogenic contraction (Edeskuty & Stewart; arXiv 2204.08111)
+    var out = c.querySelector('[data-ex="out"]'), Lm = num(c, 'L'), A = sel(c, 'a'), Bm = sel(c, 'b');
+    var k = { al77: 0.393, al4: 0.415, fe: 0.3, si: 0.023 }, nm = { al77: 'Al 77 K', al4: 'Al 4 K', fe: 'Fe', si: 'Si 77 K' };
+    if (!(Lm > 0) || !(A in k) || !(Bm in k)) { bad(out, 'צריך אורך חיובי.', 'Enter a positive length.'); return; }
+    var dA = Lm * k[A] / 100, dB = Lm * k[Bm] / 100;
+    out.innerHTML =
+      step(T('1. כיווץ חומר א', '1. Material A contraction'), fl(nm[A], r(Lm, 1) + ' × ' + r(k[A], 3) + '% = ' + r(dA, 3) + ' mm')) +
+      step(T('2. כיווץ חומר ב', '2. Material B contraction'), fl(nm[Bm], r(Lm, 1) + ' × ' + r(k[Bm], 3) + '% = ' + r(dB, 3) + ' mm')) +
+      step(T('3. הפרש', '3. Difference'), fl('Δ', r(dA, 3) + ' − ' + r(dB, 3) + ' = ' + r(dA - dB, 3) + ' mm')) +
+      '<p class="ex-res">' + T('הפרש בין החלקים ', 'Mismatch ') + L(r(Math.abs(dA - dB), 2) + ' mm') + '</p>';
+  };
   function runFig(cd) { var k = cd.getAttribute('data-fig'); if (CALC[k]) { CALC[k](cd); } }
   ['input', 'change'].forEach(function (ev) {
     document.addEventListener(ev, function (e) {

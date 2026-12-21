@@ -492,6 +492,8 @@ def prs_tab():
         p('מותחים דגימה בקצב קבוע ורושמים כוח והתארכות. מהעקומה קוראים את המודול (השיפוע בתחום האלסטי), את חוזק הכניעה, את חוזק המתיחה (השיא), ואת ההתארכות עד שבר. אחרי השיא הדגימה מתחילה להיצר במקום אחד עד שהיא נשברת.',
           'A specimen is pulled at a steady rate while force and extension are recorded. The curve gives the modulus (the slope in the elastic range), the yield strength, the tensile strength (the peak) and the elongation at break. After the peak the specimen starts to neck in one place until it breaks.') +
         src(a('https://en.wikipedia.org/wiki/Tensile_testing', 'ויקיפדיה, ⁦Tensile testing⁩') + '; התקן למתכות: ⁦ISO 6892-1⁩. העקומה סכמטית, בלי מספרים.', a('https://en.wikipedia.org/wiki/Tensile_testing', 'Wikipedia, Tensile testing') + '; the standard for metals: ISO 6892-1. The curve is schematic, with no numbers.')))
+    if getattr(B, 'PRS_EXTRA_FIGS', None):  # batch 24 cryogenics and vacuum drawings
+        h.append(B.PRS_EXTRA_FIGS())
     h.append('</div></div>')
     return B.svg_text_fix(''.join(h))
 

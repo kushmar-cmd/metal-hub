@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "קריוגניקה וואקום בדף הלחץ: מבנה גבישי ומעבר משיך-שביר, בידוד רב-שכבתי, שסתום עם מכסה מוארך, חיבורי ⁦KF⁩ ו-⁦CF⁩ ומשאבת ואקום, עם מחשבון כיווץ תרמי בקור",
+     "en": "Cryogenics and vacuum on the pressure page: crystal structure and the ductile-brittle transition, multi-layer insulation, the extended bonnet valve, KF and CF fittings and a vacuum pump, with a cryogenic contraction calculator",
+     "u": "pressure.html"
+    },
+    {
      "he": "טיב פני שטח: שרטוטים חדשים בלשונית השרטוטים: אורך סינון ⁦λc⁩ ואורך מדידה, ⁦Rq⁩ ו-⁦Rt⁩, אסימטריה ויחס חומר (עקומת אבוט), שטח מגע אמיתי, כוויית השחזה וסוגי גרדים",
      "en": "Surface texture: new drawings in the drawings tab: cutoff λc and evaluation length, Rq and Rt, skewness and material ratio (Abbott curve), real contact area, grinding burn and burr types",
      "u": "surface.html"

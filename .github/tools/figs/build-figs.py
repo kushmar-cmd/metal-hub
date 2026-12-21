@@ -533,6 +533,10 @@ def main():
         b23 = _u.module_from_spec(_spec23); _spec23.loader.exec_module(b23); b23.B = sys.modules[__name__]
         global SRF_EXTRA_FIGS
         SRF_EXTRA_FIGS = b23.srf_extra_figs   # batch 23 cards inside batch 2's surface tab
+        _spec24 = _u.spec_from_file_location('batch24', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch24.py'))
+        b24 = _u.module_from_spec(_spec24); _spec24.loader.exec_module(b24); b24.B = sys.modules[__name__]
+        global PRS_EXTRA_FIGS
+        PRS_EXTRA_FIGS = b24.prs_extra_figs   # batch 24 cards inside batch 7's pressure tab
         global HY_EXTRA_FIGS
         HY_EXTRA_FIGS = b21.hy_extra_figs   # batch 21 cards inside batch 5's hydraulics tab
         global MFG_EXTRA_FIGS2
