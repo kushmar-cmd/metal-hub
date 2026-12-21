@@ -505,6 +505,11 @@ def main():
         b10 = _u.module_from_spec(_spec10); _spec10.loader.exec_module(b10); b10.B = sys.modules[__name__]
         _spec11 = _u.spec_from_file_location('batch11', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch11.py'))
         b11 = _u.module_from_spec(_spec11); _spec11.loader.exec_module(b11); b11.B = sys.modules[__name__]
+        _spec12 = _u.spec_from_file_location('batch12', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'batch12.py'))
+        b12 = _u.module_from_spec(_spec12); _spec12.loader.exec_module(b12); b12.B = sys.modules[__name__]
+        global WLD_EXTRA_FIGS, WLD_EXTRA_EX
+        WLD_EXTRA_FIGS = b12.wld_extra_figs   # batch 12 cards inside batch 4's welding tab
+        WLD_EXTRA_EX = b12.wld_extra_ex
         global FST_EXTRA
         FST_EXTRA = lambda: b8.fst_extra(b6.CSS6 + b7.CSS7)  # batch 8 cards inside batch 3's fasteners tab
         for mod, extra_css in ((b2, b2.CSS2), (b3, b2.CSS2 + b3.CSS3), (b4, b2.CSS2 + b3.CSS3 + b4.CSS4), (b5, b2.CSS2 + b3.CSS3 + b4.CSS4 + b5.CSS5),

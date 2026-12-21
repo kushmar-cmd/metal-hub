@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "ריתוך: שרטוטים חדשים בלשונית השרטוטים: ארבעה תהליכי קשת בחתך, בליטת תיל, האזור המושפע מחום, טיפול חום אחרי ריתוך, ריתוך פקק, חריץ ותפר רציף, פגמים וסדק מימן, סטיית קשת, נענוע, מיגון שורש, ריקוע, הלחמה רכה ועיוות, עם מחשבון חימום מוקדם",
+     "en": "Welding: new drawings in the drawings tab: four arc processes in section, stick-out, the heat-affected zone, PWHT, plug, slot and seam welds, defects and hydrogen cracking, arc blow, weaving, back purging, peening, soldering and distortion, with a preheat calculator",
+     "u": "welding.html"
+    },
+    {
      "he": "קורס קריאת שרטוט: מקטע שרטוטים חדש מתחת לפרקים: גיליון וכותרת, היטל בזווית ראשונה ושלישית, סוגי קווים, חתכים, מבטים, מבט מפורק, שיטות מימוד, ציוני חורים והברגות, קווי תבנית וסמלי מימוד",
      "en": "Drawing reading course: a new drawings section under the chapters: sheet and title block, first and third angle projection, line types, sections, views, exploded view, dimensioning methods, hole and thread callouts, mold lines and dimensioning symbols",
      "u": "drawing-course.html"

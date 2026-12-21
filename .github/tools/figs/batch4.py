@@ -287,7 +287,7 @@ def symbol_fig():
     o.append(text(300, 120, T('סמל על הקו הרציף = צד החץ', 'symbol on the solid line = arrow side'), 'dg-lab', 'middle'))
     o.append(text(196, 30, T('דגל: ריתוך בשטח', 'flag: site weld'), 'dg-lab'))
     o.append(text(140, 92, T('עיגול: מסביב', 'circle: all round'), 'dg-lab', 'end'))
-    o.append(text(392, 98, T('זנב: תהליך', 'tail: process'), 'dg-lab'))
+    o.append(text(432, 104, T('זנב: תהליך', 'tail: process'), 'dg-lab', 'end'))
     o.append(text(220, 186, T('⁦a5⁩ = גרון ⁦5⁩ מ"מ, תפר פינה בצד החץ, בתהליך ⁦135⁩', 'a5 = 5 mm throat, fillet on the arrow side, process 135'), 'dg-ax', 'middle'))
     o.append('</svg>')
     return ''.join(o)
@@ -305,6 +305,8 @@ def welding_tab():
         p('בתקן הבינלאומי יש לקו הייחוס קו מקווקו מקביל. סמל שנוגע בקו הרציף פירושו ריתוך בצד שהחץ נוגע בו, וסמל על הקו המקווקו פירושו ריתוך בצד השני. בתקן האמריקאי אין קו מקווקו: מתחת לקו זה צד החץ.', 'In the international standard the reference line has a parallel dashed line. A symbol on the solid line means welding on the side the arrow touches; on the dashed line, the other side. The American standard has no dashed line: below the line is the arrow side.') +
         src('הקו המקווקו כסימן לצד השני לפי ' + a('https://www.twi-global.com/technical-knowledge/job-knowledge/weld-symbols', 'TWI') + ' ו-' + a('https://app.aws.org/forum/topic_show.pl?pid=71087', 'פורום ⁦AWS⁩') + '; דגל, עיגול וזנב לפי ' + a('https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/suos2011/SUOS2011_annex_c.pdf', 'נספח ⁦C⁩ של מדריך הפלדה של הונג קונג') + '. ⁦135⁩ הוא ⁦MAG⁩ בטבלת המספרים של ⁦ISO 4063⁩ (' + a('https://vibromera.eu/?p=100308', 'רשימת תהליכים') + ').',
             'the dashed line for the other side per ' + a('https://www.twi-global.com/technical-knowledge/job-knowledge/weld-symbols', 'TWI') + ' and an ' + a('https://app.aws.org/forum/topic_show.pl?pid=71087', 'AWS forum answer') + '; flag, circle and tail per ' + a('https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/suos2011/SUOS2011_annex_c.pdf', 'annex C of the Hong Kong steel code') + '. 135 is MAG in the ISO 4063 numbering (' + a('https://vibromera.eu/?p=100308', 'process list') + ').')))
+    if getattr(B, 'WLD_EXTRA_FIGS', None):  # batch 12 adds its welding drawings here
+        h.append(B.WLD_EXTRA_FIGS())
     h.append(models([('ריתוך', 'Welding', [('robot-welding', 'תא ריתוך רובוטי'), ('laser-welding', 'ריתוך לייזר'), ('spot-welder', 'ריתוך נקודות'), ('friction-stir-welding', 'ריתוך ערבול בחיכוך'), ('electron-beam-welding', 'ריתוך בקרן אלקטרונים'), ('vacuum-brazing-furnace', 'הלחמה קשה בוואקום'), ('wire-arc-additive', 'בנייה בקשת וחוט')])]))
     proc = ''.join('<option value="%s"%s>%s</option>' % (k, ' selected' if k == '0.8m' else '', lab) for k, lab in (
         ('0.8m', T('⁦MAG⁩ / ⁦MIG⁩ (⁦k = 0.8⁩)', 'MAG / MIG (k = 0.8)')), ('0.8s', T('אלקטרודה מצופה (⁦k = 0.8⁩)', 'MMA (k = 0.8)')), ('1.0', T('קשת שקועה (⁦k = 1.0⁩)', 'SAW (k = 1.0)')), ('0.6', T('⁦TIG⁩ (⁦k = 0.6⁩)', 'TIG (k = 0.6)'))))
@@ -324,6 +326,8 @@ def welding_tab():
              '<div data-ex="out" aria-live="polite"></div>' +
              src('⁦CE = C + Mn/6 + (Cr+Mo+V)/5 + (Ni+Cu)/15⁩ שאומץ על ידי ⁦IIW⁩ לפי ' + a('https://www.twi-global.com/technical-knowledge/faqs/faq-what-is-the-difference-between-the-various-carbon-equivalent-formulae-used-in-relation-to-hydrogen-cracking', 'TWI') + '; טבלת יכולת הריתוך לפי ' + a('https://en.wikipedia.org/wiki/Equivalent_carbon_content', 'ויקיפדיה') + '. הנוסחה מתאימה לפלדות פחמן ופחמן-מנגן, לא לפלדות ⁦Cr-Mo⁩. ההרכב בדוגמה הוא ערכי הדגמה.',
                  'CE = C + Mn/6 + (Cr+Mo+V)/5 + (Ni+Cu)/15 as adopted by the IIW per ' + a('https://www.twi-global.com/technical-knowledge/faqs/faq-what-is-the-difference-between-the-various-carbon-equivalent-formulae-used-in-relation-to-hydrogen-cracking', 'TWI') + '; the weldability bands per ' + a('https://en.wikipedia.org/wiki/Equivalent_carbon_content', 'Wikipedia') + '. Suited to carbon and C-Mn steels, not Cr-Mo steels. The composition shown is a demo.') + '</div>')
+    if getattr(B, 'WLD_EXTRA_EX', None):  # batch 12 worked example after the carbon equivalent
+        h.append(B.WLD_EXTRA_EX())
     h.append('</div></div>')
     return B.svg_text_fix(''.join(h))
 

@@ -1,5 +1,5 @@
 """Batch 8: fasteners and assembly (cards appended to the fasteners page tab "figs" through B.FST_EXTRA) and threaded
-inserts (inserts page, tab "figs"). Calculations in figs.js: CALC['heat-ex'], 'press-ex', 'bcd-ex', 'stretch-ex',
+inserts (inserts page, tab "figs"). Calculations in figs.js: CALC['bheat-ex'] (bearing heating; 'heat-ex' is batch 4's welding heat input), 'press-ex', 'bcd-ex', 'stretch-ex',
 'alpha-ex', 'pull-ex'."""
 import math
 
@@ -430,7 +430,7 @@ def fst_cards():
     h.append(card(T('חימום מסבים להרכבה', 'Bearing induction heating'), heat_fig() +
         p('במקום ללחוץ מסב על ציר בהרכבה צמודה, מחממים את הטבעת הפנימית עד שהיא גדלה מעבר לחפיפה, ומחליקים אותה בתנועה אחת עד הכתף. הטמפרטורה מוגבלת כדי לא לפגוע במבנה ובקשיות של הפלדה.', 'Instead of pressing a bearing onto an interference fit, the inner ring is heated until it grows past the interference, and slid in one movement up to the shoulder. The temperature is limited so as not to change the structure and hardness of the steel.') +
         src(a('https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/catalogue_1/downloads_6/mh1_thermal_mounting_de_en.pdf', '⁦Schaeffler⁩, ⁦Thermal mounting⁩') + '.', a('https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/catalogue_1/downloads_6/mh1_thermal_mounting_de_en.pdf', 'Schaeffler, Thermal mounting') + '.')))
-    h.append(ex_card('heat-ex', T('דוגמה פתורה: לאיזו טמפרטורה לחמם את המסב', 'Worked example: how hot to heat the bearing'),
+    h.append(ex_card('bheat-ex', T('דוגמה פתורה: לאיזו טמפרטורה לחמם את המסב', 'Worked example: how hot to heat the bearing'),
         p('מחשבים כמה מעלות צריך כדי שהקדח יגדל בחפיפה המרבית, ומוסיפים ⁦30⁩ מעלות מרווח ביטחון.', 'Work out the rise that makes the bore grow by the maximum interference, then add a 30 K safety margin.'),
         [inp('קוטר הקדח ⁦d⁩ (מ"מ)', 'Bore diameter d (mm)', 'd', '50', 1, 1), inp('חפיפה מרבית (מיקרון)', 'Maximum interference (µm)', 'dl', '30', 1, 0),
          inp('טמפרטורת החדר (°C)', 'Room temperature (°C)', 'ta', '20', 1), inp('⁦α⁩ של הפלדה (⁦10⁻⁶⁩ לקלווין)', 'Steel α (10⁻⁶/K)', 'al', '12', 0.1, 1),

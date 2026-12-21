@@ -10,6 +10,7 @@
      examples (bearings/hydraulics/stress, tab "figs").
    - Pareto, 2² DOE (fmea); Cp/Cpk, DPMO, acceptance sampling (inspection "qfigs"); case depth (heat); WFT/coverage, Faraday
      (coatings); galvanic pair, PREN, corrosion rate and allowance (corrosion) - batch 6.
+   - Preheat by EN 1011-2 method B (welding tab "figs") - batch 12.
    Formulas: Sandvik Coromant turning formulas and specific cutting force; kc1/mc from the Sandvik table
    quoted on Wikipedia "Cutting force (machining)". Vc ranges: the carbide turning column of the site's table. */
 (function () {
@@ -658,7 +659,7 @@
       step(T('3. מומנט שהחיבור מעביר', '3. Torque the joint carries'), fl('T', r(F / 1000, 1) + ' kN × ' + r(d / 2, 1) + ' mm = ' + r(Tq, 0) + ' N·m')) +
       '<p class="ex-res">F ≈ ' + L(r(F / 1000, 1) + ' kN') + ' · T ≈ ' + L(r(Tq, 0) + ' N·m') + '</p>';
   };
-  CALC['heat-ex'] = function (c) {
+  CALC['bheat-ex'] = function (c) {
     var out = c.querySelector('[data-ex="out"]'), d = num(c, 'd'), dl = num(c, 'dl'), ta = num(c, 'ta'), al = num(c, 'al'), lim = +sel(c, 'kind');
     if (!(d > 0 && dl >= 0 && al > 0 && ta > -30 && ta < 60)) { bad(out, 'צריך קוטר ומקדם חיוביים, חפיפה של אפס ומעלה וטמפרטורת חדר סבירה.', 'Enter a positive diameter and coefficient, an interference of zero or more and a sensible room temperature.'); return; }
     var dT = (dl / 1000) / (al * 1e-6 * d), Tt = ta + dT + 30;
@@ -773,6 +774,32 @@
       step(T('3. מילוי', '3. Gland fill'), fl(T('מילוי', 'fill'), 'π × ' + r(cs2, 2) + '² / 4 / (' + r(h, 2) + ' × ' + r(w, 2) + ') = ' + r(fill, 1) + '%' + ok(fill >= 65 && fill <= 85) + T(' (⁦65–85%⁩, יעד ⁦75%⁩)', ' (65–85%, target 75%)'))) +
       step(T('4. שחילה', '4. Extrusion'), fl(T('רווח ⁦' + r(gap, 2) + '⁩ מ"מ', 'gap ' + r(gap, 2) + ' mm'), gapTxt)) +
       '<p class="ex-res">' + T('לחיצה ', 'Squeeze ') + L(r(sqp, 1) + '%') + ' · ' + T('מילוי ', 'fill ') + L(r(fill, 0) + '%') + '</p>';
+  };
+  /* ---------- batch 12: preheat by EN 1011-2 method B (CET), as given by Dillinger ---------- */
+  CALC['preheat-ex'] = function (c) {
+    var out = c.querySelector('[data-ex="out"]'), v = {};
+    ['c', 'mn', 'mo', 'cr', 'cu', 'ni', 'd', 'hd', 'q'].forEach(function (k) { v[k] = num(c, k); });
+    if (['c', 'mn', 'mo', 'cr', 'cu', 'ni'].some(function (k) { return !(v[k] >= 0); }) || !(v.d > 0 && v.hd > 0 && v.q > 0)) { bad(out, 'צריך אחוזים לא שליליים ועובי, מימן והספק חום חיוביים.', 'Enter non-negative percentages and positive thickness, hydrogen and heat input.'); return; }
+    var cet = v.c + (v.mn + v.mo) / 10 + (v.cr + v.cu) / 20 + v.ni / 40;
+    var a1 = 697 * cet, a2 = 160 * Math.tanh(v.d / 35), a3 = 62 * Math.pow(v.hd, 0.35), a4 = (53 * cet - 32) * v.q, tp = a1 + a2 + a3 + a4 - 328;
+    var warn = [];
+    if (cet < 0.2 || cet > 0.5) { warn.push(T('⁦CET⁩ מחוץ לתחום ⁦0.2–0.5%⁩', 'CET outside 0.2–0.5%')); }
+    if (v.d < 10 || v.d > 90) { warn.push(T('העובי מחוץ לתחום ⁦10–90⁩ מ"מ', 'thickness outside 10–90 mm')); }
+    if (v.hd < 1 || v.hd > 20) { warn.push(T('המימן מחוץ לתחום ⁦1–20⁩', 'hydrogen outside 1–20')); }
+    if (v.q < 0.5 || v.q > 4) { warn.push(T('הספק החום מחוץ לתחום ⁦0.5–4.0⁩', 'heat input outside 0.5–4.0')); }
+    var res = tp <= 0 ? T('לפי הנוסחה לא נדרש חימום מוקדם (התוצאה ⁦' + r(tp, 0) + '°C⁩)', 'By the formula no preheat is needed (result ' + r(tp, 0) + ' °C)')
+      : T('חימום מוקדם מזערי: ', 'Minimum preheat: ') + L(r(tp, 0) + ' °C');
+    out.innerHTML =
+      step(T('1. שווה ערך פחמן ⁦CET⁩', '1. Carbon equivalent CET'), fl('', 'CET = ' + r(v.c, 2) + ' + (' + r(v.mn, 2) + '+' + r(v.mo, 2) + ')/10 + (' + r(v.cr, 2) + '+' + r(v.cu, 2) + ')/20 + ' + r(v.ni, 2) + '/40 = ' + r(cet, 3) + '%')) +
+      step(T('2. ארבעת האיברים', '2. The four terms'),
+        fl(T('הרכב', 'composition'), '697 × ' + r(cet, 3) + ' = ' + r(a1, 1)) +
+        fl(T('עובי', 'thickness'), '160 × tanh(' + r(v.d, 0) + '/35) = ' + r(a2, 1)) +
+        fl(T('מימן', 'hydrogen'), '62 × ' + r(v.hd, 1) + '^0.35 = ' + r(a3, 1)) +
+        fl(T('הספק חום', 'heat input'), '(53 × ' + r(cet, 3) + ' − 32) × ' + r(v.q, 2) + ' = ' + r(a4, 1))) +
+      step(T('3. טמפרטורת חימום מוקדם', '3. Preheat temperature'), fl('', 'Tp = ' + r(a1, 1) + ' + ' + r(a2, 1) + ' + ' + r(a3, 1) + ' + (' + r(a4, 1) + ') − 328 = ' + r(tp, 0) + ' °C')) +
+      '<p class="ex-res">' + res + '</p>' +
+      (warn.length ? '<p class="ex-demo">' + T('מחוץ לתחום התוקף של הנוסחה: ', 'Outside the formula\'s validity range: ') + warn.join(' · ') + '</p>' : '') +
+      '<p class="ex-demo">' + T('ככל שה-⁦CET⁩, העובי או המימן עולים, צריך יותר חימום. הספק חום גבוה מאט את הקירור ולכן מוריד את הדרישה.', 'Higher CET, thickness or hydrogen need more preheat. Higher heat input slows cooling and so lowers the requirement.') + '</p>';
   };
   function runFig(cd) { var k = cd.getAttribute('data-fig'); if (CALC[k]) { CALC[k](cd); } }
   ['input', 'change'].forEach(function (ev) {
