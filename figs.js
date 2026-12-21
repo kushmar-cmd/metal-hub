@@ -1128,6 +1128,52 @@
       step(T('3. בדיקה', '3. Check'), '<p>' + (fast ? T('זמן הסגירה קצר מ-⁦2L/a⁩, ולכן הקפיצה המלאה חלה.', 'Closure is shorter than 2L/a, so the full jump applies.') : T('זמן הסגירה ארוך מ-⁦2L/a⁩. הקפיצה בפועל קטנה יותר, והערך כאן הוא רק גבול עליון.', 'Closure is longer than 2L/a. The real jump is smaller; the value here is only an upper bound.')) + '</p>') +
       '<p class="ex-res">' + (fast ? T('קפיצת לחץ ', 'Pressure jump ') : T('גבול עליון ', 'Upper bound ')) + L(r(dp / 1e5, 1) + ' bar') + '</p>';
   };
+  CALC['hf-ex'] = function (c) {   // batch 22: H7/f6 fit (Simply Bearings, ISO 286)
+    var out = c.querySelector('[data-ex="out"]'), b = sel(c, 'b'), d = num(c, 'd');
+    var tb = { '10': [10, 18, 18, -16, -27], '18': [18, 30, 21, -20, -33], '30': [30, 40, 25, -25, -41], '50': [50, 65, 30, -30, -49] }[b];
+    if (!tb || !(d > tb[0] && d <= tb[1])) { bad(out, 'הקוטר צריך להיות בתוך התחום שבחרתם (מעל הגבול התחתון ועד העליון).', 'The size must be inside the chosen band (above the lower limit, up to the upper).'); return; }
+    var Hu = tb[2], fu = tb[3], fl6 = tb[4], cmin = 0 - fu, cmax = Hu - fl6, mm = function (um) { return r(d + um / 1000, 3); };
+    out.innerHTML =
+      step(T('1. גבולות החור ⁦H7⁩', '1. H7 hole limits'), fl('max', r(d, 3) + ' + ' + r(Hu / 1000, 3) + ' = ' + mm(Hu) + ' mm') + fl('min', r(d, 3) + ' mm')) +
+      step(T('2. גבולות הציר ⁦f6⁩', '2. f6 shaft limits'), fl('max', r(d, 3) + ' − ' + r(-fu / 1000, 3) + ' = ' + mm(fu) + ' mm') + fl('min', r(d, 3) + ' − ' + r(-fl6 / 1000, 3) + ' = ' + mm(fl6) + ' mm')) +
+      step(T('3. מרווח', '3. Clearance'), fl('min', mm(0) + ' − ' + mm(fu) + ' = ' + r(cmin, 0) + ' µm') + fl('max', mm(Hu) + ' − ' + mm(fl6) + ' = ' + r(cmax, 0) + ' µm')) +
+      '<p class="ex-res">' + T('מרווח ', 'Clearance ') + L(r(cmin, 0) + '–' + r(cmax, 0) + ' µm') + '</p>';
+  };
+  CALC['it-ex'] = function (c) {   // batch 22: IT grade from the tolerance unit (Engineers Edge, Scribd table 15.1A)
+    var out = c.querySelector('[data-ex="out"]'), b = String(sel(c, 'b')).split('-'), g = parseInt(sel(c, 'g'), 10);
+    var k = { 5: 7, 6: 10, 7: 16, 8: 25, 9: 40, 10: 64, 11: 100 }[g], D1 = parseFloat(b[0]), D2 = parseFloat(b[1]);
+    if (!k || !(D1 > 0 && D2 > D1)) { bad(out, 'בחרו תחום ודרגה.', 'Pick a band and a grade.'); return; }
+    var D = Math.sqrt(D1 * D2), i = 0.45 * Math.cbrt(D) + 0.001 * D, IT = k * i;
+    out.innerHTML =
+      step(T('1. ממוצע הנדסי של התחום', '1. Geometric mean of the band'), fl('D', '√(' + r(D1, 0) + ' × ' + r(D2, 0) + ') = ' + r(D, 2) + ' mm')) +
+      step(T('2. יחידת הסובלנות', '2. Tolerance unit'), fl('i', '0.45 × ∛' + r(D, 2) + ' + 0.001 × ' + r(D, 2) + ' = ' + r(i, 3) + ' µm')) +
+      step(T('3. רוחב הסובלנות', '3. Tolerance width'), fl('IT' + g, r(k, 0) + ' × ' + r(i, 3) + ' = ' + r(IT, 1) + ' µm')) +
+      '<p class="ex-res">IT' + g + T(' בתחום ', ' in band ') + L(r(D1, 0) + '–' + r(D2, 0) + ' mm') + ': ' + L('≈ ' + r(IT, 0) + ' µm') + '</p>';
+  };
+  CALC['iso2768-ex'] = function (c) {   // batch 22: ISO 2768-1 linear general tolerances (Engineers Edge, AmesWeb)
+    var out = c.querySelector('[data-ex="out"]'), Lm = num(c, 'L'), cl = sel(c, 'c');
+    var up = [3, 6, 30, 120, 400, 1000, 2000, 4000];
+    var tb = { f: [0.05, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, null], m: [0.1, 0.1, 0.2, 0.3, 0.5, 0.8, 1.2, 2], c: [0.2, 0.3, 0.5, 0.8, 1.2, 2, 3, 4], v: [null, 0.5, 1, 1.5, 2.5, 4, 6, 8] }[cl];
+    if (!tb || !(Lm >= 0.5 && Lm <= 4000)) { bad(out, 'הטבלה מכסה מידות מ-⁦0.5⁩ עד ⁦4000⁩ מ"מ.', 'The table covers sizes from 0.5 to 4000 mm.'); return; }
+    var j = 0; while (Lm > up[j]) { j++; }
+    var t = tb[j];
+    if (t === null) { bad(out, 'בתחום הזה המחלקה לא מגדירה סובלנות. בחרו מחלקה אחרת או רשמו סובלנות ליד המידה.', 'This class gives no tolerance in this band. Pick another class or write a tolerance next to the dimension.'); return; }
+    out.innerHTML =
+      step(T('1. התחום בטבלה', '1. Band in the table'), fl(T('תחום', 'band'), (j ? up[j - 1] + ' < L ≤ ' + up[j] : '0.5 ≤ L ≤ 3') + ' mm') + fl(T('מחלקה', 'class'), cl)) +
+      step(T('2. הגבולות', '2. Limits'), fl('max', r(Lm, 2) + ' + ' + r(t, 2) + ' = ' + r(Lm + t, 2) + ' mm') + fl('min', r(Lm, 2) + ' − ' + r(t, 2) + ' = ' + r(Lm - t, 2) + ' mm')) +
+      '<p class="ex-res">' + L(r(Lm, 2) + ' ± ' + r(t, 2) + ' mm') + '</p>';
+  };
+  CALC['shrink-ex'] = function (c) {   // batch 22: shrink fit heating (Engineering ToolBox, Autodesk)
+    var out = c.querySelector('[data-ex="out"]'), d = num(c, 'd'), dl = num(c, 'dl'), v = num(c, 'v'), m = sel(c, 'm'), t0 = num(c, 't0');
+    var al = { st: 11.7, al: 23.1 }[m] || 11.7;
+    if (!(d > 0 && dl >= 0 && v >= 0 && dl + v > 0 && isFinite(t0))) { bad(out, 'צריך קוטר חיובי, לחץ ומרווח לא שליליים.', 'Enter a positive diameter and non-negative interference and clearance.'); return; }
+    var need = (dl + v) / 1000, dT = need / (al * 1e-6 * d);
+    out.innerHTML =
+      step(T('1. כמה הקדח צריך לגדול', '1. How much the bore must grow'), fl('δ + V', r(dl, 0) + ' + ' + r(v, 0) + ' = ' + r(dl + v, 0) + ' µm = ' + r(need, 3) + ' mm')) +
+      step(T('2. הפרש הטמפרטורה', '2. Temperature rise'), fl('ΔT', r(need, 3) + ' / (' + r(al, 1) + '×10⁻⁶ × ' + r(d, 1) + ') = ' + r(dT, 0) + ' °C')) +
+      step(T('3. טמפרטורת החימום', '3. Heating temperature'), fl('T', r(t0, 0) + ' + ' + r(dT, 0) + ' = ' + r(t0 + dT, 0) + ' °C')) +
+      '<p class="ex-res">' + T('לחמם את הרכזת עד בערך ', 'Heat the hub to about ') + L(r(t0 + dT, 0) + ' °C') + '</p>';
+  };
   function runFig(cd) { var k = cd.getAttribute('data-fig'); if (CALC[k]) { CALC[k](cd); } }
   ['input', 'change'].forEach(function (ev) {
     document.addEventListener(ev, function (e) {

@@ -300,6 +300,8 @@ def tol_tab():
                  ('B', 'b', '15'), (T('± B', '± B'), 'tb', '0.05'), ('C', 'c', '14.5'), (T('± C', '± C'), 'tc', '0.08'))) + '</div><div data-ex="out" aria-live="polite"></div>' +
              src('נוסחת המקרה הגרוע וה-RSS כמו בלשונית "שרשראות סובלנות" בדף הזה. המידות והסובלנויות הן ערכי הדגמה. RSS מניח פיזור נורמלי ובלתי תלוי של כל מידה.',
                  'the worst-case and RSS formulas as in the "Stack-ups" tab on this page. The sizes and tolerances are demo values. RSS assumes each size varies normally and independently.') + '</div>')
+    if getattr(B, 'TOL_EXTRA_FIGS', None):  # batch 22 tolerance drawings and examples
+        h.append(B.TOL_EXTRA_FIGS())
     h.append('</div></div>')
     return bidi_he(B.svg_text_fix(''.join(h)))
 

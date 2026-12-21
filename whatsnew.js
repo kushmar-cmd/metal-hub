@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "סובלנויות וכוננויות: שיטת בסיס-ציר מול בסיס-חור, כוננות ⁦H7/f6⁩, מאפיין גודל וגודל בפועל, עקרון העצמאות מול המעטפת וכוננות כיווץ, עם ארבע דוגמאות פתורות: ⁦H7/f6⁩, דרגת ⁦IT⁩ מהנוסחה, ⁦ISO 2768⁩ וטמפרטורת חימום",
+     "en": "Tolerances and fits: shaft basis vs hole basis, the H7/f6 fit, feature of size and actual size, independence vs envelope, and shrink fits, with four worked examples: H7/f6, an IT grade from the formula, ISO 2768 and heating temperature",
+     "u": "tol.html"
+    },
+    {
      "he": "צנרת בדף ההידראוליקה: צינור מול צנרת וסקדיול, אוגן ואטם, ריתוך שקע מול ריתוך קצה, חיבורי צינורות, דיאגרמת ⁦P&ID⁩, מלכודת קיטור ומכת מים, עם שתי דוגמאות פתורות",
      "en": "Piping on the hydraulics page: tube vs pipe and schedule, flange and gasket, socket vs butt weld, tube fittings, a P&ID, a steam trap and water hammer, with two worked examples",
      "u": "hydraulics.html"
