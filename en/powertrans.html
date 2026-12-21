@@ -163,9 +163,9 @@ A complete reference for transmitting power between shafts: <b>V-belt and timing
 
 <div style="display:flex;flex-wrap:wrap;gap:6px;margin:14px 0">
   <button class="pt-tab active" onclick="showPT('belts',this)">🔗 Belts</button>
-  <button class="pt-tab" onclick="showPT('chains',this)">⛓️ Chains</button>
+  <!--figs:pt26b-btn--><!--/figs:pt26b-btn--><button class="pt-tab" onclick="showPT('chains',this)">⛓️ Chains</button>
   <button class="pt-tab" onclick="showPT('couplings',this)">🔧 Couplings</button>
-  <button class="pt-tab" onclick="showPT('keyways',this)">🔑 Keyways &amp; Splines</button>
+  <!--figs:pt26c-btn--><!--/figs:pt26c-btn--><button class="pt-tab" onclick="showPT('keyways',this)">🔑 Keyways &amp; Splines</button>
   <button class="pt-tab" onclick="showPT('clutches',this)">🛑 Clutches &amp; Brakes</button>
   <button class="pt-tab" onclick="showPT('calc',this)">🧮 Calculators</button>
 </div>
@@ -234,7 +234,70 @@ A complete reference for transmitting power between shafts: <b>V-belt and timing
 </div>
 </div>
 </div>
-</div>
+<!--figs:pt26b-figs--><style>
+.dg-col{display:grid;gap:14px;max-width:720px;margin:0 auto}
+.dg{display:block;width:100%;max-width:620px;height:auto;margin:6px auto 4px;font-family:inherit;direction:ltr}
+.dg text{fill:var(--text)}.dg .dg-ax{font-size:11px;fill:var(--muted)}
+.dg-mini text{fill:var(--text)}.dg-mini .dg-ax{fill:var(--muted)}.dg-mini .dg-name{fill:var(--orange);font-weight:800}.dg-mini .dg-lab{font-weight:600}.dg-mini .dg-lab.dark{fill:#10161d}.dg .dg-lab{font-size:11px;font-weight:600}
+.dg .dg-reg{font-size:12.5px;font-weight:700;fill:var(--blue)}.dg .dg-reg.small{font-size:11px}.dg .dg-name{font-size:12px;font-weight:800;fill:var(--orange)}
+.dg .dg-reg.dark,.dg .dg-lab.dark{fill:#10161d}.dg .dg-reg.bad{fill:var(--red)}
+.dg .dg-note{font-size:10.5px;fill:var(--muted);font-style:italic}
+.dg-grid{stroke:var(--border);stroke-width:.6;opacity:.6}.dg-frame{fill:none;stroke:var(--muted);stroke-width:1}
+.dg-ln{fill:none;stroke:var(--text);stroke-width:2;stroke-linejoin:round}.dg-ln.thin{stroke-width:1.2}
+.dg-dash{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}.dg-pt{fill:var(--orange)}
+.dg-ht{fill:none;stroke-width:2.2;stroke-dasharray:7 4}.dg-an{stroke:var(--red)}.dg-no{stroke:var(--green)}
+.dg-cool{fill:none;stroke:var(--muted);stroke-width:1.6;opacity:.35;stroke-dasharray:5 3;transition:opacity .2s}
+.dg-cool.on{opacity:1;stroke-width:2.6;stroke-dasharray:none;stroke:var(--orange)}
+.dg-bar{fill:var(--surface);stroke:var(--text);stroke-width:1.5}.dg-fix{fill:var(--muted)}.dg-tick{stroke:var(--muted)}
+.dg-jet{stroke:var(--blue);stroke-width:2;stroke-linecap:round}
+.dg-j1{fill:none;stroke:var(--red);stroke-width:2.4}.dg-j2{fill:none;stroke:var(--blue);stroke-width:2.4}.dg .j1{fill:var(--red)}.dg .j2{fill:var(--blue)}
+.dg-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:4px 0 6px}
+.dg-leg i{display:inline-block;width:22px;height:0;border-top:2.5px dashed;vertical-align:middle;margin-inline-end:5px}
+.dg-src{font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px}.dg-src a{color:var(--blue)}
+.dg-btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.dg-btn{padding:6px 12px;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text);font:600 12px inherit;font-family:inherit;cursor:pointer;min-height:32px}
+.dg-btn[aria-pressed="true"]{border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange)}
+.dg-out{font-size:13px;line-height:1.7;background:var(--surface);border-radius:8px;padding:8px 12px;min-height:3em}
+.dg-p{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 6px}.dg-p b{color:var(--text)}
+.m-work{fill:var(--surface);stroke:var(--muted);stroke-width:1.2}.m-old{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}
+.m-tool{fill:#8b98a9;stroke:var(--text);stroke-width:1.4}.m-tool2{fill:#b8c2cf;stroke:var(--text);stroke-width:1.2}.m-tool3{fill:#6e7b8c;stroke:var(--text);stroke-width:1.2}
+.m-chip{fill:var(--orange);stroke:var(--text);stroke-width:1;opacity:.9}.m-shear{stroke:var(--red);stroke-width:2.2;stroke-dasharray:5 3}
+.m-ref{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}.m-ang{fill:none;stroke:var(--blue);stroke-width:1.6}
+.m-dim{stroke:var(--text);stroke-width:1.2}.m-lead{stroke:var(--muted);stroke-width:1}
+.m-arrow{fill:none;stroke:var(--blue);stroke-width:2}.m-arrowhead{fill:var(--blue)}
+.m-vb{fill:var(--orange);opacity:.75}.m-crater{fill:#3d2a14;opacity:.55;stroke:var(--orange)}.m-notch{fill:var(--red)}.m-chipping{fill:var(--card);stroke:var(--red);stroke-width:1.2}
+.m-bue{fill:var(--red);opacity:.85}.m-curve{fill:none;stroke:var(--orange);stroke-width:2.6}.m-lim{stroke:var(--red);stroke-width:1.6;stroke-dasharray:7 4}
+.m-stable{fill:var(--green);opacity:.16}.m-lobe{fill:none;stroke:var(--text);stroke-width:2}.m-bad{fill:var(--red)}.m-good{fill:var(--green)}
+.m-feedmark{stroke:var(--muted);stroke-width:1}.m-chatmark{fill:none;stroke:var(--muted);stroke-width:1.2}
+.dg-mini{display:block;width:100%;max-width:150px;height:auto;margin:0 auto 4px}
+.ct-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.ct{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:12px;line-height:1.6;color:var(--muted)}.ct b{display:block;color:var(--text);font-size:13px;margin-bottom:2px}
+.ex-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0 10px}
+.ex-in label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.ex-in input,.ex-in select{font:inherit;font-size:14px;padding:6px 8px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);min-width:0}
+.ex-step{border-inline-start:3px solid var(--orange);padding:6px 10px;margin:8px 0;background:var(--surface);border-radius:0 6px 6px 0}
+.ex-step h4{margin:0 0 4px;font-size:13.5px;color:var(--text)}.ex-step p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.ex-fl{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:3px 0}.ex-lb{font-size:12px;color:var(--muted);min-width:3.5em}
+.ex-f{display:block;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--text);white-space:pre-wrap;word-break:break-word}
+.ex-t{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}.ex-t th,.ex-t td{border:1px solid var(--border);padding:5px 6px;text-align:center}
+.ex-t th{background:var(--card);color:var(--muted);font-weight:600}.ex-t td.k{text-align:start;color:var(--muted)}
+.ex-res{font-size:15px;font-weight:800;color:var(--orange)}.ex-demo{font-size:11px;color:var(--muted)}
+html.light-mode .m-crater{fill:#a5672a}
+@media (prefers-reduced-motion:reduce){.dg-cool{transition:none}}
+</style><div class="dg-col" style="margin-top:14px"><style>
+.p26-belt{fill:#3a3f46;stroke:var(--text);stroke-width:1}.p26-tooth{fill:#3a3f46;stroke:var(--text);stroke-width:.8}.p26-cord{fill:#e8d9a8}.p26-pulley{fill:#9aa7b6;stroke:var(--text);stroke-width:1}
+.p26-groove{fill:var(--card);stroke:none}.p26-prof{fill:none;stroke:var(--orange);stroke-width:2.2}.p26-dim{stroke:var(--text);stroke-width:1}.p26-dimh{fill:var(--text)}.p26-lead{stroke:var(--muted);stroke-width:.9}
+.p26-shaft{fill:#9aa7b6;stroke:var(--text);stroke-width:1}.p26-shaft2{fill:#b8c2cf;stroke:var(--text);stroke-width:1}.p26-hub{fill:#6e7b8c;stroke:var(--text);stroke-width:1}.p26-elast{fill:var(--orange);stroke:var(--text);stroke-width:.8}
+.p26-bellow{fill:#c9cfd6;stroke:var(--text);stroke-width:.6}.p26-disc{fill:var(--orange);stroke:var(--text);stroke-width:.8}.p26-slit{stroke:var(--card);stroke-width:2.4}
+.p26-screw{fill:#9aa7b6;stroke:var(--text);stroke-width:1}.p26-nut{fill:#6e7b8c;stroke:var(--text);stroke-width:1.2}.p26-ball{fill:#e6e9ee;stroke:var(--text);stroke-width:1}.p26-return{fill:none;stroke:var(--orange);stroke-width:5}
+.p26-thread{fill:#b8c2cf;stroke:var(--text);stroke-width:.8}
+.p26-carr{fill:#6e7b8c;stroke:var(--text);stroke-width:1}.p26-rail{fill:#b8c2cf;stroke:var(--text);stroke-width:1.2}.p26-base{fill:#4f5966;stroke:var(--text);stroke-width:1}.p26-load{stroke:var(--orange);stroke-width:2}
+.p26-cap{fill:var(--red);stroke:var(--text);stroke-width:1}.p26-loop{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}
+.p26-disk{fill:#9aa7b6;stroke:var(--text);stroke-width:1.2}.p26-slot{fill:var(--card);stroke:none}.p26-z{stroke:var(--card);stroke-width:4}.p26-hubd{fill:#4f5966;stroke:var(--text);stroke-width:1}.p26-sens{fill:var(--orange);stroke:var(--text);stroke-width:1}
+.p26-wa{fill:none;stroke:var(--orange);stroke-width:2}.p26-wb{fill:none;stroke:var(--blue);stroke-width:2}.p26-wz{fill:none;stroke:var(--text);stroke-width:2}
+.p26-tube{fill:none;stroke:var(--muted);stroke-width:1}.p26-pri{fill:var(--orange);fill-opacity:.45;stroke:var(--text);stroke-width:1}.p26-sec{fill:var(--blue);fill-opacity:.4;stroke:var(--text);stroke-width:1}
+.p26-core{fill:#4f5966;stroke:var(--text);stroke-width:1}.p26-null{stroke:var(--text);stroke-width:1;stroke-dasharray:4 3}.p26-ax{stroke:var(--muted);stroke-width:1}.p26-out{stroke:var(--orange);stroke-width:2.4}
+</style><div class="machine-card"><div class="mc-title" style="color:var(--orange)">Timing belt</div><svg class="dg" viewBox="0 0 440 230" role="img" aria-labelledby="tb-t-en"><title id="tb-t-en">Timing belt on a pulley</title><rect class="p26-belt" x="20" y="36" width="400" height="26"/><path class="p26-tooth" d="M26,62 C30,62 30,84 40,84 C50,84 50,62 54,62 Z"/><path class="p26-tooth" d="M66,62 C70,62 70,84 80,84 C90,84 90,62 94,62 Z"/><path class="p26-tooth" d="M106,62 C110,62 110,84 120,84 C130,84 130,62 134,62 Z"/><path class="p26-tooth" d="M146,62 C150,62 150,84 160,84 C170,84 170,62 174,62 Z"/><path class="p26-tooth" d="M186,62 C190,62 190,84 200,84 C210,84 210,62 214,62 Z"/><path class="p26-tooth" d="M226,62 C230,62 230,84 240,84 C250,84 250,62 254,62 Z"/><path class="p26-tooth" d="M266,62 C270,62 270,84 280,84 C290,84 290,62 294,62 Z"/><path class="p26-tooth" d="M306,62 C310,62 310,84 320,84 C330,84 330,62 334,62 Z"/><path class="p26-tooth" d="M346,62 C350,62 350,84 360,84 C370,84 370,62 374,62 Z"/><path class="p26-tooth" d="M386,62 C390,62 390,84 400,84 C410,84 410,62 414,62 Z"/><circle class="p26-cord" cx="26" cy="56" r="2"/><circle class="p26-cord" cx="34" cy="56" r="2"/><circle class="p26-cord" cx="42" cy="56" r="2"/><circle class="p26-cord" cx="50" cy="56" r="2"/><circle class="p26-cord" cx="58" cy="56" r="2"/><circle class="p26-cord" cx="66" cy="56" r="2"/><circle class="p26-cord" cx="74" cy="56" r="2"/><circle class="p26-cord" cx="82" cy="56" r="2"/><circle class="p26-cord" cx="90" cy="56" r="2"/><circle class="p26-cord" cx="98" cy="56" r="2"/><circle class="p26-cord" cx="106" cy="56" r="2"/><circle class="p26-cord" cx="114" cy="56" r="2"/><circle class="p26-cord" cx="122" cy="56" r="2"/><circle class="p26-cord" cx="130" cy="56" r="2"/><circle class="p26-cord" cx="138" cy="56" r="2"/><circle class="p26-cord" cx="146" cy="56" r="2"/><circle class="p26-cord" cx="154" cy="56" r="2"/><circle class="p26-cord" cx="162" cy="56" r="2"/><circle class="p26-cord" cx="170" cy="56" r="2"/><circle class="p26-cord" cx="178" cy="56" r="2"/><circle class="p26-cord" cx="186" cy="56" r="2"/><circle class="p26-cord" cx="194" cy="56" r="2"/><circle class="p26-cord" cx="202" cy="56" r="2"/><circle class="p26-cord" cx="210" cy="56" r="2"/><circle class="p26-cord" cx="218" cy="56" r="2"/><circle class="p26-cord" cx="226" cy="56" r="2"/><circle class="p26-cord" cx="234" cy="56" r="2"/><circle class="p26-cord" cx="242" cy="56" r="2"/><circle class="p26-cord" cx="250" cy="56" r="2"/><circle class="p26-cord" cx="258" cy="56" r="2"/><circle class="p26-cord" cx="266" cy="56" r="2"/><circle class="p26-cord" cx="274" cy="56" r="2"/><circle class="p26-cord" cx="282" cy="56" r="2"/><circle class="p26-cord" cx="290" cy="56" r="2"/><circle class="p26-cord" cx="298" cy="56" r="2"/><circle class="p26-cord" cx="306" cy="56" r="2"/><circle class="p26-cord" cx="314" cy="56" r="2"/><circle class="p26-cord" cx="322" cy="56" r="2"/><circle class="p26-cord" cx="330" cy="56" r="2"/><circle class="p26-cord" cx="338" cy="56" r="2"/><circle class="p26-cord" cx="346" cy="56" r="2"/><circle class="p26-cord" cx="354" cy="56" r="2"/><circle class="p26-cord" cx="362" cy="56" r="2"/><circle class="p26-cord" cx="370" cy="56" r="2"/><circle class="p26-cord" cx="378" cy="56" r="2"/><circle class="p26-cord" cx="386" cy="56" r="2"/><circle class="p26-cord" cx="394" cy="56" r="2"/><circle class="p26-cord" cx="402" cy="56" r="2"/><circle class="p26-cord" cx="410" cy="56" r="2"/><circle class="p26-cord" cx="418" cy="56" r="2"/><rect class="p26-pulley" x="20" y="84" width="400" height="40"/><path class="p26-groove" d="M25,84 C29,84 29,106 40,106 C51,106 51,84 55,84 Z"/><path class="p26-tooth" d="M26,84 C30,84 30,104 40,104 C50,104 50,84 54,84 Z"/><path class="p26-groove" d="M65,84 C69,84 69,106 80,106 C91,106 91,84 95,84 Z"/><path class="p26-tooth" d="M66,84 C70,84 70,104 80,104 C90,104 90,84 94,84 Z"/><path class="p26-groove" d="M105,84 C109,84 109,106 120,106 C131,106 131,84 135,84 Z"/><path class="p26-tooth" d="M106,84 C110,84 110,104 120,104 C130,104 130,84 134,84 Z"/><path class="p26-groove" d="M145,84 C149,84 149,106 160,106 C171,106 171,84 175,84 Z"/><path class="p26-tooth" d="M146,84 C150,84 150,104 160,104 C170,104 170,84 174,84 Z"/><path class="p26-groove" d="M185,84 C189,84 189,106 200,106 C211,106 211,84 215,84 Z"/><path class="p26-tooth" d="M186,84 C190,84 190,104 200,104 C210,104 210,84 214,84 Z"/><path class="p26-groove" d="M225,84 C229,84 229,106 240,106 C251,106 251,84 255,84 Z"/><path class="p26-tooth" d="M226,84 C230,84 230,104 240,104 C250,104 250,84 254,84 Z"/><path class="p26-groove" d="M265,84 C269,84 269,106 280,106 C291,106 291,84 295,84 Z"/><path class="p26-tooth" d="M266,84 C270,84 270,104 280,104 C290,104 290,84 294,84 Z"/><path class="p26-groove" d="M305,84 C309,84 309,106 320,106 C331,106 331,84 335,84 Z"/><path class="p26-tooth" d="M306,84 C310,84 310,104 320,104 C330,104 330,84 334,84 Z"/><path class="p26-groove" d="M345,84 C349,84 349,106 360,106 C371,106 371,84 375,84 Z"/><path class="p26-tooth" d="M346,84 C350,84 350,104 360,104 C370,104 370,84 374,84 Z"/><path class="p26-groove" d="M385,84 C389,84 389,106 400,106 C411,106 411,84 415,84 Z"/><path class="p26-tooth" d="M386,84 C390,84 390,104 400,104 C410,104 410,84 414,84 Z"/><line class="p26-dim" x1="120" y1="24" x2="160" y2="24"/><path class="p26-dimh" d="M160,24 L153.6,26.7 L153.6,21.3 Z"/><path class="p26-dimh" d="M120,24 L126.4,21.3 L126.4,26.7 Z"/><text class="dg-name" x="140" y="18" text-anchor="middle">pitch p</text><line class="p26-lead" x1="290" y1="56" x2="320" y2="18"/><text class="dg-lab" x="324" y="18" text-anchor="start">tension cords</text><text class="dg-ax" x="220" y="140" text-anchor="middle">pulley (unrolled flat)</text><path class="p26-prof" d="M40,200 L64,200 L72,176 L96,176 L104,200 L128,200"/><path class="p26-prof" d="M250,200 L270,200 C276,200 278,176 290,176 L306,176 C318,176 320,200 326,200 L346,200"/><text class="dg-lab" x="84" y="218" text-anchor="middle">trapezoidal</text><text class="dg-lab" x="298" y="218" text-anchor="middle">curvilinear (HTD)</text></svg><p class="dg-p">In a <b>timing belt</b> the teeth sit in grooves in the pulley, so the belt does not slip and the speed ratio stays constant. It is specified by <b>pitch</b>, the distance between teeth, and the tooth count sets the length. Fibreglass tension cords keep it from stretching. Trapezoidal teeth are the older form; curvilinear teeth (HTD, GT) carry more load and jump teeth less.</p><div class="dg-src">Sources: no slip and pitch per <a href="https://www.globalspec.com/learnmore/motion_controls/power_transmission_mechanical/timing_belts_metric_pitch" target="_blank" rel="noopener">GlobalSpec</a>; tooth profiles and ratcheting per <a href="https://www.machinedesign.com/archive/keeping-belts-synch" target="_blank" rel="noopener">Machine Design</a>; fibreglass cords and curvilinear teeth per <a href="https://mcmaster.com/products/560-8mm-timing-belts" target="_blank" rel="noopener">McMaster-Carr</a> and <a href="https://www.gates.com/in/en/power-transmission/synchronous-belts/rubber-synchronous-belts.p.9293-000000-000000.html" target="_blank" rel="noopener">Gates</a>.</div></div></div><!--/figs:pt26b-figs--></div>
 
 <!-- ═══ CHAINS ═══ -->
 <div class="pt-sec" id="pt-chains">
@@ -352,7 +415,70 @@ A complete reference for transmitting power between shafts: <b>V-belt and timing
 </div>
 </div>
 </div>
-</div>
+<!--figs:pt26c-figs--><style>
+.dg-col{display:grid;gap:14px;max-width:720px;margin:0 auto}
+.dg{display:block;width:100%;max-width:620px;height:auto;margin:6px auto 4px;font-family:inherit;direction:ltr}
+.dg text{fill:var(--text)}.dg .dg-ax{font-size:11px;fill:var(--muted)}
+.dg-mini text{fill:var(--text)}.dg-mini .dg-ax{fill:var(--muted)}.dg-mini .dg-name{fill:var(--orange);font-weight:800}.dg-mini .dg-lab{font-weight:600}.dg-mini .dg-lab.dark{fill:#10161d}.dg .dg-lab{font-size:11px;font-weight:600}
+.dg .dg-reg{font-size:12.5px;font-weight:700;fill:var(--blue)}.dg .dg-reg.small{font-size:11px}.dg .dg-name{font-size:12px;font-weight:800;fill:var(--orange)}
+.dg .dg-reg.dark,.dg .dg-lab.dark{fill:#10161d}.dg .dg-reg.bad{fill:var(--red)}
+.dg .dg-note{font-size:10.5px;fill:var(--muted);font-style:italic}
+.dg-grid{stroke:var(--border);stroke-width:.6;opacity:.6}.dg-frame{fill:none;stroke:var(--muted);stroke-width:1}
+.dg-ln{fill:none;stroke:var(--text);stroke-width:2;stroke-linejoin:round}.dg-ln.thin{stroke-width:1.2}
+.dg-dash{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}.dg-pt{fill:var(--orange)}
+.dg-ht{fill:none;stroke-width:2.2;stroke-dasharray:7 4}.dg-an{stroke:var(--red)}.dg-no{stroke:var(--green)}
+.dg-cool{fill:none;stroke:var(--muted);stroke-width:1.6;opacity:.35;stroke-dasharray:5 3;transition:opacity .2s}
+.dg-cool.on{opacity:1;stroke-width:2.6;stroke-dasharray:none;stroke:var(--orange)}
+.dg-bar{fill:var(--surface);stroke:var(--text);stroke-width:1.5}.dg-fix{fill:var(--muted)}.dg-tick{stroke:var(--muted)}
+.dg-jet{stroke:var(--blue);stroke-width:2;stroke-linecap:round}
+.dg-j1{fill:none;stroke:var(--red);stroke-width:2.4}.dg-j2{fill:none;stroke:var(--blue);stroke-width:2.4}.dg .j1{fill:var(--red)}.dg .j2{fill:var(--blue)}
+.dg-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:4px 0 6px}
+.dg-leg i{display:inline-block;width:22px;height:0;border-top:2.5px dashed;vertical-align:middle;margin-inline-end:5px}
+.dg-src{font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px}.dg-src a{color:var(--blue)}
+.dg-btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.dg-btn{padding:6px 12px;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text);font:600 12px inherit;font-family:inherit;cursor:pointer;min-height:32px}
+.dg-btn[aria-pressed="true"]{border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange)}
+.dg-out{font-size:13px;line-height:1.7;background:var(--surface);border-radius:8px;padding:8px 12px;min-height:3em}
+.dg-p{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 6px}.dg-p b{color:var(--text)}
+.m-work{fill:var(--surface);stroke:var(--muted);stroke-width:1.2}.m-old{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}
+.m-tool{fill:#8b98a9;stroke:var(--text);stroke-width:1.4}.m-tool2{fill:#b8c2cf;stroke:var(--text);stroke-width:1.2}.m-tool3{fill:#6e7b8c;stroke:var(--text);stroke-width:1.2}
+.m-chip{fill:var(--orange);stroke:var(--text);stroke-width:1;opacity:.9}.m-shear{stroke:var(--red);stroke-width:2.2;stroke-dasharray:5 3}
+.m-ref{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}.m-ang{fill:none;stroke:var(--blue);stroke-width:1.6}
+.m-dim{stroke:var(--text);stroke-width:1.2}.m-lead{stroke:var(--muted);stroke-width:1}
+.m-arrow{fill:none;stroke:var(--blue);stroke-width:2}.m-arrowhead{fill:var(--blue)}
+.m-vb{fill:var(--orange);opacity:.75}.m-crater{fill:#3d2a14;opacity:.55;stroke:var(--orange)}.m-notch{fill:var(--red)}.m-chipping{fill:var(--card);stroke:var(--red);stroke-width:1.2}
+.m-bue{fill:var(--red);opacity:.85}.m-curve{fill:none;stroke:var(--orange);stroke-width:2.6}.m-lim{stroke:var(--red);stroke-width:1.6;stroke-dasharray:7 4}
+.m-stable{fill:var(--green);opacity:.16}.m-lobe{fill:none;stroke:var(--text);stroke-width:2}.m-bad{fill:var(--red)}.m-good{fill:var(--green)}
+.m-feedmark{stroke:var(--muted);stroke-width:1}.m-chatmark{fill:none;stroke:var(--muted);stroke-width:1.2}
+.dg-mini{display:block;width:100%;max-width:150px;height:auto;margin:0 auto 4px}
+.ct-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.ct{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:12px;line-height:1.6;color:var(--muted)}.ct b{display:block;color:var(--text);font-size:13px;margin-bottom:2px}
+.ex-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0 10px}
+.ex-in label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.ex-in input,.ex-in select{font:inherit;font-size:14px;padding:6px 8px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);min-width:0}
+.ex-step{border-inline-start:3px solid var(--orange);padding:6px 10px;margin:8px 0;background:var(--surface);border-radius:0 6px 6px 0}
+.ex-step h4{margin:0 0 4px;font-size:13.5px;color:var(--text)}.ex-step p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.ex-fl{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:3px 0}.ex-lb{font-size:12px;color:var(--muted);min-width:3.5em}
+.ex-f{display:block;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--text);white-space:pre-wrap;word-break:break-word}
+.ex-t{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}.ex-t th,.ex-t td{border:1px solid var(--border);padding:5px 6px;text-align:center}
+.ex-t th{background:var(--card);color:var(--muted);font-weight:600}.ex-t td.k{text-align:start;color:var(--muted)}
+.ex-res{font-size:15px;font-weight:800;color:var(--orange)}.ex-demo{font-size:11px;color:var(--muted)}
+html.light-mode .m-crater{fill:#a5672a}
+@media (prefers-reduced-motion:reduce){.dg-cool{transition:none}}
+</style><div class="dg-col" style="margin-top:14px"><style>
+.p26-belt{fill:#3a3f46;stroke:var(--text);stroke-width:1}.p26-tooth{fill:#3a3f46;stroke:var(--text);stroke-width:.8}.p26-cord{fill:#e8d9a8}.p26-pulley{fill:#9aa7b6;stroke:var(--text);stroke-width:1}
+.p26-groove{fill:var(--card);stroke:none}.p26-prof{fill:none;stroke:var(--orange);stroke-width:2.2}.p26-dim{stroke:var(--text);stroke-width:1}.p26-dimh{fill:var(--text)}.p26-lead{stroke:var(--muted);stroke-width:.9}
+.p26-shaft{fill:#9aa7b6;stroke:var(--text);stroke-width:1}.p26-shaft2{fill:#b8c2cf;stroke:var(--text);stroke-width:1}.p26-hub{fill:#6e7b8c;stroke:var(--text);stroke-width:1}.p26-elast{fill:var(--orange);stroke:var(--text);stroke-width:.8}
+.p26-bellow{fill:#c9cfd6;stroke:var(--text);stroke-width:.6}.p26-disc{fill:var(--orange);stroke:var(--text);stroke-width:.8}.p26-slit{stroke:var(--card);stroke-width:2.4}
+.p26-screw{fill:#9aa7b6;stroke:var(--text);stroke-width:1}.p26-nut{fill:#6e7b8c;stroke:var(--text);stroke-width:1.2}.p26-ball{fill:#e6e9ee;stroke:var(--text);stroke-width:1}.p26-return{fill:none;stroke:var(--orange);stroke-width:5}
+.p26-thread{fill:#b8c2cf;stroke:var(--text);stroke-width:.8}
+.p26-carr{fill:#6e7b8c;stroke:var(--text);stroke-width:1}.p26-rail{fill:#b8c2cf;stroke:var(--text);stroke-width:1.2}.p26-base{fill:#4f5966;stroke:var(--text);stroke-width:1}.p26-load{stroke:var(--orange);stroke-width:2}
+.p26-cap{fill:var(--red);stroke:var(--text);stroke-width:1}.p26-loop{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}
+.p26-disk{fill:#9aa7b6;stroke:var(--text);stroke-width:1.2}.p26-slot{fill:var(--card);stroke:none}.p26-z{stroke:var(--card);stroke-width:4}.p26-hubd{fill:#4f5966;stroke:var(--text);stroke-width:1}.p26-sens{fill:var(--orange);stroke:var(--text);stroke-width:1}
+.p26-wa{fill:none;stroke:var(--orange);stroke-width:2}.p26-wb{fill:none;stroke:var(--blue);stroke-width:2}.p26-wz{fill:none;stroke:var(--text);stroke-width:2}
+.p26-tube{fill:none;stroke:var(--muted);stroke-width:1}.p26-pri{fill:var(--orange);fill-opacity:.45;stroke:var(--text);stroke-width:1}.p26-sec{fill:var(--blue);fill-opacity:.4;stroke:var(--text);stroke-width:1}
+.p26-core{fill:#4f5966;stroke:var(--text);stroke-width:1}.p26-null{stroke:var(--text);stroke-width:1;stroke-dasharray:4 3}.p26-ax{stroke:var(--muted);stroke-width:1}.p26-out{stroke:var(--orange);stroke-width:2.4}
+</style><div class="machine-card"><div class="mc-title" style="color:var(--orange)">Shaft couplings and misalignment</div><div class="ct-grid"><div class="ct"><svg class="dg-mini" viewBox="0 0 130 60" aria-hidden="true"><rect class="p26-shaft" x="6" y="20" width="56" height="14"/><rect class="p26-shaft2" x="68" y="28" width="56" height="14"/></svg><b>Parallel offset</b>Axes parallel but offset.</div><div class="ct"><svg class="dg-mini" viewBox="0 0 130 60" aria-hidden="true"><rect class="p26-shaft" x="6" y="24" width="56" height="14"/><g transform="rotate(-10 68 31)"><rect class="p26-shaft2" x="68" y="24" width="56" height="14"/></g></svg><b>Angular</b>Axes meet at an angle.</div><div class="ct"><svg class="dg-mini" viewBox="0 0 130 60" aria-hidden="true"><rect class="p26-shaft" x="6" y="24" width="50" height="14"/><rect class="p26-shaft2" x="72" y="24" width="52" height="14"/><line class="p26-dim" x1="58" y1="18" x2="70" y2="18"/><path class="p26-dimh" d="M70,18 L63.6,20.7 L63.6,15.3 Z"/><path class="p26-dimh" d="M58,18 L64.4,15.3 L64.4,20.7 Z"/></svg><b>Axial</b>The gap between the ends changes, usually from heat.</div></div><div class="ct-grid"><div class="ct"><svg class="dg-mini" viewBox="0 0 130 60" aria-hidden="true"><rect class="p26-shaft" x="6" y="22" width="30" height="16"/><rect class="p26-shaft" x="94" y="22" width="30" height="16"/><rect class="p26-hub" x="30" y="14" width="70" height="32"/></svg><b>Rigid</b>No compensation at all. For well-aligned shafts.</div><div class="ct"><svg class="dg-mini" viewBox="0 0 130 60" aria-hidden="true"><rect class="p26-shaft" x="6" y="22" width="30" height="16"/><rect class="p26-shaft" x="94" y="22" width="30" height="16"/><rect class="p26-hub" x="30" y="14" width="30" height="32"/><rect class="p26-hub" x="70" y="14" width="30" height="32"/><rect class="p26-elast" x="58" y="16" width="14" height="28"/></svg><b>Jaw</b>An elastomer spider between the jaws. About 1° angular.</div><div class="ct"><svg class="dg-mini" viewBox="0 0 130 60" aria-hidden="true"><rect class="p26-shaft" x="6" y="22" width="30" height="16"/><rect class="p26-shaft" x="94" y="22" width="30" height="16"/><rect class="p26-hub" x="30" y="14" width="18" height="32"/><rect class="p26-hub" x="82" y="14" width="18" height="32"/><rect class="p26-bellow" x="48" y="16" width="3" height="28"/><rect class="p26-bellow" x="53" y="16" width="3" height="28"/><rect class="p26-bellow" x="58" y="16" width="3" height="28"/><rect class="p26-bellow" x="63" y="16" width="3" height="28"/><rect class="p26-bellow" x="68" y="16" width="3" height="28"/><rect class="p26-bellow" x="73" y="16" width="3" height="28"/><rect class="p26-bellow" x="78" y="16" width="3" height="28"/></svg><b>Bellows</b>Metal, backlash-free and torsionally stiff. 1° to 2° angular.</div><div class="ct"><svg class="dg-mini" viewBox="0 0 130 60" aria-hidden="true"><rect class="p26-shaft" x="6" y="22" width="30" height="16"/><rect class="p26-shaft" x="94" y="22" width="30" height="16"/><rect class="p26-hub" x="30" y="14" width="30" height="32"/><rect class="p26-hub" x="70" y="14" width="30" height="32"/><rect class="p26-disc" x="62" y="10" width="6" height="40"/></svg><b>Disc</b>A spring disc between the hubs. Up to 3° angular.</div><div class="ct"><svg class="dg-mini" viewBox="0 0 130 60" aria-hidden="true"><rect class="p26-shaft" x="6" y="22" width="30" height="16"/><rect class="p26-shaft" x="94" y="22" width="30" height="16"/><rect class="p26-hub" x="30" y="14" width="70" height="32"/><line class="p26-slit" x1="40" y1="14" x2="46" y2="46"/><line class="p26-slit" x1="48" y1="14" x2="54" y2="46"/><line class="p26-slit" x1="56" y1="14" x2="62" y2="46"/><line class="p26-slit" x1="64" y1="14" x2="70" y2="46"/><line class="p26-slit" x1="72" y1="14" x2="78" y2="46"/><line class="p26-slit" x1="80" y1="14" x2="86" y2="46"/><line class="p26-slit" x1="88" y1="14" x2="94" y2="46"/></svg><b>Beam (helical slot)</b>One piece with a helical slot. Also takes parallel and axial misalignment.</div></div><p class="dg-p">Two shafts are never perfectly aligned. A <b>rigid coupling</b> makes them one shaft, so it suits only well-aligned shafts. A <b>flexible coupling</b> accepts some angular, parallel or axial misalignment. The figures in the cards are typical values; each coupling's values are in the maker's catalogue.</p><div class="dg-src">Sources: the three misalignments, disc (3°) and bellows (1° to 2°) per <a href="https://www.automate.org/motion-control/industry-insights/coupling-up/anc" target="_blank" rel="noopener">A3 / Automate.org</a>; rigid against flexible and jaw (about 1°) per <a href="https://accu-components.com/au/p/555-rigid-vs-flexible-shaft-couplings-whats-the-difference" target="_blank" rel="noopener">Accu</a>; beam coupling per <a href="https://EN.wikipedia.com/wiki/Coupling" target="_blank" rel="noopener">Wikipedia, Coupling</a>.</div></div></div><!--/figs:pt26c-figs--></div>
 
 <!-- ═══ KEYWAYS & SPLINES ═══ -->
 <div class="pt-sec" id="pt-keyways">

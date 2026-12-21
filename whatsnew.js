@@ -12,6 +12,11 @@
    "en": "Site updates",
    "items": [
     {
+     "he": "רכיבים אלקטרומכניים: רצועת שיניים ומצמדי צירים בדף ההעברות, בורג כדורים ובורג הובלה, מסילה ליניארית ומקודד סיבובי בלשונית ה-⁦CNC⁩, וחיישן ⁦LVDT⁩ בשרטוטי המדידה",
+     "en": "Electromechanical parts: timing belt and shaft couplings on the power transmission page, ball and lead screws, linear guide and rotary encoder in the CNC tab, and the LVDT in the measurement drawings",
+     "u": "powertrans.html"
+    },
+    {
      "he": "כלי חיתוך בלשונית הגאומטריה והכלים: מקדח לולייני, מרחיב, סוגי כרסומי קצה, אינסרט ⁦Wiper⁩, מוט חריטה פנימית, קונוס ⁦BT⁩ מול ⁦HSK⁩ ומשוואת טיילור עם מחשבון חיי כלי",
      "en": "Cutting tools in the geometry and tools tab: twist drill, reamer, end mill types, wiper insert, boring bar, BT against HSK tapers and the Taylor equation with a tool life calculator",
      "u": "machining.html"

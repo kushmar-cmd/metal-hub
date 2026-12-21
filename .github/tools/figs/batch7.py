@@ -306,6 +306,8 @@ def insp_tab():
          inp('⁦α⁩ של החלק (⁦10⁻⁶⁩ לקלווין)', 'Part α (10⁻⁶/K)', 'ap', '23.2', 0.1, 0), inp('⁦α⁩ של המכשיר (⁦10⁻⁶⁩ לקלווין)', 'Instrument α (10⁻⁶/K)', 'ag', '11.5', 0.1, 0)],
         src('⁦20°C⁩ לפי ' + a('https://en.wikipedia.org/wiki/ISO_1', 'ויקיפדיה, ⁦ISO 1⁩') + '; ⁦α⁩ של ⁦6061⁩ לפי ' + a('https://en.wikipedia.org/wiki/6061_aluminium_alloy', '⁦6061 aluminium alloy⁩') + '; ⁦11.5×10⁻⁶⁩ לבלוק פלדה בדוגמה של ' + a('https://www.iso.org/sites/JCGM/GUM/JCGM100/C045315e-html/C045315e_FILES/MAIN_C045315e/AH_e.html', '⁦GUM⁩, נספח ⁦H.1⁩') + '. מניחים שהחלק והמכשיר באותה טמפרטורה.',
             '20 °C per ' + a('https://en.wikipedia.org/wiki/ISO_1', 'Wikipedia, ISO 1') + '; α of 6061 per ' + a('https://en.wikipedia.org/wiki/6061_aluminium_alloy', '6061 aluminium alloy') + '; 11.5×10⁻⁶ for a steel block in the example of the ' + a('https://www.iso.org/sites/JCGM/GUM/JCGM100/C045315e-html/C045315e_FILES/MAIN_C045315e/AH_e.html', 'GUM, Annex H.1') + '. The part and the instrument are assumed to be at the same temperature.')))
+    if getattr(B, 'INS_EXTRA_FIGS', None):  # batch 26 LVDT
+        h.append(B.INS_EXTRA_FIGS())
     h.append('</div></div>')
     return B.svg_text_fix(''.join(h))
 

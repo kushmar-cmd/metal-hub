@@ -184,7 +184,7 @@ def build(D):
     figlike = [k for k, it in enumerate(I) if re.search(r'figs$', it.get('sub') or '') or it.get('al')
                or (it.get('tab', '') + '/' + (it.get('sub') or '')) in ('machining/pics', 'machining/geom', 'machining/example', 'heat/diag')
                or (it.get('tab') == 'machining' and it.get('sub') == 'cnc' and it.get('icon') in ('📐', '🧮'))   # batch 14 drawings in the CNC tab
-               or (it.get('tab') == 'pricing' and it.get('icon') in ('📐', '🧮'))]   # batch 18 drawings and calculators in the pricing tabs
+               or (it.get('tab') in ('pricing', 'powertrans') and it.get('icon') in ('📐', '🧮'))]   # batch 18 pricing tabs; batch 26 powertrans tabs
     items_by_tab = defaultdict(list)
     for k, it in enumerate(I):
         items_by_tab[(it.get('tab', ''), it.get('cat', ''))].append(k)
