@@ -12,6 +12,30 @@
    "en": "Values checked against sources",
    "items": [
     {
+     "he": "הידראוליקה, בטיחות: אקומולטור ממלאים בחנקן בלבד. חמצן או אוויר עלולים לגרום לשרפה או לפיצוץ, והוא נשאר בלחץ גם כשהמשאבה כבויה",
+     "en": "Hydraulics, safety: fill an accumulator with nitrogen only. Oxygen or air can cause fire or explosion, and it stays under pressure even with the pump off",
+     "u": "hydraulics.html"
+    },
+    {
+     "he": "הידראוליקה ופנאומטיקה: ⁦8⁩ כרטיסים נכתבו מחדש. יעדי הניקיון לשסתומים פרופורציונליים תוקנו, והתקן לאקומולטורים הוא ⁦EN 14359⁩",
+     "en": "Hydraulics and pneumatics: 8 cards were rewritten. The cleanliness targets for proportional valves were corrected, and the accumulator standard is EN 14359",
+     "u": "hydraulics.html"
+    },
+    {
+     "he": "קפיצים: ⁦11⁩ כרטיסים נכתבו מחדש. תוקנו נוסחת התדר העצמי, תנאי הקריסה הצידית, מספר הכריכות הפעילות ושינוי הקוטר בקפיץ פיתול",
+     "en": "Springs: 11 cards were rewritten. The natural frequency formula, the buckling condition, the active coil count and the diameter change of a torsion spring were corrected",
+     "u": "springs.html"
+    },
+    {
+     "he": "GD&T, תיקון: ⁦Rule #1⁩ תקף ב-⁦ASME⁩ בלבד. ב-⁦ISO⁩ ברירת המחדל היא עקרון העצמאות, ומבקשים מעטפת עם ⁦Ⓔ⁩",
+     "en": "GD&T, correction: Rule #1 applies in ASME only. In ISO the default is independency, and the envelope is requested with Ⓔ",
+     "u": "gdt.html"
+    },
+    {
+     "he": "נכתבו מחדש גם צבע נגד אש, מתקן ואקום, ⁦Binder Jetting⁩, ⁦RSS⁩ וחישוב כיסוי של צבע",
+     "en": "Also rewritten: intumescent paint, vacuum fixture, binder jetting, RSS and paint coverage calculation"
+    },
+    {
      "he": "בדיקת לחץ, תיקון בטיחות: המתכת צריכה להיות לפחות ⁦17°C⁩ מעל ⁦MDMT⁩, ולא ⁦5°C⁩. גם נוזל לא מבטל את הסכנה, כי אוויר לכוד אוגר אנרגיה",
      "en": "Pressure testing, safety correction: the metal should be at least 17°C above MDMT, not 5°C. Liquid does not remove the danger either, because trapped air stores energy",
      "u": "pressure.html"

@@ -69,13 +69,7 @@
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--blue)">System Efficiency — Loss Sources</div>
-<div class="spec-row"><span class="spec-key">Pump</span><span class="spec-val">85-95% (Gear low, Piston high)</span></div>
-<div class="spec-row"><span class="spec-key">Valves</span><span class="spec-val">Δp loss at every pass — heat!</span></div>
-<div class="spec-row"><span class="spec-key">Piping</span><span class="spec-val">Flow friction — depends on velocity²</span></div>
-<div class="spec-row"><span class="spec-key">Fixed System</span><span class="spec-val">Typically 60-70% — excess returns to Relief</span></div>
-<div class="spec-row"><span class="spec-key">Load-Sensing System</span><span class="spec-val">80-90% — significant savings</span></div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20system%20efficiency%20losses%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
+<div class="mc-title" style="color:var(--blue)">System Efficiency — Loss Sources</div><div class="spec-row"><span class="spec-key">Gear pump</span><span class="spec-val">70–⁠90%</span></div><div class="spec-row"><span class="spec-key">Vane pump</span><span class="spec-val">65–⁠90%, by type</span></div><div class="spec-row"><span class="spec-key">Axial piston pump</span><span class="spec-val">80–⁠90%. In a bent axis example, 92%</span></div><div class="spec-row"><span class="spec-key">Valves</span><span class="spec-val">Every pressure drop turns into heat</span></div><div class="spec-row"><span class="spec-key">Fixed pump with a relief valve</span><span class="spec-val">All the excess flow is dumped at full pressure</span></div><div class="spec-row"><span class="spec-key">Load Sensing</span><span class="spec-val">Matches flow and pressure to the load, so it wastes less</span></div><div class="spec-row"><span class="spec-key">The whole system</span><span class="spec-val">Far below the pump alone. Studies of load sensing systems report about 27%</span></div><div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">Pump efficiency is only the start. In most systems the big loss is throttling in valves, so it depends on the work cycle.</div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%201/Lecture%209.pdf" target="_blank" rel="noopener">NPTEL, Hydraulic pumps</a>, <a href="https://www.powermotiontech.com/hydraulics-at-work/article/21885281/how-to-calculate-hydraulic-pump-and-motor-efficiency" target="_blank" rel="noopener">Power &amp; Motion, Pump efficiency</a>, <a href="https://www.design-engineering.com/features/maximizing-hydraulic-efficiency/" target="_blank" rel="noopener">Design Engineering</a>, <a href="https://iris.polito.it/bitstream/11583/2846848/2/Web_Ready.pdf" target="_blank" rel="noopener">Politecnico di Torino</a>. System efficiency is not a fixed number.</div><a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20system%20efficiency%20losses%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 </div></div></div>
@@ -206,12 +200,13 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="mc-title" style="color:var(--blue)">Pumps</div>
 <table style="font-size:11px;margin-top:6px">
 <tr><th>Type</th><th>Max Pressure</th><th>Efficiency</th><th>Use</th></tr>
-<tr><td>Gear</td><td>250 bar</td><td>85-90%</td><td>Cheap, general</td></tr>
-<tr><td>Vane</td><td>175 bar</td><td>85-92%</td><td>Quiet, medium</td></tr>
-<tr><td>Axial Piston Fixed</td><td>350 bar</td><td>92-95%</td><td>Fixed flow, heavy duty</td></tr>
-<tr><td>Axial Piston Variable</td><td>420 bar</td><td>90-94%</td><td>Load-Sensing, efficient</td></tr>
-<tr><td>Radial Piston</td><td>700 bar</td><td>92-96%</td><td>Extreme pressure</td></tr>
+<tr><td>Gear</td><td>250 bar</td><td style="white-space:nowrap">70–90%</td><td>Cheap, general</td></tr>
+<tr><td>Vane</td><td>175 bar</td><td style="white-space:nowrap">65–90%</td><td>Quiet, medium</td></tr>
+<tr><td>Axial Piston Fixed</td><td>350 bar</td><td style="white-space:nowrap">80–90%</td><td>Fixed flow, heavy duty</td></tr>
+<tr><td>Axial Piston Variable</td><td>420 bar</td><td style="white-space:nowrap">80–90%</td><td>Load-Sensing, efficient</td></tr>
+<tr><td>Radial Piston</td><td>700 bar</td><td style="white-space:nowrap">—</td><td>Extreme pressure</td></tr>
 </table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: <a href="https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%201/Lecture%209.pdf" target="_blank" rel="noopener">NPTEL, Hydraulic pumps</a>, for the overall efficiency. No source is attached for the maximum pressures.</div>
 <div class="tip-box">▸ Variable Displacement = adjusts volume on demand — the basis for energy savings<br>▸ Piston is always more expensive but more efficient and durable than Gear</div>
 <a href="https://www.youtube.com/results?search_query=hydraulic%20pump%20how%20it%20works%20gear%20vane%20piston" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
 
@@ -224,22 +219,11 @@ html.light-mode .m-crater{fill:#a5672a}
 <a href="https://www.youtube.com/results?search_query=hydraulic%20motor%20how%20it%20works%20animation" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--blue)">Hydraulic Cylinder — Construction</div>
-<div class="spec-row"><span class="spec-key">Tube</span><span class="spec-val">Honed bore Ra 0.1-0.4μm</span></div>
-<div class="spec-row"><span class="spec-key">Piston</span><span class="spec-val">Seal + Wear Ring — side bearing</span></div>
-<div class="spec-row"><span class="spec-key">Rod</span><span class="spec-val">Hard Chrome plated 20-40μm</span></div>
-<div class="spec-row"><span class="spec-key">Gland</span><span class="spec-val">Rod Seal + Wiper + Bushing</span></div>
-<div class="spec-row"><span class="spec-key">Cushion</span><span class="spec-val">Built-in end deceleration (see Seals tab)</span></div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic+cylinder+components+construction+explained" target="_blank">🔎 Search YouTube</a>
+<div class="mc-title" style="color:var(--blue)">Hydraulic Cylinder — Construction</div><div class="spec-row"><span class="spec-key">Tube</span><span class="spec-val">Bore finished by honing or rolling, so the seal slides</span></div><div class="spec-row"><span class="spec-key">Piston</span><span class="spec-val">A seal, and a guide ring that carries side load</span></div><div class="spec-row"><span class="spec-key">Rod</span><span class="spec-val">Hard chrome, usually 20 μm or more, hardness 850 HV</span></div><div class="spec-row"><span class="spec-key">Rod roughness</span><span class="spec-val">Ra 0.05–⁠0.30 μm</span></div><div class="spec-row"><span class="spec-key">Gland</span><span class="spec-val">Rod seal, wiper and guide bushing</span></div><div class="spec-row"><span class="spec-key">Cushion</span><span class="spec-val">Slows the piston before the end of the stroke</span></div><div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">A rod that is too smooth is as bad as a rough one: the seal needs a thin oil film so it does not overheat. Take the value from the seal maker.</div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www.machinedesign.com/news/new-surface-inspection-techniques-improve-hydraulic-cylinder-rods-and-seals" target="_blank" rel="noopener">Machine Design, Rod finish</a>, <a href="https://shop.hansa-flex.de/en_GB/hydraulic-components/cylinders-and-cylinder-components/piston-rods/metre-goods/hk-fac-crni/p/MAS_HK_FAC_CRNI" target="_blank" rel="noopener">HANSA-FLEX, Piston rod</a>. </div><a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic+cylinder+components+construction+explained" target="_blank">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--blue)">Reservoir — Oil Tank</div>
-<div class="spec-row"><span class="spec-key">Volume</span><span class="spec-val">3-5× pump flow rate per minute [liters]</span></div>
-<div class="spec-row"><span class="spec-key">Function</span><span class="spec-val">Cooling, dirt settling, air release</span></div>
-<div class="spec-row"><span class="spec-key">Baffle Plate</span><span class="spec-val">Separates suction from return — prevents short-flow</span></div>
-<div class="spec-row"><span class="spec-key">Breather</span><span class="spec-val">Air filter at inlet/outlet as level changes</span></div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20reservoir%20design%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
+<div class="mc-title" style="color:var(--blue)">Reservoir — Oil Tank</div><div class="spec-row"><span class="spec-key">Volume, stationary machine</span><span class="spec-val">3–⁠5 times the pump flow per minute</span></div><div class="spec-row"><span class="spec-key">Volume, mobile machine</span><span class="spec-val">1.5–⁠2 times, with an oil cooler</span></div><div class="spec-row"><span class="spec-key">Fire-resistant fluid</span><span class="spec-val">HFC, HFD: 5–⁠8 times</span></div><div class="spec-row"><span class="spec-key">Air above the oil</span><span class="spec-val">At least 10% of the volume</span></div><div class="spec-row"><span class="spec-key">Baffle</span><span class="spec-val">Separates return from suction, so the oil has time to cool</span></div><div class="spec-row"><span class="spec-key">Breather</span><span class="spec-val">Filters the air entering when the level drops</span></div><div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">This is a starting rule of thumb. With a heat exchanger it can go down to one minute of flow. Also check that the level stays above the suction when all cylinders are extended.</div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://powermotiontech.com/hydraulics-at-work/article/21884901/how-to-size-a-hydraulic-tank" target="_blank" rel="noopener">Power &amp; Motion, Tank size</a>, <a href="https://www.machinedesign.com/basics-design/reservoirs" target="_blank" rel="noopener">Machine Design, Reservoirs</a>, <a href="https://www.stle.org/files/TLTArchives/2023/06_June/Lubrication_Fundamentals.aspx" target="_blank" rel="noopener">STLE, Reservoirs</a>. </div><a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20reservoir%20design%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card" style="grid-column:span 2">
@@ -317,13 +301,7 @@ Reservoir → Suction filter → Pump → Relief valve (protection) → Directio
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--blue)">Oil Cleanliness — ISO 4406</div>
-<div class="spec-row"><span class="spec-key">Code</span><span class="spec-val">Particles at 4/6/14 micron (e.g. 18/16/13)</span></div>
-<div class="spec-row"><span class="spec-key">General Hydraulics</span><span class="spec-val">20/18/15</span></div>
-<div class="spec-row"><span class="spec-key">Proportional</span><span class="spec-val">18/16/13</span></div>
-<div class="spec-row"><span class="spec-key">Servo</span><span class="spec-val">16/14/11</span></div>
-<div class="tip-box">▸ Every lower number = half the particles! 80% of hydraulic failures are caused by contamination</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20oil%20cleanliness%20ISO%204406%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
+<div class="mc-title" style="color:var(--blue)">Oil Cleanliness — ISO 4406</div><div class="spec-row"><span class="spec-key">The code</span><span class="spec-val">Three numbers: particles above 4, 6 and 14 μm per milliliter</span></div><div class="spec-row"><span class="spec-key">Each step</span><span class="spec-val">Double or half the particle count</span></div><div class="spec-row"><span class="spec-key">Gear pump, up to 140 bar</span><span class="spec-val">20/18/15</span></div><div class="spec-row"><span class="spec-key">Gear pump, above 210 bar</span><span class="spec-val">18/16/13</span></div><div class="spec-row"><span class="spec-key">Proportional valve</span><span class="spec-val">17/15/12, and 16/14/11 at high pressure</span></div><div class="spec-row"><span class="spec-key">Servo valve</span><span class="spec-val">16/14/11, and 15/13/10 at high pressure</span></div><div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">The target follows the most sensitive component. New oil from a drum is usually not clean enough, so filter it while filling.</div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www.hydac.com/media/local_resources_usa/downloads/services/hyd1811-2050_iso_poster_pn2091838_printer.pdf" target="_blank" rel="noopener">HYDAC, ISO 4406 targets</a>, <a href="https://www.mobil.com/lubricants/-/media/project/wep/mobil/mobil-row-us-1/pdf/technical-topic-how-to-ensure-proper-oil-cleanliness-in-lubrication-systems.pdf" target="_blank" rel="noopener">Mobil, Oil cleanliness</a>. No source is attached for the line on new oil.</div><a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20oil%20cleanliness%20ISO%204406%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -366,19 +344,10 @@ Reservoir → Suction filter → Pump → Relief valve (protection) → Directio
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--blue)">FRL — Air Preparation Unit</div>
-<div class="spec-row"><span class="spec-key">Filter</span><span class="spec-val">Moisture and dirt filter — 5-40 micron</span></div>
-<div class="spec-row"><span class="spec-key">Regulator</span><span class="spec-val">Stabilizes a constant working pressure</span></div>
-<div class="spec-row"><span class="spec-key">Lubricator</span><span class="spec-val">Adds an oil mist (older components only!)</span></div>
-<div class="tip-box">▸ FRL always at the inlet of every pneumatic system — without it, fast failure follows</div>
-<a href="https://www.youtube.com/results?search_query=pneumatic%20FRL%20filter%20regulator%20lubricator%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
+<div class="mc-title" style="color:var(--blue)">FRL — Air Preparation Unit</div><div class="spec-row"><span class="spec-key">Filter</span><span class="spec-val">40 μm for most valves and cylinders, 5 μm for sensitive equipment</span></div><div class="spec-row"><span class="spec-key">Regulator</span><span class="spec-val">Holds a constant working pressure</span></div><div class="spec-row"><span class="spec-key">Lubricator</span><span class="spec-val">Only for a part that needs oil, such as an air motor or hand tool</span></div><div class="spec-row"><span class="spec-key">Order</span><span class="spec-val">Filter, regulator, lubricator</span></div><div class="spec-row"><span class="spec-key">Water</span><span class="spec-val">The filter catches drops but not vapor. That needs a dryer</span></div><div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">Most components today come lubricated by the maker. Once you start adding oil do not stop: it washes out the original grease. A filter that is too fine drops pressure and clogs.</div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www.automationdirect.com/pneumatics/frl/filters" target="_blank" rel="noopener">AutomationDirect, Filters</a>, <a href="https://tameson.com/pages/frl-filter-regulator-lubricator" target="_blank" rel="noopener">Tameson, FRL</a>, <a href="https://control.com/technical-articles/the-importance-of-air-preparation-in-pneumatic-systems/" target="_blank" rel="noopener">Control.com, Air preparation</a>. No source is attached for the line on stopping lubrication.</div><a href="https://www.youtube.com/results?search_query=pneumatic%20FRL%20filter%20regulator%20lubricator%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--blue)">Air Dryers</div>
-<div class="spec-row"><span class="spec-key">Refrigerated</span><span class="spec-val">Dew Point 3-10°C — general purpose</span></div>
-<div class="spec-row"><span class="spec-key">Desiccant</span><span class="spec-val">Dew Point down to −40°C — critical/outdoor</span></div>
-<div class="spec-row"><span class="spec-key">Membrane</span><span class="spec-val">Compact, no electricity — small lines</span></div>
-<a href="https://www.youtube.com/results?search_query=compressed%20air%20dryer%20refrigerant%20desiccant%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
+<div class="mc-title" style="color:var(--blue)">Air Dryers</div><div class="spec-row"><span class="spec-key">Refrigerated</span><span class="spec-val">Pressure dew point of about 3°C. The common one in a plant</span></div><div class="spec-row"><span class="spec-key">Desiccant</span><span class="spec-val">−40°C, and −70°C in special models</span></div><div class="spec-row"><span class="spec-key">Membrane</span><span class="spec-val">Small and without electricity, for one point of use</span></div><div class="spec-row"><span class="spec-key">ISO 8573-⁠1, class 4</span><span class="spec-val">Up to 3°C</span></div><div class="spec-row"><span class="spec-key">Class 2</span><span class="spec-val">Up to −40°C</span></div><div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">The dew point must be below the coldest place on the line. A pipe running outdoors in winter needs a desiccant dryer, or the water freezes.</div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www.atlascopco.com/en-ke/compressors/wiki/compressed-air-articles/choosing-a-dryer" target="_blank" rel="noopener">Atlas Copco, Dryers</a>, <a href="https://www.atlascopco.com/en-ie/compressors/wiki/compressed-air-articles/compressed-air-quality" target="_blank" rel="noopener">Atlas Copco, ISO 8573-1</a>, <a href="https://www.boge.com/sites/row/files/369-en-dryers.pdf" target="_blank" rel="noopener">BOGE, Dryers</a>. </div><a href="https://www.youtube.com/results?search_query=compressed%20air%20dryer%20refrigerant%20desiccant%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Actuation Components</div>
@@ -397,13 +366,7 @@ Reservoir → Suction filter → Pump → Relief valve (protection) → Directio
 <div class="machine-grid">
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--blue)">Accumulator</div>
-<div class="spec-row"><span class="spec-key">Bladder</span><span class="spec-val">Rubber bladder — most common, fast response</span></div>
-<div class="spec-row"><span class="spec-key">Piston</span><span class="spec-val">Large volumes, durable</span></div>
-<div class="spec-row"><span class="spec-key">Diaphragm</span><span class="spec-val">Small volumes, compact</span></div>
-<div class="spec-row"><span class="spec-key">Pre-Charge</span><span class="spec-val">80-90% of minimum operating pressure</span></div>
-<div class="tip-box">▸ Uses: emergency backup (brakes!), pulse absorption, peak flow supplementation<br>▸ PED standard for large volumes — periodic inspection mandatory</div>
-<a href="https://www.youtube.com/results?search_query=hydraulic%20accumulator%20how%20it%20works%20bladder" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
+<div class="mc-title" style="color:var(--blue)">Accumulator</div><div class="spec-row"><span class="spec-key">Bladder</span><span class="spec-val">Rubber bladder. Fast response, the common one</span></div><div class="spec-row"><span class="spec-key">Piston</span><span class="spec-val">A piston in a cylinder. For large volume and a high pressure ratio</span></div><div class="spec-row"><span class="spec-key">Diaphragm</span><span class="spec-val">A membrane. Small and light</span></div><div class="spec-row"><span class="spec-key">Gas</span><span class="spec-val">Nitrogen only. Oxygen or air can cause fire or explosion</span></div><div class="spec-row"><span class="spec-key">Precharge</span><span class="spec-val">Usually about 90% of the lowest working pressure</span></div><div class="spec-row"><span class="spec-key">Use</span><span class="spec-val">Emergency reserve, pulse damping, extra flow at peak</span></div><div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">⚠️ An accumulator stays under pressure even with the pump off. Before opening anything, release the oil side pressure and confirm zero on the gauge.</div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www.parker.com/content/dam/Parker-com/Literature/Accumulator---Cooler-Division---Americas/Catalogs---Bulletins/ACD-Piston-Accumulator-Safety-Information.pdf" target="_blank" rel="noopener">Parker, Accumulator safety</a>, <a href="https://www.hansa-flex.de/fileadmin/hansaflex/Technical_Information/English/TI-Hydrospeicher_EN_web.pdf" target="_blank" rel="noopener">HANSA-FLEX, Accumulators</a>. No source is attached for the 90% precharge. Check the model data sheet.</div><a href="https://www.youtube.com/results?search_query=hydraulic%20accumulator%20how%20it%20works%20bladder" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Filters — Filtration</div>
@@ -417,12 +380,7 @@ Reservoir → Suction filter → Pump → Relief valve (protection) → Directio
 <a href="https://www.youtube.com/results?search_query=hydraulic%20filter%20how%20it%20works%20cutaway" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--blue)">Piping and Flow</div>
-<div class="spec-row"><span class="spec-key">Suction Line</span><span class="spec-val">Maximum velocity 1.2 m/s</span></div>
-<div class="spec-row"><span class="spec-key">Pressure Line</span><span class="spec-val">Velocity 4-6 m/s</span></div>
-<div class="spec-row"><span class="spec-key">Return Line</span><span class="spec-val">Velocity 2-3 m/s</span></div>
-<div class="tip-box">▸ Too fast = heat and pressure losses. Too slow = expensive, unnecessary piping</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20piping%20flow%20velocity%20sizing%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
+<div class="mc-title" style="color:var(--blue)">Piping and Flow</div><div class="spec-row"><span class="spec-key">Suction line</span><span class="spec-val">Up to 1.2 m/s</span></div><div class="spec-row"><span class="spec-key">Return line</span><span class="spec-val">Up to 3 m/s</span></div><div class="spec-row"><span class="spec-key">Pressure line</span><span class="spec-val">Up to 7.6 m/s per Parker. 4–⁠6 m/s in a conservative design</span></div><div class="spec-row"><span class="spec-key">Formula</span><span class="spec-val">v = 21.2 × Q / d², Q in L/min, d in mm</span></div><div class="spec-row"><span class="spec-key">Example</span><span class="spec-val">40 L/min in a 16 mm bore: 3.3 m/s</span></div><div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">Do not compromise on suction: high speed lowers the pump inlet pressure and causes cavitation.</div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: <a href="https://www.parker.com/content/dam/Parker-com/Literature/Tube-Fittings-Division/Parker-techConnect-Sizing-Tube-to-Maximize-System-Efficiency.pdf" target="_blank" rel="noopener">Parker, Sizing Tube</a>. The example is computed. No source is attached for the 4–⁠6 m/s range.</div><a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20piping%20flow%20velocity%20sizing%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -519,7 +477,7 @@ Reservoir → Suction filter → Pump → Relief valve (protection) → Directio
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Oil and Filtration Standards</div>
-<div class="spec-row"><span class="spec-key">ISO VG 3448</span><span class="spec-val">Industrial viscosity grades</span></div>
+<div class="spec-row"><span class="spec-key">ISO 3448</span><span class="spec-val">Industrial viscosity grades</span></div>
 <div class="spec-row"><span class="spec-key">ISO 11171</span><span class="spec-val">Particle counter calibration</span></div>
 <div class="spec-row"><span class="spec-key">NAS 1638</span><span class="spec-val">Older cleanliness standard (still in use)</span></div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20oil%20filtration%20standards%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
@@ -529,7 +487,7 @@ Reservoir → Suction filter → Pump → Relief valve (protection) → Directio
 <div class="mc-title" style="color:var(--blue)">Accumulator Standards</div>
 <div class="spec-row"><span class="spec-key">PED 2014/68/EU</span><span class="spec-val">European pressure equipment — mandatory above a threshold volume</span></div>
 <div class="spec-row"><span class="spec-key">ASME VIII</span><span class="spec-val">American pressure vessels</span></div>
-<div class="spec-row"><span class="spec-key">ISO 10771</span><span class="spec-val">Accumulator fatigue testing</span></div>
+<div class="spec-row"><span class="spec-key">EN 14359</span><span class="spec-val">Gas-loaded accumulators: design, manufacture and testing. Source: <a href="https://webstore.ansi.org/preview-pages/BSI/preview_30274239.pdf" target="_blank" rel="noopener">BSI</a></span></div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20accumulator%20standards%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
