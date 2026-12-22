@@ -27,6 +27,10 @@
      "u": "seals.html"
     },
     {
+     "he": "מקורות: ⁦27⁩ קישורים לאתרי העלאת מסמכים הוחלפו במקורות יציבים, כמו ⁦KHK⁩, ⁦DeFelsko⁩, ⁦TWI⁩ ו-⁦Machinery's Handbook⁩",
+     "en": "Sources: 27 links to document-upload sites were replaced with stable sources such as KHK, DeFelsko, TWI and Machinery's Handbook"
+    },
+    {
      "he": "נוזלי קירור: ריכוז אמולסיה לפי סוג העיבוד, והנחיות לפי חומר",
      "en": "Coolants: emulsion concentration by operation, and advice by material",
      "u": "machining.html"
