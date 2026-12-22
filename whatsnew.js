@@ -12,6 +12,21 @@
    "en": "Values checked against sources",
    "items": [
     {
+     "he": "חוזק שן, תיקון בטיחות: בכרטיס של נוסחת לואיס המקדם הדינמי ⁦Kv⁩ חילק במקום להכפיל, והמאמץ יצא נמוך מדי. תוקנה גם נוסחת ⁦AGMA⁩. המחשבון חישב נכון, וקיבל ערכי ⁦Kv⁩ לפי שיטת הייצור והמהירות",
+     "en": "Tooth strength, safety correction: on the Lewis card the dynamic factor Kv divided instead of multiplying, so the stress came out too low. The AGMA formula was corrected too. The calculator was already right, and now has Kv values by manufacturing method and speed",
+     "u": "gears.html"
+    },
+    {
+     "he": "גלגלי שיניים: ⁦37⁩ כרטיסים נכתבו מחדש ונבדקו. בין התיקונים: קשיות ⁦4340⁩ אחרי ניטרוד, החופש בין השיניים, ברונזה לגלגל תולעת ושני סולמות הדיוק של ⁦AGMA⁩",
+     "en": "Gears: 37 cards were rewritten and checked. Among the corrections: 4340 hardness after nitriding, backlash, worm wheel bronze and the two AGMA accuracy scales",
+     "u": "gears.html"
+    },
+    {
+     "he": "הברגות: ⁦31⁩ כרטיסים נכתבו מחדש ונבדקו. בין התיקונים: דיוק בורג כדורים ⁦C3⁩ ו-⁦C5⁩, קידוח למברז מעצב, ואזהרה על מומנט עם ⁦Anti-Seize⁩",
+     "en": "Threads: 31 cards were rewritten and checked. Among the corrections: C3 and C5 ball screw accuracy, the drill for a forming tap, and a warning about torque with anti-seize",
+     "u": "threads.html"
+    },
+    {
      "he": "ריתוך ⁦4140⁩ ו-⁦4340⁩, תיקון בטיחות: הן לא קלות לריתוך, וצריך חימום מוקדם גבוה יותר ממה שהופיע. נוספו גם ערכי החימום של ⁦AWS D1.1⁩ לפי עובי",
      "en": "Welding 4140 and 4340, safety correction: they are not easy to weld and need a higher preheat than was listed. The AWS D1.1 preheat values by thickness were also added",
      "u": "welding.html"

@@ -280,7 +280,7 @@ function calcGearLewis(){
   const Y=parseFloat(document.getElementById('gl-y').value)||0.308;
   const Kv=parseFloat(document.getElementById('gl-kv').value)||1.3;
   const sigma=Ft*Kv/(b*m*Y);
-  const status = sigma<200?'<span style="color:var(--green)">✅ Safe</span>':sigma<350?'<span style="color:var(--yellow)">⚠️ Borderline</span>':'<span style="color:var(--red)">❌ Exceeds limit!</span>';
+  const status = '· Compare with the allowable stress of your material';
   document.getElementById('gl-result').innerHTML=
     `Bending stress: <b>${sigma.toFixed(1)} MPa</b> ${status}<br><small style="color:var(--muted)">σ = Ft×Kv / (b×m×Y) = ${Ft}×${Kv} / (${b}×${m}×${Y})</small>`;
 }
