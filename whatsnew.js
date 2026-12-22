@@ -8,6 +8,18 @@
  "d": "2026-12-22",
  "g": [
   {
+   "he": "דגם מכונה אינטראקטיבי חדש",
+   "en": "New interactive machine model",
+   "u": "machines.html",
+   "items": [
+    {
+     "he": "מכבש איזוסטטי חם (⁦HIP⁩): ארגון חם בלחץ גבוה סוגר נקבוביות מיציקה ומהדפסה. המכל חתוך, ורואים את הנקבוביות נעלמות. כולל נקבובית פתוחה מול סגורה וחתך של העול",
+     "en": "Hot isostatic press (HIP): hot argon at high pressure closes pores from casting and printing. The vessel is cut open and you see the pores disappear, with an open vs closed pore and a section of the yoke",
+     "u": "machine-hot-isostatic-press.html"
+    }
+   ]
+  },
+  {
    "he": "ערכים שנבדקו מול מקורות",
    "en": "Values checked against sources",
    "items": [
