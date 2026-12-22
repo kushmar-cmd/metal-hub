@@ -12,6 +12,11 @@
    "en": "Values checked against sources",
    "items": [
     {
+     "he": "עיבוד שבבי בטכנולוגיות ייצור: חריטה, כרסום, קידוח, השחזה, כלים, ⁦G-code⁩, אחיזה, קירור ומדידה נכתבו מחדש עם מקורות. נוספה אזהרה להגביל סל\"ד ב-⁦G50⁩ לפני ⁦G96⁩, ותוקנו נוסחת ההספק בכרסום ודוגמת חיי הכלי",
+     "en": "Machining in manufacturing technologies: turning, milling, drilling, grinding, tools, G-code, workholding, coolant and measurement rewritten with sources. A warning to limit rpm with G50 before G96 was added, and the milling power formula and the tool life example were corrected",
+     "u": "mfgtech.html"
+    },
+    {
      "he": "ניטים, תיקון בטיחות: מרחק מהקצה הוא לפחות ⁦2D⁩, ולפחות ⁦2.5D⁩ בראש שקוע (היה כתוב ⁦1.5D⁩)",
      "en": "Rivets, safety correction: edge distance is at least 2D, and at least 2.5D for countersunk heads (the page said 1.5D)",
      "u": "mfgtech.html"
