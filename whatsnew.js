@@ -5,12 +5,98 @@
 (function () {
   var WN = [
 {
+ "d": "2026-12-22",
+ "g": [
+  {
+   "he": "ערכים שנבדקו מול מקורות",
+   "en": "Values checked against sources",
+   "items": [
+    {
+     "he": "ציפויים, תיקון בטיחות: קדמיום אסור על טיטניום ובמגע איתו, ואחרי קדמיום, ⁦Zn-Ni⁩ וניקל כימי אופים פלדה חזקה נגד פריכות מימן",
+     "en": "Coatings, safety correction: cadmium is forbidden on titanium and in contact with it, and high-strength steel is baked after cadmium, Zn-Ni and electroless nickel against hydrogen embrittlement",
+     "u": "coatings.html"
+    },
+    {
+     "he": "ציפויים: הכרטיסים והטבלאות נכתבו מחדש: עובי, קשיות, טמפרטורה וחיכוך, עם קישור למקור",
+     "en": "Coatings: cards and tables rewritten: thickness, hardness, temperature and friction, with source links",
+     "u": "coatings.html"
+    },
+    {
+     "he": "כרטיסי החומרים: מהירויות חיתוך מעודכנות, ומהירויות בלי מקור הוסרו",
+     "en": "Material cards: updated cutting speeds, and speeds with no source removed",
+     "u": "materials.html"
+    },
+    {
+     "he": "עיבוד שבבי: מהירויות חיתוך, הזנות לשן ולסיבוב ונוסחת דילול השבב",
+     "en": "Machining: cutting speeds, feeds per tooth and per revolution, and the chip thinning formula",
+     "u": "machining.html"
+    },
+    {
+     "he": "טיב פני שטח: חספוס לפי תהליך, חספוס תיאורטי בחריטה ובכרסום כדורי, וחספוס נדרש לפי שימוש",
+     "en": "Surface finish: roughness by process, theoretical roughness in turning and ball milling, and required roughness by application",
+     "u": "surface.html"
+    },
+    {
+     "he": "הברגות: קדחי הברגה",
+     "en": "Threads: tap drills",
+     "u": "threads.html"
+    },
+    {
+     "he": "סובלנויות: טבלאות הסבולות",
+     "en": "Tolerances: the tolerance tables",
+     "u": "tol.html"
+    },
+    {
+     "he": "מחברים: מומנטי הידוק ומקדמי החיכוך בהידוק",
+     "en": "Fasteners: tightening torques and nut factors",
+     "u": "fasteners.html"
+    },
+    {
+     "he": "קפיצים, מסבים וקשיחים: מקורות לכרטיסים, ותיקון קדחים לקשיחים",
+     "en": "Springs, bearings and inserts: sources for the cards, and corrected drill sizes for inserts",
+     "u": "inserts.html"
+    },
+    {
+     "he": "טכנולוגיות ייצור ותכן לייצור: מקורות לכרטיסים, וטבלאות חריטה וכרסום מעודכנות",
+     "en": "Manufacturing technologies and DFM: sources for the cards, and updated turning and milling tables",
+     "u": "mfgtech.html"
+    },
+    {
+     "he": "כימיה: מקורות לכרטיסים, ותיקונים בפסיבציה, בחומרי נגד היתפסות ובצבעי סרט ⁦PTFE⁩",
+     "en": "Chemistry: sources for the cards, and corrections to passivation, anti-seize and PTFE tape colors",
+     "u": "chem.html"
+    },
+    {
+     "he": "מחשבונים: ברירות מחדל וערכים מתוקנים במומנט, בקדחי הברגה ובמהירות חיתוך",
+     "en": "Calculators: corrected defaults and values for torque, tap drills and cutting speed",
+     "u": "calc.html"
+    },
+    {
+     "he": "תמחור: מחירים שאין להם מקור ציבורי מסומנים כהערכה",
+     "en": "Pricing: prices with no public source are marked as estimates",
+     "u": "pricing.html"
+    }
+   ]
+  }
+ ]
+},
+{
  "d": "2026-12-21",
  "g": [
   {
    "he": "עדכונים באתר",
    "en": "Site updates",
    "items": [
+{
+ "he": "אטמים: מחשבון טבעת ⁦O⁩ בודק את הלחיצה לפי סוג ההתקנה: סטטי, פנים, תנועה צירית או סיבוב",
+ "en": "Seals: the O-ring calculator checks the squeeze by installation type: static, face, axial motion or rotary",
+ "u": "calc.html"
+},
+{
+ "he": "בדיקה ואיכות: מקורות לכרטיסים, ותיקונים בבלוקי כיול, במשטח גרניט ובטבלת הדגימה ⁦ISO 2859-1⁩",
+ "en": "Inspection and quality: sources for the cards, and corrections to gauge blocks, the granite surface plate and the ISO 2859-1 sampling table",
+ "u": "inspection.html"
+},
     {
      "he": "בכל דפי דגמי המכונות: חיפוש חכם, כפתור נושאים וכפתור נגישות בסרגל העליון",
      "en": "On every machine model page: smart search, topics menu and accessibility button in the top bar",
@@ -1291,10 +1377,11 @@
   btn.innerHTML = '<span class="wn-dot" aria-hidden="true"></span>' + esc(T.btn);
   var anchor = bar.querySelector(".night-toggle") || bar.querySelector('a[title]');
   bar.insertBefore(btn, anchor);
-  var latest = WN.length ? WN[0].d : "";
+  // the date plus the number of updates that day, so an update added later the same day marks the button again
+  var latest = WN.length ? WN[0].d + "#" + WN[0].g.reduce(function (n, g) { return n + (g.items || []).length; }, 0) : "";
   var seen = "";
   try { seen = localStorage.getItem("wn-seen") || ""; } catch (e) {}
-  if (latest && seen < latest) btn.classList.add("wn-new");
+  if (latest && seen !== latest) btn.classList.add("wn-new");
   var html = "";
   /* each date is a section that opens and closes; only the newest date starts open, so the list stays short */
   WN.forEach(function (day, di) {
