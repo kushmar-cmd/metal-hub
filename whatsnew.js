@@ -12,6 +12,21 @@
    "en": "Values checked against sources",
    "items": [
     {
+     "he": "טיפולי חום באלומיניום, תיקון חשוב: זמן המעבר מהתנור למים הוא ⁦5–15⁩ שניות לפי העובי, ולא 30, והמים לא מעל ⁦38°C⁩",
+     "en": "Aluminum heat treatment, important correction: the transfer from furnace to water is 5–15 seconds by thickness, not 30, and the water is not above 38°C",
+     "u": "heat.html"
+    },
+    {
+     "he": "ייצוב נירוסטה ⁦321⁩ ו-⁦347⁩: הטמפרטורה תוקנה לכ-⁦871°C⁩. הטווח הקודם היה בתוך האזור שפוגע בעמידות הקורוזיה",
+     "en": "Stabilizing 321 and 347 stainless: the temperature was corrected to about 871°C. The previous range was inside the zone that harms corrosion resistance",
+     "u": "heat.html"
+    },
+    {
+     "he": "כל ⁦32⁩ כרטיסי טיפולי החום נבדקו מול מקורות: ריכוך, הקשיה, הרפיה, הקשיית שטח, הזדקנות והפגת מאמצים",
+     "en": "All 32 heat treatment cards were checked against sources: annealing, hardening, tempering, case hardening, aging and stress relief",
+     "u": "heat.html"
+    },
+    {
      "he": "קפיצים, תיקון בטיחות: המאמצים המרביים שהופיעו לחוטי קפיץ היו גבוהים מדי. במקומם מופיע המאמץ המותר ביחס לחוזק החוט בקוטר שלו, והמחשבון מפנה להשוואה הזאת",
      "en": "Springs, safety correction: the maximum stresses listed for spring wire were too high. They were replaced by the allowable stress relative to the wire strength at its diameter, and the calculator points to that comparison",
      "u": "springs.html"
