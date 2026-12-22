@@ -1,0 +1,29 @@
+# METAL HUB: checks that the source links on the site still open. Run by hand only (Actions > Source link check > Run workflow).
+# It only reads pages: it changes nothing in the repo or on the site, and nothing from .github is deployed.
+name: Source link check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: link-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Checkout (without videos)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*.mp4
+      - name: Check the links
+        run: python3 .github/tools/link-check.py
