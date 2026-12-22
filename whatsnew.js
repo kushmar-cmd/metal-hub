@@ -12,9 +12,14 @@
    "en": "Values checked against sources",
    "items": [
     {
-     "he": "מקורות שלא נפתחים: בדף הציפויים וב-⁦13⁩ דפים נוספים הוחלפו קישורים ל-⁦Scribd⁩ במקורות פתוחים, רובם של גופי תקינה, יצרנים ואוניברסיטאות",
-     "en": "Sources that do not open: on the coatings page and 13 more pages, Scribd links were replaced with open sources, most of them from standards bodies, makers and universities",
+     "he": "מקורות שלא נפתחים: כל הקישורים ל-⁦Scribd⁩ הוסרו מהאתר, ובמקומם יש מקורות פתוחים של גופי תקינה, יצרנים, אוניברסיטאות ואתרי מקצוע",
+     "en": "Sources that do not open: every Scribd link was removed from the site and replaced with open sources from standards bodies, makers, universities and trade sites",
      "u": "coatings.html"
+    },
+    {
+     "he": "דרגת דיוק לגלגל שיניים לפי מהירות, וערכי ⁦n⁩ במשוואת טיילור לחיי כלי: עודכנו לפי מקורות פתוחים",
+     "en": "Gear accuracy grade by speed, and the n values in the Taylor tool life equation: updated to match open sources",
+     "u": "gears.html"
     },
     {
      "he": "תקני ציפוי ומחברים, תיקון בטיחות: ⁦DEF STAN 03-2⁩ ו-⁦03-5⁩, ⁦MS21250⁩, ⁦AMS 2460⁩ ו-⁦AMS 5662⁩ הופיעו עם תיאור שגוי, והזמנה לפיהם הייתה נותנת מוצר אחר. תוקן גם זמן ההתחלה של אפיית מימן",
