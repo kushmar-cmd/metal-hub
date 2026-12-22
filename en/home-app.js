@@ -3217,7 +3217,7 @@ function showStr(id,btn){document.querySelectorAll('.str-sec').forEach(s=>s.clas
 function showFma(id,btn){document.querySelectorAll('.fma-sec').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.fma-tab').forEach(t=>t.classList.remove('active'));var el=document.getElementById('fma-'+id);if(el)el.classList.add('active');if(btn)btn.classList.add('active');}
 function showChg(id,btn){document.querySelectorAll('.chg-sec').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.chg-tab').forEach(t=>t.classList.remove('active'));var el=document.getElementById('chg-'+id);if(el)el.classList.add('active');if(btn)btn.classList.add('active');}
 function calcInsDrill(){
-  const vals=(document.getElementById('ins-size').value||'6,1.0,7.0').split(',');
+  const vals=(document.getElementById('ins-size').value||'6,1.0,6.3').split(',');
   const d=parseFloat(vals[0]),pitch=parseFloat(vals[1]),sti=parseFloat(vals[2]);
   const mult=parseFloat(document.getElementById('ins-depth-mult').value)||1.5;
   const depth=(d*mult).toFixed(1);
@@ -3230,7 +3230,7 @@ function calcInsDrill(){
     '<small style="color:var(--muted)">STI Tap only! A Standard Tap won\'t fit</small>';
 }
 function calcRivetNut(){
-  const vals=(document.getElementById('rn-size').value||'5,7.7').split(',');
+  const vals=(document.getElementById('rn-size').value||'5,7.1').split(',');
   const size=parseInt(vals[0]),hole=parseFloat(vals[1]);
   const type=document.getElementById('rn-type').value;
   const thick=parseFloat(document.getElementById('rn-thick').value)||2.0;
@@ -3239,7 +3239,7 @@ function calcRivetNut(){
   const ok=thick>=g[0]&&thick<=g[1];
   const col=ok?'var(--green)':'var(--red)';
   document.getElementById('rn-result').innerHTML=
-    '<b>Hole Diameter:</b> <span style="color:var(--green);font-size:16px;font-weight:800">'+hole+'mm</span><br>'+
+    (type==='hex'?'<b>Hole:</b> hex, sized per the manufacturer<br>':'<b>Hole Diameter:</b> <span style="color:var(--green);font-size:16px;font-weight:800">'+hole+'mm</span><br>')+
     '<b>Type:</b> '+type+'<br>'+
     '<b>Thickness '+thick+'mm:</b> <span style="color:'+col+';font-weight:700">'+(ok?'✅ In range ('+g[0]+'-'+g[1]+'mm)':'❌ Out of range!')+'</span><br>'+
     '<small style="color:var(--muted)">Check Pull Force per the manufacturer</small>';
@@ -3652,7 +3652,7 @@ const STATIC_INDEX = [
 {t:"Spring Index C = D/d — Spring Design",icon:'🌀',cat:'Springs',he:'אינדקס C = D/d — עיצוב קפיץ',en:'Spring Index C',tab:'springs',def:'C=4-12 ideal. C<4 hard to manufacture. C>12 unstable (buckling). The common one: C=6-10.'},
 {t:"Music Wire SW — Spring Wire",icon:'🌀',cat:'Springs',he:'Music Wire SW — חוט קפיצים',en:'Music Wire Spring Material',tab:'springs',def:'G=80 GPa. τ_max=1400-1700 MPa. Tmax=120°C. Cheap and strong. General springs.'},
 {t:"Cr-Si 9254 — Performance Spring",icon:'🌀',cat:'Springs',he:'Cr-Si 9254 — קפיץ ביצועים',en:'Chrome Silicon Spring Steel',tab:'springs',def:'G=80 GPa. τ_max=1200-1450 MPa. Tmax=250°C. Defense, automotive.'},
-{t:"SS 17-7PH — Stainless Spring",icon:'🌀',cat:'Springs',he:'SS 17-7PH — קפיץ אל-חלד',en:'17-7PH Stainless Spring',tab:'springs',def:'G=72 GPa. τ_max=1100-1300 MPa. Tmax=315°C. Defense — SS + high strength.'},
+{t:"SS 17-7PH — Stainless Spring",icon:'🌀',cat:'Springs',he:'SS 17-7PH — קפיץ אל-חלד',en:'17-7PH Stainless Spring',tab:'springs',def:'G=76 GPa. τ_max=1100-1300 MPa. Tmax=343°C. Defense — SS + high strength.'},
 {t:"Shot Peening — Fatigue Resistance",icon:'🌀',cat:'Springs',he:'Shot Peening — עמידות עייפות',en:'Shot Peening Springs',tab:'springs',def:'Fatigue resistance ↑20-40%. Residual compressive stress in the surface layer. Mandatory for performance springs.'},
 {t:"Spring Buckling — L/D > 4",icon:'🌀',cat:'Springs',he:'Buckling קפיץ — L/D>4',en:'Spring Buckling',tab:'springs',def:'L/D > 4 → risk of buckling. Solution: an internal/external guide.'},
 // ── קורוזיה ──
@@ -4454,7 +4454,7 @@ const STATIC_INDEX = [
   {t:"Equivalent Dynamic Load P",icon:'⚙️',cat:'Bearings',he:'עומס שקול P — Equivalent Dynamic Load',en:'Equivalent Dynamic Load Fa/Fr catalog',tab:'bearings',sub:'selection',def:'P = X·Fr + Y·Fa. X — radial factor: 1.0 if Fa/Fr ≤ e · 0.56 if Fa/Fr > e · Y — axial factor: 0 if Fa/Fr ≤ e · from catalog'},
   {t:"Clearance — Internal Clearance",icon:'⚙️',cat:'Bearings',he:'Clearance — לוז פנימי',en:'Clearance Preload Normal',tab:'bearings',sub:'selection',def:'C2 · CN · C3 · C4 · C5. C2: small clearance — high precision, preload · CN (Normal): default — most applications · C3: larger clearance'},
   {t:"Precision Class",icon:'⚙️',cat:'Bearings',he:'דיוק מסב — Precision Class',en:'Precision Class Normal CNC',tab:'bearings',sub:'selection',def:'P0-P2, ISO 492. P0 (Normal): default, general industry · P6: higher precision, general machinery, spindles · P5: even higher precision, CNC spindles'},
-  {t:"Bearings for Extreme Temperatures",icon:'⚙️',cat:'Bearings',he:'מסב לטמפרטורות קיצוניות',en:'Stabilization SN1 SN2 SN3',tab:'bearings',sub:'selection',def:'Above 120°C. Stabilization S1: up to 150°C — code SN1 · Stabilization S2: up to 200°C — code SN2 · Stabilization S3'},
+  {t:"Bearings for Extreme Temperatures",icon:'⚙️',cat:'Bearings',he:'מסב לטמפרטורות קיצוניות',en:'Stabilization S0 S1 S2 S3',tab:'bearings',sub:'selection',def:'Above 120°C. Stabilization S0: up to 150°C · S1: up to 200°C · S2: up to 250°C · S3: up to 300°C'},
   {t:"Bearings in Special Conditions",icon:'⚙️',cat:'Bearings',he:'מסבים בתנאים מיוחדים',en:'Clean Room ESD/PFPE S/S ISO Class Vacuum PFPE MoS2 Dry Film UHV USDA NSF FDA',tab:'bearings',sub:'selection',def:'Clean Room, Vacuum, Food. Clean Room: ESD/PFPE grease · S/S · ISO Class 3 · Vacuum: PFPE grease ← MoS2 dry film'},
   {t:"ISO Designation Structure — 6-2-05-ZZ-C3",icon:'⚙️',cat:'Bearings',he:'מבנה קידוד ISO — 6-2-05-ZZ-C3',en:'ISO ZZ-C3 bore',tab:'bearings',sub:'coding',def:'ISO 15 / ISO 355. Digit 1 — type: 1=self-aligning ball · 2=spherical roller · 3=tapered · 6=DG · 7=AC · N=cylindrical roller · 5=thrust'},
   {t:"Angular Contact — Special Designation",icon:'⚙️',cat:'Bearings',he:'Angular Contact — קידוד מיוחד',en:'Angular Contact',tab:'bearings',sub:'coding',def:'7xxx + suffixes. B: 40° contact angle (7205B) · C: 15° contact angle · AC: 25° contact angle — the common one'},
@@ -4571,16 +4571,16 @@ const STATIC_INDEX = [
   {t:"Cr-V Steel — 6150 / EN 10270-2",icon:'🌀',cat:'Springs',he:'Cr-V Steel — 6150 / EN 10270-2',en:'Cr-V Steel GPa max MPa',tab:'springs',sub:'materials',def:'Automotive, performance. Composition: 0.5%C · 1%Cr · 0.15%V · G: 80 GPa · τ_max: 1100-1300 MPa'},
   {t:"Cr-Si Steel — 9254 / Si-Cr",icon:'🌀',cat:'Springs',he:'Cr-Si Steel — 9254 / Si-Cr',en:'Cr-Si Steel Si-Cr max MPa',tab:'springs',sub:'materials',def:'Defense, very high strength. Composition: 0.54%C · 1.4%Si · 0.7%Cr · τ_max: 1200-1450 MPa · T_max: 250°C'},
   {t:"SS 302 / 304 — EN 10270-3",icon:'🌀',cat:'Springs',he:'SS 302 / 304 — EN 10270-3',en:'GPa max MPa',tab:'springs',sub:'materials',def:'Corrosion, food, marine. G: 69 GPa (lower than steel!) · E: 193 GPa · τ_max: 800-1000 MPa'},
-  {t:"SS 17-7PH — AMS 5678",icon:'🌀',cat:'Springs',he:'SS 17-7PH — AMS 5678',en:'AMS GPa max MPa',tab:'springs',sub:'materials',def:'Defense + SS. G: 72 GPa · τ_max: 1100-1300 MPa · T_max: 315°C'},
-  {t:"Inconel 718 / X-750",icon:'🌀',cat:'Springs',he:'Inconel 718 / X-750',en:'Inconel X-750 GPa max MPa',tab:'springs',sub:'materials',def:'High temp, up to 550°C. G 718: 77 GPa · G X-750: 75 GPa · τ_max: 900-1100 MPa'},
+  {t:"SS 17-7PH — AMS 5678",icon:'🌀',cat:'Springs',he:'SS 17-7PH — AMS 5678',en:'AMS GPa max MPa',tab:'springs',sub:'materials',def:'Defense + SS. G: 76 GPa · τ_max: 1100-1300 MPa · T_max: 343°C'},
+  {t:"Inconel 718 / X-750",icon:'🌀',cat:'Springs',he:'Inconel 718 / X-750',en:'Inconel X-750 GPa max MPa',tab:'springs',sub:'materials',def:'High temp, up to 593°C. G 718: 77 GPa · G X-750: 83 GPa · τ_max: 900-1100 MPa'},
   {t:"Goodman Line — Springs",icon:'🌀',cat:'Springs',he:'Goodman Line — קפיצים',en:'Goodman Line a/S m/S max- min max',tab:'springs',sub:'fatigue',def:'Modified Goodman. τ_a/S_e + τ_m/S_ut = 1/SF: the Goodman line · τ_a: stress amplitude = (τ_max-τ_min)/2 · τ_m: mean stress'},
-  {t:"Zimmerli / Wahl Fatigue Lines",icon:'🌀',cat:'Springs',he:'Zimmerli / Wahl Fatigue Lines',en:'Zimmerli Wahl Fatigue Lines Music Wire Shear MPa corrected Hardened Alloy',tab:'springs',sub:'fatigue',def:'Specific to springs. Music Wire (Shear): τ_a = 338 MPa (R=0) · 241 MPa (corrected) · Hardened Alloy: τ_a = 310 MPa'},
+  {t:"Zimmerli / Wahl Fatigue Lines",icon:'🌀',cat:'Springs',he:'Zimmerli / Wahl Fatigue Lines',en:'Zimmerli Wahl Fatigue Lines Music Wire Shear MPa corrected Hardened Alloy',tab:'springs',sub:'fatigue',def:'Specific to springs. נתוני Zimmerli ללא Shot Peening: Ssa = 241 MPa, Ssm = 379 MPa · עם Shot Peening: Ssa = 398 MPa, Ssm = 534 MPa'},
   {t:"Stress Relaxation",icon:'🌀',cat:'Springs',he:'Stress Relaxation — שחרור מאמץ',en:'Stress Relaxation Music Wire Sag Cr-Si',tab:'springs',sub:'fatigue',def:'Sag at temperature. Phenomenon: a spring loses length at temperature + constant load · Music Wire at 70°C: high sag — not suitable! · Cr-Si at 250°C: ≤2% sag'},
   {t:"Shot Peening for Springs",icon:'🌀',cat:'Springs',he:'Shot Peening לקפיצים',en:'Shot Peening Almen Strip A/N/C',tab:'springs',sub:'fatigue',def:'Very high durability. Principle: compressive stress in the outer layer → resists cracks · Improvement: 20-40% higher fatigue life · Almen Strip: A/N/C'},
   {t:"Cold Coiling",icon:'🌀',cat:'Springs',he:'Cold Coiling — כריכה קרה',en:'Cold Coiling CNC Stress Relief min',tab:'springs',sub:'manufacturing',def:'Process: wire → coiling → cutting · CNC Coiling: computer controls every parameter, higher accuracy · Stress Relief: 150-250°C'},
   {t:"Hot Coiling",icon:'🌀',cat:'Springs',he:'Hot Coiling — כריכה חמה',en:'Hot Coiling Cr-Si Cr-V En45/46',tab:'springs',sub:'manufacturing',def:'d>16mm. Working temp: 900-1100°C · Process: heating ← hot coiling ← Q&T · Materials: Cr-Si · Cr-V · En45/46'},
-  {t:"Grinding — End Grinding",icon:'🌀',cat:'Springs',he:'Grinding — שחיקת קצוות',en:'Grinding DIN',tab:'springs',sub:'manufacturing',def:'Closed Ground. Purpose: a flat end ← precise seating, higher stability · Squareness: ≤1.5°/mm diameter (DIN 2095) · Minimum edge grinding'},
-  {t:"DIN 2095 / 2096 — Coiling Standard",icon:'🌀',cat:'Springs',he:'DIN 2095 / 2096 — תקן כריכה',en:'DIN Static/Quasi-Static Dynamic N/mm',tab:'springs',sub:'manufacturing',def:'S-N tables. DIN 2095: static/quasi-static — static force · DIN 2096: dynamic — cyclic stress · d=2mm DIN 2095: 490-640'},
+  {t:"Grinding — End Grinding",icon:'🌀',cat:'Springs',he:'Grinding — שחיקת קצוות',en:'Grinding DIN',tab:'springs',sub:'manufacturing',def:'Closed Ground. Purpose: a flat end ← precise seating, higher stability · Squareness: tolerance by the quality grade in the standard · Minimum edge grinding'},
+  {t:"DIN 2095 / 2096 — Coiling Standard",icon:'🌀',cat:'Springs',he:'DIN 2095 / 2096 — תקן כריכה',en:'DIN Static/Quasi-Static Dynamic N/mm',tab:'springs',sub:'manufacturing',def:'DIN 2095: cold-coiled compression springs (replaced by DIN EN 15800) · DIN 2096-1: hot-formed compression springs'},
   {t:"Spring Coatings",icon:'🌀',cat:'Springs',he:'ציפויים לקפיצים',en:'Zinc Phosphate Hot Dip Cadmium Zinc-Nickel',tab:'springs',sub:'manufacturing',def:'Corrosion, appearance. Zinc Phosphate: a paint base, not for exposure · Hot Dip Zinc: HE risk! not for springs! · Cadmium (banned E'},
   {t:"Associated Spring — Barnes",icon:'🌀',cat:'Springs',he:'Associated Spring — Barnes',en:'Associated Spring Barnes Group SPEC Engineering Springs Standard Catalog Design ',tab:'springs',sub:'standards',def:'The global leader. Company: Barnes Group, SPEC Engineering Springs · Catalog: Standard Springs Catalog — millions of items'},
   {t:"Lesjöfors · Mubea · Lee Spring",icon:'🌀',cat:'Springs',he:'Lesjöfors · Mubea · Lee Spring',en:'Lesj fors Mubea Lee Spring Standard Custom Europe Disc Springs Automotive ISO',tab:'springs',sub:'standards',def:'Europe, global. Lesjöfors: Sweden, standard + custom, Europe · Mubea: Germany, disc springs, automotive · Lee'},
@@ -4598,7 +4598,7 @@ const STATIC_INDEX = [
   {t:"Helicoil Applications",icon:'🔩',cat:'Inserts',he:'יישומי Helicoil',en:'Helicoil Al/Mg Steel Insert',tab:'inserts',sub:'helicoil',def:'When to use. Thread repair: a seized/stripped bolt → Helicoil = like new · Al/Mg → steel: a steel bolt in Al → Helicoil protects!'},
   {t:"What Is a Keensert?",icon:'🔩',cat:'Inserts',he:'מהו Keensert?',en:'Keensert Insert Keys Pull-out vs. Helicoil',tab:'inserts',sub:'keensert',def:'Solid! NASM 33537. Principle: a solid stainless insert with locking keys · Locking: 4 keys press into the host material'},
   {icon:'🔩',cat:'Inserts',he:'Keensert Drill Chart',en:'Keensert Drill Chart',tab:'inserts',sub:'keensert',def:'A special drill!'},
-  {t:"Keensert Installation Process",icon:'🔩',cat:'Inserts',he:'תהליך התקנה Keensert',en:'Keensert Drill Size Tap STI Standard',tab:'inserts',sub:'keensert',def:'4 stages. 1. Drill: Keensert drill size · 2. Tap: Keensert tap (neither STI nor standard!) · 3. Insertion: a special insertion driver'},
+  {t:"Keensert Installation Process",icon:'🔩',cat:'Inserts',he:'תהליך התקנה Keensert',en:'Keensert Drill Size Tap STI Standard',tab:'inserts',sub:'keensert',def:'4 stages. 1. Drill: Keensert drill size · 2. Tap: standard tap for the external thread (not STI) · 3. Insertion: a special insertion driver'},
   {t:"Keensert vs Helicoil",icon:'🔩',cat:'Inserts',he:'Keensert vs Helicoil',en:'Keensert Helicoil Pull-out vs.',tab:'inserts',sub:'keensert',def:'Comparison, pull-out. Strength: Keensert much higher vs. Helicoil · Repair for oversized: both — Helicoil is easier · Removal: Helicoil ✅'},
   {t:"Time-Sert — Solid Insert with Flange",icon:'🔩',cat:'Inserts',he:'Time-Sert — Insert מוצק עם Flange',en:'Time-Sert Insert Flange',tab:'inserts',sub:'timesert',def:'Cylinder head repair. Principle: a solid insert + a flange → locks at the end · Locking: the flange expands on installation → mechanical lock'},
   {t:"ENSAT — Böllhoff Solid Insert",icon:'🔩',cat:'Inserts',he:'ENSAT — Böllhoff Solid Insert',en:'ENSAT llhoff Solid Insert Type Hex Drive Slot DIN',tab:'inserts',sub:'timesert',def:'DIN 16903, common in Europe. Types: Type 140 (Hex Drive) · Type 302 (Slot Drive) · Type 160 · DIN 16903: the ENSAT standard'},
@@ -7564,7 +7564,7 @@ function calcAdhesiveFull(){
 
 // ====== INSERTS ======
 function calcInsDrillFull(){
-  const vals=(document.getElementById('ins2-size').value||'6,1.0,7.0').split(',');
+  const vals=(document.getElementById('ins2-size').value||'6,1.0,6.3').split(',');
   const d=parseFloat(vals[0]),pitch=parseFloat(vals[1]),sti=parseFloat(vals[2]);
   const mult=parseFloat(document.getElementById('ins2-depth').value)||1.5;
   const depth=(d*mult).toFixed(1);
@@ -7575,7 +7575,7 @@ function calcInsDrillFull(){
 }
 
 function calcRivetNutFull(){
-  const vals=(document.getElementById('rn2-size').value||'5,7.7').split(',');
+  const vals=(document.getElementById('rn2-size').value||'5,7.1').split(',');
   const size=parseInt(vals[0]),hole=parseFloat(vals[1]);
   const type=document.getElementById('rn2-type').value;
   const thick=parseFloat(document.getElementById('rn2-thick').value)||2.0;
@@ -7583,7 +7583,7 @@ function calcRivetNutFull(){
   const g=grips[size]||[0,4];
   const ok=thick<=g[1];
   document.getElementById('ins-res2').innerHTML=
-    `<b>Hole Diameter:</b> <span style="color:var(--green);font-size:16px;font-weight:800">⌀${hole}mm</span><br>
+    (type==='hex'?`<b>Hole:</b> hex, sized per the manufacturer<br>`:`<b>Hole Diameter:</b> <span style="color:var(--green);font-size:16px;font-weight:800">⌀${hole}mm</span><br>`)+`
      <b>Thickness ${thick}mm:</b> <span style="color:${ok?'var(--green)':'var(--red)'};font-weight:700">${ok?'✅ In range':'❌ Out of range!'}</span>`;
 }
 

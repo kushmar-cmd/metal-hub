@@ -1031,7 +1031,7 @@
   <div><label>G (GPa)</label>
   <select id="sp2-G" onchange="calcSpringComp()">
     <option value="80">פלדה C / Cr-V / Cr-Si (80)</option><option value="69">SS 302/304 (69)</option>
-    <option value="72">SS 17-7PH (72)</option><option value="77">Inconel 718 (77)</option>
+    <option value="76">SS 17-7PH (76)</option><option value="77">Inconel 718 (77)</option>
     <option value="44">Phosphor Bronze (44)</option><option value="48">Beryllium Cu (48)</option>
   </select></div>
   <div><label>F — עומס (N)</label><input id="sp2-f" type="number" value="100" oninput="calcSpringComp()"></div>
@@ -1090,7 +1090,7 @@
 <select id="cx-sp-G" data-cx-change="calcSpringFull()" onchange="cxR(this,event)">
 <option value="80">פלדה C / Cr-V / Cr-Si (80)</option>
 <option value="69">SS 302/304 (69)</option>
-<option value="72">SS 17-7PH (72)</option>
+<option value="76">SS 17-7PH (76)</option>
 <option value="77">Inconel 718 (77)</option>
 <option value="44">Phosphor Bronze (44)</option>
 <option value="48">Beryllium Cu (48)</option>
@@ -2030,11 +2030,11 @@ m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
 <div class="cg">
   <div><label>מידה</label>
   <select id="ins2-size" onchange="calcInsDrillFull()">
-    <option value="3,0.5,3.6">M3 × 0.5</option><option value="4,0.7,4.7">M4 × 0.7</option>
-    <option value="5,0.8,5.9">M5 × 0.8</option><option value="6,1.0,7.0" selected>M6 × 1.0</option>
-    <option value="8,1.25,9.2">M8 × 1.25</option><option value="10,1.5,11.3">M10 × 1.5</option>
-    <option value="12,1.75,13.5">M12 × 1.75</option><option value="16,2.0,17.7">M16 × 2.0</option>
-    <option value="20,2.5,22.0">M20 × 2.5</option>
+    <option value="3,0.5,3.2">M3 × 0.5</option><option value="4,0.7,4.25">M4 × 0.7</option>
+    <option value="5,0.8,5.3">M5 × 0.8</option><option value="6,1.0,6.3" selected>M6 × 1.0</option>
+    <option value="8,1.25,8.4">M8 × 1.25</option><option value="10,1.5,10.5">M10 × 1.5</option>
+    <option value="12,1.75,12.5">M12 × 1.75</option><option value="16,2.0,16.5">M16 × 2.0</option>
+    <option value="20,2.5,20.75">M20 × 2.5</option>
   </select></div>
   <div><label>עומק</label>
   <select id="ins2-depth" onchange="calcInsDrillFull()">
@@ -2043,6 +2043,7 @@ m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
   </select></div>
 </div>
 <div class="res" id="ins-res1">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">קוטר הקדח לפלדה: <a href="https://vargen.vargus.com/VargusGenWeb/help/helicoil.pdf" target="_blank" rel="noopener">Vargus</a>. באלומיניום ממליצים שם על קדח קטן ב-⁦0.05–0.1 mm⁩ בחלק מהמידות.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=Helicoil%20STI%20drill%20size%20installation" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -2051,9 +2052,9 @@ m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
 <div class="cg">
   <div><label>מידה</label>
   <select id="rn2-size" onchange="calcRivetNutFull()">
-    <option value="3,5.4">M3</option><option value="4,6.4">M4</option><option value="5,7.7" selected>M5</option>
-    <option value="6,9.0">M6</option><option value="8,11.5">M8</option><option value="10,14.0">M10</option>
-    <option value="12,16.5">M12</option>
+    <option value="3,5.1">M3</option><option value="4,6.1">M4</option><option value="5,7.1" selected>M5</option>
+    <option value="6,9.1">M6</option><option value="8,11.1">M8</option><option value="10,13.1">M10</option>
+    <option value="12,16.1">M12</option>
   </select></div>
   <div><label>סוג</label>
   <select id="rn2-type" onchange="calcRivetNutFull()">
@@ -2062,6 +2063,7 @@ m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
   <div><label>עובי חומר (mm)</label><input id="rn2-thick" type="number" value="2.0" step="0.5" oninput="calcRivetNutFull()"></div>
 </div>
 <div class="res" id="ins-res2">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">קוטר הקדח לגוף עגול: <a href="https://www.pemnet.com/eu/technical/rivet-nut-hole-size-chart" target="_blank" rel="noopener">Sherex by PEM</a>. טווח העובי הוא דוגמה, ותלוי באורך הדגם.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=rivet%20nut%20hole%20size%20installation%20guide" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -2074,15 +2076,15 @@ m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
 <div class="cg">
 <div><label>מידה מטרית</label>
 <select id="cx-ins-size" data-cx-change="calcInsDrill()" onchange="cxR(this,event)">
-<option value="3,0.5,3.6">M3 × 0.5</option>
-<option value="4,0.7,4.7">M4 × 0.7</option>
-<option value="5,0.8,5.9">M5 × 0.8</option>
-<option value="6,1.0,7.0" selected>M6 × 1.0</option>
-<option value="8,1.25,9.2">M8 × 1.25</option>
-<option value="10,1.5,11.3">M10 × 1.5</option>
-<option value="12,1.75,13.5">M12 × 1.75</option>
-<option value="16,2.0,17.7">M16 × 2.0</option>
-<option value="20,2.5,22.0">M20 × 2.5</option>
+<option value="3,0.5,3.2">M3 × 0.5</option>
+<option value="4,0.7,4.25">M4 × 0.7</option>
+<option value="5,0.8,5.3">M5 × 0.8</option>
+<option value="6,1.0,6.3" selected>M6 × 1.0</option>
+<option value="8,1.25,8.4">M8 × 1.25</option>
+<option value="10,1.5,10.5">M10 × 1.5</option>
+<option value="12,1.75,12.5">M12 × 1.75</option>
+<option value="16,2.0,16.5">M16 × 2.0</option>
+<option value="20,2.5,20.75">M20 × 2.5</option>
 </select></div>
 <div><label>עומק Insert</label>
 <select id="cx-ins-depth-mult" data-cx-change="calcInsDrill()" onchange="cxR(this,event)">
@@ -2103,13 +2105,13 @@ m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
 <div class="cg">
 <div><label>מידה</label>
 <select id="cx-rn-size" data-cx-change="calcRivetNut()" onchange="cxR(this,event)">
-<option value="3,5.4">M3 (5.4mm)</option>
-<option value="4,6.4">M4 (6.4mm)</option>
-<option value="5,7.7" selected>M5 (7.7mm)</option>
-<option value="6,9.0">M6 (9.0mm)</option>
-<option value="8,11.5">M8 (11.5mm)</option>
-<option value="10,14.0">M10 (14.0mm)</option>
-<option value="12,16.5">M12 (16.5mm)</option>
+<option value="3,5.1">M3 (5.1mm)</option>
+<option value="4,6.1">M4 (6.1mm)</option>
+<option value="5,7.1" selected>M5 (7.1mm)</option>
+<option value="6,9.1">M6 (9.1mm)</option>
+<option value="8,11.1">M8 (11.1mm)</option>
+<option value="10,13.1">M10 (13.1mm)</option>
+<option value="12,16.1">M12 (16.1mm)</option>
 </select></div>
 <div><label>סוג</label>
 <select id="cx-rn-type" data-cx-change="calcRivetNut()" onchange="cxR(this,event)">

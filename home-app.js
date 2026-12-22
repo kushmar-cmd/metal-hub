@@ -3219,7 +3219,7 @@ function showStr(id,btn){document.querySelectorAll('.str-sec').forEach(s=>s.clas
 function showFma(id,btn){document.querySelectorAll('.fma-sec').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.fma-tab').forEach(t=>t.classList.remove('active'));var el=document.getElementById('fma-'+id);if(el)el.classList.add('active');if(btn)btn.classList.add('active');}
 function showChg(id,btn){document.querySelectorAll('.chg-sec').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.chg-tab').forEach(t=>t.classList.remove('active'));var el=document.getElementById('chg-'+id);if(el)el.classList.add('active');if(btn)btn.classList.add('active');}
 function calcInsDrill(){
-  const vals=(document.getElementById('ins-size').value||'6,1.0,7.0').split(',');
+  const vals=(document.getElementById('ins-size').value||'6,1.0,6.3').split(',');
   const d=parseFloat(vals[0]),pitch=parseFloat(vals[1]),sti=parseFloat(vals[2]);
   const mult=parseFloat(document.getElementById('ins-depth-mult').value)||1.5;
   const depth=(d*mult).toFixed(1);
@@ -3232,7 +3232,7 @@ function calcInsDrill(){
     '<small style="color:var(--muted)">STI Tap בלבד! Standard Tap לא יתאים</small>';
 }
 function calcRivetNut(){
-  const vals=(document.getElementById('rn-size').value||'5,7.7').split(',');
+  const vals=(document.getElementById('rn-size').value||'5,7.1').split(',');
   const size=parseInt(vals[0]),hole=parseFloat(vals[1]);
   const type=document.getElementById('rn-type').value;
   const thick=parseFloat(document.getElementById('rn-thick').value)||2.0;
@@ -3241,7 +3241,7 @@ function calcRivetNut(){
   const ok=thick>=g[0]&&thick<=g[1];
   const col=ok?'var(--green)':'var(--red)';
   document.getElementById('rn-result').innerHTML=
-    '<b>קוטר חור:</b> <span style="color:var(--green);font-size:16px;font-weight:800">'+hole+'mm</span><br>'+
+    (type==='hex'?'<b>חור:</b> משושה, מידות לפי גיליון היצרן<br>':'<b>קוטר חור:</b> <span style="color:var(--green);font-size:16px;font-weight:800">'+hole+'mm</span><br>')+
     '<b>סוג:</b> '+type+'<br>'+
     '<b>עובי '+thick+'mm:</b> <span style="color:'+col+';font-weight:700">'+(ok?'✅ בטווח ('+g[0]+'-'+g[1]+'mm)':'❌ מחוץ לטווח!')+'</span><br>'+
     '<small style="color:var(--muted)">בדוק Pull Force לפי חברת הייצור</small>';
@@ -3654,7 +3654,7 @@ const STATIC_INDEX = [
 {icon:'🌀',cat:'קפיצים',he:'אינדקס C = D/d — עיצוב קפיץ',en:'Spring Index C',tab:'springs',def:'C=4-12 אידיאלי. C<4 קשה לייצור. C>12 לא יציב (Buckling). הנפוץ: C=6-10.'},
 {icon:'🌀',cat:'קפיצים',he:'Music Wire SW — חוט קפיצים',en:'Music Wire Spring Material',tab:'springs',def:'G=80 GPa. τ_max=1400-1700 MPa. Tmax=120°C. הזול והחזק. קפיצים כלליים.'},
 {icon:'🌀',cat:'קפיצים',he:'Cr-Si 9254 — קפיץ ביצועים',en:'Chrome Silicon Spring Steel',tab:'springs',def:'G=80 GPa. τ_max=1200-1450 MPa. Tmax=250°C. ביטחוני, אוטומוטיב.'},
-{icon:'🌀',cat:'קפיצים',he:'SS 17-7PH — קפיץ אל-חלד',en:'17-7PH Stainless Spring',tab:'springs',def:'G=72 GPa. τ_max=1100-1300 MPa. Tmax=315°C. ביטחוני — SS + חוזק גבוה.'},
+{icon:'🌀',cat:'קפיצים',he:'SS 17-7PH — קפיץ אל-חלד',en:'17-7PH Stainless Spring',tab:'springs',def:'G=76 GPa. τ_max=1100-1300 MPa. Tmax=343°C. ביטחוני — SS + חוזק גבוה.'},
 {icon:'🌀',cat:'קפיצים',he:'Shot Peening — עמידות עייפות',en:'Shot Peening Springs',tab:'springs',def:'↑עמידות עייפות 20-40%. מאמצי לחיצה שיוריים בשכבת משטח. חובה בקפיצי ביצועים.'},
 {icon:'🌀',cat:'קפיצים',he:'Buckling קפיץ — L/D>4',en:'Spring Buckling',tab:'springs',def:'L/D > 4 → סכנת Buckling (כפיפה). פתרון: מנחה פנימי/חיצוני.'},
 // ── קורוזיה ──
@@ -4447,7 +4447,7 @@ const STATIC_INDEX = [
   {icon:'⚙️',cat:'מסבים',he:'עומס שקול P — Equivalent Dynamic Load',en:'Equivalent Dynamic Load Fa/Fr catalog',tab:'bearings',sub:'selection',def:'P = X·Fr + Y·Fa X — גורם רדיאלי: 1.0 אם Fa/Fr ≤ e · 0.56 אם Fa/Fr > e · Y — גורם צירי: 0 אם Fa/Fr ≤ e · מ-catal'},
   {icon:'⚙️',cat:'מסבים',he:'Clearance — לוז פנימי',en:'Clearance Preload Normal',tab:'bearings',sub:'selection',def:'C2 · CN · C3 · C4 · C5 C2: לוז קטן — דיוק גבוה, Preload · CN (Normal): ברירת מחדל — רוב היישומים · C3: לוז גדו'},
   {icon:'⚙️',cat:'מסבים',he:'דיוק מסב — Precision Class',en:'Precision Class Normal CNC',tab:'bearings',sub:'selection',def:'P0-P2 ISO 492 P0 (Normal): ברירת מחדל · תעשייה כללית · P6: ↑דיוק · מכונות כלליות, כרית · P5: ↑↑דיוק · ציר CNC,'},
-  {icon:'⚙️',cat:'מסבים',he:'מסב לטמפרטורות קיצוניות',en:'Stabilization SN1 SN2 SN3',tab:'bearings',sub:'selection',def:'מעל 120°C Stabilization S1: עד 150°C — קידוד SN1 · Stabilization S2: עד 200°C — קידוד SN2 · Stabilization S3:'},
+  {icon:'⚙️',cat:'מסבים',he:'מסב לטמפרטורות קיצוניות',en:'Stabilization S0 S1 S2 S3',tab:'bearings',sub:'selection',def:'מעל 120°C Stabilization S0: עד 150°C · S1: עד 200°C · S2: עד 250°C · S3: עד 300°C'},
   {icon:'⚙️',cat:'מסבים',he:'מסבים בתנאים מיוחדים',en:'Clean Room ESD/PFPE S/S ISO Class Vacuum PFPE MoS2 Dry Film UHV USDA NSF FDA',tab:'bearings',sub:'selection',def:'Clean Room · Vacuum · Food Clean Room: גריז ESD/PFPE · S/S · ISO Class 3 · Vacuum: גריז PFPE · ← MoS2 Dry Film'},
   {icon:'⚙️',cat:'מסבים',he:'מבנה קידוד ISO — 6-2-05-ZZ-C3',en:'ISO ZZ-C3 bore',tab:'bearings',sub:'coding',def:'ISO 15 / ISO 355 ספרה 1 — סוג: 1=מיישר כדורי · 2=גלילים כדוריים · 3=חרוטי · 6=DG · 7=AC · N=גלילים · 5=צירי · ספ'},
   {icon:'⚙️',cat:'מסבים',he:'Angular Contact — קידוד מיוחד',en:'Angular Contact',tab:'bearings',sub:'coding',def:'7xxx + סיומות B: 40° זווית מגע (7205B) · C: 15° זווית מגע · AC: 25° זווית מגע — הנפוץ'},
@@ -4564,16 +4564,16 @@ const STATIC_INDEX = [
   {icon:'🌀',cat:'קפיצים',he:'Cr-V Steel — 6150 / EN 10270-2',en:'Cr-V Steel GPa max MPa',tab:'springs',sub:'materials',def:'רכב · ביצועים הרכב: 0.5%C · 1%Cr · 0.15%V · G: 80 GPa · τ_max: 1100-1300 MPa'},
   {icon:'🌀',cat:'קפיצים',he:'Cr-Si Steel — 9254 / Si-Cr',en:'Cr-Si Steel Si-Cr max MPa',tab:'springs',sub:'materials',def:'ביטחוני ↑↑חוזק הרכב: 0.54%C · 1.4%Si · 0.7%Cr · τ_max: 1200-1450 MPa · T_max: 250°C'},
   {icon:'🌀',cat:'קפיצים',he:'SS 302 / 304 — EN 10270-3',en:'GPa max MPa',tab:'springs',sub:'materials',def:'קורוזיה מזון · ים G: 69 GPa (נמוך מפלדה!) · E: 193 GPa · τ_max: 800-1000 MPa'},
-  {icon:'🌀',cat:'קפיצים',he:'SS 17-7PH — AMS 5678',en:'AMS GPa max MPa',tab:'springs',sub:'materials',def:'ביטחוני + SS G: 72 GPa · τ_max: 1100-1300 MPa · T_max: 315°C'},
-  {icon:'🌀',cat:'קפיצים',he:'Inconel 718 / X-750',en:'Inconel X-750 GPa max MPa',tab:'springs',sub:'materials',def:'T גבוהה עד 550°C G 718: 77 GPa · G X-750: 75 GPa · τ_max: 900-1100 MPa'},
+  {icon:'🌀',cat:'קפיצים',he:'SS 17-7PH — AMS 5678',en:'AMS GPa max MPa',tab:'springs',sub:'materials',def:'ביטחוני + SS G: 76 GPa · τ_max: 1100-1300 MPa · T_max: 343°C'},
+  {icon:'🌀',cat:'קפיצים',he:'Inconel 718 / X-750',en:'Inconel X-750 GPa max MPa',tab:'springs',sub:'materials',def:'T גבוהה עד 593°C G 718: 77 GPa · G X-750: 83 GPa · τ_max: 900-1100 MPa'},
   {icon:'🌀',cat:'קפיצים',he:'Goodman Line — קפיצים',en:'Goodman Line a/S m/S max- min max',tab:'springs',sub:'fatigue',def:'Modified Goodman τ_a/S_e + τ_m/S_ut = 1/SF: — קו Goodman · τ_a: אמפליטודת מאמץ = (τ_max-τ_min)/2 · τ_m: מאמץ מ'},
-  {icon:'🌀',cat:'קפיצים',he:'Zimmerli / Wahl Fatigue Lines',en:'Zimmerli Wahl Fatigue Lines Music Wire Shear MPa corrected Hardened Alloy',tab:'springs',sub:'fatigue',def:'ספציפי לקפיצים Music Wire (Shear): τ_a = 338 MPa (R=0) · 241 MPa (corrected) · Hardened Alloy: τ_a = 310 MPa ('},
+  {icon:'🌀',cat:'קפיצים',he:'Zimmerli / Wahl Fatigue Lines',en:'Zimmerli Wahl Fatigue Lines Music Wire Shear MPa corrected Hardened Alloy',tab:'springs',sub:'fatigue',def:'ספציפי לקפיצים נתוני Zimmerli ללא Shot Peening: Ssa = 241 MPa, Ssm = 379 MPa · עם Shot Peening: Ssa = 398 MPa, Ssm = 534 MPa'},
   {icon:'🌀',cat:'קפיצים',he:'Stress Relaxation — שחרור מאמץ',en:'Stress Relaxation Music Wire Sag Cr-Si',tab:'springs',sub:'fatigue',def:'Sag בטמפ׳ תופעה: קפיץ מאבד אורך בטמפ׳ + עומס קבוע · Music Wire 70°C: ↑↑Sag — לא מתאים! · Cr-Si 250°C: ≤2% Sag'},
   {icon:'🌀',cat:'קפיצים',he:'Shot Peening לקפיצים',en:'Shot Peening Almen Strip A/N/C',tab:'springs',sub:'fatigue',def:'↑↑עמידות עקרון: מאמץ דחיסה בשכבה חיצונית → מנגד לסדק · שיפור: ↑20-40% חיי עייפות · Almen Strip: A/N/C — כיוון'},
   {icon:'🌀',cat:'קפיצים',he:'Cold Coiling — כריכה קרה',en:'Cold Coiling CNC Stress Relief min',tab:'springs',sub:'manufacturing',def:'תהליך: חוט ← גלגול · כריכה · חיתוך · CNC Coiling: מחשב שולט ← כל פרמטר · דיוק ↑↑ · Stress Relief: 150-250°C ·'},
   {icon:'🌀',cat:'קפיצים',he:'Hot Coiling — כריכה חמה',en:'Hot Coiling Cr-Si Cr-V En45/46',tab:'springs',sub:'manufacturing',def:'d 16mm טמפ` עבודה: 900-1100°C · תהליך: חימום ← כריכה חמה ← Q&T · חומרים: Cr-Si · Cr-V · En45/46'},
-  {icon:'🌀',cat:'קפיצים',he:'Grinding — שחיקת קצוות',en:'Grinding DIN',tab:'springs',sub:'manufacturing',def:'Closed Ground מטרה: קצה מישורי ← שיקרוי מדויק ← ↑יציבות · סקואריות: ≤1.5°/mm קוטר (DIN 2095) · שחוק קצה: מינימ'},
-  {icon:'🌀',cat:'קפיצים',he:'DIN 2095 / 2096 — תקן כריכה',en:'DIN Static/Quasi-Static Dynamic N/mm',tab:'springs',sub:'manufacturing',def:'טבלאות SN DIN 2095: Static/Quasi-Static — כוח סטטי · DIN 2096: Dynamic — מאמץ מחזורי · d=2mm DIN 2095: 490-640'},
+  {icon:'🌀',cat:'קפיצים',he:'Grinding — שחיקת קצוות',en:'Grinding DIN',tab:'springs',sub:'manufacturing',def:'Closed Ground מטרה: קצה מישורי ← שיקרוי מדויק ← ↑יציבות · סקואריות: סבולת לפי דרגת האיכות שבתקן · שחוק קצה: מינימ'},
+  {icon:'🌀',cat:'קפיצים',he:'DIN 2095 / 2096 — תקן כריכה',en:'DIN Static/Quasi-Static Dynamic N/mm',tab:'springs',sub:'manufacturing',def:'DIN 2095: קפיצי לחיצה בכריכה קרה (הוחלף ב-DIN EN 15800) · DIN 2096-1: קפיצי לחיצה בעיצוב חם'},
   {icon:'🌀',cat:'קפיצים',he:'ציפויים לקפיצים',en:'Zinc Phosphate Hot Dip Cadmium Zinc-Nickel',tab:'springs',sub:'manufacturing',def:'קורוזיה · מראה Zinc Phosphate: בסיס לצבע · לא לחשיפה · Hot Dip Zinc: ⚠️ סכנת HE! לא לקפיצים! · Cadmium (אסור E'},
   {icon:'🌀',cat:'קפיצים',he:'Associated Spring — Barnes',en:'Associated Spring Barnes Group SPEC Engineering Springs Standard Catalog Design ',tab:'springs',sub:'standards',def:'מוביל עולמי חברה: Barnes Group · SPEC Engineering Springs · קטלוג: Standard Springs Catalog — מיליוני פריטים ·'},
   {icon:'🌀',cat:'קפיצים',he:'Lesjöfors · Mubea · Lee Spring',en:'Lesj fors Mubea Lee Spring Standard Custom Europe Disc Springs Automotive ISO',tab:'springs',sub:'standards',def:'אירופה · עולמי Lesjöfors: שוודיה · Standard + Custom · Europe · Mubea: גרמניה · Disc Springs · Automotive · Le'},
@@ -4591,7 +4591,7 @@ const STATIC_INDEX = [
   {icon:'🔩',cat:'קשיחים',he:'יישומי Helicoil',en:'Helicoil Al/Mg Steel Insert',tab:'inserts',sub:'helicoil',def:'מתי להשתמש תיקון הברגה: בורג שנתפס/קרע → Helicoil = כחדש · Al/Mg → Steel: בורג פלדה ב-Al → Helicoil מגן! · ראש'},
   {icon:'🔩',cat:'קשיחים',he:'מהו Keensert?',en:'Keensert Insert Keys Pull-out vs. Helicoil',tab:'inserts',sub:'keensert',def:'מוצק! NASM 33537 עקרון: Insert מוצק מנירוסטה עם מפתחות נעילה (Keys) · נעילה: 4 מפתחות (Keys) נכנסים לחומר האם'},
   {icon:'🔩',cat:'קשיחים',he:'Keensert Drill Chart',en:'Keensert Drill Chart',tab:'inserts',sub:'keensert',def:'קדח מיוחד!'},
-  {icon:'🔩',cat:'קשיחים',he:'תהליך התקנה Keensert',en:'Keensert Drill Size Tap STI Standard',tab:'inserts',sub:'keensert',def:'4 שלבים 1. קדח: Keensert Drill Size · 2. מברז: Keensert Tap (לא STI ולא Standard!) · 3. הכנסה: מברג הכנסה מיוח'},
+  {icon:'🔩',cat:'קשיחים',he:'תהליך התקנה Keensert',en:'Keensert Drill Size Tap STI Standard',tab:'inserts',sub:'keensert',def:'4 שלבים 1. קדח: Keensert Drill Size · 2. מברז: מברז תקני לפי ההברגה החיצונית (לא STI) · 3. הכנסה: מברג הכנסה מיוח'},
   {icon:'🔩',cat:'קשיחים',he:'Keensert vs Helicoil',en:'Keensert Helicoil Pull-out vs.',tab:'inserts',sub:'keensert',def:'השוואה Pull-out חוזק: Keensert ↑↑ vs. Helicoil · תיקון מידה: שניהם — Helicoil קל יותר · פירוק: Helicoil ✅ · Ke'},
   {icon:'🔩',cat:'קשיחים',he:'Time-Sert — Insert מוצק עם Flange',en:'Time-Sert Insert Flange',tab:'inserts',sub:'timesert',def:'תיקון ראשי מנוע עקרון: Insert מוצק + Flange → נועל בקצה · נעילה: Flange מתרחב בהתקנה → נועל מכנית · חוזק: גבוה'},
   {icon:'🔩',cat:'קשיחים',he:'ENSAT — Böllhoff Solid Insert',en:'ENSAT llhoff Solid Insert Type Hex Drive Slot DIN',tab:'inserts',sub:'timesert',def:'DIN 16903 נפוץ באירופה סוגים: Type 140 (Hex Drive) · Type 302 (Slot Drive) · Type 160 · DIN 16903: תקן ENSAT א'},
@@ -7558,7 +7558,7 @@ function calcAdhesiveFull(){
 
 // ====== INSERTS ======
 function calcInsDrillFull(){
-  const vals=(document.getElementById('ins2-size').value||'6,1.0,7.0').split(',');
+  const vals=(document.getElementById('ins2-size').value||'6,1.0,6.3').split(',');
   const d=parseFloat(vals[0]),pitch=parseFloat(vals[1]),sti=parseFloat(vals[2]);
   const mult=parseFloat(document.getElementById('ins2-depth').value)||1.5;
   const depth=(d*mult).toFixed(1);
@@ -7569,7 +7569,7 @@ function calcInsDrillFull(){
 }
 
 function calcRivetNutFull(){
-  const vals=(document.getElementById('rn2-size').value||'5,7.7').split(',');
+  const vals=(document.getElementById('rn2-size').value||'5,7.1').split(',');
   const size=parseInt(vals[0]),hole=parseFloat(vals[1]);
   const type=document.getElementById('rn2-type').value;
   const thick=parseFloat(document.getElementById('rn2-thick').value)||2.0;
@@ -7577,7 +7577,7 @@ function calcRivetNutFull(){
   const g=grips[size]||[0,4];
   const ok=thick<=g[1];
   document.getElementById('ins-res2').innerHTML=
-    `<b>קוטר חור:</b> <span style="color:var(--green);font-size:16px;font-weight:800">⌀${hole}mm</span><br>
+    (type==='hex'?`<b>חור:</b> משושה, מידות לפי גיליון היצרן<br>`:`<b>קוטר חור:</b> <span style="color:var(--green);font-size:16px;font-weight:800">⌀${hole}mm</span><br>`)+`
      <b>עובי ${thick}mm:</b> <span style="color:${ok?'var(--green)':'var(--red)'};font-weight:700">${ok?'✅ בטווח':'❌ מחוץ לטווח!'}</span>`;
 }
 

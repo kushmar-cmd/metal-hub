@@ -838,7 +838,7 @@ return {calcFaraday:calcFaraday,calcLoctite:calcLoctite,calcAdhesive:calcAdhesiv
 });
 cxReg('inserts',function(){
 function calcInsDrill(){
-  const vals=(document.getElementById('ins-size').value||'6,1.0,7.0').split(',');
+  const vals=(document.getElementById('ins-size').value||'6,1.0,6.3').split(',');
   const d=parseFloat(vals[0]),pitch=parseFloat(vals[1]),sti=parseFloat(vals[2]);
   const mult=parseFloat(document.getElementById('ins-depth-mult').value)||1.5;
   const depth=(d*mult).toFixed(1);
@@ -851,7 +851,7 @@ function calcInsDrill(){
     '<small style="color:var(--muted)">STI Tap בלבד! Standard Tap לא יתאים</small>';
 }
 function calcRivetNut(){
-  const vals=(document.getElementById('rn-size').value||'5,7.7').split(',');
+  const vals=(document.getElementById('rn-size').value||'5,7.1').split(',');
   const size=parseInt(vals[0]),hole=parseFloat(vals[1]);
   const type=document.getElementById('rn-type').value;
   const thick=parseFloat(document.getElementById('rn-thick').value)||2.0;
@@ -860,7 +860,7 @@ function calcRivetNut(){
   const ok=thick>=g[0]&&thick<=g[1];
   const col=ok?'var(--green)':'var(--red)';
   document.getElementById('rn-result').innerHTML=
-    '<b>קוטר חור:</b> <span style="color:var(--green);font-size:16px;font-weight:800">'+hole+'mm</span><br>'+
+    (type==='hex'?'<b>חור:</b> משושה, מידות לפי גיליון היצרן<br>':'<b>קוטר חור:</b> <span style="color:var(--green);font-size:16px;font-weight:800">'+hole+'mm</span><br>')+
     '<b>סוג:</b> '+type+'<br>'+
     '<b>עובי '+thick+'mm:</b> <span style="color:'+col+';font-weight:700">'+(ok?'✅ בטווח ('+g[0]+'-'+g[1]+'mm)':'❌ מחוץ לטווח!')+'</span><br>'+
     '<small style="color:var(--muted)">בדוק Pull Force לפי חברת הייצור</small>';
