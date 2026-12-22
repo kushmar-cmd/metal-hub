@@ -12,6 +12,21 @@
    "en": "Values checked against sources",
    "items": [
     {
+     "he": "טבעת גיבוי, תיקון בטיחות: הכרטיס אמר להרכיב אותה בצד הלחץ. המקום הנכון הוא צד הלחץ הנמוך, מול המרווח",
+     "en": "Backup ring, safety correction: the card said to fit it on the pressure side. The right place is the low-pressure side, facing the gap",
+     "u": "seals.html"
+    },
+    {
+     "he": "אטמים: ⁦12⁩ כרטיסים נכתבו מחדש ונבדקו. בין התיקונים: קוד הצבעים של אטם ספירלי, הגבולות של ⁦U-cup⁩ ואטם ⁦PTFE⁩, ודליפה מותרת באטם מכני",
+     "en": "Seals: 12 cards were rewritten and checked. Among the corrections: spiral wound gasket colors, the limits of U-cup and PTFE seals, and the leakage allowed in a mechanical seal",
+     "u": "seals.html"
+    },
+    {
+     "he": "קשיחי הברגה: ⁦18⁩ כרטיסים נכתבו מחדש. בין התיקונים: ⁦Time-Sert⁩ צריך מברז מיוחד, ⁦NASM33537⁩ ו-⁦NAS1130⁩ הם תקנים לקשיח סליל, ו-⁦SS⁩ של ⁦PEM⁩ הוא פלדה ולא נירוסטה",
+     "en": "Threaded inserts: 18 cards were rewritten. Among the corrections: Time-Sert needs a special tap, NASM33537 and NAS1130 are coil insert standards, and SS from PEM is steel, not stainless",
+     "u": "inserts.html"
+    },
+    {
      "he": "מקורות שלא נפתחים: כל הקישורים ל-⁦Scribd⁩ הוסרו מהאתר, ובמקומם יש מקורות פתוחים של גופי תקינה, יצרנים, אוניברסיטאות ואתרי מקצוע",
      "en": "Sources that do not open: every Scribd link was removed from the site and replaced with open sources from standards bodies, makers, universities and trade sites",
      "u": "coatings.html"
