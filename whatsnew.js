@@ -12,6 +12,16 @@
    "en": "Values checked against sources",
    "items": [
     {
+     "he": "ניטים, תיקון בטיחות: מרחק מהקצה הוא לפחות ⁦2D⁩, ולפחות ⁦2.5D⁩ בראש שקוע (היה כתוב ⁦1.5D⁩)",
+     "en": "Rivets, safety correction: edge distance is at least 2D, and at least 2.5D for countersunk heads (the page said 1.5D)",
+     "u": "mfgtech.html"
+    },
+    {
+     "he": "טכנולוגיות ייצור: השחזה, ארוזיה, מתקני אחיזה, הדפסה, הזרקת פלסטיק, כבישה ועבודת יד נכתבו מחדש עם מקורות. תוקנו תקני ההדפסה, נוסחת כוח הסגירה ונוסחת ה-Snap-fit",
+     "en": "Manufacturing technologies: grinding, EDM, fixtures, printing, plastic injection, pressing and bench work rewritten with sources. Printing standards, the clamp force formula and the snap-fit formula were corrected",
+     "u": "mfgtech.html"
+    },
+    {
  "he": "טכנולוגיות ייצור: חיתוך פחים, כיפוף, ניקוב, יציקה, חישול וגלגול נכתבו מחדש עם מקורות, וכל לשונית מציגה עכשיו את התהליך שלה",
  "en": "Manufacturing technologies: sheet cutting, bending, punching, casting, forging and rolling rewritten with sources, and each tab now shows its own process",
  "u": "mfgtech.html"
