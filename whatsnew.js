@@ -12,6 +12,21 @@
    "en": "Values checked against sources",
    "items": [
     {
+     "he": "ריתוך ⁦4140⁩ ו-⁦4340⁩, תיקון בטיחות: הן לא קלות לריתוך, וצריך חימום מוקדם גבוה יותר ממה שהופיע. נוספו גם ערכי החימום של ⁦AWS D1.1⁩ לפי עובי",
+     "en": "Welding 4140 and 4340, safety correction: they are not easy to weld and need a higher preheat than was listed. The AWS D1.1 preheat values by thickness were also added",
+     "u": "welding.html"
+    },
+    {
+     "he": "טיפול חום אחרי ריתוך ⁦P11⁩, ⁦P22⁩ ו-⁦P91⁩: לכל פלדה טווח משלה, במקום טווח אחד גבוה מדי. תוקן גם הייבוש החוזר של ⁦E7018⁩",
+     "en": "Post-weld heat treatment of P11, P22 and P91: each steel has its own range instead of one that was too high. E7018 redrying was corrected too",
+     "u": "welding.html"
+    },
+    {
+     "he": "כל ⁦30⁩ כרטיסי הריתוך נכתבו מחדש ונבדקו: תהליכים, חומרי מילוי, הכנת קצה, פגמים והסמכה",
+     "en": "All 30 welding cards were rewritten and checked: processes, fillers, edge preparation, defects and qualification",
+     "u": "welding.html"
+    },
+    {
      "he": "טיפולי חום באלומיניום, תיקון חשוב: זמן המעבר מהתנור למים הוא ⁦5–15⁩ שניות לפי העובי, ולא 30, והמים לא מעל ⁦38°C⁩",
      "en": "Aluminum heat treatment, important correction: the transfer from furnace to water is 5–15 seconds by thickness, not 30, and the water is not above 38°C",
      "u": "heat.html"
