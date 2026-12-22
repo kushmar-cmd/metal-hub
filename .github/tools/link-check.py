@@ -123,7 +123,7 @@ if __name__ == '__main__':
     for u, k, why, final in sorted(res, key=lambda r: (r[1], r[0])):
         if k != 'OK' or extra:
             print('\t'.join((k, why, u, ','.join(sorted(f for f in d[u] if not f.startswith('en/')) or sorted(d[u])), '' if final == u else final)))
-    bad = [r[0] for r in sorted(res) if r[1] in ('DEAD', 'SOFT')]
+    bad = [r[0] for r in sorted(res) if r[1] in ('DEAD', 'SOFT')] if not extra else []  # ברשימה ידנית לא מחפשים הצעות להחלפה
     with ThreadPoolExecutor(1) as ex:  # Internet Archive חוסם בקשות במקביל
         for u, r in zip(bad, ex.map(rescue, bad)):
             print('\t'.join((r[0], u, r[1], r[2])), flush=True)
