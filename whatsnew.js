@@ -12,6 +12,11 @@
    "en": "Values checked against sources",
    "items": [
     {
+ "he": "טכנולוגיות ייצור: חיתוך פחים, כיפוף, ניקוב, יציקה, חישול וגלגול נכתבו מחדש עם מקורות, וכל לשונית מציגה עכשיו את התהליך שלה",
+ "en": "Manufacturing technologies: sheet cutting, bending, punching, casting, forging and rolling rewritten with sources, and each tab now shows its own process",
+ "u": "mfgtech.html"
+},
+{
      "he": "ציפויים, תיקון בטיחות: קדמיום אסור על טיטניום ובמגע איתו, ואחרי קדמיום, ⁦Zn-Ni⁩ וניקל כימי אופים פלדה חזקה נגד פריכות מימן",
      "en": "Coatings, safety correction: cadmium is forbidden on titanium and in contact with it, and high-strength steel is baked after cadmium, Zn-Ni and electroless nickel against hydrogen embrittlement",
      "u": "coatings.html"
