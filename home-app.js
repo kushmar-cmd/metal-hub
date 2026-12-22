@@ -3663,7 +3663,7 @@ const STATIC_INDEX = [
 {icon:'📊',cat:'ניתוח עומסים',he:'τ = T×r/J — מאמץ פיתול',en:'Torsion Shear Stress Shaft',tab:'stress',def:'τ[MPa] = T[N·mm] × r[mm] / J[mm⁴]. J_solid=πD⁴/32. J_hollow=π(D⁴-d⁴)/32.'},
 {icon:'📊',cat:'ניתוח עומסים',he:'Von Mises — מאמץ שקול',en:'Von Mises Equivalent Stress',tab:'stress',def:'σ_v = √(σ²+3τ²). SF = Sy/σ_v. קריטריון כניעה לחומרים דקטיליים.'},
 {icon:'📊',cat:'ניתוח עומסים',he:'Kt = 3 — ריכוז מאמצים חור',en:'Stress Concentration Factor Hole',tab:'stress',def:'חור מעבר: Kt≈3 (שדה אינסופי). חריץ מפתח: Kt=2.5-3. שינוי קוטר r/d=0.1: Kt≈1.8.'},
-{icon:'📊',cat:'ניתוח עומסים',he:'SF = 1.5-2.5 — מקדם בטיחות',en:'Safety Factor Design',tab:'stress',def:'סטטי: SF=1.5-2.5. עייפות: SF=2-4. ביטחוני קריטי: SF=4-10.'},
+{icon:'📊',cat:'ניתוח עומסים',he:'SF — מקדם בטיחות',en:'Safety Factor Design',tab:'stress',def:'מול Sy: 1.25–1.5 כשהכול ידוע בוודאות, 2–2.5 במכונה רגילה, 3–4 כשיש אי-ודאות. בעייפות: אותם מקדמים מול גבול העייפות. בהרמה, בלחץ ובתעופה המקדם קבוע בתקן.'},
 {icon:'📊',cat:'ניתוח עומסים',he:'δ_max קורה פשוטה — שקיעה',en:'Beam Deflection Simply Supported',tab:'stress',def:'δ = PL³/(48EI). קורה קנטילבר: δ=PL³/(3EI). E_steel=200GPa, E_Al=70GPa.'},
 // ── FMEA ──
 {icon:'⚠️',cat:'FMEA',he:'RPN = S × O × D',en:'Risk Priority Number RPN FMEA',tab:'fmea',def:'RPN מקסימום=1000. סף פעולה: >100 (כללי) / >50 (ביטחוני). S=חומרה, O=תדירות, D=גילוי.'},
@@ -5148,17 +5148,17 @@ const STATIC_INDEX = [
   {icon:'⬡',cat:'חיבורים',he:'אום Castle DIN 935 + Cotter Pin',en:'Castle Slotted Nut',tab:'fasteners',sub:'nuts',def:'חריצים+סיכת ביטחון = נעילה חיובית. מסבים, גלגלים.'},
   {icon:'⬡',cat:'חיבורים',he:'אום מתכתית נועלת DIN 980V Stover',en:'All Metal Locking Nut',tab:'fasteners',sub:'nuts',def:'כתר מעוות. לטמפ גבוהה, במקום Nyloc מעל כ-121°C (250°F).'},
   {icon:'⬡',cat:'חיבורים',he:'אום A194 2H — אוגנים ולחץ',en:'ASTM A194 Heavy Hex Nut',tab:'fasteners',sub:'nuts',def:'צמד עם A193 B7. כבדה ומוקשית. מכלי לחץ.'},
-  {icon:'◎',cat:'חיבורים',he:'שייבה שטוחה ISO 7089/7090',en:'Flat Washer Standard Hardened',tab:'fasteners',sub:'washers',def:'7089=רכה, 7090=קשיחה (200HV). ★ 7090 להנדסה!'},
-  {icon:'◎',cat:'חיבורים',he:'★ Nord-Lock — שייבת טריז DIN 25201',en:'Nord-Lock Wedge Locking Washer',tab:'fasteners',sub:'washers',def:'נעילה מובטחת Junker Test. רב-פעמית. עובדת עם 12.9!'},
-  {icon:'◎',cat:'חיבורים',he:'⚠️ שייבת קפיץ DIN 127 — לא מונעת!',en:'Split Lock Washer Ineffective',tab:'fasteners',sub:'washers',def:'Junker Test נכשל! לא מונעת התרופפות. פוגעת בפני שטח. אסורה ב-10.9+.'},
-  {icon:'◎',cat:'חיבורים',he:'Belleville — שייבת צלחת DIN 2093',en:'Belleville Disc Spring Washer',tab:'fasteners',sub:'washers',def:'קפיץ — שומר Preload. מפצה התפשטות תרמית ו-Creep גסקט.'},
-  {icon:'📌',cat:'חיבורים',he:'פין כיוון Dowel — DIN 6325 / ISO 8734',en:'Dowel Pin Locating',tab:'fasteners',sub:'pins',def:'מושחז m6, HRC 58. יישור מדויק. 2 פינים: עגול+Diamond!'},
-  {icon:'📌',cat:'חיבורים',he:'פין חריצי Roll Pin — DIN 1481',en:'Spring Roll Pin',tab:'fasteners',sub:'pins',def:'צינור מבותק קפיצי. זול, סובלנות רחבה. נעילה בחיכוך.'},
+  {icon:'◎',cat:'חיבורים',he:'שייבה שטוחה ISO 7089/7090',en:'Flat Washer Standard Hardened',tab:'fasteners',sub:'washers',def:'200 HV לברגים עד 8.8, 300 HV עד 10.9. ISO 7090 היא אותה שייבה עם פאזה. ISO 7091 רכה (100 HV) ומתאימה עד 6.8.'},
+  {icon:'◎',cat:'חיבורים',he:'★ Nord-Lock — שייבת טריז',en:'Nord-Lock Wedge Locking Washer',tab:'fasteners',sub:'washers',def:'זוג שייבות שננעלות בטריז. נבדקת בבדיקת Junker (DIN 65151, DIN 25201-4). לשימוש חוזר, לברגים עד 12.9.'},
+  {icon:'◎',cat:'חיבורים',he:'⚠️ שייבת קפיץ DIN 127 — לא מונעת!',en:'Split Lock Washer Ineffective',tab:'fasteners',sub:'washers',def:'התקן בוטל. נכשלת בבדיקת Junker: כשהבורג הדוק היא שטוחה ומתנהגת כמו שייבה רגילה.'},
+  {icon:'◎',cat:'חיבורים',he:'Belleville — שייבת צלחת DIN 2093',en:'Belleville Disc Spring Washer',tab:'fasteners',sub:'washers',def:'קפיץ ששומר Preload ומפצה על התפשטות ושקיעה. התקן היום: DIN EN 16983.'},
+  {icon:'📌',cat:'חיבורים',he:'פין כיוון Dowel — DIN 6325 / ISO 8734',en:'Dowel Pin Locating',tab:'fasteners',sub:'pins',def:'מושחז m6, מוקשה 60 ±2 HRC. ליישור מדויק. שני פינים: אחד עגול ואחד Diamond.'},
+  {icon:'📌',cat:'חיבורים',he:'פין קפיצי Roll Pin — DIN 1481',en:'Spring Roll Pin',tab:'fasteners',sub:'pins',def:'צינור עם חריץ, 420–560 HV. ננעל בחיכוך בקדח רגיל. חליפי ל-ISO 8752, מלבד סובלנות האורך.'},
   {icon:'📌',cat:'חיבורים',he:'טבעת עצירה Circlip — DIN 471/472',en:'Retaining Ring Circlip Snap Ring',tab:'fasteners',sub:'pins',def:'קפיצית בחריץ. 471=חיצוני, 472=פנימי. עומס צירי מוגבל!'},
-  {icon:'📌',cat:'חיבורים',he:'סיכת ביטחון Cotter Pin — DIN 94',en:'Split Cotter Pin Safety',tab:'fasteners',sub:'pins',def:'מפוצלת, רגליים מתכופפות. נעילת Castle Nut. חד-פעמית!'},
-  {icon:'⊙',cat:'חיבורים',he:'ניט מוצק — AN470/AN426 תעופה',en:'Solid Rivet Aerospace',tab:'fasteners',sub:'rivets',def:'החזק ביותר. גישה דו-צדדית. עמידות עייפות מעולה.'},
-  {icon:'⊙',cat:'חיבורים',he:'ניט עיוור Pop Rivet',en:'Blind Pop Rivet',tab:'fasteners',sub:'rivets',def:'גישה חד-צדדית. לא מבני! גזע שבור בפנים. פח ושילוט.'},
-  {icon:'⊙',cat:'חיבורים',he:'ניט מבני Cherrymax/Huck',en:'Structural Blind Rivet',tab:'fasteners',sub:'rivets',def:'חד-צדדי עם חוזק כמו מוצק. גזע נשאר. תעופה מאושר.'},
+  {icon:'📌',cat:'חיבורים',he:'סיכה מפוצלת (Cotter Pin) — DIN 94',en:'Split Cotter Pin Safety',tab:'fasteners',sub:'pins',def:'רגליים מתכופפות. נועלת אום כתר ופין Clevis. חד-פעמית.'},
+  {icon:'⊙',cat:'חיבורים',he:'ניט מוצק — AN470/AN426 תעופה',en:'Solid Rivet Aerospace',tab:'fasteners',sub:'rivets',def:'דורש גישה משני הצדדים. סגסוגת 2117: חוזק גזירה 179 MPa. היום MS20470 ו-MS20426.'},
+  {icon:'⊙',cat:'חיבורים',he:'ניט עיוור Pop Rivet',en:'Blind Pop Rivet',tab:'fasteners',sub:'rivets',def:'גישה מצד אחד. לא לחלק נושא עומס: הגזע נשלף, או מוחזק בחיכוך בלבד. לפח ולשילוט.'},
+  {icon:'⊙',cat:'חיבורים',he:'ניט מבני Cherrymax/Huck',en:'Structural Blind Rivet',tab:'fasteners',sub:'rivets',def:'גישה מצד אחד. הגזע ננעל בטבעת ונשאר. CherryMAX מחליף ניט מוצק באותה מידה.'},
   {icon:'🔒',cat:'חיבורים',he:'Loctite 243 כחול — נעילה בינונית',en:'Threadlocker Medium Strength',tab:'fasteners',sub:'locking',def:'אנאירובי. פתיח בכלי. הסטנדרט! Active Surface.'},
   {icon:'🔒',cat:'חיבורים',he:'Loctite 271 אדום — נעילה חזקה',en:'Threadlocker High Strength',tab:'fasteners',sub:'locking',def:'קבוע! פתיח רק בחימום 250°C. לברגים שלא נפתחים.'},
   {icon:'🔒',cat:'חיבורים',he:'Safety Wire — חיווט בטיחות MS33540',en:'Safety Wire Lockwire',tab:'fasteners',sub:'locking',def:'תיל SS 0.8mm. נעילה חיובית. תעופה סטנדרט. כיוון סגירה!'},
@@ -5242,14 +5242,14 @@ const STATIC_INDEX = [
   {icon:'🔍',cat:'עיבוד מכני',he:'אבחון בלאי כלי מהיר',en:'Fast Tool Wear Diagnosis',tab:'machining',sub:'trouble',def:'Vc גבוה מדי, ציפוי לא מתאים. פתרון: הפחת Vc לפי Taylor, שדרג ציפוי.'},
 
 // ── עומסים/FMEA/שינויים: הרחבה ──
-  {icon:'🔄',cat:'ניתוח עומסים',he:'Endurance Limit — גבול עייפות',en:'Fatigue Endurance Limit',tab:'stress',sub:'fatigue',def:'Se≈0.5×Sut לפלדה. אין ל-Al/Ti גבול אמיתי — תמיד יישברו בסוף.'},
-  {icon:'🔄',cat:'ניתוח עומסים',he:'Marin Factors — מקדמי תיקון Se',en:'Marin Correction Factors',tab:'stress',sub:'fatigue',def:'ka(גימור)×kb(גודל)×kc(עומס)×kd(חום)×ke(אמינות). גימור גרוע = Se נמוך ב-30-50%!'},
+  {icon:'🔄',cat:'ניתוח עומסים',he:'Endurance Limit — גבול עייפות',en:'Fatigue Endurance Limit',tab:'stress',sub:'fatigue',def:'בפלדה: 0.5 × Sut, עד 700 MPa. לאלומיניום אין גבול. לטיטניום יש, אבל מעל 10 מיליון מחזורים הוא לא מובטח.'},
+  {icon:'🔄',cat:'ניתוח עומסים',he:'Marin Factors — מקדמי תיקון Se',en:'Marin Correction Factors',tab:'stress',sub:'fatigue',def:'ka גימור, kb גודל, kc עומס (כיפוף 1, צירי 0.85, פיתול 0.59), kd טמפרטורה, ke אמינות (99.9%: 0.753). מעובד שבבית ב-Sut של 600 MPa: ka = 0.83.'},
   {icon:'🔄',cat:'ניתוח עומסים',he:'Goodman Diagram — עומס משולב',en:'Goodman Fatigue Diagram',tab:'stress',sub:'fatigue',def:'σa/Se+σm/Sut=1/SF. מאמץ ממוצע חיובי מזיק, שלילי (לחיצה) משפר עייפות.'},
-  {icon:'📏',cat:'ניתוח עומסים',he:'Euler Buckling — קריסת עמוד',en:'Euler Column Buckling',tab:'stress',sub:'buckling',def:'Pcr=π²EI/(KL)². קנטילבר K=2 הכי חלש! הכפלת אורך=רבע כושר עומס.'},
+  {icon:'📏',cat:'ניתוח עומסים',he:'Euler Buckling — קריסת עמוד',en:'Euler Column Buckling',tab:'stress',sub:'buckling',def:'Pcr = π²EI/(KL)². K מומלץ לתכן: מפורקים 1, רתומים 0.65, רתום ומפורק 0.80, רתום וחופשי 2.1. הכפלת האורך: רבע מהעומס.'},
   {icon:'🧮',cat:'ניתוח עומסים',he:'מחשבון Euler Buckling',en:'Buckling Calculator',tab:'stress',sub:'calc2',def:'חישוב חי של Pcr ויחס רזות לפי E, קוטר, אורך, ותנאי קצה.'},
   {icon:'🧮',cat:'ניתוח עומסים',he:'מחשבון Von Mises',en:'Von Mises Calculator',tab:'stress',sub:'calc2',def:'חישוב חי של מאמץ שקול ומקדם בטיחות מ-σ, τ, Sy.'},
   {icon:'💻',cat:'ניתוח עומסים',he:'מתי צריך FEA?',en:'When to Use FEA',tab:'stress',sub:'fea',def:'גיאומטריה מורכבת/עומסים משולבים → FEA. פשוט וברור → חישוב ידני מספיק.'},
-  {icon:'🎯',cat:'ניתוח עומסים',he:'מקדמי בטיחות לפי יישום',en:'Safety Factors by Application',tab:'stress',sub:'sf',def:'תעופה 1.25-1.5, כללי 2-2.5, עייפות 3-4, הרמה 4-6.'},
+  {icon:'🎯',cat:'ניתוח עומסים',he:'מקדמי בטיחות לפי יישום',en:'Safety Factors by Application',tab:'stress',sub:'sf',def:'מכונה רגילה 2–2.5 מול Sy · מטוסי תובלה 1.5 על עומס הגבול · הרמה: שרשרת 4, כבל פלדה 5, רצועת טקסטיל 7 · מכל לחץ ASME VIII Div. 1: 3.5 על חוזק המתיחה'},
 // SX-SEARCH:start
   {icon:'📊',cat:'ניתוח עומסים',he:'עקומת מאמץ-עיבור',en:'Stress-Strain Curve Hooke modulus yield',tab:'stress',sub:'basics',def:'מאמץ, עיבור, חוק Hooke, E, Sy ו-Sut.'},
   {icon:'📊',cat:'ניתוח עומסים',he:'חוזק מול קשיחות',en:'Strength vs Stiffness',tab:'stress',sub:'basics',def:'חוזק תלוי בחומר, קשיחות תלויה ב-E ובגיאומטריה.'},
@@ -6341,7 +6341,7 @@ function calcStrBuckling(){
   const r=Math.sqrt(I/A);
   const slenderness=(K*L)/r;
   const Pcr=(Math.PI**2*E*I)/Math.pow(K*L,2);
-  const regime = slenderness>100 ? 'Euler (קשיחות שולטת)' : 'ביניים (בדוק גם חוזק חומר!)';
+  const regime = slenderness>126 ? 'Euler (קשיחות שולטת)' : 'מתחת ל-126: העומס האמיתי עלול להיות נמוך יותר. בודקים לפי Johnson עם Sy';
   document.getElementById('bk-result').innerHTML=
     `Pcr (עומס קריטי): <b style="color:var(--red)">${Pcr.toFixed(0)}</b> N<br>`+
     `יחס רזות (KL/r): <b>${slenderness.toFixed(1)}</b><br>`+

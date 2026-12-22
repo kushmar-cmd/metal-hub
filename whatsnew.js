@@ -12,6 +12,26 @@
    "en": "Values checked against sources",
    "items": [
     {
+     "he": "מקדמי בטיחות, תיקון: ברצועות טקסטיל להרמה המקדם הוא ⁦7⁩, בכבל פלדה ⁦5⁩ ובשרשרת ⁦4⁩. קודם היה כתוב טווח אחד של ⁦4–6⁩",
+     "en": "Safety factors, correction: for textile lifting slings the factor is 7, for wire rope 5 and for chain 4. Before, one range of 4–6 was given",
+     "u": "stress.html"
+    },
+    {
+     "he": "קריסה: לכל תנאי קצה נוסף מקדם ⁦K⁩ מומלץ לתכן, כי אין ריתום מושלם. המחשבון מזהיר עכשיו מתחת ליחס תמירות ⁦126⁩",
+     "en": "Buckling: a recommended design K factor was added for each end condition, because no end is perfectly fixed. The calculator now warns below a slenderness ratio of 126",
+     "u": "stress.html"
+    },
+    {
+     "he": "עייפות: מקדמי ⁦Marin⁩ נבדקו מול מקורות. תוקן מה שנכתב על טיטניום: יש לו גבול עייפות, אבל הוא לא מובטח במספר מחזורים גבוה מאוד",
+     "en": "Fatigue: the Marin factors were checked against sources. The text on titanium was corrected: it has a fatigue limit, but it is not guaranteed at very high cycle counts",
+     "u": "stress.html"
+    },
+    {
+     "he": "מחברים: טבלאות השייבות, הפינים והניטים נכתבו מחדש עם מקורות. תוקנו דרגות הקשיות של השייבות, קשיות פין הכיוון, ו-⁦E-Clip⁩ שכן דורשת חריץ",
+     "en": "Fasteners: the washer, pin and rivet tables were rewritten with sources. The washer hardness classes, the dowel pin hardness and the E-clip, which does need a groove, were corrected",
+     "u": "fasteners.html"
+    },
+    {
      "he": "הידראוליקה, בטיחות: אקומולטור ממלאים בחנקן בלבד. חמצן או אוויר עלולים לגרום לשרפה או לפיצוץ, והוא נשאר בלחץ גם כשהמשאבה כבויה",
      "en": "Hydraulics, safety: fill an accumulator with nitrogen only. Oxygen or air can cause fire or explosion, and it stays under pressure even with the pump off",
      "u": "hydraulics.html"

@@ -187,7 +187,7 @@ function calcStrBuckling(){
   const r=Math.sqrt(I/A);
   const slenderness=(K*L)/r;
   const Pcr=(Math.PI**2*E*I)/Math.pow(K*L,2);
-  const regime = slenderness>100 ? 'Euler (stiffness governs)' : 'Intermediate (also check material strength!)';
+  const regime = slenderness>126 ? 'Euler (stiffness governs)' : 'Below 126: the real load may be lower. Check by Johnson with Sy';
   document.getElementById('bk-result').innerHTML=
     `Pcr (critical load): <b style="color:var(--red)">${Pcr.toFixed(0)}</b> N<br>`+
     `Slenderness Ratio (KL/r): <b>${slenderness.toFixed(1)}</b><br>`+

@@ -187,7 +187,7 @@ function calcStrBuckling(){
   const r=Math.sqrt(I/A);
   const slenderness=(K*L)/r;
   const Pcr=(Math.PI**2*E*I)/Math.pow(K*L,2);
-  const regime = slenderness>100 ? 'Euler (קשיחות שולטת)' : 'ביניים (בדוק גם חוזק חומר!)';
+  const regime = slenderness>126 ? 'Euler (קשיחות שולטת)' : 'מתחת ל-126: העומס האמיתי עלול להיות נמוך יותר. בודקים לפי Johnson עם Sy';
   document.getElementById('bk-result').innerHTML=
     `Pcr (עומס קריטי): <b style="color:var(--red)">${Pcr.toFixed(0)}</b> N<br>`+
     `יחס רזות (KL/r): <b>${slenderness.toFixed(1)}</b><br>`+
