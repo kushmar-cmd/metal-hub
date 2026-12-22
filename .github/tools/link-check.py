@@ -5,6 +5,7 @@
     python3 .github/tools/link-check.py [--only FILE]
 
 הבדיקה רק קוראת דפים ולא משנה כלום. לכל אתר נשלחת בקשה אחת בכל פעם, עם הפסקה ביניהן.
+אפשר לבדוק רק רשימת כתובות (גם כאלה שעוד לא באתר): משתנה הסביבה LINKS, או השדה "links" ב-Actions.
 תוצאה לכל קישור:
   DEAD     הדף לא קיים (404, 410) או שהאתר עצמו לא קיים
   SOFT     הדף נפתח, אבל הועבר לדף הבית או שהכותרת אומרת "לא נמצא"
@@ -102,6 +103,9 @@ def host(us):
 
 if __name__ == '__main__':
     d = links()
+    extra = os.environ.get('LINKS', '').split()
+    if extra:
+        d = {u: d.get(u, {'-'}) for u in extra}
     if '--only' in sys.argv:
         keep = set(open(sys.argv[sys.argv.index('--only') + 1], encoding='utf-8').read().split())
         d = {u: v for u, v in d.items() if u in keep}
@@ -117,7 +121,7 @@ if __name__ == '__main__':
                 print('[%ds]' % (time.time() - START), n, 'hosts', len(res), 'links', flush=True)
     c = collections.Counter(r[1] for r in res)
     for u, k, why, final in sorted(res, key=lambda r: (r[1], r[0])):
-        if k != 'OK':
+        if k != 'OK' or extra:
             print('\t'.join((k, why, u, ','.join(sorted(f for f in d[u] if not f.startswith('en/')) or sorted(d[u])), '' if final == u else final)))
     bad = [r[0] for r in sorted(res) if r[1] in ('DEAD', 'SOFT')]
     with ThreadPoolExecutor(2) as ex:

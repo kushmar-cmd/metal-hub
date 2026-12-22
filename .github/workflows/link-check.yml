@@ -4,6 +4,11 @@ name: Source link check
 
 on:
   workflow_dispatch:
+    inputs:
+      links:
+        description: "Only these links (separated by spaces). Leave empty to check every link on the site"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -26,4 +31,6 @@ jobs:
             /*
             !*.mp4
       - name: Check the links
+        env:
+          LINKS: ${{ inputs.links }}
         run: python3 .github/tools/link-check.py
