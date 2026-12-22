@@ -245,7 +245,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="spec-row"><span class="spec-key">סכנה!</span><span class="spec-val">גז דחוס = פיצוץ! אוגר הרבה יותר אנרגיה מנוזל באותו לחץ ונפח</span></div>
 <div class="spec-row"><span class="spec-key">הגנה</span><span class="spec-val">Barricade / מרחק בטיחות / ניטור מרחוק</span></div>
 <div class="spec-row"><span class="spec-key">העלאה</span><span class="spec-val">הדרגתית: עד חצי מלחץ הבדיקה או 170 kPa (הנמוך מביניהם), בדיקה מקדימה של המחברים, ואז בשלבים</span></div>
-<div class="spec-row"><span class="spec-key">גז אינרטי</span><span class="spec-val">N₂ מועדף — ← ← מונע חמצון + בטוח</span></div>
+<div class="spec-row"><span class="spec-key">גז אינרטי</span><span class="spec-val">N₂ מועדף — מונע חמצון + בטוח</span></div>
 <div class="tip-box">▸ <b>אסור:</b> בדיקה פנאומטית ללא אישור מהנדס בטיחות!<br>▸ <b>Relief Valve:</b> חובה. לחץ הפתיחה לא יעלה על לחץ הבדיקה ועוד 345 kPa או 10% ממנו (הנמוך מביניהם)<br>▸ <b>Sensitive Leak Test:</b> מי סבון / Snoop — בדיקת בועות</div>
 <div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: לחץ הבדיקה ושסתום הביטחון לפי ASME B31.3 סעיפים 345.5.2 ו-345.5.4, כפי שמובאים ב-<a href="https://industrialmonitordirect.com/blogs/knowledgebase/asme-b313-pneumatic-test-psv-sizing-34552-requirements" target="_blank" rel="noopener">Industrial Monitor Direct</a>; שלבי העלאת הלחץ לפי סעיף 345.5.5 (<a href="https://www.pipingengineer.org/pneumatic-testing-of-piping-systems/" target="_blank" rel="noopener">⁦Piping Engineer⁩</a>).</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=pneumatic+pressure+test+safety+procedure+nitrogen+piping" target="_blank">🔎 חיפוש ב-YouTube</a>
@@ -254,16 +254,16 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="machine-card">
 <div class="mc-title" style="color:var(--cyan,#67e8f9)">השוואת הידרוסטטי מול פנאומטי</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>פרמטר</th><th>הידרוסטטי</th><th>פנאומטי</th></tr>
-<tr><td>מדיום</td><td>מים / שמן</td><td>אוויר / N₂</td></tr>
-<tr><td>לחץ בדיקה (B31.3)</td><td>1.5× Design</td><td>1.1× Design</td></tr>
-<tr><td>סיכון פיצוץ</td><td>נמוך מאוד</td><td>גבוה מאוד!</td></tr>
-<tr><td>אנרגיה מאוגרת</td><td>מינימלית</td><td>עצומה</td></tr>
-<tr><td>גילוי דליפות</td><td>טוב (רואים מים)</td><td>צריך סבון/Helium</td></tr>
-<tr><td>ייבוש</td><td>נדרש אחרי</td><td>לא נדרש</td></tr>
-<tr><td>משקל</td><td>כבד (מים)</td><td>קל (אוויר)</td></tr>
-<tr><td>אישור מיוחד</td><td>לא</td><td>כן — מהנדס בטיחות!</td></tr>
+<tr><th>נושא</th><th>במים</th><th>בגז</th></tr>
+<tr><td>תווך</td><td>מים</td><td>אוויר או חנקן</td></tr>
+<tr><td>צנרת, ⁦B31.3⁩</td><td>לפחות פי ⁦1.5⁩ מלחץ התכן, עם תיקון לטמפרטורה</td><td>פי ⁦1.1⁩ לפחות, ועד ⁦1.33⁩</td></tr>
+<tr><td>מכל לחץ, ⁦Section VIII-⁠1⁩</td><td>פי ⁦1.3⁩ מ-⁦MAWP⁩</td><td>פי ⁦1.1⁩ מ-⁦MAWP⁩</td></tr>
+<tr><td>אנרגיה אגורה</td><td>קטנה</td><td>⚠️ גדולה מאוד</td></tr>
+<tr><td>אם נכשל</td><td>טפטוף או ריסוס קטן</td><td>⚠️ פיצוץ</td></tr>
+<tr><td>שסתום פריקה</td><td>לפי הנוהל</td><td>חובה, לפי ⁦B31.3⁩</td></tr>
+<tr><td>מתי</td><td>ברירת המחדל</td><td>רק כשיש סיבה מוצדקת ואישור</td></tr>
 </table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www-eng.lbl.gov/~shuman/NEXT/MATERIALS&amp;COMPONENTS/Pressure_vessels/Pressure_Test_Program/SLAC_pressureProcedTest.pdf" target="_blank" rel="noopener">⁦SLAC, Test pressures⁩</a>, <a href="https://blog.projectmaterials.com/epc-projects/testing-inspection/hydrostatic-test" target="_blank" rel="noopener">⁦ProjectMaterials, Hydrostatic test⁩</a>, <a href="https://eng-tips.com/threads/understanding-b31-3-para-345-5-4-b.492826" target="_blank" rel="noopener">⁦Eng-Tips, B31.3 345.5.4⁩</a>, <a href="https://industrialmonitordirect.com/blogs/knowledgebase/asme-b313-pneumatic-test-psv-sizing-34552-requirements" target="_blank" rel="noopener">⁦Industrial Monitor Direct, B31.3 345.5.2⁩</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=hydrostatic%20vs%20pneumatic%20test%20comparison%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -400,12 +400,14 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="machine-card">
 <div class="mc-title" style="color:var(--cyan,#67e8f9)">טווחי ואקום</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>טווח</th><th>לחץ</th><th>שימוש</th></tr>
-<tr><td>Rough Vacuum</td><td>1000–1 mbar</td><td>ייבוש, אוואקואציה, אריזה</td></tr>
-<tr><td>Medium Vacuum</td><td>1–10⁻³ mbar</td><td>בדיקת דליפות, ציפוי PVD prep</td></tr>
-<tr><td>High Vacuum</td><td>10⁻³–10⁻⁷ mbar</td><td>PVD/CVD, סיליקון, מאיצים</td></tr>
-<tr><td>Ultra-High (UHV)</td><td>10⁻⁷–10⁻¹² mbar</td><td>חלל, פיזיקת חלקיקים, MBE</td></tr>
+<tr><th>טווח</th><th>לחץ מוחלט ⁦(mbar)⁩</th><th>שימוש</th></tr>
+<tr><td>נמוך ⁦(Rough)⁩</td><td>⁦1000–⁠1⁩</td><td>אריזה, הרמה בוואקום</td></tr>
+<tr><td>בינוני ⁦(Medium)⁩</td><td>⁦1–⁠10⁻³⁩</td><td>ייבוש בהקפאה, מנורות פריקה</td></tr>
+<tr><td>גבוה ⁦(High)⁩</td><td>⁦10⁻³–10⁻⁷⁩</td><td>ציפוי באידוי, שפופרות אלקטרונים</td></tr>
+<tr><td>אולטרה-גבוה ⁦(UHV)⁩</td><td>⁦10⁻⁷–10⁻¹²⁩</td><td>מאיצי חלקיקים, מחקר</td></tr>
+<tr><td>קיצוני ⁦(XHV)⁩</td><td>מתחת ל-⁦10⁻¹²⁩</td><td>מחקר</td></tr>
 </table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.leybold.com/en/knowledge/vacuum-fundamentals/fundamental-physics-of-vacuum/units-and-ranges-of-pressure" target="_blank" rel="noopener">⁦Leybold, Pressure ranges⁩</a>, <a href="https://www.schmalz.com/en/support/know-how/glossary/vacuum" target="_blank" rel="noopener">⁦Schmalz, Vacuum⁩</a>, <a href="https://arxiv.org/pdf/2006.01464" target="_blank" rel="noopener">⁦arXiv 2006.01464, Vacuum technology⁩</a>. הגבולות הם מוסכמה, ומקורות שונים מזיזים אותם.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=vacuum%20ranges%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 

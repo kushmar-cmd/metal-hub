@@ -17,6 +17,31 @@
      "u": "seals.html"
     },
     {
+     "he": "FMEA, תיקון: טבלת ה-⁦Action Priority⁩ הייתה שגויה בכמה שורות והוחלפה. גם ⁦S=9⁩ ו-⁦S=10⁩ תוקנו: עם אזהרה ובלי אזהרה",
+     "en": "FMEA, correction: the Action Priority table was wrong in several rows and was replaced. S=9 and S=10 were also corrected: with and without warning",
+     "u": "fmea.html"
+    },
+    {
+     "he": "בדיקות לחץ: השוואת מים מול גז נכתבה מחדש, עם גורמי הלחץ לצנרת ולמכלים ועם אזהרות",
+     "en": "Pressure tests: the water and gas comparison was rewritten, with pressure factors for piping and vessels and with warnings",
+     "u": "pressure.html"
+    },
+    {
+     "he": "מטלורגיה: טבלת גודל הגרגיר לפי ⁦ASTM E112⁩ חושבה מחדש, מ-⁦G 1⁩ עד ⁦G 14⁩",
+     "en": "Metallurgy: the ASTM E112 grain size table was recalculated, from G 1 to G 14",
+     "u": "metallurgy.html"
+    },
+    {
+     "he": "הברגות: טבלת השוואה חדשה של ⁦11⁩ סוגים לפי תקן, זווית ושימוש",
+     "en": "Threads: a new comparison table of 11 types by standard, angle and use",
+     "u": "threads.html"
+    },
+    {
+     "he": "ניהול שינויים: שדות כותרת השרטוט ואותיות ה-⁦REV⁩ לפי ⁦ASME Y14.35⁩",
+     "en": "Change management: title block fields and REV letters per ASME Y14.35",
+     "u": "changes.html"
+    },
+    {
      "he": "שרשראות גלילים, תיקון: ההספק שהיה רשום ל-⁦ANSI 40–120⁩ היה גבוה פי ⁦1.8–3.5⁩ מהדירוג של היצרנים. הערכים הוחלפו",
      "en": "Roller chains, correction: the power listed for ANSI 40–120 was 1.8 to 3.5 times the manufacturers' rating. The values were replaced",
      "u": "powertrans.html"

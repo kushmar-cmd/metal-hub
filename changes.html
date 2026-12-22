@@ -238,7 +238,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <tr><td>P1, P2...</td><td>P=Preliminary</td><td>שלב פיתוח לפני אישור</td></tr>
 <tr><td>Rev -</td><td>קו</td><td>שרטוט ראשוני טרם REV</td></tr>
 <tr><td>Rev A</td><td>שינוי ראשון</td><td>אחרי Release ראשון</td></tr></table>
-<div class="note">לא לדלג על אותיות! I, O, Q, S, X, Z נמנעים (בלבול עם 1, 0, 0, 5, ×, 2). MIL-STD-100 אוסר אותן במפורש.</div>
+<div class="note">לא לדלג על אותיות! ⁦I, O, Q, S, X, Z⁩ לא בשימוש, כדי שלא יתבלבלו עם ספרות, לפי ⁦ASME Y14.35⁩.</div>
 </div>
 
 <div class="card"><div class="ctitle">📋 תיבת REV בשרטוט — דוגמה</div>
@@ -246,6 +246,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <tr><td>A</td><td>שינוי ל-GD&T על חור ⌀12</td><td>01.01.24</td><td>א.ל.</td></tr>
 <tr><td>B</td><td>שינוי חומר מ-6061 ל-7075</td><td>15.03.24</td><td>י.ב.</td></tr>
 <tr><td>C</td><td>הוספת חריץ 3×10mm</td><td>01.06.24</td><td>א.ל.</td></tr></table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://ndia.dtic.mil/wp-content/uploads/2008/technical/GastonEngineeringDrawingsY14_35.pdf" target="_blank" rel="noopener">⁦NDIA, ASME Y14.35 revisions⁩</a>. השורות הן דוגמה. אותיות ה-⁦REV⁩ לפי ⁦ASME Y14.35⁩.</div>
 </div>
 
 <div class="machine-grid">
@@ -264,18 +265,20 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <!-- ============ TITLE BLOCK ============ -->
 <div id="chg-title" class="chg-sec">
 <div class="card"><div class="ctitle">📐 כותרת שרטוט — Title Block</div>
-<table><tr><th>שדה</th><th>תוכן</th><th>חשיבות</th></tr>
-<tr><td>Part Number</td><td>מספר חלק ייחודי</td><td>קריטי</td></tr>
-<tr><td>Part Name</td><td>שם חלק</td><td>גבוה</td></tr>
-<tr><td>Revision</td><td>Rev A / B / C</td><td>קריטי</td></tr>
-<tr><td>Material</td><td>חומר + תקן</td><td>קריטי</td></tr>
-<tr><td>Scale</td><td>1:2 / 1:1 / 2:1</td><td>גבוה</td></tr>
-<tr><td>Projection</td><td>First (E) / Third (A)</td><td>חשוב</td></tr>
-<tr><td>General Tolerance</td><td>ISO 2768-mK</td><td>חשוב</td></tr>
-<tr><td>Surface Finish</td><td>✓N7 (ברירת מחדל)</td><td>חשוב</td></tr>
-<tr><td>Drawn By</td><td>שם + תאריך</td><td>בינוני</td></tr>
-<tr><td>Approved By</td><td>שם + תאריך</td><td>קריטי</td></tr>
-<tr><td>Drawing Number</td><td>מספר שרטוט</td><td>קריטי</td></tr></table>
+<table>
+<tr><th>שדה</th><th>מה כותבים</th></tr>
+<tr><td>מספר שרטוט</td><td>מספר ייחודי בארגון</td></tr>
+<tr><td>מספר חלק</td><td>לרוב מספר השרטוט עם סיומת. בלי ה-⁦REV⁩</td></tr>
+<tr><td>שם</td><td>שם קצר וברור</td></tr>
+<tr><td>⁦REV⁩</td><td>⁦A, B, C⁩. בלי ⁦I, O, Q, S, X, Z⁩</td></tr>
+<tr><td>חומר</td><td>סגסוגת, מצב ותקן</td></tr>
+<tr><td>קנה מידה</td><td>⁦1:1, 1:2, 2:1⁩</td></tr>
+<tr><td>היטל</td><td>זווית ראשונה או שלישית, בסמל</td></tr>
+<tr><td>סובלנות כללית</td><td>למשל ⁦ISO 2768-⁠m⁩, או תקן של החברה</td></tr>
+<tr><td>גימור משטח</td><td>ערך כללי, למשל ⁦Ra 3.2⁩</td></tr>
+<tr><td>הכין, אישר</td><td>שם, תאריך וחתימה</td></tr>
+</table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://blog.draftsperson.net/drawing-sheet-layout-metric/" target="_blank" rel="noopener">⁦Draftsperson, Title block⁩</a>, <a href="https://ndia.dtic.mil/wp-content/uploads/2008/technical/GastonEngineeringDrawings100G.pdf" target="_blank" rel="noopener">⁦NDIA, Drawing practices⁩</a>, <a href="https://ndia.dtic.mil/wp-content/uploads/2008/technical/GastonEngineeringDrawingsY14_35.pdf" target="_blank" rel="noopener">⁦NDIA, ASME Y14.35 revisions⁩</a>. האות ⁦K⁩ שמופיעה ב-⁦ISO 2768-⁠mK⁩ שייכת לחלק ⁦2⁩, שבוטל. הערכים בטבלה הם דוגמה.</div>
 <div class="note">השדה הראשון שבודקים בקבלת חלק: האם ה-Rev בשרטוט תואם ל-Rev בהזמנה! חלק מושלם ב-Rev הלא-נכון = חלק פסול.</div>
 </div>
 

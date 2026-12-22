@@ -234,7 +234,7 @@ Before any ECO — the first question: <b>where else does this part live?</b> A 
 <tr><td>P1, P2...</td><td>P=Preliminary</td><td>Development stage, before approval</td></tr>
 <tr><td>Rev -</td><td>Dash</td><td>Initial drawing, pre-REV</td></tr>
 <tr><td>Rev A</td><td>First change</td><td>After initial Release</td></tr></table>
-<div class="note">Don't skip letters! I, O, Q, S, X, Z are avoided (confusion with 1, 0, 0, 5, ×, 2). MIL-STD-100 explicitly prohibits them.</div>
+<div class="note">Don't skip letters! I, O, Q, S, X, Z are not used, so they are not confused with digits, per ASME Y14.35.</div>
 </div>
 
 <div class="card"><div class="ctitle">📋 REV Block on a Drawing — Example</div>
@@ -242,6 +242,7 @@ Before any ECO — the first question: <b>where else does this part live?</b> A 
 <tr><td>A</td><td>Changed GD&amp;T on ⌀12 hole</td><td>01.01.24</td><td>A.L.</td></tr>
 <tr><td>B</td><td>Material change from 6061 to 7075</td><td>15.03.24</td><td>J.B.</td></tr>
 <tr><td>C</td><td>Added 3×10mm slot</td><td>01.06.24</td><td>A.L.</td></tr></table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: <a href="https://ndia.dtic.mil/wp-content/uploads/2008/technical/GastonEngineeringDrawingsY14_35.pdf" target="_blank" rel="noopener">NDIA, ASME Y14.35 revisions</a>. The rows are an example. REV letters per ASME Y14.35.</div>
 </div>
 
 <div class="machine-grid">
@@ -260,18 +261,20 @@ Before any ECO — the first question: <b>where else does this part live?</b> A 
 <!-- ============ TITLE BLOCK ============ -->
 <div id="chg-title" class="chg-sec">
 <div class="card"><div class="ctitle">📐 Drawing Title Block</div>
-<table><tr><th>Field</th><th>Content</th><th>Importance</th></tr>
-<tr><td>Part Number</td><td>Unique part number</td><td>Critical</td></tr>
-<tr><td>Part Name</td><td>Part name</td><td>High</td></tr>
-<tr><td>Revision</td><td>Rev A / B / C</td><td>Critical</td></tr>
-<tr><td>Material</td><td>Material + standard</td><td>Critical</td></tr>
-<tr><td>Scale</td><td>1:2 / 1:1 / 2:1</td><td>High</td></tr>
-<tr><td>Projection</td><td>First (E) / Third (A)</td><td>Important</td></tr>
-<tr><td>General Tolerance</td><td>ISO 2768-mK</td><td>Important</td></tr>
-<tr><td>Surface Finish</td><td>✓N7 (default)</td><td>Important</td></tr>
-<tr><td>Drawn By</td><td>Name + date</td><td>Medium</td></tr>
-<tr><td>Approved By</td><td>Name + date</td><td>Critical</td></tr>
-<tr><td>Drawing Number</td><td>Drawing number</td><td>Critical</td></tr></table>
+<table>
+<tr><th>Field</th><th>What to write</th></tr>
+<tr><td>Drawing number</td><td>A unique number in the organization</td></tr>
+<tr><td>Part number</td><td>Usually the drawing number with a suffix. Without the REV</td></tr>
+<tr><td>Title</td><td>Short and clear</td></tr>
+<tr><td>REV</td><td>A, B, C. No I, O, Q, S, X, Z</td></tr>
+<tr><td>Material</td><td>Alloy, temper and standard</td></tr>
+<tr><td>Scale</td><td>1:1, 1:2, 2:1</td></tr>
+<tr><td>Projection</td><td>First or third angle, as a symbol</td></tr>
+<tr><td>General tolerance</td><td>For example ISO 2768-⁠m, or a company standard</td></tr>
+<tr><td>Surface finish</td><td>A general value, for example Ra 3.2</td></tr>
+<tr><td>Drawn, approved</td><td>Name, date and signature</td></tr>
+</table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://blog.draftsperson.net/drawing-sheet-layout-metric/" target="_blank" rel="noopener">Draftsperson, Title block</a>, <a href="https://ndia.dtic.mil/wp-content/uploads/2008/technical/GastonEngineeringDrawings100G.pdf" target="_blank" rel="noopener">NDIA, Drawing practices</a>, <a href="https://ndia.dtic.mil/wp-content/uploads/2008/technical/GastonEngineeringDrawingsY14_35.pdf" target="_blank" rel="noopener">NDIA, ASME Y14.35 revisions</a>. The letter K in ISO 2768-⁠mK belongs to part 2, which was withdrawn. The values in the table are an example.</div>
 <div class="note">The first field checked upon receiving a part: does the drawing Rev match the Rev on the purchase order! A part made perfectly to the wrong Rev = a rejected part.</div>
 </div>
 
@@ -497,7 +500,7 @@ function toggleTheme(){
 </script>
 <script src="/analytics.js" defer></script>
 <script src="/menu.js?v=13" defer></script><script src="/gsearch.js?v=4" defer></script>
-<script src="/en/search.js?v=37" defer></script>
+<script src="/en/search.js?v=38" defer></script>
 <script src="/a11y.js?v=6" defer></script>
 <script src="/a11y-fix.js?v=8" defer></script>
 </body>

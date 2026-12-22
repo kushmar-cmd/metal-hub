@@ -64,7 +64,7 @@
 <div class="spec-row"><span class="spec-key">Danger!</span><span class="spec-val">Compressed gas = explosion! It stores far more energy than liquid at the same pressure and volume</span></div>
 <div class="spec-row"><span class="spec-key">Protection</span><span class="spec-val">Barricade / safety distance / remote monitoring</span></div>
 <div class="spec-row"><span class="spec-key">Pressurization</span><span class="spec-val">Gradual: up to half the test pressure or 170 kPa (whichever is lower), a preliminary check of the joints, then in steps</span></div>
-<div class="spec-row"><span class="spec-key">Inert Gas</span><span class="spec-val">N₂ preferred — ← ← prevents oxidation + safe</span></div>
+<div class="spec-row"><span class="spec-key">Inert Gas</span><span class="spec-val">N₂ preferred — prevents oxidation + safe</span></div>
 <div class="tip-box">▸ <b>Prohibited:</b> pneumatic testing without safety engineer approval!<br>▸ <b>Relief Valve:</b> mandatory. Set no higher than the test pressure plus the lesser of 345 kPa or 10% of it<br>▸ <b>Sensitive Leak Test:</b> soap solution / Snoop — bubble testing</div>
 <div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: test pressure and relief device per ASME B31.3 paras 345.5.2 and 345.5.4, as given by <a href="https://industrialmonitordirect.com/blogs/knowledgebase/asme-b313-pneumatic-test-psv-sizing-34552-requirements" target="_blank" rel="noopener">Industrial Monitor Direct</a>; pressurization steps per para 345.5.5 (<a href="https://www.pipingengineer.org/pneumatic-testing-of-piping-systems/" target="_blank" rel="noopener">Piping Engineer</a>).</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=pneumatic+pressure+test+safety+procedure+nitrogen+piping" target="_blank">🔎 Search YouTube</a>
@@ -73,16 +73,16 @@
 <div class="machine-card">
 <div class="mc-title" style="color:var(--cyan,#67e8f9)">Hydrostatic vs. Pneumatic Comparison</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>Parameter</th><th>Hydrostatic</th><th>Pneumatic</th></tr>
-<tr><td>Medium</td><td>Water / Oil</td><td>Air / N₂</td></tr>
-<tr><td>Test Pressure (B31.3)</td><td>1.5× Design</td><td>1.1× Design</td></tr>
-<tr><td>Explosion Risk</td><td>Very low</td><td>Very high!</td></tr>
-<tr><td>Stored Energy</td><td>Minimal</td><td>Enormous</td></tr>
-<tr><td>Leak Detection</td><td>Good (water visible)</td><td>Needs soap/Helium</td></tr>
-<tr><td>Drying</td><td>Required after</td><td>Not required</td></tr>
-<tr><td>Weight</td><td>Heavy (water)</td><td>Light (air)</td></tr>
-<tr><td>Special Approval</td><td>No</td><td>Yes — safety engineer!</td></tr>
+<tr><th>Topic</th><th>Water</th><th>Gas</th></tr>
+<tr><td>Medium</td><td>Water</td><td>Air or nitrogen</td></tr>
+<tr><td>Piping, B31.3</td><td>At least 1.5 × design pressure, corrected for temperature</td><td>At least 1.1 ×, up to 1.33</td></tr>
+<tr><td>Pressure vessel, Section VIII-⁠1</td><td>1.3 × MAWP</td><td>1.1 × MAWP</td></tr>
+<tr><td>Stored energy</td><td>Small</td><td>⚠️ Very large</td></tr>
+<tr><td>If it fails</td><td>A drip or a small spray</td><td>⚠️ An explosion</td></tr>
+<tr><td>Relief valve</td><td>By the procedure</td><td>Mandatory, per B31.3</td></tr>
+<tr><td>When</td><td>The default</td><td>Only with a justified reason and approval</td></tr>
 </table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www-eng.lbl.gov/~shuman/NEXT/MATERIALS&amp;COMPONENTS/Pressure_vessels/Pressure_Test_Program/SLAC_pressureProcedTest.pdf" target="_blank" rel="noopener">SLAC, Test pressures</a>, <a href="https://blog.projectmaterials.com/epc-projects/testing-inspection/hydrostatic-test" target="_blank" rel="noopener">ProjectMaterials, Hydrostatic test</a>, <a href="https://eng-tips.com/threads/understanding-b31-3-para-345-5-4-b.492826" target="_blank" rel="noopener">Eng-Tips, B31.3 345.5.4</a>, <a href="https://industrialmonitordirect.com/blogs/knowledgebase/asme-b313-pneumatic-test-psv-sizing-34552-requirements" target="_blank" rel="noopener">Industrial Monitor Direct, B31.3 345.5.2</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=hydrostatic%20vs%20pneumatic%20test%20comparison%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -219,12 +219,14 @@
 <div class="machine-card">
 <div class="mc-title" style="color:var(--cyan,#67e8f9)">Vacuum Ranges</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>Range</th><th>Pressure</th><th>Use</th></tr>
-<tr><td>Rough Vacuum</td><td>1000–1 mbar</td><td>Drying, evacuation, packaging</td></tr>
-<tr><td>Medium Vacuum</td><td>1–10⁻³ mbar</td><td>Leak testing, PVD coating prep</td></tr>
-<tr><td>High Vacuum</td><td>10⁻³–10⁻⁷ mbar</td><td>PVD/CVD, silicon, accelerators</td></tr>
-<tr><td>Ultra-High (UHV)</td><td>10⁻⁷–10⁻¹² mbar</td><td>Space, particle physics, MBE</td></tr>
+<tr><th>Range</th><th>Absolute pressure (mbar)</th><th>Use</th></tr>
+<tr><td>Rough</td><td>1000–⁠1</td><td>Packaging, vacuum lifting</td></tr>
+<tr><td>Medium</td><td>1–⁠10⁻³</td><td>Freeze drying, discharge lamps</td></tr>
+<tr><td>High</td><td>10⁻³–10⁻⁷</td><td>Vapor deposition, electron tubes</td></tr>
+<tr><td>Ultra-high (UHV)</td><td>10⁻⁷–10⁻¹²</td><td>Particle accelerators, research</td></tr>
+<tr><td>Extreme (XHV)</td><td>Below 10⁻¹²</td><td>Research</td></tr>
 </table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www.leybold.com/en/knowledge/vacuum-fundamentals/fundamental-physics-of-vacuum/units-and-ranges-of-pressure" target="_blank" rel="noopener">Leybold, Pressure ranges</a>, <a href="https://www.schmalz.com/en/support/know-how/glossary/vacuum" target="_blank" rel="noopener">Schmalz, Vacuum</a>, <a href="https://arxiv.org/pdf/2006.01464" target="_blank" rel="noopener">arXiv 2006.01464, Vacuum technology</a>. The limits are a convention, and different sources move them.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=vacuum%20ranges%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 

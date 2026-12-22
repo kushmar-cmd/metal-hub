@@ -184,7 +184,7 @@ A comprehensive engineering glossary: <b>1026 terms</b> in English and Hebrew co
 <script>
 let gActiveCat='All';
 let GLOSSARY=[];
-fetch('glossary_en.json?v=16').then(r=>r.json()).then(d=>{
+fetch('glossary_en.json?v=17').then(r=>r.json()).then(d=>{
   GLOSSARY=d;
   GLOSSARY.sort((a,b)=>a.en.localeCompare(b.en,'en'));
   filterG();
@@ -308,7 +308,7 @@ function toggleTheme(){
 </script>
 <script src="/analytics.js" defer></script>
 <script src="/menu.js?v=13" defer></script><script src="/gsearch.js?v=4" defer></script>
-<script src="/en/search.js?v=37" defer></script>
+<script src="/en/search.js?v=38" defer></script>
 <script src="/a11y.js?v=6" defer></script>
 <script src="/a11y-fix.js?v=8" defer></script>
 </body>
