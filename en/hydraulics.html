@@ -686,10 +686,11 @@ function showHy(id,btn){
   if(id==='calc'){setTimeout(function(){calcHydro();calcHydroPower();calcBuckling();calcAccumulator();},50);}
 }
 
+function mhN(id,d){const x=parseFloat(document.getElementById(id).value);return Number.isFinite(x)?x:d;}   // 0 is a value; the default is only for an empty field
 function calcHydro(){
   var p=parseFloat(document.getElementById('hy-p').value)||200;
   var D=parseFloat(document.getElementById('hy-d').value)||63;
-  var d=parseFloat(document.getElementById('hy-rod').value)||36;
+  var d=mhN('hy-rod',36);
   var q=parseFloat(document.getElementById('hy-q').value)||40;
   var Aext=Math.PI*D*D/4;
   var Aret=Math.PI*(D*D-d*d)/4;
@@ -757,15 +758,17 @@ function calcAccumulator(){
   var dV=parseFloat(document.getElementById('hy-dv').value)||2;
   var P0=parseFloat(document.getElementById('hy-p0').value)||135;
   var V0=dV/((P0/P2)-(P0/P1));
+  var Va=dV/(Math.pow(P0/P2,1/1.4)-Math.pow(P0/P1,1/1.4));   // adiabatic, n = 1.4 (nitrogen)
   var r=document.getElementById('hy-result4');
   if(r){
-    if(V0<=0||!isFinite(V0)){
-      r.innerHTML='<div style="color:var(--red)">Check the data — P0 must be lower than P2</div>';
+    if(V0<=0||!isFinite(V0)||P0>=P2||P2>=P1){
+      r.innerHTML='<div style="color:var(--red)">Check the data: P0 &lt; P2 &lt; P1 is required</div>';
       return;
     }
     r.innerHTML='<table style="font-size:12px;width:100%">'+
     '<tr><td><b>Required Accumulator Volume</b></td><td><b>'+V0.toFixed(2)+' L</b></td></tr>'+
-    '<tr><td colspan="2" style="font-size:10px;color:var(--muted)">Approximate isothermal calculation — add 20-30% for fast action</td></tr>'+
+    '<tr><td><b>Fast discharge (adiabatic)</b></td><td><b>'+Va.toFixed(2)+' L</b></td></tr>'+
+    '<tr><td colspan="2" style="font-size:10px;color:var(--muted)">First row: slow discharge (isothermal). Second: nitrogen with n = 1.4.</td></tr>'+
     '</table>';
   }
 }

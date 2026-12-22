@@ -17,6 +17,26 @@
      "u": "seals.html"
     },
     {
+     "he": "מחשבונים, תיקון: בכמה מחשבונים הזנה של ⁦0⁩ חושבה כאילו נכתב שם ערך ברירת המחדל. למשל עומס צירי ⁦0⁩ במסב חושב כ-⁦1000 N⁩, ו\"ללא ביקורת\" בתמחור הוסיף ⁦15₪⁩",
+     "en": "Calculators, correction: in several calculators an input of 0 was computed as the default value. For example a bearing axial load of 0 became 1000 N, and \"no inspection\" in pricing added ₪15",
+     "u": "calc.html"
+    },
+    {
+     "he": "מחשבונים, תיקון: אחוז ה-⁦GR&R⁩ מהסובלנות מחושב עכשיו לפי ⁦6σ⁩, ובלחץ מגע (הרץ) בגליל נוסף אורך המגע. קודם שניהם נתנו תוצאה שגויה",
+     "en": "Calculators, correction: GR&R as a percentage of tolerance now uses 6σ, and Hertz contact for a cylinder now takes the contact length. Both gave wrong results before",
+     "u": "calc.html"
+    },
+    {
+     "he": "מפענח המסבים נכתב מחדש: מזהה גם מסבים קטנים (⁦608⁩), חביות, חרוטיים וגלילים, וקודי קדח ⁦00–03⁩",
+     "en": "The bearing number decoder is rewritten: it now reads small bearings (608), spherical, tapered and cylindrical rollers, and bore codes 00–03",
+     "u": "bearings.html"
+    },
+    {
+     "he": "מחשבונים, תיקונים נוספים: התפשטות אינוואר (הייתה גבוהה פי ⁦4⁩), מקדם ⁦Y⁩ של ⁦Lewis⁩ בגלגלי שיניים, חריץ ⁦O-Ring⁩, גבולות הגריז במסבים, ומצבר הידראולי בפריקה מהירה",
+     "en": "More calculator corrections: Invar expansion (was 4 times too high), the Lewis Y factor for gears, the O-ring groove, bearing grease limits, and a hydraulic accumulator in fast discharge",
+     "u": "calc.html"
+    },
+    {
      "he": "ברגים ואומים, תיקון: אום מדרגה גבוהה יותר מותרת, ולא אום מדרגה נמוכה יותר. בדף נכתב ההפך",
      "en": "Bolts and nuts, correction: a higher class nut is allowed, a lower class nut is not. The page said the opposite",
      "u": "fasteners.html"

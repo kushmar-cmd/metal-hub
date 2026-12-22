@@ -752,9 +752,10 @@ function showStr(id,btn){
 
 function showStr(id,btn){document.querySelectorAll('.str-sec').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.str-tab').forEach(t=>t.classList.remove('active'));var el=document.getElementById('str-'+id);if(el)el.classList.add('active');if(btn)btn.classList.add('active');}
 
+function mhN(id,d){const x=parseFloat(document.getElementById(id).value);return Number.isFinite(x)?x:d;}   // 0 is a value; the default is only for an empty field
 function calcBeam(){
   const type=document.getElementById('bm-type').value;
-  const P=parseFloat(document.getElementById('bm-p').value)||1000;
+  const P=mhN('bm-p',1000);
   const L=parseFloat(document.getElementById('bm-l').value)||500;
   const sec=document.getElementById('bm-sec').value;
   const b=parseFloat(document.getElementById('bm-b').value)||30;
@@ -774,10 +775,10 @@ function calcBeam(){
 }
 
 function calcShaft(){
-  const T=parseFloat(document.getElementById('sh-t').value)||100;
+  const T=mhN('sh-t',100);
   const D=parseFloat(document.getElementById('sh-d').value)||40;
   const di=parseFloat(document.getElementById('sh-di').value)||0;
-  const M=parseFloat(document.getElementById('sh-m').value)||50;
+  const M=mhN('sh-m',50);
   const J=Math.PI*(D**4-di**4)/32;
   const I=Math.PI*(D**4-di**4)/64;
   const r=D/2;
@@ -785,7 +786,7 @@ function calcShaft(){
   const sigma=(M*1000*r)/I;
   const vonM=Math.sqrt(sigma**2+3*tau**2);
   document.getElementById('sh-result').innerHTML=
-    `τ=<b>${tau.toFixed(1)} MPa</b> · σ_כיפוף=<b>${sigma.toFixed(1)} MPa</b> · Von Mises=<b>${vonM.toFixed(1)} MPa</b><br><small style="color:var(--muted)">J=${J.toFixed(0)} mm⁴ · SF (Sy=600MPa) = ${(600/vonM).toFixed(2)}</small>`;
+    `τ=<b>${tau.toFixed(1)} MPa</b> · σ_כיפוף=<b>${sigma.toFixed(1)} MPa</b> · Von Mises=<b>${vonM.toFixed(1)} MPa</b><br><small style="color:var(--muted)">J=${J.toFixed(0)} mm⁴ · SF (Sy=600MPa) = ${vonM>0?(600/vonM).toFixed(2):'∞'}</small>`;
 }
 
 function calcStrBuckling(){

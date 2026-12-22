@@ -844,6 +844,7 @@ function showPrc(id,btn){
   if(btn)btn.classList.add('active');
 }
 
+function mhN(id,d){const x=parseFloat(document.getElementById(id).value);return Number.isFinite(x)?x:d;}   // 0 is a value; the default is only for an empty field
 function loadPreset(p){
   const presets={
     pin:{wt:0.05,btf:1.1,mat:15,setup:15,mach:3,rate:300,qty:100,coat:0,ht:0,insp:0,deb:0,oh:25,margin:15,
@@ -860,7 +861,7 @@ function loadPreset(p){
          desc:'כיס פנימי Al 6061, VMC 3-ציר, 1 OP, אנודייז, 25 יח'},
     plate:{wt:1.8,btf:1.5,mat:55,setup:60,mach:45,rate:350,qty:15,coat:10,ht:0,insp:40,deb:8,oh:30,margin:20,
          desc:'פלטה SS 304 עם חורים ושוליים, VMC 3-ציר, 15 יח'},
-    mold:{wt:5.0,btf:2.2,mat:18,setup:120,mach:180,rate:550,qty:1,coat:0,ht:25,insp:100,deb:30,oh:35,margin:25,
+    mold:{wt:5.0,btf:2.2,mat:18,setup:120,mach:180,rate:550,qty:1,coat:0,ht:25,insp:100,deb:8,oh:35,margin:25,
          desc:'תבנית 3D מ-4140, VMC 5-ציר, Ball Mill, 1 יח'},
     swiss:{wt:0.008,btf:1.15,mat:120,setup:90,mach:2,rate:450,qty:500,coat:10,ht:0,insp:15,deb:0,oh:30,margin:20,
          desc:'בורג רפואי 17-4PH, Swiss-Type, 500 יח'}
@@ -868,7 +869,7 @@ function loadPreset(p){
   const d=presets[p]; if(!d) return;
   document.getElementById('pc-wt').value=d.wt;
   const btfSel=document.getElementById('pc-btf');
-  for(let o of btfSel.options){if(parseFloat(o.value)==d.btf||Math.abs(parseFloat(o.value)-d.btf)<0.2){o.selected=true;break;}}
+  {let bi=0,bd=1e9;for(let i=0;i<btfSel.options.length;i++){const q=Math.abs(parseFloat(btfSel.options[i].value)-d.btf);if(q<bd-1e-9){bd=q;bi=i;}}btfSel.selectedIndex=bi;}   // nearest option
   const matSel=document.getElementById('pc-mat');
   for(let o of matSel.options){if(parseFloat(o.value)==d.mat){o.selected=true;break;}}
   document.getElementById('pc-setup').value=d.setup;
@@ -893,16 +894,16 @@ function calcFullPrice(){
   const wt=parseFloat(document.getElementById('pc-wt').value)||0.3;
   const btf=parseFloat(document.getElementById('pc-btf').value)||1.3;
   const matPrice=parseFloat(document.getElementById('pc-mat').value)||38;
-  const setupMin=parseFloat(document.getElementById('pc-setup').value)||45;
-  const machMin=parseFloat(document.getElementById('pc-mach').value)||25;
+  const setupMin=mhN('pc-setup',45);
+  const machMin=mhN('pc-mach',25);
   const rate=parseFloat(document.getElementById('pc-rate').value)||350;
   const qty=parseInt(document.getElementById('pc-qty').value)||20;
   const coat=parseFloat(document.getElementById('pc-coat').value)||0;
   const ht=parseFloat(document.getElementById('pc-ht').value)||0;
-  const insp=parseFloat(document.getElementById('pc-insp').value)||15;
-  const deb=parseFloat(document.getElementById('pc-deb').value)||8;
-  const oh=(parseFloat(document.getElementById('pc-oh').value)||30)/100;
-  const margin=(parseFloat(document.getElementById('pc-margin').value)||20)/100;
+  const insp=mhN('pc-insp',15);
+  const deb=mhN('pc-deb',8);
+  const oh=(mhN('pc-oh',30))/100;
+  const margin=(mhN('pc-margin',20))/100;
   
   const matCost=wt*btf*matPrice;
   const setupCost=(setupMin/60)*rate/qty;

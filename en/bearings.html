@@ -473,6 +473,7 @@ html.light-mode .m-crater{fill:#a5672a}
 <div><label>Bearing Number</label><input type="text" id="br-num" value="6205" placeholder="6205 / 7310B / NU208" oninput="decodeBearing()"></div>
 </div>
 <div id="br-decode" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:8px;font-size:12px;line-height:2;color:var(--muted)">Enter a bearing number to decode</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: bore codes and contact angles from <a href="https://koyo.jtekt.co.jp/en/support/bearing-knowledge/6-3000.html" target="_blank" rel="noopener" style="color:var(--blue)">JTEKT (Koyo)</a>, bores under 10 mm from <a href="https://medias-at.schaeffler.com/en/bearing-data" target="_blank" rel="noopener" style="color:var(--blue)">Schaeffler</a>. Suffixes differ between makers, so confirm in the catalog.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20number%20decoder%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -511,7 +512,7 @@ html.light-mode .m-crater{fill:#a5672a}
 <div><label>Fr — Radial (N)</label><input id="br-fr" type="number" value="5000" oninput="calcBearing()"></div>
 <div><label>Fa — Axial (N)</label><input id="br-fa" type="number" value="1000" oninput="calcBearing()"></div>
 <div><label>e (from catalog)</label><input id="br-e" type="number" value="0.30" step="0.01" oninput="calcBearing()"></div>
-<div><label>Y (from catalog)</label><input id="br-y" type="number" value="1.8" step="0.1" oninput="calcBearing()"></div>
+<div><label>Y (from catalog)</label><input id="br-y" type="number" value="1.45" step="0.01" oninput="calcBearing()"></div>
 <div><label>n — Speed (RPM)</label><input id="br-n" type="number" value="1450" oninput="calcBearing()"></div>
 <div><label>Type</label><select id="br-type" onchange="calcBearing()"><option value="3">Ball (p=3)</option><option value="3.333">Roller (p=10/3)</option></select></div>
 </div>
@@ -740,8 +741,8 @@ html.light-mode .m-crater{fill:#a5672a}
 <div><label>C — Dynamic Load (kN)</label><input id="bc-c" type="number" value="25.5" step="0.1" oninput="calcBearFull()"></div>
 <div><label>Fr — Radial Load (N)</label><input id="bc-fr" type="number" value="5000" oninput="calcBearFull()"></div>
 <div><label>Fa — Axial Load (N)</label><input id="bc-fa" type="number" value="1000" oninput="calcBearFull()"></div>
-<div><label>e (from catalog, 0.22-0.44)</label><input id="bc-e" type="number" value="0.30" step="0.01" oninput="calcBearFull()"></div>
-<div><label>Y (from catalog, 1.4-2.5)</label><input id="bc-y" type="number" value="1.8" step="0.1" oninput="calcBearFull()"></div>
+<div><label>e (from catalog, 0.19-0.44)</label><input id="bc-e" type="number" value="0.30" step="0.01" oninput="calcBearFull()"></div>
+<div><label>Y (from catalog, 1.00-2.30)</label><input id="bc-y" type="number" value="1.45" step="0.01" oninput="calcBearFull()"></div>
 <div><label>n — Speed (RPM)</label><input id="bc-n" type="number" value="1450" oninput="calcBearFull()"></div>
 <div><label>Bearing Type</label>
 <select id="bc-type" onchange="calcBearFull()">
@@ -750,6 +751,7 @@ html.light-mode .m-crater{fill:#a5672a}
 </select></div>
 </div>
 <div id="bc-result" class="res">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: for deep groove ball bearings X = 0.56, and e and Y rise and fall with the axial load: e = 0.30 goes with Y = 1.45, over a range of e 0.19 to 0.44 and Y 2.30 to 1.00, from <a href="https://product.minebeamitsumi.com/en/technology/bearing/ballbearings_cat-3_004-06.html" target="_blank" rel="noopener" style="color:var(--blue)">MinebeaMitsumi</a> and a <a href="https://cdn.shopify.com/s/files/1/0263/9193/7069/files/6000-6200-6300-6800-6900-NR.pdf" target="_blank" rel="noopener" style="color:var(--blue)">bearing catalog</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20life%20calculator%20L10h%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -783,58 +785,48 @@ html.light-mode .m-crater{fill:#a5672a}
 <footer>METAL HUB · Mechanical Engineering Knowledge Portal · <span class="mh-updated">Last updated: 22 December 2026</span> · <a class="home-link" href="https://metal.kushmar.com/" style="display:inline">Back to main site</a></footer>
 
 <script>
-function decodeBearingNum(num,targetId){
-  const el=document.getElementById(targetId||'br-decode');
-  if(!num||num.length<3){el.innerHTML='Enter a bearing number';return;}
-  let out=[];
-  const base=(num.match(/^[A-Z]*\d+/)||[num])[0];   // the basic number only, so the digits of 2RS or C3 are not read as the bore
-  const dg=base.replace(/[^0-9]/g,'');
-  const boreCode=dg.slice(-2);
-  const boreNum=parseInt(boreCode);
-  let bore='?';
-  if(boreNum<=3){bore=['10','12','15','17'][boreNum]+'mm';}
-  else{bore=(boreNum*5)+'mm';}
-  let type='?';
-  const first=num[0];
-  if(first==='6')type='Deep Groove Ball';
-  else if(first==='7')type='Angular Contact Ball';
-  else if(first==='1')type='Self-Aligning Ball';
-  else if(first==='2')type='Spherical Roller';
-  else if(first==='3')type='Tapered Roller';
-  else if(first==='5')type='Thrust Ball';
-  else if(num.startsWith('NU'))type='Cylindrical Roller (NU — no axial)';
-  else if(num.startsWith('NJ'))type='Cylindrical Roller (NJ — partial axial)';
-  else if(num.startsWith('NA'))type='Needle Roller (with inner ring)';
-  else if(num.startsWith('NK'))type='Needle Roller (without inner ring)';
-  let series='?';
-  const s=dg.length>=4?dg[1]:dg[0];   // 6205: series digit is the 2; NU208: the 2
-  if(s==='0'||s==='1')series='Extra Light';
-  else if(s==='2')series='Light';
-  else if(s==='3')series='Medium';
-  else if(s==='4')series='Heavy';
-  let seals='-';
-  if(num.includes('2RS'))seals='Rubber seals both sides (2RS)';
-  else if(num.includes('RS'))seals='Rubber seal one side';
-  else if(num.includes('ZZ'))seals='Metal shield both sides (ZZ)';
-  else if(num.includes('Z'))seals='Metal shield one side (Z)';
-  let cl='CN (Normal)';
-  if(num.includes('C3'))cl='C3 (large clearance)';
-  else if(num.includes('C4'))cl='C4 (very large clearance)';
-  else if(num.includes('C2'))cl='C2 (small clearance)';
-  let angle='';
-  if(num.includes('B'))angle=' | Angle: 40°';
-  else if(num.includes('AC'))angle=' | Angle: 25°';
-  else if(num.includes('C')&&type.includes('Angular'))angle=' | Angle: 15°';
-  out=[
-    '<b style="color:var(--orange)">'+num+'</b>',
-    '📐 <b>Type:</b> '+type,
-    '📏 <b>Bore:</b> '+bore,
-    '📊 <b>Series:</b> '+series+angle,
-    '🛡️ <b>Protection:</b> '+seals,
-    '⚙️ <b>Clearance:</b> '+cl
-  ];
-  el.innerHTML=out.join('<br>');
+function mhN(id,d){const x=parseFloat(document.getElementById(id).value);return Number.isFinite(x)?x:d;}   // 0 is a value; the default is only for an empty field
+/* METAL HUB: bearing number decoder, one version for every page.
+   Bore code: 00=10, 01=12, 02=15, 03=17, 04 and up = code x 5; three-digit numbers (608) and numbers after a slash (62/22) give the bore in mm. */
+function mhBear(raw){
+  var en=(document.documentElement.lang||'he').slice(0,2)==='en', t=function(h,e){return en?e:h;}, W=function(x){return en?x:'\u2066'+x+'\u2069';};
+  var m=/^([A-Z]*)(\d{2,})(?:\/(\d+))?(.*)$/.exec(String(raw||'').toUpperCase().replace(/\s+/g,'')); if(!m) return null;
+  var pre=m[1], g=m[2], n=g.length, tail=m[4]||'', c=g.charAt(0), type='', ser='', bore=null, cyl={NU:1,NJ:1,N:1,NF:1,NUP:1,NCF:1,NH:1};
+  var code=function(){var k=parseInt(g.slice(-2),10); return k<4?[10,12,15,17][k]:k*5;};
+  if(pre==='NK'||pre==='HK'||pre==='BK'||pre==='K'){ return {type:t('מחטים','Needle roller'),series:'—',bore:null,note:t('בסדרה הזו המידות כתובות במספר עצמו. בודקים בקטלוג','In this series the sizes are written in the number itself. Check the catalog'),sfx:[]}; }
+  if(cyl[pre]&&n>=3){ type=t('גלילים','Cylindrical roller')+' '+W(pre); ser=n===3?g.charAt(0):g.charAt(1); bore=code(); }
+  else if((pre==='NN'||pre==='NNU')&&n===4){ type=t('גלילים, שתי שורות','Double-row cylindrical roller')+' '+W(pre); ser=g.charAt(1); bore=code(); }
+  else if((pre==='NA'||pre==='RNA')&&n===4){ type=t('מחטים','Needle roller')+' '+W(pre); ser=g.charAt(1); bore=pre==='NA'?code():null; }
+  else if(pre==='QJ'&&n===3){ type=t('ארבע נקודות מגע','Four-point contact ball'); ser=g.charAt(0); bore=code(); }
+  else if(pre&&pre!=='W'&&pre!=='S'&&pre!=='SS'&&pre!=='E'){ return null; }
+  else if(m[3]&&(c==='6'||c==='2'||c==='7')){ type=c==='6'?t('כדורי חריץ עמוק','Deep groove ball'):c==='7'?t('מגע זוויתי','Angular contact ball'):t('חביות','Spherical roller'); ser=g.charAt(n-1); bore=parseInt(m[3],10); }
+  else if(n===3&&c==='6'){ type=t('כדורי חריץ עמוק','Deep groove ball'); ser=g.charAt(1); bore=parseInt(g.charAt(2),10); }
+  else if(n===4){ type={'6':t('כדורי חריץ עמוק','Deep groove ball'),'7':t('מגע זוויתי','Angular contact ball'),'1':t('כדורים מתכוונן','Self-aligning ball'),'2':t('כדורים מתכוונן','Self-aligning ball'),'3':t('מגע זוויתי, שתי שורות','Double-row angular contact ball'),'4':t('כדורי חריץ עמוק, שתי שורות','Double-row deep groove ball')}[c]; ser=g.charAt(1); bore=code(); }
+  else if(n===5){ type=g.slice(0,2)==='16'?t('כדורי חריץ עמוק, צר','Deep groove ball, narrow'):{'6':t('כדורי חריץ עמוק','Deep groove ball'),'2':g.slice(0,2)==='29'?t('חביות אקסיאלי','Spherical roller thrust'):t('חביות','Spherical roller'),'3':t('חרוטי','Tapered roller'),'4':t('כדורי חריץ עמוק, שתי שורות','Double-row deep groove ball'),'5':t('כדורים אקסיאלי','Thrust ball'),'8':t('גלילים אקסיאלי','Cylindrical roller thrust'),'1':t('כדורים מתכוונן','Self-aligning ball')}[c]; ser=g.charAt(2); bore=code(); }
+  if(!type) return null;
+  var sn={'7':t('דק במיוחד','extra thin'),'8':t('דק במיוחד','extra thin'),'9':t('דק','thin'),'0':t('קל מאוד','extra light'),'1':t('קל מאוד','extra light'),'2':t('קל','light'),'3':t('בינוני','medium'),'4':t('כבד','heavy')}[ser]||'';
+  var s=[], ang=c==='7'&&!pre;
+  if(/2RS|DDU|LLU|LLB|2RZ/.test(tail)) s.push(['seal',t('אטמי גומי בשני הצדדים','rubber seals on both sides')]);
+  else if(/RS/.test(tail)) s.push(['seal',t('אטם גומי בצד אחד','rubber seal on one side')]);
+  else if(/ZZ|2Z/.test(tail)) s.push(['seal',t('מגני מתכת בשני הצדדים','metal shields on both sides')]);
+  else if(/Z/.test(tail)) s.push(['seal',t('מגן מתכת בצד אחד','metal shield on one side')]);
+  var cl=/C([2-5])/.exec(tail); if(cl) s.push(['cl',W('C'+cl[1])+': '+({2:t('מרווח קטן מהרגיל','clearance below normal'),3:t('מרווח גדול מהרגיל','clearance above normal'),4:t('מרווח גדול מ-'+W('C3'),'clearance above C3'),5:t('מרווח גדול מ-'+W('C4'),'clearance above C4')})[cl[1]]]);
+  if(ang){ var a=/AC|A5/.test(tail)?25:/B/.test(tail)?40:/^-?C(?![2-5])/.test(tail)?15:0; if(a) s.push(['ang',t('זווית מגע ','contact angle ')+W(a+'°')]); }
+  var p=/P([2456])/.exec(tail); if(p) s.push(['p',t('דיוק ','precision ')+W('P'+p[1])]);
+  if(/NR/.test(tail)) s.push(['nr',t('חריץ וטבעת עצירה','snap ring groove with ring')]);
+  if(/K/.test(tail)&&!ang) s.push(['k',t('קדח קוני','tapered bore')]);
+  return {type:type,series:ser+(sn?', '+sn:''),bore:bore,note:'',sfx:s,clr:!!cl};
 }
+function mhBearShow(num,id){
+  var el=document.getElementById(id), en=(document.documentElement.lang||'he').slice(0,2)==='en', t=function(h,e){return en?e:h;}, W=function(x){return '\u2066'+x+'\u2069';};
+  num=String(num||'').trim().toUpperCase().replace(/[<>&"]/g,'');
+  if(!num){ el.innerHTML=t('הכנס מספר מסב','Enter a bearing number'); return; }
+  var r=mhBear(num);
+  if(!r){ el.innerHTML='<span style="color:var(--orange)">'+t('המספר לא מוכר למפענח. בודקים בקטלוג היצרן.','The decoder does not know this number. Check the manufacturer catalog.')+'</span>'; return; }
+  el.innerHTML='<b style="color:var(--orange)">'+W(num)+'</b><br><b>'+t('סוג:','Type:')+'</b> '+r.type+'<br><b>'+t('קוטר פנימי:','Bore:')+'</b> '+(r.bore?'<b style="color:var(--green)">'+W(r.bore+' mm')+'</b>':'—')+
+    '<br><b>'+t('סדרת קוטר:','Diameter series:')+'</b> '+r.series+(r.sfx.length?'<br><b>'+t('סיומות:','Suffixes:')+'</b> '+r.sfx.map(function(x){return x[1];}).join(' · '):'')+(r.clr||r.note?'':'<br><b>'+t('מרווח:','Clearance:')+'</b> '+t('רגיל (לא מסומן)','normal (not marked)'))+(r.note?'<br>'+r.note:'');
+}
+function decodeBearingNum(num,targetId){mhBearShow(num,targetId||'br-decode');}
 
 function showBear(id,btn){
   document.querySelectorAll('.bear-sec').forEach(s=>s.classList.remove('active'));
@@ -849,7 +841,7 @@ function calcBearing(){
   const Fr=parseFloat(document.getElementById('br-fr').value)||0;
   const Fa=parseFloat(document.getElementById('br-fa').value)||0;
   const e=parseFloat(document.getElementById('br-e').value)||0.3;
-  const Y=parseFloat(document.getElementById('br-y').value)||1.8;
+  const Y=parseFloat(document.getElementById('br-y').value)||1.45;
   const n=parseFloat(document.getElementById('br-n').value)||1450;
   const p=parseFloat(document.getElementById('br-type').value)||3;
   const P = Fa/Fr > e ? 0.56*Fr + Y*Fa : Fr;
@@ -864,9 +856,9 @@ function calcBearing(){
 function calcBearFull(){
   const C=parseFloat(document.getElementById('bc-c').value)||25.5;
   const Fr=parseFloat(document.getElementById('bc-fr').value)||5000;
-  const Fa=parseFloat(document.getElementById('bc-fa').value)||1000;
+  const Fa=mhN('bc-fa',1000);
   const e=parseFloat(document.getElementById('bc-e').value)||0.30;
-  const Y=parseFloat(document.getElementById('bc-y').value)||1.8;
+  const Y=parseFloat(document.getElementById('bc-y').value)||1.45;
   const n=parseFloat(document.getElementById('bc-n').value)||1450;
   const p=parseFloat(document.getElementById('bc-type').value)||3;
   const X=Fa/Fr>e?0.56:1.0;
@@ -881,30 +873,7 @@ function calcBearFull(){
     '<small style="color:var(--muted)">X='+X+' Y='+Yf.toFixed(1)+' p='+p+'</small>';
 }
 
-function decodeBearing(){
-  const num = document.getElementById('br-num').value.trim().toUpperCase();
-  const el = document.getElementById('br-decode');
-  let type='', series='', bore='', note='';
-  const m3 = num.match(/^([A-Z]+)(\d)(\d{2})(.*)$/);   // NU208: letters, series digit, bore code
-  const match = m3 ? [m3[0],m3[1],'',m3[2],m3[3],m3[4]] : num.match(/^([A-Z]*)(\d)(\d)(\d{2})(.*)$/);
-  if(!match){el.innerHTML='<span style="color:var(--red)">Format not recognized</span>';return;}
-  const prefix=match[1], w=match[2], d=match[3], boreCode=match[4], suffix=match[5];
-  const types={'6':'Deep Groove Ball','7':'Angular Contact Ball','1':'Self-Aligning Ball','2':'Spherical Roller','3':'Tapered Roller (first row)','N':'Cylindrical Roller NU','NU':'Cylindrical NU','NJ':'Cylindrical NJ','51':'Thrust Ball'};
-  const series2={'0':'Extra Light Width','1':'Extra Light','2':'Light','3':'Medium','4':'Heavy'};
-  const boreN=parseInt(boreCode);
-  if(boreN<=03) bore=['10mm','12mm','15mm','17mm'][boreN]||boreCode;
-  else bore=(boreN*5)+'mm';
-  const fullType=prefix||w;
-  const suffixMap={ZZ:'two metal shields',RS:'one rubber seal','2RS':'two rubber seals',C3:'large clearance (C3)',C4:'very large clearance',B:'40° contact angle',P5:'P5 precision',P6:'P6 precision'};
-  const suffixDesc=Object.entries(suffixMap).filter(([k])=>k==='RS'?(suffix.includes('RS')&&!suffix.includes('2RS')):k==='B'?(w==='7'&&/B/.test(suffix)):suffix.includes(k)).map(([,v])=>v).join(' · ')||'Standard';
-  el.innerHTML=`
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-      <div><b style="color:var(--blue)">Type:</b> ${types[fullType]||types[w]||'—'}</div>
-      <div><b style="color:var(--orange)">Series:</b> ${series2[d]||d}</div>
-      <div><b style="color:var(--green)">Inner Diameter:</b> ${bore}</div>
-      <div><b style="color:var(--purple)">Suffixes:</b> ${suffixDesc}</div>
-    </div>`;
-}
+function decodeBearing(){mhBearShow(document.getElementById('br-num').value,'br-decode');}
 
 function calcNdm(){
   const d=parseFloat(document.getElementById('ndm-d').value)||25;

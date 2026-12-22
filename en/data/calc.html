@@ -342,13 +342,13 @@
 <div class="cg">
   <div><label>P — Power (kW)</label><input id="sh-p" type="number" value="7.5" step="0.5" oninput="calcShaftFull()"></div>
   <div><label>n — Speed (RPM)</label><input id="sh-n" type="number" value="1450" oninput="calcShaftFull()"></div>
-  <div><label>τ_allow — Allowable Shear Stress (MPa)</label>
+  <div><label>τ — Shear stress before the safety factor (MPa)</label>
   <select id="sh-tau" onchange="calcShaftFull()">
     <option value="40">Steel 1045 N — 40</option><option value="60">Steel 4140 Q&amp;T — 60</option>
     <option value="80">Steel 4340 — 80</option><option value="30">SS 304 — 30</option>
     <option value="25">Al 6061-T6 — 25</option><option value="custom">Custom ↓</option>
   </select></div>
-  <div><label>Custom τ_allow (MPa)</label><input id="sh-tau-c" type="number" value="60" oninput="calcShaftFull()"></div>
+  <div><label>Custom τ (MPa)</label><input id="sh-tau-c" type="number" value="60" oninput="calcShaftFull()"></div>
   <div><label>SF — Safety Factor</label><input id="sh-sf" type="number" value="2" step="0.5" oninput="calcShaftFull()"></div>
 </div>
 <div class="res" id="mec-res1">—</div>
@@ -394,6 +394,7 @@
     <option value="cyl_cyl">Cylinder on cylinder</option>
   </select></div>
   <div><label>F — Load (N)</label><input id="hz-f" type="number" value="1000" oninput="calcHertz()"></div>
+  <div id="hz-lw" style="display:none"><label>L — Contact length (mm)</label><input id="hz-l" type="number" value="20" oninput="calcHertz()"></div>
   <div><label>R₁ — Radius 1 (mm)</label><input id="hz-r1" type="number" value="10" oninput="calcHertz()"></div>
   <div><label>R₂ — Radius 2 (mm, ∞=flat)</label><input id="hz-r2" type="number" value="99999" oninput="calcHertz()"></div>
   <div><label>E — Material (GPa)</label>
@@ -743,11 +744,13 @@
   <div><label>Ft (N) ← from calculator 2</label><input id="c-gl-ft" type="number" value="2000" oninput="calcGearLewisNew()"></div>
   <div><label>Y Factor (Lewis)</label>
   <select id="c-gl-y" onchange="calcGearLewisNew()">
-    <option value="0.245">z=12</option><option value="0.261">z=14</option><option value="0.277">z=16</option>
-    <option value="0.290">z=18</option><option value="0.308" selected>z=20</option><option value="0.322">z=25</option>
-    <option value="0.340">z=30</option><option value="0.369">z=40</option><option value="0.408">z=75</option>
-    <option value="0.422">z=∞ (rack)</option>
-  </select></div>
+<option value="0.245">z=12 → Y=0.245</option><option value="0.277">z=14 → Y=0.277</option>
+<option value="0.296">z=16 → Y=0.296</option><option value="0.309">z=18 → Y=0.309</option>
+<option value="0.322" selected>z=20 → Y=0.322</option><option value="0.337">z=24 → Y=0.337</option>
+<option value="0.359">z=30 → Y=0.359</option><option value="0.371">z=34 → Y=0.371</option>
+<option value="0.384">z=38 → Y=0.384</option><option value="0.409">z=50 → Y=0.409</option>
+<option value="0.435">z=75 → Y=0.435</option><option value="0.485">rack → Y=0.485</option>
+</select></div>
   <div><label>Kv — Load Factor</label>
   <select id="c-gl-kv" onchange="calcGearLewisNew()">
     <option value="1.1">1.1 — fast/↑precision</option><option value="1.3" selected>1.3 — regular</option>
@@ -913,7 +916,7 @@
   <div><label>Fr — Radial Load (N)</label><input id="c-bc-fr" type="number" value="5000" oninput="calcBearFull2()"></div>
   <div><label>Fa — Axial Load (N)</label><input id="c-bc-fa" type="number" value="1000" oninput="calcBearFull2()"></div>
   <div><label>e (from catalog)</label><input id="c-bc-e" type="number" value="0.30" step="0.01" oninput="calcBearFull2()"></div>
-  <div><label>Y (from catalog)</label><input id="c-bc-y" type="number" value="1.8" step="0.1" oninput="calcBearFull2()"></div>
+  <div><label>Y (from catalog)</label><input id="c-bc-y" type="number" value="1.45" step="0.01" oninput="calcBearFull2()"></div>
   <div><label>n — Speed (RPM)</label><input id="c-bc-n" type="number" value="1450" oninput="calcBearFull2()"></div>
   <div><label>Bearing Type</label>
   <select id="c-bc-type" onchange="calcBearFull2()">
@@ -921,6 +924,7 @@
   </select></div>
 </div>
 <div class="res" id="br-res1">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: for deep groove ball bearings X = 0.56, and e and Y rise and fall with the axial load: e = 0.30 goes with Y = 1.45, over a range of e 0.19 to 0.44 and Y 2.30 to 1.00, from <a href="https://product.minebeamitsumi.com/en/technology/bearing/ballbearings_cat-3_004-06.html" target="_blank" rel="noopener" style="color:var(--blue)">MinebeaMitsumi</a> and a <a href="https://cdn.shopify.com/s/files/1/0263/9193/7069/files/6000-6200-6300-6800-6900-NR.pdf" target="_blank" rel="noopener" style="color:var(--blue)">bearing catalog</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20L10%20life%20calculation%20basic%20rating%20life" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -942,6 +946,7 @@
   <div><label>Bearing Number</label><input type="text" id="bc-num2" value="6205-2RS-C3" placeholder="6205 / NU208 / 7310B" oninput="decodeBear2()"></div>
 </div>
 <div id="br-res3" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:8px;font-size:12px;line-height:2;color:var(--muted)">Enter a bearing number</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: bore codes and contact angles from <a href="https://koyo.jtekt.co.jp/en/support/bearing-knowledge/6-3000.html" target="_blank" rel="noopener" style="color:var(--blue)">JTEKT (Koyo)</a>, bores under 10 mm from <a href="https://medias-at.schaeffler.com/en/bearing-data" target="_blank" rel="noopener" style="color:var(--blue)">Schaeffler</a>. Suffixes differ between makers, so confirm in the catalog.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20designation%20decoder%20number%20meaning" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -1180,12 +1185,13 @@
 <div class="mc-title" style="color:var(--yellow,#fde047)">3 · GRR — Measurement System Analysis</div>
 <div style="font-size:11px;color:var(--muted);margin-bottom:6px">MSA Gauge R&amp;R</div>
 <div class="cg">
-  <div><label>EV — Equipment Variation</label><input id="grr-ev" type="number" value="0.03" step="0.001" oninput="calcGRRFull()"></div>
-  <div><label>AV — Appraiser Variation</label><input id="grr-av" type="number" value="0.02" step="0.001" oninput="calcGRRFull()"></div>
-  <div><label>TV — Total Variation</label><input id="grr-tv" type="number" value="0.12" step="0.001" oninput="calcGRRFull()"></div>
+  <div><label>EV — Equipment Variation, σ</label><input id="grr-ev" type="number" value="0.003" step="0.001" oninput="calcGRRFull()"></div>
+  <div><label>AV — Appraiser Variation, σ</label><input id="grr-av" type="number" value="0.002" step="0.001" oninput="calcGRRFull()"></div>
+  <div><label>TV — Total Variation, σ</label><input id="grr-tv" type="number" value="0.012" step="0.001" oninput="calcGRRFull()"></div>
   <div><label>Tolerance — Tolerance Band</label><input id="c-grr-tol" type="number" value="0.2" step="0.01" oninput="calcGRRFull()"></div>
 </div>
 <div class="res" id="qc-res3">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: 6 standard deviations over the tolerance, the AIAG ratio, explained by <a href="https://www.spcforexcel.com/knowledge/measurement-systems-analysis/tale-of-two-precision-to-tolerance-ratios" target="_blank" rel="noopener" style="color:var(--blue)">SPC for Excel</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=gauge%20R%26R%20measurement%20system%20analysis%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -1369,6 +1375,7 @@
 <div><label>R&amp;R Std. Dev. (σ_rr)</label><input type="number" id="cx-grr-sigma" value="0.006" step="0.001" data-cx-input="calcGRR()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-grr-result" class="res">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: 6 standard deviations over the tolerance, the AIAG ratio, explained by <a href="https://www.spcforexcel.com/knowledge/measurement-systems-analysis/tale-of-two-precision-to-tolerance-ratios" target="_blank" rel="noopener" style="color:var(--blue)">SPC for Excel</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=gauge%20R%26R%20quick%20method%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>

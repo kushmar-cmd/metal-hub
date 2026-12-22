@@ -293,6 +293,7 @@ html.light-mode .m-crater{fill:#a5672a}
 <div><label>מספר מסב</label><input type="text" id="br-num" value="6205" placeholder="6205 / 7310B / NU208" oninput="decodeBearing()"></div>
 </div>
 <div id="br-decode" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:8px;font-size:12px;line-height:2;color:var(--muted)">הכנס מספר מסב לפענוח</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: קודי הקדח וזוויות המגע לפי <a href="https://koyo.jtekt.co.jp/en/support/bearing-knowledge/6-3000.html" target="_blank" rel="noopener" style="color:var(--blue)">⁦JTEKT (Koyo)⁩</a>, קדח קטן מ-⁦10 mm⁩ לפי <a href="https://medias-at.schaeffler.com/en/bearing-data" target="_blank" rel="noopener" style="color:var(--blue)">⁦Schaeffler⁩</a>. הסיומות משתנות בין יצרנים, ולכן מאמתים בקטלוג.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20number%20decoder%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -331,7 +332,7 @@ html.light-mode .m-crater{fill:#a5672a}
 <div><label>Fr — רדיאלי (N)</label><input id="br-fr" type="number" value="5000" oninput="calcBearing()"></div>
 <div><label>Fa — צירי (N)</label><input id="br-fa" type="number" value="1000" oninput="calcBearing()"></div>
 <div><label>e (מ-catalog)</label><input id="br-e" type="number" value="0.30" step="0.01" oninput="calcBearing()"></div>
-<div><label>Y (מ-catalog)</label><input id="br-y" type="number" value="1.8" step="0.1" oninput="calcBearing()"></div>
+<div><label>Y (מ-catalog)</label><input id="br-y" type="number" value="1.45" step="0.01" oninput="calcBearing()"></div>
 <div><label>n — מהירות (RPM)</label><input id="br-n" type="number" value="1450" oninput="calcBearing()"></div>
 <div><label>סוג</label><select id="br-type" onchange="calcBearing()"><option value="3">כדורים (p=3)</option><option value="3.333">גלילים (p=10/3)</option></select></div>
 </div>
@@ -560,8 +561,8 @@ html.light-mode .m-crater{fill:#a5672a}
 <div><label>C — עומס דינמי (kN)</label><input id="bc-c" type="number" value="25.5" step="0.1" oninput="calcBearFull()"></div>
 <div><label>Fr — עומס רדיאלי (N)</label><input id="bc-fr" type="number" value="5000" oninput="calcBearFull()"></div>
 <div><label>Fa — עומס צירי (N)</label><input id="bc-fa" type="number" value="1000" oninput="calcBearFull()"></div>
-<div><label>e (מ-catalog, 0.22-0.44)</label><input id="bc-e" type="number" value="0.30" step="0.01" oninput="calcBearFull()"></div>
-<div><label>Y (מ-catalog, 1.4-2.5)</label><input id="bc-y" type="number" value="1.8" step="0.1" oninput="calcBearFull()"></div>
+<div><label>e (מ-catalog, 0.19-0.44)</label><input id="bc-e" type="number" value="0.30" step="0.01" oninput="calcBearFull()"></div>
+<div><label>Y (מ-catalog, 1.00-2.30)</label><input id="bc-y" type="number" value="1.45" step="0.01" oninput="calcBearFull()"></div>
 <div><label>n — מהירות (RPM)</label><input id="bc-n" type="number" value="1450" oninput="calcBearFull()"></div>
 <div><label>סוג מסב</label>
 <select id="bc-type" onchange="calcBearFull()">
@@ -570,6 +571,7 @@ html.light-mode .m-crater{fill:#a5672a}
 </select></div>
 </div>
 <div id="bc-result" class="res">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: במסבי כדורים עם חריץ עמוק ⁦X = 0.56⁩, ו-⁦e⁩ ו-⁦Y⁩ תלויים בעומס הצירי. ⁦e = 0.30⁩ הולך עם ⁦Y = 1.45⁩. הטווח: ⁦e⁩ מ-⁦0.19⁩ עד ⁦0.44⁩, ו-⁦Y⁩ מ-⁦2.30⁩ עד ⁦1.00⁩. לפי <a href="https://product.minebeamitsumi.com/en/technology/bearing/ballbearings_cat-3_004-06.html" target="_blank" rel="noopener" style="color:var(--blue)">⁦MinebeaMitsumi⁩</a> ו<a href="https://cdn.shopify.com/s/files/1/0263/9193/7069/files/6000-6200-6300-6800-6900-NR.pdf" target="_blank" rel="noopener" style="color:var(--blue)">קטלוג מסבים</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20life%20calculator%20L10h%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 

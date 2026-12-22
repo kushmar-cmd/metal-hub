@@ -903,12 +903,13 @@ function showSpr(id,btn){
   if(btn)btn.classList.add('active');
 }
 
+function mhN(id,d){const x=parseFloat(document.getElementById(id).value);return Number.isFinite(x)?x:d;}   // 0 is a value; the default is only for an empty field
 function calcSpringFull(){
   const d=parseFloat(document.getElementById('sp-d').value)||3;
   const D=parseFloat(document.getElementById('sp-D').value)||25;
   const n=parseFloat(document.getElementById('sp-n').value)||8;
   const G=parseFloat(document.getElementById('sp-G').value)||80;
-  const F=parseFloat(document.getElementById('sp-f').value)||100;
+  const F=mhN('sp-f',100);
   const C=D/d;
   const Kw=(4*C-1)/(4*C-4)+0.615/C;
   const k=G*1000*Math.pow(d,4)/(8*Math.pow(D,3)*n);
@@ -927,7 +928,7 @@ function calcTorsionSpr(){
   const D=parseFloat(document.getElementById('st-D').value)||25;
   const n=parseFloat(document.getElementById('st-n').value)||8;
   const E=parseFloat(document.getElementById('st-E').value)||207;
-  const T=parseFloat(document.getElementById('st-T').value)||500;
+  const T=mhN('st-T',500);
   const C=D/d;
   const Ki=(4*C*C-C-1)/(4*C*(C-1));
   const k_turn=E*1000*Math.pow(d,4)/(10.8*D*n);   // N·mm per turn (360°)

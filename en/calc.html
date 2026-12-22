@@ -544,13 +544,13 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="cg">
   <div><label>P — Power (kW)</label><input id="sh-p" type="number" value="7.5" step="0.5" oninput="calcShaftFull()"></div>
   <div><label>n — Speed (RPM)</label><input id="sh-n" type="number" value="1450" oninput="calcShaftFull()"></div>
-  <div><label>τ_allow — Allowable Shear Stress (MPa)</label>
+  <div><label>τ — Shear stress before the safety factor (MPa)</label>
   <select id="sh-tau" onchange="calcShaftFull()">
     <option value="40">Steel 1045 N — 40</option><option value="60">Steel 4140 Q&amp;T — 60</option>
     <option value="80">Steel 4340 — 80</option><option value="30">SS 304 — 30</option>
     <option value="25">Al 6061-T6 — 25</option><option value="custom">Custom ↓</option>
   </select></div>
-  <div><label>Custom τ_allow (MPa)</label><input id="sh-tau-c" type="number" value="60" oninput="calcShaftFull()"></div>
+  <div><label>Custom τ (MPa)</label><input id="sh-tau-c" type="number" value="60" oninput="calcShaftFull()"></div>
   <div><label>SF — Safety Factor</label><input id="sh-sf" type="number" value="2" step="0.5" oninput="calcShaftFull()"></div>
 </div>
 <div class="res" id="mec-res1">—</div>
@@ -596,6 +596,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
     <option value="cyl_cyl">Cylinder on cylinder</option>
   </select></div>
   <div><label>F — Load (N)</label><input id="hz-f" type="number" value="1000" oninput="calcHertz()"></div>
+  <div id="hz-lw" style="display:none"><label>L — Contact length (mm)</label><input id="hz-l" type="number" value="20" oninput="calcHertz()"></div>
   <div><label>R₁ — Radius 1 (mm)</label><input id="hz-r1" type="number" value="10" oninput="calcHertz()"></div>
   <div><label>R₂ — Radius 2 (mm, ∞=flat)</label><input id="hz-r2" type="number" value="99999" oninput="calcHertz()"></div>
   <div><label>E — Material (GPa)</label>
@@ -746,7 +747,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
     <option value="0.0000165">Stainless (α=16.5×10⁻⁶)</option>
     <option value="0.0000230" selected>Aluminum (α=23×10⁻⁶)</option>
     <option value="0.0000090">Titanium (α=9×10⁻⁶)</option>
-    <option value="0.0000048">Invar (α=1.2×10⁻⁶)</option>
+    <option value="0.0000012">Invar (α=1.2×10⁻⁶)</option>
     <option value="0.0000170">Copper (α=17×10⁻⁶)</option>
   </select></div>
   <div><label>ΔT — Temperature Change (°C)</label><input id="te-dt" type="number" value="60" step="5" oninput="calcThermalExp()"></div>
@@ -1075,11 +1076,13 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>Ft (N) ← from calculator 2</label><input id="c-gl-ft" type="number" value="2000" oninput="calcGearLewisNew()"></div>
   <div><label>Y Factor (Lewis)</label>
   <select id="c-gl-y" onchange="calcGearLewisNew()">
-    <option value="0.245">z=12</option><option value="0.261">z=14</option><option value="0.277">z=16</option>
-    <option value="0.290">z=18</option><option value="0.308" selected>z=20</option><option value="0.322">z=25</option>
-    <option value="0.340">z=30</option><option value="0.369">z=40</option><option value="0.408">z=75</option>
-    <option value="0.422">z=∞ (rack)</option>
-  </select></div>
+<option value="0.245">z=12 → Y=0.245</option><option value="0.277">z=14 → Y=0.277</option>
+<option value="0.296">z=16 → Y=0.296</option><option value="0.309">z=18 → Y=0.309</option>
+<option value="0.322" selected>z=20 → Y=0.322</option><option value="0.337">z=24 → Y=0.337</option>
+<option value="0.359">z=30 → Y=0.359</option><option value="0.371">z=34 → Y=0.371</option>
+<option value="0.384">z=38 → Y=0.384</option><option value="0.409">z=50 → Y=0.409</option>
+<option value="0.435">z=75 → Y=0.435</option><option value="0.485">rack → Y=0.485</option>
+</select></div>
   <div><label>Dynamic factor Kv</label>
   <select id="c-gl-kv" onchange="calcGearLewisNew()">
 <option value="1.1">1.1 — ground, 1 m/s</option>
@@ -1180,7 +1183,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>Fr — Radial Load (N)</label><input id="c-bc-fr" type="number" value="5000" oninput="calcBearFull2()"></div>
   <div><label>Fa — Axial Load (N)</label><input id="c-bc-fa" type="number" value="1000" oninput="calcBearFull2()"></div>
   <div><label>e (from catalog)</label><input id="c-bc-e" type="number" value="0.30" step="0.01" oninput="calcBearFull2()"></div>
-  <div><label>Y (from catalog)</label><input id="c-bc-y" type="number" value="1.8" step="0.1" oninput="calcBearFull2()"></div>
+  <div><label>Y (from catalog)</label><input id="c-bc-y" type="number" value="1.45" step="0.01" oninput="calcBearFull2()"></div>
   <div><label>n — Speed (RPM)</label><input id="c-bc-n" type="number" value="1450" oninput="calcBearFull2()"></div>
   <div><label>Bearing Type</label>
   <select id="c-bc-type" onchange="calcBearFull2()">
@@ -1188,6 +1191,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </select></div>
 </div>
 <div class="res" id="br-res1">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: for deep groove ball bearings X = 0.56, and e and Y rise and fall with the axial load: e = 0.30 goes with Y = 1.45, over a range of e 0.19 to 0.44 and Y 2.30 to 1.00, from <a href="https://product.minebeamitsumi.com/en/technology/bearing/ballbearings_cat-3_004-06.html" target="_blank" rel="noopener" style="color:var(--blue)">MinebeaMitsumi</a> and a <a href="https://cdn.shopify.com/s/files/1/0263/9193/7069/files/6000-6200-6300-6800-6900-NR.pdf" target="_blank" rel="noopener" style="color:var(--blue)">bearing catalog</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20L10%20life%20calculation%20basic%20rating%20life" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -1209,6 +1213,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>Bearing Number</label><input type="text" id="bc-num2" value="6205-2RS-C3" placeholder="6205 / NU208 / 7310B" oninput="decodeBear2()"></div>
 </div>
 <div id="br-res3" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:8px;font-size:12px;line-height:2;color:var(--muted)">Enter a bearing number</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: bore codes and contact angles from <a href="https://koyo.jtekt.co.jp/en/support/bearing-knowledge/6-3000.html" target="_blank" rel="noopener" style="color:var(--blue)">JTEKT (Koyo)</a>, bores under 10 mm from <a href="https://medias-at.schaeffler.com/en/bearing-data" target="_blank" rel="noopener" style="color:var(--blue)">Schaeffler</a>. Suffixes differ between makers, so confirm in the catalog.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20designation%20decoder%20number%20meaning" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -1336,12 +1341,13 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="mc-title" style="color:var(--yellow,#fde047)">3 · GRR — Measurement System Analysis</div>
 <div style="font-size:11px;color:var(--muted);margin-bottom:6px">MSA Gauge R&amp;R</div>
 <div class="cg">
-  <div><label>EV — Equipment Variation</label><input id="grr-ev" type="number" value="0.03" step="0.001" oninput="calcGRRFull()"></div>
-  <div><label>AV — Appraiser Variation</label><input id="grr-av" type="number" value="0.02" step="0.001" oninput="calcGRRFull()"></div>
-  <div><label>TV — Total Variation</label><input id="grr-tv" type="number" value="0.12" step="0.001" oninput="calcGRRFull()"></div>
+  <div><label>EV — Equipment Variation, σ</label><input id="grr-ev" type="number" value="0.003" step="0.001" oninput="calcGRRFull()"></div>
+  <div><label>AV — Appraiser Variation, σ</label><input id="grr-av" type="number" value="0.002" step="0.001" oninput="calcGRRFull()"></div>
+  <div><label>TV — Total Variation, σ</label><input id="grr-tv" type="number" value="0.012" step="0.001" oninput="calcGRRFull()"></div>
   <div><label>Tolerance — Tolerance Band</label><input id="c-grr-tol" type="number" value="0.2" step="0.01" oninput="calcGRRFull()"></div>
 </div>
 <div class="res" id="qc-res3">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: 6 standard deviations over the tolerance, the AIAG ratio, explained by <a href="https://www.spcforexcel.com/knowledge/measurement-systems-analysis/tale-of-two-precision-to-tolerance-ratios" target="_blank" rel="noopener" style="color:var(--blue)">SPC for Excel</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=gauge%20R%26R%20measurement%20system%20analysis%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -1512,6 +1518,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div><label>R&amp;R Std. Dev. (σ_rr)</label><input type="number" id="cx-grr-sigma" value="0.006" step="0.001" data-cx-input="calcGRR()" oninput="cxR(this,event)"></div>
 </div>
 <div id="cx-grr-result" class="res">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: 6 standard deviations over the tolerance, the AIAG ratio, explained by <a href="https://www.spcforexcel.com/knowledge/measurement-systems-analysis/tale-of-two-precision-to-tolerance-ratios" target="_blank" rel="noopener" style="color:var(--blue)">SPC for Excel</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=gauge%20R%26R%20quick%20method%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
@@ -2339,6 +2346,47 @@ function showCalc(id,btn){
   if(btn)btn.classList.add('active');
 }
 
+function mhN(id,d){const x=parseFloat(document.getElementById(id).value);return Number.isFinite(x)?x:d;}   // 0 is a value; the default is only for an empty field
+/* METAL HUB: bearing number decoder, one version for every page.
+   Bore code: 00=10, 01=12, 02=15, 03=17, 04 and up = code x 5; three-digit numbers (608) and numbers after a slash (62/22) give the bore in mm. */
+function mhBear(raw){
+  var en=(document.documentElement.lang||'he').slice(0,2)==='en', t=function(h,e){return en?e:h;}, W=function(x){return en?x:'\u2066'+x+'\u2069';};
+  var m=/^([A-Z]*)(\d{2,})(?:\/(\d+))?(.*)$/.exec(String(raw||'').toUpperCase().replace(/\s+/g,'')); if(!m) return null;
+  var pre=m[1], g=m[2], n=g.length, tail=m[4]||'', c=g.charAt(0), type='', ser='', bore=null, cyl={NU:1,NJ:1,N:1,NF:1,NUP:1,NCF:1,NH:1};
+  var code=function(){var k=parseInt(g.slice(-2),10); return k<4?[10,12,15,17][k]:k*5;};
+  if(pre==='NK'||pre==='HK'||pre==='BK'||pre==='K'){ return {type:t('מחטים','Needle roller'),series:'—',bore:null,note:t('בסדרה הזו המידות כתובות במספר עצמו. בודקים בקטלוג','In this series the sizes are written in the number itself. Check the catalog'),sfx:[]}; }
+  if(cyl[pre]&&n>=3){ type=t('גלילים','Cylindrical roller')+' '+W(pre); ser=n===3?g.charAt(0):g.charAt(1); bore=code(); }
+  else if((pre==='NN'||pre==='NNU')&&n===4){ type=t('גלילים, שתי שורות','Double-row cylindrical roller')+' '+W(pre); ser=g.charAt(1); bore=code(); }
+  else if((pre==='NA'||pre==='RNA')&&n===4){ type=t('מחטים','Needle roller')+' '+W(pre); ser=g.charAt(1); bore=pre==='NA'?code():null; }
+  else if(pre==='QJ'&&n===3){ type=t('ארבע נקודות מגע','Four-point contact ball'); ser=g.charAt(0); bore=code(); }
+  else if(pre&&pre!=='W'&&pre!=='S'&&pre!=='SS'&&pre!=='E'){ return null; }
+  else if(m[3]&&(c==='6'||c==='2'||c==='7')){ type=c==='6'?t('כדורי חריץ עמוק','Deep groove ball'):c==='7'?t('מגע זוויתי','Angular contact ball'):t('חביות','Spherical roller'); ser=g.charAt(n-1); bore=parseInt(m[3],10); }
+  else if(n===3&&c==='6'){ type=t('כדורי חריץ עמוק','Deep groove ball'); ser=g.charAt(1); bore=parseInt(g.charAt(2),10); }
+  else if(n===4){ type={'6':t('כדורי חריץ עמוק','Deep groove ball'),'7':t('מגע זוויתי','Angular contact ball'),'1':t('כדורים מתכוונן','Self-aligning ball'),'2':t('כדורים מתכוונן','Self-aligning ball'),'3':t('מגע זוויתי, שתי שורות','Double-row angular contact ball'),'4':t('כדורי חריץ עמוק, שתי שורות','Double-row deep groove ball')}[c]; ser=g.charAt(1); bore=code(); }
+  else if(n===5){ type=g.slice(0,2)==='16'?t('כדורי חריץ עמוק, צר','Deep groove ball, narrow'):{'6':t('כדורי חריץ עמוק','Deep groove ball'),'2':g.slice(0,2)==='29'?t('חביות אקסיאלי','Spherical roller thrust'):t('חביות','Spherical roller'),'3':t('חרוטי','Tapered roller'),'4':t('כדורי חריץ עמוק, שתי שורות','Double-row deep groove ball'),'5':t('כדורים אקסיאלי','Thrust ball'),'8':t('גלילים אקסיאלי','Cylindrical roller thrust'),'1':t('כדורים מתכוונן','Self-aligning ball')}[c]; ser=g.charAt(2); bore=code(); }
+  if(!type) return null;
+  var sn={'7':t('דק במיוחד','extra thin'),'8':t('דק במיוחד','extra thin'),'9':t('דק','thin'),'0':t('קל מאוד','extra light'),'1':t('קל מאוד','extra light'),'2':t('קל','light'),'3':t('בינוני','medium'),'4':t('כבד','heavy')}[ser]||'';
+  var s=[], ang=c==='7'&&!pre;
+  if(/2RS|DDU|LLU|LLB|2RZ/.test(tail)) s.push(['seal',t('אטמי גומי בשני הצדדים','rubber seals on both sides')]);
+  else if(/RS/.test(tail)) s.push(['seal',t('אטם גומי בצד אחד','rubber seal on one side')]);
+  else if(/ZZ|2Z/.test(tail)) s.push(['seal',t('מגני מתכת בשני הצדדים','metal shields on both sides')]);
+  else if(/Z/.test(tail)) s.push(['seal',t('מגן מתכת בצד אחד','metal shield on one side')]);
+  var cl=/C([2-5])/.exec(tail); if(cl) s.push(['cl',W('C'+cl[1])+': '+({2:t('מרווח קטן מהרגיל','clearance below normal'),3:t('מרווח גדול מהרגיל','clearance above normal'),4:t('מרווח גדול מ-'+W('C3'),'clearance above C3'),5:t('מרווח גדול מ-'+W('C4'),'clearance above C4')})[cl[1]]]);
+  if(ang){ var a=/AC|A5/.test(tail)?25:/B/.test(tail)?40:/^-?C(?![2-5])/.test(tail)?15:0; if(a) s.push(['ang',t('זווית מגע ','contact angle ')+W(a+'°')]); }
+  var p=/P([2456])/.exec(tail); if(p) s.push(['p',t('דיוק ','precision ')+W('P'+p[1])]);
+  if(/NR/.test(tail)) s.push(['nr',t('חריץ וטבעת עצירה','snap ring groove with ring')]);
+  if(/K/.test(tail)&&!ang) s.push(['k',t('קדח קוני','tapered bore')]);
+  return {type:type,series:ser+(sn?', '+sn:''),bore:bore,note:'',sfx:s,clr:!!cl};
+}
+function mhBearShow(num,id){
+  var el=document.getElementById(id), en=(document.documentElement.lang||'he').slice(0,2)==='en', t=function(h,e){return en?e:h;}, W=function(x){return '\u2066'+x+'\u2069';};
+  num=String(num||'').trim().toUpperCase().replace(/[<>&"]/g,'');
+  if(!num){ el.innerHTML=t('הכנס מספר מסב','Enter a bearing number'); return; }
+  var r=mhBear(num);
+  if(!r){ el.innerHTML='<span style="color:var(--orange)">'+t('המספר לא מוכר למפענח. בודקים בקטלוג היצרן.','The decoder does not know this number. Check the manufacturer catalog.')+'</span>'; return; }
+  el.innerHTML='<b style="color:var(--orange)">'+W(num)+'</b><br><b>'+t('סוג:','Type:')+'</b> '+r.type+'<br><b>'+t('קוטר פנימי:','Bore:')+'</b> '+(r.bore?'<b style="color:var(--green)">'+W(r.bore+' mm')+'</b>':'—')+
+    '<br><b>'+t('סדרת קוטר:','Diameter series:')+'</b> '+r.series+(r.sfx.length?'<br><b>'+t('סיומות:','Suffixes:')+'</b> '+r.sfx.map(function(x){return x[1];}).join(' · '):'')+(r.clr||r.note?'':'<br><b>'+t('מרווח:','Clearance:')+'</b> '+t('רגיל (לא מסומן)','normal (not marked)'))+(r.note?'<br>'+r.note:'');
+}
 function calcAQLFull(){
   // ISO 2859-1 / MIL-STD-105E, single sampling, normal inspection (table II-A). Letters A..R without I and O.
   var en='en'==='en';
@@ -2375,7 +2423,7 @@ function calcAdhesiveFull(){
   const tau=parseFloat(document.getElementById('ad-type').value)||12;
   const area=parseFloat(document.getElementById('ad-area').value)||500;
   const SF=parseFloat(document.getElementById('ad-sf').value)||3;
-  const load=parseFloat(document.getElementById('ad-load').value)||3000;
+  const load=mhN('ad-load',3000);
   const Fmax=tau*area;
   const Fallow=Fmax/SF;
   const ok=Fallow>=load;
@@ -2388,11 +2436,11 @@ function calcAdhesiveFull(){
 }
 
 function calcBOMFull(){
-  const mat=parseFloat(document.getElementById('bm2-mat').value)||200;
-  const lab=parseFloat(document.getElementById('bm2-lab').value)||150;
-  const buy=parseFloat(document.getElementById('bm2-buy').value)||80;
-  const oh=(parseFloat(document.getElementById('bm2-oh').value)||35)/100;
-  const scr=(parseFloat(document.getElementById('bm2-scr').value)||3)/100;
+  const mat=mhN('bm2-mat',200);
+  const lab=mhN('bm2-lab',150);
+  const buy=mhN('bm2-buy',80);
+  const oh=(mhN('bm2-oh',35))/100;
+  const scr=(mhN('bm2-scr',3))/100;
   const direct=mat+lab+buy;
   const total=direct*(1+oh)*(1+scr);
   document.getElementById('pr-res2').innerHTML=
@@ -2403,7 +2451,7 @@ function calcBOMFull(){
 function calcBeamFull(){
   const type=document.getElementById('c-bm-type').value;
   const L=parseFloat(document.getElementById('c-bm-l').value)||500;
-  const F=parseFloat(document.getElementById('bm-f').value)||1000;
+  const F=mhN('bm-f',1000);
   const E=parseFloat(document.getElementById('bm-e').value)||210;
   const I=parseFloat(document.getElementById('bm-i').value)||100000;
   const c=parseFloat(document.getElementById('bm-c').value)||25;
@@ -2426,9 +2474,9 @@ function calcBeamFull(){
 function calcBearFull2(){
   const C=parseFloat(document.getElementById('c-bc-c').value)||25.5;
   const Fr=parseFloat(document.getElementById('c-bc-fr').value)||5000;
-  const Fa=parseFloat(document.getElementById('c-bc-fa').value)||1000;
+  const Fa=mhN('c-bc-fa',1000);
   const e=parseFloat(document.getElementById('c-bc-e').value)||0.30;
-  const Y=parseFloat(document.getElementById('c-bc-y').value)||1.8;
+  const Y=parseFloat(document.getElementById('c-bc-y').value)||1.45;
   const n=parseFloat(document.getElementById('c-bc-n').value)||1450;
   const p=parseFloat(document.getElementById('c-bc-type').value)||3;
   const ratio=Fa/Fr;
@@ -2438,7 +2486,7 @@ function calcBearFull2(){
   document.getElementById('br-res1').innerHTML=
     `<b>Fa/Fr:</b> ${ratio.toFixed(3)} ${ratio>e?'> e → X=0.56':'≤ e → X=1'}<br>
      <b>P:</b> ${(P/1000).toFixed(2)} kN<br>
-     <b>L10h:</b> <span style="color:${col};font-size:16px;font-weight:800">${L10h.toFixed(0)} hours</span><br>
+     <b>L10h:</b> <span style="color:${col};font-size:16px;font-weight:800">${L10h.toFixed(0)} hours</span><br>${p>3?'<small style="color:var(--orange)">X = 0.56 suits deep groove ball bearings. For roller bearings take X and Y from the catalog.</small><br>':''}
      <small style="color:var(--muted)">${L10h>20000?'✅ Good':L10h>5000?'⚠️ Reasonable':'❌ Short — consider a larger C'}</small>`;
 }
 
@@ -2465,16 +2513,16 @@ function calcBelleville(){
 }
 
 function calcCpkFull(){
-  const usl=parseFloat(document.getElementById('c-cpk-usl').value)||10.1;
-  const lsl=parseFloat(document.getElementById('c-cpk-lsl').value)||9.9;
-  const mean=parseFloat(document.getElementById('c-cpk-mean').value)||10.02;
+  const usl=mhN('c-cpk-usl',10.1);
+  const lsl=mhN('c-cpk-lsl',9.9);
+  const mean=mhN('c-cpk-mean',10.02);
   const std=parseFloat(document.getElementById('cpk-std').value)||0.015;
   const cpu=(usl-mean)/(3*std);
   const cpl=(mean-lsl)/(3*std);
   const cpk=Math.min(cpu,cpl);
   const cp=(usl-lsl)/(6*std);
   const col=cpk>=1.67?'var(--green)':cpk>=1.33?'var(--yellow,#fde047)':cpk>=1.0?'var(--orange)':'var(--red)';
-  const grade=cpk>=1.67?'Six Sigma ✅':cpk>=1.33?'✅ Acceptable':cpk>=1.0?'⚠️ Borderline':'❌ Not capable';
+  const grade=cpk>=1.67?'✅ Excellent':cpk>=1.33?'✅ Acceptable':cpk>=1.0?'⚠️ Borderline':'❌ Not capable';
   document.getElementById('qc-res1').innerHTML=
     `<b>Cp:</b> ${cp.toFixed(3)} · <b>Cpu:</b> ${cpu.toFixed(3)} · <b>Cpl:</b> ${cpl.toFixed(3)}<br>
      <b>Cpk:</b> <span style="color:${col};font-size:18px;font-weight:800">${cpk.toFixed(3)}</span> — ${grade}`;
@@ -2542,7 +2590,7 @@ function calcFMEAFull(){
   const D=parseInt(document.getElementById('c-fm-d').value)||6;
   const RPN=S*O*D;
   const col=RPN>=200?'var(--red)':RPN>=100?'var(--orange)':RPN>=50?'var(--yellow,#fde047)':'var(--green)';
-  const action=RPN>=200?'⛔ Immediate action required!':RPN>=100?'⚠️ Improvement needed':RPN>=50?'📋 Review':'✅ Acceptable';
+  const action=RPN>=200?'⛔ Immediate action required!':RPN>=100?'⚠️ Improvement needed':S>=9?'⚠️ S is 9–10: review it even when the RPN is low':RPN>=50?'📋 Review':'✅ Acceptable';
   document.getElementById('qc-res6').innerHTML=
     `<b>RPN:</b> <span style="color:${col};font-size:24px;font-weight:800">${RPN}</span><br>
      <b>= S${S} × O${O} × D${D}</b><br>
@@ -2563,7 +2611,7 @@ function calcFaradayFull(){
   document.getElementById('fl-res3').innerHTML=
     `<b>Coating Weight:</b> ${(mass*1000).toFixed(3)} mg<br>
      <b>Thickness:</b> <span style="color:var(--green);font-size:16px;font-weight:800">${thickness.toFixed(2)} μm</span><br>
-     <small style="color:var(--muted)">on ${A} cm² | ${name}</small>`;
+     <small style="color:var(--muted)">on ${A} cm² | ${name}<br>Assumes 100% current efficiency. In practice less metal is deposited, and in chrome far less.</small>`;
 }
 
 function calcFatigueGoodman(){
@@ -2571,12 +2619,12 @@ function calcFatigueGoodman(){
   const sm=parseFloat(document.getElementById('fat-sm').value)||0;
   const Se=parseFloat(document.getElementById('fat-se').value)||300;
   const Sut=parseFloat(document.getElementById('fat-sut').value)||600;
-  const usage = sa/Se + sm/Sut;
+  const usage = sa/Se + Math.max(sm,0)/Sut;
   const SF = 1/usage;
   const sfColor = SF>=2?'var(--green)':(SF>=1?'var(--yellow)':'var(--red)');
   document.getElementById('fat-result').innerHTML=
     `Goodman utilization ratio: <b>${(usage*100).toFixed(1)}%</b><br>`+
-    `Fatigue safety factor (SF): <b style="color:${sfColor};font-size:16px;font-weight:800">${isFinite(SF)?SF.toFixed(2):'∞'}</b>${SF<1?' ⚠️ Fatigue failure expected!':''}`;
+    `Fatigue safety factor (SF): <b style="color:${sfColor};font-size:16px;font-weight:800">${isFinite(SF)?SF.toFixed(2):'∞'}</b>${SF<1?' ⚠️ Fatigue failure expected!':''}${sm<0?'<br><small style="color:var(--muted)">Compressive mean stress: ignored (conservative).</small>':''}`;
 }
 
 function calcFitCentral(){
@@ -2599,23 +2647,23 @@ function calcFitCentral(){
 }
 
 function calcGRRFull(){
-  const EV=parseFloat(document.getElementById('grr-ev').value)||0.03;
-  const AV=parseFloat(document.getElementById('grr-av').value)||0.02;
-  const TV=parseFloat(document.getElementById('grr-tv').value)||0.12;
+  const EV=mhN('grr-ev',0.003);
+  const AV=mhN('grr-av',0.002);
+  const TV=parseFloat(document.getElementById('grr-tv').value)||0.012;
   const tol=parseFloat(document.getElementById('c-grr-tol').value)||0.2;
   const GRR=Math.sqrt(EV*EV+AV*AV);
   const pct_tv=GRR/TV*100;
-  const pct_tol=GRR/tol*100;
+  const pct_tol=6*GRR/tol*100;
   const col=pct_tol<=10?'var(--green)':pct_tol<=30?'var(--orange)':'var(--red)';
   const grade=pct_tol<=10?'✅ Excellent':pct_tol<=30?'⚠️ Depends on application':'❌ Not acceptable';
   document.getElementById('qc-res3').innerHTML=
     `<b>GRR:</b> ${GRR.toFixed(4)}<br>
      <b>%GRR/TV:</b> ${pct_tv.toFixed(1)}%<br>
-     <b>%GRR/Tol:</b> <span style="color:${col};font-size:16px;font-weight:800">${pct_tol.toFixed(1)}%</span> — ${grade}`;
+     <b>%GRR/Tol:</b> <span style="color:${col};font-size:16px;font-weight:800">${pct_tol.toFixed(1)}%</span> — ${grade}<br><small style="color:var(--muted)">Enter standard deviations. %GRR/Tol = 6·GRR / Tol, per AIAG MSA 4th edition.</small>`;
 }
 
 function calcGdtPosZone(){
-  const base=parseFloat(document.getElementById('gdz-base').value)||0.2;
+  const base=mhN('gdz-base',0.2);
   const mmc=parseFloat(document.getElementById('gdz-mmc').value)||10;
   const actual=parseFloat(document.getElementById('gdz-actual').value)||10;
   const type=document.getElementById('gdz-type').value;
@@ -2637,7 +2685,7 @@ function calcGearLewisNew(){
   const m=parseFloat(document.getElementById('c-gl-m').value)||2;
   const b=parseFloat(document.getElementById('c-gl-b').value)||30;
   const Ft=parseFloat(document.getElementById('c-gl-ft').value)||2000;
-  const Y=parseFloat(document.getElementById('c-gl-y').value)||0.308;
+  const Y=parseFloat(document.getElementById('c-gl-y').value)||0.322;
   const Kv=parseFloat(document.getElementById('c-gl-kv').value)||1.3;
   const sigma=(Ft*Kv)/(m*b*Y);
   const col='var(--text)';
@@ -2681,28 +2729,30 @@ function calcHertz(){
   const R1=parseFloat(document.getElementById('hz-r1').value)||10;
   const R2=parseFloat(document.getElementById('hz-r2').value)||99999;
   const E=parseFloat(document.getElementById('hz-e').value)||210;
-  const nu=parseFloat(document.getElementById('hz-nu').value)||0.3;
+  const nu=mhN('hz-nu',0.3);
   const Estar=E*1000/(2*(1-nu*nu));
   const R2eff=R2>9000?1e12:R2;
   const Rstar=1/(1/R1+1/R2eff);
+  const cyl=type.indexOf('cyl')===0, Lc=parseFloat(document.getElementById('hz-l').value)||20;
+  document.getElementById('hz-lw').style.display=cyl?'':'none';
   let p0,a,res;
   if(type==='sphere_flat'||type==='sphere_sphere'){
     a=Math.pow((3*F*Rstar)/(4*Estar),1/3);
     p0=(3*F)/(2*Math.PI*a*a);
     res=`<b>a (contact radius):</b> ${a.toFixed(3)} mm<br><b>p₀ (peak pressure):</b> <span style="color:var(--green);font-size:15px;font-weight:800">${(p0/1).toFixed(0)} MPa</span>`;
   } else {
-    const b=Math.pow((4*F*Rstar)/(Math.PI*Estar),0.5);
-    p0=(2*F)/(Math.PI*b);
-    res=`<b>b (contact width):</b> ${b.toFixed(3)} mm<br><b>p₀ (peak pressure):</b> <span style="color:var(--green);font-size:15px;font-weight:800">${p0.toFixed(0)} MPa</span>`;
+    const b=Math.pow((4*F/Lc*Rstar)/(Math.PI*Estar),0.5);
+    p0=(2*F/Lc)/(Math.PI*b);
+    res=`<b>b (contact half-width):</b> ${b.toFixed(3)} mm<br><b>p₀ (peak pressure):</b> <span style="color:var(--green);font-size:15px;font-weight:800">${p0.toFixed(0)} MPa</span>`;
   }
   document.getElementById('mec-res3').innerHTML=res;
 }
 
 function calcHydroFull(){
   const type=document.getElementById('hy-type').value;
-  const P=parseFloat(document.getElementById('c-hy-p').value)||100;
+  const P=mhN('c-hy-p',100);
   const d=parseFloat(document.getElementById('c-hy-d').value)||50;
-  const Q=parseFloat(document.getElementById('c-hy-q').value)||20;
+  const Q=mhN('c-hy-q',20);
   const eta=(parseFloat(document.getElementById('hy-eta').value)||85)/100;
   const A=Math.PI*Math.pow(d/2,2);
   let res='';
@@ -2787,13 +2837,13 @@ function calcNdm2(){
   const dm=(d+D)/2;
   const ndm=dm*n;
   let lub='',col='var(--green)';
-  if(ndm<50000){lub='Grease — ✅';col='var(--green)';}
-  else if(ndm<250000){lub='Grease / Oil — ⚠️ depends';col='var(--yellow,#fde047)';}
-  else{lub='Oil required! — ❌ Grease insufficient';col='var(--red)';}
+  if(ndm<=300000){lub='general grease, such as LGMT 2';}
+  else if(ndm<=700000){lub='high-speed grease';col='var(--orange)';}
+  else{lub='special grease or oil';col='var(--red)';}
   document.getElementById('br-res2').innerHTML=
     `<b>dm:</b> ${dm.toFixed(1)} mm<br>
      <b>ndm:</b> <span style="color:${col};font-size:16px;font-weight:800">${ndm.toFixed(0)}</span><br>
-     <b>Lubrication:</b> ${lub}`;
+     <b>Lubrication:</b> ${lub}<br><small style="color:var(--muted)">Limits for ball bearings, as on the <a href="/en/bearings.html">bearings page</a>. For roller bearings they are lower.</small>`;
 }
 
 function calcORingFull(){
@@ -2801,15 +2851,16 @@ function calcORingFull(){
   const id=parseFloat(document.getElementById('c-or-id').value)||50;
   const app=document.getElementById('or-app').value;
   const mat=document.getElementById('or-mat').value;
-  const compMap={'static_face':{min:15,max:30},'static_radial':{min:10,max:25},'dynamic':{min:10,max:20}};
+  const compMap={'static_face':{min:20,max:30},'static_radial':{min:18,max:25},'dynamic':{min:10,max:20}};
   const comp=compMap[app]||{min:15,max:25};
   const groove_d=d*(1-comp.min/100);
   const groove_max=d*(1-comp.max/100);
+  const t0=(Math.PI*d*d/4)/(0.8*groove_max);   // width for 80% fill at the shallowest groove
   const matMap={NBR:'-40 to 120°C · oil/fuel',EPDM:'-40 to 150°C · water/gas',FKM:'-20 to 200°C · chemicals',Silicone:'-60 to 200°C · high temp.'};
   document.getElementById('fl-res2').innerHTML=
     `<b>Squeeze:</b> ${comp.min}-${comp.max}%<br>
      <b>Groove Depth:</b> ${groove_max.toFixed(3)}-${groove_d.toFixed(3)} mm<br>
-     <b>Groove Width:</b> ${(d*1.25).toFixed(2)} mm<br>
+     <b>Groove Width:</b> ${t0.toFixed(2)} mm or more (fill up to 80%)<br>
      <small style="color:var(--muted)">${mat}: ${matMap[mat]}</small>`;
 }
 
@@ -2832,7 +2883,7 @@ function calcPressFit(){
   const delta=parseFloat(document.getElementById('pf-delta').value)||0.04;
   const D=parseFloat(document.getElementById('pf-d').value)||50;
   const alpha=parseFloat(document.getElementById('pf-alpha').value)||0.0000115;
-  const margin=parseFloat(document.getElementById('pf-margin').value)||30;
+  const margin=mhN('pf-margin',30);
   const dT_min = delta/(alpha*D);
   const dT_total = dT_min + margin;
   document.getElementById('pf-result').innerHTML=
@@ -2878,7 +2929,7 @@ function calcBoltCircle(){
 function calcThermalExp(){
   const l=parseFloat(document.getElementById('te-l').value)||500;
   const alpha=parseFloat(document.getElementById('te-alpha').value)||0.000023;
-  const dt=parseFloat(document.getElementById('te-dt').value)||60;
+  const dt=mhN('te-dt',60);
   const dl = l*alpha*dt;
   document.getElementById('te-result').innerHTML=
     `Length Change: <b style="color:var(--green);font-size:16px;font-weight:800">${dl.toFixed(3)} mm</b> (${(dl*1000).toFixed(0)}μm)<br>`+
@@ -2927,7 +2978,7 @@ function calcCoatingArea(){
   const d1=parseFloat(document.getElementById('ca-d1').value)||100;
   const d2=parseFloat(document.getElementById('ca-d2').value)||30;
   const d3=parseFloat(document.getElementById('ca-d3').value)||20;
-  const price=parseFloat(document.getElementById('ca-price').value)||0.04;
+  const price=mhN('ca-price',0.04);
   let area_mm2=0;
   if(s==='cyl'){
     const r=d2/2;
@@ -2946,14 +2997,14 @@ function calcCoatingArea(){
 }
 
 function calcPricingFull(){
-  const mat=parseFloat(document.getElementById('pr-mat').value)||25;
+  const mat=mhN('pr-mat',25);
   const wt=parseFloat(document.getElementById('pr-wt').value)||0.5;
-  const tm=parseFloat(document.getElementById('pr-tm').value)||30;
+  const tm=mhN('pr-tm',30);
   const mh=parseFloat(document.getElementById('pr-mh').value)||120;
-  const setup=parseFloat(document.getElementById('pr-setup').value)||20;
+  const setup=mhN('pr-setup',20);
   const qty=parseFloat(document.getElementById('pr-qty').value)||50;
-  const oh=(parseFloat(document.getElementById('pr-oh').value)||30)/100;
-  const mg=(parseFloat(document.getElementById('pr-mg').value)||20)/100;
+  const oh=(mhN('pr-oh',30))/100;
+  const mg=(mhN('pr-mg',20))/100;
   const matCost=mat*wt;
   const machCost=(tm/60)*mh;
   const setupCost=(setup/60)*mh/qty;
@@ -3037,7 +3088,7 @@ function calcShaftFull(){
 function calcSineBarNew(){
   const Ls=[100,125,150,200,250];
   const L=parseFloat(document.getElementById('c-sb-l').value)||150;
-  const a=parseFloat(document.getElementById('sb-a').value)||30;
+  const a=mhN('sb-a',30);
   const h=L*Math.sin(a*Math.PI/180);
   document.getElementById('m-res4').innerHTML=
     `<b>h (gauge block height):</b> <span style="color:var(--green);font-size:16px;font-weight:800">${h.toFixed(4)} mm</span><br>
@@ -3049,7 +3100,7 @@ function calcSpringComp(){
   const D=parseFloat(document.getElementById('sp2-D').value)||25;
   const n=parseFloat(document.getElementById('sp2-n').value)||8;
   const G=parseFloat(document.getElementById('sp2-G').value)||80;
-  const F=parseFloat(document.getElementById('sp2-f').value)||100;
+  const F=mhN('sp2-f',100);
   const Lf=parseFloat(document.getElementById('sp2-lf').value)||80;
   const C=D/d;
   const Kw=(4*C-1)/(4*C-4)+0.615/C;
@@ -3061,7 +3112,7 @@ function calcSpringComp(){
   document.getElementById('sp-res1').innerHTML=
     `<b>k (rate):</b> <span style="color:var(--green);font-size:15px;font-weight:800">${k.toFixed(2)} N/mm</span><br>
      <b>δ at F=${F}N:</b> ${delta.toFixed(2)} mm · <b>Ls:</b> ${Ls.toFixed(1)} mm<br>
-     <b>τ (Wahl):</b> <span style="color:${col};font-weight:700">${tau.toFixed(0)} MPa</span> | C=${C.toFixed(1)} Kw=${Kw.toFixed(3)}`;
+     <b>τ (Wahl):</b> <span style="color:${col};font-weight:700">${tau.toFixed(0)} MPa</span> | C=${C.toFixed(1)} Kw=${Kw.toFixed(3)}${delta>Lf-Ls?'<br><span style="color:var(--red);font-weight:700">⚠️ The spring goes solid before it reaches this load</span>':''}`;
 }
 
 function calcStackupCentral(){
@@ -3084,7 +3135,7 @@ function calcTURFull(){
   const col=tur>=4?'var(--green)':tur>=2?'var(--orange)':'var(--red)';
   document.getElementById('qc-res4').innerHTML=
     `<b>TUR:</b> <span style="color:${col};font-size:18px;font-weight:800">${tur.toFixed(2)} : 1</span><br>
-     <small>${tur>=4?'✅ ANSI Z540.3':tur>=2?'⚠️ ILAC G8':'❌ Measurement tool not suitable'}</small>`;
+     <small>${tur>=4?'✅ ANSI Z540.3':tur>=2?'⚠️ Below 4:1: consider guard banding':'❌ Measurement tool not suitable'}</small>`;
 }
 
 function calcTapDrill(){
@@ -3119,7 +3170,7 @@ function calcTorsionSprNew(){
   const D=parseFloat(document.getElementById('st2-D').value)||25;
   const n=parseFloat(document.getElementById('st2-n').value)||8;
   const E=parseFloat(document.getElementById('st2-E').value)||207;
-  const T=parseFloat(document.getElementById('st2-T').value)||500;
+  const T=mhN('st2-T',500);
   const C=D/d;
   const Ki=(4*C*C-C-1)/(4*C*(C-1));
   const kTurn=(E*1000*Math.pow(d,4))/(10.8*D*n);   // N·mm per turn (360°), 10.8 as on the springs page
@@ -3136,7 +3187,7 @@ function calcUCFull(){
   const prod=parseFloat(document.getElementById('uc2-prod').value)||50;
   const tgt=parseFloat(document.getElementById('uc2-tgt').value)||80;
   const qty=parseFloat(document.getElementById('uc2-qty').value)||100;
-  const ship=parseFloat(document.getElementById('uc2-ship').value)||2;
+  const ship=mhN('uc2-ship',2);
   const uc=prod+ship;
   const margin=(tgt-uc)/tgt*100;
   const total=uc*qty;
@@ -3225,28 +3276,7 @@ function copyVcToForce(){
   document.getElementById('fc-vc').value=vc;calcCuttingForce();
 }
 
-function decodeBear2(){
-  const num=document.getElementById('bc-num2').value.trim().toUpperCase();
-  if(!num){document.getElementById('br-res3').innerHTML='Enter a bearing number';return;}
-  const typeMap={'6':'Deep Groove Ball','7':'Angular Contact Ball','N':'Cylindrical Roller','NU':'Cylindrical Roller','NN':'Double Row Cylindrical','23':'Spherical Roller','22':'Spherical Roller','32':'Tapered Roller','51':'Thrust Ball','53':'Thrust Ball'};
-  const suffMap={'2RS':'Sealed both sides (Rubber)','ZZ':'Shielded both sides (Metal)','2Z':'Shielded both sides','RS':'Sealed one side','Z':'Shielded one side','C3':'Clearance C3 (loose)','C2':'Clearance C2 (tight)','P5':'Precision P5','P4':'Precision P4','B':'40° contact angle','P':'15° contact angle','NR':'Snap Ring Groove'};
-  let type='',code='',suf=[];
-  const pfx=num.match(/^([A-Z]+)/);
-  const dig=num.match(/(\d{2,4})/);
-  if(pfx) type=typeMap[pfx[1]]||pfx[1];
-  else if(dig){ const t=num.charAt(0); type=typeMap[t]||'Unknown'; }
-  if(dig){
-    const dc=dig[1];
-    if(dc.length===4){const s=parseInt(dc.substring(0,2));const bs=parseInt(dc.substring(2))*5;type+=' | Series '+s+' | bore '+bs+'mm';}
-    else if(dc.length>=2){const s=parseInt(dc.charAt(0));const bcode=parseInt(dc.substring(1));
-      let bore=bcode<=3?[10,12,15,17][bcode]:bcode*5;
-      type+=' | Series '+s+' | bore '+bore+'mm';}
-  }
-  for(const [s,d2] of Object.entries(suffMap)){if(num.includes(s))suf.push(d2);}
-  document.getElementById('br-res3').innerHTML=
-    `<b style="color:var(--cyan,#67e8f9)">${num}</b><br><b>Type:</b> ${type||'?'}<br>`+
-    (suf.length?suf.map(s=>`<span class="mc-badge b-blue">${s}</span>`).join(' '):'');
-}
+function decodeBear2(){mhBearShow(document.getElementById('bc-num2').value,'br-res3');}
 
 function shapeChangeCalc(){
   const sh=document.getElementById('wt-sh').value;
@@ -3447,7 +3477,7 @@ window.mhCalcPreheat=function(){
   var C=v('ph-c'),Mn=v('ph-mn'),Cr=v('ph-cr')||0,Mo=v('ph-mo')||0,Ni=v('ph-ni')||0,Cu=v('ph-cu')||0,V=v('ph-v')||0,d=v('ph-d'),HD=v('ph-hd'),Q=v('ph-q'),out=o('ph-res');
   if(!(C>=0&&Mn>=0&&d>0&&HD>0&&Q>0)){out.innerHTML=T.noConv;return;}
   var ce=C+Mn/6+(Cr+Mo+V)/5+(Ni+Cu)/15, cet=C+(Mn+Mo)/10+(Cr+Cu)/20+Ni/40;
-  var tp=697*cet+160*Math.tanh(d/35)+62*Math.pow(HD,0.35)+(53*cet-32)*Q-330;
+  var tp=697*cet+160*Math.tanh(d/35)+62*Math.pow(HD,0.35)+(53*cet-32)*Q-328;
   var inR=cet>=0.2&&cet<=0.5&&d>=10&&d<=90&&HD>=1&&HD<=20&&Q>=0.5&&Q<=4;
   out.innerHTML='<b>'+T.tp+':</b> '+(tp>0?'<span style="'+G+'">'+f(Math.ceil(tp/5)*5,0)+' °C</span>':'<span style="'+G+'">'+T.noPre+'</span>')+
    '<br><b>'+T.cet+':</b> '+f(cet,3)+' · <b>'+T.ce+':</b> '+f(ce,3)+
@@ -3532,7 +3562,7 @@ if(document.readyState==='complete')run();else window.addEventListener('load',ru
 <script src="/a11y-fix.js?v=8" defer></script>
 <script src="/fasteners-calc.js?v=1" defer></script>
 <script src="/stress-calc.js?v=1" defer></script>
-<script src="/en/calc-extra.js?v=14" defer></script>
+<script src="/en/calc-extra.js?v=15" defer></script>
 <script src="/mfg-calc.js?v=1"></script>
 <script src="/calc-init.js?v=1" defer></script>
 </body>

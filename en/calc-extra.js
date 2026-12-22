@@ -145,7 +145,7 @@ return {calcSurfConv:calcSurfConv,scUpdateInput:scUpdateInput};
 cxReg('stress',function(){
 function calcBeam(){
   const type=document.getElementById('bm-type').value;
-  const P=parseFloat(document.getElementById('bm-p').value)||1000;
+  const P=mhN('bm-p',1000);
   const L=parseFloat(document.getElementById('bm-l').value)||500;
   const sec=document.getElementById('bm-sec').value;
   const b=parseFloat(document.getElementById('bm-b').value)||30;
@@ -164,10 +164,10 @@ function calcBeam(){
     `M_max=<b>${(M/1000).toFixed(2)} N·m</b> · σ=<b>${sigma.toFixed(1)} MPa</b> · δ_max=<b>${delta.toFixed(3)} mm</b><br><small style="color:var(--muted)">I=${I.toFixed(0)} mm⁴ · c=${c.toFixed(1)} mm (E=200GPa)</small>`;
 }
 function calcShaft(){
-  const T=parseFloat(document.getElementById('sh-t').value)||100;
+  const T=mhN('sh-t',100);
   const D=parseFloat(document.getElementById('sh-d').value)||40;
   const di=parseFloat(document.getElementById('sh-di').value)||0;
-  const M=parseFloat(document.getElementById('sh-m').value)||50;
+  const M=mhN('sh-m',50);
   const J=Math.PI*(D**4-di**4)/32;
   const I=Math.PI*(D**4-di**4)/64;
   const r=D/2;
@@ -175,7 +175,7 @@ function calcShaft(){
   const sigma=(M*1000*r)/I;
   const vonM=Math.sqrt(sigma**2+3*tau**2);
   document.getElementById('sh-result').innerHTML=
-    `τ=<b>${tau.toFixed(1)} MPa</b> · σ_bending=<b>${sigma.toFixed(1)} MPa</b> · Von Mises=<b>${vonM.toFixed(1)} MPa</b><br><small style="color:var(--muted)">J=${J.toFixed(0)} mm⁴ · SF (Sy=600MPa) = ${(600/vonM).toFixed(2)}</small>`;
+    `τ=<b>${tau.toFixed(1)} MPa</b> · σ_bending=<b>${sigma.toFixed(1)} MPa</b> · Von Mises=<b>${vonM.toFixed(1)} MPa</b><br><small style="color:var(--muted)">J=${J.toFixed(0)} mm⁴ · SF (Sy=600MPa) = ${vonM>0?(600/vonM).toFixed(2):'∞'}</small>`;
 }
 function calcStrBuckling(){
   const E=(parseFloat(document.getElementById('bk-e').value)||200)*1000;
@@ -277,7 +277,7 @@ function calcGearLewis(){
   const m=parseFloat(document.getElementById('gl-m').value)||2;
   const b=parseFloat(document.getElementById('gl-b').value)||30;
   const Ft=parseFloat(document.getElementById('gl-ft').value)||2000;
-  const Y=parseFloat(document.getElementById('gl-y').value)||0.308;
+  const Y=parseFloat(document.getElementById('gl-y').value)||0.322;
   const Kv=parseFloat(document.getElementById('gl-kv').value)||1.3;
   const sigma=Ft*Kv/(b*m*Y);
   const status = '· Compare with the allowable stress of your material';
@@ -310,62 +310,13 @@ function calcPlanetary(){
 return {calcPlanetary:calcPlanetary,calcRack:calcRack,calcGearLewis:calcGearLewis,calcGearPair:calcGearPair,calcGear:calcGear};
 });
 cxReg('bearings',function(){
-function decodeBearingNum(num,targetId){
-  const el=document.getElementById(targetId||'br-decode');
-  if(!num||num.length<3){el.innerHTML='Enter a bearing number';return;}
-  let out=[];
-  const boreCode=num.replace(/[^0-9]/g,'').slice(-2);
-  const boreNum=parseInt(boreCode);
-  let bore='?';
-  if(boreNum<=3){bore=['10','12','15','17'][boreNum]+'mm';}
-  else{bore=(boreNum*5)+'mm';}
-  let type='?';
-  const first=num[0];
-  if(first==='6')type='Deep Groove Ball';
-  else if(first==='7')type='Angular Contact Ball';
-  else if(first==='1')type='Self-Aligning Ball';
-  else if(first==='2')type='Spherical Roller';
-  else if(first==='3')type='Tapered Roller';
-  else if(first==='5')type='Thrust Ball';
-  else if(num.startsWith('NU'))type='Cylindrical Roller (NU — no axial)';
-  else if(num.startsWith('NJ'))type='Cylindrical Roller (NJ — partial axial)';
-  else if(num.startsWith('NA'))type='Needle Roller (with inner ring)';
-  else if(num.startsWith('NK'))type='Needle Roller (without inner ring)';
-  let series='?';
-  const s=num.replace(/[^0-9]/g,'')[0];
-  if(s==='0'||s==='1')series='Extra Light';
-  else if(s==='2')series='Light';
-  else if(s==='3')series='Medium';
-  else if(s==='4')series='Heavy';
-  let seals='-';
-  if(num.includes('2RS'))seals='Rubber seals both sides (2RS)';
-  else if(num.includes('RS'))seals='Rubber seal one side';
-  else if(num.includes('ZZ'))seals='Metal shield both sides (ZZ)';
-  else if(num.includes('Z'))seals='Metal shield one side (Z)';
-  let cl='CN (Normal)';
-  if(num.includes('C3'))cl='C3 (large clearance)';
-  else if(num.includes('C4'))cl='C4 (very large clearance)';
-  else if(num.includes('C2'))cl='C2 (small clearance)';
-  let angle='';
-  if(num.includes('B'))angle=' | Angle: 40°';
-  else if(num.includes('AC'))angle=' | Angle: 25°';
-  else if(num.includes('C')&&type.includes('Angular'))angle=' | Angle: 15°';
-  out=[
-    '<b style="color:var(--orange)">'+num+'</b>',
-    '📐 <b>Type:</b> '+type,
-    '📏 <b>Bore:</b> '+bore,
-    '📊 <b>Series:</b> '+series+angle,
-    '🛡️ <b>Protection:</b> '+seals,
-    '⚙️ <b>Clearance:</b> '+cl
-  ];
-  el.innerHTML=out.join('<br>');
-}
+function decodeBearingNum(num,targetId){mhBearShow(num,targetId||'br-decode');}
 function calcBearing(){
   const C=parseFloat(document.getElementById('br-c').value)||0;
   const Fr=parseFloat(document.getElementById('br-fr').value)||0;
   const Fa=parseFloat(document.getElementById('br-fa').value)||0;
   const e=parseFloat(document.getElementById('br-e').value)||0.3;
-  const Y=parseFloat(document.getElementById('br-y').value)||1.8;
+  const Y=parseFloat(document.getElementById('br-y').value)||1.45;
   const n=parseFloat(document.getElementById('br-n').value)||1450;
   const p=parseFloat(document.getElementById('br-type').value)||3;
   const P = Fa/Fr > e ? 0.56*Fr + Y*Fa : Fr;
@@ -379,9 +330,9 @@ function calcBearing(){
 function calcBearFull(){
   const C=parseFloat(document.getElementById('bc-c').value)||25.5;
   const Fr=parseFloat(document.getElementById('bc-fr').value)||5000;
-  const Fa=parseFloat(document.getElementById('bc-fa').value)||1000;
+  const Fa=mhN('bc-fa',1000);
   const e=parseFloat(document.getElementById('bc-e').value)||0.30;
-  const Y=parseFloat(document.getElementById('bc-y').value)||1.8;
+  const Y=parseFloat(document.getElementById('bc-y').value)||1.45;
   const n=parseFloat(document.getElementById('bc-n').value)||1450;
   const p=parseFloat(document.getElementById('bc-type').value)||3;
   const X=Fa/Fr>e?0.56:1.0;
@@ -395,29 +346,7 @@ function calcBearFull(){
     '<b>L10h =</b> <span style="color:'+col+';font-size:16px;font-weight:800">'+Math.round(L10h).toLocaleString()+'</span> hours<br>'+
     '<small style="color:var(--muted)">X='+X+' Y='+Yf.toFixed(1)+' p='+p+'</small>';
 }
-function decodeBearing(){
-  const num = document.getElementById('br-num').value.trim().toUpperCase();
-  const el = document.getElementById('br-decode');
-  let type='', series='', bore='', note='';
-  const match = num.match(/^([A-Z]*)(\d)(\d)(\d{2})(.*)$/);
-  if(!match){el.innerHTML='<span style="color:var(--red)">Format not recognized</span>';return;}
-  const prefix=match[1], w=match[2], d=match[3], boreCode=match[4], suffix=match[5];
-  const types={'6':'Deep Groove Ball','7':'Angular Contact Ball','1':'Self-Aligning Ball','2':'Spherical Roller','3':'Tapered Roller (first row)','N':'Cylindrical Roller NU','NU':'Cylindrical NU','NJ':'Cylindrical NJ','51':'Thrust Ball'};
-  const series2={'0':'Extra Light Width','1':'Extra Light','2':'Light','3':'Medium','4':'Heavy'};
-  const boreN=parseInt(boreCode);
-  if(boreN<=03) bore=['10mm','12mm','15mm','17mm'][boreN]||boreCode;
-  else bore=(boreN*5)+'mm';
-  const fullType=prefix||w;
-  const suffixMap={ZZ:'two metal shields',RS:'one rubber seal','2RS':'two rubber seals',C3:'large clearance (C3)',C4:'very large clearance',B:'40° contact angle',P5:'P5 precision',P6:'P6 precision'};
-  const suffixDesc=Object.entries(suffixMap).filter(([k])=>suffix.includes(k)).map(([,v])=>v).join(' · ')||'Standard';
-  el.innerHTML=`
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-      <div><b style="color:var(--blue)">Type:</b> ${types[fullType]||types[w]||'—'}</div>
-      <div><b style="color:var(--orange)">Series:</b> ${series2[d]||d}</div>
-      <div><b style="color:var(--green)">Inner Diameter:</b> ${bore}</div>
-      <div><b style="color:var(--purple)">Suffixes:</b> ${suffixDesc}</div>
-    </div>`;
-}
+function decodeBearing(){mhBearShow(document.getElementById('br-num').value,'br-decode');}
 function calcNdm(){
   const d=parseFloat(document.getElementById('ndm-d').value)||25;
   const D=parseFloat(document.getElementById('ndm-D').value)||52;
@@ -441,7 +370,7 @@ function calcSpringFull(){
   const D=parseFloat(document.getElementById('sp-D').value)||25;
   const n=parseFloat(document.getElementById('sp-n').value)||8;
   const G=parseFloat(document.getElementById('sp-G').value)||80;
-  const F=parseFloat(document.getElementById('sp-f').value)||100;
+  const F=mhN('sp-f',100);
   const C=D/d;
   const Kw=(4*C-1)/(4*C-4)+0.615/C;
   const k=G*1000*Math.pow(d,4)/(8*Math.pow(D,3)*n);
@@ -459,17 +388,19 @@ function calcTorsionSpr(){
   const D=parseFloat(document.getElementById('st-D').value)||25;
   const n=parseFloat(document.getElementById('st-n').value)||8;
   const E=parseFloat(document.getElementById('st-E').value)||207;
-  const T=parseFloat(document.getElementById('st-T').value)||500;
+  const T=mhN('st-T',500);
   const C=D/d;
   const Ki=(4*C*C-C-1)/(4*C*(C-1));
-  const k_theta=E*1000*Math.pow(d,4)/(10.8*D*n);
-  const theta=T/k_theta;
+  const k_turn=E*1000*Math.pow(d,4)/(10.8*D*n);   // N·mm per turn (360°)
+  const k_deg=k_turn/360;
+  const theta=T/k_deg;
   const sigma=Ki*32*T/(Math.PI*Math.pow(d,3));
   const col='var(--blue)';
   document.getElementById('st-result').innerHTML=
-    '<b>Ki =</b> '+Ki.toFixed(3)+' &nbsp;|&nbsp; <b>k_θ =</b> '+k_theta.toFixed(2)+' N·mm/°<br>'+
+    '<b>Ki =</b> '+Ki.toFixed(3)+' &nbsp;|&nbsp; <b>k_θ =</b> '+k_turn.toFixed(0)+' N·mm/turn = '+k_deg.toFixed(2)+' N·mm/°<br>'+
     '<b>θ =</b> '+theta.toFixed(1)+'° &nbsp;|&nbsp; '+
-    '<b>σ =</b> <span style="color:'+col+';font-size:16px;font-weight:800">'+sigma.toFixed(0)+'</span> MPa';
+    '<b>σ =</b> <span style="color:'+col+';font-size:16px;font-weight:800">'+sigma.toFixed(0)+'</span> MPa<br>'+
+    '<small style="color:var(--muted)">The 10.8 constant instead of the theoretical 10.2, per <a href="https://www.acxesspring.com/torsion-spring-rate-force-constant.html" target="_blank" rel="noopener">Acxess Spring</a>, because it is closer to measured results.<br>Compare with the strength of the wire at this diameter.</small>';
 }
 return {calcTorsionSpr:calcTorsionSpr,calcSpringFull:calcSpringFull};
 });
@@ -507,7 +438,7 @@ function calcAQL(){
 
 function calcSineBar(){
   var L=parseFloat(document.getElementById('sb-l').value)||200;
-  var theta=parseFloat(document.getElementById('sb-angle').value)||15;
+  var theta=mhN('sb-angle',15);
   var H=L*Math.sin(theta*Math.PI/180);
   var H_floor=Math.floor(H*1000)/1000;
   document.getElementById('sb-result').innerHTML=
@@ -534,12 +465,12 @@ function calcGRR(){
   var tol=parseFloat(document.getElementById('grr-tol').value);
   var sig=parseFloat(document.getElementById('grr-sigma').value);
   if(!tol||tol<=0) return;
-  var grr_pct=(5.15*sig/tol)*100;
+  var grr_pct=(6*sig/tol)*100;
   var status=grr_pct<10?'✅ Acceptable':grr_pct<30?'⚠️ Improvement recommended':'❌ Not acceptable!';
   var col=grr_pct<10?'var(--green)':grr_pct<30?'var(--orange)':'var(--red)';
   document.getElementById('grr-result').innerHTML=
     '<b>%GR&R =</b> <span style="color:'+col+';font-size:16px;font-weight:800">'+grr_pct.toFixed(1)+'%</span> — '+status+'<br>'+
-    '<small style="color:var(--muted)">GR&R range='+( 5.15*sig).toFixed(4)+'mm | Tol='+tol+'mm | 5.15σ method</small>';
+    '<small style="color:var(--muted)">GR&R range='+(6*sig).toFixed(4)+'mm | Tol='+tol+'mm | 6σ, AIAG MSA 4th edition</small>';
 }
 function calcTUR(){
   var tol=parseFloat(document.getElementById('tur-tol').value)||0.1;
@@ -551,19 +482,28 @@ function calcTUR(){
     '<b>TUR =</b> <span style="color:'+col+';font-size:16px;font-weight:800">'+tur.toFixed(1)+':1</span> — '+status+'<br>'+
     '<small style="color:var(--muted)">Tolerance='+tol+'mm | U='+u+'mm | TUR=T/(2U)</small>';
 }
+function normInv(p){ // Acklam's rational approximation of the inverse standard normal CDF
+  var a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],
+      b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],
+      c=[-0.007784894002430293,-0.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],
+      d=[0.007784695709041462,0.3224671290700398,2.445134137142996,3.754408661907416],q,r;
+  if(p<0.02425){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  if(p>1-0.02425){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  q=p-0.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+}
 function calcDPMO(){
   var total=parseInt(document.getElementById('dpm-total').value)||1000;
-  var def=parseInt(document.getElementById('dpm-def').value)||5;
+  var def=mhN('dpm-def',5);
   var opp=parseInt(document.getElementById('dpm-opp').value)||1;
   var dpmo=(def/(total*opp))*1000000;
   var fpy=((total-def)/total*100);
-  var sigma_levels=[[3.4,6.0],[233,5.0],[6210,4.0],[66807,3.0],[308538,2.0],[691462,1.0]];
-  var sigma=0;
-  for(var s of sigma_levels){if(dpmo>=s[0]){sigma=s[1];break;}}
+  // short-term sigma level with the usual 1.5σ shift, the same convention as the table above (6σ = 3.4 DPMO)
+  var pd=Math.min(Math.max(dpmo/1e6,1e-12),1-1e-12);
+  var sigma=def>0?(normInv(1-pd)+1.5).toFixed(2):'&gt;6';
   document.getElementById('dpm-result').innerHTML=
     '<b>DPMO =</b> '+Math.round(dpmo).toLocaleString()+' &nbsp;|&nbsp; <b>FPY =</b> '+fpy.toFixed(2)+'%<br>'+
     '<b>Sigma Level ≈</b> <span style="color:var(--green);font-size:16px;font-weight:800">'+sigma+'σ</span><br>'+
-    '<small style="color:var(--muted)">'+def+' defects / '+total+' units / '+opp+' opportunities</small>';
+    '<small style="color:var(--muted)">'+def+' defects / '+total+' units / '+opp+' opportunities</small>'+'<br><small style="color:var(--muted)">From the normal distribution with the 1.5σ shift, as in the table.</small>';
 }
 return {calcSineBar:calcSineBar,calcDPMO:calcDPMO,calcTUR:calcTUR,calcGRR:calcGRR,calcCpk:calcCpk,calcAQL:calcAQL};
 });
@@ -573,8 +513,8 @@ function calcFMEA(){
   const O=parseInt(document.getElementById('fm-o').value)||3;
   const D=parseInt(document.getElementById('fm-d').value)||4;
   const RPN=S*O*D;
-  const color=RPN>=200?'var(--red)':RPN>=100?'var(--orange)':RPN>=50?'var(--yellow)':'var(--green)';
-  const status=RPN>=200?'❌ Immediate action required!':RPN>=100?'⚠️ Action required':RPN>=50?'⚠️ Borderline — review':' ✅ Acceptable';
+  const color=RPN>=200?'var(--red)':RPN>=100?'var(--orange)':(RPN>=50||S>=9)?'var(--yellow)':'var(--green)';
+  const status=RPN>=200?'❌ Immediate action required!':RPN>=100?'⚠️ Action required':S>=9?'⚠️ S is 9–10: review it even at a low RPN':RPN>=50?'⚠️ Borderline — review':' ✅ Acceptable';
   document.getElementById('fm-result').innerHTML=
     `RPN = <b style="color:${color};font-size:22px">${RPN}</b> ${status}<br><small style="color:var(--muted)">S(${S}) × O(${O}) × D(${D}) = ${RPN}</small>`;
 }
@@ -597,7 +537,7 @@ function loadPreset(p){
          desc:'Al 6061 Internal Pocket, VMC 3-axis, 1 OP, anodize, 25 units'},
     plate:{wt:1.8,btf:1.5,mat:55,setup:60,mach:45,rate:350,qty:15,coat:10,ht:0,insp:40,deb:8,oh:30,margin:20,
          desc:'SS 304 Plate with holes and margins, VMC 3-axis, 15 units'},
-    mold:{wt:5.0,btf:2.2,mat:18,setup:120,mach:180,rate:550,qty:1,coat:0,ht:25,insp:100,deb:30,oh:35,margin:25,
+    mold:{wt:5.0,btf:2.2,mat:18,setup:120,mach:180,rate:550,qty:1,coat:0,ht:25,insp:100,deb:8,oh:35,margin:25,
          desc:'3D Mold from 4140, VMC 5-axis, ball mill, 1 unit'},
     swiss:{wt:0.008,btf:1.15,mat:120,setup:90,mach:2,rate:450,qty:500,coat:10,ht:0,insp:15,deb:0,oh:30,margin:20,
          desc:'17-4PH Medical Screw, Swiss-Type, 500 units'}
@@ -605,7 +545,7 @@ function loadPreset(p){
   const d=presets[p]; if(!d) return;
   document.getElementById('pc-wt').value=d.wt;
   const btfSel=document.getElementById('pc-btf');
-  for(let o of btfSel.options){if(parseFloat(o.value)==d.btf||Math.abs(parseFloat(o.value)-d.btf)<0.2){o.selected=true;break;}}
+  {let bi=0,bd=1e9;for(let i=0;i<btfSel.options.length;i++){const q=Math.abs(parseFloat(btfSel.options[i].value)-d.btf);if(q<bd-1e-9){bd=q;bi=i;}}btfSel.selectedIndex=bi;}   // nearest option
   const matSel=document.getElementById('pc-mat');
   for(let o of matSel.options){if(parseFloat(o.value)==d.mat){o.selected=true;break;}}
   document.getElementById('pc-setup').value=d.setup;
@@ -629,16 +569,16 @@ function calcFullPrice(){
   const wt=parseFloat(document.getElementById('pc-wt').value)||0.3;
   const btf=parseFloat(document.getElementById('pc-btf').value)||1.3;
   const matPrice=parseFloat(document.getElementById('pc-mat').value)||38;
-  const setupMin=parseFloat(document.getElementById('pc-setup').value)||45;
-  const machMin=parseFloat(document.getElementById('pc-mach').value)||25;
+  const setupMin=mhN('pc-setup',45);
+  const machMin=mhN('pc-mach',25);
   const rate=parseFloat(document.getElementById('pc-rate').value)||350;
   const qty=parseInt(document.getElementById('pc-qty').value)||20;
   const coat=parseFloat(document.getElementById('pc-coat').value)||0;
   const ht=parseFloat(document.getElementById('pc-ht').value)||0;
-  const insp=parseFloat(document.getElementById('pc-insp').value)||15;
-  const deb=parseFloat(document.getElementById('pc-deb').value)||8;
-  const oh=(parseFloat(document.getElementById('pc-oh').value)||30)/100;
-  const margin=(parseFloat(document.getElementById('pc-margin').value)||20)/100;
+  const insp=mhN('pc-insp',15);
+  const deb=mhN('pc-deb',8);
+  const oh=(mhN('pc-oh',30))/100;
+  const margin=(mhN('pc-margin',20))/100;
   
   const matCost=wt*btf*matPrice;
   const setupCost=(setupMin/60)*rate/qty;
@@ -681,7 +621,7 @@ cxReg('hydraulics',function(){
 function calcHydro(){
   var p=parseFloat(document.getElementById('hy-p').value)||200;
   var D=parseFloat(document.getElementById('hy-d').value)||63;
-  var d=parseFloat(document.getElementById('hy-rod').value)||36;
+  var d=mhN('hy-rod',36);
   var q=parseFloat(document.getElementById('hy-q').value)||40;
   var Aext=Math.PI*D*D/4;
   var Aret=Math.PI*(D*D-d*d)/4;
@@ -746,15 +686,17 @@ function calcAccumulator(){
   var dV=parseFloat(document.getElementById('hy-dv').value)||2;
   var P0=parseFloat(document.getElementById('hy-p0').value)||135;
   var V0=dV/((P0/P2)-(P0/P1));
+  var Va=dV/(Math.pow(P0/P2,1/1.4)-Math.pow(P0/P1,1/1.4));   // adiabatic, n = 1.4 (nitrogen)
   var r=document.getElementById('hy-result4');
   if(r){
-    if(V0<=0||!isFinite(V0)){
-      r.innerHTML='<div style="color:var(--red)">Check the data — P0 must be lower than P2</div>';
+    if(V0<=0||!isFinite(V0)||P0>=P2||P2>=P1){
+      r.innerHTML='<div style="color:var(--red)">Check the data: P0 &lt; P2 &lt; P1 is required</div>';
       return;
     }
     r.innerHTML='<table style="font-size:12px;width:100%">'+
     '<tr><td><b>Required Accumulator Volume</b></td><td><b>'+V0.toFixed(2)+' L</b></td></tr>'+
-    '<tr><td colspan="2" style="font-size:10px;color:var(--muted)">Approximate isothermal calculation — add 20-30% for fast action</td></tr>'+
+    '<tr><td><b>Fast discharge (adiabatic)</b></td><td><b>'+Va.toFixed(2)+' L</b></td></tr>'+
+    '<tr><td colspan="2" style="font-size:10px;color:var(--muted)">First row: slow discharge (isothermal). Second: nitrogen with n = 1.4.</td></tr>'+
     '</table>';
   }
 }
@@ -879,3 +821,44 @@ function calcStackup(){
 }
 return {calcStackup:calcStackup,calcFit:calcFit};
 });
+function mhN(id,d){const x=parseFloat(document.getElementById(id).value);return Number.isFinite(x)?x:d;}   // 0 is a value; the default is only for an empty field
+/* METAL HUB: bearing number decoder, one version for every page.
+   Bore code: 00=10, 01=12, 02=15, 03=17, 04 and up = code x 5; three-digit numbers (608) and numbers after a slash (62/22) give the bore in mm. */
+function mhBear(raw){
+  var en=(document.documentElement.lang||'he').slice(0,2)==='en', t=function(h,e){return en?e:h;}, W=function(x){return en?x:'\u2066'+x+'\u2069';};
+  var m=/^([A-Z]*)(\d{2,})(?:\/(\d+))?(.*)$/.exec(String(raw||'').toUpperCase().replace(/\s+/g,'')); if(!m) return null;
+  var pre=m[1], g=m[2], n=g.length, tail=m[4]||'', c=g.charAt(0), type='', ser='', bore=null, cyl={NU:1,NJ:1,N:1,NF:1,NUP:1,NCF:1,NH:1};
+  var code=function(){var k=parseInt(g.slice(-2),10); return k<4?[10,12,15,17][k]:k*5;};
+  if(pre==='NK'||pre==='HK'||pre==='BK'||pre==='K'){ return {type:t('מחטים','Needle roller'),series:'—',bore:null,note:t('בסדרה הזו המידות כתובות במספר עצמו. בודקים בקטלוג','In this series the sizes are written in the number itself. Check the catalog'),sfx:[]}; }
+  if(cyl[pre]&&n>=3){ type=t('גלילים','Cylindrical roller')+' '+W(pre); ser=n===3?g.charAt(0):g.charAt(1); bore=code(); }
+  else if((pre==='NN'||pre==='NNU')&&n===4){ type=t('גלילים, שתי שורות','Double-row cylindrical roller')+' '+W(pre); ser=g.charAt(1); bore=code(); }
+  else if((pre==='NA'||pre==='RNA')&&n===4){ type=t('מחטים','Needle roller')+' '+W(pre); ser=g.charAt(1); bore=pre==='NA'?code():null; }
+  else if(pre==='QJ'&&n===3){ type=t('ארבע נקודות מגע','Four-point contact ball'); ser=g.charAt(0); bore=code(); }
+  else if(pre&&pre!=='W'&&pre!=='S'&&pre!=='SS'&&pre!=='E'){ return null; }
+  else if(m[3]&&(c==='6'||c==='2'||c==='7')){ type=c==='6'?t('כדורי חריץ עמוק','Deep groove ball'):c==='7'?t('מגע זוויתי','Angular contact ball'):t('חביות','Spherical roller'); ser=g.charAt(n-1); bore=parseInt(m[3],10); }
+  else if(n===3&&c==='6'){ type=t('כדורי חריץ עמוק','Deep groove ball'); ser=g.charAt(1); bore=parseInt(g.charAt(2),10); }
+  else if(n===4){ type={'6':t('כדורי חריץ עמוק','Deep groove ball'),'7':t('מגע זוויתי','Angular contact ball'),'1':t('כדורים מתכוונן','Self-aligning ball'),'2':t('כדורים מתכוונן','Self-aligning ball'),'3':t('מגע זוויתי, שתי שורות','Double-row angular contact ball'),'4':t('כדורי חריץ עמוק, שתי שורות','Double-row deep groove ball')}[c]; ser=g.charAt(1); bore=code(); }
+  else if(n===5){ type=g.slice(0,2)==='16'?t('כדורי חריץ עמוק, צר','Deep groove ball, narrow'):{'6':t('כדורי חריץ עמוק','Deep groove ball'),'2':g.slice(0,2)==='29'?t('חביות אקסיאלי','Spherical roller thrust'):t('חביות','Spherical roller'),'3':t('חרוטי','Tapered roller'),'4':t('כדורי חריץ עמוק, שתי שורות','Double-row deep groove ball'),'5':t('כדורים אקסיאלי','Thrust ball'),'8':t('גלילים אקסיאלי','Cylindrical roller thrust'),'1':t('כדורים מתכוונן','Self-aligning ball')}[c]; ser=g.charAt(2); bore=code(); }
+  if(!type) return null;
+  var sn={'7':t('דק במיוחד','extra thin'),'8':t('דק במיוחד','extra thin'),'9':t('דק','thin'),'0':t('קל מאוד','extra light'),'1':t('קל מאוד','extra light'),'2':t('קל','light'),'3':t('בינוני','medium'),'4':t('כבד','heavy')}[ser]||'';
+  var s=[], ang=c==='7'&&!pre;
+  if(/2RS|DDU|LLU|LLB|2RZ/.test(tail)) s.push(['seal',t('אטמי גומי בשני הצדדים','rubber seals on both sides')]);
+  else if(/RS/.test(tail)) s.push(['seal',t('אטם גומי בצד אחד','rubber seal on one side')]);
+  else if(/ZZ|2Z/.test(tail)) s.push(['seal',t('מגני מתכת בשני הצדדים','metal shields on both sides')]);
+  else if(/Z/.test(tail)) s.push(['seal',t('מגן מתכת בצד אחד','metal shield on one side')]);
+  var cl=/C([2-5])/.exec(tail); if(cl) s.push(['cl',W('C'+cl[1])+': '+({2:t('מרווח קטן מהרגיל','clearance below normal'),3:t('מרווח גדול מהרגיל','clearance above normal'),4:t('מרווח גדול מ-'+W('C3'),'clearance above C3'),5:t('מרווח גדול מ-'+W('C4'),'clearance above C4')})[cl[1]]]);
+  if(ang){ var a=/AC|A5/.test(tail)?25:/B/.test(tail)?40:/^-?C(?![2-5])/.test(tail)?15:0; if(a) s.push(['ang',t('זווית מגע ','contact angle ')+W(a+'°')]); }
+  var p=/P([2456])/.exec(tail); if(p) s.push(['p',t('דיוק ','precision ')+W('P'+p[1])]);
+  if(/NR/.test(tail)) s.push(['nr',t('חריץ וטבעת עצירה','snap ring groove with ring')]);
+  if(/K/.test(tail)&&!ang) s.push(['k',t('קדח קוני','tapered bore')]);
+  return {type:type,series:ser+(sn?', '+sn:''),bore:bore,note:'',sfx:s,clr:!!cl};
+}
+function mhBearShow(num,id){
+  var el=document.getElementById(id), en=(document.documentElement.lang||'he').slice(0,2)==='en', t=function(h,e){return en?e:h;}, W=function(x){return '\u2066'+x+'\u2069';};
+  num=String(num||'').trim().toUpperCase().replace(/[<>&"]/g,'');
+  if(!num){ el.innerHTML=t('הכנס מספר מסב','Enter a bearing number'); return; }
+  var r=mhBear(num);
+  if(!r){ el.innerHTML='<span style="color:var(--orange)">'+t('המספר לא מוכר למפענח. בודקים בקטלוג היצרן.','The decoder does not know this number. Check the manufacturer catalog.')+'</span>'; return; }
+  el.innerHTML='<b style="color:var(--orange)">'+W(num)+'</b><br><b>'+t('סוג:','Type:')+'</b> '+r.type+'<br><b>'+t('קוטר פנימי:','Bore:')+'</b> '+(r.bore?'<b style="color:var(--green)">'+W(r.bore+' mm')+'</b>':'—')+
+    '<br><b>'+t('סדרת קוטר:','Diameter series:')+'</b> '+r.series+(r.sfx.length?'<br><b>'+t('סיומות:','Suffixes:')+'</b> '+r.sfx.map(function(x){return x[1];}).join(' · '):'')+(r.clr||r.note?'':'<br><b>'+t('מרווח:','Clearance:')+'</b> '+t('רגיל (לא מסומן)','normal (not marked)'))+(r.note?'<br>'+r.note:'');
+}

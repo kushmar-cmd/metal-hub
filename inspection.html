@@ -2418,6 +2418,7 @@ html.light-mode .m-crater{fill:#a5672a}
 <div><label>סטיית R&R (σ_rr)</label><input type="number" id="grr-sigma" value="0.006" step="0.001" oninput="calcGRR()"></div>
 </div>
 <div id="grr-result" class="res">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: ⁦6⁩ סטיות תקן חלקי הסובלנות, היחס של ⁦AIAG⁩, כפי שמוסבר ב-<a href="https://www.spcforexcel.com/knowledge/measurement-systems-analysis/tale-of-two-precision-to-tolerance-ratios" target="_blank" rel="noopener" style="color:var(--blue)">⁦SPC for Excel⁩</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=gauge%20R%26R%20quick%20method%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -2488,6 +2489,7 @@ function showInsp(id,btn){
   if(btn)btn.classList.add('active');
 }
 
+function mhN(id,d){const x=parseFloat(document.getElementById(id).value);return Number.isFinite(x)?x:d;}   // 0 is a value; the default is only for an empty field
 function calcAQL(){
   // ISO 2859-1 / MIL-STD-105E, single sampling, normal inspection (table II-A). Letters A..R without I and O.
   var en='he'==='en';
@@ -2523,7 +2525,7 @@ function calcAQL(){
 
 function calcSineBar(){
   var L=parseFloat(document.getElementById('sb-l').value)||200;
-  var theta=parseFloat(document.getElementById('sb-angle').value)||15;
+  var theta=mhN('sb-angle',15);
   var H=L*Math.sin(theta*Math.PI/180);
   var H_floor=Math.floor(H*1000)/1000;
   document.getElementById('sb-result').innerHTML=
@@ -2552,12 +2554,12 @@ function calcGRR(){
   var tol=parseFloat(document.getElementById('grr-tol').value);
   var sig=parseFloat(document.getElementById('grr-sigma').value);
   if(!tol||tol<=0) return;
-  var grr_pct=(5.15*sig/tol)*100;
+  var grr_pct=(6*sig/tol)*100;
   var status=grr_pct<10?'✅ מקובל':grr_pct<30?'⚠️ שיפור רצוי':'❌ לא מקובל!';
   var col=grr_pct<10?'var(--green)':grr_pct<30?'var(--orange)':'var(--red)';
   document.getElementById('grr-result').innerHTML=
     '<b>%GR&R =</b> <span style="color:'+col+';font-size:16px;font-weight:800">'+grr_pct.toFixed(1)+'%</span> — '+status+'<br>'+
-    '<small style="color:var(--muted)">GR&R range='+( 5.15*sig).toFixed(4)+'mm | Tol='+tol+'mm | 5.15σ method</small>';
+    '<small style="color:var(--muted)">GR&R range='+(6*sig).toFixed(4)+'mm | Tol='+tol+'mm | לפי ⁦6σ⁩, ⁦AIAG MSA⁩ מהדורה 4</small>';
 }
 
 function calcTUR(){
@@ -2582,13 +2584,13 @@ function normInv(p){ // Acklam's rational approximation of the inverse standard 
 }
 function calcDPMO(){
   var total=parseInt(document.getElementById('dpm-total').value)||1000;
-  var def=parseInt(document.getElementById('dpm-def').value)||5;
+  var def=mhN('dpm-def',5);
   var opp=parseInt(document.getElementById('dpm-opp').value)||1;
   var dpmo=(def/(total*opp))*1000000;
   var fpy=((total-def)/total*100);
   // short-term sigma level with the usual 1.5σ shift, the same convention as the table above (6σ = 3.4 DPMO)
   var pd=Math.min(Math.max(dpmo/1e6,1e-12),1-1e-12);
-  var sigma=(normInv(1-pd)+1.5).toFixed(2);
+  var sigma=def>0?(normInv(1-pd)+1.5).toFixed(2):'&gt;6';
   document.getElementById('dpm-result').innerHTML=
     '<b>DPMO =</b> '+Math.round(dpmo).toLocaleString()+' &nbsp;|&nbsp; <b>FPY =</b> '+fpy.toFixed(2)+'%<br>'+
     '<b>רמת סיגמא ≈</b> <span style="color:var(--green);font-size:16px;font-weight:800">'+sigma+'σ</span><br>'+
