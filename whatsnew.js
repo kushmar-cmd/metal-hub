@@ -17,6 +17,31 @@
      "u": "seals.html"
     },
     {
+     "he": "ברגים ואומים, תיקון: אום מדרגה גבוהה יותר מותרת, ולא אום מדרגה נמוכה יותר. בדף נכתב ההפך",
+     "en": "Bolts and nuts, correction: a higher class nut is allowed, a lower class nut is not. The page said the opposite",
+     "u": "fasteners.html"
+    },
+    {
+     "he": "אטמים, תיקון: טבלת חריצי ה-⁦O-Ring⁩ הוחלפה בערכים של ⁦Parker⁩ ושל ⁦ERIKS⁩. העומק היה שגוי בחוטים דקים ובחוט ⁦6.99⁩",
+     "en": "Seals, correction: the O-Ring groove table was replaced with Parker and ERIKS values. The depth was wrong for thin cords and for the 6.99 cord",
+     "u": "seals.html"
+    },
+    {
+     "he": "נוזלי קירור: ריכוז אמולסיה לפי סוג העיבוד, והנחיות לפי חומר",
+     "en": "Coolants: emulsion concentration by operation, and advice by material",
+     "u": "machining.html"
+    },
+    {
+     "he": "ציפויים: טבלת הבחירה המהירה נכתבה מחדש, עם הערה על ⁦RoHS⁩ וכרום שש-ערכי",
+     "en": "Coatings: the quick selection table was rewritten, with a note on RoHS and hexavalent chromium",
+     "u": "coatings.html"
+    },
+    {
+     "he": "ניתוח עומסים: נוסחאות החתך והקורה וארבע הדוגמאות חושבו מחדש, עם קישורים למקורות",
+     "en": "Stress analysis: the section and beam formulas and the four worked examples were recalculated, with links to sources",
+     "u": "stress.html"
+    },
+    {
      "he": "FMEA, תיקון: טבלת ה-⁦Action Priority⁩ הייתה שגויה בכמה שורות והוחלפה. גם ⁦S=9⁩ ו-⁦S=10⁩ תוקנו: עם אזהרה ובלי אזהרה",
      "en": "FMEA, correction: the Action Priority table was wrong in several rows and was replaced. S=9 and S=10 were also corrected: with and without warning",
      "u": "fmea.html"

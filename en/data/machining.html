@@ -295,14 +295,17 @@ Example: <b>CNMG 120408</b> → C(shape: 80° diamond) N(clearance: 0°) M(toler
 <!-- ============ COOLANT ============ -->
 <div id="mch-coolant" class="mch-sec">
 <div class="card"><div class="ctitle">💧 Coolant Selection by Process and Material</div>
-<table><tr><th>Condition</th><th>Material</th><th>Recommendation</th></tr>
-<tr><td>Aluminum Milling</td><td>Al</td><td>Emulsion 5-8% / dry</td></tr>
-<tr><td>Stainless Turning</td><td>SS</td><td>High-concentration oil 10-15%</td></tr>
-<tr><td>Deep Drilling</td><td>Any material</td><td>High-pressure cutting, oil</td></tr>
-<tr><td>Titanium Milling</td><td>Ti</td><td>Flood emulsion 8-10%</td></tr>
-<tr><td>Coated Carbide</td><td>—</td><td>Dry is usually preferable</td></tr>
-<tr><td>HSS Turning</td><td>—</td><td>Emulsion always</td></tr>
-<tr><td>Cast Iron</td><td>Cast</td><td>Dry preferred</td></tr></table><div class="note mh-src" style="font-size:12px">General recommendations. Set the concentration from the coolant's data sheet.</div>
+<table>
+<tr><th>Condition</th><th>Recommendation</th></tr>
+<tr><td>Grinding, light machining</td><td>Emulsion 3–⁠5%</td></tr>
+<tr><td>General CNC machining</td><td>Emulsion 5–⁠7%</td></tr>
+<tr><td>Heavy machining</td><td>Emulsion 7–⁠10%</td></tr>
+<tr><td>Aluminum</td><td>A fluid that does not stain, and good chip removal</td></tr>
+<tr><td>Stainless</td><td>Strong lubrication: the metal heats up and work-hardens</td></tr>
+<tr><td>Titanium, nickel alloys</td><td>Semi-synthetic fluid with EP additives</td></tr>
+<tr><td>Cast iron, brass</td><td>Can also be cut dry</td></tr>
+<tr><td>Deep drilling</td><td>High-pressure coolant through the tool</td></tr>
+</table><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www.cutwel.co.uk/blog/an-experts-guide-to-selecting-the-best-soluble-cutting-fluids-for-your-application" target="_blank" rel="noopener">Cutwel, Soluble cutting fluids</a>, <a href="https://www.Wikipedia.com/wiki/Tramp_oil" target="_blank" rel="noopener">Wikipedia, Cutting fluid</a>. The binding concentration is in the fluid data sheet. Too low: tool wear, rust and bacteria. Too high: foam and residue. No source is attached for the deep drilling row.</div>
 </div>
 
 <div class="card"><div class="ctitle">🚿 Coolant Delivery Methods</div>
