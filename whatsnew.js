@@ -32,6 +32,11 @@
      "u": "seals.html"
     },
     {
+     "he": "תמחור, תיקון: ⁦AWS D1.1⁩ דורש בדיקה חזותית של כל הריתוכים. בדף נכתב בטעות ⁦PT⁩ כמינימום. ליד ⁦8⁩ טבלאות של מחירים וזמנים נוספו נתוני השוואה ממקורות ציבוריים",
+     "en": "Pricing, correction: AWS D1.1 requires visual inspection of all welds. The page wrongly gave PT as the minimum. Comparison figures from public sources were added beside 8 price and lead time tables",
+     "u": "pricing.html"
+    },
+    {
      "he": "מקורות: נבדקו כל קישורי המקור באתר, ו-⁦149⁩ קישורים שבורים טופלו: רובם הוחלפו בכתובת חדשה, בעותק שמור או במקור אחר",
      "en": "Sources: every source link on the site was checked, and 149 broken links were handled: most were replaced with a new address, an archived copy or another source"
     },
