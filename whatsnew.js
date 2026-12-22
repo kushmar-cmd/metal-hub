@@ -5,6 +5,95 @@
 (function () {
   var WN = [
 {
+ "d": "2026-12-23",
+ "g": [
+  {
+   "he": "חלון הגדלה חי בדגמי טיפולי החום",
+   "en": "A live magnifier in the heat treatment models",
+   "u": "machines.html",
+   "items": [
+    {
+     "he": "תנור טיפול תרמי: פריט ופרליט הופכים לאוסטניט, למרטנזיט ולמרטנזיט מורפה",
+     "en": "Heat treatment furnace: ferrite and pearlite turn to austenite, martensite and tempered martensite",
+     "u": "machine-heat-treat-furnace.html"
+    },
+    {
+     "he": "הקשיה באינדוקציה: חתך בדופן הציר, עם השכבה שמתחממת מול הסליל ומתקשה במים",
+     "en": "Induction hardening: a section of the shaft wall, with the layer heating at the coil and hardening in the water",
+     "u": "machine-induction-hardening.html"
+    },
+    {
+     "he": "תנור ואקום: מבנה פלדת התבנית והגז שמעליה, מוואקום עד זרם החנקן",
+     "en": "Vacuum furnace: the structure of the die steel and the gas above it, from vacuum to the nitrogen stream",
+     "u": "machine-vacuum-hardening-furnace.html"
+    },
+    {
+     "he": "צמנטציה: הפחמן חודר לשכבה, עם עקומת הפחמן והעומק",
+     "en": "Carburizing: carbon goes into the case, with the carbon curve and the depth",
+     "u": "machine-pit-carburizing-furnace.html"
+    },
+    {
+     "he": "ניטרידציה בפלזמה: שכבת התרכובת ואזור הדיפוזיה נבנים",
+     "en": "Plasma nitriding: the compound layer and the diffusion zone build up",
+     "u": "machine-plasma-nitriding-furnace.html"
+    },
+    {
+     "he": "אמבטי מלח: האוסטניט הופך לבייניט",
+     "en": "Salt baths: austenite turns to bainite",
+     "u": "machine-salt-bath-line.html"
+    }
+   ]
+  },
+  {
+   "he": "חלון הגדלה חי בדגמי הציפויים",
+   "en": "A live magnifier in the coating models",
+   "u": "machines.html",
+   "items": [
+    {
+     "he": "אנודייז: הנקבוביות גדלות, נצבעות ונאטמות",
+     "en": "Anodizing: the pores grow, take up dye and are sealed",
+     "u": "machine-anodizing-line.html"
+    },
+    {
+     "he": "ציפוי גלווני: שכבות הניקל, הכרום והאבץ נבנות מיונים",
+     "en": "Electroplating: the nickel, chromium and zinc layers build up from ions",
+     "u": "machine-electroplating-line.html"
+    },
+    {
+     "he": "⁦PVD⁩: ניקוי ביוני ארגון ובניית הניטריד בעמודות",
+     "en": "PVD: argon ion cleaning and the nitride building up in columns",
+     "u": "machine-pvd-coating.html"
+    },
+    {
+     "he": "צביעה באבקה: גרגירים נצמדים, נמסים ומתקשים",
+     "en": "Powder coating: grains stick, melt and harden",
+     "u": "machine-powder-coating.html"
+    },
+    {
+     "he": "צבע רטוב: הממס יוצא ושני הרכיבים נקשרים",
+     "en": "Wet paint: the solvent leaves and the two components link",
+     "u": "machine-wet-paint-line.html"
+    },
+    {
+     "he": "ציפוי תמורה: שכבת הג'ל נבנית ומתייבשת",
+     "en": "Conversion coating: the gel layer builds up and dries",
+     "u": "machine-conversion-coating-line.html"
+    },
+    {
+     "he": "פסיבציה: הברזל החופשי נמס ושכבת המגן נסגרת",
+     "en": "Passivation: free iron dissolves and the protective film closes",
+     "u": "machine-passivation-line.html"
+    },
+    {
+     "he": "השחרה: גבישי המגנטיט גדלים ומתכסים בחומר איטום",
+     "en": "Black oxide: magnetite crystals grow and are covered with sealant",
+     "u": "machine-black-oxide-line.html"
+    }
+   ]
+  }
+ ]
+},
+{
  "d": "2026-12-22",
  "g": [
   {
