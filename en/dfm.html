@@ -278,66 +278,65 @@ html.light-mode .m-crater{fill:#a5672a}
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">The 10 Golden Rules of DFM</div>
-<div class="spec-row"><span class="spec-key">1. Simplify shape</span><span class="spec-val">Every added feature = an added setup = cost. Ask: ← is it really needed?</span></div>
-<div class="spec-row"><span class="spec-key">2. Minimal tolerance</span><span class="spec-val">Don't call out IT7 when IT11 is enough. Each grade = ×1.5–2 in cost</span></div>
-<div class="spec-row"><span class="spec-key">3. Minimal Ra</span><span class="spec-val">Ra 3.2 = standard turning. Ra 0.8 = grinding. Ra 0.2 = lapping ← ×10 cost</span></div>
-<div class="spec-row"><span class="spec-key">4. Standard material</span><span class="spec-val">1045/6061/304 = off the shelf. Inconel 718 = 6 weeks + ×8 price</span></div>
-<div class="spec-row"><span class="spec-key">5. Standard sizes</span><span class="spec-val">⌀25 rod = shelf stock. ⌀27 rod = special order</span></div>
-<div class="spec-row"><span class="spec-key">6. Unified Datum</span><span class="spec-val">Dimension from one Datum — not a chain! ← ↓error accumulation</span></div>
-<div class="spec-row"><span class="spec-key">7. Tool access</span><span class="spec-val">If the tool can't reach — it can't be machined! Consider L/D and angles</span></div>
-<div class="spec-row"><span class="spec-key">8. Workholding</span><span class="spec-val">You need a gripping surface! Round part ← chuck. Flat ← vise</span></div>
-<div class="spec-row"><span class="spec-key">9. Minimize setups</span><span class="spec-val">Every setup = ±0.02–0.05mm error + time. Design for Done-In-One</span></div>
-<div class="spec-row"><span class="spec-key">10. Consider mass production</span><span class="spec-val">What works for 1 part isn't necessarily economical for 10,000</span></div>
-<div class="tip-box">▸ <b>Rule of thumb:</b> 80% of manufacturing cost is determined at the design stage!<br>▸ A drawing change = $30. A production change = $3,000. A field change = $30,000</div>
+<div class="spec-row"><span class="spec-key">1. Simplify shape</span><span class="spec-val">Every feature adds a tool, time or a flip. Ask whether it is needed</span></div>
+<div class="spec-row"><span class="spec-key">2. Tolerance by function</span><span class="spec-val">Tight tolerance only where function needs it</span></div>
+<div class="spec-row"><span class="spec-key">3. Finish by function</span><span class="spec-val">Ra 3.2 is the price baseline. Ra 0.4 costs the most</span></div>
+<div class="spec-row"><span class="spec-key">4. Stock material</span><span class="spec-val">Check availability and price before fixing the alloy</span></div>
+<div class="spec-row"><span class="spec-key">5. Stock sizes</span><span class="spec-val">Diameters and thicknesses the supplier keeps in stock</span></div>
+<div class="spec-row"><span class="spec-key">6. One datum</span><span class="spec-val">Dimension from one datum, not in a chain, so deviations do not add up</span></div>
+<div class="spec-row"><span class="spec-key">7. Tool access</span><span class="spec-val">The tool and holder must reach every surface</span></div>
+<div class="spec-row"><span class="spec-key">8. Workholding</span><span class="spec-val">A round surface for a chuck, or parallel faces for a vise</span></div>
+<div class="spec-row"><span class="spec-key">9. Fewer setups</span><span class="spec-val">Each re-clamping adds time and a position error</span></div>
+<div class="spec-row"><span class="spec-key">10. Match the quantity</span><span class="spec-val">A process that suits one part may not suit thousands</span></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">The claim that design sets 80% of manufacturing cost is very common, but an MIT study questioned it and a 2006 review found only anecdotal evidence. What is clear: changing a drawing is cheaper than changing tools and parts.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www.protolabs.com/resources/design-tips/fine-tuning-tolerances-for-cnc-machined-parts/" target="_blank" rel="noopener">Protolabs, Tolerances</a>, <a href="https://dspace.mit.edu/bitstream/handle/1721.1/47202/doesproductdesig00ulri.pdf?sequence=1" target="_blank" rel="noopener">Ulrich &amp; Pearson, MIT 1993</a>, <a href="https://emerald.com/insight/content/doi/10.1108/13598540610703891/full/html" target="_blank" rel="noopener">Emerald 2006</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=DFM+design+for+manufacturing+principles+rules+cost+reduction" target="_blank">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">Process Selection by Quantity</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>Quantity</th><th>Recommended Process</th><th>Setup Cost</th><th>Cost/Part</th></tr>
-<tr><td>1–5</td><td>3-axis CNC + manual</td><td>Low</td><td>High</td></tr>
-<tr><td>5–50</td><td>3/5-axis CNC</td><td>Medium</td><td>Medium</td></tr>
-<tr><td>50–500</td><td>CNC + dedicated fixture</td><td>Medium-high</td><td>↓</td></tr>
-<tr><td>500–5,000</td><td>CNC HMC + pallet</td><td>High</td><td>Low</td></tr>
-<tr><td>5,000–50,000</td><td>Multi-Spindle / Swiss</td><td>Very high</td><td>Very low</td></tr>
-<tr><td>50,000+</td><td>Casting + finishing / progressive die</td><td>Very high</td><td>The lowest</td></tr>
+<tr><th>Quantity</th><th>Process</th><th>Note</th></tr>
+<tr><td>One-offs</td><td>CNC, or sand casting for a large part</td><td>No costly dedicated tool</td></tr>
+<tr><td>Tens and up</td><td>CNC with a dedicated fixture, or investment casting</td><td>Investment casting: from 50 parts</td></tr>
+<tr><td>Hundreds and up</td><td>CNC with pallets, or gravity die casting</td><td>Gravity die: from 500 castings</td></tr>
+<tr><td>High volume</td><td>Die casting, multi-spindle lathe</td><td>Costly tool or setup</td></tr>
+<tr><td>50,000+ a year</td><td>Progressive die for sheet</td><td>Spread over many parts</td></tr>
 </table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/investment-casting-0" target="_blank" rel="noopener">Open University, Investment casting</a>, <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/gravity-die-casting" target="_blank" rel="noopener">Open University, Gravity die casting</a>, <a href="https://www.xometry.com/resources/sheet/progressive-die-stamping/" target="_blank" rel="noopener">Xometry, Progressive die</a>. The break-even depends on the part, so compare quotes.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=manufacturing%20process%20selection%20by%20quantity%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">Material Selection — Cost vs. Machinability</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">Material Selection — Machinability</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>Material</th><th>Material Cost</th><th>Machinability</th><th>Tool Life</th><th>When to Choose</th></tr>
-<tr><td>1018 / 1020</td><td>★</td><td>★★★★★</td><td>★★★★★</td><td>General, non-critical</td></tr>
-<tr><td>1045</td><td>★</td><td>★★★★</td><td>★★★★</td><td>Medium strength, shafts</td></tr>
-<tr><td>4140 Q&amp;T</td><td>★★</td><td>★★★</td><td>★★★</td><td>High strength, gears</td></tr>
-<tr><td>4340</td><td>★★★</td><td>★★</td><td>★★</td><td>Aerospace, heavy loads</td></tr>
-<tr><td>SS 303</td><td>★★★</td><td>★★★★</td><td>★★★</td><td>Stainless + machinability!</td></tr>
-<tr><td>SS 304</td><td>★★★</td><td>★★</td><td>★★</td><td>General stainless</td></tr>
-<tr><td>SS 316</td><td>★★★★</td><td>★★</td><td>★★</td><td>Chemical, marine</td></tr>
-<tr><td>Al 6061-T6</td><td>★★</td><td>★★★★★</td><td>★★★★★</td><td>Light, common, excellent!</td></tr>
-<tr><td>Al 7075-T6</td><td>★★★</td><td>★★★★</td><td>★★★★</td><td>Aerospace, strength</td></tr>
-<tr><td>Ti-6Al-4V</td><td>★★★★★</td><td>★</td><td>★</td><td>Aerospace/medical only</td></tr>
-<tr><td>Inconel 718</td><td>★★★★★</td><td>★</td><td>★</td><td>Extreme temperature</td></tr>
+<tr><th>Material</th><th>Machinability</th><th>When to choose</th></tr>
+<tr><td>1018</td><td>78%</td><td>General parts</td></tr>
+<tr><td>1045</td><td>57%</td><td>Shafts, medium strength</td></tr>
+<tr><td>4140 annealed</td><td>66%</td><td>High strength after heat treatment</td></tr>
+<tr><td>4340 annealed</td><td>57%</td><td>Heavy loads</td></tr>
+<tr><td>Stainless 303</td><td>78%</td><td>Heavy machining, no welding</td></tr>
+<tr><td>Stainless 304</td><td>45%</td><td>General use, welding</td></tr>
+<tr><td>Stainless 316</td><td>45%</td><td>Chemical and marine</td></tr>
+<tr><td>Ti-6Al-4V</td><td>20%</td><td>Aerospace and medical</td></tr>
+<tr><td>Inconel 718</td><td>12%</td><td>High temperature</td></tr>
 </table>
-<div class="tip-box">▸ <b>SS 303 vs 304:</b> 303 = +Sulfur = ↑machinability ×2! If no welding is needed — always 303<br>▸ <b>12L14:</b> free-machining steel — ↑speeds, ↑Ra — for pins and screws</div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">The rating is relative to AISI 1112 steel (100%). Higher is easier to machine. Sources differ, and higher hardness lowers the value.<br><span style="color:var(--red)">✗</span> 303 contains sulfur: easy to machine, but hard to weld and less corrosion resistant than 304. Do not pick it automatically.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://engineeringtoolbox.com/amp/machinability-metals-d_1450.html" target="_blank" rel="noopener">Engineering ToolBox</a>, <a href="https://cantondropforge.com/machinability-of-metals/" target="_blank" rel="noopener">Canton Drop Forge</a>, <a href="https://www.machiningdoctor.com/machinability" target="_blank" rel="noopener">Machining Doctor</a>, <a href="https://alliance.seas.upenn.edu/~medesign/wiki/uploads/Courses/201-14A-L09.pdf" target="_blank" rel="noopener">University of Pennsylvania</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=material%20selection%20machinability%20cost%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">Common Drawing Mistakes</div>
-<div><span class="mc-badge b-red">❌ Avoid!</span></div>
-<div class="spec-row"><span class="spec-key">❌ Tolerance on everything</span><span class="spec-val">Only functional dimensions! Everything else = ISO 2768-m</span></div>
-<div class="spec-row"><span class="spec-key">❌ Ra 0.8 on everything</span><span class="spec-val">Only fit and sealing surfaces! Everything else = Ra 3.2–6.3</span></div>
-<div class="spec-row"><span class="spec-key">❌ Sharp corners</span><span class="spec-val">Always R ≥ 0.2mm — a tool can't make R0! Stress riser!</span></div>
-<div class="spec-row"><span class="spec-key">❌ Deep hole ≫ 5D</span><span class="spec-val">Gun drilling = ×5 cost. Design for L/D ≤ 4</span></div>
-<div class="spec-row"><span class="spec-key">❌ Wall too thin</span><span class="spec-val">Vibration + distortion. Minimum 2mm steel, 3mm Al</span></div>
-<div class="spec-row"><span class="spec-key">❌ Chained dimensions</span><span class="spec-val">Error accumulation! Use a single Datum</span></div>
-<div class="spec-row"><span class="spec-key">❌ Excessive GD&amp;T</span><span class="spec-val">Position ±0.01 on an M6 screw? The screw has 0.5mm of clearance!</span></div>
-<div class="spec-row"><span class="spec-key">❌ Exotic material</span><span class="spec-val">Inconel when SS 316 is enough? ← check actual operating conditions</span></div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">The rules of thumb, ratios and costs in this card are common estimates, not checked against a source. Check with the supplier and the relevant standard.</div>
+<div class="spec-row"><span class="spec-key">❌ Tight tolerance everywhere</span><span class="spec-val">Only on functional dimensions. A general tolerance for the rest, such as ISO 2768-⁠m</span></div>
+<div class="spec-row"><span class="spec-key">❌ Ra 0.8 everywhere</span><span class="spec-val">Only for bearings and seals. Ra 3.2 is enough elsewhere</span></div>
+<div class="spec-row"><span class="spec-key">❌ Sharp inside corner</span><span class="spec-val">A cutter leaves a radius, and a sharp corner concentrates stress</span></div>
+<div class="spec-row"><span class="spec-key">❌ Needlessly deep hole</span><span class="spec-val">Up to 4D recommended, up to 10D possible with a standard drill</span></div>
+<div class="spec-row"><span class="spec-key">❌ Wall too thin</span><span class="spec-val">Metal not below 0.8 mm, and tall walls need more</span></div>
+<div class="spec-row"><span class="spec-key">❌ Chained dimensions</span><span class="spec-val">Deviations add up. Use one datum</span></div>
+<div class="spec-row"><span class="spec-key">❌ Tight position for a bolt</span><span class="spec-val">The hole clearance sets the tolerance. See the tolerance tab</span></div>
+<div class="spec-row"><span class="spec-key">❌ ISO 2768-⁠2 on a new drawing</span><span class="spec-val">The geometric part of the standard was withdrawn and replaced by ISO 22081</span></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www.protolabs.com/resources/design-tips/fine-tuning-tolerances-for-cnc-machined-parts/" target="_blank" rel="noopener">Protolabs, Tolerances</a>, <a href="https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/" target="_blank" rel="noopener">Hubs, CNC design guide</a>, <a href="https://xometry.eu/en/?p=1161" target="_blank" rel="noopener">Xometry</a>, <a href="https://www.wevolver.com/article/iso-2768-general-tolerances-tables-classes-current-status" target="_blank" rel="noopener">Wevolver, ISO 2768</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=common+engineering+drawing+mistakes+DFM+tolerance+design+errors" target="_blank">🔎 Search YouTube</a>
 </div>
 
@@ -350,45 +349,40 @@ html.light-mode .m-crater{fill:#a5672a}
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">DFM Rules for Turning</div>
-<div class="spec-row"><span class="spec-key">L/D</span><span class="spec-val">Maximum 4:1 unsupported. 10:1 with a steady rest. 20:1+ = problematic</span></div>
-<div class="spec-row"><span class="spec-key">Diameter steps</span><span class="spec-val">Design large to small — avoid undercut pockets</span></div>
-<div class="spec-row"><span class="spec-key">Undercut</span><span class="spec-val">Avoid! If necessary — use DIN 509 standard (E/F/G/H)</span></div>
-<div class="spec-row"><span class="spec-key">O-Ring grooves</span><span class="spec-val">Use a standard tool — width ≥ 1.5mm</span></div>
-<div class="spec-row"><span class="spec-key">Thread runout</span><span class="spec-val">Allow a thread relief before the shoulder — 2× pitch minimum</span></div>
-<div class="spec-row"><span class="spec-key">Centers</span><span class="spec-val">Add a center drill A2.5/B4 — for holding between centers</span></div>
-<div class="spec-row"><span class="spec-key">Chamfer</span><span class="spec-val">C0.5–C1 on every edge! Prevents burrs + eases assembly</span></div>
-<div class="spec-row"><span class="spec-key">Minimum wall</span><span class="spec-val">Tube: t ≥ D/20 (steel) · t ≥ D/15 (Al)</span></div>
-
-<div class="ba-grid">
-  <div class="ba-bad"><div class="ba-title">❌ Don't</div>A long L/D=12 part with no support ← vibration, deviation, poor Ra</div>
-  <div class="ba-good"><div class="ba-title">✅ Do</div>L/D ≤ 4, or add a steady rest. Long part ← between centers</div>
-</div>
-<div class="ba-grid" style="margin-top:6px">
-  <div class="ba-bad"><div class="ba-title">❌ Don't</div>A sharp R0 internal corner between diameters ← a special grooving tool</div>
-  <div class="ba-good"><div class="ba-title">✅ Do</div>R ≥ 0.4mm internal corner — standard VNMG tool</div>
-</div>
+<div class="spec-row"><span class="spec-key">Chuck only</span><span class="spec-val">L/D up to 3. Up to 5 with reduced parameters</span></div>
+<div class="spec-row"><span class="spec-key">With tailstock</span><span class="spec-val">L/D 3–⁠6. Up to 10 with reduced parameters</span></div>
+<div class="spec-row"><span class="spec-key">With steady rest</span><span class="spec-val">L/D 6–⁠12</span></div>
+<div class="spec-row"><span class="spec-key">Steps</span><span class="spec-val">Diameters that step down from one side, so one clamping is enough</span></div>
+<div class="spec-row"><span class="spec-key">Grooves</span><span class="spec-val">One width that matches a standard insert</span></div>
+<div class="spec-row"><span class="spec-key">Thread runout</span><span class="spec-val">A groove before the shoulder. Per DIN 76-⁠1 up to 3.5P wide, short form up to 2.5P</span></div>
+<div class="spec-row"><span class="spec-key">Center holes</span><span class="spec-val">State on the drawing whether they may remain</span></div>
+<div class="spec-row"><span class="spec-key">Edges</span><span class="spec-val">A small chamfer removes the burr and helps assembly</span></div>
+<div class="ba-grid"><div class="ba-bad"><div class="ba-title">❌ Don't</div>A shaft with L/D 12 held only in a chuck: bending, chatter and taper</div><div class="ba-good"><div class="ba-title">✅ Do</div>Tailstock plus steady rest, or a shorter, thicker design</div></div>
+<div class="ba-grid" style="margin-top:6px"><div class="ba-bad"><div class="ba-title">❌ Don't</div>A sharp inside corner between two diameters</div><div class="ba-good"><div class="ba-title">✅ Do</div>A radius equal to or larger than the insert nose radius, or a relief groove</div></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://cadem.com/?p=2146" target="_blank" rel="noopener">CADEM</a>, <a href="https://din.de/en/wdc-beuth:din21:255917720" target="_blank" rel="noopener">DIN 76-1</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=DFM+turning+design+guidelines+CNC+lathe+best+practices" target="_blank">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">Undercuts — DIN 509</div>
-<div class="spec-row"><span class="spec-key">Type E</span><span class="spec-val">Narrow groove — for ordinary shoulders</span></div>
-<div class="spec-row"><span class="spec-key">Type F</span><span class="spec-val">Groove + grinding — for high precision</span></div>
-<div class="spec-row"><span class="spec-key">Type G</span><span class="spec-val">Wide groove — thread relief</span></div>
-<div class="spec-row"><span class="spec-key">Type H</span><span class="spec-val">Radial groove — O-Ring grooves</span></div>
-<div class="spec-row"><span class="spec-key">When to avoid</span><span class="spec-val">If the shoulder isn't functional — a simple R is ×10 cheaper</span></div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">Undercuts — DIN 509</div>
+<div class="spec-row"><span class="spec-key">Type E</span><span class="spec-val">When only the cylinder is machined later and the shoulder is not critical</span></div>
+<div class="spec-row"><span class="spec-key">Type F</span><span class="spec-val">When both the cylinder and the square shoulder are machined later</span></div>
+<div class="spec-row"><span class="spec-key">Type G</span><span class="spec-val">A smaller transition, for lightly loaded parts</span></div>
+<div class="spec-row"><span class="spec-key">Type H</span><span class="spec-val">Like F, with a larger angle</span></div>
+<div class="spec-row"><span class="spec-key">G and H</span><span class="spec-val">The shape matches standard inserts</span></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">The relief lets the grinding wheel or tool finish without touching the corner, and lets the mating part sit on the shoulder.<br><span style="color:var(--red)">✗</span> None of these types is an O-ring groove or a thread runout. Those have their own standards.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://engineersedge.com/mechanical,045tolerances/machined_tool_relief_grooves_15414.htm" target="_blank" rel="noopener">Engineers Edge, DIN 509</a>, <a href="https://www.din.de/de/mitwirken/normenausschuesse/natg/veroeffentlichungen/wdc-beuth:din21:359215693/toc-3429276/download" target="_blank" rel="noopener">DIN 509:2022-12</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=undercut%20DIN%20509%20relief%20groove%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">Swiss-Type — DFM Rules</div>
-<div class="spec-row"><span class="spec-key">Maximum diameter</span><span class="spec-val">≤ 32mm (most machines) · ≤ 38mm (large ones)</span></div>
-<div class="spec-row"><span class="spec-key">Maximum length</span><span class="spec-val">≤ 300mm from the bar feeder</span></div>
-<div class="spec-row"><span class="spec-key">Guide Bush</span><span class="spec-val">Outer diameter h6 → a smooth surface! Chuck marks = a problem</span></div>
-<div class="spec-row"><span class="spec-key">Cross Drilling</span><span class="spec-val">Possible with live tools — plan the center</span></div>
-<div class="spec-row"><span class="spec-key">Back Work</span><span class="spec-val">A sub-spindle for OP2 — design for the other side</span></div>
-<div class="tip-box">▸ Swiss = perfect for small, complex parts<br>▸ If there are more than 5 different features — Swiss beats a standard lathe</div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">The rules of thumb, ratios and costs in this card are common estimates, not checked against a source. Check with the supplier and the relevant standard.</div>
+<div class="spec-row"><span class="spec-key">When it fits</span><span class="spec-val">A long slender part, or a small part with many operations</span></div>
+<div class="spec-row"><span class="spec-key">Diameter and length</span><span class="spec-val">By the supplier’s machine. Ask before fixing them</span></div>
+<div class="spec-row"><span class="spec-key">Bar stock</span><span class="spec-val">Accurate bar, because it slides in a guide bushing</span></div>
+<div class="spec-row"><span class="spec-key">Cross holes</span><span class="spec-val">Possible with live tools</span></div>
+<div class="spec-row"><span class="spec-key">Back side</span><span class="spec-val">A sub-spindle machines it without a manual flip</span></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)"><span style="color:var(--green)">✓</span> The tool cuts right next to the bushing, so the part barely bends<br><span style="color:var(--red)">✗</span> Setup is long, so it pays mainly in series</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=Swiss%20type%20lathe%20design%20for%20manufacturing%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -401,51 +395,42 @@ html.light-mode .m-crater{fill:#a5672a}
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">DFM Rules for Milling</div>
-<div class="spec-row"><span class="spec-key">Corner radius</span><span class="spec-val">R ≥ ½ tool diameter! An R3 corner ← a ⌀6 tool at most (smaller is better)</span></div>
-<div class="spec-row"><span class="spec-key">Pocket depth</span><span class="spec-val">Maximum 4× tool diameter. A 20mm-deep pocket ← a ⌀5+ tool</span></div>
-<div class="spec-row"><span class="spec-key">Pocket wall</span><span class="spec-val">Thickness ≥ 2mm steel / 3mm Al — vibration!</span></div>
-<div class="spec-row"><span class="spec-key">Internal corner</span><span class="spec-val">Never R0! A round tool always leaves a radius. Add a dog bone / T-bone relief</span></div>
-<div class="spec-row"><span class="spec-key">Workholding surface</span><span class="spec-val">Leave ≥ 15mm for a vise, or design tabs</span></div>
-<div class="spec-row"><span class="spec-key">5-axis vs 3-axis</span><span class="spec-val">3-axis = a setup per side. 5-axis = one setup but ×2 machine cost</span></div>
-<div class="spec-row"><span class="spec-key">Number of setups</span><span class="spec-val">Design for a maximum of 2 setups. Each setup = ±0.03mm error</span></div>
-<div class="spec-row"><span class="spec-key">Text / Marking</span><span class="spec-val">Engrave is better than emboss — less machining. Height ≥ 3mm</span></div>
-
-<div class="ba-grid">
-  <div class="ba-bad"><div class="ba-title">❌ Don't</div>A pocket with a sharp R0 corner ← impossible in milling!</div>
-  <div class="ba-good"><div class="ba-title">✅ Do</div>R ≥ 3mm pocket corners. If R0 is needed — add a dog bone relief</div>
-</div>
-<div class="ba-grid" style="margin-top:6px">
-  <div class="ba-bad"><div class="ba-title">❌ Don't</div>A 40mm-deep pocket with a ⌀6 tool ← L/D=6.7 ← vibration, breakage</div>
-  <div class="ba-good"><div class="ba-title">✅ Do</div>A 40mm pocket ← a ⌀12 tool (L/D=3.3) or trochoidal step-down</div>
-</div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">The link between corner radius and tool diameter follows from geometry. The other rules of thumb are estimates, not checked against a source.</div>
+<div class="spec-row"><span class="spec-key">Corner radius</span><span class="spec-val">At least one third of the pocket depth, and slightly larger than the tool radius</span></div>
+<div class="spec-row"><span class="spec-key">Pocket depth</span><span class="spec-val">Up to 4 times the pocket width</span></div>
+<div class="spec-row"><span class="spec-key">Wall</span><span class="spec-val">Metal 0.8 mm minimum, plastic 1.5 mm</span></div>
+<div class="spec-row"><span class="spec-key">Sharp corner</span><span class="spec-val">A dog bone or T-bone relief</span></div>
+<div class="spec-row"><span class="spec-key">Workholding</span><span class="spec-val">Two parallel faces for a vise, or tabs removed at the end</span></div>
+<div class="spec-row"><span class="spec-key">Setups</span><span class="spec-val">Group features on one or two sides</span></div>
+<div class="spec-row"><span class="spec-key">Text</span><span class="spec-val">Engraved, not raised, so material is not removed from the whole face</span></div>
+<div class="ba-grid"><div class="ba-bad"><div class="ba-title">❌ Don't</div>A pocket with a sharp inside corner</div><div class="ba-good"><div class="ba-title">✅ Do</div>The largest radius function allows, or a dog bone if a square part goes in</div></div>
+<div class="ba-grid" style="margin-top:6px"><div class="ba-bad"><div class="ba-title">❌ Don't</div>A 40 mm deep pocket with an R3 corner: a ⌀6 tool sticking out almost 7 diameters</div><div class="ba-good"><div class="ba-title">✅ Do</div>The same pocket with an R14 corner: a thick, stiff tool</div></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/" target="_blank" rel="noopener">Hubs, CNC design guide</a>, <a href="https://hubs.com/knowledge-base/sharp-corners-in-cnc-machining" target="_blank" rel="noopener">Hubs, Sharp corners</a>. These are machining suppliers’ recommendations, not a standard.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=DFM+milling+design+guidelines+pocket+corner+radius+CNC+best+practices" target="_blank">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">Corner Radii — Cost Table</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">Corner Radii — Tool and Depth</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>Corner R</th><th>Min. Tool</th><th>Relative Cost</th><th>Note</th></tr>
-<tr><td>R0 (sharp)</td><td>Impossible!</td><td>—</td><td>EDM only = ×20 cost</td></tr>
-<tr><td>R0.5</td><td>⌀1mm</td><td>×5</td><td>Fragile, slow</td></tr>
-<tr><td>R1.0</td><td>⌀2mm</td><td>×3</td><td>Possible, not recommended</td></tr>
-<tr><td>R1.5</td><td>⌀3mm</td><td>×2</td><td>Reasonable</td></tr>
-<tr><td>R3.0</td><td>⌀6mm</td><td>×1.2</td><td>Good</td></tr>
-<tr><td>R5.0</td><td>⌀10mm</td><td>×1.0</td><td>Excellent — ← ← ← ★</td></tr>
+<tr><th>Corner R</th><th>Largest tool</th><th>Recommended depth</th></tr>
+<tr><td>R0</td><td>No rotating tool</td><td>EDM or a corner relief</td></tr>
+<tr><td>R1</td><td>⌀2 mm</td><td>Up to 3 mm</td></tr>
+<tr><td>R1.5</td><td>⌀3 mm</td><td>Up to 4.5 mm</td></tr>
+<tr><td>R3</td><td>⌀6 mm</td><td>Up to 9 mm</td></tr>
+<tr><td>R5</td><td>⌀10 mm</td><td>Up to 15 mm</td></tr>
+<tr><td>R8</td><td>⌀16 mm</td><td>Up to 24 mm</td></tr>
 </table>
-<div class="tip-box">▸ <b>Rule of thumb:</b> corner R = tool radius + at least 1mm ← ↓vibration<br>▸ R5 ← the most economical for series production</div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">The rules of thumb, ratios and costs in this card are common estimates, not checked against a source. Check with the supplier and the relevant standard.</div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">The tool diameter follows from geometry: twice the radius. The depth is calculated from the rule that the radius is at least a third of the depth.<br><span style="color:var(--green)">✓</span> A tool smaller than the maximum moves in an arc at the corner, so it chatters less</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: <a href="https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/" target="_blank" rel="noopener">Hubs, CNC design guide</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=internal%20corner%20radii%20CNC%20milling%20design%20cost%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">3-Axis vs. 5-Axis — When?</div>
-<div class="spec-row"><span class="spec-key">3-axis is enough</span><span class="spec-val">A prismatic part, 1-2 sides, straight pockets</span></div>
-<div class="spec-row"><span class="spec-key">3+2 (Indexed)</span><span class="spec-val">5 sides, but each side is flat — ← enough!</span></div>
-<div class="spec-row"><span class="spec-key">5-sim required</span><span class="spec-val">Impellers, blisks, complex surfaces, undercuts</span></div>
-<div class="spec-row"><span class="spec-key">3-axis hourly rate</span><span class="spec-val">$30–60/hr</span></div>
-<div class="spec-row"><span class="spec-key">5-axis hourly rate</span><span class="spec-val">$70–150/hr</span></div>
-<div class="tip-box">▸ <b>If 3+2 is possible — don't pay for 5-sim!</b><br>▸ 5-sim = only needed when the tool must move at an angle simultaneously</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">3-⁠Axis vs. 5-⁠Axis — When?</div>
+<div class="spec-row"><span class="spec-key">3-axis</span><span class="spec-val">A part with features on one or two sides</span></div>
+<div class="spec-row"><span class="spec-key">3+2</span><span class="spec-val">Straight features on several sides. Tilt the part, then cut in three axes</span></div>
+<div class="spec-row"><span class="spec-key">5-axis simultaneous</span><span class="spec-val">Twisted surfaces such as impellers and blades</span></div>
+<div class="spec-row"><span class="spec-key">Hourly rate</span><span class="spec-val">5-axis costs more per hour but saves setups. Compare the price per part</span></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)"><span style="color:var(--green)">✓</span> If 3+2 is enough, there is no reason to pay for simultaneous motion</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=3-axis%20vs%205-axis%20machining%20when%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -458,52 +443,44 @@ html.light-mode .m-crater{fill:#a5672a}
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">Holes — DFM Rules</div>
-<div class="spec-row"><span class="spec-key">Standard diameter</span><span class="spec-val">⌀3/4/5/6/8/10/12/16/20 — off-the-shelf drill!</span></div>
-<div class="spec-row"><span class="spec-key">L/D ≤ 4</span><span class="spec-val">Standard drilling — ×1 cost</span></div>
-<div class="spec-row"><span class="spec-key">L/D 4–10</span><span class="spec-val">Peck drilling required — ×2 cost</span></div>
-<div class="spec-row"><span class="spec-key">L/D &gt; 10</span><span class="spec-val">Gun drilling — ×5–10 cost!</span></div>
-<div class="spec-row"><span class="spec-key">Blind hole</span><span class="spec-val">A conical bottom at 118°/135° — a flat bottom is impossible!</span></div>
-<div class="spec-row"><span class="spec-key">Straight entry</span><span class="spec-val">The drill must enter perpendicularly! An angled surface = drift</span></div>
-<div class="spec-row"><span class="spec-key">Straight exit</span><span class="spec-val">A drill exiting ← a burr. Design a chamfer at exit or plan deburring</span></div>
-<div class="spec-row"><span class="spec-key">Hole spacing</span><span class="spec-val">≥ 2× diameter — otherwise wall distortion</span></div>
-<div class="spec-row"><span class="spec-key">Distance from edge</span><span class="spec-val">≥ 1.5× diameter — otherwise breakout</span></div>
-
-<div class="ba-grid">
-  <div class="ba-bad"><div class="ba-title">❌ Don't</div>A ⌀6 hole, 60mm deep (L/D=10) ← gun drill ← ×5 cost</div>
-  <div class="ba-good"><div class="ba-title">✅ Do</div>A ⌀6 hole, 24mm deep (L/D=4) ← standard drill ← ×1</div>
-</div>
+<div class="spec-row"><span class="spec-key">Diameter</span><span class="spec-val">A standard drill size</span></div>
+<div class="spec-row"><span class="spec-key">Recommended depth</span><span class="spec-val">Up to 4D</span></div>
+<div class="spec-row"><span class="spec-key">Possible depth</span><span class="spec-val">Up to 10D</span></div>
+<div class="spec-row"><span class="spec-key">Very deep</span><span class="spec-val">Gun drill, 300:1 and more</span></div>
+<div class="spec-row"><span class="spec-key">Blind hole</span><span class="spec-val">A drill leaves a conical bottom. A flat bottom needs an end mill</span></div>
+<div class="spec-row"><span class="spec-key">Entry</span><span class="spec-val">A face square to the drill. On a slope the drill wanders</span></div>
+<div class="spec-row"><span class="spec-key">Exit</span><span class="spec-val">A burr forms. Leave access to remove it</span></div>
+<div class="spec-row"><span class="spec-key">Near a wall</span><span class="spec-val">What remains is a wall: at least 0.8 mm in metal</span></div>
+<div class="ba-grid"><div class="ba-bad"><div class="ba-title">❌ Don't</div>A ⌀6 hole 70 mm deep: almost 12D, needs a special tool</div><div class="ba-good"><div class="ba-title">✅ Do</div>A ⌀6 hole 24 mm deep: 4D, a standard drill</div></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://xometry.eu/en/?p=1161" target="_blank" rel="noopener">Xometry</a>, <a href="https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/" target="_blank" rel="noopener">Hubs, CNC design guide</a>, <a href="https://www.xometry.com/resources/machining/threaded-holes/" target="_blank" rel="noopener">Xometry, Threaded holes</a>, <a href="https://en.wikipedia.org/wiki/Gun_drill" target="_blank" rel="noopener">Wikipedia, Gun drill</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=DFM+hole+design+guidelines+drilling+depth+diameter+ratio" target="_blank">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">Threads — DFM Rules</div>
-<div class="spec-row"><span class="spec-key">Thread depth</span><span class="spec-val">1.5D in steel, 2D in aluminum, 2.5D in plastic</span></div>
-<div class="spec-row"><span class="spec-key">Thread Relief</span><span class="spec-val">A 2× pitch groove ← ← ← ← mandatory for turning!</span></div>
-<div class="spec-row"><span class="spec-key">Blind hole</span><span class="spec-val">Drilling depth = thread depth + 3× pitch</span></div>
-<div class="spec-row"><span class="spec-key">Standard sizes</span><span class="spec-val">M3/M4/M5/M6/M8/M10/M12 — don't invent one!</span></div>
-<div class="spec-row"><span class="spec-key">Standard pitch</span><span class="spec-val">Use Coarse! Fine only when truly needed (vibration)</span></div>
-<div class="spec-row"><span class="spec-key">Helicoil</span><span class="spec-val">In Al with a critical thread — plan for an STI insert up front</span></div>
-<div class="spec-row"><span class="spec-key">Thread Mill</span><span class="spec-val">Large holes (&gt;M16) ← thread milling is preferable</span></div>
-
-<div class="ba-grid">
-  <div class="ba-bad"><div class="ba-title">❌ Don't</div>M4 at 20mm depth in aluminum (5D!) ← the tap will break</div>
-  <div class="ba-good"><div class="ba-title">✅ Do</div>M4 at 8mm depth (2D) in aluminum + a Helicoil if critical</div>
-</div>
+<div class="spec-row"><span class="spec-key">Minimum depth</span><span class="spec-val">Steel 1D, aluminum 2D, plastic 2.5D</span></div>
+<div class="spec-row"><span class="spec-key">Maximum depth</span><span class="spec-val">About 2.5D by thread milling, per Protolabs</span></div>
+<div class="spec-row"><span class="spec-key">Blind hole with a tap</span><span class="spec-val">Add 1.5D without thread at the bottom</span></div>
+<div class="spec-row"><span class="spec-key">Size</span><span class="spec-val">A standard coarse thread, unless there is a reason</span></div>
+<div class="spec-row"><span class="spec-key">Soft material</span><span class="spec-val">A Helicoil insert strengthens threads in aluminum and plastic</span></div>
+<div class="spec-row"><span class="spec-key">Thread milling</span><span class="spec-val">From M6 up, with less risk of a broken tap</span></div>
+<div class="ba-grid"><div class="ba-bad"><div class="ba-title">❌ Don't</div>M4 20 mm deep in aluminum: 5D, risk of a broken tap</div><div class="ba-good"><div class="ba-title">✅ Do</div>M4 8 mm deep: 2D, plus a Helicoil if it is opened often</div></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www.protolabs.co.uk/cnc-machining/design-guidelines/threaded-holes" target="_blank" rel="noopener">Protolabs, Threaded holes</a>, <a href="https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/" target="_blank" rel="noopener">Hubs, CNC design guide</a>. For a loaded joint, calculate the engagement from the material and bolt.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=thread%20design%20for%20manufacturing%20DFM%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">Hole Precision — Cost by Method</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">Hole Precision by Method</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>Method</th><th>Precision</th><th>Ra</th><th>Relative Cost</th></tr>
-<tr><td>Standard drilling</td><td>IT10–IT12</td><td>3.2–12.5μm</td><td>×1</td></tr>
-<tr><td>Drilling + reaming</td><td>IT6–IT8</td><td>0.4–1.6μm</td><td>×2</td></tr>
-<tr><td>Single-point boring</td><td>IT5–IT7</td><td>0.4–1.6μm</td><td>×3</td></tr>
-<tr><td>Fine boring</td><td>IT4–IT6</td><td>0.2–0.8μm</td><td>×5</td></tr>
-<tr><td>ID grinding</td><td>IT4–IT5</td><td>0.1–0.4μm</td><td>×8</td></tr>
-<tr><td>Honing</td><td>IT4–IT5</td><td>0.05–0.4μm</td><td>×10</td></tr>
+<tr><th>Method</th><th>Typical accuracy</th><th>Ra μm</th></tr>
+<tr><td>Drilling</td><td>IT11</td><td>1.5–⁠5</td></tr>
+<tr><td>Reaming</td><td>Usually H7</td><td>—</td></tr>
+<tr><td>Boring</td><td>IT7–⁠IT8</td><td>0.5–⁠5</td></tr>
+<tr><td>Internal grinding</td><td>IT6</td><td>0.1–⁠2</td></tr>
+<tr><td>Honing</td><td>IT6</td><td>0.2–⁠0.4</td></tr>
 </table>
-<div class="tip-box">▸ <b>H7 bore:</b> reaming is enough! No need for boring<br>▸ <b>H6 bore:</b> boring or ID grinding<br>▸ Don't call out H5 on a drawing unless truly needed!</div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)"><span style="color:var(--green)">✓</span> For an H7 hole a reamer is enough, if position and straightness are already good<br><span style="color:var(--red)">✗</span> A reamer does not correct position. Boring does<br>A dash means no sourced value was found. Better accuracy is possible in a controlled process.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://faculty.ksu.edu.sa/sites/default/files/iso_fit_tables_ams_feb13_16.pdf" target="_blank" rel="noopener">King Saud University, ISO fits</a>, <a href="https://kesugroup.com/?p=4406" target="_blank" rel="noopener">Kesu</a>, <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/multipoint-cutting-rotational" target="_blank" rel="noopener">Open University, Drilling and milling</a>, <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/single-point-cutting" target="_blank" rel="noopener">Open University, Turning</a>, <a href="https://www.sandvik.coromant.com/en-gb/knowledge/reaming/how-to-ream-a-hole" target="_blank" rel="noopener">Sandvik Coromant, Reaming</a>, <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/manupedia/grinding" target="_blank" rel="noopener">Open University, Grinding</a>, <a href="https://es.sunnen.com/userfiles/resources/brochures/X-SAG-11E_A.pdf" target="_blank" rel="noopener">Sunnen</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=hole%20precision%20reaming%20boring%20cost%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -516,24 +493,29 @@ html.light-mode .m-crater{fill:#a5672a}
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">When Is Grinding Really Needed?</div>
-<div class="spec-row"><span class="spec-key">IT5 and below</span><span class="spec-val">Turning/milling can't reach it ← grinding is mandatory</span></div>
-<div class="spec-row"><span class="spec-key">Ra ≤ 0.4μm</span><span class="spec-val">Turning barely reaches 0.8 ← grinding</span></div>
-<div class="spec-row"><span class="spec-key">HRC &gt; 45</span><span class="spec-val">Hard turning is possible (CBN) but grinding = ↑Ra</span></div>
-<div class="spec-row"><span class="spec-key">Roundness ≤ 5μm</span><span class="spec-val">Centerless grinding</span></div>
-<div class="spec-row"><span class="spec-key">Flatness ≤ 5μm</span><span class="spec-val">Surface grinding</span></div>
-<div class="tip-box">▸ <b>If IT7 + Ra 0.8 is enough — finish turning is enough!</b><br>▸ Grinding = ×3–5 cost vs. turning<br>▸ Design stock for grinding: 0.1–0.3mm per side</div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">The rules of thumb, ratios and costs in this card are common estimates, not checked against a source. Check with the supplier and the relevant standard.</div>
-<a href="https://www.youtube.com/results?search_query=when%20to%20use%20grinding%20vs%20machining%20tolerance%20surface%20finish" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
+<div class="spec-row"><span class="spec-key">Tolerance</span><span class="spec-val">Around IT6. Finish turning and milling usually reach IT7–⁠IT8</span></div>
+<div class="spec-row"><span class="spec-key">Finish</span><span class="spec-val">Below Ra 0.5, the typical limit of turning</span></div>
+<div class="spec-row"><span class="spec-key">Hardened material</span><span class="spec-val">Hard turning with a CBN insert is also possible</span></div>
+<div class="spec-row"><span class="spec-key">Outer diameter</span><span class="spec-val">±0.0065 mm in production, ±0.0025 mm precision</span></div>
+<div class="spec-row"><span class="spec-key">Flatness</span><span class="spec-val">±0.005 mm in production, ±0.0025 mm precision</span></div>
+<div class="spec-row"><span class="spec-key">Centerless</span><span class="spec-val">±0.0025 mm, for bars and pins</span></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)"><span style="color:var(--green)">✓</span> If IT7 and Ra 0.8 are enough, finish turning usually does the job</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://faculty.ksu.edu.sa/sites/default/files/iso_fit_tables_ams_feb13_16.pdf" target="_blank" rel="noopener">King Saud University, ISO fits</a>, <a href="https://kesugroup.com/?p=4406" target="_blank" rel="noopener">Kesu</a>, <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/single-point-cutting" target="_blank" rel="noopener">Open University, Turning</a>, <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/manupedia/grinding" target="_blank" rel="noopener">Open University, Grinding</a>, <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/manupedia/centreless-grinding" target="_blank" rel="noopener">Open University, Centreless grinding</a>, <a href="https://www.iscar.com/newarticles.aspx/countryid/9/newarticleid/2358" target="_blank" rel="noopener">ISCAR CBN</a>.</div>
+<a href="https://www.youtube.com/results?search_query=when%20to%20use%20grinding%20vs%20machining%20tolerance%20surface%20finish" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a>
+</div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">DFM Rules for Grinding</div>
-<div class="spec-row"><span class="spec-key">Stock</span><span class="spec-val">Leave 0.1–0.3mm/side for grinding. Too much = time. Too little = not enough</span></div>
-<div class="spec-row"><span class="spec-key">Undercuts</span><span class="spec-val">A grinding relief groove ← the wheel can't grind a shoulder!</span></div>
-<div class="spec-row"><span class="spec-key">Centers</span><span class="spec-val">Center holes are mandatory for grinding between centers!</span></div>
-<div class="spec-row"><span class="spec-key">Keyway</span><span class="spec-val">A keyway interrupts OD grinding ← grind before keyway cutting</span></div>
-<div class="spec-row"><span class="spec-key">Runout</span><span class="spec-val">Grinding ← excellent runout. Design Datum A on the ground OD</span></div>
-<div class="spec-row"><span class="spec-key">Hardness</span><span class="spec-val">Heat treat before grinding! HRC55-62 ← CBN wheel</span></div>
-<a href="https://www.youtube.com/results?search_query=design%20for%20manufacturing%20grinding%20guidelines" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
+<div class="spec-row"><span class="spec-key">Stock</span><span class="spec-val">Enough to cover heat-treatment distortion, and no more. Agree it with the grinder</span></div>
+<div class="spec-row"><span class="spec-key">Corner at a shoulder</span><span class="spec-val">A relief groove per DIN 509, because the wheel has a radius</span></div>
+<div class="spec-row"><span class="spec-key">Centers</span><span class="spec-val">Grinding between centers needs clean center holes</span></div>
+<div class="spec-row"><span class="spec-key">Keyway</span><span class="spec-val">Makes an interrupted cut. Agree the order of operations</span></div>
+<div class="spec-row"><span class="spec-key">Datum</span><span class="spec-val">A ground surface is a good reference for runout</span></div>
+<div class="spec-row"><span class="spec-key">Order</span><span class="spec-val">Heat treatment, then grinding. A CBN wheel suits hardened steel</span></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)"><span style="color:var(--red)">✗</span> Overheating burns the surface and can crack hardened steel</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: <a href="https://engineersedge.com/mechanical,045tolerances/machined_tool_relief_grooves_15414.htm" target="_blank" rel="noopener">Engineers Edge, DIN 509</a>.</div>
+<a href="https://www.youtube.com/results?search_query=design%20for%20manufacturing%20grinding%20guidelines" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a>
+</div>
 
 </div></div></div>
 
@@ -544,52 +526,47 @@ html.light-mode .m-crater{fill:#a5672a}
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">DFM Rules for Sheet Metal</div>
-<div class="spec-row"><span class="spec-key">Minimum bend R</span><span class="spec-val">R ≥ t (sheet thickness). R &lt; t = cracking!</span></div>
-<div class="spec-row"><span class="spec-key">Recommended R</span><span class="spec-val">R = 1–2t — safe for most materials</span></div>
-<div class="spec-row"><span class="spec-key">Minimum flange length</span><span class="spec-val">≥ 4t + R — otherwise the sheet slips from the die</span></div>
-<div class="spec-row"><span class="spec-key">K-Factor</span><span class="spec-val">0.33 (air bend) / 0.42 (bottom) / 0.5 (coining)</span></div>
-<div class="spec-row"><span class="spec-key">Bend Allowance</span><span class="spec-val">BA = π/180 × α × (R + K×t) ← ← critical for the flat pattern!</span></div>
-<div class="spec-row"><span class="spec-key">Hole distance from bend</span><span class="spec-val">≥ 2.5t + R — otherwise the hole distorts!</span></div>
-<div class="spec-row"><span class="spec-key">Grain direction</span><span class="spec-val">Bend ⊥ to the rolling direction — ↓cracking</span></div>
-<div class="spec-row"><span class="spec-key">Standard thickness</span><span class="spec-val">0.5/0.8/1.0/1.2/1.5/2.0/2.5/3.0mm ← off the shelf!</span></div>
-
-<div class="ba-grid">
-  <div class="ba-bad"><div class="ba-title">❌ Don't</div>An R=0 bend in 2mm steel ← cracking on the outer side!</div>
-  <div class="ba-good"><div class="ba-title">✅ Do</div>R ≥ 2mm (= 1t) for 2mm steel. Al ← R ≥ 1t works</div>
-</div>
-<div class="ba-grid" style="margin-top:6px">
-  <div class="ba-bad"><div class="ba-title">❌ Don't</div>A ⌀5 hole 3mm from a bend in 2mm sheet ← the hole distorts</div>
-  <div class="ba-good"><div class="ba-title">✅ Do</div>A ⌀5 hole at ≥ 7mm (2.5t+R) from the bend</div>
-</div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">The rules of thumb, ratios and costs in this card are common estimates, not checked against a source. Check with the supplier and the relevant standard.</div>
+<div class="spec-row"><span class="spec-key">Bend radius</span><span class="spec-val">At least the sheet thickness in steel and stainless. Much more in hard aluminum</span></div>
+<div class="spec-row"><span class="spec-key">Minimum flange</span><span class="spec-val">About 4t, so the sheet rests on both sides of the die</span></div>
+<div class="spec-row"><span class="spec-key">Hole to bend</span><span class="spec-val">2.5t plus the radius</span></div>
+<div class="spec-row"><span class="spec-key">Notch to bend</span><span class="spec-val">3t plus the radius</span></div>
+<div class="spec-row"><span class="spec-key">Bend relief</span><span class="spec-val">At least t wide, and longer than the radius</span></div>
+<div class="spec-row"><span class="spec-key">K-factor</span><span class="spec-val">0.33–⁠0.50, by method, material and R/t</span></div>
+<div class="spec-row"><span class="spec-key">Bend allowance</span><span class="spec-val">BA = π/180 × A × (R + K×t)</span></div>
+<div class="spec-row"><span class="spec-key">Rolling direction</span><span class="spec-val">A bend line across the rolling direction reduces cracking</span></div>
+<div class="ba-grid"><div class="ba-bad"><div class="ba-title">❌ Don't</div>A sharp bend (R0) in 2 mm steel: cracks on the outside</div><div class="ba-good"><div class="ba-title">✅ Do</div>R2 or more in 2 mm steel</div></div>
+<div class="ba-grid" style="margin-top:6px"><div class="ba-bad"><div class="ba-title">❌ Don't</div>A ⌀5 hole 3 mm from the bend, 2 mm sheet: the hole distorts</div><div class="ba-good"><div class="ba-title">✅ Do</div>A distance of 7 mm: 2.5 × 2 + 2</div></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www.xometry.com/resources/sheet/video-10-design-tips-for-sheet-metal-bending" target="_blank" rel="noopener">Xometry, Bending</a>, <a href="https://www.designnews.com/materials/closing-the-skills-gap-with-sheet-metal-fabrication" target="_blank" rel="noopener">Design News</a>, <a href="https://xometry.eu/en/?p=6642" target="_blank" rel="noopener">Xometry EU, Bending</a>, <a href="https://users.metu.edu.tr/sonmez/MECH%20114/Sheet%20Metal%20Work.pdf" target="_blank" rel="noopener">METU, Sheet Metal Work</a>, <a href="https://www.thefabricator.com/article/bending/minimum-versus-recommended-inside-bend-radius" target="_blank" rel="noopener">The Fabricator, Minimum radius</a>. The K table and a flat-length calculator are in the "Drawings and examples" tab.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=DFM+sheet+metal+design+rules+bend+radius+K+factor+guidelines" target="_blank">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">Sheet Thickness — Minimum Bend R</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">Minimum Bend Radius by Material</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>Material</th><th>R_min / t</th><th>Note</th></tr>
-<tr><td>Soft steel DC01</td><td>0.5t</td><td>Excellent for bending</td></tr>
-<tr><td>Steel S355</td><td>1.0t</td><td>Borderline</td></tr>
-<tr><td>SS 304</td><td>1.0t</td><td>High springback!</td></tr>
-<tr><td>SS 316</td><td>1.0t</td><td>Similar to 304</td></tr>
-<tr><td>Al 5052</td><td>0.5t</td><td>Best for Al bending</td></tr>
-<tr><td>Al 6061-T6</td><td>2.0t</td><td>Difficult! Cracks at small R</td></tr>
-<tr><td>Al 7075-T6</td><td>3.0t+</td><td>Don't bend! Pre-heat or annealed</td></tr>
-<tr><td>Titanium Gr.2</td><td>2.5t</td><td>Hot forming recommended</td></tr>
+<tr><th>Material</th><th>Minimum R</th><th>Note</th></tr>
+<tr><td>Cold-rolled steel</td><td>0.5–⁠1t</td><td>Bends easily</td></tr>
+<tr><td>350 MPa steel, 13–⁠20 mm plate</td><td>2.5t across rolling, 3.75t along</td><td>Example from the source. Varies by mill</td></tr>
+<tr><td>Stainless 304</td><td>1–⁠2t</td><td>High springback</td></tr>
+<tr><td>Al 5052-⁠H32</td><td>0–⁠1.5t at 3 mm</td><td>Sources disagree</td></tr>
+<tr><td>Al 6061-⁠T6</td><td>At least 6t</td><td>Cracks at a small radius</td></tr>
+<tr><td>Al 7075-⁠T6</td><td>By supplier</td><td>Very hard to bend</td></tr>
+<tr><td>Titanium Grade 2</td><td>By supplier</td><td>Some suppliers bend it cold</td></tr>
 </table>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)"><span style="color:var(--red)">✗</span> Hardened aluminum bent at a small radius cracks on the outside. Make a test bend in the same material and thickness.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://blog.fictiv.com/specifications/sheet-metal" target="_blank" rel="noopener">Fictiv</a>, <a href="https://www.thefabricator.com/article/bending/minimum-versus-recommended-inside-bend-radius" target="_blank" rel="noopener">The Fabricator, Minimum radius</a>, <a href="https://www.thefabricator.com/article/bending/how-to-predict-an-air-formed-inside-bend-radius-with-precision" target="_blank" rel="noopener">The Fabricator, 5052-H32</a>, <a href="https://www.thefabricator.com/thefabricator/article/shopmanagement/what-to-know-about-sheet-metal-bend-radius-and-minimum-flange" target="_blank" rel="noopener">The Fabricator, Bend radius</a>, <a href="https://sendcutsend.com/faq/what-are-your-material-bending-specifications/" target="_blank" rel="noopener">SendCutSend</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=sheet%20metal%20minimum%20bend%20radius%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">Laser Cutting / Punching — DFM</div>
-<div class="spec-row"><span class="spec-key">Minimum hole</span><span class="spec-val">Laser: ≥ 0.5t · Punch: ≥ 1.0t</span></div>
-<div class="spec-row"><span class="spec-key">Slot width</span><span class="spec-val">≥ 1.5t — otherwise the punch tool breaks</span></div>
-<div class="spec-row"><span class="spec-key">Hole distance from edge</span><span class="spec-val">≥ 2t</span></div>
-<div class="spec-row"><span class="spec-key">Tab / Micro-Joint</span><span class="spec-val">0.3–1mm — holds a part in the sheet ← manual break-off</span></div>
-<div class="spec-row"><span class="spec-key">Kerf Width</span><span class="spec-val">CO₂ laser: 0.2mm · Fiber: 0.1mm · Plasma: 1.5mm</span></div>
-<div class="spec-row"><span class="spec-key">HAZ</span><span class="spec-val">Laser: 0.1–0.5mm · Plasma: 2–5mm</span></div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">The rules of thumb, ratios and costs in this card are common estimates, not checked against a source. Check with the supplier and the relevant standard.</div>
+<div class="spec-row"><span class="spec-key">Minimum hole</span><span class="spec-val">The sheet thickness. For punched stainless 2t</span></div>
+<div class="spec-row"><span class="spec-key">Slot width</span><span class="spec-val">At least 1.5t when punching</span></div>
+<div class="spec-row"><span class="spec-key">Hole to edge</span><span class="spec-val">At least 2t</span></div>
+<div class="spec-row"><span class="spec-key">Between tabs</span><span class="spec-val">1 mm or the sheet thickness, whichever is larger</span></div>
+<div class="spec-row"><span class="spec-key">Micro-joint</span><span class="spec-val">A small bridge that holds the part in the sheet and breaks by hand</span></div>
+<div class="spec-row"><span class="spec-key">HAZ</span><span class="spec-val">Laser 0.025–⁠0.075 mm</span></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">Kerf width depends on the machine and thickness. The supplier’s software compensates, so draw nominal size.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://protolabs.com/media/roognect/sheet-metal-tolerances-one-pager-2.pdf" target="_blank" rel="noopener">Protolabs, Sheet metal</a>, <a href="https://www.xometry.com/resources/industry-design-tips/stamping-design-tips/" target="_blank" rel="noopener">Xometry, Stamping</a>, <a href="https://www.xometry.com/resources/sheet/video-10-design-tips-for-sheet-metal-bending" target="_blank" rel="noopener">Xometry, Bending</a>, <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/laser-cutting" target="_blank" rel="noopener">Open University, Laser cutting</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=laser%20cutting%20punching%20design%20for%20manufacturing%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -602,30 +579,32 @@ html.light-mode .m-crater{fill:#a5672a}
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">DFM Rules for Casting</div>
-<div class="spec-row"><span class="spec-key">Uniform wall thickness</span><span class="spec-val">↓thickness differences ← ↓shrinkage + porosity</span></div>
-<div class="spec-row"><span class="spec-key">Minimum thickness</span><span class="spec-val">Sand: 5mm · Die Cast: 1–2mm · Investment: 1mm</span></div>
-<div class="spec-row"><span class="spec-key">Draft Angle</span><span class="spec-val">Sand: 1–3° · Die Cast: 0.5–2° · Investment: 0.5°</span></div>
-<div class="spec-row"><span class="spec-key">Corners</span><span class="spec-val">R ≥ t/3 internal · R ≥ t external ← ↓stress concentration</span></div>
-<div class="spec-row"><span class="spec-key">Undercuts</span><span class="spec-val">Avoid! If necessary ← side core / collapsible core</span></div>
-<div class="spec-row"><span class="spec-key">Parting Line</span><span class="spec-val">Design it flat! ← simplifies the mold</span></div>
-<div class="spec-row"><span class="spec-key">Tolerance</span><span class="spec-val">Sand: ±1mm · Die Cast: ±0.1–0.3mm · Investment: ±0.1mm</span></div>
-<div class="spec-row"><span class="spec-key">Machining Stock</span><span class="spec-val">2–5mm per side on machined surfaces</span></div>
-<div class="tip-box">▸ <b>Rule #1:</b> uniform thickness! A ×2 difference = shrinkage + hot spots<br>▸ <b>Ribs:</b> rib thickness = 0.6–0.8× wall thickness<br>▸ <b>Bosses:</b> OD boss ≤ 2× ID — otherwise sink marks</div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">The rules of thumb, ratios and costs in this card are common estimates, not checked against a source. Check with the supplier and the relevant standard.</div>
+<div class="spec-row"><span class="spec-key">Uniform wall</span><span class="spec-val">Ratio between adjoining sections below 2:1</span></div>
+<div class="spec-row"><span class="spec-key">Wall, sand</span><span class="spec-val">Aluminum 3–⁠5 mm, gray iron 3–⁠10 mm, steel 8 mm, for lengths up to 300 mm</span></div>
+<div class="spec-row"><span class="spec-key">Wall, die casting</span><span class="spec-val">Aluminum 0.75–⁠2.2 mm, wall area up to 500 cm²</span></div>
+<div class="spec-row"><span class="spec-key">Draft, sand</span><span class="spec-val">0.5–⁠5°, by pattern type. Double in pockets</span></div>
+<div class="spec-row"><span class="spec-key">Draft, die casting</span><span class="spec-val">Aluminum 25–⁠50 mm deep: 1.5° inside, half that outside</span></div>
+<div class="spec-row"><span class="spec-key">Radii, die casting</span><span class="spec-val">1.5 times the wall thickness</span></div>
+<div class="spec-row"><span class="spec-key">Ribs, die casting</span><span class="spec-val">Not thicker than the wall</span></div>
+<div class="spec-row"><span class="spec-key">Machining stock</span><span class="spec-val">Sand 1.6–⁠5 mm per side (up to 300 mm), die casting 0.25–⁠0.5 mm</span></div>
+<div class="spec-row"><span class="spec-key">Undercuts</span><span class="spec-val">Avoid. Each one needs a core or a slide</span></div>
+<div class="spec-row"><span class="spec-key">Parting line</span><span class="spec-val">Straight, in one plane</span></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)"><span style="color:var(--red)">✗</span> An abrupt change to a thick section makes a hot spot with shrinkage porosity</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://archive.nptel.ac.in/content/storage2/courses/107103012/module2/lec1.pdf" target="_blank" rel="noopener">NPTEL, Sand casting</a>, <a href="https://archive.nptel.ac.in/content/storage2/courses/107103012/module2/lec3.pdf" target="_blank" rel="noopener">NPTEL, Die casting</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=DFM+casting+design+guidelines+draft+angle+wall+thickness+sand+die+cast" target="_blank">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">Casting Method Comparison</div>
-<table style="font-size:10px;margin-top:6px">
-<tr><th>Method</th><th>Precision</th><th>Ra</th><th>Min. Thickness</th><th>Quantity</th><th>Tooling Cost</th></tr>
-<tr><td>Sand Casting</td><td>±1–3mm</td><td>12.5–25</td><td>5mm</td><td>1–1000</td><td>$150–1.5K</td></tr>
-<tr><td>Investment (wax)</td><td>±0.1–0.5</td><td>1.6–6.3</td><td>1mm</td><td>100–50K</td><td>$1.5–15K</td></tr>
-<tr><td>Die Casting</td><td>±0.05–0.3</td><td>0.8–3.2</td><td>1mm</td><td>10K+</td><td>$15–150K</td></tr>
-<tr><td>Gravity Permanent</td><td>±0.5–1</td><td>3.2–12.5</td><td>3mm</td><td>500–50K</td><td>$3–15K</td></tr>
-<tr><td>Centrifugal</td><td>±0.5–2</td><td>3.2–12.5</td><td>5mm</td><td>100–10K</td><td>$1.5–6K</td></tr>
+<table style="font-size:11px;margin-top:6px">
+<tr><th>Method</th><th>CT grade</th><th>Ra μm</th><th>Qty</th></tr>
+<tr><td>Sand</td><td>CT9–⁠CT13</td><td>12.5–⁠50</td><td>From one</td></tr>
+<tr><td>Investment</td><td>CT5–⁠CT7</td><td>0.8–⁠3.8</td><td>From 50</td></tr>
+<tr><td>Gravity die</td><td>CT7–⁠CT9</td><td>1.6–⁠3.2</td><td>From 500</td></tr>
+<tr><td>Die casting</td><td>CT4–⁠CT6</td><td>0.8–⁠3.2</td><td>High volume</td></tr>
 </table>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">The rules of thumb, ratios and costs in this card are common estimates, not checked against a source. Check with the supplier and the relevant standard.</div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">CT is the ISO 8062 grade. A lower number is a tighter tolerance. Tool cost rises from sand to die casting.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://uark.pressbooks.pub/mechanicaldesign/chapter/types-of-casting-process-and-excepted-tolerances/" target="_blank" rel="noopener">University of Arkansas</a>, <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/investment-casting-0" target="_blank" rel="noopener">Open University, Investment casting</a>, <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/gravity-die-casting" target="_blank" rel="noopener">Open University, Gravity die casting</a>, <a href="https://help.autodesk.com/cloudhelp/2020/ENU/Inventor-Help/files/GUID-AB89A817-38AB-4DC0-8594-54847FB0034B.htm" target="_blank" rel="noopener">Autodesk Inventor</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=casting%20methods%20comparison%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -638,33 +617,31 @@ html.light-mode .m-crater{fill:#a5672a}
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">DFM Rules for Welding</div>
-<div class="spec-row"><span class="spec-key">Welder access</span><span class="spec-val">↑space = ↑quality. Minimum 30° angle for the welder</span></div>
-<div class="spec-row"><span class="spec-key">Fillet vs. Groove</span><span class="spec-val">Fillet Weld = simple. Groove Weld = ↑strength, ↑cost</span></div>
-<div class="spec-row"><span class="spec-key">Fillet size</span><span class="spec-val">a = 0.7× the thinner thickness — no more!</span></div>
-<div class="spec-row"><span class="spec-key">Symmetry</span><span class="spec-val">Symmetric welding ← ↓distortion. Alternate sides if possible</span></div>
-<div class="spec-row"><span class="spec-key">Minimize welds</span><span class="spec-val">Fewer seams = less distortion = less NDT = lower cost</span></div>
-<div class="spec-row"><span class="spec-key">Avoid crossings</span><span class="spec-val">Intersecting seams = stress concentration! Offset ≥ 50mm</span></div>
-<div class="spec-row"><span class="spec-key">Edge preparation</span><span class="spec-val">V/U/J-Groove: per the prequalified joint details in AWS D1.1</span></div>
-<div class="spec-row"><span class="spec-key">Back Gouging</span><span class="spec-val">Full penetration ← requires back gouging + welding from the other side</span></div>
-
-<div class="ba-grid">
-  <div class="ba-bad"><div class="ba-title">❌ Don't</div>A fillet weld a=10mm on 6mm steel ← over-weld ← distortion</div>
-  <div class="ba-good"><div class="ba-title">✅ Do</div>A fillet weld a = 0.7×6 = 4mm ← ← enough + ↓distortion</div>
-</div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">The rules of thumb in this card are common estimates, not checked against a source. Weld size is set by a strength calculation.</div>
+<div class="spec-row"><span class="spec-key">Access</span><span class="spec-val">Room for the torch, the electrode and the welder’s view</span></div>
+<div class="spec-row"><span class="spec-key">Fillet or groove</span><span class="spec-val">A fillet needs no edge preparation. A groove gives full penetration</span></div>
+<div class="spec-row"><span class="spec-key">Fillet size</span><span class="spec-val">From the load calculation, not from the plate thickness</span></div>
+<div class="spec-row"><span class="spec-key">Throat</span><span class="spec-val">a = 0.7 × z, where z is the leg length</span></div>
+<div class="spec-row"><span class="spec-key">Minimum leg, AWS D1.1</span><span class="spec-val">Plate up to 6 mm: leg 3. 6–⁠12: leg 5. 12–⁠20: leg 6. Above 20: leg 8</span></div>
+<div class="spec-row"><span class="spec-key">Less welding</span><span class="spec-val">A bent plate or a profile instead of a seam</span></div>
+<div class="spec-row"><span class="spec-key">Crossing seams</span><span class="spec-val">Keep seams apart, because stress builds up where they meet</span></div>
+<div class="spec-row"><span class="spec-key">Full penetration</span><span class="spec-val">Two sides with back gouging, or one side with backing or a suitable root</span></div>
+<div class="ba-grid"><div class="ba-bad"><div class="ba-title">❌ Don't</div>An 8 mm leg when the calculation needs 6 mm: 78% more weld metal and more distortion</div><div class="ba-good"><div class="ba-title">✅ Do</div>A 6 mm leg as calculated, if it is above the minimum</div></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">The metal grows with the square of the leg: (8/6)² = 1.78.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www.twi-global.com/technical-knowledge/job-knowledge/design-part-2-091" target="_blank" rel="noopener">TWI, Fillet weld size</a>, <a href="https://www.twi-global.com/technical-knowledge/faqs/faq-how-do-you-determine-the-minimum-size-of-a-fillet-weld" target="_blank" rel="noopener">TWI, AWS D1.1 minimum fillet</a>, <a href="https://aisc.org/steel-solutions-center/engineering-faqs/8.1.-economical-suggestions" target="_blank" rel="noopener">AISC</a>, <a href="https://www.twi-global.com/technical-knowledge/job-knowledge/distortion-prevention-by-design-034" target="_blank" rel="noopener">TWI, Distortion by design</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=DFM+welding+design+guidelines+fillet+weld+size+distortion+control" target="_blank">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">Weld Distortion — Prevention</div>
-<div class="spec-row"><span class="spec-key">Pre-Set</span><span class="spec-val">Pre-bend in the opposite direction before welding ← straightens after</span></div>
-<div class="spec-row"><span class="spec-key">Weld sequence</span><span class="spec-val">From the center outward, alternating, symmetric</span></div>
-<div class="spec-row"><span class="spec-key">Back-Step</span><span class="spec-val">Welding in the reverse direction ← ↓longitudinal distortion</span></div>
-<div class="spec-row"><span class="spec-key">Fixturing</span><span class="spec-val">Jigs + clamps + tack welds — hold the shape</span></div>
-<div class="spec-row"><span class="spec-key">Preheat</span><span class="spec-val">Steels &gt;25mm / CE&gt;0.45 / T&lt;5°C ← preheat</span></div>
-<div class="spec-row"><span class="spec-key">PWHT</span><span class="spec-val">Stress relief: 595°C minimum, 1h per 25mm (P-No.1, ASME VIII)</span></div>
-<div class="spec-row"><span class="spec-key">Stress Relief</span><span class="spec-val">Vibratory (VSR) — a cheap alternative to PWHT</span></div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: holding temperature and time for carbon steel (P-No.1) per the <a href="https://www.nationalboard.org/PrintPage.aspx?pageID=177" target="_blank" rel="noopener">National Board</a> and <a href="https://industrialmonitordirect.com/blogs/knowledgebase/asme-section-viii-div-2-pwht-for-layered-vessel-nozzle-repairs" target="_blank" rel="noopener">Industrial Monitor Direct</a>. Preheat thresholds are common values, not checked against a source.</div>
+<div class="spec-row"><span class="spec-key">Pre-setting</span><span class="spec-val">Set the parts at an opposite angle, and shrinkage straightens them</span></div>
+<div class="spec-row"><span class="spec-key">Balance</span><span class="spec-val">Weld symmetrically about the neutral axis</span></div>
+<div class="spec-row"><span class="spec-key">Back-step</span><span class="spec-val">Short lengths against the direction of progress</span></div>
+<div class="spec-row"><span class="spec-key">Restraint</span><span class="spec-val">Jigs, clamps and tack welds</span></div>
+<div class="spec-row"><span class="spec-key">Preheat</span><span class="spec-val">Per the WPS, steel, thickness and hydrogen. Mainly prevents cracking</span></div>
+<div class="spec-row"><span class="spec-key">PWHT</span><span class="spec-val">At least 595°C, one hour per 25 mm, per ASME VIII for P-⁠No.1 steel</span></div>
+<div class="spec-row"><span class="spec-key">VSR</span><span class="spec-val">Vibration, mainly to stabilise dimensions before machining</span></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)"><span style="color:var(--red)">✗</span> VSR does not replace PWHT required by a code, for example in pressure vessels and piping. It does not soften the weld zone.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www.twi-global.com/technical-knowledge/job-knowledge/distortion-prevention-by-design-034" target="_blank" rel="noopener">TWI, Distortion by design</a>, <a href="https://www.twi-global.com/technical-knowledge/job-knowledge/distortion-control-prevention-by-fabrication-techniques-036" target="_blank" rel="noopener">TWI, Fabrication techniques</a>, <a href="https://www.twi-global.com/technical-knowledge/job-knowledge/distortion-prevention-by-pre-setting-pre-bending-or-use-of-restraint-035" target="_blank" rel="noopener">TWI, Pre-setting</a>, <a href="https://www.nationalboard.org/PrintPage.aspx?pageID=177" target="_blank" rel="noopener">National Board</a>, <a href="https://industrialmonitordirect.com/blogs/knowledgebase/asme-section-viii-div-2-pwht-for-layered-vessel-nozzle-repairs" target="_blank" rel="noopener">Industrial Monitor Direct</a>, <a href="https://www.twi-global.com/technical-knowledge/faqs/faq-is-vibratory-stress-relief-as-effective-as-thermal-stress-relief" target="_blank" rel="noopener">TWI, VSR</a>, <a href="https://app.aws.org/forum/topic_show.pl?tid=11861" target="_blank" rel="noopener">AWS Forum, VSR</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=weld%20distortion%20prevention%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -675,51 +652,49 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="card"><div class="ctitle">💰 Tolerance vs. Cost</div>
 <div class="machine-grid">
 
-<div class="machine-card" style="grid-column:span 2">
-<div class="mc-title" style="color:var(--orange,#fb923c)">Relative Cost by Tolerance Grade</div>
-<div style="overflow-x:auto"><table style="font-size:11px;margin-top:6px">
-<tr><th>IT Grade</th><th>Tolerance ⌀25mm</th><th>Required Method</th><th>Relative Cost</th><th>Typical Ra</th></tr>
-<tr><td>IT14</td><td>±0.26mm</td><td>Cutting / sawing</td><td style="color:var(--green)">×1</td><td>12.5–25μm</td></tr>
-<tr><td>IT12</td><td>±0.105mm</td><td>Rough turning</td><td style="color:var(--green)">×1.5</td><td>6.3–12.5μm</td></tr>
-<tr><td>IT11</td><td>±0.065mm</td><td>Milling / turning</td><td style="color:var(--green)">×2</td><td>3.2–6.3μm</td></tr>
-<tr><td>IT9</td><td>±0.026mm</td><td>Finish turning/milling</td><td>×3</td><td>1.6–3.2μm</td></tr>
-<tr><td>IT8</td><td>±0.016mm</td><td>Finish turning / reaming</td><td>×4</td><td>0.8–1.6μm</td></tr>
-<tr><td>IT7</td><td>±0.010mm</td><td>Grinding / reaming / boring</td><td style="color:var(--orange,#fb923c)">×6</td><td>0.4–0.8μm</td></tr>
-<tr><td>IT6</td><td>±0.006mm</td><td>Grinding / fine boring</td><td style="color:var(--red)">×10</td><td>0.2–0.4μm</td></tr>
-<tr><td>IT5</td><td>±0.004mm</td><td>Grinding + lapping</td><td style="color:var(--red)">×20</td><td>0.1–0.2μm</td></tr>
-<tr><td>IT4</td><td>±0.003mm</td><td>Lapping / superfinish</td><td style="color:var(--red)">×40+</td><td>0.05–0.1μm</td></tr>
-</table></div>
-<div class="tip-box">▸ <b>Every IT grade = ×1.5–2 in cost!</b><br>▸ IT11 (general ISO 2768-m) = enough for 90% of dimensions<br>▸ IT7 only for fits and sealing surfaces<br>▸ IT5 and below = only bearings, gauges, precision parts</div>
-<a href="https://www.youtube.com/results?search_query=tolerance%20cost%20relationship%20manufacturing%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
+<div class="machine-card">
+<div class="mc-title" style="color:var(--orange,#fb923c)">IT Grades and Process</div>
+<table style="font-size:11px;margin-top:6px">
+<tr><th>Grade</th><th>Width at ⌀25</th><th>As ±</th><th>Typical process</th></tr>
+<tr><td>IT14</td><td>0.52 mm</td><td>±0.26</td><td>Die casting</td></tr>
+<tr><td>IT12</td><td>0.21 mm</td><td>±0.105</td><td>Roughing, press work</td></tr>
+<tr><td>IT11</td><td>0.13 mm</td><td>±0.065</td><td>Drilling</td></tr>
+<tr><td>IT8</td><td>0.033 mm</td><td>±0.0165</td><td>Finish turning and milling</td></tr>
+<tr><td>IT7</td><td>0.021 mm</td><td>±0.0105</td><td>Fine finishing, reaming, broaching</td></tr>
+<tr><td>IT6</td><td>0.013 mm</td><td>±0.0065</td><td>Grinding, honing</td></tr>
+<tr><td>IT5</td><td>0.009 mm</td><td>±0.0045</td><td>Precision grinding, lapping</td></tr>
+</table>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">The width is for 18–⁠30 mm. The general tolerance ISO 2768-⁠m at that size is ±0.2 mm, wider than IT12.<br><span style="color:var(--red)">✗</span> A tight tolerance costs more in production, measurement and scrap. No single factor fits every part, so ask for a quote at two grades.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://engineersedge.com/mechanical,045tolerances/formulas_international_tolerance_it_grades__15523.htm" target="_blank" rel="noopener">Engineers Edge, IT grades</a>, <a href="https://faculty.ksu.edu.sa/sites/default/files/iso_fit_tables_ams_feb13_16.pdf" target="_blank" rel="noopener">King Saud University, ISO fits</a>, <a href="https://kesugroup.com/?p=4406" target="_blank" rel="noopener">Kesu</a>, <a href="https://uk.misumi-ec.com/en/techblog/technical-guide/tolerance-classes-according-to-iso-22081-and-din-iso-2768-optimal-use-of-general-tolerances" target="_blank" rel="noopener">MISUMI, ISO 2768</a>, <a href="https://www.protolabs.com/resources/design-tips/fine-tuning-tolerances-for-cnc-machined-parts/" target="_blank" rel="noopener">Protolabs, Tolerances</a>.</div>
+<a href="https://www.youtube.com/results?search_query=tolerance%20cost%20relationship%20manufacturing%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a>
+</div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">Ra — Relative Cost</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">Ra — Effect on Cost</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>Ra (μm)</th><th>Method</th><th>Cost</th><th>When</th></tr>
-<tr><td>25</td><td>Cutting / sawing</td><td style="color:var(--green)">×1</td><td>Not visible</td></tr>
-<tr><td>6.3</td><td>Turning / milling</td><td style="color:var(--green)">×1.5</td><td>General</td></tr>
-<tr><td>3.2</td><td>Finish turning</td><td>×2</td><td>Transition fits</td></tr>
-<tr><td>1.6</td><td>Precision finish</td><td>×3</td><td>Seals, O-rings</td></tr>
-<tr><td>0.8</td><td>Grinding</td><td style="color:var(--orange,#fb923c)">×5</td><td>Press fits</td></tr>
-<tr><td>0.4</td><td>Grinding + finish</td><td style="color:var(--red)">×10</td><td>Bearings</td></tr>
-<tr><td>0.2</td><td>Lapping</td><td style="color:var(--red)">×20</td><td>Valves, gauges</td></tr>
-<tr><td>0.05</td><td>Superfinish</td><td style="color:var(--red)">×50+</td><td>Journals, compressors</td></tr>
+<tr><th>Ra μm</th><th>Look</th><th>Cost effect</th><th>Use</th></tr>
+<tr><td>3.2</td><td>Visible tool marks</td><td>Baseline</td><td>Housings, brackets, internal faces</td></tr>
+<tr><td>1.6</td><td>Slight marks</td><td>Small</td><td>General parts, light sliding</td></tr>
+<tr><td>0.8</td><td>Smooth to touch</td><td>Moderate</td><td>Bearings, seals</td></tr>
+<tr><td>0.4</td><td>Near shiny</td><td>Highest, usually an extra finishing process</td><td>Pressure seals, fast rotation</td></tr>
 </table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: <a href="https://www.protolabs.com/resources/design-tips/fine-tuning-tolerances-for-cnc-machined-parts/" target="_blank" rel="noopener">Protolabs, Tolerances</a>. The ranking is one supplier’s, for CNC machining.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=surface%20roughness%20cost%20relationship%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">GD&amp;T — Cost by Type</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">How Much Position Tolerance Does a Bolt Need?</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>GD&amp;T</th><th>0.1mm</th><th>0.05mm</th><th>0.02mm</th><th>0.01mm</th></tr>
-<tr><td>Flatness</td><td style="color:var(--green)">×1</td><td>×2</td><td style="color:var(--orange,#fb923c)">×5</td><td style="color:var(--red)">×15</td></tr>
-<tr><td>Cylindricity</td><td style="color:var(--green)">×1.5</td><td>×3</td><td style="color:var(--orange,#fb923c)">×8</td><td style="color:var(--red)">×20</td></tr>
-<tr><td>Position</td><td style="color:var(--green)">×1</td><td>×2</td><td style="color:var(--orange,#fb923c)">×5</td><td style="color:var(--red)">×12</td></tr>
-<tr><td>Runout</td><td style="color:var(--green)">×1.5</td><td>×3</td><td style="color:var(--orange,#fb923c)">×6</td><td style="color:var(--red)">×15</td></tr>
-<tr><td>Profile</td><td>×2</td><td>×4</td><td style="color:var(--red)">×10</td><td style="color:var(--red)">×25</td></tr>
+<tr><th>Bolt</th><th>ISO 273 medium hole</th><th>With a nut: each part</th><th>Threaded in: each part</th></tr>
+<tr><td>M4</td><td>⌀4.5</td><td>⌀0.5</td><td>⌀0.25</td></tr>
+<tr><td>M6</td><td>⌀6.6</td><td>⌀0.6</td><td>⌀0.3</td></tr>
+<tr><td>M8</td><td>⌀9.0</td><td>⌀1.0</td><td>⌀0.5</td></tr>
+<tr><td>M10</td><td>⌀11.0</td><td>⌀1.0</td><td>⌀0.5</td></tr>
 </table>
-<div class="tip-box">▸ <b>Position ⌀0.1 MMC:</b> an M6 screw in a clearance hole — plenty!<br>▸ <b>Position ⌀0.02:</b> only bearing fits ← grinding mandatory<br>▸ <b>Ask: what happens if the tolerance is 2× wider? Nothing? ← widen it!</b></div>
-<a href="https://www.youtube.com/results?search_query=GD%26T%20cost%20impact%20manufacturing%20tolerance" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">With a nut (floating): T = H − F. Threaded in (fixed): T1 + T2 = H − F, split equally here. H is the smallest hole, F the largest bolt, and the tolerance is at Ⓜ.<br><span style="color:var(--red)">✗</span> For a threaded bolt use a projected tolerance zone Ⓟ, because the bolt can stand at an angle<br><span style="color:var(--green)">✓</span> A larger hole gives more tolerance, and a cheaper part</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://eng-tips.com/threads/fixed-and-floating-fastener-fit-formulas.110414" target="_blank" rel="noopener">Eng-Tips, ASME Y14.5 Appendix B</a>, <a href="https://help.solidworks.com/2019/english/SolidWorks/tolanalyst/c_fixed_and_floating_fasteners.htm" target="_blank" rel="noopener">SOLIDWORKS</a>, <a href="https://www.albanycountyfasteners.com/media/6b/b8/g0/1764944339/clearance-hole-chart.pdf" target="_blank" rel="noopener">ISO 273 (Albany County Fasteners)</a>.</div>
+<a href="https://www.youtube.com/results?search_query=GD%26T%20cost%20impact%20manufacturing%20tolerance" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a>
+</div>
 
 </div></div></div>
 
@@ -730,47 +705,41 @@ html.light-mode .m-crater{fill:#a5672a}
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">DFA Principles</div>
-<div class="spec-row"><span class="spec-key">Reduce parts</span><span class="spec-val">Every part = purchasing + inventory + assembly + a possible defect. ↓parts = ↓cost</span></div>
-<div class="spec-row"><span class="spec-key">3 questions</span><span class="spec-val">1) Moves relative to neighbors? 2) Different material? 3) Needs to be removable? If not — combine!</span></div>
-<div class="spec-row"><span class="spec-key">Assembly direction</span><span class="spec-val">Z-axis only! Avoid flipping ← ↓time ← ↓errors</span></div>
-<div class="spec-row"><span class="spec-key">Self-Locating</span><span class="spec-val">Parts that locate themselves — chamfer lead-in, snap-fit</span></div>
-<div class="spec-row"><span class="spec-key">Poka-Yoke</span><span class="spec-val">Deliberate asymmetry ← only one correct way to assemble!</span></div>
-<div class="spec-row"><span class="spec-key">Standardization</span><span class="spec-val">One M5 screw everywhere — not M3+M4+M5+M6!</span></div>
-<div class="spec-row"><span class="spec-key">Access</span><span class="spec-val">A wrench/screwdriver needs space! ≥ 20mm around a screw</span></div>
-<div class="spec-row"><span class="spec-key">Snap-Fit</span><span class="spec-val">Better than a screw! ← ← zero purchased parts, instant assembly</span></div>
-<div class="tip-box">▸ <b>Boothroyd-Dewhurst:</b> ← a proven DFA method — calculates assembly time per part<br>▸ <b>Rule of thumb:</b> ↓50% parts = ↓30% cost ← ← ← immediate ROI<br>▸ <b>A screw = 6 seconds.</b> A snap-fit = 1.5 seconds. ← ×4 faster</div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">The rules of thumb, ratios and costs in this card are common estimates, not checked against a source. Check with the supplier and the relevant standard.</div>
+<div class="spec-row"><span class="spec-key">Fewer parts</span><span class="spec-val">Every part needs buying, stock, assembly and inspection</span></div>
+<div class="spec-row"><span class="spec-key">3 questions</span><span class="spec-val">Does it move relative to the others? Must it be another material? Must it be separate for assembly or disassembly?</span></div>
+<div class="spec-row"><span class="spec-key">If three times no</span><span class="spec-val">The part is a candidate for merging</span></div>
+<div class="spec-row"><span class="spec-key">One direction</span><span class="spec-val">Assembly from above, without flipping</span></div>
+<div class="spec-row"><span class="spec-key">Self-locating</span><span class="spec-val">A lead-in chamfer, a pin or a step</span></div>
+<div class="spec-row"><span class="spec-key">Standardise</span><span class="spec-val">Few screw types in the whole assembly</span></div>
+<div class="spec-row"><span class="spec-key">Access</span><span class="spec-val">Room for the tool and its swing, and a line of sight</span></div>
+<div class="spec-row"><span class="spec-key">Snap-fit</span><span class="spec-val">Saves screws, if the material flexes and disassembly is rare</span></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">Design efficiency per Boothroyd Dewhurst: E = 3 × NM / TM. NM is the minimum part count, TM the assembly time in seconds.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: <a href="https://ieda.ust.hk/dfaculty/ajay/courses/ielm317/lecs/dfm/dfm.pdf" target="_blank" rel="noopener">HKUST, Boothroyd Dewhurst DFA</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=DFA+design+for+assembly+Boothroyd+Dewhurst+reduce+parts+count+poka+yoke" target="_blank">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">Poka-Yoke — Mistake-Proofing</div>
-<div class="spec-row"><span class="spec-key">Locating pin</span><span class="spec-val">2 pins — 1 round + 1 diamond ← unambiguous location</span></div>
-<div class="spec-row"><span class="spec-key">Asymmetry</span><span class="spec-val">A key / slot / protrusion ← a single assembly direction</span></div>
-<div class="spec-row"><span class="spec-key">Color coding</span><span class="spec-val">A red connector ← a red socket. Impossible to mix up</span></div>
-<div class="spec-row"><span class="spec-key">Different sizes</span><span class="spec-val">Connector A = ⌀8, connector B = ⌀10. Cannot be swapped</span></div>
-<div class="spec-row"><span class="spec-key">D-Sub / USB</span><span class="spec-val">A trapezoidal / asymmetric shape ← a single orientation</span></div>
-
-<div class="ba-grid">
-  <div class="ba-bad"><div class="ba-title">❌ Don't</div>A symmetric part ← the worker assembles it backwards 50% of the time</div>
-  <div class="ba-good"><div class="ba-title">✅ Do</div>A tab/slot on one side ← correct assembly 100% of the time</div>
-</div>
+<div class="spec-row"><span class="spec-key">Locating pins</span><span class="spec-val">A round pin and a diamond pin set position and direction</span></div>
+<div class="spec-row"><span class="spec-key">Asymmetry</span><span class="spec-val">A tab, slot or offset hole allows one orientation</span></div>
+<div class="spec-row"><span class="spec-key">Different sizes</span><span class="spec-val">Two connections of different diameter cannot be swapped</span></div>
+<div class="spec-row"><span class="spec-key">Color</span><span class="spec-val">Helps the worker, but does not block a mistake</span></div>
+<div class="spec-row"><span class="spec-key">D-sub connector</span><span class="spec-val">A D-shaped shell fits one way</span></div>
+<div class="ba-grid"><div class="ba-bad"><div class="ba-title">❌ Don't</div>A part that looks symmetric but is not: it can be fitted backwards</div><div class="ba-good"><div class="ba-title">✅ Do</div>Fully symmetric, or clearly asymmetric</div></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://en.wikipedia.org/wiki/Poka-yoke" target="_blank" rel="noopener">Wikipedia, Poka-yoke</a>, <a href="https://uk.misumi-ec.com/en/techblog/general-info/test-technology-positioning" target="_blank" rel="noopener">MISUMI</a>, <a href="https://ieda.ust.hk/dfaculty/ajay/courses/ielm317/lecs/dfm/dfm.pdf" target="_blank" rel="noopener">HKUST, Boothroyd Dewhurst DFA</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=poka+yoke+examples+manufacturing+assembly+mistake+proofing+design" target="_blank">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">Assembly Times — Boothroyd-Dewhurst</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">Assembly Times — Example</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>Operation</th><th>Time (sec)</th><th>Note</th></tr>
-<tr><td>Place from above</td><td>1.5</td><td>The easiest</td></tr>
-<tr><td>Place + locate</td><td>3.0</td><td>Self-locate = 1.5</td></tr>
-<tr><td>Screw + screwdriver</td><td>6.0</td><td>×number of screws!</td></tr>
-<tr><td>Screw + torque</td><td>8.0</td><td>Torque wrench</td></tr>
-<tr><td>Snap-Fit</td><td>1.5</td><td>↑↑fast!</td></tr>
-<tr><td>Press-Fit</td><td>4.0</td><td>+hydraulic</td></tr>
-<tr><td>Flip part</td><td>4.5</td><td>Avoid!</td></tr>
-<tr><td>Adhesive</td><td>10.0+</td><td>+cure time</td></tr>
+<tr><th>Operation</th><th>Time</th><th>Note</th></tr>
+<tr><td>Simple insertion</td><td>1.5 s</td><td>Most parts in the example</td></tr>
+<tr><td>Harder insertion</td><td>4.0–⁠6.5 s</td><td>Piston, cover</td></tr>
+<tr><td>Driving a screw</td><td>8.0 s</td><td>Plus 1.8 s for handling</td></tr>
 </table>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">The times come from a piston example in the Boothroyd Dewhurst method. They depend on size, shape and access, so measure your own assembly.<br><span style="color:var(--green)">✓</span> In the example, one screw takes about as long as six simple insertions</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: <a href="https://ieda.ust.hk/dfaculty/ajay/courses/ielm317/lecs/dfm/dfm.pdf" target="_blank" rel="noopener">HKUST, Boothroyd Dewhurst DFA</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=Boothroyd%20Dewhurst%20design%20for%20assembly%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 

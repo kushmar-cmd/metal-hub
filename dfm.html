@@ -10,14 +10,14 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>תכן לייצור DFM — חריטה, כרסום, שחיקה, עלות | METAL HUB</title>
-<meta name="description" content="מדריך תכן לייצור (DFM): עקרונות, המלצות לחריטה, כרסום, חורים, הברגות ושחיקה — עם השוואת עיצוב טוב מול רע והשפעה על עלות.">
+<title>תכן לייצור DFM — חריטה, כרסום, השחזה, עלות | METAL HUB</title>
+<meta name="description" content="מדריך תכן לייצור (DFM): עקרונות, המלצות לחריטה, כרסום, חורים, הברגות והשחזה — עם השוואת עיצוב טוב מול רע והשפעה על עלות.">
 <meta name="keywords" content="תכן לייצור, DFM, Design for Manufacturing, DFMA, עקרונות תכן, עיצוב חלק לייצור">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://metal.kushmar.com/dfm.html">
 <meta property="og:title" content="תכן לייצור (DFM) — מדריך מקיף | METAL HUB">
-<meta property="og:description" content="עקרונות DFM, חריטה, כרסום, חורים, שחיקה — עם השוואת עיצוב טוב מול רע.">
+<meta property="og:description" content="עקרונות DFM, חריטה, כרסום, חורים, השחזה — עם השוואת עיצוב טוב מול רע.">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="METAL HUB">
 <meta property="og:image" content="https://metal.kushmar.com/og-image.png">
@@ -31,7 +31,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "תכן לייצור (DFM) — עקרונות, חריטה, כרסום, חורים",
-  "description": "מדריך תכן לייצור: עקרונות DFM, המלצות לחריטה, כרסום, חורים והברגות, שחיקה",
+  "description": "מדריך תכן לייצור: עקרונות DFM, המלצות לחריטה, כרסום, חורים והברגות, השחזה",
   "about": ["Design for Manufacturing", "DFM", "DFMA"],
   "url": "https://metal.kushmar.com/dfm.html",
   "inLanguage": "he-IL",
@@ -171,7 +171,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="card">
 <h1 style="font-size:28px;font-weight:800;color:var(--text);margin-bottom:10px">תכן לייצור (DFM) — מדריך מקיף</h1>
 <p style="font-size:13px;line-height:1.9;color:var(--muted)">
-מדריך <b>תכן לייצור</b> (Design for Manufacturing): עקרונות DFM, המלצות עיצוב ל<b>חריטה</b>, <b>כרסום</b>, חורים והברגות, ו<b>שחיקה</b> — עם השוואות "עיצוב טוב מול רע" (Before/After) והשפעתן על עלות הייצור.
+מדריך <b>תכן לייצור</b> (Design for Manufacturing): עקרונות DFM, המלצות עיצוב ל<b>חריטה</b>, <b>כרסום</b>, חורים והברגות, ו<b>השחזה</b> — עם השוואות "עיצוב טוב מול רע" (Before/After) והשפעתן על עלות הייצור.
 </p>
 </div>
 
@@ -192,7 +192,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <button class="dfm-tab" onclick="showDfm('turning',this)">🔄 חריטה</button>
   <button class="dfm-tab" onclick="showDfm('milling',this)">⚙️ כרסום</button>
   <button class="dfm-tab" onclick="showDfm('holes',this)">🔩 חורים והברגות</button>
-  <button class="dfm-tab" onclick="showDfm('grinding',this)">💎 שחיקה</button>
+  <button class="dfm-tab" onclick="showDfm('grinding',this)">💎 השחזה</button>
   <button class="dfm-tab" onclick="showDfm('sheet',this)">📄 פח וכיפוף</button>
   <button class="dfm-tab" onclick="showDfm('casting',this)">🔥 יציקה</button>
   <button class="dfm-tab" onclick="showDfm('welding',this)">⚡ ריתוך</button>
@@ -281,67 +281,66 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="machine-grid">
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">10 כללי הזהב של DFM</div>
-<div class="spec-row"><span class="spec-key">1. פשט צורה</span><span class="spec-val">כל Feature נוסף = Setup נוסף = עלות. שאל: ← באמת צריך?</span></div>
-<div class="spec-row"><span class="spec-key">2. סובלנות מינימלית</span><span class="spec-val">אל תבקש IT7 כשמספיק IT11. כל דרגה = ×1.5–2 בעלות</span></div>
-<div class="spec-row"><span class="spec-key">3. Ra מינימלי</span><span class="spec-val">Ra 3.2 = חריטה רגילה. Ra 0.8 = שחיקה. Ra 0.2 = לאפינג ← ×10 עלות</span></div>
-<div class="spec-row"><span class="spec-key">4. חומר סטנדרטי</span><span class="spec-val">1045/6061/304 = זמין מהמדף. Inconel 718 = 6 שבועות + ×8 מחיר</span></div>
-<div class="spec-row"><span class="spec-key">5. מידות סטנדרטיות</span><span class="spec-val">מוט ⌀25 = מדף. מוט ⌀27 = הזמנה מיוחדת</span></div>
-<div class="spec-row"><span class="spec-key">6. Datum אחיד</span><span class="spec-val">מימוד מ-Datum אחד — לא שרשרת! ← ↓הצטברות שגיאות</span></div>
-<div class="spec-row"><span class="spec-key">7. גישת כלי</span><span class="spec-val">אם הכלי לא מגיע — לא ניתן לעבד! חשוב על L/D וזוויות</span></div>
-<div class="spec-row"><span class="spec-key">8. אחיזה</span><span class="spec-val">צריך משטח אחיזה! חלק עגול ← צ'אק. שטוח ← מלחציים</span></div>
-<div class="spec-row"><span class="spec-key">9. צמצם Setups</span><span class="spec-val">כל Setup = ±0.02–0.05mm שגיאה + זמן. תכנן Done-In-One</span></div>
-<div class="spec-row"><span class="spec-key">10. חשוב ייצור המוני</span><span class="spec-val">מה שעובד ל-1 חלק לא בהכרח כלכלי ל-10,000</span></div>
-<div class="tip-box">▸ <b>כלל האצבע:</b> 80% מעלות הייצור נקבע בשלב התכן!<br>▸ שינוי בשרטוט = ₪100. שינוי בייצור = ₪10,000. שינוי בשטח = ₪100,000</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">⁦10⁩ כללי הזהב של ⁦DFM⁩</div>
+<div class="spec-row"><span class="spec-key">⁦1⁩. לפשט צורה</span><span class="spec-val">כל מאפיין מוסיף כלי, זמן או היפוך. לשאול אם הוא נחוץ</span></div>
+<div class="spec-row"><span class="spec-key">⁦2⁩. סובלנות לפי תפקיד</span><span class="spec-val">סובלנות הדוקה רק היכן שהתפקוד דורש</span></div>
+<div class="spec-row"><span class="spec-key">⁦3⁩. טיב שטח לפי תפקיד</span><span class="spec-val">⁦Ra 3.2⁩ הוא קו הבסיס במחיר. ⁦Ra 0.4⁩ הוא היקר ביותר</span></div>
+<div class="spec-row"><span class="spec-key">⁦4⁩. חומר זמין</span><span class="spec-val">לבדוק זמינות ומחיר אצל הספק לפני שקובעים סגסוגת</span></div>
+<div class="spec-row"><span class="spec-key">⁦5⁩. מידות מדף</span><span class="spec-val">קוטר ועובי שהספק מחזיק במלאי</span></div>
+<div class="spec-row"><span class="spec-key">⁦6⁩. נקודת ייחוס אחת</span><span class="spec-val">מידות מאותו ⁦Datum⁩ ולא בשרשרת, כדי שהסטיות לא יצטברו</span></div>
+<div class="spec-row"><span class="spec-key">⁦7⁩. גישה לכלי</span><span class="spec-val">הכלי והמחזיק חייבים להגיע לכל משטח</span></div>
+<div class="spec-row"><span class="spec-key">⁦8⁩. אחיזה</span><span class="spec-val">משטח עגול לצ׳אק או משטחים מקבילים למלחציים</span></div>
+<div class="spec-row"><span class="spec-key">⁦9⁩. פחות העמדות</span><span class="spec-val">כל קיבוע מחדש מוסיף זמן וסטיית מיקום</span></div>
+<div class="spec-row"><span class="spec-key">⁦10⁩. להתאים לכמות</span><span class="spec-val">תהליך שטוב לחלק אחד לא בהכרח טוב לאלפים</span></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">הטענה ש-⁦80%⁩ מעלות הייצור נקבעת בתכן נפוצה מאוד, אבל מחקר מ-⁦MIT⁩ הטיל בה ספק, וסקירה מ-⁦2006⁩ מצאה לה רק ראיות אנקדוטליות. מה שברור: שינוי בשרטוט זול משינוי אחרי שיש כלים וחלקים.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.protolabs.com/resources/design-tips/fine-tuning-tolerances-for-cnc-machined-parts/" target="_blank" rel="noopener">Protolabs, Tolerances</a>, <a href="https://dspace.mit.edu/bitstream/handle/1721.1/47202/doesproductdesig00ulri.pdf?sequence=1" target="_blank" rel="noopener">Ulrich &amp; Pearson, MIT 1993</a>, <a href="https://emerald.com/insight/content/doi/10.1108/13598540610703891/full/html" target="_blank" rel="noopener">Emerald 2006</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=DFM+design+for+manufacturing+principles+rules+cost+reduction" target="_blank">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">בחירת תהליך לפי כמות</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>כמות</th><th>תהליך מומלץ</th><th>עלות Setup</th><th>עלות/חלק</th></tr>
-<tr><td>1–5</td><td>CNC 3-ציר + ידני</td><td>נמוכה</td><td>גבוהה</td></tr>
-<tr><td>5–50</td><td>CNC 3/5-ציר</td><td>בינונית</td><td>בינונית</td></tr>
-<tr><td>50–500</td><td>CNC + Fixture ייעודי</td><td>בינונית-גבוהה</td><td>↓</td></tr>
-<tr><td>500–5,000</td><td>CNC HMC + Pallet</td><td>גבוהה</td><td>נמוכה</td></tr>
-<tr><td>5,000–50,000</td><td>Multi-Spindle / Swiss</td><td>גבוהה מאוד</td><td>נמוכה מאוד</td></tr>
-<tr><td>50,000+</td><td>יציקה + גמר / Progressive Die</td><td>גבוהה מאוד</td><td>הנמוכה ביותר</td></tr>
+<tr><th>כמות</th><th>תהליך</th><th>הערה</th></tr>
+<tr><td>יחידות בודדות</td><td>⁦CNC⁩, או יציקת חול לחלק גדול</td><td>בלי כלי ייעודי יקר</td></tr>
+<tr><td>עשרות ומעלה</td><td>⁦CNC⁩ עם מתקן ייעודי, או יציקה מדויקת</td><td>יציקה מדויקת: מ-⁦50⁩ חלקים</td></tr>
+<tr><td>מאות ומעלה</td><td>⁦CNC⁩ עם פלטות, או תבנית קבועה</td><td>תבנית קבועה: מ-⁦500⁩ יציקות</td></tr>
+<tr><td>כמויות גדולות</td><td>יציקת לחץ, מחרטת ⁦Multi-Spindle⁩</td><td>כלי או כיוון יקרים</td></tr>
+<tr><td>⁦50,000+⁩ בשנה</td><td>תבנית מתקדמת לפח</td><td>מתחלק על הרבה חלקים</td></tr>
 </table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/investment-casting-0" target="_blank" rel="noopener">Open University, Investment casting</a>, <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/gravity-die-casting" target="_blank" rel="noopener">Open University, Gravity die casting</a>, <a href="https://www.xometry.com/resources/sheet/progressive-die-stamping/" target="_blank" rel="noopener">Xometry, Progressive die</a>. נקודת האיזון תלויה בחלק, ולכן משווים הצעות מחיר.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=manufacturing%20process%20selection%20by%20quantity%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">בחירת חומר — עלות vs. עיבודיות</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">בחירת חומר — עיבודיות</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>חומר</th><th>עלות חומר</th><th>עיבודיות</th><th>חיי כלי</th><th>מתי לבחור</th></tr>
-<tr><td>1018 / 1020</td><td>★</td><td>★★★★★</td><td>★★★★★</td><td>כללי, לא קריטי</td></tr>
-<tr><td>1045</td><td>★</td><td>★★★★</td><td>★★★★</td><td>חוזק בינוני, צירים</td></tr>
-<tr><td>4140 Q&T</td><td>★★</td><td>★★★</td><td>★★★</td><td>חוזק גבוה, גלגלי שיניים</td></tr>
-<tr><td>4340</td><td>★★★</td><td>★★</td><td>★★</td><td>תעופה, עומסים כבדים</td></tr>
-<tr><td>SS 303</td><td>★★★</td><td>★★★★</td><td>★★★</td><td>נירוסטה + עיבודיות!</td></tr>
-<tr><td>SS 304</td><td>★★★</td><td>★★</td><td>★★</td><td>נירוסטה כללי</td></tr>
-<tr><td>SS 316</td><td>★★★★</td><td>★★</td><td>★★</td><td>כימיה, ים</td></tr>
-<tr><td>Al 6061-T6</td><td>★★</td><td>★★★★★</td><td>★★★★★</td><td>קל, נפוץ, מצוין!</td></tr>
-<tr><td>Al 7075-T6</td><td>★★★</td><td>★★★★</td><td>★★★★</td><td>תעופה, חוזק</td></tr>
-<tr><td>Ti-6Al-4V</td><td>★★★★★</td><td>★</td><td>★</td><td>תעופה/רפואה בלבד</td></tr>
-<tr><td>Inconel 718</td><td>★★★★★</td><td>★</td><td>★</td><td>טמפרטורה קיצונית</td></tr>
+<tr><th>חומר</th><th>דירוג עיבודיות</th><th>מתי לבחור</th></tr>
+<tr><td>⁦1018⁩</td><td>⁦78%⁩</td><td>חלקים כלליים</td></tr>
+<tr><td>⁦1045⁩</td><td>⁦57%⁩</td><td>צירים, חוזק בינוני</td></tr>
+<tr><td>⁦4140⁩ מורפה</td><td>⁦66%⁩</td><td>חוזק גבוה אחרי טיפול חום</td></tr>
+<tr><td>⁦4340⁩ מורפה</td><td>⁦57%⁩</td><td>עומסים כבדים</td></tr>
+<tr><td>נירוסטה ⁦303⁩</td><td>⁦78%⁩</td><td>הרבה עיבוד, בלי ריתוך</td></tr>
+<tr><td>נירוסטה ⁦304⁩</td><td>⁦45%⁩</td><td>שימוש כללי, ריתוך</td></tr>
+<tr><td>נירוסטה ⁦316⁩</td><td>⁦45%⁩</td><td>כימיה וסביבה ימית</td></tr>
+<tr><td>⁦Ti-6Al-4V⁩</td><td>⁦20%⁩</td><td>תעופה ורפואה</td></tr>
+<tr><td>⁦Inconel 718⁩</td><td>⁦12%⁩</td><td>טמפרטורה גבוהה</td></tr>
 </table>
-<div class="tip-box">▸ <b>SS 303 vs 304:</b> 303 = +Sulfur = ↑עיבודיות ×2! אם לא צריך ריתוך — 303 תמיד<br>▸ <b>12L14:</b> פלדה free-machining — ↑מהירויות, ↑Ra — לפינים ובורגים</div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">הדירוג יחסי לפלדה ⁦AISI 1112 (100%)⁩. מספר גבוה: קל יותר לעבד. מקורות שונים נותנים ערכים שונים, וקושי גבוה מוריד אותם.<br><span style="color:var(--red)">✗</span> ⁦303⁩ מכילה גופרית: קלה לעיבוד, אבל קשה לריתוך ועמידה פחות בקורוזיה מ-⁦304⁩. לא בוחרים בה אוטומטית.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://engineeringtoolbox.com/amp/machinability-metals-d_1450.html" target="_blank" rel="noopener">Engineering ToolBox</a>, <a href="https://cantondropforge.com/machinability-of-metals/" target="_blank" rel="noopener">Canton Drop Forge</a>, <a href="https://www.machiningdoctor.com/machinability" target="_blank" rel="noopener">Machining Doctor</a>, <a href="https://alliance.seas.upenn.edu/~medesign/wiki/uploads/Courses/201-14A-L09.pdf" target="_blank" rel="noopener">University of Pennsylvania</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=material%20selection%20machinability%20cost%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">טעויות נפוצות בשרטוטים</div>
-<div><span class="mc-badge b-red">❌ להימנע!</span></div>
-<div class="spec-row"><span class="spec-key">❌ סובלנות על הכל</span><span class="spec-val">רק מידות פונקציונליות! שאר = ISO 2768-m</span></div>
-<div class="spec-row"><span class="spec-key">❌ Ra 0.8 על הכל</span><span class="spec-val">רק משטחי התאמה ואטימה! שאר = Ra 3.2–6.3</span></div>
-<div class="spec-row"><span class="spec-key">❌ פינות חדות</span><span class="spec-val">תמיד R ≥ 0.2mm — כלי לא יכול R0! Stress Riser!</span></div>
-<div class="spec-row"><span class="spec-key">❌ חור עמוק ≫ 5D</span><span class="spec-val">Gun Drill = ×5 עלות. תכנן L/D ≤ 4</span></div>
-<div class="spec-row"><span class="spec-key">❌ דופן דק מדי</span><span class="spec-val">רטט + עיוות. מינימום 2mm פלדה, 3mm Al</span></div>
-<div class="spec-row"><span class="spec-key">❌ שרשור מידות</span><span class="spec-val">הצטברות שגיאות! השתמש ב-Datum אחד</span></div>
-<div class="spec-row"><span class="spec-key">❌ GD&T מוגזם</span><span class="spec-val">Position ±0.01 בורג M6? הבורג ב-0.5mm Clearance!</span></div>
-<div class="spec-row"><span class="spec-key">❌ חומר אקזוטי</span><span class="spec-val">Inconel כשמספיק SS 316? ← בדוק תנאי עבודה בפועל</span></div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">כללי האצבע, היחסים והעלויות בכרטיס הם הערכה מקובלת ולא נבדקו מול מקור. בדקו מול הספק ומול התקן הרלוונטי.</div>
+<div class="spec-row"><span class="spec-key">❌ סובלנות הדוקה על הכול</span><span class="spec-val">רק במידות פונקציונליות. לשאר סובלנות כללית, למשל ⁦ISO 2768-⁠m⁩</span></div>
+<div class="spec-row"><span class="spec-key">❌ ⁦Ra 0.8⁩ על הכול</span><span class="spec-val">רק במסבים ובאטימה. לשאר מספיק ⁦Ra 3.2⁩</span></div>
+<div class="spec-row"><span class="spec-key">❌ פינה פנימית חדה</span><span class="spec-val">כרסום משאיר רדיוס, ופינה חדה מרכזת מאמצים</span></div>
+<div class="spec-row"><span class="spec-key">❌ חור עמוק ללא צורך</span><span class="spec-val">עד ⁦4D⁩ מומלץ, עד ⁦10D⁩ אפשרי במקדח רגיל</span></div>
+<div class="spec-row"><span class="spec-key">❌ דופן דקה מדי</span><span class="spec-val">מתכת לא פחות מ-⁦0.8 mm⁩, ודופן גבוהה צריכה יותר</span></div>
+<div class="spec-row"><span class="spec-key">❌ שרשרת מידות</span><span class="spec-val">הסטיות מצטברות. עדיף ⁦Datum⁩ אחד</span></div>
+<div class="spec-row"><span class="spec-key">❌ מיקום הדוק לבורג</span><span class="spec-val">המרווח בחור קובע כמה סובלנות יש. ראו לשונית סובלנות ועלות</span></div>
+<div class="spec-row"><span class="spec-key">❌ ⁦ISO 2768-⁠2⁩ בשרטוט חדש</span><span class="spec-val">החלק הגאומטרי של התקן בוטל והוחלף ב-⁦ISO 22081⁩</span></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.protolabs.com/resources/design-tips/fine-tuning-tolerances-for-cnc-machined-parts/" target="_blank" rel="noopener">Protolabs, Tolerances</a>, <a href="https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/" target="_blank" rel="noopener">Hubs, CNC design guide</a>, <a href="https://xometry.eu/en/?p=1161" target="_blank" rel="noopener">Xometry</a>, <a href="https://www.wevolver.com/article/iso-2768-general-tolerances-tables-classes-current-status" target="_blank" rel="noopener">Wevolver, ISO 2768</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=common+engineering+drawing+mistakes+DFM+tolerance+design+errors" target="_blank">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -353,46 +352,41 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="machine-grid">
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">כללי DFM לחריטה</div>
-<div class="spec-row"><span class="spec-key">L/D</span><span class="spec-val">מקסימום 4:1 ללא תמיכה. 10:1 עם Steady Rest. 20:1+ = בעייתי</span></div>
-<div class="spec-row"><span class="spec-key">צעדי קוטר</span><span class="spec-val">תכנן מהגדול לקטן — הימנע מכיסי Undercut</span></div>
-<div class="spec-row"><span class="spec-key">Undercut</span><span class="spec-val">הימנע! אם חייבים — תקני DIN 509 (E/F/G/H)</span></div>
-<div class="spec-row"><span class="spec-key">חריצי O-Ring</span><span class="spec-val">השתמש בכלי סטנדרטי — רוחב ≥ 1.5mm</span></div>
-<div class="spec-row"><span class="spec-key">הברגה יציאה</span><span class="spec-val">תן מרווח Thread Relief לפני כתף — 2× Pitch מינימום</span></div>
-<div class="spec-row"><span class="spec-key">מרכזים</span><span class="spec-val">הוסף Center Drill A2.5/B4 — לאחיזה בין מרכזים</span></div>
-<div class="spec-row"><span class="spec-key">פאזה</span><span class="spec-val">C0.5–C1 בכל קצה! מונע Burr + מקל הרכבה</span></div>
-<div class="spec-row"><span class="spec-key">דופן מינימלי</span><span class="spec-val">צינור: t ≥ D/20 (פלדה) · t ≥ D/15 (Al)</span></div>
-
-<div class="ba-grid">
-  <div class="ba-bad"><div class="ba-title">❌ לא לעשות</div>חלק ארוך L/D=12 ללא תמיכה ← רטט, סטייה, Ra גרוע</div>
-  <div class="ba-good"><div class="ba-title">✅ נכון</div>L/D ≤ 4, או הוסף Steady Rest. חלק ארוך ← Between Centers</div>
-</div>
-<div class="ba-grid" style="margin-top:6px">
-  <div class="ba-bad"><div class="ba-title">❌ לא לעשות</div>פינה פנימית חדה R0 בין קטרים ← כלי Grooving מיוחד</div>
-  <div class="ba-good"><div class="ba-title">✅ נכון</div>R ≥ 0.4mm פינה פנימית — כלי סטנדרטי VNMG</div>
-</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">כללי ⁦DFM⁩ לחריטה</div>
+<div class="spec-row"><span class="spec-key">בצ׳אק בלבד</span><span class="spec-val">⁦L/D⁩ עד ⁦3⁩. עד ⁦5⁩ בפרמטרים מופחתים</span></div>
+<div class="spec-row"><span class="spec-key">עם ⁦Tailstock⁩</span><span class="spec-val">⁦L/D 3–⁠6⁩. עד ⁦10⁩ בפרמטרים מופחתים</span></div>
+<div class="spec-row"><span class="spec-key">עם ⁦Steady Rest⁩</span><span class="spec-val">⁦L/D 6–⁠12⁩</span></div>
+<div class="spec-row"><span class="spec-key">מדרגות</span><span class="spec-val">קטרים שיורדים מכיוון אחד, כדי לחרוט בהידוק אחד</span></div>
+<div class="spec-row"><span class="spec-key">חריצים</span><span class="spec-val">רוחב אחיד שמתאים לאינסרט סטנדרטי</span></div>
+<div class="spec-row"><span class="spec-key">יציאת הברגה</span><span class="spec-val">חריץ לפני כתף. לפי ⁦DIN 76-⁠1⁩ רוחבו עד ⁦3.5P⁩, ובצורה הקצרה עד ⁦2.5P⁩</span></div>
+<div class="spec-row"><span class="spec-key">קדחי מרכז</span><span class="spec-val">לציין בשרטוט אם מותר להשאיר אותם</span></div>
+<div class="spec-row"><span class="spec-key">קצוות</span><span class="spec-val">שיפוע קטן מסיר גרד ומקל על ההרכבה</span></div>
+<div class="ba-grid"><div class="ba-bad"><div class="ba-title">❌ לא לעשות</div>ציר עם ⁦L/D 12⁩ שמוחזק רק בצ׳אק: כיפוף, רטט וקוטר לא אחיד</div><div class="ba-good"><div class="ba-title">✅ נכון</div>תמיכה בקצה וב-⁦Steady Rest⁩, או תכן קצר ועבה יותר</div></div>
+<div class="ba-grid" style="margin-top:6px"><div class="ba-bad"><div class="ba-title">❌ לא לעשות</div>פינה פנימית חדה בין שני קטרים</div><div class="ba-good"><div class="ba-title">✅ נכון</div>רדיוס שווה לרדיוס חוד האינסרט או גדול ממנו, או חריץ הקלה</div></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://cadem.com/?p=2146" target="_blank" rel="noopener">CADEM</a>, <a href="https://din.de/en/wdc-beuth:din21:255917720" target="_blank" rel="noopener">DIN 76-1</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=DFM+turning+design+guidelines+CNC+lathe+best+practices" target="_blank">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">Undercuts — DIN 509</div>
-<div class="spec-row"><span class="spec-key">Type E</span><span class="spec-val">חריץ צר — לכתפיים רגילות</span></div>
-<div class="spec-row"><span class="spec-key">Type F</span><span class="spec-val">חריץ + שחיקה — לדיוק גבוה</span></div>
-<div class="spec-row"><span class="spec-key">Type G</span><span class="spec-val">חריץ רחב — מרווח הברגה</span></div>
-<div class="spec-row"><span class="spec-key">Type H</span><span class="spec-val">חריץ רדיאלי — O-Ring Grooves</span></div>
-<div class="spec-row"><span class="spec-key">מתי להימנע</span><span class="spec-val">אם הכתף לא פונקציונלית — R פשוט עדיף ×10</span></div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">⁦Undercuts — DIN 509⁩</div>
+<div class="spec-row"><span class="spec-key">⁦Type E⁩</span><span class="spec-val">כשרק הגליל יעובד אחר כך, והכתף לא פעילה</span></div>
+<div class="spec-row"><span class="spec-key">⁦Type F⁩</span><span class="spec-val">כשהגליל והכתף הניצבת יעובדו אחר כך</span></div>
+<div class="spec-row"><span class="spec-key">⁦Type G⁩</span><span class="spec-val">מעבר קטן יותר, לחלקים בעומס נמוך</span></div>
+<div class="spec-row"><span class="spec-key">⁦Type H⁩</span><span class="spec-val">כמו ⁦F⁩, בזווית גדולה יותר</span></div>
+<div class="spec-row"><span class="spec-key">⁦G⁩ ו-⁦H⁩</span><span class="spec-val">הצורה מתאימה לאינסרטים סטנדרטיים</span></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">חריץ ההקלה נותן לאבן ההשחזה ולכלי לסיים בלי לגעת בפינה, ולחלק הנגדי להישען על הכתף.<br><span style="color:var(--red)">✗</span> אף אחד מהסוגים אינו חריץ ל-⁦O-⁠Ring⁩ או ליציאת הברגה. להם יש תקנים נפרדים.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://engineersedge.com/mechanical,045tolerances/machined_tool_relief_grooves_15414.htm" target="_blank" rel="noopener">Engineers Edge, DIN 509</a>, <a href="https://www.din.de/de/mitwirken/normenausschuesse/natg/veroeffentlichungen/wdc-beuth:din21:359215693/toc-3429276/download" target="_blank" rel="noopener">DIN 509:2022-12</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=undercut%20DIN%20509%20relief%20groove%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">Swiss-Type — כללי DFM</div>
-<div class="spec-row"><span class="spec-key">קוטר מקסימום</span><span class="spec-val">≤ 32mm (רוב המכונות) · ≤ 38mm (גדולות)</span></div>
-<div class="spec-row"><span class="spec-key">אורך מקסימום</span><span class="spec-val">≤ 300mm מה-Bar Feeder</span></div>
-<div class="spec-row"><span class="spec-key">Guide Bush</span><span class="spec-val">קוטר חיצוני h6 → שטח חלק! סימני צ'אק = בעיה</span></div>
-<div class="spec-row"><span class="spec-key">Cross Drilling</span><span class="spec-val">אפשרי עם Live Tools — תכנן מרכז</span></div>
-<div class="spec-row"><span class="spec-key">Back Work</span><span class="spec-val">Sub-Spindle ל-OP2 — תכנן את הצד השני</span></div>
-<div class="tip-box">▸ Swiss = מושלם לחלקים קטנים ומורכבים<br>▸ אם יש יותר מ-5 Features שונים — Swiss עדיף על מחרטה רגילה</div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">כללי האצבע, היחסים והעלויות בכרטיס הם הערכה מקובלת ולא נבדקו מול מקור. בדקו מול הספק ומול התקן הרלוונטי.</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">⁦Swiss-Type⁩ — כללי ⁦DFM⁩</div>
+<div class="spec-row"><span class="spec-key">מתי מתאים</span><span class="spec-val">חלק ארוך ודק, או חלק קטן עם הרבה פעולות</span></div>
+<div class="spec-row"><span class="spec-key">קוטר ואורך</span><span class="spec-val">לפי המכונה של הספק. לשאול לפני שקובעים</span></div>
+<div class="spec-row"><span class="spec-key">חומר גלם</span><span class="spec-val">מוט מדויק, כי הוא מחליק בתוך תותב מוביל</span></div>
+<div class="spec-row"><span class="spec-key">קדחים רוחביים</span><span class="spec-val">אפשריים בכלים מונעים</span></div>
+<div class="spec-row"><span class="spec-key">הצד האחורי</span><span class="spec-val">כישור משני מעבד אותו בלי היפוך ידני</span></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)"><span style="color:var(--green)">✓</span> הכלי חותך צמוד לתותב, ולכן החלק כמעט לא מתכופף<br><span style="color:var(--red)">✗</span> הכיוון ארוך, ולכן זה משתלם בעיקר בסדרות</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=Swiss%20type%20lathe%20design%20for%20manufacturing%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -404,52 +398,43 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="machine-grid">
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">כללי DFM לכרסום</div>
-<div class="spec-row"><span class="spec-key">רדיוס פינה</span><span class="spec-val">R ≥ ½ קוטר כלי! R3 פינה ← כלי ⌀6 לכל היותר (רצוי קטן יותר)</span></div>
-<div class="spec-row"><span class="spec-key">עומק כיס</span><span class="spec-val">מקסימום 4× קוטר כלי. כיס 20mm עומק ← כלי ⌀5+</span></div>
-<div class="spec-row"><span class="spec-key">דופן כיס</span><span class="spec-val">עובי ≥ 2mm פלדה / 3mm Al — רטט!</span></div>
-<div class="spec-row"><span class="spec-key">פינה פנימית</span><span class="spec-val">לעולם לא R0! כלי עגול = תמיד רדיוס. הוסף Dog Bone / T-Bone</span></div>
-<div class="spec-row"><span class="spec-key">משטח אחיזה</span><span class="spec-val">השאר ≥ 15mm למלחציים, או תכנן אוזניים</span></div>
-<div class="spec-row"><span class="spec-key">5-ציר vs 3-ציר</span><span class="spec-val">3-ציר = Setup לכל צד. 5-ציר = Setup אחד אבל ×2 עלות מכונה</span></div>
-<div class="spec-row"><span class="spec-key">מספר Setups</span><span class="spec-val">תכנן מקסימום 2 Setups. כל Setup = ±0.03mm שגיאה</span></div>
-<div class="spec-row"><span class="spec-key">Text / Marking</span><span class="spec-val">Engrave עדיף מ-Emboss — פחות עיבוד. גובה ≥ 3mm</span></div>
-
-<div class="ba-grid">
-  <div class="ba-bad"><div class="ba-title">❌ לא לעשות</div>כיס עם פינה R0 חדה ← בלתי אפשרי בכרסום!</div>
-  <div class="ba-good"><div class="ba-title">✅ נכון</div>R ≥ 3mm פינות כיס. אם צריך R0 — הוסף Dog Bone Relief</div>
-</div>
-<div class="ba-grid" style="margin-top:6px">
-  <div class="ba-bad"><div class="ba-title">❌ לא לעשות</div>כיס עמוק 40mm עם כלי ⌀6 ← L/D=6.7 ← רטט, שבירה</div>
-  <div class="ba-good"><div class="ba-title">✅ נכון</div>כיס 40mm ← כלי ⌀12 (L/D=3.3) או Trochoidal step-down</div>
-</div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הקשר בין רדיוס הפינה לקוטר הכלי נובע מהגאומטריה. שאר כללי האצבע הם הערכה ולא נבדקו מול מקור.</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">כללי ⁦DFM⁩ לכרסום</div>
+<div class="spec-row"><span class="spec-key">רדיוס פינה</span><span class="spec-val">לפחות שליש מעומק הכיס, וגדול מעט מרדיוס הכלי</span></div>
+<div class="spec-row"><span class="spec-key">עומק כיס</span><span class="spec-val">עד פי ⁦4⁩ מרוחב הכיס</span></div>
+<div class="spec-row"><span class="spec-key">דופן</span><span class="spec-val">מתכת ⁦0.8 mm⁩ לפחות, פלסטיק ⁦1.5 mm⁩</span></div>
+<div class="spec-row"><span class="spec-key">פינה חדה</span><span class="spec-val">הקלה מסוג ⁦Dog Bone⁩ או ⁦T-⁠Bone⁩</span></div>
+<div class="spec-row"><span class="spec-key">אחיזה</span><span class="spec-val">שני משטחים מקבילים למלחציים, או אוזניים שיוסרו בסוף</span></div>
+<div class="spec-row"><span class="spec-key">העמדות</span><span class="spec-val">לרכז מאפיינים בצד אחד או שניים</span></div>
+<div class="spec-row"><span class="spec-key">כיתוב</span><span class="spec-val">חרוט ולא בולט, כדי לא להסיר חומר מכל השטח</span></div>
+<div class="ba-grid"><div class="ba-bad"><div class="ba-title">❌ לא לעשות</div>כיס עם פינה פנימית חדה</div><div class="ba-good"><div class="ba-title">✅ נכון</div>רדיוס גדול ככל שהתפקוד מאפשר, או ⁦Dog Bone⁩ אם נכנס אליו חלק עם פינה חדה</div></div>
+<div class="ba-grid" style="margin-top:6px"><div class="ba-bad"><div class="ba-title">❌ לא לעשות</div>כיס בעומק ⁦40 mm⁩ עם פינה ⁦R3⁩: כלי ⁦⌀6⁩ בשליפה של כמעט פי ⁦7⁩ מהקוטר</div><div class="ba-good"><div class="ba-title">✅ נכון</div>אותו כיס עם פינה ⁦R14⁩: כלי עבה וקשיח</div></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/" target="_blank" rel="noopener">Hubs, CNC design guide</a>, <a href="https://hubs.com/knowledge-base/sharp-corners-in-cnc-machining" target="_blank" rel="noopener">Hubs, Sharp corners</a>. אלה המלצות של ספקי עיבוד, לא תקן.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=DFM+milling+design+guidelines+pocket+corner+radius+CNC+best+practices" target="_blank">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">רדיוסי פינה — טבלת עלות</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">רדיוסי פינה — הכלי והעומק</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>R פינה</th><th>כלי מינימום</th><th>עלות יחסית</th><th>הערה</th></tr>
-<tr><td>R0 (חדה)</td><td>בלתי אפשרי!</td><td>—</td><td>EDM בלבד = ×20 עלות</td></tr>
-<tr><td>R0.5</td><td>⌀1mm</td><td>×5</td><td>שברירי, איטי</td></tr>
-<tr><td>R1.0</td><td>⌀2mm</td><td>×3</td><td>אפשרי, לא מומלץ</td></tr>
-<tr><td>R1.5</td><td>⌀3mm</td><td>×2</td><td>סביר</td></tr>
-<tr><td>R3.0</td><td>⌀6mm</td><td>×1.2</td><td>טוב</td></tr>
-<tr><td>R5.0</td><td>⌀10mm</td><td>×1.0</td><td>מצוין — ← ← ← ★</td></tr>
+<tr><th>⁦R⁩ פינה</th><th>כלי גדול ביותר</th><th>עומק כיס מומלץ</th></tr>
+<tr><td>⁦R0⁩</td><td>אין כלי מסתובב</td><td>⁦EDM⁩ או הקלת פינה</td></tr>
+<tr><td>⁦R1⁩</td><td>⁦⌀2 mm⁩</td><td>עד ⁦3 mm⁩</td></tr>
+<tr><td>⁦R1.5⁩</td><td>⁦⌀3 mm⁩</td><td>עד ⁦4.5 mm⁩</td></tr>
+<tr><td>⁦R3⁩</td><td>⁦⌀6 mm⁩</td><td>עד ⁦9 mm⁩</td></tr>
+<tr><td>⁦R5⁩</td><td>⁦⌀10 mm⁩</td><td>עד ⁦15 mm⁩</td></tr>
+<tr><td>⁦R8⁩</td><td>⁦⌀16 mm⁩</td><td>עד ⁦24 mm⁩</td></tr>
 </table>
-<div class="tip-box">▸ <b>כלל אצבע:</b> R פינה = רדיוס כלי + 1mm לפחות ← ↓רטט<br>▸ R5 ← הכי כלכלי בייצור סדרתי</div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">כללי האצבע, היחסים והעלויות בכרטיס הם הערכה מקובלת ולא נבדקו מול מקור. בדקו מול הספק ומול התקן הרלוונטי.</div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">קוטר הכלי נובע מהגאומטריה: כפול מהרדיוס. העומק חושב מהכלל שהרדיוס הוא לפחות שליש מהעומק.<br><span style="color:var(--green)">✓</span> כלי קטן מהמקסימום נע בקשת בפינה, ולכן רועד פחות</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/" target="_blank" rel="noopener">Hubs, CNC design guide</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=internal%20corner%20radii%20CNC%20milling%20design%20cost%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">3-ציר vs 5-ציר — מתי?</div>
-<div class="spec-row"><span class="spec-key">3-ציר מספיק</span><span class="spec-val">חלק פריזמטי, 1-2 צדדים, כיסים ישרים</span></div>
-<div class="spec-row"><span class="spec-key">3+2 (Indexed)</span><span class="spec-val">5 צדדים, אבל כל צד שטוח — ← מספיק!</span></div>
-<div class="spec-row"><span class="spec-key">5-Sim נדרש</span><span class="spec-val">Impellers, Blisks, משטחים מורכבים, Undercuts</span></div>
-<div class="spec-row"><span class="spec-key">עלות שעה 3X</span><span class="spec-val">₪100–200/hr</span></div>
-<div class="spec-row"><span class="spec-key">עלות שעה 5X</span><span class="spec-val">₪250–500/hr</span></div>
-<div class="tip-box">▸ <b>אם אפשר 3+2 — אל תשלם על 5-Sim!</b><br>▸ 5-Sim = נדרש רק כשהכלי חייב לזוז בזווית בו-זמנית</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">⁦3⁩ צירים או ⁦5⁩ צירים — מתי?</div>
+<div class="spec-row"><span class="spec-key">⁦3⁩ צירים</span><span class="spec-val">חלק עם מאפיינים מצד אחד או שניים</span></div>
+<div class="spec-row"><span class="spec-key">⁦3+2⁩</span><span class="spec-val">מאפיינים ישרים בכמה צדדים. מטים את החלק ואז חותכים בשלושה צירים</span></div>
+<div class="spec-row"><span class="spec-key">⁦5⁩ צירים בו-זמנית</span><span class="spec-val">משטחים מפותלים כמו אימפלר ולהבים</span></div>
+<div class="spec-row"><span class="spec-key">מחיר שעה</span><span class="spec-val">⁦5⁩ צירים יקרים יותר לשעה, אבל חוסכים העמדות. משווים מחיר לחלק</span></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)"><span style="color:var(--green)">✓</span> אם ⁦3+2⁩ מספיק, אין סיבה לשלם על תנועה בו-זמנית</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=3-axis%20vs%205-axis%20machining%20when%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -461,53 +446,45 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="machine-grid">
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">חורים — כללי DFM</div>
-<div class="spec-row"><span class="spec-key">קוטר סטנדרטי</span><span class="spec-val">⌀3/4/5/6/8/10/12/16/20 — מקדח מהמדף!</span></div>
-<div class="spec-row"><span class="spec-key">L/D ≤ 4</span><span class="spec-val">קידוח רגיל — ×1 עלות</span></div>
-<div class="spec-row"><span class="spec-key">L/D 4–10</span><span class="spec-val">Peck Drill נדרש — ×2 עלות</span></div>
-<div class="spec-row"><span class="spec-key">L/D > 10</span><span class="spec-val">Gun Drill — ×5–10 עלות!</span></div>
-<div class="spec-row"><span class="spec-key">חור עיוור</span><span class="spec-val">תחתית חרוטית 118°/135° — אי אפשר שטוח!</span></div>
-<div class="spec-row"><span class="spec-key">כניסה ישרה</span><span class="spec-val">מקדח חייב להיכנס ניצבית! משטח משופע = סחיפה</span></div>
-<div class="spec-row"><span class="spec-key">יציאה ישרה</span><span class="spec-val">מקדח יוצא ← Burr. תכנן פאזה ביציאה או Deburr</span></div>
-<div class="spec-row"><span class="spec-key">מרחק בין חורים</span><span class="spec-val">≥ 2× קוטר — אחרת עיוות דופן</span></div>
-<div class="spec-row"><span class="spec-key">מרחק מקצה</span><span class="spec-val">≥ 1.5× קוטר — אחרת Breakout</span></div>
-
-<div class="ba-grid">
-  <div class="ba-bad"><div class="ba-title">❌ לא לעשות</div>חור ⌀6 בעומק 60mm (L/D=10) ← Gun Drill ← ×5 עלות</div>
-  <div class="ba-good"><div class="ba-title">✅ נכון</div>חור ⌀6 בעומק 24mm (L/D=4) ← מקדח סטנדרטי ← ×1</div>
-</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">חורים — כללי ⁦DFM⁩</div>
+<div class="spec-row"><span class="spec-key">קוטר</span><span class="spec-val">גודל של מקדח סטנדרטי</span></div>
+<div class="spec-row"><span class="spec-key">עומק מומלץ</span><span class="spec-val">עד ⁦4D⁩</span></div>
+<div class="spec-row"><span class="spec-key">עומק אפשרי</span><span class="spec-val">עד ⁦10D⁩</span></div>
+<div class="spec-row"><span class="spec-key">עמוק מאוד</span><span class="spec-val">⁦Gun Drill⁩, גם ביחס ⁦300:1⁩ ויותר</span></div>
+<div class="spec-row"><span class="spec-key">חור עיוור</span><span class="spec-val">המקדח משאיר תחתית חרוטית. תחתית שטוחה דורשת כרסום</span></div>
+<div class="spec-row"><span class="spec-key">כניסה</span><span class="spec-val">משטח ניצב למקדח. במשטח משופע המקדח סוטה</span></div>
+<div class="spec-row"><span class="spec-key">יציאה</span><span class="spec-val">נוצר גרד. להשאיר גישה להסרתו</span></div>
+<div class="spec-row"><span class="spec-key">ליד דופן</span><span class="spec-val">החומר שנשאר הוא דופן: ⁦0.8 mm⁩ לפחות במתכת</span></div>
+<div class="ba-grid"><div class="ba-bad"><div class="ba-title">❌ לא לעשות</div>חור ⁦⌀6⁩ בעומק ⁦70 mm⁩: כמעט ⁦12D⁩, דורש כלי מיוחד</div><div class="ba-good"><div class="ba-title">✅ נכון</div>חור ⁦⌀6⁩ בעומק ⁦24 mm⁩: ⁦4D⁩, מקדח רגיל</div></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://xometry.eu/en/?p=1161" target="_blank" rel="noopener">Xometry</a>, <a href="https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/" target="_blank" rel="noopener">Hubs, CNC design guide</a>, <a href="https://www.xometry.com/resources/machining/threaded-holes/" target="_blank" rel="noopener">Xometry, Threaded holes</a>, <a href="https://en.wikipedia.org/wiki/Gun_drill" target="_blank" rel="noopener">Wikipedia, Gun drill</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=DFM+hole+design+guidelines+drilling+depth+diameter+ratio" target="_blank">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">הברגות — כללי DFM</div>
-<div class="spec-row"><span class="spec-key">עומק הברגה</span><span class="spec-val">1.5D בפלדה, 2D באלומיניום, 2.5D בפלסטיק</span></div>
-<div class="spec-row"><span class="spec-key">Thread Relief</span><span class="spec-val">חריץ 2× Pitch ← ← ← ← חובה לחריטה!</span></div>
-<div class="spec-row"><span class="spec-key">חור עיוור</span><span class="spec-val">עומק קידוח = עומק הברגה + 3× Pitch</span></div>
-<div class="spec-row"><span class="spec-key">מידות סטנדרטיות</span><span class="spec-val">M3/M4/M5/M6/M8/M10/M12 — אל תמציא!</span></div>
-<div class="spec-row"><span class="spec-key">Pitch סטנדרטי</span><span class="spec-val">השתמש ב-Coarse! Fine רק כשצריך באמת (רטט)</span></div>
-<div class="spec-row"><span class="spec-key">Helicoil</span><span class="spec-val">ב-Al עם הברגה קריטית — תכנן STI מראש</span></div>
-<div class="spec-row"><span class="spec-key">Thread Mill</span><span class="spec-val">חורים גדולים (>M16) ← Thread Mill עדיף</span></div>
-
-<div class="ba-grid">
-  <div class="ba-bad"><div class="ba-title">❌ לא לעשות</div>M4 בעומק 20mm באלומיניום (5D!) ← המברז יישבר</div>
-  <div class="ba-good"><div class="ba-title">✅ נכון</div>M4 בעומק 8mm (2D) באלומיניום + Helicoil אם קריטי</div>
-</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">הברגות — כללי ⁦DFM⁩</div>
+<div class="spec-row"><span class="spec-key">עומק מינימלי</span><span class="spec-val">פלדה ⁦1D⁩, אלומיניום ⁦2D⁩, פלסטיק ⁦2.5D⁩</span></div>
+<div class="spec-row"><span class="spec-key">עומק מרבי</span><span class="spec-val">כ-⁦2.5D⁩ בכרסום הברגה, לפי ⁦Protolabs⁩</span></div>
+<div class="spec-row"><span class="spec-key">חור עיוור במברז</span><span class="spec-val">להוסיף ⁦1.5D⁩ בלי הברגה בתחתית</span></div>
+<div class="spec-row"><span class="spec-key">גודל</span><span class="spec-val">הברגה סטנדרטית בפסיעה גסה, אם אין סיבה אחרת</span></div>
+<div class="spec-row"><span class="spec-key">חומר רך</span><span class="spec-val">⁦Helicoil⁩ מחזק הברגה באלומיניום ובפלסטיק</span></div>
+<div class="spec-row"><span class="spec-key">כרסום הברגה</span><span class="spec-val">מ-⁦M6⁩ ומעלה, עם פחות סיכון למברז שבור</span></div>
+<div class="ba-grid"><div class="ba-bad"><div class="ba-title">❌ לא לעשות</div>⁦M4⁩ בעומק ⁦20 mm⁩ באלומיניום: ⁦5D⁩, סיכון לשבירת המברז</div><div class="ba-good"><div class="ba-title">✅ נכון</div>⁦M4⁩ בעומק ⁦8 mm⁩: ⁦2D⁩, ו-⁦Helicoil⁩ אם מפרקים הרבה</div></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.protolabs.co.uk/cnc-machining/design-guidelines/threaded-holes" target="_blank" rel="noopener">Protolabs, Threaded holes</a>, <a href="https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/" target="_blank" rel="noopener">Hubs, CNC design guide</a>. בחיבור שנושא עומס מחשבים את אורך ההברגה לפי החומר והבורג.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=thread%20design%20for%20manufacturing%20DFM%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">דיוק חור — עלות לפי שיטה</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">דיוק חור לפי שיטה</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>שיטה</th><th>דיוק</th><th>Ra</th><th>עלות יחסית</th></tr>
-<tr><td>קידוח רגיל</td><td>IT10–IT12</td><td>3.2–12.5μm</td><td>×1</td></tr>
-<tr><td>קידוח + Reaming</td><td>IT6–IT8</td><td>0.4–1.6μm</td><td>×2</td></tr>
-<tr><td>Boring Single Point</td><td>IT5–IT7</td><td>0.4–1.6μm</td><td>×3</td></tr>
-<tr><td>Fine Boring</td><td>IT4–IT6</td><td>0.2–0.8μm</td><td>×5</td></tr>
-<tr><td>ID Grinding</td><td>IT4–IT5</td><td>0.1–0.4μm</td><td>×8</td></tr>
-<tr><td>Honing</td><td>IT4–IT5</td><td>0.05–0.4μm</td><td>×10</td></tr>
+<tr><th>שיטה</th><th>דיוק אופייני</th><th>⁦Ra μm⁩</th></tr>
+<tr><td>קידוח</td><td>⁦IT11⁩</td><td>⁦1.5–⁠5⁩</td></tr>
+<tr><td>רימר</td><td>לרוב ⁦H7⁩</td><td>—</td></tr>
+<tr><td>בורינג</td><td>⁦IT7–⁠IT8⁩</td><td>⁦0.5–⁠5⁩</td></tr>
+<tr><td>השחזה פנימית</td><td>⁦IT6⁩</td><td>⁦0.1–⁠2⁩</td></tr>
+<tr><td>הונינג</td><td>⁦IT6⁩</td><td>⁦0.2–⁠0.4⁩</td></tr>
 </table>
-<div class="tip-box">▸ <b>H7 Bore:</b> Reaming מספיק! לא צריך Boring<br>▸ <b>H6 Bore:</b> Boring או ID Grinding<br>▸ אל תבקש H5 בשרטוט אלא אם באמת צריך!</div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)"><span style="color:var(--green)">✓</span> לקדח ⁦H7⁩ רימר מספיק, אם המיקום והישרות כבר טובים<br><span style="color:var(--red)">✗</span> רימר לא מתקן מיקום. בורינג כן<br>מקף: לא נמצא ערך עם מקור. אפשר להגיע לדיוק גבוה יותר בתהליך מבוקר.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://faculty.ksu.edu.sa/sites/default/files/iso_fit_tables_ams_feb13_16.pdf" target="_blank" rel="noopener">King Saud University, ISO fits</a>, <a href="https://kesugroup.com/?p=4406" target="_blank" rel="noopener">Kesu</a>, <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/multipoint-cutting-rotational" target="_blank" rel="noopener">Open University, Drilling and milling</a>, <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/single-point-cutting" target="_blank" rel="noopener">Open University, Turning</a>, <a href="https://www.sandvik.coromant.com/en-gb/knowledge/reaming/how-to-ream-a-hole" target="_blank" rel="noopener">Sandvik Coromant, Reaming</a>, <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/manupedia/grinding" target="_blank" rel="noopener">Open University, Grinding</a>, <a href="https://es.sunnen.com/userfiles/resources/brochures/X-SAG-11E_A.pdf" target="_blank" rel="noopener">Sunnen</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=hole%20precision%20reaming%20boring%20cost%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -515,29 +492,34 @@ html.light-mode .m-crater{fill:#a5672a}
 
 <!-- ==================== GRINDING ==================== -->
 <div id="dfm-grinding" class="dfm-sec">
-<div class="card"><div class="ctitle">💎 DFM — שחיקה</div>
+<div class="card"><div class="ctitle">💎 DFM — השחזה</div>
 <div class="machine-grid">
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">מתי באמת צריך שחיקה?</div>
-<div class="spec-row"><span class="spec-key">IT5 ומטה</span><span class="spec-val">חריטה/כרסום לא מגיעים ← שחיקה חובה</span></div>
-<div class="spec-row"><span class="spec-key">Ra ≤ 0.4μm</span><span class="spec-val">חריטה מגיעה ל-0.8 בקושי ← שחיקה</span></div>
-<div class="spec-row"><span class="spec-key">HRC > 45</span><span class="spec-val">Hard Turning אפשרי (CBN) אבל שחיקה = ↑Ra</span></div>
-<div class="spec-row"><span class="spec-key">עיגוליות ≤ 5μm</span><span class="spec-val">Centerless Grinding</span></div>
-<div class="spec-row"><span class="spec-key">שטחיות ≤ 5μm</span><span class="spec-val">Surface Grinding</span></div>
-<div class="tip-box">▸ <b>אם IT7 + Ra 0.8 מספיק — חריטת גמר מספיקה!</b><br>▸ שחיקה = ×3–5 עלות vs. חריטה<br>▸ תכנן מידות Stock לשחיקה: 0.1–0.3mm לצד</div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">כללי האצבע, היחסים והעלויות בכרטיס הם הערכה מקובלת ולא נבדקו מול מקור. בדקו מול הספק ומול התקן הרלוונטי.</div>
-<a href="https://www.youtube.com/results?search_query=when%20to%20use%20grinding%20vs%20machining%20tolerance%20surface%20finish" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">מתי באמת צריך השחזה?</div>
+<div class="spec-row"><span class="spec-key">סובלנות</span><span class="spec-val">סביב ⁦IT6⁩. חריטה וכרסום בגמר מגיעים לרוב ל-⁦IT7–⁠IT8⁩</span></div>
+<div class="spec-row"><span class="spec-key">טיב שטח</span><span class="spec-val">מתחת ל-⁦Ra 0.5⁩, הגבול האופייני של חריטה</span></div>
+<div class="spec-row"><span class="spec-key">חומר מוקשה</span><span class="spec-val">אפשר גם חריטה קשה באינסרט ⁦CBN⁩</span></div>
+<div class="spec-row"><span class="spec-key">קוטר חיצוני</span><span class="spec-val">⁦±0.0065 mm⁩ בייצור, ⁦±0.0025 mm⁩ במדויק</span></div>
+<div class="spec-row"><span class="spec-key">מישוריות</span><span class="spec-val">⁦±0.005 mm⁩ בייצור, ⁦±0.0025 mm⁩ במדויק</span></div>
+<div class="spec-row"><span class="spec-key">ללא מרכזים</span><span class="spec-val">⁦±0.0025 mm⁩, למוטות ולפינים</span></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)"><span style="color:var(--green)">✓</span> אם ⁦IT7⁩ ו-⁦Ra 0.8⁩ מספיקים, לרוב מסתפקים בחריטת גמר</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://faculty.ksu.edu.sa/sites/default/files/iso_fit_tables_ams_feb13_16.pdf" target="_blank" rel="noopener">King Saud University, ISO fits</a>, <a href="https://kesugroup.com/?p=4406" target="_blank" rel="noopener">Kesu</a>, <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/single-point-cutting" target="_blank" rel="noopener">Open University, Turning</a>, <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/manupedia/grinding" target="_blank" rel="noopener">Open University, Grinding</a>, <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/manupedia/centreless-grinding" target="_blank" rel="noopener">Open University, Centreless grinding</a>, <a href="https://www.iscar.com/newarticles.aspx/countryid/9/newarticleid/2358" target="_blank" rel="noopener">ISCAR CBN</a>.</div>
+<a href="https://www.youtube.com/results?search_query=when%20to%20use%20grinding%20vs%20machining%20tolerance%20surface%20finish" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
+</div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">כללי DFM לשחיקה</div>
-<div class="spec-row"><span class="spec-key">Stock</span><span class="spec-val">השאר 0.1–0.3mm/צד לשחיקה. יותר מדי = זמן. פחות = לא מספיק</span></div>
-<div class="spec-row"><span class="spec-key">Undercuts</span><span class="spec-val">חריץ Grinding Relief ← גלגל לא שוחק כתף!</span></div>
-<div class="spec-row"><span class="spec-key">מרכזים</span><span class="spec-val">חובה Center Holes לשחיקה Between Centers!</span></div>
-<div class="spec-row"><span class="spec-key">חור מפתח</span><span class="spec-val">חריץ Key = הפרעה ל-OD Grinding ← שוחקים לפני חריצה</span></div>
-<div class="spec-row"><span class="spec-key">Runout</span><span class="spec-val">שחיקה ← Runout מצוין. תכנן Datum A על OD שחוק</span></div>
-<div class="spec-row"><span class="spec-key">Hardness</span><span class="spec-val">טפל חום לפני שחיקה! HRC55-62 ← CBN Wheel</span></div>
-<a href="https://www.youtube.com/results?search_query=design%20for%20manufacturing%20grinding%20guidelines" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">כללי ⁦DFM⁩ להשחזה</div>
+<div class="spec-row"><span class="spec-key">תוספת</span><span class="spec-val">מספיקה לכיסוי העיוות מטיפול החום, ולא יותר. קובעים עם המשחיז</span></div>
+<div class="spec-row"><span class="spec-key">פינה ליד כתף</span><span class="spec-val">חריץ הקלה לפי ⁦DIN 509⁩, כי לאבן יש רדיוס</span></div>
+<div class="spec-row"><span class="spec-key">מרכזים</span><span class="spec-val">השחזה בין מרכזים צריכה קדחי מרכז נקיים</span></div>
+<div class="spec-row"><span class="spec-key">חריץ שגם</span><span class="spec-val">יוצר חיתוך מקוטע. לתאם את סדר הפעולות</span></div>
+<div class="spec-row"><span class="spec-key">⁦Datum⁩</span><span class="spec-val">משטח מושחז מתאים כייחוס למדידת ⁦Runout⁩</span></div>
+<div class="spec-row"><span class="spec-key">סדר</span><span class="spec-val">טיפול חום ואז השחזה. לפלדה מוקשית מתאימה אבן ⁦CBN⁩</span></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)"><span style="color:var(--red)">✗</span> חימום יתר בהשחזה שורף את פני השטח ועלול לסדוק פלדה מוקשית</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://engineersedge.com/mechanical,045tolerances/machined_tool_relief_grooves_15414.htm" target="_blank" rel="noopener">Engineers Edge, DIN 509</a>.</div>
+<a href="https://www.youtube.com/results?search_query=design%20for%20manufacturing%20grinding%20guidelines" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
+</div>
 
 </div></div></div>
 
@@ -547,53 +529,48 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="machine-grid">
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">כללי DFM לפח</div>
-<div class="spec-row"><span class="spec-key">R כיפוף מינימום</span><span class="spec-val">R ≥ t (עובי הפח). R < t = סדיקה!</span></div>
-<div class="spec-row"><span class="spec-key">R מומלץ</span><span class="spec-val">R = 1–2t — בטוח לרוב החומרים</span></div>
-<div class="spec-row"><span class="spec-key">אורך שפה מינימום</span><span class="spec-val">≥ 4t + R — אחרת הפח מחליק מה-Die</span></div>
-<div class="spec-row"><span class="spec-key">K-Factor</span><span class="spec-val">0.33 (Air Bend) / 0.42 (Bottom) / 0.5 (Coining)</span></div>
-<div class="spec-row"><span class="spec-key">Bend Allowance</span><span class="spec-val">BA = π/180 × α × (R + K×t) ← ← קריטי לפריסה!</span></div>
-<div class="spec-row"><span class="spec-key">מרחק חור מכיפוף</span><span class="spec-val">≥ 2.5t + R — אחרת חור מתעוות!</span></div>
-<div class="spec-row"><span class="spec-key">כיוון גלגול</span><span class="spec-val">כפף ⊥ לכיוון הגלגול — ↓סדיקה</span></div>
-<div class="spec-row"><span class="spec-key">עובי סטנדרטי</span><span class="spec-val">0.5/0.8/1.0/1.2/1.5/2.0/2.5/3.0mm ← מדף!</span></div>
-
-<div class="ba-grid">
-  <div class="ba-bad"><div class="ba-title">❌ לא לעשות</div>כיפוף R=0 בפלדה 2mm ← סדיקה בצד חיצון!</div>
-  <div class="ba-good"><div class="ba-title">✅ נכון</div>R ≥ 2mm (= 1t) לפלדה 2mm. Al ← R ≥ 1t עובד</div>
-</div>
-<div class="ba-grid" style="margin-top:6px">
-  <div class="ba-bad"><div class="ba-title">❌ לא לעשות</div>חור ⌀5 במרחק 3mm מכיפוף בפח 2mm ← חור מתעוות</div>
-  <div class="ba-good"><div class="ba-title">✅ נכון</div>חור ⌀5 במרחק ≥ 7mm (2.5t+R) מכיפוף</div>
-</div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">כללי האצבע, היחסים והעלויות בכרטיס הם הערכה מקובלת ולא נבדקו מול מקור. בדקו מול הספק ומול התקן הרלוונטי.</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">כללי ⁦DFM⁩ לפח</div>
+<div class="spec-row"><span class="spec-key">רדיוס כיפוף</span><span class="spec-val">לפחות כעובי הפח בפלדה ובנירוסטה. באלומיניום קשה הרבה יותר</span></div>
+<div class="spec-row"><span class="spec-key">שפה מינימלית</span><span class="spec-val">כ-⁦4t⁩, כדי שהפח יישען על שני צדי התבנית</span></div>
+<div class="spec-row"><span class="spec-key">חור מכיפוף</span><span class="spec-val">⁦2.5t⁩ ועוד הרדיוס</span></div>
+<div class="spec-row"><span class="spec-key">מגרעת מכיפוף</span><span class="spec-val">⁦3t⁩ ועוד הרדיוס</span></div>
+<div class="spec-row"><span class="spec-key">הקלת כיפוף</span><span class="spec-val">רוחב ⁦t⁩ לפחות, ואורך גדול מהרדיוס</span></div>
+<div class="spec-row"><span class="spec-key">מקדם ⁦K⁩</span><span class="spec-val">⁦0.33–⁠0.50⁩, לפי שיטה, חומר ו-⁦R/t⁩</span></div>
+<div class="spec-row"><span class="spec-key">תוספת כיפוף</span><span class="spec-val">⁦BA = π/180 × A × (R + K×t)⁩</span></div>
+<div class="spec-row"><span class="spec-key">כיוון הגלגול</span><span class="spec-val">קו כיפוף ניצב לכיוון הגלגול מקטין סדיקה</span></div>
+<div class="ba-grid"><div class="ba-bad"><div class="ba-title">❌ לא לעשות</div>כיפוף חד ⁦(R0)⁩ בפלדה ⁦2 mm⁩: סדיקה בצד החיצוני</div><div class="ba-good"><div class="ba-title">✅ נכון</div>⁦R2⁩ ומעלה בפלדה ⁦2 mm⁩</div></div>
+<div class="ba-grid" style="margin-top:6px"><div class="ba-bad"><div class="ba-title">❌ לא לעשות</div>חור ⁦⌀5⁩ במרחק ⁦3 mm⁩ מהכיפוף, פח ⁦2 mm⁩: החור מתעוות</div><div class="ba-good"><div class="ba-title">✅ נכון</div>מרחק ⁦7 mm⁩: ⁦2.5 × 2 + 2⁩</div></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.xometry.com/resources/sheet/video-10-design-tips-for-sheet-metal-bending" target="_blank" rel="noopener">Xometry, Bending</a>, <a href="https://www.designnews.com/materials/closing-the-skills-gap-with-sheet-metal-fabrication" target="_blank" rel="noopener">Design News</a>, <a href="https://xometry.eu/en/?p=6642" target="_blank" rel="noopener">Xometry EU, Bending</a>, <a href="https://users.metu.edu.tr/sonmez/MECH%20114/Sheet%20Metal%20Work.pdf" target="_blank" rel="noopener">METU, Sheet Metal Work</a>, <a href="https://www.thefabricator.com/article/bending/minimum-versus-recommended-inside-bend-radius" target="_blank" rel="noopener">The Fabricator, Minimum radius</a>. טבלת ⁦K⁩ וחישוב אורך פריסה נמצאים בלשונית "שרטוטים ודוגמאות".</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=DFM+sheet+metal+design+rules+bend+radius+K+factor+guidelines" target="_blank">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">עובי פח — R כיפוף מינימום</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">רדיוס כיפוף מינימלי לפי חומר</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>חומר</th><th>R_min / t</th><th>הערה</th></tr>
-<tr><td>פלדה DC01 רכה</td><td>0.5t</td><td>מצוין לכיפוף</td></tr>
-<tr><td>פלדה S355</td><td>1.0t</td><td>גבולי</td></tr>
-<tr><td>SS 304</td><td>1.0t</td><td>Springback גבוה!</td></tr>
-<tr><td>SS 316</td><td>1.0t</td><td>דומה ל-304</td></tr>
-<tr><td>Al 5052</td><td>0.5t</td><td>הכי טוב לכיפוף Al</td></tr>
-<tr><td>Al 6061-T6</td><td>2.0t</td><td>קשה! סדיקה בR קטן</td></tr>
-<tr><td>Al 7075-T6</td><td>3.0t+</td><td>לא לכפף! Pre-heat או Annealed</td></tr>
-<tr><td>טיטניום Gr.2</td><td>2.5t</td><td>Hot Forming מומלץ</td></tr>
+<tr><th>חומר</th><th>⁦R⁩ מינימלי</th><th>הערה</th></tr>
+<tr><td>פלדה מגולגלת קר</td><td>⁦0.5–⁠1t⁩</td><td>קלה לכיפוף</td></tr>
+<tr><td>פלדה ⁦350 MPa⁩, לוח ⁦13–⁠20 mm⁩</td><td>⁦2.5t⁩ בניצב לגלגול, ⁦3.75t⁩ במקביל</td><td>דוגמה מהמקור. משתנה לפי היצרן</td></tr>
+<tr><td>נירוסטה ⁦304⁩</td><td>⁦1–⁠2t⁩</td><td>חזרה קפיצית גבוהה</td></tr>
+<tr><td>⁦Al 5052-⁠H32⁩</td><td>⁦0–⁠1.5t⁩ בעובי ⁦3 mm⁩</td><td>המקורות חלוקים</td></tr>
+<tr><td>⁦Al 6061-⁠T6⁩</td><td>⁦6t⁩ לפחות</td><td>נסדק ברדיוס קטן</td></tr>
+<tr><td>⁦Al 7075-⁠T6⁩</td><td>לפי הספק</td><td>קשה מאוד לכיפוף</td></tr>
+<tr><td>טיטניום ⁦Grade 2⁩</td><td>לפי הספק</td><td>יש ספקים שמכופפים בקר</td></tr>
 </table>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)"><span style="color:var(--red)">✗</span> אלומיניום מוקשה שמכופף ברדיוס קטן נסדק בצד החיצוני. עושים כיפוף ניסיון באותו חומר ובאותו עובי.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://blog.fictiv.com/specifications/sheet-metal" target="_blank" rel="noopener">Fictiv</a>, <a href="https://www.thefabricator.com/article/bending/minimum-versus-recommended-inside-bend-radius" target="_blank" rel="noopener">The Fabricator, Minimum radius</a>, <a href="https://www.thefabricator.com/article/bending/how-to-predict-an-air-formed-inside-bend-radius-with-precision" target="_blank" rel="noopener">The Fabricator, 5052-H32</a>, <a href="https://www.thefabricator.com/thefabricator/article/shopmanagement/what-to-know-about-sheet-metal-bend-radius-and-minimum-flange" target="_blank" rel="noopener">The Fabricator, Bend radius</a>, <a href="https://sendcutsend.com/faq/what-are-your-material-bending-specifications/" target="_blank" rel="noopener">SendCutSend</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=sheet%20metal%20minimum%20bend%20radius%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">חיתוך לייזר / פאנצ' — DFM</div>
-<div class="spec-row"><span class="spec-key">חור מינימום</span><span class="spec-val">לייזר: ≥ 0.5t · פאנצ': ≥ 1.0t</span></div>
-<div class="spec-row"><span class="spec-key">רוחב חריץ</span><span class="spec-val">≥ 1.5t — אחרת כלי פאנצ' נשבר</span></div>
-<div class="spec-row"><span class="spec-key">מרחק חור מקצה</span><span class="spec-val">≥ 2t</span></div>
-<div class="spec-row"><span class="spec-key">Tab / Micro-Joint</span><span class="spec-val">0.3–1mm — מחזיק חלק בגיליון ← שבירה ידנית</span></div>
-<div class="spec-row"><span class="spec-key">Kerf Width</span><span class="spec-val">לייזר CO₂: 0.2mm · Fiber: 0.1mm · Plasma: 1.5mm</span></div>
-<div class="spec-row"><span class="spec-key">HAZ</span><span class="spec-val">לייזר: 0.1–0.5mm · Plasma: 2–5mm</span></div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">כללי האצבע, היחסים והעלויות בכרטיס הם הערכה מקובלת ולא נבדקו מול מקור. בדקו מול הספק ומול התקן הרלוונטי.</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">חיתוך לייזר / פאנצ׳ — ⁦DFM⁩</div>
+<div class="spec-row"><span class="spec-key">חור מינימלי</span><span class="spec-val">כעובי הפח. בניקוב נירוסטה ⁦2t⁩</span></div>
+<div class="spec-row"><span class="spec-key">רוחב חריץ</span><span class="spec-val">⁦1.5t⁩ לפחות בניקוב</span></div>
+<div class="spec-row"><span class="spec-key">חור מהקצה</span><span class="spec-val">⁦2t⁩ לפחות</span></div>
+<div class="spec-row"><span class="spec-key">בין לשוניות</span><span class="spec-val">⁦1 mm⁩ או עובי הפח, הגדול מביניהם</span></div>
+<div class="spec-row"><span class="spec-key">⁦Micro-Joint⁩</span><span class="spec-val">גשר קטן שמחזיק את החלק בגיליון ונשבר ביד</span></div>
+<div class="spec-row"><span class="spec-key">אזור מושפע חום</span><span class="spec-val">בלייזר ⁦0.025–⁠0.075 mm⁩</span></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">רוחב החיתוך ⁦(Kerf)⁩ תלוי במכונה ובעובי. התוכנה של הספק מפצה עליו, ולכן משרטטים מידה נומינלית.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://protolabs.com/media/roognect/sheet-metal-tolerances-one-pager-2.pdf" target="_blank" rel="noopener">Protolabs, Sheet metal</a>, <a href="https://www.xometry.com/resources/industry-design-tips/stamping-design-tips/" target="_blank" rel="noopener">Xometry, Stamping</a>, <a href="https://www.xometry.com/resources/sheet/video-10-design-tips-for-sheet-metal-bending" target="_blank" rel="noopener">Xometry, Bending</a>, <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/laser-cutting" target="_blank" rel="noopener">Open University, Laser cutting</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=laser%20cutting%20punching%20design%20for%20manufacturing%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -605,31 +582,33 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="machine-grid">
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">כללי DFM ליציקה</div>
-<div class="spec-row"><span class="spec-key">עובי דופן אחיד</span><span class="spec-val">↓הבדלי עובי ← ↓ Shrinkage + Porosity</span></div>
-<div class="spec-row"><span class="spec-key">עובי מינימום</span><span class="spec-val">Sand: 5mm · Die Cast: 1–2mm · Investment: 1mm</span></div>
-<div class="spec-row"><span class="spec-key">Draft Angle</span><span class="spec-val">Sand: 1–3° · Die Cast: 0.5–2° · Investment: 0.5°</span></div>
-<div class="spec-row"><span class="spec-key">פינות</span><span class="spec-val">R ≥ t/3 פנימי · R ≥ t חיצוני ← ↓Stress Concentration</span></div>
-<div class="spec-row"><span class="spec-key">Undercuts</span><span class="spec-val">הימנע! אם חייב ← Side Core / Collapsible Core</span></div>
-<div class="spec-row"><span class="spec-key">Parting Line</span><span class="spec-val">תכנן שטוח! ← פשט תבנית</span></div>
-<div class="spec-row"><span class="spec-key">סובלנות</span><span class="spec-val">Sand: ±1mm · Die Cast: ±0.1–0.3mm · Investment: ±0.1mm</span></div>
-<div class="spec-row"><span class="spec-key">Machining Stock</span><span class="spec-val">2–5mm לצד על משטחי עיבוד</span></div>
-<div class="tip-box">▸ <b>כלל #1:</b> עובי אחיד! הבדל של ×2 = Shrinkage + Hot Spots<br>▸ <b>Ribs:</b> עובי Rib = 0.6–0.8× עובי דופן<br>▸ <b>Bosses:</b> OD Boss ≤ 2× ID — אחרת Sink</div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">כללי האצבע, היחסים והעלויות בכרטיס הם הערכה מקובלת ולא נבדקו מול מקור. בדקו מול הספק ומול התקן הרלוונטי.</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">כללי ⁦DFM⁩ ליציקה</div>
+<div class="spec-row"><span class="spec-key">עובי אחיד</span><span class="spec-val">יחס בין חתכים סמוכים קטן מ-⁦2:1⁩</span></div>
+<div class="spec-row"><span class="spec-key">דופן, חול</span><span class="spec-val">אלומיניום ⁦3–⁠5 mm⁩, ברזל אפור ⁦3–⁠10 mm⁩, פלדה ⁦8 mm⁩, באורך עד ⁦300 mm⁩</span></div>
+<div class="spec-row"><span class="spec-key">דופן, לחץ</span><span class="spec-val">אלומיניום ⁦0.75–⁠2.2 mm⁩, בשטח דופן עד ⁦500 cm²⁩</span></div>
+<div class="spec-row"><span class="spec-key">שיפוע, חול</span><span class="spec-val">⁦0.5–⁠5°⁩, לפי סוג הדגם. בכיסים כפול</span></div>
+<div class="spec-row"><span class="spec-key">שיפוע, לחץ</span><span class="spec-val">אלומיניום בעומק ⁦25–⁠50 mm⁩: ⁦1.5°⁩ בפנים, חצי מזה בחוץ</span></div>
+<div class="spec-row"><span class="spec-key">רדיוסים, לחץ</span><span class="spec-val">פי ⁦1.5⁩ מעובי הדופן</span></div>
+<div class="spec-row"><span class="spec-key">צלעות, לחץ</span><span class="spec-val">לא עבות מהדופן</span></div>
+<div class="spec-row"><span class="spec-key">תוספת עיבוד</span><span class="spec-val">חול ⁦1.6–⁠5 mm⁩ בצד (עד ⁦300 mm⁩), לחץ ⁦0.25–⁠0.5 mm⁩</span></div>
+<div class="spec-row"><span class="spec-key">חתירות</span><span class="spec-val">להימנע. כל חתירה דורשת גרעין או מגירה</span></div>
+<div class="spec-row"><span class="spec-key">קו חלוקה</span><span class="spec-val">ישר, במישור אחד</span></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)"><span style="color:var(--red)">✗</span> מעבר חד לחתך עבה יוצר נקודה חמה, ובה נקבוביות התכווצות</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://archive.nptel.ac.in/content/storage2/courses/107103012/module2/lec1.pdf" target="_blank" rel="noopener">NPTEL, Sand casting</a>, <a href="https://archive.nptel.ac.in/content/storage2/courses/107103012/module2/lec3.pdf" target="_blank" rel="noopener">NPTEL, Die casting</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=DFM+casting+design+guidelines+draft+angle+wall+thickness+sand+die+cast" target="_blank">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">השוואת שיטות יציקה</div>
-<table style="font-size:10px;margin-top:6px">
-<tr><th>שיטה</th><th>דיוק</th><th>Ra</th><th>עובי Min</th><th>כמות</th><th>עלות תבנית</th></tr>
-<tr><td>Sand Casting</td><td>±1–3mm</td><td>12.5–25</td><td>5mm</td><td>1–1000</td><td>₪500–5K</td></tr>
-<tr><td>Investment (שעווה)</td><td>±0.1–0.5</td><td>1.6–6.3</td><td>1mm</td><td>100–50K</td><td>₪5–50K</td></tr>
-<tr><td>Die Casting</td><td>±0.05–0.3</td><td>0.8–3.2</td><td>1mm</td><td>10K+</td><td>₪50–500K</td></tr>
-<tr><td>Gravity Permanent</td><td>±0.5–1</td><td>3.2–12.5</td><td>3mm</td><td>500–50K</td><td>₪10–50K</td></tr>
-<tr><td>Centrifugal</td><td>±0.5–2</td><td>3.2–12.5</td><td>5mm</td><td>100–10K</td><td>₪5–20K</td></tr>
+<table style="font-size:11px;margin-top:6px">
+<tr><th>שיטה</th><th>סבולת ⁦ISO 8062⁩</th><th>⁦Ra μm⁩</th><th>כמות</th></tr>
+<tr><td>חול</td><td>⁦CT9–⁠CT13⁩</td><td>⁦12.5–⁠50⁩</td><td>מיחידה אחת</td></tr>
+<tr><td>מדויקת</td><td>⁦CT5–⁠CT7⁩</td><td>⁦0.8–⁠3.8⁩</td><td>מ-⁦50⁩</td></tr>
+<tr><td>תבנית קבועה</td><td>⁦CT7–⁠CT9⁩</td><td>⁦1.6–⁠3.2⁩</td><td>מ-⁦500⁩</td></tr>
+<tr><td>לחץ</td><td>⁦CT4–⁠CT6⁩</td><td>⁦0.8–⁠3.2⁩</td><td>כמויות גדולות</td></tr>
 </table>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">כללי האצבע, היחסים והעלויות בכרטיס הם הערכה מקובלת ולא נבדקו מול מקור. בדקו מול הספק ומול התקן הרלוונטי.</div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">מספר ⁦CT⁩ קטן יותר הוא סבולת הדוקה יותר. מחיר התבנית עולה מחול ללחץ.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://uark.pressbooks.pub/mechanicaldesign/chapter/types-of-casting-process-and-excepted-tolerances/" target="_blank" rel="noopener">University of Arkansas</a>, <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/investment-casting-0" target="_blank" rel="noopener">Open University, Investment casting</a>, <a href="https://www.open.edu/openlearn/science-maths-technology/engineering-technology/gravity-die-casting" target="_blank" rel="noopener">Open University, Gravity die casting</a>, <a href="https://help.autodesk.com/cloudhelp/2020/ENU/Inventor-Help/files/GUID-AB89A817-38AB-4DC0-8594-54847FB0034B.htm" target="_blank" rel="noopener">Autodesk Inventor</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=casting%20methods%20comparison%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -641,34 +620,32 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="machine-grid">
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">כללי DFM לריתוך</div>
-<div class="spec-row"><span class="spec-key">גישה למרתך</span><span class="spec-val">↑מרחב = ↑איכות. זווית מינימום 30° למרתך</span></div>
-<div class="spec-row"><span class="spec-key">פילה vs חריץ</span><span class="spec-val">Fillet Weld = פשוט. Groove Weld = ↑חוזק, ↑עלות</span></div>
-<div class="spec-row"><span class="spec-key">גודל פילה</span><span class="spec-val">a = 0.7× עובי דק יותר — לא יותר!</span></div>
-<div class="spec-row"><span class="spec-key">סימטריה</span><span class="spec-val">ריתוך סימטרי ← ↓עיוות. לסירוגין אם אפשר</span></div>
-<div class="spec-row"><span class="spec-key">מינימום ריתוכים</span><span class="spec-val">פחות תפרים = פחות עיוות = פחות NDT = פחות עלות</span></div>
-<div class="spec-row"><span class="spec-key">הימנע מצלבים</span><span class="spec-val">תפרים שנפגשים = ריכוז מאמצים! היסט ≥ 50mm</span></div>
-<div class="spec-row"><span class="spec-key">הכנת קצה</span><span class="spec-val">V/U/J-Groove: לפי פרטי המפרקים המוסמכים מראש ב-AWS D1.1</span></div>
-<div class="spec-row"><span class="spec-key">Back Gouging</span><span class="spec-val">Full Pen ← חייב Back Gouging + ריתוך מצד שני</span></div>
-
-<div class="ba-grid">
-  <div class="ba-bad"><div class="ba-title">❌ לא לעשות</div>ריתוך פילה a=10mm על פלדה 6mm ← Over-weld ← עיוות</div>
-  <div class="ba-good"><div class="ba-title">✅ נכון</div>ריתוך פילה a = 0.7×6 = 4mm ← ← מספיק + ↓עיוות</div>
-</div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">כללי האצבע בכרטיס הם הערכה מקובלת ולא נבדקו מול מקור. מידת הריתוך נקבעת בחישוב חוזק.</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">כללי ⁦DFM⁩ לריתוך</div>
+<div class="spec-row"><span class="spec-key">גישה</span><span class="spec-val">מקום למבער, לאלקטרודה ולעין של הרתך</span></div>
+<div class="spec-row"><span class="spec-key">פילה או חריץ</span><span class="spec-val">פילה בלי הכנת קצה. חריץ לחדירה מלאה</span></div>
+<div class="spec-row"><span class="spec-key">גודל הפילה</span><span class="spec-val">לפי חישוב העומס, לא לפי עובי הפח</span></div>
+<div class="spec-row"><span class="spec-key">עובי גרון</span><span class="spec-val">⁦a = 0.7 × z⁩, כש-⁦z⁩ הוא אורך הניצב</span></div>
+<div class="spec-row"><span class="spec-key">ניצב מינימלי, ⁦AWS D1.1⁩</span><span class="spec-val">עובי עד ⁦6 mm⁩: ניצב ⁦3⁩. עובי ⁦6–⁠12⁩: ניצב ⁦5⁩. עובי ⁦12–⁠20⁩: ניצב ⁦6⁩. מעל ⁦20⁩: ניצב ⁦8⁩</span></div>
+<div class="spec-row"><span class="spec-key">פחות ריתוך</span><span class="spec-val">פח מכופף או פרופיל במקום תפר</span></div>
+<div class="spec-row"><span class="spec-key">חיתוך תפרים</span><span class="spec-val">להרחיק תפרים זה מזה, כי במפגש מצטברים מאמצים</span></div>
+<div class="spec-row"><span class="spec-key">חדירה מלאה</span><span class="spec-val">ריתוך משני צדדים עם ⁦Back Gouging⁩, או מצד אחד עם גב או שורש מתאים</span></div>
+<div class="ba-grid"><div class="ba-bad"><div class="ba-title">❌ לא לעשות</div>ניצב ⁦8 mm⁩ כשהחישוב דורש ⁦6 mm⁩: עוד ⁦78%⁩ חומר ריתוך ויותר עיוות</div><div class="ba-good"><div class="ba-title">✅ נכון</div>ניצב ⁦6 mm⁩ כמו בחישוב, אם הוא מעל המינימום</div></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">כמות החומר גדלה בריבוע הניצב: ⁦(8/6)² = 1.78⁩.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.twi-global.com/technical-knowledge/job-knowledge/design-part-2-091" target="_blank" rel="noopener">TWI, Fillet weld size</a>, <a href="https://www.twi-global.com/technical-knowledge/faqs/faq-how-do-you-determine-the-minimum-size-of-a-fillet-weld" target="_blank" rel="noopener">TWI, AWS D1.1 minimum fillet</a>, <a href="https://aisc.org/steel-solutions-center/engineering-faqs/8.1.-economical-suggestions" target="_blank" rel="noopener">AISC</a>, <a href="https://www.twi-global.com/technical-knowledge/job-knowledge/distortion-prevention-by-design-034" target="_blank" rel="noopener">TWI, Distortion by design</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=DFM+welding+design+guidelines+fillet+weld+size+distortion+control" target="_blank">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange,#fb923c)">עיוות ריתוך — מניעה</div>
-<div class="spec-row"><span class="spec-key">Pre-Set</span><span class="spec-val">כופף נגדי לפני ריתוך ← חוזר לישר אחרי</span></div>
-<div class="spec-row"><span class="spec-key">סדר ריתוך</span><span class="spec-val">מהמרכז החוצה, לסירוגין, סימטרי</span></div>
-<div class="spec-row"><span class="spec-key">Back-Step</span><span class="spec-val">ריתוך בכיוון הפוך ← ↓עיוות אורכי</span></div>
-<div class="spec-row"><span class="spec-key">הידוק</span><span class="spec-val">Jigs + Clamps + Tack Welds — מחזיק צורה</span></div>
-<div class="spec-row"><span class="spec-key">Preheat</span><span class="spec-val">פלדות >25mm / CE>0.45 / T<5°C ← חימום מקדים</span></div>
-<div class="spec-row"><span class="spec-key">PWHT</span><span class="spec-val">הרפיית מאמצים: 595°C לפחות, שעה לכל 25mm (P-No.1, ASME VIII)</span></div>
-<div class="spec-row"><span class="spec-key">Stress Relief</span><span class="spec-val">Vibratory (VSR) — חלופה זולה ל-PWHT</span></div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: טמפרטורת ההחזקה וזמנה לפלדה פחמנית (P-No.1) לפי <a href="https://www.nationalboard.org/PrintPage.aspx?pageID=177" target="_blank" rel="noopener">National Board</a> ו-<a href="https://industrialmonitordirect.com/blogs/knowledgebase/asme-section-viii-div-2-pwht-for-layered-vessel-nozzle-repairs" target="_blank" rel="noopener">Industrial Monitor Direct</a>. ספי החימום המקדים הם ערכים מקובלים ולא נבדקו מול מקור.</div>
+<div class="spec-row"><span class="spec-key">הטיה מראש</span><span class="spec-val">מציבים את החלקים בזווית נגדית, והכיווץ מיישר</span></div>
+<div class="spec-row"><span class="spec-key">איזון</span><span class="spec-val">ריתוך סימטרי סביב הציר הנייטרלי</span></div>
+<div class="spec-row"><span class="spec-key">⁦Back-Step⁩</span><span class="spec-val">קטעים קצרים בכיוון הפוך להתקדמות</span></div>
+<div class="spec-row"><span class="spec-key">קיבוע</span><span class="spec-val">מתקנים, מהדקים ונקודות ריתוך</span></div>
+<div class="spec-row"><span class="spec-key">חימום מקדים</span><span class="spec-val">לפי ה-⁦WPS⁩, הפלדה, העובי והמימן. נועד בעיקר למנוע סדיקה</span></div>
+<div class="spec-row"><span class="spec-key">⁦PWHT⁩</span><span class="spec-val">⁦595°C⁩ לפחות, שעה לכל ⁦25 mm⁩, לפי ⁦ASME VIII⁩ לפלדת ⁦P-⁠No.1⁩</span></div>
+<div class="spec-row"><span class="spec-key">⁦VSR⁩</span><span class="spec-val">הרפיה ברעידות, בעיקר לייצוב מידות לפני עיבוד</span></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)"><span style="color:var(--red)">✗</span> ⁦VSR⁩ אינו תחליף ל-⁦PWHT⁩ שהתקן דורש, למשל במכלי לחץ ובצנרת. הוא לא מרכך את אזור הריתוך.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.twi-global.com/technical-knowledge/job-knowledge/distortion-prevention-by-design-034" target="_blank" rel="noopener">TWI, Distortion by design</a>, <a href="https://www.twi-global.com/technical-knowledge/job-knowledge/distortion-control-prevention-by-fabrication-techniques-036" target="_blank" rel="noopener">TWI, Fabrication techniques</a>, <a href="https://www.twi-global.com/technical-knowledge/job-knowledge/distortion-prevention-by-pre-setting-pre-bending-or-use-of-restraint-035" target="_blank" rel="noopener">TWI, Pre-setting</a>, <a href="https://www.nationalboard.org/PrintPage.aspx?pageID=177" target="_blank" rel="noopener">National Board</a>, <a href="https://industrialmonitordirect.com/blogs/knowledgebase/asme-section-viii-div-2-pwht-for-layered-vessel-nozzle-repairs" target="_blank" rel="noopener">Industrial Monitor Direct</a>, <a href="https://www.twi-global.com/technical-knowledge/faqs/faq-is-vibratory-stress-relief-as-effective-as-thermal-stress-relief" target="_blank" rel="noopener">TWI, VSR</a>, <a href="https://app.aws.org/forum/topic_show.pl?tid=11861" target="_blank" rel="noopener">AWS Forum, VSR</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=weld%20distortion%20prevention%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -679,51 +656,49 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="card"><div class="ctitle">💰 סובלנות ועלות — Tolerance vs. Cost</div>
 <div class="machine-grid">
 
-<div class="machine-card" style="grid-column:span 2">
-<div class="mc-title" style="color:var(--orange,#fb923c)">עלות יחסית לפי דרגת סובלנות</div>
-<div style="overflow-x:auto"><table style="font-size:11px;margin-top:6px">
-<tr><th>IT Grade</th><th>סובלנות ⌀25mm</th><th>שיטה נדרשת</th><th>עלות יחסית</th><th>Ra אופייני</th></tr>
-<tr><td>IT14</td><td>±0.26mm</td><td>חיתוך / ניסור</td><td style="color:var(--green)">×1</td><td>12.5–25μm</td></tr>
-<tr><td>IT12</td><td>±0.105mm</td><td>חריטה גסה</td><td style="color:var(--green)">×1.5</td><td>6.3–12.5μm</td></tr>
-<tr><td>IT11</td><td>±0.065mm</td><td>כרסום / חריטה</td><td style="color:var(--green)">×2</td><td>3.2–6.3μm</td></tr>
-<tr><td>IT9</td><td>±0.026mm</td><td>חריטה / כרסום גמר</td><td>×3</td><td>1.6–3.2μm</td></tr>
-<tr><td>IT8</td><td>±0.016mm</td><td>חריטה גמר / Reaming</td><td>×4</td><td>0.8–1.6μm</td></tr>
-<tr><td>IT7</td><td>±0.010mm</td><td>שחיקה / Reaming / Boring</td><td style="color:var(--orange,#fb923c)">×6</td><td>0.4–0.8μm</td></tr>
-<tr><td>IT6</td><td>±0.006mm</td><td>שחיקה / Fine Boring</td><td style="color:var(--red)">×10</td><td>0.2–0.4μm</td></tr>
-<tr><td>IT5</td><td>±0.004mm</td><td>שחיקה + לאפינג</td><td style="color:var(--red)">×20</td><td>0.1–0.2μm</td></tr>
-<tr><td>IT4</td><td>±0.003mm</td><td>לאפינג / Superfinish</td><td style="color:var(--red)">×40+</td><td>0.05–0.1μm</td></tr>
-</table></div>
-<div class="tip-box">▸ <b>כל דרגת IT = ×1.5–2 בעלות!</b><br>▸ IT11 (ISO 2768-m כללי) = מספיק ל-90% מהמידות<br>▸ IT7 רק להתאמות ומשטחי אטימה<br>▸ IT5 ומטה = רק מסבים, Gauges, חלקי דיוק</div>
-<a href="https://www.youtube.com/results?search_query=tolerance%20cost%20relationship%20manufacturing%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
+<div class="machine-card">
+<div class="mc-title" style="color:var(--orange,#fb923c)">דרגות ⁦IT⁩ ושיטת הייצור</div>
+<table style="font-size:11px;margin-top:6px">
+<tr><th>דרגה</th><th>רוחב ב-⁦⌀25⁩</th><th>כ-⁦±⁩</th><th>שיטה אופיינית</th></tr>
+<tr><td>⁦IT14⁩</td><td>⁦0.52 mm⁩</td><td>⁦±0.26⁩</td><td>יציקת לחץ</td></tr>
+<tr><td>⁦IT12⁩</td><td>⁦0.21 mm⁩</td><td>⁦±0.105⁩</td><td>עיבוד גס, כבישה</td></tr>
+<tr><td>⁦IT11⁩</td><td>⁦0.13 mm⁩</td><td>⁦±0.065⁩</td><td>קידוח</td></tr>
+<tr><td>⁦IT8⁩</td><td>⁦0.033 mm⁩</td><td>⁦±0.0165⁩</td><td>חריטה וכרסום בגמר</td></tr>
+<tr><td>⁦IT7⁩</td><td>⁦0.021 mm⁩</td><td>⁦±0.0105⁩</td><td>גמר מדויק, רימר, ⁦Broaching⁩</td></tr>
+<tr><td>⁦IT6⁩</td><td>⁦0.013 mm⁩</td><td>⁦±0.0065⁩</td><td>השחזה, הונינג</td></tr>
+<tr><td>⁦IT5⁩</td><td>⁦0.009 mm⁩</td><td>⁦±0.0045⁩</td><td>השחזה מדויקת, לפינג</td></tr>
+</table>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">הרוחב הוא לקוטר ⁦18–⁠30 mm⁩. סובלנות כללית ⁦ISO 2768-⁠m⁩ באותו גודל היא ⁦±0.2 mm⁩, כלומר רחבה מ-⁦IT12⁩.<br><span style="color:var(--red)">✗</span> סובלנות הדוקה מייקרת בייצור, במדידה ובפסילות. אין מקדם אחד שנכון לכל חלק, ולכן מבקשים הצעת מחיר לשתי דרגות.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://engineersedge.com/mechanical,045tolerances/formulas_international_tolerance_it_grades__15523.htm" target="_blank" rel="noopener">Engineers Edge, IT grades</a>, <a href="https://faculty.ksu.edu.sa/sites/default/files/iso_fit_tables_ams_feb13_16.pdf" target="_blank" rel="noopener">King Saud University, ISO fits</a>, <a href="https://kesugroup.com/?p=4406" target="_blank" rel="noopener">Kesu</a>, <a href="https://uk.misumi-ec.com/en/techblog/technical-guide/tolerance-classes-according-to-iso-22081-and-din-iso-2768-optimal-use-of-general-tolerances" target="_blank" rel="noopener">MISUMI, ISO 2768</a>, <a href="https://www.protolabs.com/resources/design-tips/fine-tuning-tolerances-for-cnc-machined-parts/" target="_blank" rel="noopener">Protolabs, Tolerances</a>.</div>
+<a href="https://www.youtube.com/results?search_query=tolerance%20cost%20relationship%20manufacturing%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
+</div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">Ra — עלות יחסית</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">⁦Ra⁩ — השפעה על העלות</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>Ra (μm)</th><th>שיטה</th><th>עלות</th><th>מתי</th></tr>
-<tr><td>25</td><td>חיתוך / ניסור</td><td style="color:var(--green)">×1</td><td>לא נראה</td></tr>
-<tr><td>6.3</td><td>חריטה / כרסום</td><td style="color:var(--green)">×1.5</td><td>כללי</td></tr>
-<tr><td>3.2</td><td>חריטת גמר</td><td>×2</td><td>התאמת מעבר</td></tr>
-<tr><td>1.6</td><td>גמר מדויק</td><td>×3</td><td>אטמים, O-Ring</td></tr>
-<tr><td>0.8</td><td>שחיקה</td><td style="color:var(--orange,#fb923c)">×5</td><td>התאמת לחץ</td></tr>
-<tr><td>0.4</td><td>שחיקה + גמר</td><td style="color:var(--red)">×10</td><td>מסבים</td></tr>
-<tr><td>0.2</td><td>לאפינג</td><td style="color:var(--red)">×20</td><td>שסתומים, Gauges</td></tr>
-<tr><td>0.05</td><td>Superfinish</td><td style="color:var(--red)">×50+</td><td>גלגורות, מדחסים</td></tr>
+<tr><th>⁦Ra μm⁩</th><th>מראה</th><th>השפעה על העלות</th><th>שימוש</th></tr>
+<tr><td>⁦3.2⁩</td><td>סימני כלי ברורים</td><td>קו הבסיס</td><td>גופים, תושבות, משטחים פנימיים</td></tr>
+<tr><td>⁦1.6⁩</td><td>סימנים קלים</td><td>קטנה</td><td>חלקים כלליים, החלקה בעומס קל</td></tr>
+<tr><td>⁦0.8⁩</td><td>חלק למגע</td><td>בינונית</td><td>מסבים, אטימה</td></tr>
+<tr><td>⁦0.4⁩</td><td>כמעט מבריק</td><td>הגבוהה ביותר, לרוב בתהליך גמר נוסף</td><td>אטם לחץ, סיבוב מהיר</td></tr>
 </table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://www.protolabs.com/resources/design-tips/fine-tuning-tolerances-for-cnc-machined-parts/" target="_blank" rel="noopener">Protolabs, Tolerances</a>. הדירוג הוא של ספק אחד, בעיבוד ⁦CNC⁩.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=surface%20roughness%20cost%20relationship%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">GD&T — עלות לפי סוג</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">כמה סובלנות מיקום צריך בורג?</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>GD&T</th><th>0.1mm</th><th>0.05mm</th><th>0.02mm</th><th>0.01mm</th></tr>
-<tr><td>Flatness</td><td style="color:var(--green)">×1</td><td>×2</td><td style="color:var(--orange,#fb923c)">×5</td><td style="color:var(--red)">×15</td></tr>
-<tr><td>Cylindricity</td><td style="color:var(--green)">×1.5</td><td>×3</td><td style="color:var(--orange,#fb923c)">×8</td><td style="color:var(--red)">×20</td></tr>
-<tr><td>Position</td><td style="color:var(--green)">×1</td><td>×2</td><td style="color:var(--orange,#fb923c)">×5</td><td style="color:var(--red)">×12</td></tr>
-<tr><td>Runout</td><td style="color:var(--green)">×1.5</td><td>×3</td><td style="color:var(--orange,#fb923c)">×6</td><td style="color:var(--red)">×15</td></tr>
-<tr><td>Profile</td><td>×2</td><td>×4</td><td style="color:var(--red)">×10</td><td style="color:var(--red)">×25</td></tr>
+<tr><th>בורג</th><th>חור ⁦ISO 273⁩ בינוני</th><th>עם אום: לכל חלק</th><th>מוברג לחלק: לכל חלק</th></tr>
+<tr><td>⁦M4⁩</td><td>⁦⌀4.5⁩</td><td>⁦⌀0.5⁩</td><td>⁦⌀0.25⁩</td></tr>
+<tr><td>⁦M6⁩</td><td>⁦⌀6.6⁩</td><td>⁦⌀0.6⁩</td><td>⁦⌀0.3⁩</td></tr>
+<tr><td>⁦M8⁩</td><td>⁦⌀9.0⁩</td><td>⁦⌀1.0⁩</td><td>⁦⌀0.5⁩</td></tr>
+<tr><td>⁦M10⁩</td><td>⁦⌀11.0⁩</td><td>⁦⌀1.0⁩</td><td>⁦⌀0.5⁩</td></tr>
 </table>
-<div class="tip-box">▸ <b>Position ⌀0.1 MMC:</b> בורג M6 ב-Clearance Hole — מספיק בהחלט!<br>▸ <b>Position ⌀0.02:</b> רק התאמות מסבים ← שחיקה חובה<br>▸ <b>שאל: מה קורה אם הסובלנות 2× יותר רחבה? כלום? ← הרחב!</b></div>
-<a href="https://www.youtube.com/results?search_query=GD%26T%20cost%20impact%20manufacturing%20tolerance" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">עם אום ⁦(Floating)⁩: ⁦T = H − F⁩. מוברג ⁦(Fixed)⁩: ⁦T1 + T2 = H − F⁩, וכאן חולק שווה. ⁦H⁩ הוא החור הקטן ביותר, ⁦F⁩ הבורג הגדול ביותר, והסובלנות ב-Ⓜ.<br><span style="color:var(--red)">✗</span> בבורג מוברג משתמשים באזור סובלנות מוקרן Ⓟ, כי הבורג יכול לעמוד בזווית<br><span style="color:var(--green)">✓</span> בחור גדול יותר יש יותר סובלנות, והחלק זול יותר</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://eng-tips.com/threads/fixed-and-floating-fastener-fit-formulas.110414" target="_blank" rel="noopener">Eng-Tips, ASME Y14.5 Appendix B</a>, <a href="https://help.solidworks.com/2019/english/SolidWorks/tolanalyst/c_fixed_and_floating_fasteners.htm" target="_blank" rel="noopener">SOLIDWORKS</a>, <a href="https://www.albanycountyfasteners.com/media/6b/b8/g0/1764944339/clearance-hole-chart.pdf" target="_blank" rel="noopener">ISO 273 (Albany County Fasteners)</a>.</div>
+<a href="https://www.youtube.com/results?search_query=GD%26T%20cost%20impact%20manufacturing%20tolerance" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
+</div>
 
 </div></div></div>
 
@@ -733,48 +708,42 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="machine-grid">
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">עקרונות DFA</div>
-<div class="spec-row"><span class="spec-key">צמצם חלקים</span><span class="spec-val">כל חלק = רכש + מלאי + הרכבה + תקלה. ↓חלקים = ↓עלות</span></div>
-<div class="spec-row"><span class="spec-key">3 שאלות</span><span class="spec-val">1) נע ביחס לשכנים? 2) חומר שונה? 3) נדרש לפירוק? אם לא — אחד!</span></div>
-<div class="spec-row"><span class="spec-key">כיוון הרכבה</span><span class="spec-val">Z-Axis בלבד! הימנע מהפיכות ← ↓זמן ← ↓טעויות</span></div>
-<div class="spec-row"><span class="spec-key">Self-Locating</span><span class="spec-val">חלקים שמתמקמים לבד — Chamfer Lead-In, Snap-Fit</span></div>
-<div class="spec-row"><span class="spec-key">Poka-Yoke</span><span class="spec-val">א-סימטריה מכוונת ← הרכבה נכונה אחת בלבד!</span></div>
-<div class="spec-row"><span class="spec-key">סטנדרטיזציה</span><span class="spec-val">בורג M5 בכל מקום — לא M3+M4+M5+M6!</span></div>
-<div class="spec-row"><span class="spec-key">גישה</span><span class="spec-val">מפתח/מברג צריך מרחב! ≥ 20mm סביב בורג</span></div>
-<div class="spec-row"><span class="spec-key">Snap-Fit</span><span class="spec-val">עדיף על בורג! ← ← 0 חלקי רכש, הרכבה מיידית</span></div>
-<div class="tip-box">▸ <b>Boothroyd-Dewhurst:</b> ← שיטת DFA מוכחת — מחשבת זמן הרכבה לחלק<br>▸ <b>כלל אצבע:</b> ↓50% חלקים = ↓30% עלות ← ← ← ROI מיידי<br>▸ <b>בורג = 6 שניות.</b> Snap-Fit = 1.5 שניות. ← ×4 מהיר</div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">כללי האצבע, היחסים והעלויות בכרטיס הם הערכה מקובלת ולא נבדקו מול מקור. בדקו מול הספק ומול התקן הרלוונטי.</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">עקרונות ⁦DFA⁩</div>
+<div class="spec-row"><span class="spec-key">פחות חלקים</span><span class="spec-val">כל חלק דורש רכש, מלאי, הרכבה ובדיקה</span></div>
+<div class="spec-row"><span class="spec-key">⁦3⁩ שאלות</span><span class="spec-val">האם הוא זז ביחס לאחרים? חייב חומר אחר? חייב להיות נפרד כדי להרכיב או לפרק?</span></div>
+<div class="spec-row"><span class="spec-key">אם שלוש פעמים לא</span><span class="spec-val">החלק מועמד לאיחוד עם שכנו</span></div>
+<div class="spec-row"><span class="spec-key">כיוון אחד</span><span class="spec-val">הרכבה מלמעלה, בלי להפוך</span></div>
+<div class="spec-row"><span class="spec-key">מיקום עצמי</span><span class="spec-val">שיפוע מנחה, פין או מדרגה</span></div>
+<div class="spec-row"><span class="spec-key">סטנדרטיזציה</span><span class="spec-val">מעט סוגי ברגים בכל המכלול</span></div>
+<div class="spec-row"><span class="spec-key">גישה</span><span class="spec-val">מקום לכלי ולתנועה שלו, וקו ראייה</span></div>
+<div class="spec-row"><span class="spec-key">⁦Snap-Fit⁩</span><span class="spec-val">חוסך ברגים, אם החומר גמיש והפירוק נדיר</span></div>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">יעילות התכן לפי ⁦Boothroyd Dewhurst⁩: ⁦E = 3 × NM / TM⁩. ⁦NM⁩ הוא מספר החלקים המזערי, ⁦TM⁩ זמן ההרכבה בשניות.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://ieda.ust.hk/dfaculty/ajay/courses/ielm317/lecs/dfm/dfm.pdf" target="_blank" rel="noopener">HKUST, Boothroyd Dewhurst DFA</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=DFA+design+for+assembly+Boothroyd+Dewhurst+reduce+parts+count+poka+yoke" target="_blank">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">Poka-Yoke — מניעת טעויות</div>
-<div class="spec-row"><span class="spec-key">פין מיקום</span><span class="spec-val">2 פינים — 1 עגול + 1 Diamond ← מיקום חד-ערכי</span></div>
-<div class="spec-row"><span class="spec-key">א-סימטריה</span><span class="spec-val">מפתח / חריץ / בליטה ← כיוון יחיד להרכבה</span></div>
-<div class="spec-row"><span class="spec-key">צבעי קידוד</span><span class="spec-val">מחבר אדום ← שקע אדום. לא ניתן לטעות</span></div>
-<div class="spec-row"><span class="spec-key">מידות שונות</span><span class="spec-val">חיבור A = ⌀8, חיבור B = ⌀10. לא ניתן להחליף</span></div>
-<div class="spec-row"><span class="spec-key">D-Sub / USB</span><span class="spec-val">מבנה טרפזי / א-סימטרי ← כיוון יחיד</span></div>
-
-<div class="ba-grid">
-  <div class="ba-bad"><div class="ba-title">❌ לא לעשות</div>חלק סימטרי ← העובד מרכיב הפוך 50% מהזמן</div>
-  <div class="ba-good"><div class="ba-title">✅ נכון</div>בליטה/חריץ בצד אחד ← הרכבה נכונה 100% מהזמן</div>
-</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">⁦Poka-Yoke⁩ — מניעת טעויות</div>
+<div class="spec-row"><span class="spec-key">פיני מיקום</span><span class="spec-val">פין עגול ופין יהלום קובעים מקום וכיוון</span></div>
+<div class="spec-row"><span class="spec-key">חוסר סימטריה</span><span class="spec-val">בליטה, חריץ או חור מוזז מאפשרים כיוון אחד</span></div>
+<div class="spec-row"><span class="spec-key">מידות שונות</span><span class="spec-val">שני חיבורים בקוטר שונה לא מתחלפים</span></div>
+<div class="spec-row"><span class="spec-key">צבע</span><span class="spec-val">עוזר לעובד, אבל לא חוסם טעות</span></div>
+<div class="spec-row"><span class="spec-key">מחבר ⁦D-⁠Sub⁩</span><span class="spec-val">מעטפת בצורת ⁦D⁩ נכנסת בכיוון אחד</span></div>
+<div class="ba-grid"><div class="ba-bad"><div class="ba-title">❌ לא לעשות</div>חלק שנראה סימטרי אבל אינו: אפשר להרכיב אותו הפוך</div><div class="ba-good"><div class="ba-title">✅ נכון</div>סימטרי לגמרי, או לא סימטרי בצורה ברורה</div></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://en.wikipedia.org/wiki/Poka-yoke" target="_blank" rel="noopener">Wikipedia, Poka-yoke</a>, <a href="https://uk.misumi-ec.com/en/techblog/general-info/test-technology-positioning" target="_blank" rel="noopener">MISUMI</a>, <a href="https://ieda.ust.hk/dfaculty/ajay/courses/ielm317/lecs/dfm/dfm.pdf" target="_blank" rel="noopener">HKUST, Boothroyd Dewhurst DFA</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=poka+yoke+examples+manufacturing+assembly+mistake+proofing+design" target="_blank">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--orange,#fb923c)">זמני הרכבה — Boothroyd-Dewhurst</div>
+<div class="mc-title" style="color:var(--orange,#fb923c)">זמני הרכבה — דוגמה</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>פעולה</th><th>זמן (שניות)</th><th>הערה</th></tr>
-<tr><td>הנחה מלמעלה</td><td>1.5</td><td>הכי קל</td></tr>
-<tr><td>הנחה + מיקום</td><td>3.0</td><td>Self-Locate = 1.5</td></tr>
-<tr><td>בורג + מברג</td><td>6.0</td><td>×כמות בורגים!</td></tr>
-<tr><td>בורג + מומנט</td><td>8.0</td><td>מפתח מומנט</td></tr>
-<tr><td>Snap-Fit</td><td>1.5</td><td>↑↑מהיר!</td></tr>
-<tr><td>Press-Fit</td><td>4.0</td><td>+הידראולי</td></tr>
-<tr><td>הפיכת חלק</td><td>4.5</td><td>הימנע!</td></tr>
-<tr><td>Adhesive</td><td>10.0+</td><td>+זמן ייבוש</td></tr>
+<tr><th>פעולה</th><th>זמן</th><th>הערה</th></tr>
+<tr><td>הכנסה פשוטה</td><td>⁦1.5 s⁩</td><td>רוב החלקים בדוגמה</td></tr>
+<tr><td>הכנסה קשה יותר</td><td>⁦4.0–⁠6.5 s⁩</td><td>בוכנה, מכסה</td></tr>
+<tr><td>הברגת בורג</td><td>⁦8.0 s⁩</td><td>ועוד ⁦1.8 s⁩ לאחיזה</td></tr>
 </table>
+<div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">הזמנים מדוגמת בוכנה בשיטת ⁦Boothroyd Dewhurst⁩. הם תלויים בגודל, בצורה ובגישה, ולכן מודדים בהרכבה שלכם.<br><span style="color:var(--green)">✓</span> בדוגמה, בורג אחד לוקח בערך כמו שש הכנסות פשוטות</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://ieda.ust.hk/dfaculty/ajay/courses/ielm317/lecs/dfm/dfm.pdf" target="_blank" rel="noopener">HKUST, Boothroyd Dewhurst DFA</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=Boothroyd%20Dewhurst%20design%20for%20assembly%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 

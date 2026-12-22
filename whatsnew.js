@@ -12,6 +12,16 @@
    "en": "Values checked against sources",
    "items": [
     {
+     "he": "תכן לייצור, תיקון בטיחות: הרפיית מאמצים ברעידות (⁦VSR⁩) אינה תחליף ל-⁦PWHT⁩ שהתקן דורש, למשל במכלי לחץ. בדף נכתב שזו חלופה",
+     "en": "Design for manufacturing, safety correction: vibratory stress relief (VSR) does not replace PWHT required by a code, for example in pressure vessels. The page called it an alternative",
+     "u": "dfm.html"
+    },
+    {
+     "he": "תכן לייצור: כל הלשוניות נכתבו מחדש עם מקורות. תוקנו רדיוס הכיפוף של ⁦6061-T6⁩ (לפחות ⁦6t⁩), סוגי החריצים ב-⁦DIN 509⁩ וגודל ריתוך פילה. נוספה טבלה: כמה סובלנות מיקום צריך בורג. מחירים ומקדמי עלות בלי מקור הוסרו",
+     "en": "Design for manufacturing: all tabs rewritten with sources. The bend radius of 6061-T6 (at least 6t), the DIN 509 groove types and the fillet weld size were corrected. New table: how much position tolerance a bolt needs. Prices and cost factors without a source were removed",
+     "u": "dfm.html"
+    },
+    {
      "he": "עיבוד שבבי בטכנולוגיות ייצור: חריטה, כרסום, קידוח, השחזה, כלים, ⁦G-code⁩, אחיזה, קירור ומדידה נכתבו מחדש עם מקורות. נוספה אזהרה להגביל סל\"ד ב-⁦G50⁩ לפני ⁦G96⁩, ותוקנו נוסחת ההספק בכרסום ודוגמת חיי הכלי",
      "en": "Machining in manufacturing technologies: turning, milling, drilling, grinding, tools, G-code, workholding, coolant and measurement rewritten with sources. A warning to limit rpm with G50 before G96 was added, and the milling power formula and the tool life example were corrected",
      "u": "mfgtech.html"
