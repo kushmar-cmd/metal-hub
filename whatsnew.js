@@ -22,9 +22,18 @@
      "u": "fasteners.html"
     },
     {
+     "he": "מסבים, תיקון: מחשבון מרווח חידוש הגריז נתן מרווח קצר פי ⁦10⁩. מקדמי סוג המסב תוקנו לפי ⁦Noria⁩: ⁦10⁩ לכדורים, ⁦5⁩ לגלילים ו-⁦1⁩ לחרוטיים",
+     "en": "Bearings, correction: the regreasing interval calculator gave an interval 10 times too short. The bearing-type factors now follow Noria: 10 for ball, 5 for cylindrical and 1 for tapered",
+     "u": "bearings.html"
+    },
+    {
      "he": "אטמים, תיקון: טבלת חריצי ה-⁦O-Ring⁩ הוחלפה בערכים של ⁦Parker⁩ ושל ⁦ERIKS⁩. העומק היה שגוי בחוטים דקים ובחוט ⁦6.99⁩",
      "en": "Seals, correction: the O-Ring groove table was replaced with Parker and ERIKS values. The depth was wrong for thin cords and for the 6.99 cord",
      "u": "seals.html"
+    },
+    {
+     "he": "מקורות: נבדקו כל קישורי המקור באתר, ו-⁦114⁩ קישורים שבורים טופלו: רובם הוחלפו בכתובת חדשה, בעותק שמור או במקור אחר",
+     "en": "Sources: every source link on the site was checked, and 114 broken links were handled: most were replaced with a new address, an archived copy or another source"
     },
     {
      "he": "מקורות: ⁦27⁩ קישורים לאתרי העלאת מסמכים הוחלפו במקורות יציבים, כמו ⁦KHK⁩, ⁦DeFelsko⁩, ⁦TWI⁩ ו-⁦Machinery's Handbook⁩",

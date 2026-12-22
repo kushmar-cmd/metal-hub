@@ -288,7 +288,7 @@
       step(T('3. חיי מסב', '3. Rating life'), fl('', 'L10 = (C/P)³ = (' + r(C, 0) + '/' + r(P, 0) + ')³ = ' + r(L10, 1) + ' × 10⁶ rev') + fl('', 'L10h = L10·10⁶ / (60·' + r(n, 0) + ') = ' + r(L10h, 0) + ' h')) +
       step(T('4. בדיקה סטטית', '4. Static check'), fl('', 'P0 = max(0.5·Fr + 0.26·Fa, Fr) = ' + r(P0, 0) + ' N') + fl('', 's0 = C0/P0 = ' + r(C0, 0) + '/' + r(P0, 0) + ' = ' + r(s0, 2))) +
       step(T('5. פרמטר מהירות', '5. Speed parameter'), fl('', 'dm = (25 + 52)/2 = ' + r(dm, 1) + ' mm') + fl('', 'n·dm = ' + r(ndm, 0) + ' mm/min')) +
-      '<p class="ex-res">L10h ≈ ' + L(r(L10h, 0)) + T(' שעות', ' h') + '</p>' +
+      '<p class="ex-res">' + L('L10h ≈ ' + (r(L10h, 0))) + T(' שעות', ' h') + '</p>' +
       '<p class="ex-demo">' + T('משווים לחיים הנדרשים בטבלה שבלשונית "חיי מסב" (למשל ⁦20,000–30,000⁩ שעות לתעשייה במשמרת אחת). את ⁦n·dm⁩ משווים לגבול המהירות שבקטלוג ולסוג הסיכה.', 'Compare with the required life in the "Bearing life" tab table (for example 20,000–30,000 h for single-shift industry). Compare n·dm with the catalogue speed limit and the lubrication type.') + '</p>';
   };
   CALC['relube-ex'] = function (c) {
@@ -366,7 +366,7 @@
       step(T('1. מרכז ורדיוס', '1. Centre and radius'), fl('C', '(σx + σy)/2 = ' + r(C, 1) + ' MPa') + fl('R', '√(((σx − σy)/2)² + τxy²) = ' + r(R, 1) + ' MPa')) +
       step(T('2. מאמצים ראשיים', '2. Principal stresses'), fl('σ1', 'C + R = ' + r(s1, 1) + ' MPa') + fl('σ2', 'C − R = ' + r(s2, 1) + ' MPa') + fl('τmax', 'R = ' + r(R, 1) + ' MPa') + fl('θp', '½·atan(2τxy/(σx − σy)) = ' + r(th, 1) + '°')) +
       step(T('3. פון מיזס ומקדם ביטחון', '3. Von Mises and safety factor'), fl('', 'σvm = √(σ1² − σ1·σ2 + σ2²) = ' + r(vm, 1) + ' MPa') + fl('', 'n = Sy/σvm = ' + r(Sy, 0) + '/' + r(vm, 1) + ' = ' + (isFinite(n) ? r(n, 2) : '∞')) +
-        '<p class="ex-res">n = ' + L(isFinite(n) ? r(n, 2) : '∞') + '</p>' + para('אותה תוצאה מ-⁦√(σx² − σx·σy + σy² + 3·τxy²)⁩, בלי לחשב קודם את המאמצים הראשיים.', 'The same result comes from √(σx² − σx·σy + σy² + 3·τxy²) without first finding the principal stresses.'));
+        '<p class="ex-res">' + L('n = ' + (isFinite(n) ? r(n, 2) : '∞')) + '</p>' + para('אותה תוצאה מ-⁦√(σx² − σx·σy + σy² + 3·τxy²)⁩, בלי לחשב קודם את המאמצים הראשיים.', 'The same result comes from √(σx² − σx·σy + σy² + 3·τxy²) without first finding the principal stresses.'));
   };
   CALC['rod-ex'] = function (c) {
     var out = c.querySelector('[data-ex="out"]'), F = num(c, 'f'), d = num(c, 'd'), l = num(c, 'l'), E = num(c, 'e'), Sy = num(c, 'sy');
@@ -395,7 +395,7 @@
     out.innerHTML =
       step(T('1. קשיחות ומסה ליחידת אורך', '1. Stiffness and mass per length'), fl('I', 'b·h³/12 = ' + r(I, 1) + ' mm⁴') + fl('EI', r(EI, 2) + ' N·m²') + fl('ρA', r(mu, 3) + ' kg/m')) +
       step(T('2. תדרים עצמיים', '2. Natural frequencies'), fl('', 'f = (βL)²/(2π) · √(EI/(ρA·L⁴))') + fl('f1', r(fr[0], 1) + ' Hz') + fl('f2', r(fr[1], 1) + ' Hz') + fl('f3', r(fr[2], 1) + ' Hz')) +
-      '<p class="ex-res">f1 ≈ ' + L(r(fr[0], 1) + ' Hz') + '</p>' +
+      '<p class="ex-res">' + L('f1 ≈ ' + (r(fr[0], 1) + ' Hz')) + '</p>' +
       '<p class="ex-demo">' + T('הכפלת האורך מורידה את התדר פי ⁦4⁩. מסה בקצה (כלי, חיישן) מורידה אותו עוד, והנוסחה כאן לא כוללת אותה.', 'Doubling the length lowers the frequency 4 times. A mass at the tip (a tool, a sensor) lowers it further, and this formula does not include it.') + '</p>';
   };
   /* ---------- batch 6: quality tools, SPC, heat treatment, coatings, corrosion ---------- */
@@ -460,7 +460,7 @@
         fl('Cpk', 'min(USL − μ, μ − LSL)/(3σ) = ' + sig(Math.min(du, dl), 4) + '/(3 × ' + sig(sw, 4) + ') = ' + r(cpk, 2))) +
       step(T('2. ביצועים ארוכי טווח', '2. Long-term performance'), fl('Pp', sig(W, 4) + '/(6 × ' + sig(so, 4) + ') = ' + r(pp, 2)) + fl('Ppk', sig(Math.min(du, dl), 4) + '/(3 × ' + sig(so, 4) + ') = ' + r(ppk, 2))) +
       step(T('3. פסולים צפויים (התפלגות נורמלית, ⁦σ⁩ כללי)', '3. Expected rejects (normal distribution, overall σ)'), fl('> USL', 'z = ' + r(du / so, 2) + ' → ' + sig(pu * 1e6, 3) + ' ppm') + fl('< LSL', 'z = ' + r(dl / so, 2) + ' → ' + sig(plo * 1e6, 3) + ' ppm')) +
-      '<p class="ex-res">Cpk = ' + L(r(cpk, 2)) + ' · Ppk = ' + L(r(ppk, 2)) + ' · ' + L(sig(ppm, 3) + ' ppm') + '</p><p class="ex-demo">' + verdict + '</p>';
+      '<p class="ex-res">' + L('Cpk = ' + (r(cpk, 2))) + ' · ' + L('Ppk = ' + (r(ppk, 2))) + ' · ' + L(sig(ppm, 3) + ' ppm') + '</p><p class="ex-demo">' + verdict + '</p>';
   };
   CALC['dpmo-ex'] = function (c) {
     var out = c.querySelector('[data-ex="out"]'), D = num(c, 'd'), U = num(c, 'u'), O = num(c, 'o');
@@ -488,7 +488,7 @@
       step(T('1. הסתברות קבלה', '1. Probability of acceptance'), fl('Pa', 'Σ C(' + n + ',d)·' + r(p, 4) + 'ᵈ·' + r(1 - p, 4) + '^(' + n + '−d), d = 0…' + cc + ' = ' + r(pa, 3))) +
       step(T('2. נקודות על עקומת ⁦OC⁩', '2. Points on the OC curve'), fl('Pa = 0.95', 'p = ' + r(100 * p95, 2) + '%') + fl('Pa = 0.10', 'p = ' + r(100 * p10, 2) + '%') +
         para('מנות עם פחות פגומים מהנקודה הראשונה מתקבלות כמעט תמיד; מנות עם יותר מהשנייה נדחות כמעט תמיד. ביניהן התוכנית לא מבחינה טוב.', 'Lots better than the first point are almost always accepted; lots worse than the second are almost always rejected. In between the plan does not discriminate well.')) +
-      '<p class="ex-res">Pa = ' + L(r(100 * pa, 1) + '%') + '</p>';
+      '<p class="ex-res">' + L('Pa = ' + (r(100 * pa, 1) + '%')) + '</p>';
   };
   CALC['chd-ex'] = function (c) {
     var out = c.querySelector('[data-ex="out"]'), D = [0.1, 0.3, 0.5, 0.7, 0.9, 1.1, 1.3], H = [], lim = num(c, 'lim'), i;
@@ -501,7 +501,7 @@
     out.innerHTML =
       step(T('1. מוצאים את המעבר', '1. Find the crossing'), fl('', D[i] + ' mm: ' + H[i] + ' HV ≥ ' + lim) + fl('', D[i + 1] + ' mm: ' + H[i + 1] + ' HV < ' + lim)) +
       step(T('2. אינטרפולציה ליניארית', '2. Linear interpolation'), fl('', 'CHD = d1 + (H1 − HL)·(d2 − d1)/(H1 − H2)') + fl('', '= ' + D[i] + ' + (' + H[i] + ' − ' + lim + ') × ' + r(D[i + 1] - D[i], 1) + '/(' + H[i] + ' − ' + H[i + 1] + ') = ' + r(d, 3) + ' mm')) +
-      '<p class="ex-res">CHD ≈ ' + L(r(d, 2) + ' mm') + '</p><p class="ex-demo">' + T('צפיפות המדידות קובעת את הדיוק: מודדים צפוף יותר ליד הגבול.', 'The reading spacing sets the accuracy: measure more closely near the limit.') + '</p>';
+      '<p class="ex-res">' + L('CHD ≈ ' + (r(d, 2) + ' mm')) + '</p><p class="ex-demo">' + T('צפיפות המדידות קובעת את הדיוק: מודדים צפוף יותר ליד הגבול.', 'The reading spacing sets the accuracy: measure more closely near the limit.') + '</p>';
   };
   CALC['dft-ex'] = function (c) {
     var out = c.querySelector('[data-ex="out"]'), dft = num(c, 'dft'), vs = num(c, 'vs'), th = num(c, 'th');
@@ -510,7 +510,7 @@
     out.innerHTML =
       step(T('1. עובי רטוב נדרש', '1. Required wet thickness'), fl('WFT', 'DFT × (100 + ' + r(th, 0) + ')/VS = ' + r(dft, 0) + ' × ' + r(100 + th, 0) + '/' + r(vs, 0) + ' = ' + r(wft, 0) + ' µm')) +
       step(T('2. כיסוי תיאורטי', '2. Theoretical coverage'), fl('', '10 × VS/DFT = 10 × ' + r(vs, 0) + '/' + r(dft, 0) + ' = ' + r(rate, 2) + ' m²/L') + fl('', T('לליטר תערובת עם מדלל: ', 'per litre of thinned mix: ') + r(rmix, 2) + ' m²/L')) +
-      '<p class="ex-res">WFT ≈ ' + L(r(wft, 0) + ' µm') + '</p><p class="ex-demo">' + T('בודקים במסרק עובי רטוב בזמן הצביעה, ובמד עובי יבש אחרי הייבוש.', 'Check with a wet film comb while painting, and with a dry film gauge after curing.') + '</p>';
+      '<p class="ex-res">' + L('WFT ≈ ' + (r(wft, 0) + ' µm')) + '</p><p class="ex-demo">' + T('בודקים במסרק עובי רטוב בזמן הצביעה, ובמד עובי יבש אחרי הייבוש.', 'Check with a wet film comb while painting, and with a dry film gauge after curing.') + '</p>';
   };
   var METAL = { ni: [58.693, 2, 8.908], cu: [63.546, 2, 8.96], zn: [65.38, 2, 7.14], ag: [107.868, 1, 10.49] };
   CALC['faraday-ex'] = function (c) {
@@ -545,7 +545,7 @@
       T('מתחת ל-⁦32⁩: לא מספיק למי ים לפי הספים האלה.', 'Below 32: not enough for seawater by these thresholds.');
     out.innerHTML =
       step(T('1. החישוב', '1. The calculation'), fl('', 'Cr + 3.3·(Mo + 0.5·W) + 16·N') + fl('', r(cr, 2) + ' + 3.3 × (' + r(mo, 2) + ' + 0.5 × ' + r(w, 2) + ') + 16 × ' + r(n, 3) + ' = ' + r(p16, 1)) + fl(T('עם ⁦30·N⁩', 'with 30·N'), r(p30, 1))) +
-      '<p class="ex-res">PREN ≈ ' + L(r(p16, 1)) + '</p><p class="ex-demo">' + v + '</p>';
+      '<p class="ex-res">' + L('PREN ≈ ' + (r(p16, 1))) + '</p><p class="ex-demo">' + v + '</p>';
   };
   CALC['corrate-ex'] = function (c) {
     var out = c.querySelector('[data-ex="out"]'), w = num(c, 'w'), d = num(c, 'd'), A = num(c, 'a'), t = num(c, 't'), life = num(c, 'life');
@@ -554,7 +554,7 @@
     out.innerHTML =
       step(T('1. קצב קורוזיה', '1. Corrosion rate'), fl('CR', '8.76×10⁴ × W/(A·T·D) = 8.76×10⁴ × ' + r(w / 1000, 4) + '/(' + r(A, 1) + ' × ' + r(t, 0) + ' × ' + r(d, 2) + ') = ' + r(cr, 4) + ' mm/y')) +
       step(T('2. תוספת קורוזיה', '2. Corrosion allowance'), fl('CA', 'CR × ' + T('חיים', 'life') + ' = ' + r(cr, 4) + ' × ' + r(life, 0) + ' = ' + r(ca, 2) + ' mm') + fl(T('עם מקדם ⁦2⁩', 'with a factor of 2'), r(2 * ca, 2) + ' mm')) +
-      '<p class="ex-res">CR ≈ ' + L(r(cr * 1000, 1) + ' µm/y') + ' · CA ≈ ' + L(r(ca, 2) + ' mm') + '</p><p class="ex-demo">' + T('הקצב הוא ממוצע על כל השטח; בקורוזיה נקודתית החור עמוק בהרבה.', 'The rate is an average over the whole area; with pitting the pits go much deeper.') + '</p>';
+      '<p class="ex-res">' + L('CR ≈ ' + (r(cr * 1000, 1) + ' µm/y')) + ' · ' + L('CA ≈ ' + (r(ca, 2) + ' mm')) + '</p><p class="ex-demo">' + T('הקצב הוא ממוצע על כל השטח; בקורוזיה נקודתית החור עמוק בהרבה.', 'The rate is an average over the whole area; with pitting the pits go much deeper.') + '</p>';
   };
   // ---- batch 7: metrology, pressure tests
   CALC['gblock-ex'] = function (c) {
@@ -610,7 +610,7 @@
         fl(T('חזרות', 'Repeats'), r(u3, 3) + ' µm') + fl(T('טמפרטורה', 'Temperature'), r(tp, 2) + '/√3 = ' + r(u4, 3) + ' µm')) +
       step(T('2. משלבים ומרחיבים', '2. Combine and expand'), fl('uc', '√(' + [u1, u2, u3, u4].map(function (x) { return r(x, 3) + '²'; }).join(' + ') + ') = ' + r(uc, 3) + ' µm') + fl('U', '2 × ' + r(uc, 3) + ' = ' + r(U, 2) + ' µm')) +
       step(T('3. יחס אי-ודאות לבדיקה', '3. Test uncertainty ratio'), fl('TUR', r(tol, 1) + '/(2 × ' + r(U, 2) + ') = ' + r(tur, 2) + (tur >= 4 ? T(' · עומד ב-⁦4:1⁩', ' · meets 4:1') : T(' · פחות מ-⁦4:1⁩', ' · below 4:1')))) +
-      '<p class="ex-res">U ≈ ' + L('±' + r(U, 1) + ' µm') + ' (k=2) · TUR ≈ ' + L(r(tur, 1) + ':1') + '</p>';
+      '<p class="ex-res">' + L('U ≈ ' + ('±' + r(U, 1) + ' µm')) + ' (k=2) · ' + L('TUR ≈ ' + (r(tur, 1) + ':1')) + '</p>';
   };
   CALC['temp-ex'] = function (c) {
     var out = c.querySelector('[data-ex="out"]'), l = num(c, 'l'), t = num(c, 't'), ap = num(c, 'ap'), ag = num(c, 'ag');
@@ -619,7 +619,7 @@
     out.innerHTML =
       step(T('1. הפרש מטמפרטורת הייחוס', '1. Difference from the reference'), fl('ΔT', r(t, 1) + ' − 20 = ' + r(dT, 1) + ' K')) +
       step(T('2. תיקון', '2. Correction'), fl('ΔL', '−' + r(l, 3) + ' × (' + r(ap, 1) + ' − ' + r(ag, 1) + ') × 10⁻⁶ × ' + r(dT, 1) + ' = ' + r(corr * 1000, 1) + ' µm')) +
-      '<p class="ex-res">L₂₀ ≈ ' + L(r(l20, 4) + ' mm') + '</p><p class="ex-demo">' + T('בלי התיקון הטעות היא ⁦' + r(Math.abs(corr) * 1000, 1) + '⁩ מיקרון.', 'Without the correction the error is ' + r(Math.abs(corr) * 1000, 1) + ' µm.') + '</p>';
+      '<p class="ex-res">' + L('L₂₀ ≈ ' + (r(l20, 4) + ' mm')) + '</p><p class="ex-demo">' + T('בלי התיקון הטעות היא ⁦' + r(Math.abs(corr) * 1000, 1) + '⁩ מיקרון.', 'Without the correction the error is ' + r(Math.abs(corr) * 1000, 1) + ' µm.') + '</p>';
   };
   CALC['mawp-ex'] = function (c) {
     var out = c.querySelector('[data-ex="out"]'), s = num(c, 's'), e = num(c, 'e'), t = num(c, 't'), R = num(c, 'r'), lsr = num(c, 'lsr');
@@ -630,7 +630,7 @@
       step(T('1. לחץ עבודה מרבי מותר', '1. Maximum allowable working pressure'), fl('P', r(s, 0) + ' × ' + r(e, 2) + ' × ' + r(t, 1) + '/(' + r(R, 0) + ' + 0.6 × ' + r(t, 1) + ') = ' + r(P, 3) + ' MPa')) +
       step(T('2. תנאי התוקף', '2. Validity'), fl('t ≤ R/2', r(t, 1) + ' ≤ ' + r(R / 2, 1) + (t <= R / 2 ? ' ✓' : ' ✗')) + fl('P ≤ 0.385SE', r(P, 3) + ' ≤ ' + r(lim, 2) + (P <= lim ? ' ✓' : ' ✗'))) +
       step(T('3. לחץ הבדיקה', '3. Test pressure'), fl(T('הידרוסטטית', 'Hydrostatic'), '1.3 × ' + r(P, 3) + ' × ' + r(lsr, 2) + ' = ' + r(ph, 2) + ' MPa') + fl(T('פנאומטית', 'Pneumatic'), '1.1 × ' + r(P, 3) + ' × ' + r(lsr, 2) + ' = ' + r(pp, 2) + ' MPa')) +
-      '<p class="ex-res">MAWP ≈ ' + L(r(P, 2) + ' MPa (' + r(P * 10, 1) + ' bar)') + ' · ' + T('בדיקה', 'test') + ' ≈ ' + L(r(ph, 2) + ' MPa') + '</p>' +
+      '<p class="ex-res">' + L('MAWP ≈ ' + (r(P, 2) + ' MPa (' + r(P * 10, 1) + ' bar)')) + ' · ' + T('בדיקה', 'test') + ' ≈ ' + L(r(ph, 2) + ' MPa') + '</p>' +
       (valid ? '' : '<p class="ex-demo">' + T('מחוץ לתחום התוקף של הנוסחה: צריך את נוסחת הדופן העבה של התקן.', 'Outside the formula\'s range: the code\'s thick-wall formula is needed.') + '</p>');
   };
   CALC['decay-ex'] = function (c) {
@@ -641,14 +641,14 @@
       step(T('1. קצב דליפה', '1. Leak rate'), fl('Q', r(v, 3) + ' × ' + r(dp, 3) + '/' + r(dt, 1) + ' = ' + sig(Q, 3) + ' mbar·l/s') + fl('', '≈ ' + sig(Q * 60, 3) + ' sccm')) +
       step(T('2. השפעת הטמפרטורה', '2. Temperature effect'), fl(T('לחץ מוחלט', 'Absolute pressure'), '(' + r(pg, 2) + ' + 1.013) × 1000 = ' + r(pabs, 0) + ' mbar') +
         fl(T('שינוי לכל מעלה', 'Change per kelvin'), r(pabs, 0) + '/' + r(tc + 273.15, 2) + ' = ' + r(perK, 2) + ' mbar/K')) +
-      '<p class="ex-res">Q ≈ ' + L(sig(Q, 2) + ' mbar·l/s') + '</p><p class="ex-demo">' + T('שינוי של ⁦' + sig(dp / perK, 2) + '⁩ מעלות באוויר שבתוך החלק נותן אותה ירידת לחץ, ולכן מחכים לייצוב.', 'A change of ' + sig(dp / perK, 2) + ' K in the air inside the part gives the same drop, which is why the test waits to settle.') + '</p>';
+      '<p class="ex-res">' + L('Q ≈ ' + (sig(Q, 2) + ' mbar·l/s')) + '</p><p class="ex-demo">' + T('שינוי של ⁦' + sig(dp / perK, 2) + '⁩ מעלות באוויר שבתוך החלק נותן אותה ירידת לחץ, ולכן מחכים לייצוב.', 'A change of ' + sig(dp / perK, 2) + ' K in the air inside the part gives the same drop, which is why the test waits to settle.') + '</p>';
   };
   CALC['ut-ex'] = function (c) {
     var out = c.querySelector('[data-ex="out"]'), V = { steel: 5900, al: 6320, cu: 4660 }[sel(c, 'mat')] || 5900, t = num(c, 'tus');
     if (!(t > 0)) { bad(out, 'צריך זמן חיובי.', 'Enter a positive time.'); return; }
     var d = V * t / 2000;
     out.innerHTML = step(T('עובי', 'Thickness'), fl('d', r(V, 0) + ' × ' + r(t, 2) + ' × 10⁻⁶ / 2 = ' + r(d / 1000, 5) + ' m')) +
-      '<p class="ex-res">d ≈ ' + L(r(d, 2) + ' mm') + '</p>';
+      '<p class="ex-res">' + L('d ≈ ' + (r(d, 2) + ' mm')) + '</p>';
   };
   // ---- batch 8: fasteners, assembly, inserts
   function asOf(d, P) { return 0.7854 * Math.pow(d - 0.9382 * P, 2); }
@@ -659,7 +659,7 @@
     out.innerHTML =
       step(T('1. הכוח המרבי שהשיטה עלולה לתת', '1. The highest preload the method may give'), fl('Fmax', r(aA, 1) + ' × ' + r(fmin, 1) + ' = ' + r(fmax, 1) + ' kN')) +
       step(T('2. גבול השוואה לבורג', '2. Comparison limit for the bolt'), fl('As', '0.7854·(' + d + ' − 0.9382·' + P + ')² = ' + r(As, 1) + ' mm²') + fl('0.9·Rp0.2·As', '0.9 × ' + Rp + ' × ' + r(As, 1) + ' = ' + r(lim, 1) + ' kN')) +
-      '<p class="ex-res">Fmax ≈ ' + L(r(fmax, 1) + ' kN') + (ok ? T(' · בתוך הגבול', ' · within the limit') : T(' · מעל הגבול: בורג גדול יותר, דרגה גבוהה יותר או שיטה מדויקת יותר', ' · over the limit: a larger bolt, a higher class or a more accurate method')) + '</p>';
+      '<p class="ex-res">' + L('Fmax ≈ ' + (r(fmax, 1) + ' kN')) + (ok ? T(' · בתוך הגבול', ' · within the limit') : T(' · מעל הגבול: בורג גדול יותר, דרגה גבוהה יותר או שיטה מדויקת יותר', ' · over the limit: a larger bolt, a higher class or a more accurate method')) + '</p>';
   };
   CALC['stretch-ex'] = function (c) {
     var out = c.querySelector('[data-ex="out"]'), F = num(c, 'f'), sz = sel(c, 'size').split('|'), d = +sz[0], P = +sz[1], Lf = num(c, 'l'), E = num(c, 'e');
@@ -669,7 +669,7 @@
       step(T('1. שטח מאמץ', '1. Stress area'), fl('As', '0.7854·(' + d + ' − 0.9382·' + P + ')² = ' + r(As, 1) + ' mm²')) +
       step(T('2. התארכות', '2. Elongation'), fl('ΔL', r(F * 1000, 0) + ' × ' + r(Lf, 0) + ' / (' + r(E * 1000, 0) + ' × ' + r(As, 1) + ') = ' + r(dl, 4) + ' mm')) +
       step(T('3. מאמץ בבורג', '3. Bolt stress'), fl('σ', r(F * 1000, 0) + ' / ' + r(As, 1) + ' = ' + r(sg, 0) + ' MPa')) +
-      '<p class="ex-res">ΔL ≈ ' + L(r(dl * 1000, 0) + ' µm') + '</p>';
+      '<p class="ex-res">' + L('ΔL ≈ ' + (r(dl * 1000, 0) + ' µm')) + '</p>';
   };
   CALC['press-ex'] = function (c) {
     var out = c.querySelector('[data-ex="out"]'), d = num(c, 'd'), D = num(c, 'dd'), Lc = num(c, 'l'), dl = num(c, 'dl'), E = num(c, 'e'), mu = num(c, 'mu');
@@ -679,7 +679,7 @@
       step(T('1. לחץ מגע', '1. Contact pressure'), fl('p', r(E * 1000, 0) + ' × ' + r(dl / 1000, 3) + ' × (' + r(D, 0) + '² − ' + r(d, 0) + '²) / (2 × ' + r(d, 0) + ' × ' + r(D, 0) + '²) = ' + r(p, 1) + ' MPa')) +
       step(T('2. כוח לחיצה', '2. Press force'), fl('F', 'π × ' + r(d, 0) + ' × ' + r(Lc, 0) + ' × ' + r(mu, 2) + ' × ' + r(p, 1) + ' = ' + r(F / 1000, 1) + ' kN')) +
       step(T('3. מומנט שהחיבור מעביר', '3. Torque the joint carries'), fl('T', r(F / 1000, 1) + ' kN × ' + r(d / 2, 1) + ' mm = ' + r(Tq, 0) + ' N·m')) +
-      '<p class="ex-res">F ≈ ' + L(r(F / 1000, 1) + ' kN') + ' · T ≈ ' + L(r(Tq, 0) + ' N·m') + '</p>';
+      '<p class="ex-res">' + L('F ≈ ' + (r(F / 1000, 1) + ' kN')) + ' · ' + L('T ≈ ' + (r(Tq, 0) + ' N·m')) + '</p>';
   };
   CALC['bheat-ex'] = function (c) {
     var out = c.querySelector('[data-ex="out"]'), d = num(c, 'd'), dl = num(c, 'dl'), ta = num(c, 'ta'), al = num(c, 'al'), lim = +sel(c, 'kind');
@@ -688,7 +688,7 @@
     out.innerHTML =
       step(T('1. עלייה שמבטלת את החפיפה', '1. Rise that cancels the interference'), fl('ΔT', r(dl / 1000, 3) + ' / (' + r(al, 1) + '×10⁻⁶ × ' + r(d, 0) + ') = ' + r(dT, 0) + ' K')) +
       step(T('2. עם מרווח ביטחון', '2. With the safety margin'), fl('T', r(ta, 0) + ' + ' + r(dT, 0) + ' + 30 = ' + r(Tt, 0) + ' °C')) +
-      '<p class="ex-res">T ≈ ' + L(r(Tt, 0) + ' °C') + (Tt <= lim ? T(' · בתוך המגבלה', ' · within the limit') : T(' · מעל המגבלה של ⁦' + lim + '°C⁩: לבדוק שוב את החפיפה או לבחור שיטה אחרת', ' · over the ' + lim + ' °C limit: recheck the fit or use another method')) + '</p>';
+      '<p class="ex-res">' + L('T ≈ ' + (r(Tt, 0) + ' °C')) + (Tt <= lim ? T(' · בתוך המגבלה', ' · within the limit') : T(' · מעל המגבלה של ⁦' + lim + '°C⁩: לבדוק שוב את החפיפה או לבחור שיטה אחרת', ' · over the ' + lim + ' °C limit: recheck the fit or use another method')) + '</p>';
   };
   CALC['bcd-ex'] = function (c) {
     var out = c.querySelector('[data-ex="out"]'), D = num(c, 'bcd'), n = Math.round(num(c, 'n')), a0 = num(c, 'a0');
@@ -725,7 +725,7 @@
       step(T('1. קטרים (קטן · גדול)', '1. Diameters (pinion · gear)'), row('d = z·m', d1, d2) + row('da = d + 2m', d1 + 2 * m, d2 + 2 * m) + row('df = d − 2.5m', d1 - 2.5 * m, d2 - 2.5 * m) + row('db = d·cos α', 2 * rb1, 2 * rb2)) +
       step(T('2. מרחק מרכזים ויחס', '2. Centre distance and ratio'), fl('a', '(' + z1 + ' + ' + z2 + ') × ' + r(m, 2) + ' / 2 = ' + r(a, 3) + ' mm') + fl('i', z2 + ' / ' + z1 + ' = ' + r(i, 3)) + fl('n₂', r(n1, 0) + ' / ' + r(i, 3) + ' = ' + r(n1 / i, 1) + T(' סל"ד', ' rpm'))) +
       step(T('3. יחס מגע', '3. Contact ratio'), fl(T('אורך המגע', 'path of contact'), '√(' + r(ra1, 2) + '² − ' + r(rb1, 2) + '²) + √(' + r(ra2, 2) + '² − ' + r(rb2, 2) + '²) − ' + r(a, 2) + ' × sin ' + ad + '° = ' + r(g, 3) + ' mm') + fl('εα', r(g, 3) + ' / ' + r(pb, 3) + ' = ' + r(e, 3))) +
-      '<p class="ex-res">εα ≈ ' + L(r(e, 2)) + (e >= 1.4 ? T(' · מעל ⁦1.4⁩', ' · above 1.4') : e >= 1.15 ? T(' · בין ⁦1.15⁩ ל-⁦1.4⁩: רק במקרים קיצוניים', ' · between 1.15 and 1.4: extreme cases only') : T(' · נמוך מדי', ' · too low')) + '</p>' + warn;
+      '<p class="ex-res">' + L('εα ≈ ' + (r(e, 2))) + (e >= 1.4 ? T(' · מעל ⁦1.4⁩', ' · above 1.4') : e >= 1.15 ? T(' · בין ⁦1.15⁩ ל-⁦1.4⁩: רק במקרים קיצוניים', ' · between 1.15 and 1.4: extreme cases only') : T(' · נמוך מדי', ' · too low')) + '</p>' + warn;
   };
   CALC['lewis-ex'] = function (c) {
     var out = c.querySelector('[data-ex="out"]'), t = num(c, 't'), n = num(c, 'n'), m = num(c, 'm'), b = num(c, 'b'), yz = sel(c, 'y').split('|'), Y = +yz[0], z = +yz[1], kv = sel(c, 'kv'), sa = num(c, 'sa');
@@ -740,7 +740,7 @@
       step(T('1. קוטר וכוח משיקי', '1. Diameter and tangential force'), fl('d', z + ' × ' + r(m, 2) + ' = ' + r(d, 1) + ' mm') + fl('Ft', '2000 × ' + r(t, 1) + ' / ' + r(d, 1) + ' = ' + r(Ft, 0) + ' N')) +
       step(T('2. מהירות היקפית ומקדם מהירות', '2. Pitch-line speed and velocity factor'), fl('V', 'π × ' + r(d, 1) + ' × ' + r(n, 0) + ' / 60000 = ' + r(V, 2) + ' m/s') + fl('Kv', kf + ' = ' + r(K, 3))) +
       step(T('3. מאמץ לפי לואיס', '3. Lewis stress'), fl('σ', r(K, 3) + ' × ' + r(Ft, 0) + ' / (' + r(b, 1) + ' × ' + r(m, 2) + ' × ' + r(Y, 3) + ') = ' + r(s, 1) + ' MPa')) +
-      '<p class="ex-res">σ ≈ ' + L(r(s, 0) + ' MPa') + (s <= sa ? T(' · מתחת למותר (מקדם ⁦' + r(sa / s, 2) + '⁩)', ' · below the allowable (factor ' + r(sa / s, 2) + ')') : T(' · מעל המותר: להגדיל מודול או רוחב', ' · above the allowable: increase the module or width')) + '</p>';
+      '<p class="ex-res">' + L('σ ≈ ' + (r(s, 0) + ' MPa')) + (s <= sa ? T(' · מתחת למותר (מקדם ⁦' + r(sa / s, 2) + '⁩)', ' · below the allowable (factor ' + r(sa / s, 2) + ')') : T(' · מעל המותר: להגדיל מודול או רוחב', ' · above the allowable: increase the module or width')) + '</p>';
   };
   CALC['plan-ex'] = function (c) {
     var out = c.querySelector('[data-ex="out"]'), zs = Math.round(num(c, 'zs')), zp = Math.round(num(c, 'zp')), N = Math.round(num(c, 'np')), fx = sel(c, 'fix'), n = num(c, 'n');
@@ -755,7 +755,7 @@
       step(T('2. יחס ומהירות יציאה', '2. Ratio and output speed'), fl('i', f + ' = ' + r(i, 3)) + fl(T('יציאה', 'output'), r(n, 0) + ' / ' + r(i, 3) + ' = ' + r(n / i, 1) + T(' סל"ד, ', ' rpm, ') + dir)) +
       step(T('3. בדיקות הרכבה', '3. Assembly checks'), fl(T('פיזור שווה', 'equal spacing'), '(' + zs + ' + ' + zr + ') / ' + N + ' = ' + r(asm, 2) + (okA ? ' ✓' : T(' · לא שלם ✗', ' · not whole ✗'))) +
         fl(T('שכנות', 'adjacency'), (zp + 2) + ' < (' + zs + ' + ' + zp + ') × sin(180°/' + N + ') = ' + r(rhs, 2) + (okB ? ' ✓' : ' ✗'))) +
-      '<p class="ex-res">i = ' + L(r(i, 3)) + (okA && okB ? '' : T(' · הפלנטות לא נכנסות כך: שנו מספרי שיניים או מספר פלנטות', ' · the planets do not fit like this: change the tooth counts or the number of planets')) + '</p>';
+      '<p class="ex-res">' + L('i = ' + (r(i, 3))) + (okA && okB ? '' : T(' · הפלנטות לא נכנסות כך: שנו מספרי שיניים או מספר פלנטות', ' · the planets do not fit like this: change the tooth counts or the number of planets')) + '</p>';
   };
   CALC['spring-ex'] = function (c) {
     var out = c.querySelector('[data-ex="out"]'), d = num(c, 'd'), D = num(c, 'D'), na = num(c, 'na'), l0 = num(c, 'l0'), F = num(c, 'f'), G = num(c, 'g'), ends = sel(c, 'ends'), al = +sel(c, 'alpha'), ta = num(c, 'ta');
@@ -775,7 +775,7 @@
       step(T('3. מאמץ בעבודה', '3. Working stress'), fl('τ', r(Kw, 3) + ' × 8 × ' + r(F, 0) + ' × ' + r(D, 1) + ' / (π × ' + r(d, 2) + '³) = ' + r(tau, 0) + ' MPa')) +
       step(T('4. אורך מוצק ומהלך', '4. Solid length and travel'), fl('Nt', r(nt, 1)) + fl('Ls', lsf + ' = ' + r(ls, 1) + ' mm') + fl(T('מהלך עד מוצק', 'travel to solid'), r(l0, 1) + ' − ' + r(ls, 1) + ' = ' + r(tr, 1) + ' mm')) +
       step(T('5. קריסה', '5. Buckling'), fl('L0/D', r(l0, 1) + ' / ' + r(D, 1) + ' = ' + r(sl, 2) + (sl < lim ? ' < ' + r(lim, 2) + T(' · יציב', ' · stable') : ' ≥ ' + r(lim, 2) + T(' · צריך מוט מוביל או שרוול', ' · needs a guide rod or sleeve')))) +
-      '<p class="ex-res">k ≈ ' + L(r(k, 2) + ' N/mm') + ' · τ ≈ ' + L(r(tau, 0) + ' MPa') + (tau <= ta ? '' : T(' · מעל המותר', ' · above the allowable')) + '</p>' +
+      '<p class="ex-res">' + L('k ≈ ' + r(k, 2) + ' N/mm') + ' · ' + L('τ ≈ ' + r(tau, 0) + ' MPa') + (tau <= ta ? '' : T(' · מעל המותר', ' · above the allowable')) + '</p>' +
       (notes.length ? '<p class="ex-demo">' + notes.join(' ') + '</p>' : '');
   };
   CALC['oring-ex'] = function (c) {
@@ -889,7 +889,7 @@
     }
     var t = V / Q;
     out.innerHTML = h + step(T((m === 't' ? '2' : '3') + '. זמן להסרת הנפח', (m === 't' ? '2' : '3') + '. Time to remove the volume'), fl('t', r(V, 1) + ' / ' + r(Q, 1) + ' = ' + r(t, 2) + ' min')) +
-      '<p class="ex-res">Q = ' + L(r(Q, 1) + ' cm³/min') + ' · ' + T('זמן ', 't = ') + L(r(t, 2) + ' min') + '</p>' +
+      '<p class="ex-res">' + L('Q = ' + (r(Q, 1) + ' cm³/min')) + ' · ' + T('זמן ', 't = ') + L(r(t, 2) + ' min') + '</p>' +
       '<p class="ex-demo">' + T('זמן חיתוך תאורטי בלבד.', 'Theoretical cutting time only.') + '</p>';
   };
   CALC['defl-ex'] = function (c) {   // batch 14: cantilever deflection of an end mill (Mitsubishi Materials)
@@ -901,7 +901,7 @@
       step(T('1. קוטר שקול ומומנט התמד', '1. Equivalent diameter and second moment'), rows.map(function (q) { return fl(T('ב-', 'at ') + r(q[0] * 100, 0) + '%', 'D = ' + r(q[1], 2) + ' mm, I = π·D⁴/64 = ' + r(q[2], 1) + ' mm⁴'); }).join('')) +
       step(T('2. כפיפה בקצה', '2. Tip deflection'), fl('δ', 'F·L³ / (3·E·I), E = ' + r(E, 0) + ' GPa = ' + r(Em, 0) + ' N/mm²') + rows.map(function (q) { return fl(r(q[0] * 100, 0) + '%', r(F, 0) + ' × ' + r(Lh, 0) + '³ / (3 × ' + r(Em, 0) + ' × ' + r(q[2], 1) + ') = ' + r(q[3] * 1000, 1) + ' µm'); }).join('')) +
       step(T('3. אם מקצרים את הבליטה בחצי', '3. Halving the overhang'), fl('δ', r(y2 * 1000, 1) + ' µm') + '<p>' + T('פי ⁦8⁩ פחות, כי הכפיפה תלויה ב-⁦L³⁩.', '8 times less, because deflection goes with L³.') + '</p>') +
-      '<p class="ex-res">δ ≈ ' + L(r(rows[0][3] * 1000, 0) + '–' + r(rows[1][3] * 1000, 0) + ' µm') + '</p>';
+      '<p class="ex-res">' + L('δ ≈ ' + (r(rows[0][3] * 1000, 0) + '–' + r(rows[1][3] * 1000, 0) + ' µm')) + '</p>';
   };
   CALC['runout-ex'] = function (c) {   // batch 14: two-flute chip load with runout (geometry)
     var out = c.querySelector('[data-ex="out"]'), fz = num(c, 'fz'), t = num(c, 'tir');
