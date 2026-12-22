@@ -12,6 +12,26 @@
    "en": "Values checked against sources",
    "items": [
     {
+     "he": "גזים, תיקון בטיחות: צבעי הגלילים בטבלה היו שגויים. בישראל חמצן הוא גוף ירוק עם כתף לבנה, ולא כחול. מזהים גז תמיד לפי התווית",
+     "en": "Gases, safety correction: the cylinder colors in the table were wrong. In Israel oxygen is a green body with a white shoulder, not blue. Always identify a gas by its label",
+     "u": "chem.html"
+    },
+    {
+     "he": "תאימות כימית, תיקון בטיחות: אצטון פוגע ב-⁦Viton⁩ וב-⁦NBR⁩, וחומצת מלח פוגעת ב-⁦SS 316⁩. בטבלה הופיע רק סימן אזהרה",
+     "en": "Chemical compatibility, safety correction: acetone attacks Viton and NBR, and hydrochloric acid attacks SS 316. The table showed only a caution mark",
+     "u": "chem.html"
+    },
+    {
+     "he": "מחשבון עובי הציפוי (פאראדיי) הציג עובי גדול פי ⁦100⁩ מהנכון, ותוקן. גם מחשבון ⁦Loctite⁩ עודכן לפי מדריכי היצרן",
+     "en": "The plating thickness (Faraday) calculator showed a thickness 100 times too large and was corrected. The Loctite calculator was also updated per the maker's guides",
+     "u": "chem.html"
+    },
+    {
+     "he": "כימיה הנדסית: הדף נבדק מול מקורות. נוספו אזהרות על ⁦HF⁩, ניטל, ציאניד וממסים דליקים, וערכים בלי מקור הוסרו",
+     "en": "Engineering chemistry: the page was checked against sources. Warnings on HF, nital, cyanide and flammable solvents were added, and values without a source were removed",
+     "u": "chem.html"
+    },
+    {
      "he": "חיי עייפות, תיקון בטיחות: סימני עיבוד בניצב לעומס מקצרים את חיי החלק, ולכן מכוונים אותם במקביל לעומס. בדף נכתב ההפך",
      "en": "Fatigue life, safety correction: machining marks across the load shorten part life, so run them parallel to the load. The page said the opposite",
      "u": "inspection.html"

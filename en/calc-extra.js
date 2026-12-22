@@ -799,37 +799,19 @@ function calcAdhesive(){
     '<b>+ 20% waste:</b> '+(mass*1.2).toFixed(2)+' grams';
 }
 function calcLoctite(){
-  var d=parseFloat(document.getElementById('ltk-d').value)||8;
-  var use=document.getElementById('ltk-use').value;
-  var rec='';
-  if(use==='micro') rec='<b style="color:var(--purple)">Loctite 222</b> — purple, low, M1-M6';
-  else if(use==='vib'){
-    if(d<=20) rec='<b style="color:var(--blue)">Loctite 243</b> — blue, medium, M6-M20';
-    else rec='<b style="color:var(--red)">Loctite 263</b> — red, high, M20-M36';
-  }
-  else if(use==='perm'){
-    if(d<=36) rec='<b style="color:var(--red)">Loctite 271</b> — red, high, permanent';
-    else rec='<b style="color:var(--red)">Loctite 277</b> — red, very high, M36+';
-  }
-  else if(use==='wicking') rec='<b style="color:var(--green)">Loctite 290</b> — green, Wicking Grade, for tight thread';
-  document.getElementById('ltk-result').innerHTML='Recommendation: '+rec+
-    '<br><small style="color:var(--muted)">Diameter: M'+d+' | Full cure: 24h | Cleaning: IPA before</small>';
+  var d=parseFloat(document.getElementById('ltk-d').value)||8, use=document.getElementById('ltk-use').value, en='en'==='en', L=function(x){return '\u2066'+x+'\u2069'};
+  var N={222:['סגול, חוזק נמוך, עד \u2066M6\u2069','purple, low strength, up to M6','--purple'],243:['כחול, חוזק בינוני, \u2066M6–M20\u2069','blue, medium strength, M6–M20','--blue'],263:['אדום, חוזק גבוה, עד אינץ\u2019 אחד. פירוק בחימום','red, high strength, up to 1 in. Heat to remove','--red'],271:['אדום, חוזק גבוה, עד \u2066M25\u2069. פירוק בחימום','red, high strength, up to M25. Heat to remove','--red'],277:['אדום, חוזק גבוה, לברגים מעל \u2066M20\u2069','red, high strength, for bolts above M20','--red'],290:['ירוק, חודר להברגה שכבר הודקה','green, wicks into a tightened thread','--green']};
+  var k=use==='wicking'?290:use==='micro'?(d<=6?222:0):use==='perm'?(d<6?0:d<=25?271:277):(d<6?222:d<=20?243:d<=25?263:277);
+  var h=k?'<b>'+(en?'Suggestion:':'הצעה:')+'</b> <b style="color:var('+N[k][2]+')">'+L('Loctite '+k)+'</b>, '+N[k][en?1:0]:(use==='micro'?(en?'Above M6 choose another application.':'מעל \u2066M6\u2069 בוחרים יישום אחר.'):(en?'High strength on a bolt below M6 can break it on removal. Consider 222.':'חוזק גבוה בבורג קטן מ-\u2066M6\u2069 עלול לשבור אותו בפירוק. שוקלים \u2066222\u2069.'));
+  document.getElementById('ltk-result').innerHTML=h+'<br><small style="color:var(--muted)">'+L('M'+d)+'. '+(en?'Per the Henkel guides. Confirm in the TDS.':'לפי מדריכי \u2066Henkel\u2069. מאמתים ב-\u2066TDS\u2069.')+'</small>';
 }
 function calcFaraday(){
-  var i=parseFloat(document.getElementById('far-i').value)||5;
-  var t=parseFloat(document.getElementById('far-t').value)*60||1800;
-  var a=parseFloat(document.getElementById('far-a').value)||2;
-  var sel=document.getElementById('far-metal').value.split(',');
-  var M=parseFloat(sel[0]), n=parseFloat(sel[1]), rho=parseFloat(sel[2]);
-  var F=96485;
-  var m=(M*i*t)/(n*F);
-  var vol=m/rho;
-  var thk=(vol/a)*10000; // μm
-  document.getElementById('far-result').innerHTML=
-    '<b>Deposited weight:</b> '+m.toFixed(4)+' grams<br>'+
-    '<b>Average thickness:</b> '+thk.toFixed(2)+' μm<br>'+
-    '<b>At current density:</b> '+(i/a).toFixed(2)+' A/dm²<br>'+
-    '<small style="color:var(--muted)">Molar mass='+M+' | Valence='+n+' | Density='+rho+' g/cm³</small>';
+  var g=function(id){return parseFloat(document.getElementById(id).value)}, i=g('far-i'), t=g('far-t')*60, a=g('far-a');
+  var s=document.getElementById('far-metal').value.split(','), M=parseFloat(s[0]), n=parseFloat(s[1]), rho=parseFloat(s[2]), en='en'==='en', out=document.getElementById('far-result');
+  if(!(i>0&&t>0&&a>0)){ out.innerHTML=en?'Enter current, time and area above zero.':'מזינים זרם, זמן ושטח גדולים מאפס.'; return; }
+  var m=(M*i*t)/(n*96485), thk=m/rho/(a*100)*10000, L=function(x){return '\u2066'+x+'\u2069'};
+  out.innerHTML='<b>'+(en?'Deposited mass:':'מסה מושקעת:')+'</b> '+L(m.toFixed(2)+' g')+'<br><b>'+(en?'Average thickness:':'עובי ממוצע:')+'</b> '+L(thk.toFixed(1)+' µm')+'<br><b>'+(en?'Current density:':'צפיפות זרם:')+'</b> '+L((i/a).toFixed(2)+' A/dm²')+
+    '<br><small style="color:var(--muted)">'+(en?'Assumes 100% current efficiency. In practice less is deposited, and in chrome far less. Edges and corners get more, recesses less.':'החישוב מניח נצילות זרם של \u2066100%\u2069. בפועל שוקעת פחות מתכת, ובכרום הרבה פחות. בפינות העובי גדול יותר, ובשקעים קטן יותר.')+'<br>'+L('M = '+M+', n = '+n+', ρ = '+rho+' g/cm³')+'</small>';
 }
 return {calcFaraday:calcFaraday,calcLoctite:calcLoctite,calcAdhesive:calcAdhesive};
 });

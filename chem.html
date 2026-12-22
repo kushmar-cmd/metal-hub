@@ -103,6 +103,7 @@ header{background:var(--surface);border-bottom:1px solid var(--border);padding:1
 .spec-key{color:var(--muted);flex-shrink:0;max-width:45%}
 .spec-val{color:var(--orange);text-align:left;font-weight:600}
 table{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:13px}
+@media(max-width:480px){.chem-sec table th,.chem-sec table td{padding:7px 5px;font-size:12px}}
 th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--border);unicode-bidi:plaintext}
 th{color:var(--blue);font-weight:700;background:var(--surface)}
 .cg{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}.cg>div{min-width:0;max-width:100%}.cg select{max-width:100%}
@@ -228,116 +229,80 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">אפוקסי — Epoxy</div>
-<div><span class="mc-badge b-purple">דו-רכיבי</span><span class="mc-badge b-green">חוזק גבוה</span><span class="mc-badge b-blue">מבני</span></div>
-<div class="spec-row"><span class="spec-key">חוזק מתיחה</span><span class="spec-val">20-70 MPa</span></div>
-<div class="spec-row"><span class="spec-key">חוזק גזירה</span><span class="spec-val">15-40 MPa</span></div>
-<div class="spec-row"><span class="spec-key">ריפוי</span><span class="spec-val">5 דקות עד 24 שעות (לפי סוג)</span></div>
-<div class="spec-row"><span class="spec-key">עמידות טמפ'</span><span class="spec-val">עד 120°C (מיוחד עד 200°C)</span></div>
-<div class="spec-row"><span class="spec-key">יחס ערבוב</span><span class="spec-val">1:1 או 2:1 (A:B)</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-<b>מוצרים נפוצים:</b><br>
-3M DP420 — אפוקסי מבני, 45 דק' ריפוי<br>
-Loctite EA 9466 — תעשייתי, 24 שעות<br>
-Araldite 2011 — כללי מצוין<br>
-MasterBond EP21 — חיל האוויר<br>
-<span style="color:var(--green)">✓</span> מתכת, קרמיקה, CFRP, זכוכית<br>
-<span style="color:var(--red)">✗</span> PE, PP, PTFE — לא נדבק!
+<div><span class="mc-badge b-blue">דו-רכיבי</span><span class="mc-badge b-green">מבני</span></div>
+<div class="spec-row"><span class="spec-key">עיקרון</span><span class="spec-val">שרף ומקשה מתערבבים ומתקשים</span></div>
+<div class="spec-row"><span class="spec-key">דוגמה</span><span class="spec-val">⁦DP420NS⁩: ⁦20⁩ דקות עבודה, ⁦2.5⁩ שעות עד טיפול בחלק</span></div>
+<div class="spec-row"><span class="spec-key">על אלומיניום</span><span class="spec-val">⁦29.5 MPa⁩ בגזירה, אחרי צריבה</span></div>
+<div class="spec-row"><span class="spec-key">על ⁦ABS⁩</span><span class="spec-val">⁦0.8 MPa⁩ בלבד</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--green)">✓</span> מתכת, קרמיקה, ⁦CFRP⁩ וזכוכית<br><span style="color:var(--red)">✗</span> ⁦PE⁩, ⁦PP⁩ ו-⁦PTFE⁩ כמעט לא נדבקים בלי הכנת שטח מיוחדת<br><span style="color:var(--red)">✗</span> מגע חוזר בעור גורם לאלרגיה. עובדים עם כפפות<br>חוזק, טמפרטורה וזמן ריפוי משתנים בין מוצרים. קובע גיליון הנתונים ⁦(TDS)⁩.<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.3m.com" target="_blank" style="color:var(--blue)">3M</a> · <a href="https://www.henkel.com/brands/loctite" target="_blank" style="color:var(--blue)">Henkel / Loctite</a></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://multimedia.3m.com/mws/media/2365922O/3M-Scotch-Weld-Epoxy-Adhesive-DP420NS-Black.pdf" target="_blank" rel="noopener">3M, DP420NS</a>.</div>
+<a href="https://www.youtube.com/results?search_query=epoxy%20adhesive%20application%20mixing%20curing%20process" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.3m.com" target="_blank" style="color:var(--blue)">3M</a> · <a href="https://www.henkel.com/brands/loctite" target="_blank" style="color:var(--blue)">Henkel / Loctite</a></div><a href="https://www.youtube.com/results?search_query=epoxy%20adhesive%20application%20mixing%20curing%20process" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">ציאנואקרילט — CA / Super Glue</div>
-<div><span class="mc-badge b-blue">מהיר</span><span class="mc-badge b-green">חד-רכיבי</span><span class="mc-badge b-orange">לחות מאיצה</span></div>
-<div class="spec-row"><span class="spec-key">זמן אחיזה</span><span class="spec-val">5-60 שניות</span></div>
-<div class="spec-row"><span class="spec-key">ריפוי מלא</span><span class="spec-val">24 שעות</span></div>
-<div class="spec-row"><span class="spec-key">חוזק גזירה</span><span class="spec-val">10-25 MPa</span></div>
-<div class="spec-row"><span class="spec-key">ויסקוזיטי</span><span class="spec-val">נוזלי / ג'ל / עבה</span></div>
-<div class="spec-row"><span class="spec-key">עמידות טמפ'</span><span class="spec-val">עד 80°C (מיוחד 120°C)</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-<b>Loctite 401/406/495/4861</b><br>
-Loctite 401 — כללי, ממשקים הדוקים<br>
-Loctite 406 — פלסטיק ייחודי<br>
-Loctite 4861 — גמיש (לא שביר)<br>
-<span style="color:var(--red)">⚠️</span> מבהיל (Bloom) על פלסטיק שקוף<br>
-<span style="color:var(--orange)">Activator 7386</span> = ריפוי מיידי על כל משטח
+<div><span class="mc-badge b-blue">מהיר</span><span class="mc-badge b-green">חד-רכיבי</span></div>
+<div class="spec-row"><span class="spec-key">ריפוי</span><span class="spec-val">מלחות שעל פני השטח, בשכבה דקה</span></div>
+<div class="spec-row"><span class="spec-key">צורות</span><span class="spec-val">נוזלי, צמיג או ג’ל</span></div>
+<div class="spec-row"><span class="spec-key">אופי</span><span class="spec-val">קשיח ושביר. יש סוגים מחוזקים בגומי</span></div>
+<div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">חלקים קטנים וצמודים, קיבוע מהיר</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> מדביק עור ועפעפיים מיד. לא מושכים בכוח. במגע בעין שוטפים ופונים לרופא<br><span style="color:var(--red)">✗</span> האדים משאירים כתם לבן ⁦(Bloom)⁩ סביב ההדבקה<br>חוזק, טמפרטורה וזמן ריפוי משתנים בין מוצרים. קובע גיליון הנתונים ⁦(TDS)⁩.<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.henkel.com/brands/loctite" target="_blank" style="color:var(--blue)">Henkel / Loctite</a> · <a href="https://www.permabond.com" target="_blank" style="color:var(--blue)">Permabond</a></div>
+<a href="https://www.youtube.com/results?search_query=cyanoacrylate%20super%20glue%20application%20bonding%20process" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.henkel.com/brands/loctite" target="_blank" style="color:var(--blue)">Henkel / Loctite</a> · <a href="https://www.permabond.com" target="_blank" style="color:var(--blue)">Permabond</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הערכים טיפוסיים לפי דפי נתונים של יצרנים ומשתנים לפי מוצר; הם לא נבדקו מול מקור. לנתון מחייב, השתמשו בדף הנתונים (TDS) של המוצר.</div>
-<a href="https://www.youtube.com/results?search_query=cyanoacrylate%20super%20glue%20application%20bonding%20process" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">MS-Polymer / Hybrid</div>
-<div><span class="mc-badge b-green">גמיש</span><span class="mc-badge b-blue">איטום+דבק</span><span class="mc-badge b-orange">ללא ממס</span></div>
-<div class="spec-row"><span class="spec-key">מודול גמישות</span><span class="spec-val">0.5-3 MPa (גמיש!)</span></div>
-<div class="spec-row"><span class="spec-key">מתיחה לשבר</span><span class="spec-val">200-600%</span></div>
-<div class="spec-row"><span class="spec-key">ריפוי</span><span class="spec-val">לחות אוויר, 3-5mm/24h</span></div>
-<div class="spec-row"><span class="spec-key">עמידות UV</span><span class="spec-val">מצוינת (ללא צהוב)</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-Sika 11FC / Sikaflex 252 — אוטומוטיב<br>
-Soudal Fix All — כלל-שימוש<br>
-Bostik MSP — בנייה ותעשייה<br>
-<span style="color:var(--green)">✓</span> ניתן לצבוע, עמיד מים, UV, -40°C עד +90°C<br>
-<span style="color:var(--green)">✓</span> מצוין לחיבור חומרים שונים (מתכת-פלסטיק)
+<div><span class="mc-badge b-blue">גמיש</span><span class="mc-badge b-green">איטום והדבקה</span></div>
+<div class="spec-row"><span class="spec-key">ריפוי</span><span class="spec-val">מלחות האוויר, מבחוץ פנימה</span></div>
+<div class="spec-row"><span class="spec-key">יתרון</span><span class="spec-val">מפצה על התפשטות שונה של שני חומרים</span></div>
+<div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">פנלים, רכב, בנייה, מתכת לפלסטיק</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--green)">✓</span> בדרך כלל אפשר לצבוע מעליו<br><span style="color:var(--red)">✗</span> תפר עבה או סגור מתקשה לאט<br>חוזק, טמפרטורה וזמן ריפוי משתנים בין מוצרים. קובע גיליון הנתונים ⁦(TDS)⁩.<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.sika.com" target="_blank" style="color:var(--blue)">Sika</a> · <a href="https://www.bostik.com" target="_blank" style="color:var(--blue)">Bostik</a></div>
+<a href="https://www.youtube.com/results?search_query=MS%20polymer%20hybrid%20adhesive%20application%20sealant" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.sika.com" target="_blank" style="color:var(--blue)">Sika</a> · <a href="https://www.bostik.com" target="_blank" style="color:var(--blue)">Bostik</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הערכים טיפוסיים לפי דפי נתונים של יצרנים ומשתנים לפי מוצר; הם לא נבדקו מול מקור. לנתון מחייב, השתמשו בדף הנתונים (TDS) של המוצר.</div>
-<a href="https://www.youtube.com/results?search_query=MS%20polymer%20hybrid%20adhesive%20application%20sealant" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">PU — פוליאורתן</div>
-<div><span class="mc-badge b-orange">גמיש-מבני</span><span class="mc-badge b-blue">עמיד רטט</span></div>
-<div class="spec-row"><span class="spec-key">חוזק גזירה</span><span class="spec-val">5-20 MPa</span></div>
-<div class="spec-row"><span class="spec-key">מתיחה לשבר</span><span class="spec-val">100-400%</span></div>
-<div class="spec-row"><span class="spec-key">ריפוי</span><span class="spec-val">לחות, 24-72 שעות</span></div>
-<div class="spec-row"><span class="spec-key">טמפ'</span><span class="spec-val">-40°C עד +100°C</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-3M 3532 — PU אוטומוטיב<br>
-Sikaflex 221 — איטום+דבק פנלים<br>
-<span style="color:var(--orange)">⚠️</span> רגיש לטמפ' גבוהה מ-100°C<br>
-<span style="color:var(--green)">✓</span> ספיגת רטט ומכות מצוינת
+<div><span class="mc-badge b-blue">גמיש-מבני</span><span class="mc-badge b-green">עמיד רטט</span></div>
+<div class="spec-row"><span class="spec-key">ריפוי</span><span class="spec-val">חד-רכיבי מלחות, דו-רכיבי מערבוב</span></div>
+<div class="spec-row"><span class="spec-key">יתרון</span><span class="spec-val">סופג מכות ורטט</span></div>
+<div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">שמשות רכב, פנלים, קרוואנים</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> מכיל איזוציאנאטים, שעלולים לגרום לאסתמה. אוורור ומיגון לפי ה-⁦SDS⁩<br><span style="color:var(--red)">✗</span> לא חותכים בלהבה ולא מרתכים ליד תפר כזה<br>חוזק, טמפרטורה וזמן ריפוי משתנים בין מוצרים. קובע גיליון הנתונים ⁦(TDS)⁩.<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.sika.com" target="_blank" style="color:var(--blue)">Sika</a> · <a href="https://www.3m.com" target="_blank" style="color:var(--blue)">3M</a></div>
+<a href="https://www.youtube.com/results?search_query=polyurethane%20adhesive%20sealant%20application%20process" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.sika.com" target="_blank" style="color:var(--blue)">Sika</a> · <a href="https://www.3m.com" target="_blank" style="color:var(--blue)">3M</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הערכים טיפוסיים לפי דפי נתונים של יצרנים ומשתנים לפי מוצר; הם לא נבדקו מול מקור. לנתון מחייב, השתמשו בדף הנתונים (TDS) של המוצר.</div>
-<a href="https://www.youtube.com/results?search_query=polyurethane%20adhesive%20sealant%20application%20process" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">UV Adhesive — דבק UV</div>
-<div><span class="mc-badge b-blue">שנייה</span><span class="mc-badge b-green">אופטי</span><span class="mc-badge b-purple">נקי</span></div>
-<div class="spec-row"><span class="spec-key">ריפוי</span><span class="spec-val">3-30 שניות ב-365nm</span></div>
-<div class="spec-row"><span class="spec-key">חוזק גזירה</span><span class="spec-val">15-30 MPa</span></div>
-<div class="spec-row"><span class="spec-key">שקיפות</span><span class="spec-val">אופטית &gt;95%</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-Loctite 352/358/3105<br>
-Dymax 3-20793<br>
-<span style="color:var(--green)">✓</span> אופטיקה, זכוכית, רפואה<br>
-<span style="color:var(--red)">✗</span> חייב שקיפות ל-UV!
+<div><span class="mc-badge b-blue">ריפוי באור</span><span class="mc-badge b-green">שקוף</span></div>
+<div class="spec-row"><span class="spec-key">ריפוי</span><span class="spec-val">שניות תחת אור ⁦UV⁩ באורך הגל שבגיליון</span></div>
+<div class="spec-row"><span class="spec-key">תנאי</span><span class="spec-val">לפחות חלק אחד מעביר ⁦UV⁩</span></div>
+<div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">זכוכית, אופטיקה, ציוד רפואי</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> מה שבצל לא מתקשה<br><span style="color:var(--red)">✗</span> מגנים על עיניים ועור מקרינת ה-⁦UV⁩<br>חוזק, טמפרטורה וזמן ריפוי משתנים בין מוצרים. קובע גיליון הנתונים ⁦(TDS)⁩.<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.henkel.com/brands/loctite" target="_blank" style="color:var(--blue)">Henkel / Loctite</a> · <a href="https://www.dymax.com" target="_blank" style="color:var(--blue)">Dymax</a></div>
+<a href="https://www.youtube.com/results?search_query=UV%20curing%20adhesive%20light%20cure%20application%20process" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.henkel.com/brands/loctite" target="_blank" style="color:var(--blue)">Henkel / Loctite</a> · <a href="https://www.dymax.com" target="_blank" style="color:var(--blue)">Dymax</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הערכים טיפוסיים לפי דפי נתונים של יצרנים ומשתנים לפי מוצר; הם לא נבדקו מול מקור. לנתון מחייב, השתמשו בדף הנתונים (TDS) של המוצר.</div>
-<a href="https://www.youtube.com/results?search_query=UV%20curing%20adhesive%20light%20cure%20application%20process" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Structural Adhesive — מבני</div>
-<div><span class="mc-badge b-red">חוזק גבוה מאוד</span><span class="mc-badge b-orange">תעופה</span></div>
-<div class="spec-row"><span class="spec-key">חוזק גזירה</span><span class="spec-val">25-50 MPa</span></div>
-<div class="spec-row"><span class="spec-key">T-Peel</span><span class="spec-val">3-8 kN/m</span></div>
-<div class="spec-row"><span class="spec-key">טמפ'</span><span class="spec-val">עד 175°C (אפוקסי מבני)</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-3M AF163-2 — Film Adhesive תעופה<br>
-Cytec FM300 — Aerospace Grade<br>
-Loctite Hysol 9394 — תעשייה כבדה<br>
-Redux 312 — Bonding CFRP<br>
-<span style="color:var(--orange)">⚠️</span> לרוב דורש ריפוי חם (120-175°C)
+<div><span class="mc-badge b-blue">תעופה</span><span class="mc-badge b-green">⁦Film adhesive⁩</span></div>
+<div class="spec-row"><span class="spec-key">צורה</span><span class="spec-val">יריעה דקה בעובי אחיד</span></div>
+<div class="spec-row"><span class="spec-key">ריפוי</span><span class="spec-val">חום ולחץ, בתנור או באוטוקלאב</span></div>
+<div class="spec-row"><span class="spec-key">אחסון</span><span class="spec-val">בהקפאה, עם מעקב אחר זמן מחוץ להקפאה</span></div>
+<div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">מבנה מודבק, כוורת, ⁦CFRP⁩</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> הכנת השטח קובעת את התוצאה, ואי אפשר לבדוק את החוזק בלי הרס<br>מחזור הריפוי והחוזק לפי מפרט החומר.<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.3m.com" target="_blank" style="color:var(--blue)">3M</a> · <a href="https://www.solvay.com" target="_blank" style="color:var(--blue)">Solvay / Cytec</a></div>
+<a href="https://www.youtube.com/results?search_query=structural%20adhesive%20bonding%20application%20aerospace" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.3m.com" target="_blank" style="color:var(--blue)">3M</a> · <a href="https://www.solvay.com" target="_blank" style="color:var(--blue)">Solvay / Cytec</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הערכים טיפוסיים לפי דפי נתונים של יצרנים ומשתנים לפי מוצר; הם לא נבדקו מול מקור. לנתון מחייב, השתמשו בדף הנתונים (TDS) של המוצר.</div>
-<a href="https://www.youtube.com/results?search_query=structural%20adhesive%20bonding%20application%20aerospace" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 </div>
 
 <div style="margin-top:14px">
-<table><tr><th>סוג דבק</th><th>חוזק גזירה</th><th>גמישות</th><th>ריפוי</th><th>עמידות טמפ'</th><th>מחיר יחסי</th><th>שימוש עיקרי</th></tr>
-<tr><td>ציאנואקרילט</td><td>10-25 MPa</td><td>שביר</td><td>שניות</td><td>80°C</td><td style="color:var(--green)">זול</td><td>תיקונים מהירים</td></tr>
-<tr><td>אפוקסי 2K</td><td>20-70 MPa</td><td>נוקשה</td><td>5 דק'-24h</td><td>120°C</td><td style="color:var(--orange)">בינוני</td><td>מבני, פיגמנט</td></tr>
-<tr><td>MS-Polymer</td><td>3-8 MPa</td><td>גבוה מאוד</td><td>24-72h</td><td>90°C</td><td style="color:var(--orange)">בינוני</td><td>פאנלים, איטום</td></tr>
-<tr><td>PU</td><td>5-20 MPa</td><td>גבוה</td><td>24-72h</td><td>100°C</td><td style="color:var(--orange)">בינוני</td><td>רטט, גמישות</td></tr>
-<tr><td>UV</td><td>15-30 MPa</td><td>בינוני</td><td>שניות</td><td>120°C</td><td style="color:var(--red)">יקר</td><td>אופטיקה, זכוכית</td></tr>
-<tr><td>Film Epoxy</td><td>30-50 MPa</td><td>נמוך</td><td>120-175°C</td><td>175°C</td><td style="color:var(--red)">יקר מאוד</td><td>תעופה, CFRP</td></tr>
-</table></div>
+<table>
+<tr><th>סוג</th><th>גמישות</th><th>ריפוי</th><th>שימוש</th></tr>
+<tr><td><b>ציאנואקרילט</b></td><td>שביר</td><td>שניות, מלחות</td><td>קיבוע מהיר</td></tr>
+<tr><td><b>אפוקסי</b></td><td>קשיח</td><td>ערבוב, דקות עד יום</td><td>חיבור מבני</td></tr>
+<tr><td><b>⁦MS Polymer⁩</b></td><td>גבוהה</td><td>לחות</td><td>פנלים, איטום</td></tr>
+<tr><td><b>פוליאוריתן</b></td><td>גבוהה</td><td>לחות או ערבוב</td><td>רטט, שמשות</td></tr>
+<tr><td><b>⁦UV⁩</b></td><td>משתנה</td><td>שניות, אור</td><td>זכוכית, אופטיקה</td></tr>
+<tr><td><b>יריעת אפוקסי</b></td><td>נמוכה</td><td>חום ולחץ</td><td>תעופה, ⁦CFRP⁩</td></tr>
+</table><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">השוואה כללית. החוזק והטמפרטורה לא מופיעים כאן, כי הם תלויים במוצר ובהכנת השטח.</div>
+</div>
 
 </div></div>
 
@@ -348,118 +313,107 @@ Redux 312 — Bonding CFRP<br>
 
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">RTV Silicone — סיליקון (Moisture Cure)</div>
-<div><span class="mc-badge b-blue">גמיש</span><span class="mc-badge b-green">-60°C עד +300°C</span></div>
-<div class="spec-row"><span class="spec-key">טמפ' עבודה</span><span class="spec-val">-60°C עד +300°C</span></div>
-<div class="spec-row"><span class="spec-key">לחץ מקסימלי</span><span class="spec-val">עד 10 bar (סטטי)</span></div>
-<div class="spec-row"><span class="spec-key">ריפוי</span><span class="spec-val">לחות אוויר, 24h</span></div>
-<div class="spec-row"><span class="spec-key">עמידות שמן</span><span class="spec-val">RTV גרסה אדומה/שחורה</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-Loctite 5910 (שחור) — שמן, דלק<br>
-Loctite 5926 (אפור) — קולנט<br>
-Permatex Ultra Grey — נפוץ מאוד<br>
-Permatex Ultra Black — שמן מנוע<br>
-<span style="color:var(--red)">⚠️</span> לא לאיטום גז מתחת ללחץ גבוה!
+<div><span class="mc-badge b-blue">סיליקון</span><span class="mc-badge b-green">גמיש</span></div>
+<div class="spec-row"><span class="spec-key">ריפוי</span><span class="spec-val">מלחות האוויר</span></div>
+<div class="spec-row"><span class="spec-key">אוגן מתאים</span><span class="spec-val">גמיש או פח כבוש</span></div>
+<div class="spec-row"><span class="spec-key">דוגמה</span><span class="spec-val">⁦Loctite 5910⁩, שחור</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> סיליקון שמריח מחומץ מאכל מתכת ואלקטרוניקה<br><span style="color:var(--red)">✗</span> סיליקון רגיל לא מתאים לבנזין<br><span style="color:var(--red)">✗</span> לא לאיטום גז בלחץ<br>חוזק, טמפרטורה וזמן ריפוי משתנים בין מוצרים. קובע גיליון הנתונים ⁦(TDS)⁩.<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.henkel.com/brands/loctite" target="_blank" style="color:var(--blue)">Henkel / Loctite</a> · <a href="https://www.permatex.com" target="_blank" style="color:var(--blue)">Permatex</a></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://dm.henkel-dam.com/is/content/henkel/LOCTITE-Catalog-Gasketing-2" target="_blank" rel="noopener">Henkel, Gasketing</a>.</div>
+<a href="https://www.youtube.com/results?search_query=RTV%20silicone%20gasket%20maker%20application%20process" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.henkel.com/brands/loctite" target="_blank" style="color:var(--blue)">Henkel / Loctite</a> · <a href="https://www.permatex.com" target="_blank" style="color:var(--blue)">Permatex</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הערכים טיפוסיים לפי דפי נתונים של יצרנים ומשתנים לפי מוצר; הם לא נבדקו מול מקור. לנתון מחייב, השתמשו בדף הנתונים (TDS) של המוצר.</div>
-<a href="https://www.youtube.com/results?search_query=RTV%20silicone%20gasket%20maker%20application%20process" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Anaerobic Gasket Maker</div>
-<div><span class="mc-badge b-orange">ריפוי ללא אוויר</span><span class="mc-badge b-red">מתכת בלבד</span></div>
-<div class="spec-row"><span class="spec-key">Loctite 510</span><span class="spec-val">טמפ' גבוהה, עד 200°C</span></div>
-<div class="spec-row"><span class="spec-key">Loctite 515</span><span class="spec-val">כללי, קשיח, עד 150°C</span></div>
-<div class="spec-row"><span class="spec-key">Loctite 518</span><span class="spec-val">גמיש, פלוס ניקוי נמוך</span></div>
-<div class="spec-row"><span class="spec-key">לחץ</span><span class="spec-val">עד 35 bar (תלוי מוצר)</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-ריפוי: 24h מלא, 1h אחיזה<br>
-<span style="color:var(--green)">✓</span> ממשקים מכוסים (לא חריצים פתוחים)<br>
-<span style="color:var(--red)">✗</span> לא לפלסטיק, לא לאלומיניום פסיבי
+<div><span class="mc-badge b-blue">אנאירובי</span><span class="mc-badge b-green">מתכת בלבד</span></div>
+<div class="spec-row"><span class="spec-key">ריפוי</span><span class="spec-val">בין שני אוגני מתכת, בלי אוויר</span></div>
+<div class="spec-row"><span class="spec-key">⁦Loctite 510⁩</span><span class="spec-val">עד ⁦204°C⁩, מרווח עד ⁦0.25 mm⁩</span></div>
+<div class="spec-row"><span class="spec-key">⁦Loctite 518⁩</span><span class="spec-val">עד ⁦150°C⁩, חצי גמיש, מרווח עד ⁦0.25 mm⁩</span></div>
+<div class="spec-row"><span class="spec-key">אוגן</span><span class="spec-val">קשיח ומעובד</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--green)">✓</span> מתאים גם לאלומיניום<br><span style="color:var(--red)">✗</span> בקור או על מתכת לא פעילה מוסיפים אקטיבטור ⁦7649⁩<br><span style="color:var(--red)">✗</span> לא לפלסטיק ולא לתפר פתוח<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.henkel.com/brands/loctite" target="_blank" style="color:var(--blue)">Henkel / Loctite</a> · <a href="https://www.permabond.com" target="_blank" style="color:var(--blue)">Permabond</a></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://dm.henkel-dam.com/is/content/henkel/Anaerobics-Selector-Guide_IN_IMRMAA" target="_blank" rel="noopener">Henkel, Anaerobics guide</a>, <a href="https://www.henkel-adhesives.com/no/en/product/gasketing-sealants/loctite_510.html" target="_blank" rel="noopener">Henkel, Loctite 510</a>.</div>
+<a href="https://www.youtube.com/results?search_query=anaerobic%20gasket%20maker%20application%20flange%20sealant" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.henkel.com/brands/loctite" target="_blank" style="color:var(--blue)">Henkel / Loctite</a> · <a href="https://www.permabond.com" target="_blank" style="color:var(--blue)">Permabond</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הערכים טיפוסיים לפי דפי נתונים של יצרנים ומשתנים לפי מוצר; הם לא נבדקו מול מקור. לנתון מחייב, השתמשו בדף הנתונים (TDS) של המוצר.</div>
-<a href="https://www.youtube.com/results?search_query=anaerobic%20gasket%20maker%20application%20flange%20sealant" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">PTFE Tape — אלון</div>
-<div><span class="mc-badge b-green">גז+מים</span><span class="mc-badge b-blue">הברגות</span></div>
-<div class="spec-row"><span class="spec-key">עובי</span><span class="spec-val">0.075-0.25mm</span></div>
-<div class="spec-row"><span class="spec-key">לחץ</span><span class="spec-val">עד 100 bar (מים/גז)</span></div>
-<div class="spec-row"><span class="spec-key">טמפ'</span><span class="spec-val">-200°C עד +260°C</span></div>
-<div class="spec-row"><span class="spec-key">כיוון כריכה</span><span class="spec-val">בכיוון ההברגה (עם השעון)</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-לבן — כללי · ורוד — מים · צהוב — גז<br>
-אפור — נירוסטה · ירוק — חמצן (נקי משמן)<br>
-<span style="color:var(--red)">⚠️</span> כורכים רק על ההברגה החיצונית (Male)
+<div><span class="mc-badge b-blue">הברגות קוניות</span><span class="mc-badge b-green">מים וגז</span></div>
+<div class="spec-row"><span class="spec-key">תפקיד</span><span class="spec-val">ממלא וסך את ההברגה. הוא לא דבק</span></div>
+<div class="spec-row"><span class="spec-key">הברגה</span><span class="spec-val">קונית: ⁦NPT⁩ או ⁦BSPT⁩. לא ⁦BSPP⁩</span></div>
+<div class="spec-row"><span class="spec-key">כיוון</span><span class="spec-val">עם כיוון ההברגה, על החלק הזכר</span></div>
+<div class="spec-row"><span class="spec-key">לבן וורוד</span><span class="spec-val">כללי, מים</span></div>
+<div class="spec-row"><span class="spec-key">צהוב</span><span class="spec-val">גז, עבה יותר</span></div>
+<div class="spec-row"><span class="spec-key">ירוק</span><span class="spec-val">חמצן, נקי משמן</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> לחמצן משתמשים רק בסרט שמיועד לחמצן<br><span style="color:var(--red)">✗</span> שאריות סרט סותמות שסתומים. לא עוטפים את הכריכה הראשונה<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.saint-gobain.com" target="_blank" style="color:var(--blue)">Saint-Gobain</a> · <a href="https://www.3m.com" target="_blank" style="color:var(--blue)">3M</a></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.directindustry.com/prod/technetics-group/product-222965-2371514.html" target="_blank" rel="noopener">Technetics</a>, <a href="https://en.wikipedia.org/wiki/Thread_seal_tape" target="_blank" rel="noopener">Wikipedia, Thread seal tape</a>.</div>
+<a href="https://www.youtube.com/results?search_query=PTFE%20thread%20tape%20application%20how%20to%20wrap" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.saint-gobain.com" target="_blank" style="color:var(--blue)">Saint-Gobain</a> · <a href="https://www.3m.com" target="_blank" style="color:var(--blue)">3M</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: צבעי הסרט לפי <a href="https://www.directindustry.com/prod/technetics-group/product-222965-2371514.html" target="_blank" rel="noopener">Technetics</a>; סרט לגז עבה יותר מסרט למים, לפי <a href="https://en.wikipedia.org/wiki/Thread_seal_tape" target="_blank" rel="noopener">Wikipedia</a>. העובי, הלחץ והטמפרטורה הם ערכים טיפוסיים ולא נבדקו מול מקור.</div>
-<a href="https://www.youtube.com/results?search_query=PTFE%20thread%20tape%20application%20how%20to%20wrap" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Spiral Wound Gasket</div>
-<div><span class="mc-badge b-red">לחץ גבוה</span><span class="mc-badge b-orange">טמפ' גבוהה</span></div>
-<div class="spec-row"><span class="spec-key">לחץ</span><span class="spec-val">עד 400 bar</span></div>
-<div class="spec-row"><span class="spec-key">טמפ'</span><span class="spec-val">עד 800°C (Graphite)</span></div>
-<div class="spec-row"><span class="spec-key">חומרים</span><span class="spec-val">SS 316+Graphite / SS+PTFE</span></div>
-<div class="spec-row"><span class="spec-key">תקן</span><span class="spec-val">ASME B16.20</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-Inner Ring מונע collapse<br>
-Outer Ring = centering<br>
-<span style="color:var(--green)">✓</span> צנרת תעשייה, תהליכים, API
+<div><span class="mc-badge b-blue">⁦ASME B16.20⁩</span><span class="mc-badge b-green">מתכת ומילוי</span></div>
+<div class="spec-row"><span class="spec-key">מבנה</span><span class="spec-val">סליל פלדה עם מילוי גרפיט או ⁦PTFE⁩</span></div>
+<div class="spec-row"><span class="spec-key">טבעת פנימית</span><span class="spec-val">מונעת קריסה פנימה</span></div>
+<div class="spec-row"><span class="spec-key">טבעת חיצונית</span><span class="spec-val">ממרכזת ומגבילה את הדחיסה</span></div>
+<div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">צנרת תהליך, קיטור</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> חד-פעמי. לא מחזירים אטם שנדחס<br><span style="color:var(--red)">✗</span> הלחץ והטמפרטורה נקבעים לפי דרגת האוגן והמילוי<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.klingergroup.com" target="_blank" style="color:var(--blue)">Klinger</a> · <a href="https://www.garlock.com" target="_blank" style="color:var(--blue)">Garlock</a></div>
+<a href="https://www.youtube.com/results?search_query=spiral%20wound%20gasket%20installation%20flange%20assembly" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.klingergroup.com" target="_blank" style="color:var(--blue)">Klinger</a> · <a href="https://www.garlock.com" target="_blank" style="color:var(--blue)">Garlock</a></div><a href="https://www.youtube.com/results?search_query=spiral%20wound%20gasket%20installation%20flange%20assembly" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Sheet Gaskets — גסקט גיליון</div>
-<div><span class="mc-badge b-blue">ניתוך לצורה</span><span class="mc-badge b-green">זול</span></div>
-<div class="spec-row"><span class="spec-key">Cork</span><span class="spec-val">שמן/גז נמוך, -40°C עד +120°C</span></div>
-<div class="spec-row"><span class="spec-key">Compressed Fiber</span><span class="spec-val">Klinger, Garlock — לחץ בינוני</span></div>
-<div class="spec-row"><span class="spec-key">Graphite</span><span class="spec-val">טמפ' גבוהה, כימיה אגרסיבית</span></div>
-<div class="spec-row"><span class="spec-key">PTFE</span><span class="spec-val">כימיה, מזון, חומצות</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-<span style="color:var(--orange)">Torque</span> מינימלי: 40-70% מ-Bolt Proof Load<br>
-Over-torque = חדירה → דליפה!
+<div><span class="mc-badge b-blue">נחתך לצורה</span><span class="mc-badge b-green">זול</span></div>
+<div class="spec-row"><span class="spec-key">שעם</span><span class="spec-val">מכסים, לחץ נמוך</span></div>
+<div class="spec-row"><span class="spec-key">סיבים דחוסים</span><span class="spec-val">מים, שמן, לחץ בינוני</span></div>
+<div class="spec-row"><span class="spec-key">גרפיט</span><span class="spec-val">חום וקיטור</span></div>
+<div class="spec-row"><span class="spec-key">⁦PTFE⁩</span><span class="spec-val">כימיקלים ומזון, זוחל בעומס</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> מידוק מופרז מוחץ את האטם, ומידוק חסר מדליף. מהדקים בהצלבה ובשלבים<br><span style="color:var(--red)">✗</span> אטם ישן עלול להכיל אסבסט. לא מגרדים ולא משייפים לפני בדיקה<br>לחץ, טמפרטורה ומומנט לפי יצרן האטם.<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.klingergroup.com" target="_blank" style="color:var(--blue)">Klinger</a> · <a href="https://www.garlock.com" target="_blank" style="color:var(--blue)">Garlock</a></div>
+<a href="https://www.youtube.com/results?search_query=gasket%20cutting%20sheet%20material%20installation" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.klingergroup.com" target="_blank" style="color:var(--blue)">Klinger</a> · <a href="https://www.garlock.com" target="_blank" style="color:var(--blue)">Garlock</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הערכים טיפוסיים לפי דפי נתונים של יצרנים ומשתנים לפי מוצר; הם לא נבדקו מול מקור. לנתון מחייב, השתמשו בדף הנתונים (TDS) של המוצר.</div>
-<a href="https://www.youtube.com/results?search_query=gasket%20cutting%20sheet%20material%20installation" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Thread Sealant — Loctite 55/577</div>
-<div><span class="mc-badge b-blue">הברגות</span><span class="mc-badge b-green">פירוק אפשרי</span></div>
-<div class="spec-row"><span class="spec-key">Loctite 55</span><span class="spec-val">חוט PTFE, מים/גז, ידני</span></div>
-<div class="spec-row"><span class="spec-key">Loctite 577</span><span class="spec-val">אנאירובי, נוזל, NPT/BSP</span></div>
-<div class="spec-row"><span class="spec-key">לחץ עד</span><span class="spec-val">400 bar (577)</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-Loctite 55: מיידי, ניתן להפעיל מיד<br>
-Loctite 577: ריפוי 24h, חזק יותר
+<div><span class="mc-badge b-blue">הברגות צנרת</span><span class="mc-badge b-green">פירוק אפשרי</span></div>
+<div class="spec-row"><span class="spec-key">⁦Loctite 55⁩</span><span class="spec-val">חוט פוליאמיד עם משחה שלא מתקשה</span></div>
+<div class="spec-row"><span class="spec-key">לחץ עבודה, ⁦55⁩</span><span class="spec-val">מים ⁦16 bar⁩, גז ⁦8 bar⁩</span></div>
+<div class="spec-row"><span class="spec-key">טמפרטורה, ⁦55⁩</span><span class="spec-val">⁦130°C⁩</span></div>
+<div class="spec-row"><span class="spec-key">⁦Loctite 577⁩</span><span class="spec-val">משחה אנאירובית למתכת, עד ⁦180°C⁩</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--green)">✓</span> ב-⁦55⁩ אפשר לפתוח מעט ולכוון אחרי ההידוק<br><span style="color:var(--red)">✗</span> לחץ הבדיקה שבקטלוג ⁦(69 MPa)⁩ אינו לחץ עבודה<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.henkel.com/brands/loctite" target="_blank" style="color:var(--blue)">Henkel / Loctite</a> · <a href="https://www.permatex.com" target="_blank" style="color:var(--blue)">Permatex</a></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.chempoint.com/en-emea/products/henkel/loctite-adhesives/loctite/loctite-55" target="_blank" rel="noopener">ChemPoint, Loctite 55</a>, <a href="https://dm.henkel-dam.com/is/content/henkel/Anaerobics-Selector-Guide_IN_IMRMAA" target="_blank" rel="noopener">Henkel, Anaerobics guide</a>.</div>
+<a href="https://www.youtube.com/results?search_query=thread%20sealant%20pipe%20dope%20application" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.henkel.com/brands/loctite" target="_blank" style="color:var(--blue)">Henkel / Loctite</a> · <a href="https://www.permatex.com" target="_blank" style="color:var(--blue)">Permatex</a></div><a href="https://www.youtube.com/results?search_query=thread%20sealant%20pipe%20dope%20application" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 </div></div></div>
 
 <!-- ===== THREADLOCKER ===== -->
 <div id="chem-threadlocker" class="chem-sec">
 <div class="card"><div class="ctitle">🔩 Threadlocker — נועלי הברגה</div>
-<table><tr><th>מוצר</th><th>צבע</th><th>חוזק</th><th>קוטר מקסימלי</th><th>טמפ'</th><th>שימוש</th><th>פירוק</th></tr>
-<tr><td><b>Loctite 222</b></td><td style="color:var(--purple)">סגול</td><td style="color:var(--green)">נמוך</td><td>M6</td><td>150°C</td><td>ברגים קטנים, כוונון, חיישנים</td><td>ידני</td></tr>
-<tr><td><b>Loctite 243</b></td><td style="color:var(--blue)">כחול</td><td style="color:var(--orange)">בינוני</td><td>M20</td><td>150°C</td><td>ברגים כלליים M6-M20, הנפוץ ביותר</td><td>כלי ידני</td></tr>
-<tr><td><b>Loctite 248</b></td><td style="color:var(--blue)">כחול</td><td style="color:var(--orange)">בינוני</td><td>M20</td><td>150°C</td><td>243 בסטיק — נוח לשטח</td><td>כלי ידני</td></tr>
-<tr><td><b>Loctite 263</b></td><td style="color:var(--red)">אדום</td><td style="color:var(--red)">גבוה</td><td>M36</td><td>150°C</td><td>ברגים גדולים, רטט קשה</td><td>חום 250°C</td></tr>
-<tr><td><b>Loctite 271</b></td><td style="color:var(--red)">אדום</td><td style="color:var(--red)">גבוה</td><td>M36</td><td>150°C</td><td>קבוע! בוחש, ציר, טבעות נעילה</td><td>חום 250°C</td></tr>
-<tr><td><b>Loctite 277</b></td><td style="color:var(--red)">אדום</td><td style="color:var(--red)">גבוה מאוד</td><td>M72</td><td>150°C</td><td>ברגים גדולים מאוד, עיגון</td><td>חום 300°C</td></tr>
-<tr><td><b>Loctite 290</b></td><td style="color:var(--green)">ירוק</td><td style="color:var(--orange)">בינוני</td><td>M20</td><td>150°C</td><td>חדירה לברג מוהדק כבר! Wicking</td><td>כלי ידני</td></tr>
-</table>
+<table>
+<tr><th>מוצר</th><th>חוזק</th><th>הברגה</th><th>טמפ׳ מרבית</th><th>פירוק</th></tr>
+<tr><td><b>⁦222⁩, סגול</b></td><td>נמוך</td><td>עד ⁦M6⁩</td><td>⁦150°C⁩</td><td>כלי יד</td></tr>
+<tr><td><b>⁦243⁩, כחול</b></td><td>בינוני</td><td>⁦M6–⁠M20⁩</td><td>⁦180°C⁩</td><td>כלי יד</td></tr>
+<tr><td><b>⁦248⁩, כחול, סטיק</b></td><td>בינוני</td><td>לפי ⁦TDS⁩</td><td>⁦150°C⁩</td><td>כלי יד</td></tr>
+<tr><td><b>⁦263⁩, אדום</b></td><td>גבוה</td><td>עד ⁦1⁩ אינץ׳</td><td>⁦180°C⁩</td><td>בחימום</td></tr>
+<tr><td><b>⁦271⁩, אדום</b></td><td>גבוה</td><td>עד ⁦M25⁩</td><td>לפי ⁦TDS⁩</td><td>בחימום</td></tr>
+<tr><td><b>⁦277⁩, אדום</b></td><td>גבוה</td><td>מעל ⁦M20⁩</td><td>⁦150°C⁩</td><td>בחימום מקומי, אם צריך</td></tr>
+<tr><td><b>⁦290⁩, ירוק</b></td><td>בינוני, חודר</td><td>ברגים שכבר הודקו</td><td>⁦150°C⁩</td><td>כלי יד</td></tr>
+</table><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://dm.henkel-dam.com/is/content/henkel/Anaerobics-Selector-Guide_IN_IMRMAA" target="_blank" rel="noopener">Henkel, Anaerobics guide</a>, <a href="https://www.silmid.com/Documents/Brochures/Loctite%20Threadlockers%202022%20(1).pdf" target="_blank" rel="noopener">Loctite threadlockers (Silmid)</a>. טווחי ההברגה לפי מדריך אחד של ⁦Henkel⁩. במדריכים אחרים הם שונים מעט, וקובע ה-⁦TDS⁩.</div>
+
 <div style="margin-top:14px">
-<table><tr><th>מוצר Retaining</th><th>צבע</th><th>חוזק גזירה</th><th>שימוש</th></tr>
-<tr><td><b>Loctite 603</b></td><td style="color:var(--green)">ירוק</td><td>15 MPa</td><td>מסבים ציריים, ציר-שרוול. פירוק אפשרי</td></tr>
-<tr><td><b>Loctite 638</b></td><td style="color:var(--green)">ירוק</td><td>25 MPa</td><td>ממשקים גדולים, מסבים כבדים. קבוע!</td></tr>
-<tr><td><b>Loctite 648</b></td><td style="color:var(--green)">ירוק</td><td>30 MPa</td><td>טמפ' גבוהה עד 175°C, מנועים</td></tr>
-<tr><td><b>Loctite 660</b></td><td style="color:var(--orange)">חום</td><td>17 MPa</td><td>Quick Metal — מילוי רווח עד 0.25mm</td></tr>
-</table></div>
+<table>
+<tr><th>מוצר</th><th>מרווח מרבי</th><th>חוזק גזירה</th><th>טמפ׳ מרבית</th><th>שימוש</th></tr>
+<tr><td><b>⁦603⁩</b></td><td>⁦0.15 mm⁩</td><td>⁦22.5 MPa⁩</td><td>⁦150°C⁩</td><td>מסבים, סובל מעט שמן</td></tr>
+<tr><td><b>⁦638⁩</b></td><td>⁦0.25 mm⁩</td><td>⁦29 MPa⁩</td><td>⁦180°C⁩</td><td>מרווח גדול</td></tr>
+<tr><td><b>⁦648⁩</b></td><td>⁦0.15 mm⁩</td><td>⁦31 MPa⁩</td><td>⁦180°C⁩</td><td>חוזק גבוה, התאמה צמודה</td></tr>
+<tr><td><b>⁦660⁩</b></td><td>⁦0.5 mm⁩</td><td>⁦17.2 MPa⁩</td><td>⁦150°C⁩</td><td>שיקום מושב שחוק, עם אקטיבטור</td></tr>
+</table><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.silmid.com/Documents/Brochures/Loctite%20Retaining%20Compounds%202022%20(1).pdf" target="_blank" rel="noopener">Loctite retaining (Silmid)</a>, <a href="https://dm.henkel-dam.com/is/content/henkel/Anaerobics-Selector-Guide_IN_IMRMAA" target="_blank" rel="noopener">Henkel, Anaerobics guide</a>. החוזק נמדד על פלדה בתנאי מעבדה. ל-⁦660⁩ מדריך אחר של ⁦Henkel⁩ נותן ⁦23 MPa⁩.</div>
+</div>
 <div style="background:var(--surface);padding:12px;border-radius:8px;margin-top:12px;font-size:12px;color:var(--muted);line-height:2">
 <b style="color:var(--text)">💡 כללים חשובים:</b><br>
-• ניקוי עם IPA/Acetone לפני מריחה — שומן מונע ריפוי<br>
-• Activator 7471 (סגול) ← מאיץ ריפוי ומתכות פסיביות (Al, SS, פליז)<br>
-• זמן עבודה: 5-10 דקות | ריפוי מלא: 24 שעות<br>
-• רווח מקסימלי: 0.1-0.15mm (אנאירובי לא ריפוי ברווח גדול!)<br>
-• <b style="color:var(--red)">290 בלבד</b> = Wicking Grade — חודר לברג הדוק כבר
+• ניקוי עם ⁦IPA⁩ או אצטון לפני המריחה, וייבוש. ⁦243⁩ סובל מעט שמן<br>
+• דבק אנאירובי מתקשה רק במגע עם מתכת ובלי אוויר<br>
+• על נירוסטה, אלומיניום, אבץ וטיטניום מוסיפים אקטיבטור ⁦7471⁩ או ⁦7649⁩. ⁦243⁩ עובד גם בלעדיו על נירוסטה ואבץ<br>
+• ⁦290⁩ חודר להברגה שכבר הודקה<br>
+• חוזק גבוה בבורג קטן: הבורג עלול להישבר בפירוק<br>
+• דבק שחומם פולט אדים. מחממים באוורור, ורק את הבורג
 </div>
 
 </div></div>
@@ -470,20 +424,15 @@ Loctite 577: ריפוי 24h, חזק יותר
 <div class="machine-grid">
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">MoS2 — מוליבדן דיסולפיד</div>
-<div><span class="mc-badge b-blue">Dry Film</span><span class="mc-badge b-green">עומסים גבוהים</span></div>
-<div class="spec-row"><span class="spec-key">מקדם חיכוך</span><span class="spec-val">μ = 0.03-0.05</span></div>
-<div class="spec-row"><span class="spec-key">טמפ' (וואקום)</span><span class="spec-val">-180°C עד +450°C</span></div>
-<div class="spec-row"><span class="spec-key">טמפ' (אוויר)</span><span class="spec-val">עד +350°C (מתחמצן מעל)</span></div>
-<div class="spec-row"><span class="spec-key">עומס</span><span class="spec-val">עד 1500 MPa (Contact Pressure)</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-Molykote D-321R — ריסוס יבש<br>
-Molykote 321 — חלל, ריק<br>
-<span style="color:var(--green)">✓</span> ברגים נירוסטה (מניעת Galling!)<br>
-<span style="color:var(--green)">✓</span> ציוד חלל, ריק, נקי<br>
-<span style="color:var(--red)">✗</span> לא לסביבת לחות גבוהה + עומס
+<div><span class="mc-badge b-blue">סיכה יבשה</span><span class="mc-badge b-green">ואקום</span></div>
+<div class="spec-row"><span class="spec-key">חיכוך</span><span class="spec-val">נמוך מאוד ביבש</span></div>
+<div class="spec-row"><span class="spec-key">באוויר</span><span class="spec-val">עד כ-⁦400°C⁩</span></div>
+<div class="spec-row"><span class="spec-key">בוואקום</span><span class="spec-val">עד ⁦1100°C⁩</span></div>
+<div class="spec-row"><span class="spec-key">שיטות</span><span class="spec-val">שפשוף, ריסוס ואפייה, ⁦Sputtering⁩</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--green)">✓</span> מתאים לחלל, לוואקום ולמניעת היתפסות של ברגי נירוסטה<br><span style="color:var(--red)">✗</span> בלחות החיכוך עולה והחומר מתחמצן<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.molykote.com" target="_blank" style="color:var(--blue)">Molykote (Dow)</a> · <a href="https://www.henkel.com/brands/loctite" target="_blank" style="color:var(--blue)">Henkel / Loctite</a></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.powderfulsolutions.com/post/ws2-vs-mos2-vs-hbn-solid-lubricant-comparison" target="_blank" rel="noopener">Powderful Solutions</a>, <a href="https://pibsales.com/bearings/dry-film-lubricant-for-bearings/" target="_blank" rel="noopener">PIB Sales</a>, <a href="https://lowerfriction.com/blog/dry-lubricant-friction-coefficients/" target="_blank" rel="noopener">Lower Friction</a>.</div>
+<a href="https://www.youtube.com/results?search_query=moly%20MoS2%20lubricant%20application%20anti%20seize" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.molykote.com" target="_blank" style="color:var(--blue)">Molykote (Dow)</a> · <a href="https://www.henkel.com/brands/loctite" target="_blank" style="color:var(--blue)">Henkel / Loctite</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הערכים טיפוסיים לפי דפי נתונים של יצרנים ומשתנים לפי מוצר; הם לא נבדקו מול מקור. לנתון מחייב, השתמשו בדף הנתונים (TDS) של המוצר.</div>
-<a href="https://www.youtube.com/results?search_query=moly%20MoS2%20lubricant%20application%20anti%20seize" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Anti-Seize — מניעת התקעות</div>
@@ -491,41 +440,36 @@ Molykote 321 — חלל, ריק<br>
 <div class="spec-row"><span class="spec-key">Copper Anti-Seize</span><span class="spec-val">עד 982°C (Loctite C5-A), אקזוסט</span></div>
 <div class="spec-row"><span class="spec-key">Nickel Anti-Seize</span><span class="spec-val">עד 1315°C, נירוסטה, סביבה כימית</span></div>
 <div class="spec-row"><span class="spec-key">Silver Anti-Seize</span><span class="spec-val">עד 870°C (Silver Grade)</span></div>
-<div class="spec-row"><span class="spec-key">K Factor</span><span class="spec-val">K=0.13–0.18 לפי המוצר (מול כ-0.2 יבש)</span></div>
+<div class="spec-row"><span class="spec-key">K Factor</span><span class="spec-val">⁦K = 0.13–0.18⁩ לפי המוצר</span></div>
 <div style="font-size:11px;margin-top:8px;color:var(--muted)">
 Loctite C5-A (נחושת)<br>
 Loctite Nickel Anti-Seize (ניקל)<br>
 <span style="color:var(--red)">⚠️</span> הפחיתו את מומנט ההידוק לפי מקדם K של המוצר!
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.henkel.com/brands/loctite" target="_blank" style="color:var(--blue)">Henkel / Loctite</a> · <a href="https://www.molykote.com" target="_blank" style="color:var(--blue)">Molykote (Dow)</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: טווחי הטמפרטורה ומקדמי K של מוצרי Loctite לפי <a href="https://www.hisco.com/loctite-anti-seize" target="_blank" rel="noopener">Hisco</a>. K=0.2 לבורג יבש הוא ערך מקובל ולא נבדק מול מקור.</div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.henkel.com/brands/loctite" target="_blank" style="color:var(--blue)">Henkel / Loctite</a> · <a href="https://www.molykote.com" target="_blank" style="color:var(--blue)">Molykote (Dow)</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: טווחי הטמפרטורה ומקדמי K של מוצרי Loctite לפי <a href="https://www.hisco.com/loctite-anti-seize" target="_blank" rel="noopener">Hisco</a>.</div>
 <a href="https://www.youtube.com/results?search_query=anti%20seize%20compound%20application%20thread%20bolt" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">PTFE Lubricants — פלואורו</div>
-<div><span class="mc-badge b-green">ניקי</span><span class="mc-badge b-blue">מזון</span><span class="mc-badge b-purple">כימיה</span></div>
-<div class="spec-row"><span class="spec-key">מקדם חיכוך</span><span class="spec-val">μ = 0.04-0.10</span></div>
-<div class="spec-row"><span class="spec-key">טמפ'</span><span class="spec-val">-200°C עד +260°C</span></div>
-<div class="spec-row"><span class="spec-key">עמידות כימית</span><span class="spec-val">כמעט הכל</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-Molykote G-4500 — FDA מאושר<br>
-DuPont Krytox — ביצועים גבוהים<br>
-Chemours — PFPE oils<br>
-<span style="color:var(--green)">✓</span> מגע מזון, O-rings, שסתומים כימיים
-</div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.chemours.com" target="_blank" style="color:var(--blue)">Chemours / Krytox</a> · <a href="https://www.molykote.com" target="_blank" style="color:var(--blue)">Molykote (Dow)</a></div><a class="yt-btn" href="https://www.youtube.com/results?search_query=PTFE%20lubricant%20dry%20film%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
+<div><span class="mc-badge b-blue">חיכוך נמוך</span><span class="mc-badge b-green">עמידות כימית</span></div>
+<div class="spec-row"><span class="spec-key">חיכוך</span><span class="spec-val">⁦0.04–⁠0.12⁩</span></div>
+<div class="spec-row"><span class="spec-key">טמפרטורה</span><span class="spec-val">עד ⁦260°C⁩</span></div>
+<div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">אטמים, מסילות, שסתומים</span></div>
+<div class="spec-row"><span class="spec-key">⁦Krytox⁩</span><span class="spec-val">שמן ⁦PFPE⁩ מעובה ב-⁦PTFE⁩</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> בחימום יתר ⁦PTFE⁩ משחרר אדים רעילים. לא מעשנים ולא מרתכים ליד החומר<br><span style="color:var(--red)">✗</span> למגע מזון בוחרים רק מוצר שרשום לכך<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.chemours.com" target="_blank" style="color:var(--blue)">Chemours / Krytox</a> · <a href="https://www.molykote.com" target="_blank" style="color:var(--blue)">Molykote (Dow)</a></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://lowerfriction.com/blog/dry-lubricant-friction-coefficients/" target="_blank" rel="noopener">Lower Friction</a>, <a href="https://www.powderfulsolutions.com/post/ws2-vs-mos2-vs-hbn-solid-lubricant-comparison" target="_blank" rel="noopener">Powderful Solutions</a>.</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=PTFE%20lubricant%20dry%20film%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Graphite Dry Lube</div>
-<div><span class="mc-badge b-orange">מוליך</span><span class="mc-badge b-green">טמפ' גבוהה</span></div>
-<div class="spec-row"><span class="spec-key">מקדם חיכוך</span><span class="spec-val">μ = 0.1-0.15</span></div>
-<div class="spec-row"><span class="spec-key">טמפ' מקסימלית</span><span class="spec-val">עד 450°C (אוויר)</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-WD-40 Dry PTFE/Graphite<br>
-<span style="color:var(--green)">✓</span> מנעולים, כבלים, מדפסות<br>
-<span style="color:var(--red)">✗</span> מלכלך! לא לחלקים לבנים
-</div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.molykote.com" target="_blank" style="color:var(--blue)">Molykote (Dow)</a> · <a href="https://www.wd40.com" target="_blank" style="color:var(--blue)">WD-40 Specialist</a></div><a class="yt-btn" href="https://www.youtube.com/results?search_query=graphite%20dry%20lubricant%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
+<div><span class="mc-badge b-blue">מוליך חשמל</span><span class="mc-badge b-green">חום</span></div>
+<div class="spec-row"><span class="spec-key">באוויר</span><span class="spec-val">עד כ-⁦400°C⁩</span></div>
+<div class="spec-row"><span class="spec-key">תנאי</span><span class="spec-val">צריך לחות באוויר כדי לסוך</span></div>
+<div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">מנעולים, תבניות יציקה, מגעים</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> לא מתאים לוואקום<br><span style="color:var(--red)">✗</span> מאיץ קורוזיה גלוונית של אלומיניום. מלכלך<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.molykote.com" target="_blank" style="color:var(--blue)">Molykote (Dow)</a> · <a href="https://www.wd40.com" target="_blank" style="color:var(--blue)">WD-40 Specialist</a></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.liquidheat.com/feeds/blog/best-dry-film-lubricant" target="_blank" rel="noopener">Liquid Heat</a>, <a href="https://www.powderfulsolutions.com/post/ws2-vs-mos2-vs-hbn-solid-lubricant-comparison" target="_blank" rel="noopener">Powderful Solutions</a>.</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=graphite%20dry%20lubricant%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 </div></div></div>
 
@@ -535,48 +479,37 @@ WD-40 Dry PTFE/Graphite<br>
 <div class="machine-grid">
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Penetrating Oil — שמן חדירה</div>
-<div><span class="mc-badge b-orange">ברגים תקועים</span></div>
-<div class="spec-row"><span class="spec-key">WD-40</span><span class="spec-val">נפוץ, בינוני — לא הטוב ביותר!</span></div>
-<div class="spec-row"><span class="spec-key">PB Blaster</span><span class="spec-val">טוב מאוד, פופולרי בארה"ב</span></div>
-<div class="spec-row"><span class="spec-key">Kroil</span><span class="spec-val">הטוב ביותר — חדירה עמוקה</span></div>
-<div class="spec-row"><span class="spec-key">Loctite LB 8009</span><span class="spec-val">ניקל Anti-Seize + Penetrant</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-<b>המתכון הטוב:</b> 50% Acetone + 50% ATF<br>
-השרה 24-48 שעות → חום → ניסיון<br>
-<span style="color:var(--orange)">⚠️</span> WD-40 = Water Displacement, לא סיכה!
-</div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.wd40.com" target="_blank" style="color:var(--blue)">WD-40</a> · <a href="https://www.crcindustries.com" target="_blank" style="color:var(--blue)">CRC Industries</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הדירוג וזמני ההשריה הם הערכה ולא נבדקו מול מקור.</div>
+<div><span class="mc-badge b-blue">ברגים תקועים</span></div>
+<div class="spec-row"><span class="spec-key">שמן חדירה</span><span class="spec-val">נוזל דליל שנכנס בנימיות</span></div>
+<div class="spec-row"><span class="spec-key">זמן</span><span class="spec-val">מרססים, מחכים וחוזרים</span></div>
+<div class="spec-row"><span class="spec-key">עזרה</span><span class="spec-val">מכות קלות, תנועה קדימה ואחורה</span></div>
+<div class="spec-row"><span class="spec-key">חום</span><span class="spec-val">רק אחרי שהשמן נוקה והתאדה</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> שמן חדירה ואצטון דליקים מאוד. לא מחממים בלהבה בורג שהושרה בהם<br><span style="color:var(--red)">✗</span> ⁦WD-⁠40⁩ מיועד לדחיית מים והגנה קלה. הוא לא חומר סיכה לטווח ארוך<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.wd40.com" target="_blank" style="color:var(--blue)">WD-40</a> · <a href="https://www.crcindustries.com" target="_blank" style="color:var(--blue)">CRC Industries</a></div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=penetrating%20oil%20how%20it%20works%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Degreaser — הסרת שומן</div>
-<div><span class="mc-badge b-blue">לפני ציפוי</span><span class="mc-badge b-green">לפני ריתוך</span></div>
-<div class="spec-row"><span class="spec-key">IPA (איזופרופנול)</span><span class="spec-val">בטוח, נדיף, כללי</span></div>
-<div class="spec-row"><span class="spec-key">Acetone</span><span class="spec-val">חזק, מהיר, מסיס פלסטיק!</span></div>
-<div class="spec-row"><span class="spec-key">MEK</span><span class="spec-val">חזק מאוד, CFRP prep</span></div>
-<div class="spec-row"><span class="spec-key">Aqueous Degreaser</span><span class="spec-val">Brulin, Chemkleen — בטוח</span></div>
-<div class="spec-row"><span class="spec-key">Vapor Degreasing</span><span class="spec-val">Novec, TCE — ניקוי מוחלט</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-לפני ריתוך TIG: Acetone/IPA<br>
-לפני ציפוי: Alkaline Clean → DI Water<br>
-לפני Loctite: IPA, ייבוש מלא<br>
-<span style="color:var(--red)">⚠️</span> לא Acetone על פלסטיק/צבע!
-</div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.chemetall.com" target="_blank" style="color:var(--blue)">Chemetall / BASF</a> · <a href="https://www.henkel.com" target="_blank" style="color:var(--blue)">Henkel</a></div><a class="yt-btn" href="https://www.youtube.com/results?search_query=industrial%20degreaser%20solvent%20parts%20cleaning%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
+<div><span class="mc-badge b-blue">לפני ציפוי והדבקה</span></div>
+<div class="spec-row"><span class="spec-key">⁦IPA⁩</span><span class="spec-val">ניקוי אחרון, מתאדה</span></div>
+<div class="spec-row"><span class="spec-key">אצטון</span><span class="spec-val">ממס חזק, פוגע בפלסטיק ובצבע</span></div>
+<div class="spec-row"><span class="spec-key">⁦MEK⁩</span><span class="spec-val">ממס חזק, רעיל יותר</span></div>
+<div class="spec-row"><span class="spec-key">ניקוי מימי</span><span class="spec-val">סבון בסיסי חם, שטיפה וייבוש</span></div>
+<div class="spec-row"><span class="spec-key">⁦TCE⁩</span><span class="spec-val">⁦EPA⁩ קבע איסור עם לוחות זמנים ופטורים</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> ⁦IPA⁩, אצטון ו-⁦MEK⁩ דליקים. אוורור, בלי להבה ובלי ניצוץ<br><span style="color:var(--red)">✗</span> לא מרתכים חלק עם שאריות ממס כלורי: נוצר גז רעיל<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.chemetall.com" target="_blank" style="color:var(--blue)">Chemetall / BASF</a> · <a href="https://www.henkel.com" target="_blank" style="color:var(--blue)">Henkel</a></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://www.epa.gov/assessing-and-managing-chemicals-under-tsca/risk-management-trichloroethylene-tce" target="_blank" rel="noopener">EPA, TCE</a>.</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=industrial%20degreaser%20solvent%20parts%20cleaning%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Ultrasonic Cleaning</div>
-<div><span class="mc-badge b-blue">40 kHz</span><span class="mc-badge b-green">ניקוי מוחלט</span></div>
-<div class="spec-row"><span class="spec-key">עקרון</span><span class="spec-val">קוויטציה — בועות פוצצות לכלוך</span></div>
-<div class="spec-row"><span class="spec-key">נוזלים</span><span class="spec-val">מים+חומר ניקוי / IPA</span></div>
-<div class="spec-row"><span class="spec-key">טמפ'</span><span class="spec-val">40-70°C לאפקטיביות מקסימלית</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-אידיאלי: חלקי מדויק, עיניות, רפואה<br>
-<span style="color:var(--red)">⚠️</span> לא לחלקים עם אטמי גומי רגישים!
+<div><span class="mc-badge b-blue">קוויטציה</span><span class="mc-badge b-green">ניקוי עדין</span></div>
+<div class="spec-row"><span class="spec-key">עיקרון</span><span class="spec-val">בועות זעירות קורסות על פני השטח</span></div>
+<div class="spec-row"><span class="spec-key">נוזל</span><span class="spec-val">מים עם חומר ניקוי מתאים</span></div>
+<div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">חלקים קטנים, חורים עיוורים, מסננים</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> לא ממלאים ממס דליק באמבט רגיל. צריך מכשיר שמיועד לכך<br><span style="color:var(--red)">✗</span> עלול לפגוע בציפוי דק, באופטיקה ובמסבים<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.elma-ultrasonic.com" target="_blank" style="color:var(--blue)">Elma Ultrasonic</a> · <a href="https://www.bransonic.com" target="_blank" style="color:var(--blue)">Branson (Emerson)</a></div>
+<a href="https://www.youtube.com/results?search_query=ultrasonic%20cleaning%20process%20parts%20washer" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.elma-ultrasonic.com" target="_blank" style="color:var(--blue)">Elma Ultrasonic</a> · <a href="https://www.bransonic.com" target="_blank" style="color:var(--blue)">Branson (Emerson)</a></div><a href="https://www.youtube.com/results?search_query=ultrasonic%20cleaning%20process%20parts%20washer" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 </div>
 
 </div></div>
@@ -587,92 +520,76 @@ WD-40 Dry PTFE/Graphite<br>
 <div class="machine-grid">
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">VCI — Vapor Corrosion Inhibitor</div>
-<div><span class="mc-badge b-blue">אדים</span><span class="mc-badge b-green">ללא מגע</span></div>
-<div class="spec-row"><span class="spec-key">VCI Paper</span><span class="spec-val">עטיפה, פלדה/Al/נחושת</span></div>
-<div class="spec-row"><span class="spec-key">VCI Poly Bag</span><span class="spec-val">שקית, כל מתכת</span></div>
-<div class="spec-row"><span class="spec-key">VCI Emitter</span><span class="spec-val">קופסת שבבים לארגז</span></div>
-<div class="spec-row"><span class="spec-key">הגנה</span><span class="spec-val">12-24 חודש (אחסון סגור)</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-Zerust / Cortec / Daubert<br>
-<span style="color:var(--green)">✓</span> לא משאיר שיורים! פשוט לפתוח ולהשתמש<br>
-<span style="color:var(--red)">⚠️</span> לא יעיל אם האריזה אינה סגורה!
+<div><span class="mc-badge b-blue">אדים</span><span class="mc-badge b-green">אריזה סגורה</span></div>
+<div class="spec-row"><span class="spec-key">נייר</span><span class="spec-val">עטיפה ישירה</span></div>
+<div class="spec-row"><span class="spec-key">שקית</span><span class="spec-val">אריזה אטומה</span></div>
+<div class="spec-row"><span class="spec-key">פולט</span><span class="spec-val">לארון או לארגז</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--green)">✓</span> לא צריך להסיר לפני שימוש<br><span style="color:var(--red)">✗</span> לא יעיל באריזה פתוחה<br><span style="color:var(--red)">✗</span> יש סוג לפלדה ויש סוג לנחושת. בודקים התאמה<br>משך ההגנה לפי היצרן והאריזה.<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.zerust.com" target="_blank" style="color:var(--blue)">Zerust (NTI)</a> · <a href="https://www.cortecvci.com" target="_blank" style="color:var(--blue)">Cortec</a></div>
+<a href="https://www.youtube.com/results?search_query=VCI%20vapor%20corrosion%20inhibitor%20packaging%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.zerust.com" target="_blank" style="color:var(--blue)">Zerust (NTI)</a> · <a href="https://www.cortecvci.com" target="_blank" style="color:var(--blue)">Cortec</a></div><a href="https://www.youtube.com/results?search_query=VCI%20vapor%20corrosion%20inhibitor%20packaging%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Cosmoline / Tectyl</div>
-<div><span class="mc-badge b-orange">ארוך טווח</span><span class="mc-badge b-red">ביטחוני</span></div>
-<div class="spec-row"><span class="spec-key">Cosmoline</span><span class="spec-val">שעווה/שמן, ספנה ביטחונית</span></div>
-<div class="spec-row"><span class="spec-key">Tectyl 506</span><span class="spec-val">פלדה, MIL-PRF-16173</span></div>
-<div class="spec-row"><span class="spec-key">Tectyl 511M</span><span class="spec-val">גמיש, -40°C</span></div>
-<div class="spec-row"><span class="spec-key">הגנה</span><span class="spec-val">2-5 שנים</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-הסרה: Mineral Spirits / Stoddard Solvent<br>
-MIL-PRF-16173 Grade 1-4<br>
-<span style="color:var(--green)">✓</span> נשק, ציוד צבאי, שמורת שדה
+<div><span class="mc-badge b-blue">טווח ארוך</span><span class="mc-badge b-green">⁦MIL-⁠PRF-⁠16173⁩</span></div>
+<div class="spec-row"><span class="spec-key">חומר</span><span class="spec-val">שעווה או שמן עבה שנשארים על המתכת</span></div>
+<div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">אחסון חלפים, ציוד צבאי, משלוח ימי</span></div>
+<div class="spec-row"><span class="spec-key">הסרה</span><span class="spec-val">ממס מתאים, או ניקוי מימי חם</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> חייבים להסיר לפני הרכבה, הדבקה או ציפוי<br>סוג השכבה ומשך ההגנה לפי המפרט והיצרן.<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.valvoline.com" target="_blank" style="color:var(--blue)">Valvoline / Tectyl</a> · <a href="https://www.henkel.com" target="_blank" style="color:var(--blue)">Henkel / Bonderite</a></div>
+<a href="https://www.youtube.com/results?search_query=cosmoline%20rust%20preventive%20coating%20application%20removal" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.valvoline.com" target="_blank" style="color:var(--blue)">Valvoline / Tectyl</a> · <a href="https://www.henkel.com" target="_blank" style="color:var(--blue)">Henkel / Bonderite</a></div><a href="https://www.youtube.com/results?search_query=cosmoline%20rust%20preventive%20coating%20application%20removal" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">LPS / CRC — ריסוס הגנה</div>
-<div><span class="mc-badge b-blue">נדיף</span><span class="mc-badge b-green">קל</span></div>
-<div class="spec-row"><span class="spec-key">LPS-1</span><span class="spec-val">קל, נדיף, אלקטרוניקה</span></div>
-<div class="spec-row"><span class="spec-key">LPS-2</span><span class="spec-val">כללי, 12 חודש</span></div>
-<div class="spec-row"><span class="spec-key">LPS-3</span><span class="spec-val">כבד, 2 שנים</span></div>
-<div class="spec-row"><span class="spec-key">CRC 3-36</span><span class="spec-val">חלופה נפוצה</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-<span style="color:var(--green)">✓</span> אחרי כל עיבוד — ריסוס מיד!<br>
-אחסון: קרטון יבש + LPS-2 = מספיק לשנה
-</div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.lps-labs.com" target="_blank" style="color:var(--blue)">LPS Laboratories</a> · <a href="https://www.crcindustries.com" target="_blank" style="color:var(--blue)">CRC Industries</a></div><a class="yt-btn" href="https://www.youtube.com/results?search_query=LPS%20CRC%20protective%20spray%20corrosion%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
+<div><span class="mc-badge b-blue">ריסוס</span><span class="mc-badge b-green">טווח קצר</span></div>
+<div class="spec-row"><span class="spec-key">שכבה דקה</span><span class="spec-val">בין פעולות עיבוד</span></div>
+<div class="spec-row"><span class="spec-key">שכבה שמנונית</span><span class="spec-val">אחסון במפעל</span></div>
+<div class="spec-row"><span class="spec-key">שכבת שעווה</span><span class="spec-val">אחסון ארוך או משלוח</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--green)">✓</span> מנקים נוזל קירור ומייבשים לפני הריסוס<br><span style="color:var(--red)">✗</span> מכלים דליקים. לא מרססים ליד ניצוץ<br>משך ההגנה לפי היצרן.<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.lps-labs.com" target="_blank" style="color:var(--blue)">LPS Laboratories</a> · <a href="https://www.crcindustries.com" target="_blank" style="color:var(--blue)">CRC Industries</a></div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=LPS%20CRC%20protective%20spray%20corrosion%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 </div></div></div>
 
 <!-- ===== FUELS ===== -->
 <div id="chem-fuels" class="chem-sec">
 <div class="card"><div class="ctitle">⛽ דלקים הנדסיים — Engineering Fuels</div>
-<table><tr><th>דלק</th><th>שם מלא</th><th>LHV MJ/kg</th><th>צפיפות kg/L</th><th>נקודת הבזק °C</th><th>שימוש</th></tr>
-<tr><td><b style="color:var(--blue)">Jet-A</b></td><td>Aviation Kerosene</td><td>43.2</td><td>0.80</td><td>38°C</td><td>תעופה אזרחית עולמית</td></tr>
-<tr><td><b style="color:var(--blue)">JP-8</b></td><td>Jet Propellant 8</td><td>43.2</td><td>0.80</td><td>38°C</td><td>תעופה צבאית (NATO F-34)</td></tr>
-<tr><td><b style="color:var(--orange)">JP-4</b></td><td>Jet Propellant 4</td><td>43.5</td><td>0.76</td><td>-23°C</td><td>נפוץ פחות, לסביבה קרה</td></tr>
-<tr><td><b style="color:var(--green)">AVGAS 100LL</b></td><td>Aviation Gasoline</td><td>43.7</td><td>0.72</td><td>-40°C</td><td>מנועי בוכנה תעופתיים</td></tr>
-<tr><td><b style="color:var(--red)">RP-1</b></td><td>Rocket Propellant 1</td><td>43.4</td><td>0.82</td><td>62°C</td><td>רקטות (F-1, Merlin, RD-180)</td></tr>
-<tr><td><b style="color:var(--red)">LH2</b></td><td>Liquid Hydrogen</td><td>120.0</td><td>0.071</td><td>-253°C</td><td>רקטות (RS-25, Ariane 5 upper)</td></tr>
-<tr><td><b style="color:var(--red)">MMH</b></td><td>Monomethylhydrazine</td><td>26.8</td><td>0.87</td><td>17°C</td><td>מנועי Apogee, לוויינים</td></tr>
-<tr><td><b style="color:var(--red)">UDMH</b></td><td>Unsym. Dimethylhydrazine</td><td>28.4</td><td>0.79</td><td>-15°C</td><td>רקטות סובייטיות, Titan</td></tr>
-<tr><td><b>LOX</b></td><td>Liquid Oxygen</td><td>—</td><td>1.14</td><td>-183°C</td><td>מחמצן — עם RP-1/LH2/CH4</td></tr>
-<tr><td><b>N2O4</b></td><td>Nitrogen Tetroxide</td><td>—</td><td>1.44</td><td>—</td><td>מחמצן היפרגולי עם MMH/UDMH</td></tr>
-<tr><td><b>LNG/LCH4</b></td><td>Liquid Methane</td><td>55.5</td><td>0.42</td><td>-161°C</td><td>Raptor, Prometheus (עתיד)</td></tr>
-<tr><td><b>HTPB</b></td><td>Solid Rocket Fuel (Binder)</td><td>43.0</td><td>—</td><td>—</td><td>דלק מוצק — Ariane, SLS Boosters</td></tr>
-</table>
+<table>
+<tr><th>דלק</th><th>ערך היסק תחתון, ⁦MJ/kg⁩</th><th>צפיפות, ⁦kg/L⁩</th><th>נקודת הבזק</th><th>שימוש וסכנה</th></tr>
+<tr><td><b>⁦Jet A-⁠1⁩</b></td><td>⁦43.15⁩</td><td>⁦0.804⁩</td><td>לפחות ⁦38°C⁩</td><td>תעופה אזרחית</td></tr>
+<tr><td><b>⁦JP-⁠8⁩</b></td><td>כמו ⁦Jet A-⁠1⁩</td><td>כמו ⁦Jet A-⁠1⁩</td><td>לפחות ⁦38°C⁩</td><td>צבאי, ⁦Jet A-⁠1⁩ עם תוספים</td></tr>
+<tr><td><b>⁦JP-⁠4⁩</b></td><td>—</td><td>—</td><td>⁦−23⁩ עד ⁦−12°C⁩</td><td>ישן, דליק הרבה יותר</td></tr>
+<tr><td><b>בנזין תעופתי</b></td><td>⁦44.65 (Avgas 80)⁩</td><td>⁦0.690⁩</td><td>כ-⁦−50°C⁩</td><td>מנועי בוכנה. מתלקח גם בקור</td></tr>
+<tr><td><b>מימן נוזלי</b></td><td>⁦119.7⁩</td><td>⁦0.070⁩</td><td>גז דליק</td><td>רקטות. רותח ב-⁦−253°C⁩</td></tr>
+<tr><td><b>מתאן נוזלי</b></td><td>⁦50.0⁩</td><td>⁦0.421⁩</td><td>גז דליק</td><td>רקטות, תחבורה</td></tr>
+<tr><td><b>חמצן נוזלי</b></td><td>מחמצן</td><td>—</td><td>—</td><td>רותח ב-⁦−183°C⁩. מצית שמן במגע</td></tr>
+<tr><td><b>⁦MMH, UDMH⁩</b></td><td>—</td><td>—</td><td>—</td><td>הנעת לוויינים ורקטות. רעילים וחשודים כמסרטנים</td></tr>
+<tr><td><b>⁦N₂O₄⁩</b></td><td>מחמצן</td><td>—</td><td>—</td><td>נדלק לבד עם ⁦MMH⁩. גז רעיל</td></tr>
+</table><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://en.wikipedia.com/wiki/Aviation_Fuel" target="_blank" rel="noopener">Wikipedia, Aviation fuel</a>, <a href="https://archive.ipcc.ch/ipccreports/sres/aviation/109.htm" target="_blank" rel="noopener">IPCC, Aviation</a>, <a href="https://apps.dtic.mil/sti/tr/pdf/ADA197270.pdf" target="_blank" rel="noopener">USAF, JP-4 to JP-8</a>, <a href="https://incidentnews.noaa.gov/incident/9398/536611/29907" target="_blank" rel="noopener">NOAA</a>, <a href="https://www.nist.gov/document/cryogenicsiipdf" target="_blank" rel="noopener">NIST, Cryogenics</a>. ערכים אופייניים, לא גבולות מפרט. למתאן זה הערך התחתון; ערך של ⁦55⁩ בערך הוא הערך העליון.</div>
+
 </div></div>
 
 <!-- ===== EXPLOSIVES ===== -->
 <div id="chem-explosives" class="chem-sec">
 <div class="card"><div class="ctitle">💥 חומרי נפץ — Explosives (מידע הנדסי בלבד)</div>
 <div style="background:rgba(239,68,68,0.08);border:1px solid var(--red);border-radius:8px;padding:12px;margin-bottom:14px;font-size:12px;color:var(--red)">
-⚠️ מידע לעיון הנדסי בלבד — סיווגים, תכונות פיזיקליות, שימושים מקצועיים. ללא פרטי סינתזה, הכנה או הפעלה.
+⚠️ מידע לעיון הנדסי בלבד — סיווג, הקשר תעשייתי ובטיחות. ללא פרטי סינתזה, הכנה או הפעלה.
 </div>
-<table><tr><th>חומר</th><th>VOD m/s</th><th>צפיפות g/cm³</th><th>RE Factor</th><th>סיווג UN</th><th>שימוש</th></tr>
-<tr><td><b>TNT</b></td><td>6,900</td><td>1.65</td><td>1.00 (בסיס)</td><td>Class 1.1D</td><td>ייחוס, תחמושת, כרייה</td></tr>
-<tr><td><b>RDX (Cyclonite)</b></td><td>8,750</td><td>1.82</td><td>1.60</td><td>Class 1.1D</td><td>צבאי, C-4, תחמושת מעצבת</td></tr>
-<tr><td><b>PETN</b></td><td>8,400</td><td>1.77</td><td>1.66</td><td>Class 1.1D</td><td>Primacord, Detonator Cord</td></tr>
-<tr><td><b>HMX (Octogen)</b></td><td>9,100</td><td>1.91</td><td>1.70</td><td>Class 1.1D</td><td>תחמושת מתקדמת, רקטות מוצקות</td></tr>
-<tr><td><b>ANFO</b></td><td>4,500</td><td>0.85</td><td>0.74</td><td>Class 1.5D</td><td>כרייה מסחרית, בנייה</td></tr>
-<tr><td><b>Emulsion</b></td><td>5,500</td><td>1.15</td><td>0.90</td><td>Class 1.5D</td><td>כרייה מסחרית, עמיד למים</td></tr>
-<tr><td><b>C-4</b></td><td>8,050</td><td>1.59</td><td>1.34</td><td>Class 1.1D</td><td>נפץ גמיש צבאי (RDX+Binder)</td></tr>
-<tr><td><b>Semtex</b></td><td>7,700</td><td>1.55</td><td>1.28</td><td>Class 1.1D</td><td>RDX/PETN+DMDNB marker</td></tr>
-<tr><td><b>Black Powder</b></td><td>400</td><td>1.7</td><td>—</td><td>Class 1.1D</td><td>הצתה, זיקוקים, מנגנוני השהייה</td></tr>
-</table>
+<table>
+<tr><th>חומר</th><th>סיווג ⁦UN⁩</th><th>הקשר</th></tr>
+<tr><td><b>⁦ANFO⁩</b></td><td>⁦1.5D⁩ או ⁦1.1D⁩</td><td>כרייה וחציבה</td></tr>
+<tr><td><b>אמולסיה</b></td><td>⁦1.5D⁩ או ⁦1.1D⁩</td><td>כרייה, עמידה במים</td></tr>
+<tr><td><b>⁦TNT, RDX, PETN, HMX⁩</b></td><td>⁦1.1D⁩</td><td>חומרים צבאיים ותעשייתיים</td></tr>
+<tr><td><b>אבק שחור</b></td><td>⁦1.1D⁩</td><td>זיקוקים, רגיש מאוד לניצוץ</td></tr>
+</table><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הסיווג נקבע לפי המוצר והאריזה שנבדקו, ומופיע ב-⁦SDS⁩. נתוני הביצועים הוסרו מהדף.</div>
+
 <div style="margin-top:14px" class="machine-grid">
 <div class="machine-card">
 <div class="mc-title" style="color:var(--red)">סיווגי UN — Class 1</div>
-<div class="spec-row"><span class="spec-key">1.1</span><span class="spec-val">סכנת התפוצצות המוני</span></div>
-<div class="spec-row"><span class="spec-key">1.2</span><span class="spec-val">סכנת פיצוץ ללא המוני</span></div>
-<div class="spec-row"><span class="spec-key">1.3</span><span class="spec-val">אש + פיצוץ מינורי</span></div>
-<div class="spec-row"><span class="spec-key">1.4</span><span class="spec-val">סכנה זניחה (פירוטכניקה)</span></div>
-<div class="spec-row"><span class="spec-key">1.5</span><span class="spec-val">נפץ כמעט בלתי רגיש</span></div>
-<div class="spec-row"><span class="spec-key">1.6</span><span class="spec-val">מאמרים בלתי-רגישים מאוד</span></div>
+<div class="spec-row"><span class="spec-key">⁦1.1⁩</span><span class="spec-val">פיצוץ של כל הכמות בבת אחת</span></div>
+<div class="spec-row"><span class="spec-key">⁦1.2⁩</span><span class="spec-val">סכנת רסיסים, בלי פיצוץ המוני</span></div>
+<div class="spec-row"><span class="spec-key">⁦1.3⁩</span><span class="spec-val">אש, עם הדף או רסיסים קלים</span></div>
+<div class="spec-row"><span class="spec-key">⁦1.4⁩</span><span class="spec-val">סכנה קטנה, בעיקר בתוך האריזה</span></div>
+<div class="spec-row"><span class="spec-key">⁦1.5⁩</span><span class="spec-val">לא רגיש מאוד, אבל בעל סכנת פיצוץ המוני</span></div>
+<div class="spec-row"><span class="spec-key">⁦1.6⁩</span><span class="spec-val">פריט לא רגיש במיוחד, בלי פיצוץ המוני</span></div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=UN%20hazard%20classes%20dangerous%20goods%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 <div class="machine-card">
@@ -692,56 +609,52 @@ MIL-PRF-16173 Grade 1-4<br>
 <div class="machine-grid">
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Soluble Oil — אמולסיה</div>
-<div><span class="mc-badge b-blue">3-10%</span><span class="mc-badge b-green">נפוץ מאוד</span></div>
-<div class="spec-row"><span class="spec-key">ריכוז</span><span class="spec-val">3-5% גמר · 5-10% גסה</span></div>
-<div class="spec-row"><span class="spec-key">קירור</span><span class="spec-val">מצוין (מים בעיקר)</span></div>
+<div><span class="mc-badge b-blue">שמן במים</span><span class="mc-badge b-green">נפוץ</span></div>
+<div class="spec-row"><span class="spec-key">קירור</span><span class="spec-val">טוב מאוד</span></div>
 <div class="spec-row"><span class="spec-key">סיכה</span><span class="spec-val">בינונית</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-Blaser Blasocut / Castrol Hysol<br>
-<b>pH תחזוקה:</b> 8.5-9.5<br>
-<span style="color:var(--red)">⚠️</span> עובש בריכוז נמוך מדי!
-</div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.blaser.com" target="_blank" style="color:var(--blue)">Blaser Swisslube</a> · <a href="https://www.castrol.com" target="_blank" style="color:var(--blue)">Castrol Industrial</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הערכים טיפוסיים לפי דפי נתונים של יצרנים ומשתנים לפי מוצר; הם לא נבדקו מול מקור. לנתון מחייב, השתמשו בדף הנתונים (TDS) של המוצר.</div>
+<div class="spec-row"><span class="spec-key">ריכוז</span><span class="spec-val">לפי היצרן, מודדים ברפרקטומטר כל שבוע</span></div>
+<div class="spec-row"><span class="spec-key">⁦pH⁩</span><span class="spec-val">⁦8.5–⁠10.5⁩</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> ⁦pH⁩ נמוך: חיידקים וחלודה. ⁦pH⁩ גבוה: גירוי בעור וכתמים באלומיניום<br><span style="color:var(--red)">✗</span> רסס הנוזל מזיק לריאות. סוגרים דלתות ומפעילים שאיבה<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.blaser.com" target="_blank" style="color:var(--blue)">Blaser Swisslube</a> · <a href="https://www.castrol.com" target="_blank" style="color:var(--blue)">Castrol Industrial</a></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://obis.osha.gov/dte/grant_materials/fy11/sh-22230-11/MetalWorkingFluidManual.pdf" target="_blank" rel="noopener">OSHA, Metalworking fluids</a>, <a href="https://www.masterfluids.com/na/en-us/technical-information/tb.php?tbid=069" target="_blank" rel="noopener">Master Fluid Solutions</a>, <a href="https://www.hse.gov.uk/PUBNS/guidance/mw5.pdf" target="_blank" rel="noopener">HSE MW5</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=soluble%20oil%20coolant%20emulsion%20CNC%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Neat Oil — שמן חיתוך טהור</div>
-<div><span class="mc-badge b-orange">100%</span><span class="mc-badge b-red">סיכה מקסימלית</span></div>
-<div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">הברגה, EDM, שחיקה, Ti</span></div>
-<div class="spec-row"><span class="spec-key">קירור</span><span class="spec-val">ירוד יחסית</span></div>
-<div class="spec-row"><span class="spec-key">סיכה</span><span class="spec-val">מצוינת</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-Castrol Hyspin / Blaser BS46<br>
-<span style="color:var(--green)">✓</span> טיטניום, נירוסטה, כלי קרביד
-</div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.blaser.com" target="_blank" style="color:var(--blue)">Blaser Swisslube</a> · <a href="https://www.fuchs.com" target="_blank" style="color:var(--blue)">Fuchs Lubricants</a></div><a class="yt-btn" href="https://www.youtube.com/results?search_query=neat%20cutting%20oil%20explained%20machining" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
+<div><span class="mc-badge b-blue">סיכה מרבית</span><span class="mc-badge b-green">בלי מים</span></div>
+<div class="spec-row"><span class="spec-key">סיכה</span><span class="spec-val">הטובה ביותר</span></div>
+<div class="spec-row"><span class="spec-key">קירור</span><span class="spec-val">חלש</span></div>
+<div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">הברזה, קידוח עמוק, השחזת הברגות, ⁦Broaching⁩</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> סכנת אש, במיוחד בטיטניום ובמגנזיום. צריך מערכת כיבוי במכונה<br><span style="color:var(--red)">✗</span> ⁦EDM⁩ עובד בנוזל דיאלקטרי ייעודי, לא בשמן חיתוך<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.blaser.com" target="_blank" style="color:var(--blue)">Blaser Swisslube</a> · <a href="https://www.fuchs.com" target="_blank" style="color:var(--blue)">Fuchs Lubricants</a></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://obis.osha.gov/dte/grant_materials/fy11/sh-22230-11/MetalWorkingFluidManual.pdf" target="_blank" rel="noopener">OSHA, Metalworking fluids</a>.</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=neat%20cutting%20oil%20explained%20machining" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">MQL — Minimum Quantity</div>
-<div><span class="mc-badge b-green">ירוק</span><span class="mc-badge b-blue">50ml/h</span></div>
-<div class="spec-row"><span class="spec-key">כמות</span><span class="spec-val">10-100 ml/שעה בלבד!</span></div>
-<div class="spec-row"><span class="spec-key">יתרון</span><span class="spec-val">נקי, ירוק, אלומיניום/CFRP</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-<span style="color:var(--green)">✓</span> CFRP, Al — ↓עלות, ↑גמר<br>
-<span style="color:var(--red)">✗</span> לא לנירוסטה/Ti בלחץ גבוה
-</div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.blaser.com" target="_blank" style="color:var(--blue)">Blaser Swisslube</a> · <a href="https://www.fuchs.com" target="_blank" style="color:var(--blue)">Fuchs Lubricants</a></div><a class="yt-btn" href="https://www.youtube.com/results?search_query=MQL%20minimum%20quantity%20lubrication%20machining%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
+<div><span class="mc-badge b-blue">כמעט יבש</span></div>
+<div class="spec-row"><span class="spec-key">כמות</span><span class="spec-val">לרוב פחות מ-⁦50 ml⁩ בשעה</span></div>
+<div class="spec-row"><span class="spec-key">אספקה</span><span class="spec-val">באוויר דחוס, מבחוץ או דרך הכלי</span></div>
+<div class="spec-row"><span class="spec-key">מתאים</span><span class="spec-val">אלומיניום, כרסום, ניסור</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--green)">✓</span> שבבים וחלקים כמעט יבשים<br><span style="color:var(--red)">✗</span> כמעט לא מקרר ולא מפנה שבבים מחור עמוק<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.blaser.com" target="_blank" style="color:var(--blue)">Blaser Swisslube</a> · <a href="https://www.fuchs.com" target="_blank" style="color:var(--blue)">Fuchs Lubricants</a></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://productionmachining.com/articles/a-foundation-for-minimum-quantity-lubrication" target="_blank" rel="noopener">Production Machining</a>.</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=MQL%20minimum%20quantity%20lubrication%20machining%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 </div></div></div>
 
 <!-- ===== CHEMICAL COATINGS ===== -->
 <div id="chem-coatings_chem" class="chem-sec">
 <div class="card"><div class="ctitle">🎨 ציפויים כימיים — Chemical Coatings</div>
-<table><tr><th>ציפוי</th><th>עובי</th><th>קשיות HV</th><th>μ חיכוך</th><th>טמפ'</th><th>שימוש</th></tr>
-<tr><td><b>Parylene C/N</b></td><td>1-50μm</td><td>—</td><td>0.25</td><td>125°C</td><td>אלקטרוניקה, רפואה, ייחום</td></tr>
-<tr><td><b>Cerakote H-Series</b></td><td>15-25μm</td><td>~H4 Pencil</td><td>0.15</td><td>260°C</td><td>נשק, חלקי אלומיניום</td></tr>
-<tr><td><b>Xylan PTFE</b></td><td>15-40μm</td><td>—</td><td>0.05-0.10</td><td>260°C</td><td>ברגים, Fasteners, אל-חלד</td></tr>
-<tr><td><b>Molykote D-321R</b></td><td>5-15μm</td><td>—</td><td>0.04</td><td>350°C</td><td>MoS2 Dry Film, חלל</td></tr>
-<tr><td><b>Powder Coat Epoxy</b></td><td>60-120μm</td><td>H2-H4</td><td>—</td><td>120°C</td><td>מבני, אסתטי, פלדה</td></tr>
-<tr><td><b>Powder Coat Polyester</b></td><td>60-120μm</td><td>H2-H3</td><td>—</td><td>120°C</td><td>חוץ, UV</td></tr>
-<tr><td><b>Alodine (Chromate)</b></td><td>0.5-5μm</td><td>—</td><td>—</td><td>175°C</td><td>Al primer, MIL-DTL-5541</td></tr>
-<tr><td><b>Nickel Chemical (EN)</b></td><td>5-75μm</td><td>500-600</td><td>0.1</td><td>350°C</td><td>דיוק, בלאי, מאכל</td></tr>
-</table></div></div>
+<table>
+<tr><th>ציפוי</th><th>עובי</th><th>תכונה</th><th>שימוש</th></tr>
+<tr><td><b>⁦Parylene⁩</b></td><td>⁦10–⁠50 µm⁩</td><td>אחיד גם בפינות</td><td>אלקטרוניקה, רפואה</td></tr>
+<tr><td><b>ציפוי קרמי-פולימרי ⁦(Cerakote)⁩</b></td><td>לפי ⁦TDS⁩</td><td>דק, צבעים רבים</td><td>נשק, אלומיניום</td></tr>
+<tr><td><b>⁦PTFE (Xylan)⁩</b></td><td>לפי ⁦TDS⁩</td><td>חיכוך ⁦0.04–⁠0.12⁩, עד ⁦260°C⁩</td><td>ברגים</td></tr>
+<tr><td><b>⁦MoS₂⁩</b></td><td>לפי ⁦TDS⁩</td><td>עד כ-⁦400°C⁩ באוויר</td><td>סיכה יבשה, חלל</td></tr>
+<tr><td><b>אבקה, אפוקסי</b></td><td>לפי מפרט</td><td>עמיד כימית, לא ל-⁦UV⁩</td><td>פנים</td></tr>
+<tr><td><b>אבקה, פוליאסטר</b></td><td>לפי מפרט</td><td>עמיד ⁦UV⁩</td><td>חוץ</td></tr>
+<tr><td><b>ציפוי המרה</b></td><td>דק מאוד</td><td>בסיס לצבע, מוליך</td><td>אלומיניום, ⁦MIL-⁠DTL-⁠5541⁩</td></tr>
+<tr><td><b>ניקל כימי</b></td><td>לפי מפרט</td><td>עד ⁦850–⁠1000 HV⁩ אחרי חום</td><td>בלאי, צורה מורכבת</td></tr>
+</table><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://scscoatings.com/newsroom/blog/conformal-coating-specifications-guidelines-for-design-selection-and-application-of-conformal-coatings/" target="_blank" rel="noopener">SCS</a>, <a href="https://www.powderfulsolutions.com/post/ws2-vs-mos2-vs-hbn-solid-lubricant-comparison" target="_blank" rel="noopener">Powderful Solutions</a>, <a href="https://lowerfriction.com/blog/dry-lubricant-friction-coefficients/" target="_blank" rel="noopener">Lower Friction</a>, <a href="https://atotech.com/wp-content/uploads/2024/09/Flyer23_10_EN_Nichem_ONE_MP_low_res.pdf" target="_blank" rel="noopener">Atotech</a>. עובי שלא נמצא לו מקור הוחלף בהפניה לגיליון הנתונים ⁦(TDS)⁩ או למפרט.</div>
+</div></div>
 
 <!-- ===== MSDS ===== -->
 <div id="chem-msds" class="chem-sec">
@@ -749,17 +662,17 @@ Castrol Hyspin / Blaser BS46<br>
 <div class="machine-grid">
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">מבנה SDS — 16 סעיפים</div>
-<div class="spec-row"><span class="spec-key">1</span><span class="spec-val">זיהוי החומר ויצרן</span></div>
-<div class="spec-row"><span class="spec-key">2</span><span class="spec-val">זיהוי סכנות (GHS)</span></div>
-<div class="spec-row"><span class="spec-key">3</span><span class="spec-val">הרכב / מידע על מרכיבים</span></div>
-<div class="spec-row"><span class="spec-key">4</span><span class="spec-val">אמצעי עזרה ראשונה</span></div>
-<div class="spec-row"><span class="spec-key">5</span><span class="spec-val">כיבוי אש</span></div>
-<div class="spec-row"><span class="spec-key">6</span><span class="spec-val">אמצעים לשפך מקרי</span></div>
-<div class="spec-row"><span class="spec-key">7</span><span class="spec-val">טיפול ואחסון</span></div>
-<div class="spec-row"><span class="spec-key">8</span><span class="spec-val">בקרת חשיפה / EPC</span></div>
-<div class="spec-row"><span class="spec-key">9-16</span><span class="spec-val">תכונות / יציבות / רגולציה</span></div>
-
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.sigmaaldrich.com" target="_blank" style="color:var(--blue)">Sigma-Aldrich (Merck)</a> · <a href="https://pubchem.ncbi.nlm.nih.gov" target="_blank" style="color:var(--blue)">PubChem (NIH)</a></div><a class="yt-btn" href="https://www.youtube.com/results?search_query=safety%20data%20sheet%20SDS%2016%20sections%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
+<div class="spec-row"><span class="spec-key">⁦1–⁠3⁩</span><span class="spec-val">זיהוי, סיכונים והרכב</span></div>
+<div class="spec-row"><span class="spec-key">⁦4–⁠6⁩</span><span class="spec-val">עזרה ראשונה, כיבוי אש ושפך</span></div>
+<div class="spec-row"><span class="spec-key">⁦7⁩</span><span class="spec-val">טיפול ואחסנה</span></div>
+<div class="spec-row"><span class="spec-key">⁦8⁩</span><span class="spec-val">בקרת חשיפה ומיגון אישי</span></div>
+<div class="spec-row"><span class="spec-key">⁦9–⁠10⁩</span><span class="spec-val">תכונות, יציבות וריאקטיביות</span></div>
+<div class="spec-row"><span class="spec-key">⁦11–⁠12⁩</span><span class="spec-val">מידע רעילות ומידע סביבתי</span></div>
+<div class="spec-row"><span class="spec-key">⁦13–⁠14⁩</span><span class="spec-val">סילוק ושינוע</span></div>
+<div class="spec-row"><span class="spec-key">⁦15–⁠16⁩</span><span class="spec-val">חקיקה ותקינה, מידע אחר</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--green)">✓</span> לפני עבודה עם חומר חדש קוראים קודם את סעיפים ⁦2⁩, ⁦4⁩, ⁦7⁩ ו-⁦8⁩<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.sigmaaldrich.com" target="_blank" style="color:var(--blue)">Sigma-Aldrich (Merck)</a> · <a href="https://pubchem.ncbi.nlm.nih.gov" target="_blank" style="color:var(--blue)">PubChem (NIH)</a></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://www.ist.org.il/_files/ugd/30ef64_f77142f0ef9a4cdaadbc0933a6375d5c.pdf" target="_blank" rel="noopener">Israel SDS regulations</a>.</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=safety%20data%20sheet%20SDS%2016%20sections%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">GHS Pictograms — סמלי סכנה</div>
@@ -795,27 +708,29 @@ Castrol Hyspin / Blaser BS46<br>
 🔴 מחמצנים ← לא ליד ← 🟡 דליקים<br>
 ☠ חומצות ← לא ליד ← 🟣 בסיסים<br>
 💧 מגיבים עם מים ← לא ליד ← כל נוזל<br>
-<b>חוק ישראלי:</b> תקנות חומרים מסוכנים 2008 + תקנות אוויר נקי<br>
-<b>GHS בישראל:</b> מכון התקנים ת"י 16 / תקנות חומרים מסוכנים
+<b>חוק בישראל:</b> חוק החומרים המסוכנים, התשנ״ג-⁦1993⁩, ודרישה לגיליון בטיחות ב-⁦16⁩ סעיפים (<a href="https://www.ist.org.il/_files/ugd/30ef64_f77142f0ef9a4cdaadbc0933a6375d5c.pdf" target="_blank" rel="noopener" style="color:var(--blue)">נוסח התקנות</a>)<br>
+<b>⁦GHS⁩ בישראל:</b> ת״י ⁦2302⁩ חלק ⁦1⁩ (<a href="https://www.sii.org.il/lobby/standardization/standard-page?id=5683" target="_blank" rel="noopener" style="color:var(--blue)">מכון התקנים</a>)
 </div></div></div>
 
 <!-- ===== COMPATIBILITY ===== -->
 <div id="chem-compatibility" class="chem-sec">
 <div class="card"><div class="ctitle">⚗️ תאימות כימית — Chemical Compatibility</div>
 <div style="overflow-x:auto"><table>
-<tr><th>חומר / נוזל</th><th>פלדה</th><th>SS 316</th><th>Al 6061</th><th>נחושת</th><th>ברונזה</th><th>Buna-N</th><th>Viton</th><th>PTFE</th><th>פוליקרבונט</th></tr>
-<tr><td><b>מים (עד 60°C)</b></td><td style="color:var(--orange)">⚠</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td></tr>
-<tr><td><b>מי ים</b></td><td style="color:var(--red)">❌</td><td style="color:var(--orange)">⚠</td><td style="color:var(--orange)">⚠</td><td style="color:var(--red)">❌</td><td style="color:var(--orange)">⚠</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td></tr>
-<tr><td><b>שמן הידראולי</b></td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--orange)">⚠</td></tr>
-<tr><td><b>דלק (Diesel)</b></td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--orange)">⚠</td><td style="color:var(--orange)">⚠</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--red)">❌</td></tr>
-<tr><td><b>Acetone</b></td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--orange)">⚠</td><td style="color:var(--orange)">⚠</td><td style="color:var(--green)">✅</td><td style="color:var(--red)">❌</td></tr>
-<tr><td><b>חומצה הידרוכלורית HCl</b></td><td style="color:var(--red)">❌</td><td style="color:var(--orange)">⚠</td><td style="color:var(--red)">❌</td><td style="color:var(--red)">❌</td><td style="color:var(--red)">❌</td><td style="color:var(--orange)">⚠</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--orange)">⚠</td></tr>
-<tr><td><b>NaOH — בסיס</b></td><td style="color:var(--orange)">⚠</td><td style="color:var(--green)">✅</td><td style="color:var(--red)">❌</td><td style="color:var(--orange)">⚠</td><td style="color:var(--orange)">⚠</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--red)">❌</td></tr>
-<tr><td><b>H2O2 — מי חמצן</b></td><td style="color:var(--red)">❌</td><td style="color:var(--orange)">⚠</td><td style="color:var(--orange)">⚠</td><td style="color:var(--red)">❌</td><td style="color:var(--red)">❌</td><td style="color:var(--red)">❌</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--orange)">⚠</td></tr>
-<tr><td><b>IPA</b></td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td><td style="color:var(--green)">✅</td></tr>
-<tr><td><b>אמוניה NH3</b></td><td style="color:var(--orange)">⚠</td><td style="color:var(--green)">✅</td><td style="color:var(--orange)">⚠</td><td style="color:var(--red)">❌</td><td style="color:var(--red)">❌</td><td style="color:var(--orange)">⚠</td><td style="color:var(--orange)">⚠</td><td style="color:var(--green)">✅</td><td style="color:var(--orange)">⚠</td></tr>
-</table></div>
-<div style="margin-top:8px;font-size:11px;color:var(--muted)">✅ תואם · ⚠ בדוק ריכוז/טמפ' · ❌ לא מתאים</div>
+<tr><th>חומר</th><th>⁦SS 316⁩</th><th>⁦Al⁩</th><th>נחושת</th><th>ברונזה</th><th>⁦NBR⁩</th><th>⁦Viton⁩</th><th>⁦PTFE⁩</th><th>⁦PC⁩</th></tr>
+<tr><td><b>מים</b></td><td>✅</td><td>—</td><td>—</td><td>—</td><td>✅</td><td>—</td><td>✅</td><td>✅</td></tr>
+<tr><td><b>מי ים</b></td><td>⚠</td><td>—</td><td>—</td><td>—</td><td>✅</td><td>—</td><td>✅</td><td>✅</td></tr>
+<tr><td><b>סולר</b></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+<tr><td><b>שמן הידראולי</b></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td></tr>
+<tr><td><b>אצטון</b></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td><td>❌</td></tr>
+<tr><td><b>⁦IPA⁩</b></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+<tr><td><b>⁦HCl 20%⁩</b></td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>⚠</td><td>✅</td><td>✅</td><td>✅</td></tr>
+<tr><td><b>⁦HCl 37%⁩</b></td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>⚠</td><td>✅</td><td>✅</td><td>❌</td></tr>
+<tr><td><b>⁦NaOH 50%⁩</b></td><td>—</td><td>❌</td><td>—</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
+<tr><td><b>⁦H₂O₂ 30%⁩</b></td><td>✅</td><td>✅</td><td>❌</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td></tr>
+<tr><td><b>אמוניה, גז יבש</b></td><td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td><td>❌</td><td>✅</td><td>❌</td></tr>
+<tr><td><b>אמוניה במים</b></td><td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td><td>❌</td></tr>
+</table></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://cdn.shopify.com/s/files/1/0707/0187/5482/files/chemical-compatibility-chart-from-ism_1.pdf" target="_blank" rel="noopener">ISM, Chemical chart</a>, <a href="https://instrumart.com/assets/Cole-Parmer-Chemical-Resistance-Chart.pdf" target="_blank" rel="noopener">Cole-Parmer</a>, <a href="https://www.calpaclab.com/viton-chemical-compatibility-chart" target="_blank" rel="noopener">CP Lab, Viton</a>. ⚠ השפעה בינונית, או שהמקורות חלוקים. — אין נתון קריא במקור. הדירוג הוא לטמפרטורת החדר ולחשיפה קצרה; לפני שימוש בודקים בטבלת היצרן. ⁦PC⁩ הוא פוליקרבונט ו-⁦NBR⁩ הוא ⁦Buna-N⁩.</div>
+
 </div></div>
 
 <!-- ===== CALC CHEM ===== -->
@@ -838,6 +753,7 @@ Castrol Hyspin / Blaser BS46<br>
 </select></div>
 </div>
 <div id="adh-result" class="res">—</div>
+<div style="font-size:11px;color:var(--muted);margin-top:6px">הצפיפויות הן ערכים לדוגמה. לחישוב מדויק לוקחים את הצפיפות מה-⁦TDS⁩.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=adhesive%20quantity%20bonding%20calculation%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -862,52 +778,50 @@ Castrol Hyspin / Blaser BS46<br>
 <!-- ===== GASES ===== -->
 <div id="chem-gases" class="chem-sec">
 <div class="card"><div class="ctitle">⚗️ גזים תעשייתיים — Industrial Gases</div>
-<table><tr><th>גז</th><th>סימול</th><th>צבע בלון</th><th>לחץ אחסון</th><th>טמפ' רתיחה</th><th>שימוש עיקרי</th><th>סכנה</th></tr>
-<tr><td><b>ארגון</b></td><td>Ar</td><td style="color:var(--blue)">כחול כהה</td><td>200 bar</td><td>-186°C</td><td>ריתוך TIG/MIG, ציפוי PVD</td><td>חניקה (אינרטי)</td></tr>
-<tr><td><b>חנקן</b></td><td>N2</td><td style="color:var(--muted)">אפור/שחור</td><td>200 bar</td><td>-196°C</td><td>ניטרוג', לחץ בדיקה, ייבוש, לייזר</td><td>חניקה</td></tr>
-<tr><td><b>הליום</b></td><td>He</td><td style="color:var(--orange)">חום</td><td>200 bar</td><td>-269°C</td><td>ריתוך Al/Ti, בדיקת דליפות, MRI</td><td>חניקה</td></tr>
-<tr><td><b>CO2</b></td><td>CO2</td><td style="color:var(--green)">ירוק כהה</td><td>50-60 bar</td><td>-78°C (sublime)</td><td>MIG, ריתוך MAG, קירור</td><td>חניקה בריכוז גבוה</td></tr>
-<tr><td><b>חמצן</b></td><td>O2</td><td style="color:var(--blue)">כחול</td><td>200 bar</td><td>-183°C</td><td>חיתוך Oxyfuel, ריתוך, LOX</td><td>דליקה! שמור מפני שמן</td></tr>
-<tr><td><b>אצטילן</b></td><td>C2H2</td><td style="color:var(--orange)">צהוב/כתום</td><td>15 bar (מקס!)</td><td>-84°C</td><td>חיתוך/ריתוך Oxy-Acetylene</td><td>דליק מאוד! לחץ מקס 1.5 bar שימוש</td></tr>
-<tr><td><b>מימן</b></td><td>H2</td><td style="color:var(--red)">אדום</td><td>200-700 bar</td><td>-253°C</td><td>LH2 רקטות, דלק מימן, ריתוך Al</td><td>דליק מאוד! טווח 4-75% בחמצן</td></tr>
-<tr><td><b>SF6</b></td><td>SF6</td><td style="color:var(--muted)">לבן</td><td>6-7 bar</td><td>-64°C</td><td>בידוד חשמלי, מעגלי GIS</td><td>GHG חזק מאוד (23,500×CO2)</td></tr>
-<tr><td><b>פרופאן</b></td><td>C3H8</td><td style="color:var(--orange)">כתום</td><td>8-12 bar</td><td>-42°C</td><td>חיתוך, הלחמה, חימום, HVOF</td><td>דליק, כבד מאוויר</td></tr>
-<tr><td><b>Ar/CO2 (75/25)</b></td><td>C25</td><td style="color:var(--blue)">כחול/ירוק</td><td>200 bar</td><td>—</td><td>MIG פלדה — הנפוץ ביותר!</td><td>חניקה</td></tr>
-<tr><td><b>Ar/He (50/50)</b></td><td>ArHe</td><td>—</td><td>200 bar</td><td>—</td><td>TIG אלומיניום, ריתוך מהיר</td><td>חניקה</td></tr>
-<tr><td><b>Ar/H2 (2-5%)</b></td><td>—</td><td>—</td><td>200 bar</td><td>—</td><td>TIG נירוסטה — ↑מהירות, ↑חדירה</td><td>דליקה ב-H2 עירוב</td></tr>
-</table>
+<table>
+<tr><th>גז</th><th>צבע גליל בישראל</th><th>רתיחה</th><th>שימוש</th><th>סכנה</th></tr>
+<tr><td><b>חמצן</b></td><td>גוף ירוק, כתף לבנה</td><td>⁦−183°C⁩</td><td>חיתוך בלהבה</td><td>מצית שמן ושומן</td></tr>
+<tr><td><b>אוויר דחוס</b></td><td>גוף וכתף ירוקים</td><td>—</td><td>נשימה, כלים</td><td>לחץ</td></tr>
+<tr><td><b>ארגון</b></td><td>גוף אפור, כתף כסופה</td><td>⁦−186°C⁩</td><td>ריתוך ⁦TIG⁩ ו-⁦MIG⁩</td><td>חנק</td></tr>
+<tr><td><b>חנקן</b></td><td>גוף אפור, כתף שחורה</td><td>⁦−196°C⁩</td><td>ייבוש, לייזר</td><td>חנק</td></tr>
+<tr><td><b>הליום</b></td><td>גוף אפור, כתף חומה</td><td>⁦−269°C⁩</td><td>בדיקת דליפות, ריתוך</td><td>חנק</td></tr>
+<tr><td><b>אצטילן</b></td><td>צהוב</td><td>—</td><td>ריתוך וחיתוך</td><td>דליק, מתפרק בלחץ</td></tr>
+<tr><td><b>⁦CO₂⁩</b></td><td>לפי התווית</td><td>—</td><td>⁦MAG⁩, קירור</td><td>רעיל בריכוז גבוה, כבד מאוויר</td></tr>
+<tr><td><b>מימן</b></td><td>לפי התווית</td><td>⁦−253°C⁩</td><td>תנורים, דלק</td><td>להבה כמעט בלתי נראית</td></tr>
+<tr><td><b>פרופאן</b></td><td>לפי התווית</td><td>—</td><td>חימום, הלחמה</td><td>דליק, מצטבר בנמוך</td></tr>
+<tr><td><b>⁦SF₆⁩</b></td><td>לפי התווית</td><td>—</td><td>בידוד חשמלי</td><td>חנק, גז חממה חזק מאוד</td></tr>
+</table><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://maxima.co.il/wp-content/uploads/2017/11/safety_glileigas.pdf" target="_blank" rel="noopener">Maxima, Gas cylinders</a>, <a href="https://www.nist.gov/document/cryogenicsiipdf" target="_blank" rel="noopener">NIST, Cryogenics</a>. הצבעים לפי ת״י ⁦712⁩, כפי שמביאה מקסימה. הצבע הוא רמז בלבד: מזהים גז לפי התווית. במדינות אחרות הצבעים שונים.</div>
+
 <div style="margin-top:14px" class="machine-grid">
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">בחירת גז לריתוך</div>
-<div class="spec-row"><span class="spec-key">TIG פלדה</span><span class="spec-val">Ar 100%</span></div>
-<div class="spec-row"><span class="spec-key">TIG נירוסטה</span><span class="spec-val">Ar 100% / Ar+2%H2</span></div>
-<div class="spec-row"><span class="spec-key">TIG אלומיניום</span><span class="spec-val">Ar 100% / Ar+He</span></div>
-<div class="spec-row"><span class="spec-key">TIG טיטניום</span><span class="spec-val">Ar 100% (טוהר 99.999%!)</span></div>
-<div class="spec-row"><span class="spec-key">MIG פלדה</span><span class="spec-val">Ar/CO2 75/25 (C25)</span></div>
-<div class="spec-row"><span class="spec-key">MIG נירוסטה</span><span class="spec-val">Ar/CO2/He (98/1/1)</span></div>
-<div class="spec-row"><span class="spec-key">MIG אלומיניום</span><span class="spec-val">Ar 100%</span></div>
-<div class="spec-row"><span class="spec-key">FCAW</span><span class="spec-val">CO2 100% / Ar+CO2</span></div>
-
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.linde.com" target="_blank" style="color:var(--blue)">Linde</a> · <a href="https://www.airproducts.com" target="_blank" style="color:var(--blue)">Air Products</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הערכים טיפוסיים לפי דפי נתונים של יצרנים ומשתנים לפי מוצר; הם לא נבדקו מול מקור. לנתון מחייב, השתמשו בדף הנתונים (TDS) של המוצר.</div>
+<div class="spec-row"><span class="spec-key">⁦TIG⁩ פלדה</span><span class="spec-val">ארגון נקי</span></div>
+<div class="spec-row"><span class="spec-key">⁦TIG⁩ נירוסטה</span><span class="spec-val">ארגון נקי, הגנה גם משורש התפר</span></div>
+<div class="spec-row"><span class="spec-key">⁦TIG⁩ אלומיניום</span><span class="spec-val">ארגון, או תערובת עם הליום</span></div>
+<div class="spec-row"><span class="spec-key">⁦TIG⁩ טיטניום</span><span class="spec-val">ארגון בטוהר גבוה, הגנה מכל הצדדים</span></div>
+<div class="spec-row"><span class="spec-key">⁦MAG⁩ פלדה</span><span class="spec-val">ארגון עם ⁦CO₂⁩, או ⁦CO₂⁩ נקי</span></div>
+<div class="spec-row"><span class="spec-key">⁦MAG⁩ נירוסטה</span><span class="spec-val">ארגון עם מעט ⁦CO₂⁩ או חמצן</span></div>
+<div class="spec-row"><span class="spec-key">⁦MIG⁩ אלומיניום</span><span class="spec-val">ארגון נקי, או עם הליום</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)">אחוזי התערובת והספיקה לפי הוראת הריתוך ⁦(WPS)⁩ ויצרן החוט.<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.linde.com" target="_blank" style="color:var(--blue)">Linde</a> · <a href="https://www.airproducts.com" target="_blank" style="color:var(--blue)">Air Products</a></div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=welding%20shielding%20gas%20selection%20MIG%20TIG%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">חברות גזים</div>
-<div class="spec-row"><span class="spec-key"><a href="https://www.linde.com" target="_blank" style="color:var(--blue)">Linde</a></span><span class="spec-val">עולמי — גדול ביותר</span></div>
-<div class="spec-row"><span class="spec-key"><a href="https://www.airproducts.com" target="_blank" style="color:var(--blue)">Air Products</a></span><span class="spec-val">ארה"ב/עולמי</span></div>
-<div class="spec-row"><span class="spec-key"><a href="https://www.airliquide.com" target="_blank" style="color:var(--blue)">Air Liquide</a></span><span class="spec-val">צרפת/עולמי</span></div>
-<div class="spec-row"><span class="spec-key">מקסימה גז</span><span class="spec-val">ישראל — הנפוץ</span></div>
-<div class="spec-row"><span class="spec-key">Maxima Israel</span><span class="spec-val">Ar, N2, CO2, מיכלי נוזל</span></div>
-<div class="spec-row"><span class="spec-key">חברת הגז</span><span class="spec-val">ישראל — LPG, אצטילן</span></div>
+<div class="spec-row"><span class="spec-key">⁦Linde⁩</span><span class="spec-val">חברה עולמית</span></div>
+<div class="spec-row"><span class="spec-key">⁦Air Products⁩</span><span class="spec-val">ארה״ב, עולמי</span></div>
+<div class="spec-row"><span class="spec-key">⁦Air Liquide⁩</span><span class="spec-val">צרפת, עולמי</span></div>
+<div class="spec-row"><span class="spec-key">מקסימה</span><span class="spec-val">ישראל</span></div>
+
 </div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">בטיחות גזים</div>
-<div class="spec-row"><span class="spec-key">אחסון</span><span class="spec-val">עומד, שרשרת לקיר, מקום מאוורר</span></div>
-<div class="spec-row"><span class="spec-key">O2 + שמן</span><span class="spec-val">סכנת דליקה! לעולם לא!</span></div>
-<div class="spec-row"><span class="spec-key">C2H2 לחץ</span><span class="spec-val">מקס 1.5 bar שימוש!</span></div>
-<div class="spec-row"><span class="spec-key">H2 זיהוי</span><span class="spec-val">גלאי H2 חובה — בלתי נראה, עולה</span></div>
-<div class="spec-row"><span class="spec-key">כניסה למכל</span><span class="spec-val">אסורה! Confined Space Permit</span></div>
-<div class="spec-row"><span class="spec-key">תקן ישראל</span><span class="spec-val">ת"י 198 + תקנות בטיחות גזים</span></div>
+<div class="spec-row"><span class="spec-key">אחסון</span><span class="spec-val">זקוף, קשור, מוצל ומאוורר. ריקים בנפרד</span></div>
+<div class="spec-row"><span class="spec-key">חמצן</span><span class="spec-val">בלי שמן ושומן על ידיים, כפפות ואביזרים</span></div>
+<div class="spec-row"><span class="spec-key">אצטילן</span><span class="spec-val">עד ⁦1.5⁩ אטמוספירות אחרי הווסת, הגליל עד ⁦35°C⁩</span></div>
+<div class="spec-row"><span class="spec-key">גזים אינרטיים</span><span class="spec-val">דוחקים חמצן בלי ריח ובלי אזהרה</span></div>
+<div class="spec-row"><span class="spec-key">הובלה</span><span class="spec-val">עם כיפה, בעגלה. לא גוררים ולא מגלגלים</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> לא נכנסים למכל או לבור בלי מדידת חמצן והיתר כניסה<br><span style="color:var(--red)">✗</span> אצטילן: לא צנרת נחושת</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://maxima.co.il/wp-content/uploads/2017/11/safety_glileigas.pdf" target="_blank" rel="noopener">Maxima, Gas cylinders</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=welding%20gas%20cylinder%20safety%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 </div>
@@ -919,56 +833,52 @@ Castrol Hyspin / Blaser BS46<br>
 <div class="machine-grid">
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">PT — Liquid Penetrant Testing</div>
-<div><span class="mc-badge b-blue">Type I</span><span class="mc-badge b-orange">Type II</span><span class="mc-badge b-green">4 שלבים</span></div>
-<div class="spec-row"><span class="spec-key">Type I</span><span class="spec-val">פלואורסצנטי (UV 365nm)</span></div>
-<div class="spec-row"><span class="spec-key">Type II</span><span class="spec-val">צבע גלוי (אדום/לבן)</span></div>
-<div class="spec-row"><span class="spec-key">Method A</span><span class="spec-val">Water Washable</span></div>
-<div class="spec-row"><span class="spec-key">Method B</span><span class="spec-val">Post-Emulsifiable, Lipophilic</span></div>
-<div class="spec-row"><span class="spec-key">Method C</span><span class="spec-val">Solvent Removable</span></div>
-<div class="spec-row"><span class="spec-key">Method D</span><span class="spec-val">Post-Emulsifiable, Hydrophilic</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-תקן: ASTM E165 / EN ISO 3452<br>
-<b>Magnaflux</b> ZL-27A (Fluorescent) / SKL-SP2 (Visible)
+<div><span class="mc-badge b-blue">⁦ASTM E1417⁩</span><span class="mc-badge b-green">⁦ISO 3452⁩</span></div>
+<div class="spec-row"><span class="spec-key">⁦Type I⁩</span><span class="spec-val">פלואורסצנטי, נבדק ב-⁦UV⁩</span></div>
+<div class="spec-row"><span class="spec-key">⁦Type II⁩</span><span class="spec-val">צבע נראה, אדום על לבן</span></div>
+<div class="spec-row"><span class="spec-key">⁦Method A⁩</span><span class="spec-val">נשטף במים</span></div>
+<div class="spec-row"><span class="spec-key">⁦Method B⁩</span><span class="spec-val">מתחלב, ליפופילי</span></div>
+<div class="spec-row"><span class="spec-key">⁦Method C⁩</span><span class="spec-val">מוסר בממס</span></div>
+<div class="spec-row"><span class="spec-key">⁦Method D⁩</span><span class="spec-val">מתחלב, הידרופילי</span></div>
+<div class="spec-row"><span class="spec-key">רגישות</span><span class="spec-val">⁦Type I⁩ בלבד: ⁦1/2⁩ הנמוכה ביותר, ⁦4⁩ הגבוהה</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--green)">✓</span> לכל חומר לא נקבובי<br><span style="color:var(--red)">✗</span> מגלה רק סדקים שפתוחים לפני השטח<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.magnaflux.com" target="_blank" style="color:var(--blue)">Magnaflux (ITW)</a> · <a href="https://www.chemetall.com" target="_blank" style="color:var(--blue)">Chemetall</a></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://www.scribd.com/document/400336191/ASTM-E1417-11" target="_blank" rel="noopener">ASTM E1417</a>.</div>
+<a href="https://www.youtube.com/results?search_query=liquid%20dye%20penetrant%20testing%20process%20NDT" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.magnaflux.com" target="_blank" style="color:var(--blue)">Magnaflux (ITW)</a> · <a href="https://www.chemetall.com" target="_blank" style="color:var(--blue)">Chemetall</a></div><a href="https://www.youtube.com/results?search_query=liquid%20dye%20penetrant%20testing%20process%20NDT" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">PT — סדר הפעולות</div>
-<div class="spec-row"><span class="spec-key">1. ניקוי מקדים</span><span class="spec-val">Cleaner/Remover — הסרת שומן/צבע</span></div>
-<div class="spec-row"><span class="spec-key">2. מריחת Penetrant</span><span class="spec-val">ריסוס/טבילה — Dwell 10-30 דקות</span></div>
-<div class="spec-row"><span class="spec-key">3. הסרת עודף</span><span class="spec-val">מים/ממס — בזהירות! לא לשטוף מהסדקים</span></div>
-<div class="spec-row"><span class="spec-key">4. Developer</span><span class="spec-val">לבן/יבש — שואב Penetrant מסדקים</span></div>
-<div class="spec-row"><span class="spec-key">5. בדיקה</span><span class="spec-val">UV (Type I) / אור גלוי (Type II)</span></div>
-<div class="spec-row"><span class="spec-key">6. ניקוי סופי</span><span class="spec-val">הסרת Developer</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-<b>Sensitivity Levels:</b> 1/2 הנפוצים לתעשייה | 3/4 תעופה<br>
-רגישות: 1/2T (עדין) עד 1 (גס)
-</div><a class="yt-btn" href="https://www.youtube.com/results?search_query=liquid%20penetrant%20testing%20process%20steps%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
+<div class="spec-row"><span class="spec-key">⁦1⁩</span><span class="spec-val">ניקוי: בלי שמן, צבע וחלודה, וייבוש</span></div>
+<div class="spec-row"><span class="spec-key">⁦2⁩</span><span class="spec-val">מריחת חודר והמתנה לפי הנוהל</span></div>
+<div class="spec-row"><span class="spec-key">⁦3⁩</span><span class="spec-val">הסרת עודף בעדינות</span></div>
+<div class="spec-row"><span class="spec-key">⁦4⁩</span><span class="spec-val">מפתח בשכבה דקה ואחידה</span></div>
+<div class="spec-row"><span class="spec-key">⁦5⁩</span><span class="spec-val">בדיקה בתאורה שהנוהל דורש</span></div>
+<div class="spec-row"><span class="spec-key">⁦6⁩</span><span class="spec-val">ניקוי סופי</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> ניקוי בחול או במברשת לפני הבדיקה עלול לסגור את הסדק<br><span style="color:var(--red)">✗</span> לא מרססים ממס ישירות על החלק: הוא שוטף גם את הסדק</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=liquid%20penetrant%20testing%20process%20steps%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">MT — Magnetic Particle Testing</div>
-<div><span class="spec-key">מגנטי נוזל</span><span class="spec-val">Magnaflux 14HF — שחור</span></div>
-<div class="spec-row"><span class="spec-key">פלואורסצנטי</span><span class="spec-val">Magnaflux 14AM — UV</span></div>
-<div class="spec-row"><span class="spec-key">Yoke</span><span class="spec-val">מגנטיזציה ידנית — AC/DC</span></div>
-<div class="spec-row"><span class="spec-key">Coil</span><span class="spec-val">חלקים ארוכים — Longitudinal</span></div>
-<div class="spec-row"><span class="spec-key">Contact</span><span class="spec-val">Circular magnetization</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-תקן: ASTM E709 / EN ISO 9934<br>
-<span style="color:var(--red)">⚠️</span> פלדה פריטית בלבד! לא SS אוסטניטי/Al
+<div><span class="mc-badge b-blue">⁦ASTM E709⁩</span><span class="mc-badge b-green">⁦ISO 9934⁩</span></div>
+<div class="spec-row"><span class="spec-key">חומר</span><span class="spec-val">פרומגנטי בלבד: פלדה, ברזל יציקה, נירוסטה מרטנזיטית ופריטית</span></div>
+<div class="spec-row"><span class="spec-key">חלקיקים</span><span class="spec-val">פלואורסצנטיים ב-⁦UV⁩, או שחורים על רקע לבן</span></div>
+<div class="spec-row"><span class="spec-key">⁦Yoke⁩</span><span class="spec-val">מגנוט ידני בשטח</span></div>
+<div class="spec-row"><span class="spec-key">סליל</span><span class="spec-val">מגנוט לאורך החלק</span></div>
+<div class="spec-row"><span class="spec-key">מגע</span><span class="spec-val">מגנוט היקפי</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--green)">✓</span> ממגנטים בשני כיוונים ניצבים. סדק במקביל לשדה לא נראה<br><span style="color:var(--red)">✗</span> בסוף מבטלים את המגנוט. לא לנירוסטה אוסטניטית ולא לאלומיניום<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.magnaflux.com" target="_blank" style="color:var(--blue)">Magnaflux (ITW)</a> · <a href="https://www.parker.com" target="_blank" style="color:var(--blue)">Parker Research</a></div>
+<a href="https://www.youtube.com/results?search_query=magnetic%20particle%20testing%20process%20MT%20NDT" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.magnaflux.com" target="_blank" style="color:var(--blue)">Magnaflux (ITW)</a> · <a href="https://www.parker.com" target="_blank" style="color:var(--blue)">Parker Research</a></div><a href="https://www.youtube.com/results?search_query=magnetic%20particle%20testing%20process%20MT%20NDT" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Etch Inspection — בדיקת שריפה</div>
-<div><span class="mc-badge b-red">Grinding Burn</span><span class="mc-badge b-orange">Nital Etch</span></div>
-<div class="spec-row"><span class="spec-key">Nital 2-3%</span><span class="spec-val">HNO3 ב-Methanol — פלדה</span></div>
-<div class="spec-row"><span class="spec-key">Keller's</span><span class="spec-val">HF+HCl+HNO3+H2O — אלומיניום</span></div>
-<div class="spec-row"><span class="spec-key">Marble's</span><span class="spec-val">CuSO4+HCl+H2O — נירוסטה</span></div>
-<div class="spec-row"><span class="spec-key">Vilella's</span><span class="spec-val">Picric acid+HCl — פלדה עדינה</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-<b>שריפה בשחיקה:</b> שחור = ריכוך | לבן = Re-hardened<br>
-תקן: ASTM F2338 / AMS 2440<br>
-<span style="color:var(--red)">⚠️</span> HF — מסוכן מאוד! כפפות Butyl חובה
+<div><span class="mc-badge b-blue">⁦ISO 14104⁩</span><span class="mc-badge b-green">⁦AMS 2649⁩</span></div>
+<div class="spec-row"><span class="spec-key">מטרה</span><span class="spec-val">לגלות התחממות מקומית אחרי השחזה</span></div>
+<div class="spec-row"><span class="spec-key">חומר</span><span class="spec-val">פלדה מוקשית. לא נירוסטה ולא פלדה שעברה ניטרוג</span></div>
+<div class="spec-row"><span class="spec-key">ניטל</span><span class="spec-val">חומצה חנקתית מהולה באלכוהול</span></div>
+<div class="spec-row"><span class="spec-key">אזור כהה</span><span class="spec-val">ריכוך (הרפיית יתר)</span></div>
+<div class="spec-row"><span class="spec-key">אזור בהיר</span><span class="spec-val">חשד להקשיה מחדש</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> מוסיפים חומצה לאתנול, ולעולם לא להפך. מעל ⁦10%⁩ חומצה במשקל התערובת עלולה להתפוצץ<br><span style="color:var(--red)">✗</span> בקבוק ניטל סגור צובר לחץ. מכינים מעט ושומרים בפקק מאוורר<br><span style="color:var(--red)">✗</span> אחרי הצריבה מנטרלים, שוטפים ומגנים מחלודה. בפלדה חזקה בודקים צורך באפייה<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.chemetall.com" target="_blank" style="color:var(--blue)">Chemetall</a> · <a href="https://www.henkel.com" target="_blank" style="color:var(--blue)">Henkel / Turco</a></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.iso.org/standard/70396.html" target="_blank" rel="noopener">ISO 14104</a>, <a href="https://sae.org/standards/content/AMS2649D/?PC=DL2BUY" target="_blank" rel="noopener">AMS 2649</a>, <a href="https://element.com/materials-testing-services/chemical-etching-services/nital-etch" target="_blank" rel="noopener">Element, Nital etch</a>, <a href="https://uwaterloo.ca/centre-advanced-materials-joining/sites/default/files/uploads/files/laboratory_safety_in_metallography_2.pdf" target="_blank" rel="noopener">ASM, Metallography safety</a>, <a href="https://www.scribd.com/document/363606661/Nital-preparation-pdf" target="_blank" rel="noopener">Nital preparation</a>, <a href="https://www.ehs.ucsb.edu/sites/default/files/docs/ls/Nitric%20Acid%20waste%20reaction.docx.pdf" target="_blank" rel="noopener">UCSB, Nitric acid</a>.</div>
+<a href="https://www.youtube.com/results?search_query=macro%20etch%20inspection%20process%20metal%20grain" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.chemetall.com" target="_blank" style="color:var(--blue)">Chemetall</a> · <a href="https://www.henkel.com" target="_blank" style="color:var(--blue)">Henkel / Turco</a></div><a href="https://www.youtube.com/results?search_query=macro%20etch%20inspection%20process%20metal%20grain" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 </div>
 </div></div>
 
@@ -978,48 +888,39 @@ Castrol Hyspin / Blaser BS46<br>
 <div class="machine-grid">
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">אנודייז — Anodizing Chemistry</div>
-<div><span class="mc-badge b-blue">Type II</span><span class="mc-badge b-orange">Type III Hard</span></div>
-<div class="spec-row"><span class="spec-key">אמבטיה</span><span class="spec-val">⁦H2SO4 15–20% (180–200 g/L)⁩</span></div>
-<div class="spec-row"><span class="spec-key">Type II טמפ'</span><span class="spec-val">18-22°C</span></div>
-<div class="spec-row"><span class="spec-key">Type III טמפ'</span><span class="spec-val">0-5°C (! קר)</span></div>
-<div class="spec-row"><span class="spec-key">זרם</span><span class="spec-val">⁦Type II: 1.5–3 A/dm²⁩ · ⁦Type III: 3–5 A/dm²⁩</span></div>
-<div class="spec-row"><span class="spec-key">מהירות גדילה</span><span class="spec-val">כ-⁦0.4 μm⁩ לדקה (⁦Type II⁩)</span></div>
-<div class="spec-row"><span class="spec-key">יחס</span><span class="spec-val">גדילה החוצה: Type III כ-50% מהעובי · Type II כ-33–40%</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-<b>Sealing:</b> מים חמים (DI) 96°C/30min או Nickel Acetate<br>
-<b>Dyeing:</b> לפני Sealing — צבע אורגני/אנאורגני<br>
-<span style="color:var(--red)">⚠️</span> H2SO4 + חשמל = H2 מתפתח! אוורור חובה
+<div><span class="mc-badge b-blue">⁦Type II⁩</span><span class="mc-badge b-green">⁦Type III⁩</span></div>
+<div class="spec-row"><span class="spec-key">אמבט</span><span class="spec-val">חומצה גופרתית. ב-⁦Type II⁩ כ-⁦15%⁩ במשקל</span></div>
+<div class="spec-row"><span class="spec-key">⁦Type II⁩</span><span class="spec-val">סביב ⁦20°C⁩, עובי ⁦1.8–⁠25 µm⁩</span></div>
+<div class="spec-row"><span class="spec-key">⁦Type III⁩</span><span class="spec-val">אמבט קר, עובי ⁦12.7–⁠114 µm⁩</span></div>
+<div class="spec-row"><span class="spec-key">גדילה, ⁦Type III⁩</span><span class="spec-val">כחצי מהעובי יוצא החוצה</span></div>
+<div class="spec-row"><span class="spec-key">צביעה</span><span class="spec-val">לפני האיטום</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--green)">✓</span> איטום סוגר את הנקבוביות ומשפר את ההגנה מקורוזיה<br><span style="color:var(--red)">✗</span> בקתודה נוצר מימן, גז דליק. צריך שאיבה<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://finishing.com/74/29.shtml" target="_blank" rel="noopener">finishing.com, Type III</a>, <a href="https://www.finishing.com/anodizing.shtml" target="_blank" rel="noopener">finishing.com, Anodizing</a>, <a href="https://www.ibiblio.org/apollo/Documents/assist.dla.mil/MIL_A_8625F.pdf" target="_blank" rel="noopener">MIL-A-8625F</a>.</div>
+<a href="https://www.youtube.com/results?search_query=anodizing%20process%20aluminum%20electrochemical%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">יחס הגדילה, ריכוז וטמפרטורה ל-⁦Type III⁩: <a href="https://finishing.com/74/29.shtml" target="_blank" rel="noopener">finishing.com</a>. אמבט ל-⁦Type II⁩ (כ-⁦15%⁩ משקלי, ⁦20°C⁩): <a href="https://www.finishing.com/anodizing.shtml" target="_blank" rel="noopener">finishing.com</a>. שאר הנתונים: ערכים טיפוסיים, לא נבדקו מול מקור.</div>
-<a href="https://www.youtube.com/results?search_query=anodizing%20process%20aluminum%20electrochemical%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">ציפוי אלקטרוליטי — Electroplating</div>
-<div class="spec-row"><span class="spec-key">Zinc (אבץ)</span><span class="spec-val">ZnSO4/ZnCl2 — 50-100 g/L, pH 4-6</span></div>
-<div class="spec-row"><span class="spec-key">Nickel (ניקל)</span><span class="spec-val">NiSO4 300g/L — Watts Bath</span></div>
-<div class="spec-row"><span class="spec-key">Chrome (כרום)</span><span class="spec-val">CrO3 250g/L + H2SO4 — TOXIC!</span></div>
-<div class="spec-row"><span class="spec-key">Gold (זהב)</span><span class="spec-val">Au-Citrate / Au-Cyanide</span></div>
-<div class="spec-row"><span class="spec-key">Copper (נחושת)</span><span class="spec-val">CuSO4 200g/L + H2SO4</span></div>
-<div class="spec-row"><span class="spec-key">Silver (כסף)</span><span class="spec-val">AgCN — Cyanide Bath</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-<b>נוסחת פאראדיי:</b> m = (M × I × t) / (n × F)<br>
-m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
-<span style="color:var(--red)">⚠️</span> Hex Chrome = Cr6+ — סרטני! REACH/RoHS
+<div><span class="mc-badge b-blue">זרם חשמלי</span></div>
+<div class="spec-row"><span class="spec-key">אבץ</span><span class="spec-val">הגנה קורבנית על פלדה</span></div>
+<div class="spec-row"><span class="spec-key">ניקל</span><span class="spec-val">שכבת ביניים, מראה</span></div>
+<div class="spec-row"><span class="spec-key">כרום קשה</span><span class="spec-val">בלאי והחזרת מידה</span></div>
+<div class="spec-row"><span class="spec-key">נחושת</span><span class="spec-val">שכבת בסיס, הולכה, חסימת פחמון</span></div>
+<div class="spec-row"><span class="spec-key">כסף וזהב</span><span class="spec-val">מגעים חשמליים</span></div>
+<div class="spec-row"><span class="spec-key">פאראדיי</span><span class="spec-val">⁦m = (M × I × t) / (n × F)⁩</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)">⁦m⁩ בגרם, ⁦M⁩ מסה מולרית, ⁦I⁩ באמפר, ⁦t⁩ בשניות, ⁦n⁩ ערכיות, ⁦F = 96485⁩.<br><span style="color:var(--red)">✗</span> חומצה שמגיעה לאמבט ציאנידי משחררת גז קטלני. מפרידים ניקוז, כלים ואחסון<br><span style="color:var(--red)">✗</span> כרום שש-ערכי מסרטן<br><span style="color:var(--red)">✗</span> פלדה חזקה: סכנת פריכות מימן, ואופים אחרי הציפוי<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div>
+<a href="https://www.youtube.com/results?search_query=electroplating%20process%20how%20it%20works" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div><a href="https://www.youtube.com/results?search_query=electroplating%20process%20how%20it%20works" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Electroless Nickel — EN</div>
-<div><span class="mc-badge b-green">ללא חשמל</span><span class="mc-badge b-blue">אחיד 100%</span></div>
-<div class="spec-row"><span class="spec-key">מנגנון</span><span class="spec-val">רדוקציה כימית — NaH2PO2</span></div>
-<div class="spec-row"><span class="spec-key">Low P (2-5%)</span><span class="spec-val">HRC 65 אחרי HT, מגנטי</span></div>
-<div class="spec-row"><span class="spec-key">Mid P (6-9%)</span><span class="spec-val">כ-HRC 52 כמצופה, כללי</span></div>
-<div class="spec-row"><span class="spec-key">High P (10-13%)</span><span class="spec-val">כ-HRC 48 כמצופה, עמידות קורוזיה מרבית</span></div>
-<div class="spec-row"><span class="spec-key">Hardening HT</span><span class="spec-val">400°C/1h → HRC 65-70!</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-יתרון: עובי אחיד על חורים/חריצים/מורכבים<br>
-<span style="color:var(--green)">✓</span> ↑עמידות בלאי, ↑קשיות, ↑קורוזיה
+<div><span class="mc-badge b-blue">בלי זרם</span><span class="mc-badge b-green">עובי אחיד</span></div>
+<div class="spec-row"><span class="spec-key">תהליך</span><span class="spec-val">חיזור כימי בתמיסה</span></div>
+<div class="spec-row"><span class="spec-key">זרחן נמוך</span><span class="spec-val">⁦2–⁠4%⁩: ⁦620–⁠750 HK⁩ בלי טיפול</span></div>
+<div class="spec-row"><span class="spec-key">זרחן בינוני</span><span class="spec-val">⁦5–⁠9%⁩: ⁦525–⁠600 HV⁩, ואחרי שעה ב-⁦400°C⁩ עד ⁦850–⁠1000 HV⁩</span></div>
+<div class="spec-row"><span class="spec-key">זרחן גבוה</span><span class="spec-val">מעל ⁦10%⁩: ⁦46–⁠50 HRC⁩, הגנה טובה יותר מקורוזיה</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--green)">✓</span> אותו עובי גם בחורים, בפינות ובהברגות<br><span style="color:var(--red)">✗</span> גם כאן יש סיכון לפריכות מימן. מחברי פלדה מ-⁦36 HRC⁩ אופים אחרי הציפוי<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a> · <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.scribd.com/document/595801319/ASTM-B733-22" target="_blank" rel="noopener">ASTM B733-22</a>, <a href="https://atotech.com/wp-content/uploads/2024/09/Flyer23_10_EN_Nichem_ONE_MP_low_res.pdf" target="_blank" rel="noopener">Atotech</a>, <a href="https://finishing.com/297/81.shtml" target="_blank" rel="noopener">finishing.com, EN</a>, <a href="https://www.nasa.gov/wp-content/uploads/2023/03/prc-5007-current.pdf" target="_blank" rel="noopener">NASA PRC-5007</a>.</div>
+<a href="https://www.youtube.com/results?search_query=electroless%20nickel%20plating%20process%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a> · <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Mid P: ⁦525–600 HV⁩ כמצופה, ⁦850–1000 HV⁩ אחרי שעה ב-⁦400°C⁩, לפי <a href="https://atotech.com/wp-content/uploads/2024/09/Flyer23_10_EN_Nichem_ONE_MP_low_res.pdf" target="_blank" rel="noopener">Atotech</a>. High P: ⁦46–50 HRC⁩ כמצופה, לפי <a href="https://finishing.com/297/81.shtml" target="_blank" rel="noopener">finishing.com</a>. Low P: ערך טיפוסי, לא נבדק מול מקור.</div>
-<a href="https://www.youtube.com/results?search_query=electroless%20nickel%20plating%20process%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">פסיבציה — Passivation</div>
 <div><span class="mc-badge b-blue">נירוסטה</span><span class="mc-badge b-orange">AMS 2700</span></div>
@@ -1045,9 +946,9 @@ m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
 <option value="65.38,2,7.13">Zinc אבץ</option>
 <option value="58.69,2,8.90">Nickel ניקל</option>
 <option value="63.55,2,8.96">Copper נחושת</option>
-<option value="197.0,3,19.3">Gold זהב</option>
+<option value="197.0,1,19.3">זהב, אמבט ציאנידי</option>
 <option value="107.9,1,10.5">Silver כסף</option>
-<option value="52.0,3,7.19">Chrome כרום</option>
+<option value="52.0,6,7.19">כרום, אמבט שש-ערכי</option>
 </select></div>
 </div>
 <div id="far-result" class="res">—</div>
@@ -1060,46 +961,44 @@ m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
 <div class="machine-grid">
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">מערכת ציפוי — Paint System</div>
-<div class="spec-row"><span class="spec-key">שלב 1: Surface Prep</span><span class="spec-val">Sa 2.5 / Sa 3 Blast / SSPC-SP10</span></div>
-<div class="spec-row"><span class="spec-key">שלב 2: Wash Primer</span><span class="spec-val">Etch Primer — 5-10μm</span></div>
-<div class="spec-row"><span class="spec-key">שלב 3: Primer</span><span class="spec-val">Epoxy/Zinc Rich — 50-75μm</span></div>
-<div class="spec-row"><span class="spec-key">שלב 4: MidCoat</span><span class="spec-val">HB Epoxy — 100-150μm (אופציה)</span></div>
-<div class="spec-row"><span class="spec-key">שלב 5: Topcoat</span><span class="spec-val">PU/Acrylic — 50-75μm</span></div>
-<div class="spec-row"><span class="spec-key">DFT כולל</span><span class="spec-val">200-350μm (ים: עד 500μm)</span></div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הערכים טיפוסיים לפי דפי נתונים של יצרנים ומשתנים לפי מוצר; הם לא נבדקו מול מקור. לנתון מחייב, השתמשו בדף הנתונים (TDS) של המוצר.</div>
-<a href="https://www.youtube.com/results?search_query=paint%20system%20primer%20topcoat%20application%20process" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
+<div class="spec-row"><span class="spec-key">⁦1⁩</span><span class="spec-val">הכנת שטח בהתזה, לפי דרגה שבמפרט</span></div>
+<div class="spec-row"><span class="spec-key">⁦2⁩</span><span class="spec-val">פריימר, למשל אפוקסי עשיר באבץ: לפחות ⁦60 µm⁩</span></div>
+<div class="spec-row"><span class="spec-key">⁦3⁩</span><span class="spec-val">שכבת ביניים אפוקסית</span></div>
+<div class="spec-row"><span class="spec-key">⁦4⁩</span><span class="spec-val">שכבה עליונה מפוליאוריתן</span></div>
+<div class="spec-row"><span class="spec-key">סך הכול</span><span class="spec-val">לפחות ⁦280 µm⁩ במערכת ⁦1⁩ של ⁦NORSOK M-⁠501⁩</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)">המספרים הם ממערכת ימית אחת. בכל מערכת אחרת קובע מפרט הצבע.<br><span style="color:var(--red)">✗</span> צובעים רק כשהפלדה חמה מנקודת הטל</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://www.promain.co.uk/industrial/documents/norsok-m501-system-guide-promain.pdf" target="_blank" rel="noopener">NORSOK M-501, Promain</a>.</div>
+<a href="https://www.youtube.com/results?search_query=paint%20system%20primer%20topcoat%20application%20process" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
+</div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">סוגי פריימרים</div>
-<div class="spec-row"><span class="spec-key">Zinc Rich Epoxy</span><span class="spec-val">&gt;80% Zn — הגנה קתודית, פלדה</span></div>
-<div class="spec-row"><span class="spec-key">Zinc Phosphate</span><span class="spec-val">הגנה מכנית, בינוני</span></div>
-<div class="spec-row"><span class="spec-key">Epoxy Primer</span><span class="spec-val">אדהזיה + חסימה — כלל שימוש</span></div>
-<div class="spec-row"><span class="spec-key">Wash Primer (Etch)</span><span class="spec-val">PVB+Phosphoric — Al/פלדה/Zn</span></div>
-<div class="spec-row"><span class="spec-key">Alodine 1200</span><span class="spec-val">Chromate Conversion — Al primer</span></div>
-<div class="spec-row"><span class="spec-key">Epoxy MIL-PRF-23377</span><span class="spec-val">תעופה — Type I/II</span></div>
-
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.jotun.com" target="_blank" style="color:var(--blue)">Jotun</a> · <a href="https://www.akzonobel.com" target="_blank" style="color:var(--blue)">AkzoNobel</a></div><a class="yt-btn" href="https://www.youtube.com/results?search_query=industrial%20primer%20types%20epoxy%20zinc%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
+<div class="spec-row"><span class="spec-key">אפוקסי עשיר באבץ</span><span class="spec-val">הגנה קתודית לפלדה</span></div>
+<div class="spec-row"><span class="spec-key">אבץ פוספט</span><span class="spec-val">מעכב קורוזיה, בלי כרומט</span></div>
+<div class="spec-row"><span class="spec-key">אפוקסי</span><span class="spec-val">הידבקות וחסימה</span></div>
+<div class="spec-row"><span class="spec-key">⁦Wash Primer⁩</span><span class="spec-val">שכבה דקה לאלומיניום ולאבץ</span></div>
+<div class="spec-row"><span class="spec-key">ציפוי המרה</span><span class="spec-val">⁦MIL-⁠DTL-⁠5541⁩, לפני פריימר על אלומיניום</span></div>
+<div class="spec-row"><span class="spec-key">פריימר תעופה</span><span class="spec-val">⁦MIL-⁠PRF-⁠23377⁩</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> חלק מהפריימרים מכילים כרומט מסרטן. לא משייפים בלי שאיבה ומיגון<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.jotun.com" target="_blank" style="color:var(--blue)">Jotun</a> · <a href="https://www.akzonobel.com" target="_blank" style="color:var(--blue)">AkzoNobel</a></div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=industrial%20primer%20types%20epoxy%20zinc%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Topcoat — שכבה עליונה</div>
-<div class="spec-row"><span class="spec-key">Polyurethane (PU)</span><span class="spec-val">↑UV, ↑גמישות, ↑מראה — חוץ</span></div>
-<div class="spec-row"><span class="spec-key">Epoxy Topcoat</span><span class="spec-val">↑כימיה, ↓UV — פנים</span></div>
-<div class="spec-row"><span class="spec-key">Alkyd</span><span class="spec-val">זול, ↓ביצועים, לחיצוניות פשוטות</span></div>
-<div class="spec-row"><span class="spec-key">MIL-PRF-85285</span><span class="spec-val">PU תעופה — CAM Gray</span></div>
-<div class="spec-row"><span class="spec-key">Interthane 990</span><span class="spec-val">Akzo Nobel — נפוץ תעשייה</span></div>
-
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.akzonobel.com" target="_blank" style="color:var(--blue)">AkzoNobel / Interthane</a> · <a href="https://www.jotun.com" target="_blank" style="color:var(--blue)">Jotun / Hardtop</a></div><a class="yt-btn" href="https://www.youtube.com/results?search_query=industrial%20topcoat%20polyurethane%20coating%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
+<div class="spec-row"><span class="spec-key">פוליאוריתן</span><span class="spec-val">שומר על צבע ב-⁦UV⁩, לחוץ</span></div>
+<div class="spec-row"><span class="spec-key">אפוקסי</span><span class="spec-val">עמיד כימית, מתגיר בשמש</span></div>
+<div class="spec-row"><span class="spec-key">אלקיד</span><span class="spec-val">פשוט, לתנאים קלים</span></div>
+<div class="spec-row"><span class="spec-key">תעופה</span><span class="spec-val">⁦MIL-⁠PRF-⁠85285⁩, פוליאוריתן</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> ריסוס פוליאוריתן דו-רכיבי משחרר איזוציאנאטים. נדרשת מסכה עם אספקת אוויר<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.akzonobel.com" target="_blank" style="color:var(--blue)">AkzoNobel / Interthane</a> · <a href="https://www.jotun.com" target="_blank" style="color:var(--blue)">Jotun / Hardtop</a></div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=industrial%20topcoat%20polyurethane%20coating%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">DFT — עובי יבש</div>
-<div class="spec-row"><span class="spec-key">WFT → DFT</span><span class="spec-val">DFT = WFT × (VS%/100)</span></div>
-<div class="spec-row"><span class="spec-key">VS% אפוקסי</span><span class="spec-val">~60-80%</span></div>
-<div class="spec-row"><span class="spec-key">VS% PU</span><span class="spec-val">~55-75%</span></div>
-<div class="spec-row"><span class="spec-key">מדידה</span><span class="spec-val">Elcometer 456 / DeFelsko PosiTest</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-כיסוי תיאורטי: Coverage = (VS% × 10) / DFT[μm] = m²/L<br>
-תקן: ISO 19840 / SSPC PA-2
-</div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.elcometer.com" target="_blank" style="color:var(--blue)">Elcometer</a> · <a href="https://www.defelsko.com" target="_blank" style="color:var(--blue)">DeFelsko</a></div><a class="yt-btn" href="https://www.youtube.com/results?search_query=dry%20film%20thickness%20DFT%20measurement%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
+<div class="spec-row"><span class="spec-key">עובי יבש</span><span class="spec-val">⁦DFT = WFT × VS / 100⁩</span></div>
+<div class="spec-row"><span class="spec-key">⁦VS⁩</span><span class="spec-val">אחוז המוצקים בנפח, מגיליון הצבע</span></div>
+<div class="spec-row"><span class="spec-key">כיסוי תאורטי</span><span class="spec-val">⁦10 × VS / DFT⁩, במ״ר לליטר</span></div>
+<div class="spec-row"><span class="spec-key">דוגמה</span><span class="spec-val">⁦VS 60%⁩, ⁦100 µm⁩ רטוב: ⁦60 µm⁩ יבש, ⁦10 m²⁩ לליטר</span></div>
+<div class="spec-row"><span class="spec-key">תקן מדידה</span><span class="spec-val">⁦ISO 19840, SSPC PA 2⁩</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)">הדוגמה היא חישוב בלבד. בפועל מוסיפים פחת ריסוס.<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.elcometer.com" target="_blank" style="color:var(--blue)">Elcometer</a> · <a href="https://www.defelsko.com" target="_blank" style="color:var(--blue)">DeFelsko</a></div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=dry%20film%20thickness%20DFT%20measurement%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 </div>
 <table style="margin-top:14px"><tr><th>יצרן</th><th>מוצר</th><th>סוג</th><th>שימוש</th></tr>
@@ -1117,78 +1016,75 @@ m=משקל[g], M=מולר, I=זרם[A], t=זמן[s], n=ולנציה, F=96485<br>
 <div class="machine-grid">
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Brazing — לחמה קשה (&gt;450°C)</div>
-<div class="spec-row"><span class="spec-key">Silver Brazing</span><span class="spec-val">Ag 45-72%, טמפ' 620-900°C</span></div>
-<div class="spec-row"><span class="spec-key">Copper Brazing</span><span class="spec-val">Cu 99%, אווירה מגנה, 1080°C</span></div>
-<div class="spec-row"><span class="spec-key">Nickel Brazing</span><span class="spec-val">BNi-2/BNi-8, תעופה, 1000-1200°C</span></div>
-<div class="spec-row"><span class="spec-key">Aluminum Brazing</span><span class="spec-val">AlSi 4047/4343, 580-610°C</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-<b>Flux לכסף ולנחושת-זרחן:</b> AWS A5.31 FB3-A — הסרת תחמוצות<br>
-<b>Vacuum Brazing:</b> ניקל/נחושת — ללא Flux!<br>
-Lucas-Milhaupt, Harris Products, Handy&Harman
+<div><span class="mc-badge b-blue">מעל ⁦450°C⁩</span></div>
+<div class="spec-row"><span class="spec-key">סגסוגת כסף</span><span class="spec-val">פלדה, נחושת, קרביד</span></div>
+<div class="spec-row"><span class="spec-key">נחושת</span><span class="spec-val">פלדה, בתנור עם אווירה מגינה</span></div>
+<div class="spec-row"><span class="spec-key">ניקל</span><span class="spec-val">נירוסטה וסגסוגות חום</span></div>
+<div class="spec-row"><span class="spec-key">אלומיניום-סיליקון</span><span class="spec-val">אלומיניום. חלון החום צר מאוד</span></div>
+<div class="spec-row"><span class="spec-key">⁦Flux⁩</span><span class="spec-val">⁦AWS A5.31 FB3-⁠A⁩ לכסף</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--green)">✓</span> בתנור ואקום לא צריך ⁦Flux⁩<br><span style="color:var(--red)">✗</span> סגסוגות ישנות מכילות קדמיום, והאדים קטלניים. בודקים את ה-⁦SDS⁩<br>טמפרטורת ההלחמה לפי גיליון הסגסוגת.<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.lucasmilhaupt.com" target="_blank" style="color:var(--blue)">Lucas-Milhaupt</a> · <a href="https://www.harrisproductsgroup.com" target="_blank" style="color:var(--blue)">Harris Products</a></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://www.mcmaster.com/products/silver-brazing-flux/" target="_blank" rel="noopener">McMaster-Carr</a>.</div>
+<a href="https://www.youtube.com/results?search_query=brazing%20process%20how%20it%20works%20torch%20furnace" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.lucasmilhaupt.com" target="_blank" style="color:var(--blue)">Lucas-Milhaupt</a> · <a href="https://www.harrisproductsgroup.com" target="_blank" style="color:var(--blue)">Harris Products</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: סיווג FB3-A לפי <a href="https://www.mcmaster.com/products/silver-brazing-flux/" target="_blank" rel="noopener">McMaster-Carr</a>. טווחי הטמפרטורה וההרכבים הם ערכים טיפוסיים ולא נבדקו מול מקור.</div>
-<a href="https://www.youtube.com/results?search_query=brazing%20process%20how%20it%20works%20torch%20furnace" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Soldering — הלחמה רכה (&lt;450°C)</div>
-<div class="spec-row"><span class="spec-key">Sn63/Pb37</span><span class="spec-val">183°C — אאוטקטי, אלקטרוניקה</span></div>
-<div class="spec-row"><span class="spec-key">SAC305 (Lead-Free)</span><span class="spec-val">Sn96.5/Ag3/Cu0.5 — 217°C, RoHS</span></div>
-<div class="spec-row"><span class="spec-key">Sn50/Pb50</span><span class="spec-val">215°C — אינסטלציה</span></div>
-<div class="spec-row"><span class="spec-key">Flux Rosin</span><span class="spec-val">RMA/RA — אלקטרוניקה</span></div>
-<div class="spec-row"><span class="spec-key">Flux No-Clean</span><span class="spec-val">SMD — ללא שטיפה</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-IPC J-STD-006 — סיווג סגסוגות הלחמה<br>
-Kester, Multicore, Alpha Metals
+<div><span class="mc-badge b-blue">מתחת ל-⁦450°C⁩</span></div>
+<div class="spec-row"><span class="spec-key">⁦Sn63/Pb37⁩</span><span class="spec-val">אאוטקטית: נמסה ומתמצקת בנקודה אחת</span></div>
+<div class="spec-row"><span class="spec-key">⁦SAC305⁩</span><span class="spec-val">בלי עופרת: ⁦96.5%⁩ בדיל, ⁦3%⁩ כסף, ⁦0.5%⁩ נחושת</span></div>
+<div class="spec-row"><span class="spec-key">⁦Flux⁩ רוזין</span><span class="spec-val">אלקטרוניקה</span></div>
+<div class="spec-row"><span class="spec-key">⁦No-Clean⁩</span><span class="spec-val">שאריות שמותר להשאיר</span></div>
+<div class="spec-row"><span class="spec-key">תקן סגסוגות</span><span class="spec-val">⁦IPC J-⁠STD-⁠006⁩</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> לא משתמשים בהלחמת עופרת בצנרת מי שתייה<br><span style="color:var(--red)">✗</span> ⁦Flux⁩ חומצי לצנרת מאכל אלקטרוניקה<br><span style="color:var(--red)">✗</span> שוטפים ידיים אחרי עבודה עם עופרת, ושואבים את העשן<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.kester.com" target="_blank" style="color:var(--blue)">Kester</a> · <a href="https://www.alphametals.com" target="_blank" style="color:var(--blue)">Alpha Metals</a></div>
+<a href="https://www.youtube.com/results?search_query=soldering%20process%20how%20it%20works%20basics" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.kester.com" target="_blank" style="color:var(--blue)">Kester</a> · <a href="https://www.alphametals.com" target="_blank" style="color:var(--blue)">Alpha Metals</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הערכים טיפוסיים לפי דפי נתונים של יצרנים ומשתנים לפי מוצר; הם לא נבדקו מול מקור. לנתון מחייב, השתמשו בדף הנתונים (TDS) של המוצר.</div>
-<a href="https://www.youtube.com/results?search_query=soldering%20process%20how%20it%20works%20basics" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Stop-off — מסכות לטיפולי חום</div>
-<div class="spec-row"><span class="spec-key">Stop-off Paint</span><span class="spec-val">Dy-Kote 29A — ניטרוג' מניעה</span></div>
-<div class="spec-row"><span class="spec-key">Stop-off Clay</span><span class="spec-val">מודל, ריתוך, צ'ייסינג</span></div>
-<div class="spec-row"><span class="spec-key">Copper Plate</span><span class="spec-val">ציפוי נחושת = חסימת פחמן</span></div>
-<div class="spec-row"><span class="spec-key">Nickel Plate</span><span class="spec-val">חסימת ניטרוג' עד 700°C</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-<b>Pickle Paste SS:</b> HNO3+HF ג'ל — ריתוך/כתמים<br>
-Boro-Wolf 60 / Derustit — ניקוי SS<br>
-<span style="color:var(--red)">⚠️</span> HF ב-Pickling — כפפות Butyl חובה!
+<div><span class="mc-badge b-blue">הגנה על אזור</span></div>
+<div class="spec-row"><span class="spec-key">משחת מיסוך</span><span class="spec-val">נמרחת על אזור שלא רוצים להקשות</span></div>
+<div class="spec-row"><span class="spec-key">ציפוי נחושת</span><span class="spec-val">חוסם פחמן בפחמון</span></div>
+<div class="spec-row"><span class="spec-key">משחה להלחמה</span><span class="spec-val">מונעת זרימת סגסוגת</span></div>
+<div class="spec-row"><span class="spec-key">השארת עודף</span><span class="spec-val">מסירים את השכבה בעיבוד אחרי הטיפול</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> בוחרים משחה לפי התהליך: פחמון, ניטרוג או הלחמה<br>טמפרטורה ואופן הסרה לפי היצרן.<br><b style="color:var(--text)">יצרנים:</b> Dy-Kote (Sifco) · <a href="https://www.henkel.com" target="_blank" style="color:var(--blue)">Henkel / Bonderite</a></div>
+<a href="https://www.youtube.com/results?search_query=stop%20off%20masking%20heat%20treatment%20selective%20carburizing" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.sifcoasc.com" target="_blank" style="color:var(--blue)">Dy-Kote (Sifco)</a> · <a href="https://www.henkel.com" target="_blank" style="color:var(--blue)">Henkel / Bonderite</a></div><a href="https://www.youtube.com/results?search_query=stop%20off%20masking%20heat%20treatment%20selective%20carburizing" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Pickle & Descaling</div>
-<div class="spec-row"><span class="spec-key">SS Pickle Paste</span><span class="spec-val">HNO3+HF — כתמי ריתוך/חלודה</span></div>
-<div class="spec-row"><span class="spec-key">Carbon Steel</span><span class="spec-val">HCl 10-20% / H2SO4 — Mill Scale</span></div>
-<div class="spec-row"><span class="spec-key">Al Etch</span><span class="spec-val">NaOH 5-10% → HNO3 Bright Dip</span></div>
-<div class="spec-row"><span class="spec-key">Ti Pickle</span><span class="spec-val">HF+HNO3 — Alpha Case הסרה</span></div>
-<div style="font-size:11px;margin-top:8px;color:var(--muted)">
-יצרנים: Chemetall, Henkel, MacDermid<br>
-Turco 4181 — SS Pickling ביטחוני
+<div><span class="mc-badge b-blue">חומצות</span></div>
+<div class="spec-row"><span class="spec-key">נירוסטה</span><span class="spec-val">משחת חומצה חנקתית ו-⁦HF⁩, אחרי ריתוך</span></div>
+<div class="spec-row"><span class="spec-key">פלדת פחמן</span><span class="spec-val">⁦HCl⁩ או ⁦H₂SO₄⁩ עם מעכב</span></div>
+<div class="spec-row"><span class="spec-key">אלומיניום</span><span class="spec-val">צריבה בבסיס, ואז הסרת משקע בחומצה</span></div>
+<div class="spec-row"><span class="spec-key">טיטניום</span><span class="spec-val">⁦HF⁩ עם חומצה חנקתית, להסרת ⁦Alpha Case⁩</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> משחות ותמיסות עם ⁦HF⁩ דורשות ג’ל סידן גלוקונט זמין במקום<br><span style="color:var(--red)">✗</span> צריבת אלומיניום בבסיס משחררת מימן דליק<br><span style="color:var(--red)">✗</span> פלדה חזקה עלולה לספוג מימן ולהישבר באיחור<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.chemetall.com" target="_blank" style="color:var(--blue)">Chemetall</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://ehs.stanford.edu/reference/information-hydrofluoric-acid" target="_blank" rel="noopener">Stanford, HF</a>.</div>
+<a href="https://www.youtube.com/results?search_query=pickling%20descaling%20process%20metal%20acid%20stainless" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.chemetall.com" target="_blank" style="color:var(--blue)">Chemetall</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div><a href="https://www.youtube.com/results?search_query=pickling%20descaling%20process%20metal%20acid%20stainless" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 </div>
 </div></div>
 
 <!-- ===== BATTERIES ===== -->
 <div id="chem-batteries" class="chem-sec">
 <div class="card"><div class="ctitle">🔋 כימיה אנרגטית — Battery Chemistry</div>
-<table><tr><th>טכנולוגיה</th><th>ולטאז' נומינלי</th><th>צפיפות אנרגיה Wh/kg</th><th>מחזורי חיים</th><th>C-Rate</th><th>טמפ' עבודה</th><th>יישום</th></tr>
-<tr><td><b style="color:var(--green)">Li-ion NMC</b></td><td>3.6-3.7V</td><td>150-220</td><td>500-1000</td><td>1-3C</td><td>-20 עד +60°C</td><td>EV, לפטופ, כלי עבודה</td></tr>
-<tr><td><b style="color:var(--green)">LiFePO4 (LFP)</b></td><td>3.2V</td><td>90-160</td><td>2000-4000</td><td>1-5C</td><td>-30 עד +60°C</td><td>אנרגיה סולארית, EV בטיחותי</td></tr>
-<tr><td><b style="color:var(--blue)">Li-ion NCA</b></td><td>3.6V</td><td>200-260</td><td>500-1000</td><td>1-3C</td><td>-20 עד +60°C</td><td>Tesla, כלים חשמליים</td></tr>
-<tr><td><b style="color:var(--blue)">LiPo</b></td><td>3.7V</td><td>150-200</td><td>300-500</td><td>1-20C</td><td>-20 עד +60°C</td><td>מזל"ט, RC, רובוטיקה</td></tr>
-<tr><td><b style="color:var(--orange)">NiMH</b></td><td>1.2V</td><td>60-120</td><td>500-1000</td><td>0.2-1C</td><td>-20 עד +50°C</td><td>צעצועים, Hybrid (Prius)</td></tr>
-<tr><td><b style="color:var(--orange)">Lead-Acid</b></td><td>2.0V/cell</td><td>30-50</td><td>200-500</td><td>0.05-1C</td><td>-40 עד +50°C</td><td>רכב, UPS, SLA</td></tr>
-<tr><td><b style="color:var(--muted)">Alkaline</b></td><td>1.5V</td><td>80-150</td><td>1 (ראשוני)</td><td>0.1C</td><td>-20 עד +55°C</td><td>מוצרי צריכה</td></tr>
-<tr><td><b style="color:var(--red)">Solid State (עתיד)</b></td><td>3.8V</td><td>300-400</td><td>&gt;5000</td><td>1-10C</td><td>-30 עד +100°C</td><td>EV Gen-Next</td></tr>
-</table>
+<table>
+<tr><th>סוג</th><th>⁦Wh/kg⁩</th><th>מחזורים</th><th>בריחה תרמית</th><th>שימוש</th></tr>
+<tr><td><b>⁦NMC⁩</b></td><td>⁦150–⁠220⁩</td><td>⁦1000–⁠2000⁩</td><td>⁦210°C⁩</td><td>רכב, כלי עבודה</td></tr>
+<tr><td><b>⁦LFP⁩</b></td><td>⁦90–⁠120⁩</td><td>⁦1000–⁠2000⁩</td><td>⁦270°C⁩</td><td>אגירה, רכב</td></tr>
+<tr><td><b>⁦NCA⁩</b></td><td>⁦200–⁠260⁩</td><td>⁦500⁩</td><td>⁦150°C⁩</td><td>רכב</td></tr>
+<tr><td><b>⁦LCO⁩</b></td><td>⁦150–⁠200⁩</td><td>⁦500–⁠1000⁩</td><td>⁦150°C⁩</td><td>טלפון, מחשב נייד</td></tr>
+<tr><td><b>⁦LTO⁩</b></td><td>⁦70–⁠80⁩</td><td>⁦3000–⁠7000⁩</td><td>מהבטוחים</td><td>טעינה מהירה</td></tr>
+<tr><td><b>⁦NiMH⁩</b></td><td>⁦60–⁠120⁩</td><td>⁦300–⁠500⁩</td><td>—</td><td>היברידי, ⁦AA⁩</td></tr>
+<tr><td><b>עופרת-חומצה</b></td><td>⁦30–⁠50⁩</td><td>⁦200–⁠300⁩</td><td>—</td><td>מצבר רכב, ⁦UPS⁩</td></tr>
+</table><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://batteryuniversity.com/article/bu-216-summary-table-of-lithium-based-batteries" target="_blank" rel="noopener">Battery University, BU-216</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7559403/table/nanomaterials-10-01878-t001" target="_blank" rel="noopener">PMC7559403</a>. ממוצעים בתנאים טובים. תאים חדשים חורגים מהטבלה, וקובע גיליון התא. מצבר עופרת בטעינה פולט מימן: מאווררים.</div>
+
 <div style="margin-top:14px" class="machine-grid">
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">BMS — Battery Management</div>
-<div class="spec-row"><span class="spec-key">SOC</span><span class="spec-val">State of Charge — OCV / Coulomb</span></div>
-<div class="spec-row"><span class="spec-key">SOH</span><span class="spec-val">State of Health — קיבולת נוכחית</span></div>
-<div class="spec-row"><span class="spec-key">חיתוך עליון</span><span class="spec-val">4.2V (NMC) / 3.65V (LFP)</span></div>
-<div class="spec-row"><span class="spec-key">חיתוך תחתון</span><span class="spec-val">2.5-3.0V (NMC) / 2.5V (LFP)</span></div>
-<div class="spec-row"><span class="spec-key">Thermal Runaway</span><span class="spec-val">&gt;130-150°C — סכנה!</span></div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הערכים טיפוסיים לפי דפי נתונים של יצרנים ומשתנים לפי מוצר; הם לא נבדקו מול מקור. לנתון מחייב, השתמשו בדף הנתונים (TDS) של המוצר.</div>
+<div class="spec-row"><span class="spec-key">⁦SOC⁩</span><span class="spec-val">כמה אנרגיה נשארה</span></div>
+<div class="spec-row"><span class="spec-key">⁦SOH⁩</span><span class="spec-val">הקיבולת היום מול חדשה</span></div>
+<div class="spec-row"><span class="spec-key">מתח תחתון</span><span class="spec-val">⁦NMC 2.5 V, LFP 2.0 V⁩</span></div>
+<div class="spec-row"><span class="spec-key">מתח עליון</span><span class="spec-val">לפי גיליון התא</span></div>
+<div class="spec-row"><span class="spec-key">בריחה תרמית</span><span class="spec-val">⁦NCA 150°C, NMC 210°C, LFP 270°C⁩</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> לא טוענים ליתיום-יון מתחת ל-⁦0°C⁩<br><span style="color:var(--red)">✗</span> תא נפוח, חם או מנוקב: מרחיקים ולא טוענים. האש חוזרת גם אחרי כיבוי</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://batteryuniversity.com/article/bu-216-summary-table-of-lithium-based-batteries" target="_blank" rel="noopener">Battery University, BU-216</a>, <a href="https://batteryuniversity.com/learn/article/secondary_batteries" target="_blank" rel="noopener">Battery University, BU-107</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=battery%20management%20system%20BMS%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 <div class="machine-card">
@@ -1208,38 +1104,38 @@ Turco 4181 — SS Pickling ביטחוני
 <div style="background:rgba(251,146,60,0.08);border:1px solid var(--orange);border-radius:8px;padding:10px;margin-bottom:14px;font-size:12px;color:var(--orange)">
 ⚠️ מידע לשימוש מקצועי בלבד. חומצות דורשות ציוד מגן (PPE), אוורור נאות, והכשרה מתאימה.
 </div>
-<table><tr><th>חומר</th><th>נוסחה</th><th>ריכוז מסחרי</th><th>pH (1%)</th><th>שימוש תעשייתי</th><th>סכנה עיקרית</th><th>PPE</th></tr>
-<tr><td><b style="color:var(--red)">H2SO4 — גופרית</b></td><td>H2SO4</td><td>96-98%</td><td>~1</td><td>Pickling פלדה, ציפוי, Anodize, סוללות Lead-Acid</td><td>כוויות חמורות, אקזוטרמי עם מים!</td><td>Face shield + Butyl</td></tr>
-<tr><td><b style="color:var(--orange)">HCl — מלח</b></td><td>HCl</td><td>30-37%</td><td>~1</td><td>Pickling, ניקוי Mill Scale, pH control, Al Etch</td><td>אדים מסוכנים! מאכל + מגרה</td><td>מסכה + Neoprene</td></tr>
-<tr><td><b style="color:var(--orange)">HNO3 — חנקה</b></td><td>HNO3</td><td>65-70%</td><td>~1</td><td>פסיבציה SS, Bright Dip Al, ניקוי</td><td>מחמצן חזק! NO2 כתום רעיל</td><td>Face shield + Butyl</td></tr>
-<tr><td><b style="color:var(--red)">HF — פלואוריד</b></td><td>HF</td><td>48-49%</td><td>~3</td><td>Al Etch, Ti Pickle, ניקוי קרמיקה, Etching זכוכית</td><td>קטלני! חדירה עמוקה ללא כאב מיידי</td><td>Butyl + Full Face + מגן</td></tr>
-<tr><td><b style="color:var(--blue)">H3PO4 — זרחן</b></td><td>H3PO4</td><td>75-85%</td><td>~2</td><td>Phosphating פלדה (Bonderite), ניקוי קלקר</td><td>מאכל בינוני</td><td>Neoprene</td></tr>
-<tr><td><b style="color:var(--blue)">Citric Acid</b></td><td>C6H8O7</td><td>50%</td><td>~3</td><td>פסיבציה SS (בטוחה מ-HNO3), ניקוי קלקר</td><td>מינימלית</td><td>כפפות PVC</td></tr>
-<tr><td><b style="color:var(--green)">NaOH — סודה</b></td><td>NaOH</td><td>50%</td><td>~13</td><td>Al Etch (Caustic), ניקוי שומן, Degreasing</td><td>כוויות! Al מתחמצן ומשחרר H2</td><td>Face shield + Neoprene</td></tr>
-<tr><td><b style="color:var(--green)">KOH — אשלגן</b></td><td>KOH</td><td>45-50%</td><td>~13</td><td>Electrolyte Alkaline בטריות, ניקוי</td><td>כוויות חמורות</td><td>Face shield + Neoprene</td></tr>
-<tr><td><b style="color:var(--muted)">NH3 — אמוניה</b></td><td>NH3</td><td>25-30%</td><td>~11</td><td>ניטרוג' גז, ניקוי, pH adjustment</td><td>אדים חריפים! Immediately Dangerous</td><td>SCBA + Butyl</td></tr>
-</table>
+<table>
+<tr><th>חומר</th><th>שימוש</th><th>סכנה</th><th>מיגון נוסף</th></tr>
+<tr><td><b>⁦H₂SO₄⁩, גופרתית</b></td><td>אנודייז, מצברים, הסרת אבנית</td><td>כווייה. מתחממת מאוד במים</td><td>מגן פנים</td></tr>
+<tr><td><b>⁦HCl⁩, מימן כלורי</b></td><td>הסרת אבנית מפלדה</td><td>אדים מאכלים. מחלידה כלים בסביבה</td><td>שאיבה</td></tr>
+<tr><td><b>⁦HNO₃⁩, חנקתית</b></td><td>פסיבציה, ניטל</td><td>מחמצנת, מגיבה בכוח עם אלכוהול. אדים חומים רעילים</td><td>מגן פנים, שאיבה</td></tr>
+<tr><td><b>⁦HF⁩, פלואורית</b></td><td>טיטניום, משחת נירוסטה</td><td>קטלנית, לפעמים בלי כאב מיידי</td><td>ראו כרטיס ⁦HF⁩ למטה</td></tr>
+<tr><td><b>⁦H₃PO₄⁩, זרחתית</b></td><td>פוספטציה</td><td>גירוי וכווייה</td><td>משקפי מגן</td></tr>
+<tr><td><b>חומצת לימון</b></td><td>פסיבציה, הסרת אבנית</td><td>גירוי בעיניים</td><td>משקפי מגן</td></tr>
+<tr><td><b>⁦NaOH⁩, סודה קאוסטית</b></td><td>הסרת שומן, צריבת אלומיניום</td><td>כווייה עמוקה. עם אלומיניום נוצר מימן</td><td>מגן פנים</td></tr>
+<tr><td><b>⁦KOH⁩</b></td><td>סוללות אלקליין, ניקוי</td><td>כווייה עמוקה</td><td>מגן פנים</td></tr>
+<tr><td><b>אמוניה</b></td><td>ניטרוג, ניקוי</td><td>גז חונק ומאכל</td><td>שאיבה. במילוט: מנ״פ</td></tr>
+</table><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">כפפות בוחרים לפי טבלת היצרן לחומר ולריכוז, ולא לפי סוג אחד לכולם. משטפת עיניים זמינה בכל מקום עבודה עם חומצה או בסיס.</div>
+
 <div style="margin-top:14px" class="machine-grid">
 <div class="machine-card">
 <div class="mc-title" style="color:var(--red)">⚠️ HF — פלואוריד מימן</div>
-<div style="font-size:11px;color:var(--muted);line-height:2">
-HF חודר דרך עור ללא כאב מיידי!<br>
-F⁻ קושר Ca²⁺ ← דום לב בחשיפה גדולה<br>
-<b>טיפול ראשוני:</b> Calcium Gluconate Gel מיד!<br>
-<b>APF (Antidote):</b> חובה להחזיק בסביבת עבודה<br>
-<b>חשיפה &gt;160cm²</b> = חיים בסכנה → בית חולים מיד<br>
-<b>PPE:</b> Butyl Rubber, Face Shield, Apron
-</div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">יצרנים:</b> <a href="https://www.honeywell.com" target="_blank" style="color:var(--blue)">Honeywell</a> · <a href="https://www.orbia.com" target="_blank" style="color:var(--blue)">Mexichem / Orbia</a></div><a class="yt-btn" href="https://www.youtube.com/results?search_query=hydrofluoric%20acid%20HF%20hazards%20safety%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
+<div class="spec-row"><span class="spec-key">הסכנה</span><span class="spec-val">נספג דרך העור וקושר סידן ומגנזיום בדם</span></div>
+<div class="spec-row"><span class="spec-key">כאב</span><span class="spec-val">בתמיסה מהולה עלול להופיע רק אחרי שעות, עד ⁦24⁩</span></div>
+<div class="spec-row"><span class="spec-key">כמות קטלנית</span><span class="spec-val">דווחו מקרי מוות מ-⁦2.5%⁩ משטח הגוף, בריכוז ⁦50%⁩ ומעלה</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> מיד: מסירים בגדים, שוטפים במים, מורחים ג’ל סידן גלוקונט ⁦2.5%⁩ ומתקשרים ⁦101⁩<br><span style="color:var(--red)">✗</span> כל חשיפה, גם קטנה ובלי כאב, דורשת רופא. לוקחים את ה-⁦SDS⁩<br><span style="color:var(--red)">✗</span> לא עובדים לבד, ולא בלי ג’ל בתוקף במקום<br><span style="color:var(--green)">✓</span> כפפות בוטיל או ניאופרן לפי טבלת היצרן, מגן פנים וסינר<br><b style="color:var(--text)">יצרנים:</b> <a href="https://www.honeywell.com" target="_blank" style="color:var(--blue)">Honeywell</a> · <a href="https://www.orbia.com" target="_blank" style="color:var(--blue)">Mexichem / Orbia</a></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://ehs.stanford.edu/reference/information-hydrofluoric-acid" target="_blank" rel="noopener">Stanford, HF</a>, <a href="https://www.safety.duke.edu/sites/default/files/Hydrofluoric_Acid_FirstAid_Guidelines_0.pdf" target="_blank" rel="noopener">Honeywell, HF treatment</a>, <a href="https://researchsafety.uky.edu/sites/default/files/2026-07/hydrofluoric-acid-sop.pdf" target="_blank" rel="noopener">University of Kentucky, HF</a>.</div>
+<a class="yt-btn" href="https://www.youtube.com/results?search_query=hydrofluoric%20acid%20HF%20hazards%20safety%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange)">נטרול ואחסון</div>
-<div class="spec-row"><span class="spec-key">חומצה + מים</span><span class="spec-val">תמיד חומצה למים! לעולם לא הפוך</span></div>
-<div class="spec-row"><span class="spec-key">נטרול חומצה</span><span class="spec-val">NaOH דילול / Na2CO3 / Lime</span></div>
-<div class="spec-row"><span class="spec-key">נטרול בסיס</span><span class="spec-val">H2SO4/HCl דילול</span></div>
-<div class="spec-row"><span class="spec-key">קבוצות אחסון</span><span class="spec-val">חומצות ← רחוק ← בסיסים</span></div>
-<div class="spec-row"><span class="spec-key">אחסון HF</span><span class="spec-val">HDPE בלבד! לא זכוכית</span></div>
-<div class="spec-row"><span class="spec-key">שפיכה</span><span class="spec-val">Spill Kit: Acid Neutralizer חובה</span></div>
+<div class="spec-row"><span class="spec-key">מיהול</span><span class="spec-val">תמיד חומצה לתוך מים, לאט</span></div>
+<div class="spec-row"><span class="spec-key">נטרול שפך</span><span class="spec-val">סודה לשתייה או סודה אש, מהקצה למרכז</span></div>
+<div class="spec-row"><span class="spec-key">אחסון</span><span class="spec-val">חומצות, בסיסים, מחמצנים ודליקים בנפרד</span></div>
+<div class="spec-row"><span class="spec-key">חומצה חנקתית</span><span class="spec-val">לא ליד אלכוהול וממסים</span></div>
+<div class="spec-row"><span class="spec-key">⁦HF⁩</span><span class="spec-val">כלי פלסטיק מתאים. לא זכוכית ולא קרמיקה</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> על העור לא מנטרלים. שוטפים במים<br><span style="color:var(--red)">✗</span> לא מנטרלים חומצה מרוכזת בבסיס חזק: הנוזל רותח וניתז<br><span style="color:var(--red)">✗</span> שפך ⁦HF⁩ לא סופגים בחול</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://researchsafety.uky.edu/sites/default/files/2026-07/hydrofluoric-acid-sop.pdf" target="_blank" rel="noopener">University of Kentucky, HF</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=chemical%20neutralization%20storage%20safety%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 </div>
@@ -1282,38 +1178,20 @@ function calcAdhesive(){
 }
 
 function calcLoctite(){
-  var d=parseFloat(document.getElementById('ltk-d').value)||8;
-  var use=document.getElementById('ltk-use').value;
-  var rec='';
-  if(use==='micro') rec='<b style="color:var(--purple)">Loctite 222</b> — סגול, נמוך, M1-M6';
-  else if(use==='vib'){
-    if(d<=20) rec='<b style="color:var(--blue)">Loctite 243</b> — כחול, בינוני, M6-M20';
-    else rec='<b style="color:var(--red)">Loctite 263</b> — אדום, גבוה, M20-M36';
-  }
-  else if(use==='perm'){
-    if(d<=36) rec='<b style="color:var(--red)">Loctite 271</b> — אדום, גבוה, קבוע';
-    else rec='<b style="color:var(--red)">Loctite 277</b> — אדום, גבוה מאוד, M36+';
-  }
-  else if(use==='wicking') rec='<b style="color:var(--green)">Loctite 290</b> — ירוק, Wicking Grade, לברג הדוק';
-  document.getElementById('ltk-result').innerHTML='המלצה: '+rec+
-    '<br><small style="color:var(--muted)">קוטר: M'+d+' | ריפוי מלא: 24h | ניקוי: IPA לפני</small>';
+  var d=parseFloat(document.getElementById('ltk-d').value)||8, use=document.getElementById('ltk-use').value, en='he'==='en', L=function(x){return '\u2066'+x+'\u2069'};
+  var N={222:['סגול, חוזק נמוך, עד \u2066M6\u2069','purple, low strength, up to M6','--purple'],243:['כחול, חוזק בינוני, \u2066M6–M20\u2069','blue, medium strength, M6–M20','--blue'],263:['אדום, חוזק גבוה, עד אינץ\u2019 אחד. פירוק בחימום','red, high strength, up to 1 in. Heat to remove','--red'],271:['אדום, חוזק גבוה, עד \u2066M25\u2069. פירוק בחימום','red, high strength, up to M25. Heat to remove','--red'],277:['אדום, חוזק גבוה, לברגים מעל \u2066M20\u2069','red, high strength, for bolts above M20','--red'],290:['ירוק, חודר להברגה שכבר הודקה','green, wicks into a tightened thread','--green']};
+  var k=use==='wicking'?290:use==='micro'?(d<=6?222:0):use==='perm'?(d<6?0:d<=25?271:277):(d<6?222:d<=20?243:d<=25?263:277);
+  var h=k?'<b>'+(en?'Suggestion:':'הצעה:')+'</b> <b style="color:var('+N[k][2]+')">'+L('Loctite '+k)+'</b>, '+N[k][en?1:0]:(use==='micro'?(en?'Above M6 choose another application.':'מעל \u2066M6\u2069 בוחרים יישום אחר.'):(en?'High strength on a bolt below M6 can break it on removal. Consider 222.':'חוזק גבוה בבורג קטן מ-\u2066M6\u2069 עלול לשבור אותו בפירוק. שוקלים \u2066222\u2069.'));
+  document.getElementById('ltk-result').innerHTML=h+'<br><small style="color:var(--muted)">'+L('M'+d)+'. '+(en?'Per the Henkel guides. Confirm in the TDS.':'לפי מדריכי \u2066Henkel\u2069. מאמתים ב-\u2066TDS\u2069.')+'</small>';
 }
 
 function calcFaraday(){
-  var i=parseFloat(document.getElementById('far-i').value)||5;
-  var t=parseFloat(document.getElementById('far-t').value)*60||1800;
-  var a=parseFloat(document.getElementById('far-a').value)||2;
-  var sel=document.getElementById('far-metal').value.split(',');
-  var M=parseFloat(sel[0]), n=parseFloat(sel[1]), rho=parseFloat(sel[2]);
-  var F=96485;
-  var m=(M*i*t)/(n*F);
-  var vol=m/rho;
-  var thk=(vol/a)*10000; // μm
-  document.getElementById('far-result').innerHTML=
-    '<b>משקל מושקע:</b> '+m.toFixed(4)+' גרם<br>'+
-    '<b>עובי ממוצע:</b> '+thk.toFixed(2)+' μm<br>'+
-    '<b>בצפיפות זרם:</b> '+(i/a).toFixed(2)+' A/dm²<br>'+
-    '<small style="color:var(--muted)">מד='+M+' | ולנציה='+n+' | צפיפות='+rho+' g/cm³</small>';
+  var g=function(id){return parseFloat(document.getElementById(id).value)}, i=g('far-i'), t=g('far-t')*60, a=g('far-a');
+  var s=document.getElementById('far-metal').value.split(','), M=parseFloat(s[0]), n=parseFloat(s[1]), rho=parseFloat(s[2]), en='he'==='en', out=document.getElementById('far-result');
+  if(!(i>0&&t>0&&a>0)){ out.innerHTML=en?'Enter current, time and area above zero.':'מזינים זרם, זמן ושטח גדולים מאפס.'; return; }
+  var m=(M*i*t)/(n*96485), thk=m/rho/(a*100)*10000, L=function(x){return '\u2066'+x+'\u2069'};
+  out.innerHTML='<b>'+(en?'Deposited mass:':'מסה מושקעת:')+'</b> '+L(m.toFixed(2)+' g')+'<br><b>'+(en?'Average thickness:':'עובי ממוצע:')+'</b> '+L(thk.toFixed(1)+' µm')+'<br><b>'+(en?'Current density:':'צפיפות זרם:')+'</b> '+L((i/a).toFixed(2)+' A/dm²')+
+    '<br><small style="color:var(--muted)">'+(en?'Assumes 100% current efficiency. In practice less is deposited, and in chrome far less. Edges and corners get more, recesses less.':'החישוב מניח נצילות זרם של \u2066100%\u2069. בפועל שוקעת פחות מתכת, ובכרום הרבה פחות. בפינות העובי גדול יותר, ובשקעים קטן יותר.')+'<br>'+L('M = '+M+', n = '+n+', ρ = '+rho+' g/cm³')+'</small>';
 }
 
 
