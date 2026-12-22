@@ -3477,7 +3477,7 @@ const STATIC_INDEX = [
 {icon:'🎨',cat:'ציפויים',he:'TiAlN — ניטריד טיטניום-אלומיניום PVD',en:'TiAlN PVD Coating',tab:'coatings',def:'PVD. 1-6 μm. HV 3300. Tmax 900°C. כרסום מהיר ויבש, נירוסטה, סגסוגות ניקל.',sub:'pvd'},
 {icon:'🎨',cat:'ציפויים',he:'DLC — Diamond Like Carbon',en:'DLC Coating',tab:'coatings',def:'PACVD. 1-4 μm. כ-HV 2500. Tmax 300-350°C. חיכוך נמוך מאוד. אלומיניום, רפואה.',sub:'pvd'},
 {icon:'🎨',cat:'ציפויים',he:'HDG — גלוון טבילה חמה',en:'Hot Dip Galvanizing ASTM A123',tab:'coatings',def:'ISO 1461 / ASTM A123. 45-85 μm לפי עובי הפלדה. הגנה קורבנית. מבנה חיצוני.',sub:'spec2'},
-{icon:'🎨',cat:'ציפויים',he:'HVOF — תרסיס תרמי',en:'HVOF Thermal Spray',tab:'coatings',def:'WC-Co, CrC. HV 1100-1400. נקבוביות 1-3%. שיקום מוטות, תחליף לכרום קשה.',sub:'tspray'},
+{icon:'🎨',cat:'ציפויים',he:'HVOF — ריסוס תרמי',en:'HVOF Thermal Spray',tab:'coatings',def:'WC-Co, CrC. HV 1100-1400. נקבוביות 1-3%. שיקום מוטות, תחליף לכרום קשה.',sub:'tspray'},
 {icon:'🎨',cat:'ציפויים',he:'Powder Coat — ציפוי אבקה',en:'Powder Coating',tab:'coatings',def:'ציפוי אבקה ללא ממס. לדוגמה 60-100 μm, אפייה 15 דקות ב-190°C. אסתטיקה + עמידות.',sub:'paint2'},
 {icon:'🎨',cat:'ציפויים',he:'Sa 2.5 — הכנת משטח פיצוץ',en:'Sa 2.5 Blast Cleaning ISO 8501',tab:'coatings',def:'ISO 8501. קרוב ל-White Metal. חובה לפני מערכת Epoxy!',sub:'sf'},
 // ── עיבוד מכני ──
