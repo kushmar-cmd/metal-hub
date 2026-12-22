@@ -1214,8 +1214,8 @@
   </select></div>
   <div><label>רמת בדיקה</label>
   <select id="aql-lvl" onchange="calcAQLFull()">
-    <option value="I">I — מופחתת</option><option value="II" selected>II — רגילה</option>
-    <option value="III">III — מוגברת</option>
+    <option value="I">I — מדגם קטן</option><option value="II" selected>II — ברירת המחדל</option>
+    <option value="III">III — מדגם גדול</option>
   </select></div>
 </div>
 <div class="res" id="qc-res5">—</div>
@@ -1241,14 +1241,17 @@
 <div class="machine-grid">
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--blue)">AQL — Acceptable Quality Level</div>
-<div><span class="mc-badge b-blue">ISO 2859-1</span><span class="mc-badge b-orange">MIL-STD-1916</span></div>
-<div class="spec-row"><span class="spec-key">AQL 0.065</span><span class="spec-val">ביטחוני/תעופה — קריטי</span></div>
-<div class="spec-row"><span class="spec-key">AQL 0.25</span><span class="spec-val">רפואי/קריטי — מינימום</span></div>
-<div class="spec-row"><span class="spec-key">AQL 1.0</span><span class="spec-val">הנפוץ — תעשייה כללית</span></div>
-<div class="spec-row"><span class="spec-key">AQL 4.0</span><span class="spec-val">ייצור המוני — איכות ירודה</span></div>
-<div class="spec-row"><span class="spec-key">רמות בדיקה</span><span class="spec-val">I=מופחתת · II=נורמלית · III=מחמירה</span></div>
-<a href="https://www.youtube.com/results?search_query=AQL%20acceptable%20quality%20level%20sampling%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
+<div class="mc-title" style="color:var(--blue)">⁦AQL — Acceptance Quality Limit⁩</div>
+<div><span class="mc-badge b-blue">⁦ISO 2859-⁠1⁩</span></div>
+<div class="spec-row"><span class="spec-key">⁦AQL⁩</span><span class="spec-val">אחוז הפגומים הגבוה ביותר שמתקבל כממוצע תהליך בסדרת מנות</span></div>
+<div class="spec-row"><span class="spec-key">לא</span><span class="spec-val">לא אחוז פגומים שמותר לספק</span></div>
+<div class="spec-row"><span class="spec-key">⁦AQL⁩ נמוך</span><span class="spec-val">תכונות קריטיות</span></div>
+<div class="spec-row"><span class="spec-key">⁦AQL⁩ גבוה</span><span class="spec-val">פגמים קלים ומראה</span></div>
+<div class="spec-row"><span class="spec-key">רמות ⁦I⁩, ⁦II⁩, ⁦III⁩</span><span class="spec-val">גודל המדגם. ⁦II⁩ היא ברירת המחדל</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> מהדורה שלישית של ⁦ISO 2859-⁠1⁩ יצאה בינואר ⁦2026⁩ וכללה גם ⁦Skip-Lot⁩. בודקים לפי איזו מהדורה החוזה</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://www.iso.org/standard/2859-1" target="_blank" rel="noopener">ISO 2859-1:2026</a>.</div>
+<a href="https://www.youtube.com/results?search_query=AQL%20acceptable%20quality%20level%20sampling%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a>
+</div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Letter Code + Sample Size</div>
@@ -1265,12 +1268,13 @@
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Switching Rules — כללי מעבר</div>
-<div><span class="mc-badge b-green">Normal → Tightened → Reduced</span></div>
-<div class="spec-row"><span class="spec-key">Normal → Tightened</span><span class="spec-val">2 מתוך 5 לוטים נדחו</span></div>
-<div class="spec-row"><span class="spec-key">Tightened → Normal</span><span class="spec-val">5 לוטים רצופים עברו</span></div>
-<div class="spec-row"><span class="spec-key">Normal → Reduced</span><span class="spec-val">10 לוטים רצופים עברו</span></div>
-<div class="spec-row"><span class="spec-key">Reduced → Normal</span><span class="spec-val">דחייה / ציון מחוץ לגבולות</span></div>
-<div style="font-size:11px;margin-top:6px;color:var(--muted)">Tightened = n גדול יותר ← ↑עלות בדיקה!</div>
+<div><span class="mc-badge b-blue">כללי מעבר</span></div>
+<div class="spec-row"><span class="spec-key">רגיל להדוק</span><span class="spec-val">⁦2⁩ מנות נדחו מתוך ⁦5⁩ רצופות או פחות</span></div>
+<div class="spec-row"><span class="spec-key">הדוק לרגיל</span><span class="spec-val">⁦5⁩ מנות ברצף התקבלו</span></div>
+<div class="spec-row"><span class="spec-key">רגיל למופחת</span><span class="spec-val">רצף מנות טובות, תהליך יציב ואישור האחראי</span></div>
+<div class="spec-row"><span class="spec-key">מופחת לרגיל</span><span class="spec-val">מנה אחת נדחתה או שהייצור לא סדיר</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> בבדיקה הדוקה גודל המדגם לרוב זהה, ומספר הקבלה קטן יותר. למשל ⁦8⁩ במקום ⁦10⁩<br><span style="color:var(--red)">✗</span> בלי כללי המעבר התוכנית לא מגינה על הלקוח כמתוכנן</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.scribd.com/document/340505330/Table-MIL-STD-105E-pdf" target="_blank" rel="noopener">MIL-STD-105E</a>, <a href="https://www.iso.org/standard/2859-1" target="_blank" rel="noopener">ISO 2859-1:2026</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=AQL%20switching%20rules%20normal%20tightened%20reduced%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 </div>
@@ -1281,17 +1285,17 @@
 <div><label>גודל אצווה N</label><input type="number" id="cx-aql-n" value="500" data-cx-input="calcAQL()" oninput="cxR(this,event)"></div>
 <div><label>AQL</label>
 <select id="cx-aql-val" data-cx-change="calcAQL()" onchange="cxR(this,event)">
-<option value="0.065">0.065 — ביטחוני</option>
+<option value="0.065">0.065 — קריטי מאוד</option>
 <option value="0.25">0.25 — קריטי</option>
 <option value="1.0" selected>1.0 — כללי</option>
 <option value="2.5">2.5 — רגיל</option>
-<option value="4.0">4.0 — המוני</option>
+<option value="4.0">4.0 — פגם קל</option>
 </select></div>
 <div><label>רמת בדיקה</label>
 <select id="cx-aql-level" data-cx-change="calcAQL()" onchange="cxR(this,event)">
-<option value="I">Level I — מופחת</option>
-<option value="II" selected>Level II — נורמלי</option>
-<option value="III">Level III — מוגבר</option>
+<option value="I">Level I — מדגם קטן</option>
+<option value="II" selected>Level II — ברירת המחדל</option>
+<option value="III">Level III — מדגם גדול</option>
 </select></div>
 </div>
 <div id="cx-aql-result" class="res">—</div>
@@ -1301,35 +1305,35 @@
 <div class="machine-grid">
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Variables Sampling — ISO 3951</div>
-<div><span class="mc-badge b-blue">כמותי vs. Attribute</span><span class="mc-badge b-green">n קטן יותר!</span></div>
-<div class="spec-row"><span class="spec-key">עקרון</span><span class="spec-val">מדידה כמותית → n קטן מ-Attribute</span></div>
-<div class="spec-row"><span class="spec-key">דוגמה</span><span class="spec-val">AQL 1.0 N=500: Attribute n=50 · Variables n=18!</span></div>
-<div class="spec-row"><span class="spec-key">תקן</span><span class="spec-val">ISO 3951-1/2/3 / MIL-STD-414</span></div>
-<div class="spec-row"><span class="spec-key">תנאי</span><span class="spec-val">ידוע σ (נוסחה Z) או לא (נוסחה S)</span></div>
-<div class="spec-row"><span class="spec-key">מגבלה</span><span class="spec-val">נורמליות חובה!</span></div>
-<div style="font-size:11px;margin-top:6px;color:var(--muted)">↓עלות בדיקה משמעותית לפרמטרים מדידים</div>
+<div><span class="mc-badge b-blue">מדידה, לא ספירה</span></div>
+<div class="spec-row"><span class="spec-key">עיקרון</span><span class="spec-val">מחשבים ממוצע ופיזור מהמדידות, ומשווים לגבול</span></div>
+<div class="spec-row"><span class="spec-key">יתרון</span><span class="spec-val">מדגם קטן יותר לאותה הגנה</span></div>
+<div class="spec-row"><span class="spec-key">שיטות</span><span class="spec-val">⁦s⁩ כשהפיזור לא ידוע, ⁦σ⁩ כשהוא ידוע</span></div>
+<div class="spec-row"><span class="spec-key">תקן</span><span class="spec-val">⁦ISO 3951⁩. המקביל האמריקאי ⁦ANSI/ASQ Z1.9⁩</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> מניח התפלגות נורמלית, ותוכנית נפרדת לכל תכונה</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=ISO%203951%20variables%20sampling%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--blue)">Zero Acceptance (c=0) — ANSI/ASQ Z1.4</div>
-<div><span class="mc-badge b-red">c=0</span><span class="mc-badge b-orange">↑↑ הגנת צרכן</span></div>
-<div class="spec-row"><span class="spec-key">עקרון</span><span class="spec-val">0 פגמים מקובלים — דחה על הראשון!</span></div>
-<div class="spec-row"><span class="spec-key">n ל-c=0</span><span class="spec-val">גדול יותר מ-AQL רגיל</span></div>
-<div class="spec-row"><span class="spec-key">יתרון</span><span class="spec-val">↑הגנה · פשוט · ללא מעבר Tightened</span></div>
-<div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">רפואי · ביטחוני · סיכוני חיים</span></div>
-<div style="font-size:11px;margin-top:6px;color:var(--muted)">ISO 2859-1 רגיל: c=1 · Zero Acceptance: c=0 (מחמיר)</div>
+<div class="mc-title" style="color:var(--blue)">⁦Zero Acceptance (c=0)⁩</div>
+<div><span class="mc-badge b-blue">⁦c=0⁩</span></div>
+<div class="spec-row"><span class="spec-key">עיקרון</span><span class="spec-val">פגום אחד במדגם, והמנה נדחית</span></div>
+<div class="spec-row"><span class="spec-key">גודל המדגם</span><span class="spec-val">לרוב קטן מתוכנית ⁦Z1.4⁩ מקבילה</span></div>
+<div class="spec-row"><span class="spec-key">מקור הטבלה</span><span class="spec-val">⁦Squeglia⁩, על בסיס ⁦MIL-⁠STD-⁠105⁩</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> גם מנה עם מעט פגומים יכולה לעבור: אפס במדגם אינו אפס במנה<br><span style="color:var(--red)">✗</span> דוחה יותר מנות טובות, ולכן מתאים לספק עם איכות גבוהה מאוד</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://qualitydigest.com/node/31374" target="_blank" rel="noopener">Quality Digest, c=0</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=zero%20acceptance%20sampling%20c%3D0%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Skip-Lot — מדגם מתוך אצוות</div>
-<div><span class="mc-badge b-green">↓עלות בדיקה</span><span class="mc-badge b-blue">ספק מאושר</span></div>
-<div class="spec-row"><span class="spec-key">ANSI/ASQ S1</span><span class="spec-val">בדוק 1 מתוך k אצוות</span></div>
-<div class="spec-row"><span class="spec-key">כניסה</span><span class="spec-val">4 אצוות רצופות ללא פגמים</span></div>
-<div class="spec-row"><span class="spec-key">k=2</span><span class="spec-val">בדוק 50% מהאצוות</span></div>
-<div class="spec-row"><span class="spec-key">ביטול</span><span class="spec-val">פגם 1 → חזרה לבדיקה רגילה</span></div>
-<div style="font-size:11px;margin-top:6px;color:var(--muted)">דורש: AVL מאושר + היסטוריה נקייה + ISO 9001</div>
+<div><span class="mc-badge b-blue">ספק מוכח</span></div>
+<div class="spec-row"><span class="spec-key">עיקרון</span><span class="spec-val">בודקים רק חלק מהמנות</span></div>
+<div class="spec-row"><span class="spec-key">כניסה</span><span class="spec-val">רצף מנות נקיות ותהליך יציב, לפי התקן</span></div>
+<div class="spec-row"><span class="spec-key">יציאה</span><span class="spec-val">מנה שנכשלת מחזירה לבדיקה רגילה</span></div>
+<div class="spec-row"><span class="spec-key">תקן</span><span class="spec-val">⁦ISO 2859-⁠1:2026⁩. בארה״ב ⁦ANSI/ASQ S1⁩</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> לא לתכונות בטיחות</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://www.iso.org/standard/2859-1" target="_blank" rel="noopener">ISO 2859-1:2026</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=skip-lot%20sampling%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 

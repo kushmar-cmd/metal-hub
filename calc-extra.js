@@ -481,32 +481,36 @@ return {calcTorsionSpr:calcTorsionSpr,calcSpringFull:calcSpringFull};
 });
 cxReg('inspection',function(){
 function calcAQL(){
-  var n=parseInt(document.getElementById('aql-n').value)||100;
-  var aql=parseFloat(document.getElementById('aql-val').value);
+  // ISO 2859-1 / MIL-STD-105E, single sampling, normal inspection (table II-A). Letters A..R without I and O.
+  var en='he'==='en';
+  var N=parseInt(document.getElementById('aql-n').value)||100;
+  var aql=document.getElementById('aql-val').value, key=String(parseFloat(aql));
   var level=document.getElementById('aql-level').value;
-  // Letter codes for Level II (most common)
-  var letterII=[[2,8,'A'],[9,15,'B'],[16,25,'C'],[26,50,'D'],[51,90,'E'],[91,150,'F'],
-    [151,280,'G'],[281,500,'H'],[501,1200,'J'],[1201,3200,'K'],[3201,10000,'L'],[10001,35000,'M'],[35001,150000,'N'],[150001,500000,'P'],[500001,999999999,'Q']];
-  var letterI=[[2,8,'A'],[9,15,'A'],[16,25,'B'],[26,50,'C'],[51,90,'C'],[91,150,'D'],[151,280,'E'],[281,500,'F'],[501,1200,'G'],[1201,3200,'H'],[3201,10000,'J']];
-  var letterIII=[[2,8,'B'],[9,15,'C'],[16,25,'D'],[26,50,'E'],[51,90,'F'],[91,150,'G'],[151,280,'H'],[281,500,'J'],[501,1200,'K'],[1201,3200,'L'],[3201,10000,'M']];
-  var tbl=level==='I'?letterI:level==='III'?letterIII:letterII;
-  var code='Q';
-  for(var row of tbl){if(n>=row[0]&&n<=row[1]){code=row[2];break;}}
-  // Sample sizes by letter
-  var sizes={A:2,B:3,C:5,D:8,E:13,F:20,G:32,H:50,J:80,K:125,L:200,M:315,N:500,P:800,Q:1250,R:2000};
-  var sn=sizes[code]||50;
-  // Accept/Reject numbers by AQL (simplified common values)
-  var acRej={0.065:{A:[0,1],B:[0,1],C:[0,1],D:[0,1],E:[0,1],F:[0,1],G:[1,2],H:[1,2],J:[1,2],K:[2,3],L:[3,4],M:[5,6]},
-    0.25:{A:[0,1],B:[0,1],C:[0,1],D:[0,1],E:[0,1],F:[1,2],G:[1,2],H:[2,3],J:[3,4],K:[5,6],L:[7,8],M:[10,11]},
-    1.0:{A:[0,1],B:[0,1],C:[0,1],D:[1,2],E:[1,2],F:[2,3],G:[3,4],H:[5,6],J:[7,8],K:[10,11],L:[14,15],M:[21,22]},
-    2.5:{A:[0,1],B:[0,1],C:[1,2],D:[1,2],E:[2,3],F:[3,4],G:[5,6],H:[7,8],J:[10,11],K:[14,15],L:[21,22],M:[21,22]},
-    4.0:{A:[0,1],B:[1,2],C:[1,2],D:[2,3],E:[3,4],F:[5,6],G:[7,8],H:[10,11],J:[14,15],K:[21,22],L:[21,22],M:[21,22]}};
-  var ar=(acRej[aql]&&acRej[aql][code])?acRej[aql][code]:[1,2];
-  document.getElementById('aql-result').innerHTML=
-    '<b>Letter Code:</b> '+code+' &nbsp;|&nbsp; <b>גודל דגימה:</b> <span style="color:var(--green);font-size:16px;font-weight:800">n='+sn+'</span><br>'+
-    '<b>קבל (Ac):</b> ≤'+ar[0]+' פגומים &nbsp;|&nbsp; <b>דחה (Re):</b> ≥'+ar[1]+' פגומים<br>'+
-    '<small style="color:var(--muted)">AQL='+aql+'% | Level '+level+' | N='+n+' יחידות | ISO 2859-1</small>';
+  var L='ABCDEFGHJKLMNPQR'.split('');
+  var size=[2,3,5,8,13,20,32,50,80,125,200,315,500,800,1250,2000];
+  var top=[8,15,25,50,90,150,280,500,1200,3200,10000,35000,150000,500000,Infinity];
+  var codes={I:'AABCCDEFGHJKLMN',II:'ABCDEFGHJKLMNPQ',III:'BCDEFGHJKLMNPQR'}[level];
+  var zero={'0.065':10,'0.25':7,'1':4,'0.1':9,'0.15':8,'0.4':6,'0.65':5,'1.5':3,'2.5':2,'4':1,'6.5':0}[key]; // letter whose plan has Ac = 0
+  var acs=[1,2,3,5,7,10,14,21];
+  var r=0; while(N>top[r]) r++;
+  var code=codes[r], i=L.indexOf(code), k=i-zero, j, ac;
+  if(k<=1){ j=zero; ac=0; }                 // arrow to the Ac = 0 plan
+  else if(k===2){ j=zero+3; ac=1; }         // arrow down to the Ac = 1 plan
+  else if(k<=10){ j=i; ac=acs[k-3]; }
+  else { j=zero+10; ac=21; }                // arrow up to the last plan
+  var n=size[j], all=n>=N, moved=j!==i;
+  var G='<span style="color:var(--green);font-size:16px;font-weight:800">';
+  var h='<b>'+(en?'Code letter:':'אות קוד:')+'</b> '+code;
+  if(all){ h+='<br>'+G+(en?'Inspect all '+N+' parts':'בודקים את כל '+N+' החלקים')+'</span><br>'+(en?'The plan needs a sample as large as the lot.':'התוכנית דורשת מדגם בגודל המנה.'); }
+  else {
+    h+=' &nbsp;|&nbsp; <b>'+(en?'Sample size:':'גודל המדגם:')+'</b> '+G+'\u2066n = '+n+'\u2069</span><br>'+
+      '<b>'+(en?'Accept':'מקבלים')+'</b> '+(en?(ac===0?'only with no defectives':'with up to '+ac+' defective'):(ac===0?'רק בלי פגומים':ac===1?'עד פגום אחד':'עד '+ac+' פגומים'))+' &nbsp;|&nbsp; <b>'+(en?'Reject':'דוחים')+'</b> '+(en?'from '+(ac+1):'מ-'+(ac+1)+' ומעלה');
+    if(moved) h+='<br><small>'+(en?'The table arrow points to the plan of letter '+L[j]+'.':'חץ בטבלה מפנה לתוכנית של האות '+L[j]+'.')+'</small>';
+  }
+  h+='<br><small style="color:var(--muted)">'+(en?'Single sampling, normal inspection, ISO 2859-1. ':'דגימה יחידה, בדיקה רגילה, לפי \u2066ISO 2859-1\u2069. ')+'\u2066AQL '+key+'%\u2069, '+(en?'level ':'רמה ')+'\u2066'+level+'\u2069, \u2066N = '+N+'\u2069. '+(en?'Confirm against the edition in your contract.':'מאמתים מול המהדורה שבחוזה.')+'</small>';
+  document.getElementById('aql-result').innerHTML=h;
 }
+
 function calcSineBar(){
   var L=parseFloat(document.getElementById('sb-l').value)||200;
   var theta=parseFloat(document.getElementById('sb-angle').value)||15;

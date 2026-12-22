@@ -233,6 +233,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 .mc-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;margin:1px 2px;unicode-bidi:plaintext}
 .b-green{background:#2ea44f;color:#fff}
 .b-blue{background:#1f6feb;color:#fff}
+.b-purple{background:#8957e5;color:#fff}
 .b-orange{background:#d97706;color:#000}
 .b-red{background:#cf222e;color:#fff}
 .note{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6;padding:8px;background:var(--surface);border-left:2px solid var(--blue);border-radius:5px 0 0 5px}
@@ -1391,14 +1392,17 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="machine-grid">
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--blue)">AQL — Acceptable Quality Level</div>
-<div><span class="mc-badge b-blue">ISO 2859-1</span><span class="mc-badge b-orange">MIL-STD-1916</span></div>
-<div class="spec-row"><span class="spec-key">AQL 0.065</span><span class="spec-val">defense/aerospace — critical</span></div>
-<div class="spec-row"><span class="spec-key">AQL 0.25</span><span class="spec-val">medical/critical — minimum</span></div>
-<div class="spec-row"><span class="spec-key">AQL 1.0</span><span class="spec-val">most common — general industry</span></div>
-<div class="spec-row"><span class="spec-key">AQL 4.0</span><span class="spec-val">mass production — lower quality</span></div>
-<div class="spec-row"><span class="spec-key">Inspection Levels</span><span class="spec-val">I=reduced · II=normal · III=tightened</span></div>
-<a href="https://www.youtube.com/results?search_query=AQL%20acceptable%20quality%20level%20sampling%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
+<div class="mc-title" style="color:var(--blue)">AQL — Acceptance Quality Limit</div>
+<div><span class="mc-badge b-blue">ISO 2859-⁠1</span></div>
+<div class="spec-row"><span class="spec-key">AQL</span><span class="spec-val">The worst average percent defective that is acceptable over a series of lots</span></div>
+<div class="spec-row"><span class="spec-key">Not</span><span class="spec-val">Not a percent defective the supplier may ship</span></div>
+<div class="spec-row"><span class="spec-key">Low AQL</span><span class="spec-val">Critical characteristics</span></div>
+<div class="spec-row"><span class="spec-key">High AQL</span><span class="spec-val">Minor and cosmetic defects</span></div>
+<div class="spec-row"><span class="spec-key">Levels I, II, III</span><span class="spec-val">The sample size. II is the default</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> A third edition of ISO 2859-⁠1 came out in January 2026 and includes skip-lot. Check which edition the contract uses</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: <a href="https://www.iso.org/standard/2859-1" target="_blank" rel="noopener">ISO 2859-1:2026</a>.</div>
+<a href="https://www.youtube.com/results?search_query=AQL%20acceptable%20quality%20level%20sampling%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a>
+</div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Letter Code + Sample Size</div>
@@ -1415,12 +1419,13 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Switching Rules</div>
-<div><span class="mc-badge b-green">Normal → Tightened → Reduced</span></div>
-<div class="spec-row"><span class="spec-key">Normal → Tightened</span><span class="spec-val">2 of 5 lots rejected</span></div>
-<div class="spec-row"><span class="spec-key">Tightened → Normal</span><span class="spec-val">5 consecutive lots passed</span></div>
-<div class="spec-row"><span class="spec-key">Normal → Reduced</span><span class="spec-val">10 consecutive lots passed</span></div>
-<div class="spec-row"><span class="spec-key">Reduced → Normal</span><span class="spec-val">rejection / out-of-bounds score</span></div>
-<div style="font-size:11px;margin-top:6px;color:var(--muted)">Tightened = larger n ← ↑inspection cost!</div>
+<div><span class="mc-badge b-blue">Switching</span></div>
+<div class="spec-row"><span class="spec-key">Normal to tightened</span><span class="spec-val">2 of 5 or fewer consecutive lots rejected</span></div>
+<div class="spec-row"><span class="spec-key">Tightened to normal</span><span class="spec-val">5 consecutive lots accepted</span></div>
+<div class="spec-row"><span class="spec-key">Normal to reduced</span><span class="spec-val">A run of good lots, a stable process and approval</span></div>
+<div class="spec-row"><span class="spec-key">Reduced to normal</span><span class="spec-val">One lot rejected, or irregular production</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> In tightened inspection the sample size is usually the same and the acceptance number is smaller. For example 8 instead of 10<br><span style="color:var(--red)">✗</span> Without the switching rules the plan does not protect the customer as designed</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www.scribd.com/document/340505330/Table-MIL-STD-105E-pdf" target="_blank" rel="noopener">MIL-STD-105E</a>, <a href="https://www.iso.org/standard/2859-1" target="_blank" rel="noopener">ISO 2859-1:2026</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=AQL%20switching%20rules%20normal%20tightened%20reduced%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
@@ -1451,35 +1456,35 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="machine-grid">
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Variables Sampling — ISO 3951</div>
-<div><span class="mc-badge b-blue">Quantitative vs. Attribute</span><span class="mc-badge b-green">Smaller n!</span></div>
-<div class="spec-row"><span class="spec-key">Principle</span><span class="spec-val">quantitative measurement → smaller n than Attribute</span></div>
-<div class="spec-row"><span class="spec-key">Example</span><span class="spec-val">AQL 1.0 N=500: Attribute n=50 · Variables n=18!</span></div>
-<div class="spec-row"><span class="spec-key">Standard</span><span class="spec-val">ISO 3951-1/2/3 / MIL-STD-414</span></div>
-<div class="spec-row"><span class="spec-key">Condition</span><span class="spec-val">σ known (Z formula) or unknown (S formula)</span></div>
-<div class="spec-row"><span class="spec-key">Limitation</span><span class="spec-val">normality is mandatory!</span></div>
-<div style="font-size:11px;margin-top:6px;color:var(--muted)">↓significant inspection cost for measurable parameters</div>
+<div><span class="mc-badge b-blue">Measurement, not counting</span></div>
+<div class="spec-row"><span class="spec-key">Principle</span><span class="spec-val">Mean and spread are calculated from readings and compared to the limit</span></div>
+<div class="spec-row"><span class="spec-key">Advantage</span><span class="spec-val">A smaller sample for the same protection</span></div>
+<div class="spec-row"><span class="spec-key">Methods</span><span class="spec-val">s when the spread is unknown, σ when it is known</span></div>
+<div class="spec-row"><span class="spec-key">Standard</span><span class="spec-val">ISO 3951. The US counterpart is ANSI/ASQ Z1.9</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> Assumes a normal distribution, with a separate plan for each characteristic</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=ISO%203951%20variables%20sampling%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--blue)">Zero Acceptance (c=0) — ANSI/ASQ Z1.4</div>
-<div><span class="mc-badge b-red">c=0</span><span class="mc-badge b-orange">↑↑Consumer Protection</span></div>
-<div class="spec-row"><span class="spec-key">Principle</span><span class="spec-val">0 defects acceptable — reject on the first one!</span></div>
-<div class="spec-row"><span class="spec-key">n for c=0</span><span class="spec-val">larger than standard AQL</span></div>
-<div class="spec-row"><span class="spec-key">Advantage</span><span class="spec-val">↑protection · simple · no Tightened switching</span></div>
-<div class="spec-row"><span class="spec-key">Use</span><span class="spec-val">medical · defense · life-safety risk</span></div>
-<div style="font-size:11px;margin-top:6px;color:var(--muted)">Standard ISO 2859-1: c=1 · Zero Acceptance: c=0 (stricter)</div>
+<div class="mc-title" style="color:var(--blue)">Zero Acceptance (c=0)</div>
+<div><span class="mc-badge b-blue">c=0</span></div>
+<div class="spec-row"><span class="spec-key">Principle</span><span class="spec-val">One defective in the sample, and the lot is rejected</span></div>
+<div class="spec-row"><span class="spec-key">Sample size</span><span class="spec-val">Usually smaller than the matching Z1.4 plan</span></div>
+<div class="spec-row"><span class="spec-key">Table source</span><span class="spec-val">Squeglia, based on MIL-⁠STD-⁠105</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> A lot with a few defectives can still pass: zero in the sample is not zero in the lot<br><span style="color:var(--red)">✗</span> Rejects more good lots, so it suits a supplier with very high quality</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: <a href="https://qualitydigest.com/node/31374" target="_blank" rel="noopener">Quality Digest, c=0</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=zero%20acceptance%20sampling%20c%3D0%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Skip-Lot Sampling</div>
-<div><span class="mc-badge b-green">↓Inspection Cost</span><span class="mc-badge b-blue">Approved Supplier</span></div>
-<div class="spec-row"><span class="spec-key">ANSI/ASQ S1</span><span class="spec-val">inspect 1 of k lots</span></div>
-<div class="spec-row"><span class="spec-key">Entry</span><span class="spec-val">4 consecutive defect-free lots</span></div>
-<div class="spec-row"><span class="spec-key">k=2</span><span class="spec-val">inspect 50% of lots</span></div>
-<div class="spec-row"><span class="spec-key">Cancellation</span><span class="spec-val">1 defect → return to standard inspection</span></div>
-<div style="font-size:11px;margin-top:6px;color:var(--muted)">Requires: approved AVL + clean history + ISO 9001</div>
+<div><span class="mc-badge b-blue">Proven supplier</span></div>
+<div class="spec-row"><span class="spec-key">Principle</span><span class="spec-val">Only some of the lots are inspected</span></div>
+<div class="spec-row"><span class="spec-key">Entry</span><span class="spec-val">A run of clean lots and a stable process, per the standard</span></div>
+<div class="spec-row"><span class="spec-key">Exit</span><span class="spec-val">A failed lot returns to normal inspection</span></div>
+<div class="spec-row"><span class="spec-key">Standard</span><span class="spec-val">ISO 2859-⁠1:2026. In the US, ANSI/ASQ S1</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> Not for safety characteristics</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: <a href="https://www.iso.org/standard/2859-1" target="_blank" rel="noopener">ISO 2859-1:2026</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=skip-lot%20sampling%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -2339,21 +2344,36 @@ function showCalc(id,btn){
 }
 
 function calcAQLFull(){
-  const N=parseInt(document.getElementById('c-aql-n').value)||500;
-  const aql=parseFloat(document.getElementById('aql-q').value)||1.0;
-  const lvl=document.getElementById('aql-lvl').value;
-  const codeLetter={'I':{2:'A',9:'B',16:'C',26:'D',51:'E',91:'F',151:'G',281:'H',501:'J',1201:'K',3201:'L',10001:'M',35001:'N',150001:'P',500001:'Q'},'II':{2:'A',9:'B',16:'C',26:'D',51:'E',91:'F',151:'G',281:'H',501:'J',1201:'K',3201:'L',10001:'M',35001:'N',150001:'P',500001:'Q'},'III':{2:'B',9:'C',16:'D',26:'E',51:'F',91:'G',151:'H',281:'J',501:'K',1201:'L',3201:'M',10001:'N',35001:'P',150001:'Q',500001:'R'}};
-  const sampleMap={'A':2,'B':3,'C':5,'D':8,'E':13,'F':20,'G':32,'H':50,'J':80,'K':125,'L':200,'M':315,'N':500,'P':800,'Q':1250,'R':2000};
-  const aqlMap={0.065:{A:[0,1],B:[0,1],C:[0,1],D:[0,1],E:[0,1],F:[0,1],G:[1,2],H:[1,2],J:[2,3],K:[3,4],L:[5,6],M:[7,8],N:[10,11],P:[14,15],Q:[21,22]},0.1:{A:[0,1],B:[0,1],C:[0,1],D:[0,1],E:[0,1],F:[1,2],G:[1,2],H:[2,3],J:[3,4],K:[5,6],L:[7,8],M:[10,11],N:[14,15],P:[21,22],Q:[21,22]},1.0:{A:[0,1],B:[0,1],C:[0,1],D:[0,1],E:[1,2],F:[1,2],G:[2,3],H:[3,4],J:[5,6],K:[7,8],L:[10,11],M:[14,15],N:[21,22],P:[21,22],Q:[21,22]},2.5:{A:[0,1],B:[0,1],C:[0,1],D:[1,2],E:[1,2],F:[2,3],G:[3,4],H:[5,6],J:[7,8],K:[10,11],L:[14,15],M:[21,22],N:[21,22],P:[21,22],Q:[21,22]},4.0:{A:[0,1],B:[0,1],C:[1,2],D:[1,2],E:[2,3],F:[3,4],G:[5,6],H:[7,8],J:[10,11],K:[14,15],L:[21,22],M:[21,22],N:[21,22],P:[21,22],Q:[21,22]}};
-  const cl=Object.entries(codeLetter[lvl]||codeLetter['II']).reverse().find(([k])=>N>=parseInt(k));
-  const code=cl?cl[1]:'J';
-  const n=sampleMap[code]||80;
-  const ac=aqlMap[aql]?aqlMap[aql][code]:null;
-  document.getElementById('qc-res5').innerHTML=
-    `<b>Code Letter:</b> ${code}<br>
-     <b>Sample Size:</b> <span style="color:var(--green);font-size:16px;font-weight:800">${n} units</span><br>
-     ${ac?`<b>Ac/Re:</b> ${ac[0]} / ${ac[1]}`:'<span style="color:var(--muted)">Check the table</span>'}`;
+  // ISO 2859-1 / MIL-STD-105E, single sampling, normal inspection (table II-A). Letters A..R without I and O.
+  var en='en'==='en';
+  var N=parseInt(document.getElementById('c-aql-n').value)||100;
+  var aql=document.getElementById('aql-q').value, key=String(parseFloat(aql));
+  var level=document.getElementById('aql-lvl').value;
+  var L='ABCDEFGHJKLMNPQR'.split('');
+  var size=[2,3,5,8,13,20,32,50,80,125,200,315,500,800,1250,2000];
+  var top=[8,15,25,50,90,150,280,500,1200,3200,10000,35000,150000,500000,Infinity];
+  var codes={I:'AABCCDEFGHJKLMN',II:'ABCDEFGHJKLMNPQ',III:'BCDEFGHJKLMNPQR'}[level];
+  var zero={'0.065':10,'0.25':7,'1':4,'0.1':9,'0.15':8,'0.4':6,'0.65':5,'1.5':3,'2.5':2,'4':1,'6.5':0}[key]; // letter whose plan has Ac = 0
+  var acs=[1,2,3,5,7,10,14,21];
+  var r=0; while(N>top[r]) r++;
+  var code=codes[r], i=L.indexOf(code), k=i-zero, j, ac;
+  if(k<=1){ j=zero; ac=0; }                 // arrow to the Ac = 0 plan
+  else if(k===2){ j=zero+3; ac=1; }         // arrow down to the Ac = 1 plan
+  else if(k<=10){ j=i; ac=acs[k-3]; }
+  else { j=zero+10; ac=21; }                // arrow up to the last plan
+  var n=size[j], all=n>=N, moved=j!==i;
+  var G='<span style="color:var(--green);font-size:16px;font-weight:800">';
+  var h='<b>'+(en?'Code letter:':'אות קוד:')+'</b> '+code;
+  if(all){ h+='<br>'+G+(en?'Inspect all '+N+' parts':'בודקים את כל '+N+' החלקים')+'</span><br>'+(en?'The plan needs a sample as large as the lot.':'התוכנית דורשת מדגם בגודל המנה.'); }
+  else {
+    h+=' &nbsp;|&nbsp; <b>'+(en?'Sample size:':'גודל המדגם:')+'</b> '+G+'\u2066n = '+n+'\u2069</span><br>'+
+      '<b>'+(en?'Accept':'מקבלים')+'</b> '+(en?(ac===0?'only with no defectives':'with up to '+ac+' defective'):(ac===0?'רק בלי פגומים':ac===1?'עד פגום אחד':'עד '+ac+' פגומים'))+' &nbsp;|&nbsp; <b>'+(en?'Reject':'דוחים')+'</b> '+(en?'from '+(ac+1):'מ-'+(ac+1)+' ומעלה');
+    if(moved) h+='<br><small>'+(en?'The table arrow points to the plan of letter '+L[j]+'.':'חץ בטבלה מפנה לתוכנית של האות '+L[j]+'.')+'</small>';
+  }
+  h+='<br><small style="color:var(--muted)">'+(en?'Single sampling, normal inspection, ISO 2859-1. ':'דגימה יחידה, בדיקה רגילה, לפי \u2066ISO 2859-1\u2069. ')+'\u2066AQL '+key+'%\u2069, '+(en?'level ':'רמה ')+'\u2066'+level+'\u2069, \u2066N = '+N+'\u2069. '+(en?'Confirm against the edition in your contract.':'מאמתים מול המהדורה שבחוזה.')+'</small>';
+  document.getElementById('qc-res5').innerHTML=h;
 }
+
 
 function calcAdhesiveFull(){
   const tau=parseFloat(document.getElementById('ad-type').value)||12;
@@ -3511,12 +3531,12 @@ if(document.readyState==='complete')run();else window.addEventListener('load',ru
 </script>
 <script src="/analytics.js" defer></script>
 <script src="/menu.js?v=13" defer></script><script src="/gsearch.js?v=4" defer></script>
-<script src="/en/search.js?v=22" defer></script>
+<script src="/en/search.js?v=23" defer></script>
 <script src="/a11y.js?v=6" defer></script>
 <script src="/a11y-fix.js?v=8" defer></script>
 <script src="/fasteners-calc.js?v=1" defer></script>
 <script src="/stress-calc.js?v=1" defer></script>
-<script src="/en/calc-extra.js?v=8" defer></script>
+<script src="/en/calc-extra.js?v=9" defer></script>
 <script src="/mfg-calc.js?v=1"></script>
 <script src="/calc-init.js?v=1" defer></script>
 </body>

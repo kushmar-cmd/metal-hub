@@ -12,6 +12,21 @@
    "en": "Values checked against sources",
    "items": [
     {
+     "he": "חיי עייפות, תיקון בטיחות: סימני עיבוד בניצב לעומס מקצרים את חיי החלק, ולכן מכוונים אותם במקביל לעומס. בדף נכתב ההפך",
+     "en": "Fatigue life, safety correction: machining marks across the load shorten part life, so run them parallel to the load. The page said the opposite",
+     "u": "inspection.html"
+    },
+    {
+     "he": "מחשבון ⁦AQL⁩ תוקן בשני הדפים: מספרי הקבלה היו גבוהים מדי. למנה של ⁦500⁩ ב-⁦AQL 1.0⁩ בודקים ⁦50⁩ ומקבלים עד פגום אחד, ולא חמישה. מי שהשתמש בתוצאה הישנה צריך לבדוק שוב",
+     "en": "The AQL calculator was corrected on both pages: acceptance numbers were too high. For a lot of 500 at AQL 1.0 you check 50 and accept up to one defective, not five. Recheck any plan based on the old result",
+     "u": "inspection.html"
+    },
+    {
+     "he": "בדיקה ואיכות: הדף נבדק מול מקורות. עודכנו ⁦ISO 9001:2026⁩, ⁦IA9100:2026⁩, ⁦AS9102 Rev C⁩ ומספרי ⁦Nadcap⁩, ותוקנו טבלת הקשיות ובחירת ה-⁦cutoff⁩. ערכים בלי מקור הוסרו",
+     "en": "Inspection and quality: the page was checked against sources. ISO 9001:2026, IA9100:2026, AS9102 Rev C and the Nadcap numbers were updated, and the hardness table and cutoff selection were corrected. Values without a source were removed",
+     "u": "inspection.html"
+    },
+    {
      "he": "תכן לייצור, תיקון בטיחות: הרפיית מאמצים ברעידות (⁦VSR⁩) אינה תחליף ל-⁦PWHT⁩ שהתקן דורש, למשל במכלי לחץ. בדף נכתב שזו חלופה",
      "en": "Design for manufacturing, safety correction: vibratory stress relief (VSR) does not replace PWHT required by a code, for example in pressure vessels. The page called it an alternative",
      "u": "dfm.html"

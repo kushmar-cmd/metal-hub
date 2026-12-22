@@ -1240,14 +1240,17 @@
 <div class="machine-grid">
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--blue)">AQL — Acceptable Quality Level</div>
-<div><span class="mc-badge b-blue">ISO 2859-1</span><span class="mc-badge b-orange">MIL-STD-1916</span></div>
-<div class="spec-row"><span class="spec-key">AQL 0.065</span><span class="spec-val">defense/aerospace — critical</span></div>
-<div class="spec-row"><span class="spec-key">AQL 0.25</span><span class="spec-val">medical/critical — minimum</span></div>
-<div class="spec-row"><span class="spec-key">AQL 1.0</span><span class="spec-val">most common — general industry</span></div>
-<div class="spec-row"><span class="spec-key">AQL 4.0</span><span class="spec-val">mass production — lower quality</span></div>
-<div class="spec-row"><span class="spec-key">Inspection Levels</span><span class="spec-val">I=reduced · II=normal · III=tightened</span></div>
-<a href="https://www.youtube.com/results?search_query=AQL%20acceptable%20quality%20level%20sampling%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
+<div class="mc-title" style="color:var(--blue)">AQL — Acceptance Quality Limit</div>
+<div><span class="mc-badge b-blue">ISO 2859-⁠1</span></div>
+<div class="spec-row"><span class="spec-key">AQL</span><span class="spec-val">The worst average percent defective that is acceptable over a series of lots</span></div>
+<div class="spec-row"><span class="spec-key">Not</span><span class="spec-val">Not a percent defective the supplier may ship</span></div>
+<div class="spec-row"><span class="spec-key">Low AQL</span><span class="spec-val">Critical characteristics</span></div>
+<div class="spec-row"><span class="spec-key">High AQL</span><span class="spec-val">Minor and cosmetic defects</span></div>
+<div class="spec-row"><span class="spec-key">Levels I, II, III</span><span class="spec-val">The sample size. II is the default</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> A third edition of ISO 2859-⁠1 came out in January 2026 and includes skip-lot. Check which edition the contract uses</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: <a href="https://www.iso.org/standard/2859-1" target="_blank" rel="noopener">ISO 2859-1:2026</a>.</div>
+<a href="https://www.youtube.com/results?search_query=AQL%20acceptable%20quality%20level%20sampling%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a>
+</div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Letter Code + Sample Size</div>
@@ -1264,12 +1267,13 @@
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Switching Rules</div>
-<div><span class="mc-badge b-green">Normal → Tightened → Reduced</span></div>
-<div class="spec-row"><span class="spec-key">Normal → Tightened</span><span class="spec-val">2 of 5 lots rejected</span></div>
-<div class="spec-row"><span class="spec-key">Tightened → Normal</span><span class="spec-val">5 consecutive lots passed</span></div>
-<div class="spec-row"><span class="spec-key">Normal → Reduced</span><span class="spec-val">10 consecutive lots passed</span></div>
-<div class="spec-row"><span class="spec-key">Reduced → Normal</span><span class="spec-val">rejection / out-of-bounds score</span></div>
-<div style="font-size:11px;margin-top:6px;color:var(--muted)">Tightened = larger n ← ↑inspection cost!</div>
+<div><span class="mc-badge b-blue">Switching</span></div>
+<div class="spec-row"><span class="spec-key">Normal to tightened</span><span class="spec-val">2 of 5 or fewer consecutive lots rejected</span></div>
+<div class="spec-row"><span class="spec-key">Tightened to normal</span><span class="spec-val">5 consecutive lots accepted</span></div>
+<div class="spec-row"><span class="spec-key">Normal to reduced</span><span class="spec-val">A run of good lots, a stable process and approval</span></div>
+<div class="spec-row"><span class="spec-key">Reduced to normal</span><span class="spec-val">One lot rejected, or irregular production</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> In tightened inspection the sample size is usually the same and the acceptance number is smaller. For example 8 instead of 10<br><span style="color:var(--red)">✗</span> Without the switching rules the plan does not protect the customer as designed</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www.scribd.com/document/340505330/Table-MIL-STD-105E-pdf" target="_blank" rel="noopener">MIL-STD-105E</a>, <a href="https://www.iso.org/standard/2859-1" target="_blank" rel="noopener">ISO 2859-1:2026</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=AQL%20switching%20rules%20normal%20tightened%20reduced%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 </div>
@@ -1300,35 +1304,35 @@
 <div class="machine-grid">
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Variables Sampling — ISO 3951</div>
-<div><span class="mc-badge b-blue">Quantitative vs. Attribute</span><span class="mc-badge b-green">Smaller n!</span></div>
-<div class="spec-row"><span class="spec-key">Principle</span><span class="spec-val">quantitative measurement → smaller n than Attribute</span></div>
-<div class="spec-row"><span class="spec-key">Example</span><span class="spec-val">AQL 1.0 N=500: Attribute n=50 · Variables n=18!</span></div>
-<div class="spec-row"><span class="spec-key">Standard</span><span class="spec-val">ISO 3951-1/2/3 / MIL-STD-414</span></div>
-<div class="spec-row"><span class="spec-key">Condition</span><span class="spec-val">σ known (Z formula) or unknown (S formula)</span></div>
-<div class="spec-row"><span class="spec-key">Limitation</span><span class="spec-val">normality is mandatory!</span></div>
-<div style="font-size:11px;margin-top:6px;color:var(--muted)">↓significant inspection cost for measurable parameters</div>
+<div><span class="mc-badge b-blue">Measurement, not counting</span></div>
+<div class="spec-row"><span class="spec-key">Principle</span><span class="spec-val">Mean and spread are calculated from readings and compared to the limit</span></div>
+<div class="spec-row"><span class="spec-key">Advantage</span><span class="spec-val">A smaller sample for the same protection</span></div>
+<div class="spec-row"><span class="spec-key">Methods</span><span class="spec-val">s when the spread is unknown, σ when it is known</span></div>
+<div class="spec-row"><span class="spec-key">Standard</span><span class="spec-val">ISO 3951. The US counterpart is ANSI/ASQ Z1.9</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> Assumes a normal distribution, with a separate plan for each characteristic</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=ISO%203951%20variables%20sampling%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--blue)">Zero Acceptance (c=0) — ANSI/ASQ Z1.4</div>
-<div><span class="mc-badge b-red">c=0</span><span class="mc-badge b-orange">↑↑Consumer Protection</span></div>
-<div class="spec-row"><span class="spec-key">Principle</span><span class="spec-val">0 defects acceptable — reject on the first one!</span></div>
-<div class="spec-row"><span class="spec-key">n for c=0</span><span class="spec-val">larger than standard AQL</span></div>
-<div class="spec-row"><span class="spec-key">Advantage</span><span class="spec-val">↑protection · simple · no Tightened switching</span></div>
-<div class="spec-row"><span class="spec-key">Use</span><span class="spec-val">medical · defense · life-safety risk</span></div>
-<div style="font-size:11px;margin-top:6px;color:var(--muted)">Standard ISO 2859-1: c=1 · Zero Acceptance: c=0 (stricter)</div>
+<div class="mc-title" style="color:var(--blue)">Zero Acceptance (c=0)</div>
+<div><span class="mc-badge b-blue">c=0</span></div>
+<div class="spec-row"><span class="spec-key">Principle</span><span class="spec-val">One defective in the sample, and the lot is rejected</span></div>
+<div class="spec-row"><span class="spec-key">Sample size</span><span class="spec-val">Usually smaller than the matching Z1.4 plan</span></div>
+<div class="spec-row"><span class="spec-key">Table source</span><span class="spec-val">Squeglia, based on MIL-⁠STD-⁠105</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> A lot with a few defectives can still pass: zero in the sample is not zero in the lot<br><span style="color:var(--red)">✗</span> Rejects more good lots, so it suits a supplier with very high quality</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: <a href="https://qualitydigest.com/node/31374" target="_blank" rel="noopener">Quality Digest, c=0</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=zero%20acceptance%20sampling%20c%3D0%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Skip-Lot Sampling</div>
-<div><span class="mc-badge b-green">↓Inspection Cost</span><span class="mc-badge b-blue">Approved Supplier</span></div>
-<div class="spec-row"><span class="spec-key">ANSI/ASQ S1</span><span class="spec-val">inspect 1 of k lots</span></div>
-<div class="spec-row"><span class="spec-key">Entry</span><span class="spec-val">4 consecutive defect-free lots</span></div>
-<div class="spec-row"><span class="spec-key">k=2</span><span class="spec-val">inspect 50% of lots</span></div>
-<div class="spec-row"><span class="spec-key">Cancellation</span><span class="spec-val">1 defect → return to standard inspection</span></div>
-<div style="font-size:11px;margin-top:6px;color:var(--muted)">Requires: approved AVL + clean history + ISO 9001</div>
+<div><span class="mc-badge b-blue">Proven supplier</span></div>
+<div class="spec-row"><span class="spec-key">Principle</span><span class="spec-val">Only some of the lots are inspected</span></div>
+<div class="spec-row"><span class="spec-key">Entry</span><span class="spec-val">A run of clean lots and a stable process, per the standard</span></div>
+<div class="spec-row"><span class="spec-key">Exit</span><span class="spec-val">A failed lot returns to normal inspection</span></div>
+<div class="spec-row"><span class="spec-key">Standard</span><span class="spec-val">ISO 2859-⁠1:2026. In the US, ANSI/ASQ S1</span></div>
+<div style="font-size:11px;margin-top:6px;line-height:1.7;color:var(--muted)"><span style="color:var(--red)">✗</span> Not for safety characteristics</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: <a href="https://www.iso.org/standard/2859-1" target="_blank" rel="noopener">ISO 2859-1:2026</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=skip-lot%20sampling%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
