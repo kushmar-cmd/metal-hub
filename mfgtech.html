@@ -461,15 +461,16 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="mc-title" style="color:var(--green)">פרמטרי חיתוך — Turning</div>
 <div><span class="mc-badge b-blue">Quick Reference</span></div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>חומר</th><th>Vc (m/min)</th><th>fn Rough</th><th>fn Finish</th><th>ap Rough</th></tr>
-<tr><td>פלדה 1045</td><td>150-250</td><td>0.3-0.5</td><td>0.08-0.15</td><td>2-5mm</td></tr>
-<tr><td>פלדה 4140 Q&T</td><td>100-200</td><td>0.2-0.4</td><td>0.08-0.12</td><td>1.5-4mm</td></tr>
-<tr><td>SS 304</td><td>150-250</td><td>0.2-0.35</td><td>0.05-0.1</td><td>1.5-3mm</td></tr>
-<tr><td>Al 6061</td><td>400-800</td><td>0.3-0.5</td><td>0.1-0.2</td><td>2-6mm</td></tr>
-<tr><td>Ti-6Al-4V</td><td>40-80</td><td>0.1-0.2</td><td>0.05-0.1</td><td>1-2mm</td></tr>
-<tr><td>Inconel 718</td><td>25-50</td><td>0.1-0.2</td><td>0.05-0.08</td><td>0.5-1.5mm</td></tr>
-<tr><td>Cast Iron</td><td>150-250</td><td>0.3-0.6</td><td>0.1-0.2</td><td>2-5mm</td></tr>
-</table><div class="note mh-src" style="font-size:12px">הערכים הם טווחים טיפוסיים לנקודת התחלה, והם לא נבדקו מול מקור יחיד. לנתוני עבודה משתמשים בהמלצות של יצרן הכלי לפי קבוצת החומר (⁦ISO P, M, K, N, S, H⁩), למשל <a href="https://www.haascnc.com/content/dam/haascnc/ecommerce-assets/linedrawings/lathe_tooling/turning_inserts/speeds-n-feeds/Turning%20Inserts%2C%20Speeds%20and%20Feeds.pdf" target="_blank" rel="noopener">טבלאות ההתחלה של ⁦Haas⁩ לחריטה</a>.</div>
+<tr><th>חומר</th><th>Vc (m/min)</th><th>fn חספוס</th><th>fn גמר</th></tr>
+<tr><td>פלדה 1045</td><td><span style="white-space:nowrap">⁦200–330⁩</span></td><td><span style="white-space:nowrap">⁦0.3–0.5⁩</span></td><td><span style="white-space:nowrap">⁦0.1–0.25⁩</span></td></tr>
+<tr><td>פלדה 4140 Q&amp;T</td><td><span style="white-space:nowrap">⁦120–200⁩</span></td><td><span style="white-space:nowrap">⁦0.25–0.4⁩</span></td><td><span style="white-space:nowrap">⁦0.1–0.2⁩</span></td></tr>
+<tr><td>SS 304</td><td><span style="white-space:nowrap">⁦130–220⁩</span></td><td><span style="white-space:nowrap">⁦0.2–0.4⁩</span></td><td><span style="white-space:nowrap">⁦0.1–0.2⁩</span></td></tr>
+<tr><td>Al 6061</td><td><span style="white-space:nowrap">⁦300–800⁩</span></td><td><span style="white-space:nowrap">⁦0.2–0.5⁩</span></td><td><span style="white-space:nowrap">⁦0.1–0.3⁩</span></td></tr>
+<tr><td>Ti-6Al-4V</td><td><span style="white-space:nowrap">⁦35–60⁩</span></td><td><span style="white-space:nowrap">⁦0.15–0.3⁩</span></td><td><span style="white-space:nowrap">⁦0.08–0.2⁩</span></td></tr>
+<tr><td>Inconel 718</td><td><span style="white-space:nowrap">⁦25–45⁩</span></td><td><span style="white-space:nowrap">⁦0.15–0.25⁩</span></td><td><span style="white-space:nowrap">⁦0.08–0.15⁩</span></td></tr>
+<tr><td>ברזל יציקה אפור</td><td><span style="white-space:nowrap">⁦200–340⁩</span></td><td><span style="white-space:nowrap">⁦0.3–0.5⁩</span></td><td><span style="white-space:nowrap">⁦0.15–0.3⁩</span></td></tr>
+</table><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">חריטה בקרביד מצופה, חספוס, לפי <a href="https://metronq.com/en/cutting-parameters-calculator" target="_blank" rel="noopener">MetronQ</a>. המלצת יצרן הכלי קובעת.</div>
+
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20turning%20cutting%20parameters%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -571,16 +572,17 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="machine-card">
 <div class="mc-title" style="color:var(--green)">פרמטרי כרסום — Quick Ref</div>
 <div><span class="mc-badge b-blue">לפי חומר</span></div>
-<table style="font-size:10px;margin-top:6px">
-<tr><th>חומר</th><th>Vc (m/min)</th><th>fz (mm/z)</th><th>ae/D</th><th>ap/D</th></tr>
-<tr><td>Al 6061</td><td>400-1200</td><td>0.05-0.15</td><td>0.5-1.0</td><td>0.5-2.0</td></tr>
-<tr><td>פלדה 1045</td><td>80-200</td><td>0.03-0.08</td><td>0.3-0.6</td><td>0.3-1.0</td></tr>
-<tr><td>פלדה 4140</td><td>60-150</td><td>0.02-0.06</td><td>0.2-0.5</td><td>0.2-0.8</td></tr>
-<tr><td>SS 304</td><td>80-180</td><td>0.02-0.05</td><td>0.2-0.4</td><td>0.2-0.6</td></tr>
-<tr><td>Ti-6Al-4V</td><td>30-60</td><td>0.02-0.04</td><td>0.05-0.1</td><td>1.0-3.0</td></tr>
-<tr><td>Inconel 718</td><td>20-40</td><td>0.01-0.03</td><td>0.05-0.1</td><td>0.5-1.5</td></tr>
-<tr><td>גרפיט</td><td>200-600</td><td>0.05-0.15</td><td>0.5-1.0</td><td>0.5-2.0</td></tr>
-</table><div class="note mh-src" style="font-size:12px">הערכים הם טווחים טיפוסיים לנקודת התחלה, והם לא נבדקו מול מקור יחיד. לנתוני עבודה משתמשים בהמלצות של יצרן הכלי לפי קבוצת החומר (⁦ISO P, M, K, N, S, H⁩), למשל <a href="https://www.haascnc.com/content/dam/haascnc/ecommerce-assets/linedrawings/lathe_tooling/turning_inserts/speeds-n-feeds/Turning%20Inserts%2C%20Speeds%20and%20Feeds.pdf" target="_blank" rel="noopener">טבלאות ההתחלה של ⁦Haas⁩ לחריטה</a>.</div>
+<table style="font-size:11px;margin-top:6px">
+<tr><th>חומר</th><th>Vc (m/min)</th><th>fz ⌀10</th><th>fz ⌀20</th></tr>
+<tr><td>פלדה 1045</td><td><span style="white-space:nowrap">⁦90–180⁩</span></td><td>0.050</td><td>0.100</td></tr>
+<tr><td>פלדה 4140 Q&amp;T</td><td><span style="white-space:nowrap">⁦60–130⁩</span></td><td>0.040</td><td>0.080</td></tr>
+<tr><td>SS 304</td><td><span style="white-space:nowrap">⁦60–140⁩</span></td><td>0.045</td><td>0.090</td></tr>
+<tr><td>Al 6061</td><td><span style="white-space:nowrap">⁦200–600⁩</span></td><td>0.065</td><td>0.130</td></tr>
+<tr><td>Ti-6Al-4V</td><td><span style="white-space:nowrap">⁦30–75⁩</span></td><td>0.030</td><td>0.060</td></tr>
+<tr><td>Inconel 718</td><td><span style="white-space:nowrap">⁦20–50⁩</span></td><td>0.025</td><td>0.050</td></tr>
+<tr><td>ברזל יציקה אפור</td><td><span style="white-space:nowrap">⁦100–210⁩</span></td><td>0.070</td><td>0.140</td></tr>
+</table><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">כרסום אצבע מקרביד מוצק, fz במ"מ לשן, לפי <a href="https://metronq.com/en/cutting-parameters-calculator" target="_blank" rel="noopener">MetronQ</a>. המלצת יצרן הכלי קובעת.</div>
+
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20milling%20parameters%20speeds%20feeds%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -894,23 +896,23 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="mc-title" style="color:var(--green)">kc — כוח ספציפי חיתוך</div>
 <table style="font-size:11px;margin-top:6px">
 <tr><th>חומר</th><th>kc₁ (N/mm²)</th><th>mc</th><th>Vc Turning</th><th>Vc Milling</th><th>כלי מומלץ</th></tr>
-<tr><td>פלדה C15 (1018)</td><td>1350</td><td>0.21</td><td>200-300</td><td>150-250</td><td>TiCN/TiAlN</td></tr>
-<tr><td>פלדה C45 (1045)</td><td>1500</td><td>0.22</td><td>150-250</td><td>100-200</td><td>TiCN/TiAlN</td></tr>
-<tr><td>פלדה 4140 Q&T</td><td>1725</td><td>0.24</td><td>100-200</td><td>80-150</td><td>TiAlN CVD</td></tr>
-<tr><td>פלדה 4340</td><td>1800</td><td>0.24</td><td>80-180</td><td>60-130</td><td>TiAlN+</td></tr>
-<tr><td>SS 304/316</td><td>2150</td><td>0.20</td><td>150-250</td><td>80-180</td><td>PVD TiAlN</td></tr>
-<tr><td>SS 17-4PH</td><td>1875</td><td>0.21</td><td>100-180</td><td>60-130</td><td>TiAlN+</td></tr>
-<tr><td>Al 6061-T6</td><td>800</td><td>0.25</td><td>400-800</td><td>300-1200</td><td>DLC/Uncoated</td></tr>
-<tr><td>Al 7075-T6</td><td>800</td><td>0.25</td><td>350-700</td><td>250-1000</td><td>DLC/TiN</td></tr>
-<tr><td>Ti-6Al-4V</td><td>2110</td><td>0.22</td><td>40-80</td><td>30-60</td><td>TiAlN+Coolant</td></tr>
-<tr><td>Inconel 718</td><td>3300</td><td>0.24</td><td>25-50</td><td>20-40</td><td>TiAlN/CBN</td></tr>
-<tr><td>Cast Iron GCI</td><td>1150–1350</td><td>0.20–0.28</td><td>150-250</td><td>100-200</td><td>TiCN/Ceramic</td></tr>
-<tr><td>ברזל Ductile</td><td>1225–1350</td><td>0.25–0.28</td><td>120-220</td><td>80-160</td><td>TiCN</td></tr>
-<tr><td>נחושת C110</td><td>700</td><td>0.27</td><td>300-600</td><td>200-400</td><td>HSS/Carbide</td></tr>
-<tr><td>פליז C260</td><td>700</td><td>0.27</td><td>300-600</td><td>200-500</td><td>HSS/Carbide</td></tr>
-<tr><td>GFRP/CFRP</td><td>—</td><td>—</td><td>100-300</td><td>100-400</td><td>Diamond/PCD</td></tr>
-<tr><td>POM (Acetal)</td><td>—</td><td>—</td><td>200-400</td><td>200-600</td><td>HSS/Carbide</td></tr>
-</table><div class="note mh-src" style="font-size:12px">⁦kc1⁩ ו-⁦mc⁩ לפי <a href="https://www.iscar.com/lms/wp-content/uploads/2021/04/Materials-group.pdf" target="_blank" rel="noopener">קבוצות החומר של ⁦ISCAR⁩</a>; לחומרים שלא מופיעים שם כתוב ⁦—⁩. עמודות ⁦Vc⁩ הן טווחים טיפוסיים שלא נבדקו מול מקור יחיד.</div>
+<tr><td>פלדה C15 (1018)</td><td>1350</td><td>0.21</td><td><span style="white-space:nowrap">⁦200–330⁩</span></td><td><span style="white-space:nowrap">⁦90–180⁩</span></td><td>TiCN/TiAlN</td></tr>
+<tr><td>פלדה C45 (1045)</td><td>1500</td><td>0.22</td><td><span style="white-space:nowrap">⁦200–330⁩</span></td><td><span style="white-space:nowrap">⁦90–180⁩</span></td><td>TiCN/TiAlN</td></tr>
+<tr><td>פלדה 4140 Q&T</td><td>1725</td><td>0.24</td><td><span style="white-space:nowrap">⁦120–200⁩</span></td><td><span style="white-space:nowrap">⁦60–130⁩</span></td><td>TiAlN CVD</td></tr>
+<tr><td>פלדה 4340</td><td>1800</td><td>0.24</td><td><span style="white-space:nowrap">⁦120–200⁩</span></td><td><span style="white-space:nowrap">⁦60–130⁩</span></td><td>TiAlN+</td></tr>
+<tr><td>SS 304/316</td><td>2150</td><td>0.20</td><td><span style="white-space:nowrap">⁦130–220⁩</span></td><td><span style="white-space:nowrap">⁦60–140⁩</span></td><td>PVD TiAlN</td></tr>
+<tr><td>SS 17-4PH</td><td>1875</td><td>0.21</td><td>—</td><td>—</td><td>TiAlN+</td></tr>
+<tr><td>Al 6061-T6</td><td>800</td><td>0.25</td><td><span style="white-space:nowrap">⁦300–800⁩</span></td><td><span style="white-space:nowrap">⁦200–600⁩</span></td><td>DLC/Uncoated</td></tr>
+<tr><td>Al 7075-T6</td><td>800</td><td>0.25</td><td><span style="white-space:nowrap">⁦300–800⁩</span></td><td><span style="white-space:nowrap">⁦200–600⁩</span></td><td>DLC/TiN</td></tr>
+<tr><td>Ti-6Al-4V</td><td>2110</td><td>0.22</td><td><span style="white-space:nowrap">⁦35–60⁩</span></td><td><span style="white-space:nowrap">⁦30–75⁩</span></td><td>TiAlN+Coolant</td></tr>
+<tr><td>Inconel 718</td><td>3300</td><td>0.24</td><td><span style="white-space:nowrap">⁦25–45⁩</span></td><td><span style="white-space:nowrap">⁦20–50⁩</span></td><td>TiAlN/CBN</td></tr>
+<tr><td>Cast Iron GCI</td><td>1150–1350</td><td>0.20–0.28</td><td><span style="white-space:nowrap">⁦200–340⁩</span></td><td><span style="white-space:nowrap">⁦100–210⁩</span></td><td>TiCN/Ceramic</td></tr>
+<tr><td>ברזל Ductile</td><td>1225–1350</td><td>0.25–0.28</td><td><span style="white-space:nowrap">⁦180–300⁩</span></td><td><span style="white-space:nowrap">⁦90–210⁩</span></td><td>TiCN</td></tr>
+<tr><td>נחושת C110</td><td>700</td><td>0.27</td><td><span style="white-space:nowrap">⁦150–300⁩</span></td><td><span style="white-space:nowrap">⁦100–160⁩</span></td><td>HSS/Carbide</td></tr>
+<tr><td>פליז C260</td><td>700</td><td>0.27</td><td>—</td><td>—</td><td>HSS/Carbide</td></tr>
+<tr><td>GFRP/CFRP</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Diamond/PCD</td></tr>
+<tr><td>POM (Acetal)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>HSS/Carbide</td></tr>
+</table><div class="note mh-src" style="font-size:12px">⁦kc1⁩ ו-⁦mc⁩ לפי <a href="https://www.iscar.com/lms/wp-content/uploads/2021/04/Materials-group.pdf" target="_blank" rel="noopener">קבוצות החומר של ⁦ISCAR⁩</a>; לחומרים שלא מופיעים שם כתוב ⁦—⁩. עמודות Vc, לקרביד, לפי <a href="https://metronq.com/en/cutting-parameters-calculator" target="_blank" rel="noopener">MetronQ</a>.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=specific%20cutting%20force%20kc%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
