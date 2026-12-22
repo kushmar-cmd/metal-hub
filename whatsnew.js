@@ -17,6 +17,26 @@
      "u": "seals.html"
     },
     {
+     "he": "שרשראות גלילים, תיקון: ההספק שהיה רשום ל-⁦ANSI 40–120⁩ היה גבוה פי ⁦1.8–3.5⁩ מהדירוג של היצרנים. הערכים הוחלפו",
+     "en": "Roller chains, correction: the power listed for ANSI 40–120 was 1.8 to 3.5 times the manufacturers' rating. The values were replaced",
+     "u": "powertrans.html"
+    },
+    {
+     "he": "שגמים: טבלת ⁦DIN 6885⁩ מלאה לצירים ⁦10–75 mm⁩, כולל עומק החריץ בציר וברכזת",
+     "en": "Keys: a full DIN 6885 table for 10–75 mm shafts, with keyway depth in the shaft and the hub",
+     "u": "powertrans.html"
+    },
+    {
+     "he": "תקנים: טבלאות המקבילות של פלדה, נירוסטה ופלדות כלים נבדקו מול מקורות, וחוזק האלומיניום עודכן",
+     "en": "Standards: the equivalents tables for steel, stainless and tool steel were checked against sources, and aluminum strength was updated",
+     "u": "standards.html"
+    },
+    {
+     "he": "קורוזיה: ערכי ⁦PREN⁩, שיטות הבדיקה והתקנים נכתבו מחדש עם מקורות",
+     "en": "Corrosion: PREN values, test methods and standards were rewritten with sources",
+     "u": "corrosion.html"
+    },
+    {
      "he": "GD&T, תיקון: פרופיל לא שווה מסומן ב-Ⓤ, והסימן Ⓢ הוסר מהטבלאות כי הוא כבר לא בתקן",
      "en": "GD&T, correction: an unequal profile is marked with Ⓤ, and Ⓢ was removed from the tables because it is no longer in the standard",
      "u": "gdt.html"

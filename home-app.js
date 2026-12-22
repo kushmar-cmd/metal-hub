@@ -3556,7 +3556,7 @@ const STATIC_INDEX = [
 {icon:'📋',cat:'תקנים',he:'AMS 2700 — פסיבציה',en:'AMS 2700 Passivation',tab:'standards',def:'פסיבציה אל-חלד. לאחר עיבוד מכני.'},
 {icon:'📋',cat:'תקנים',he:'AS9102 — FAI תעופה',en:'AS9102 First Article Inspection',tab:'standards',def:'FAI מלא לתעופה. 100% ממדים, CoC, תיעוד.'},
 {icon:'📋',cat:'תקנים',he:'ISO 9001 — ניהול איכות',en:'ISO 9001 Quality Management',tab:'standards',def:'מערכת ניהול איכות. ביקורות, הליכים, שיפור מתמיד.'},
-{icon:'📋',cat:'תקנים',he:'ASTM B117 — מבחן ערפל מלח',en:'ASTM B117 Salt Spray Test',tab:'standards',def:'בדיקת עמידות קורוזיה. 500/1000/2000 שעות.'},
+{icon:'📋',cat:'תקנים',he:'ASTM B117 — מבחן ערפל מלח',en:'ASTM B117 Salt Spray Test',tab:'standards',def:'הפעלת תא ערפל מלח. משווה בין ציפויים, ולא מנבא חיים בשטח. משך הבדיקה נקבע במפרט או בהזמנה.'},
 {icon:'📋',cat:'תקנים',he:'RoHS — הגבלת חומרים מסוכנים',en:'RoHS Restriction of Hazardous Substances',tab:'standards',def:'הגבלת Pb, Cd, Cr(VI), Hg. חל על ציפויים!'},
 {icon:'📋',cat:'תקנים',he:'ISO 8501 Sa2.5 — הכנת משטח',en:'ISO 8501 Sa2.5 Surface Preparation',tab:'standards',def:'פיצוץ קרוב ל-White Metal. חובה לפני Epoxy!'},
 // ── תמחיר ──
@@ -3647,7 +3647,7 @@ const STATIC_INDEX = [
 // ── קורוזיה ──
 {icon:'⚡',cat:'קורוזיה',he:'CFRP + Al — קורוזיה גלוונית',en:'CFRP Aluminum Galvanic Corrosion',tab:'corrosion',def:'קריטי: הגרפיט שב-CFRP נמצא בקצה הקתודי של הסדרה הגלוונית במי ים. חובה Glass ply barrier ו-Faying Surface Sealant.'},
 {icon:'⚡',cat:'קורוזיה',he:'SS + Al — קורוזיה גלוונית',en:'Stainless Steel Aluminum Galvanic',tab:'corrosion',def:'הפרש במדד האנודי 0.40 V. גבוה. Alodine + Primer, בידוד Nylon washer.'},
-{icon:'⚡',cat:'קורוזיה',he:'PREN — עמידות נקוביות',en:'PREN Pitting Resistance Equivalent',tab:'corrosion',def:'PREN = %Cr + 3.3×%Mo + 16×%N. >35 = עמיד ים. >40 = Super Duplex.'},
+{icon:'⚡',cat:'קורוזיה',he:'PREN — עמידות נירוסטה ל-Pitting',en:'PREN Pitting Resistance Equivalent',tab:'corrosion',def:'PREN = %Cr + 3.3×%Mo + 16×%N. ערכים: 304 כ-18, 316L 24–26, 2205 כ-34, 2507 42–43. לשירות במי ים דורשים בדרך כלל מעל 40.'},
 {icon:'⚡',cat:'קורוזיה',he:'סדרת גלוון — Galvanic Series',en:'Galvanic Series Seawater',tab:'corrosion',def:'אציל: Au, Pt, CFRP, Inconel, SS, Cu. פעיל: Al, Zn, Mg. הפרש מותר במדד האנודי: עד 0.15 V בסביבה קשה, עד 0.25 V בסביבה רגילה.'},
 {icon:'⚡',cat:'קורוזיה',he:'Mg + SS — קריטי',en:'Magnesium Stainless Steel Galvanic',tab:'corrosion',def:'הפרש במדד האנודי 1.25 V. לא לשלב! Mg מושמד לחלוטין בסביבה לחה.'},
 {icon:'⚡',cat:'קורוזיה',he:'Faying Surface Sealant PR-1422',en:'Faying Sealant Galvanic Isolation',tab:'corrosion',def:'אטימה בין חומרים שונים. מניעת קורוזיה גלוונית. תעופה חובה.'},
@@ -4615,7 +4615,7 @@ const STATIC_INDEX = [
   {icon:'📋',cat:'תקנים',he:'גימור משטח — Surface',en:'Surface ISO Profile method Ra/Rz Areal Texture Sa/Sz ASME B46.1',tab:'standards',sub:'gdt_std',def:'פרופיל, Ra ו-Rz: ISO 21920, חלקים 1 עד 3, משנת 2021 · שטח, Sa ו-Sz: ISO 25178 · ארהב: ASME B46.1, וסימון לפי Y14.36 · הוחלפו: ISO 1302, ISO 4287, ISO 4288'},
   {icon:'📋',cat:'תקנים',he:'ASME B4.1/B4.2 — Fits אמריקאי',en:'ASME B4.1/B4.2 Fits Running Clearance RC1-RC9 Locational LC1-LC11 Interference L',tab:'standards',sub:'tolerances',def:'ASME B4.1: אינצ׳ים, עד קוטר 20 · RC1–RC9: מרווח לתנועה · LC, LT, LN: מיקום: מרווח, מעבר, לחץ · FN1–FN5: לחץ וכיווץ · ASME B4.2: מטרי, לפי שיטת ISO. התאמות מועדפות עד 500 mm'},
   {icon:'📋',cat:'תקנים',he:'ISO 1829 — בחירת אזורי סבולת',en:'ISO IT5-IT7 IT7-IT11 סובלנות',tab:'standards',sub:'tolerances',def:'מה התקן קובע: אילו אזורי סבולת לבחור מתוך ISO 286, כדי לצמצם כלים ומדים · דוגמאות לקדח: H7, H8, H9 · דוגמאות לציר: h6, g6, k6, p6'},
-  {icon:'📋',cat:'תקנים',he:'ISO 286 — טבלת Fits נפוצים',en:'ISO Fits',tab:'standards',sub:'tolerances',def:'Quick Ref'},
+  {icon:'📋',cat:'תקנים',he:'ISO 286 — טבלת התאמות נפוצות',en:'ISO Fits',tab:'standards',sub:'tolerances',def:'H8/f7 לריצה, H7/g6 להחלקה, H7/h6 למיקום, H7/k6 ו-H7/n6 מעבר, H7/p6 ו-H7/s6 חפיפה, H7/u6 לחץ וכיווץ.'},
   {icon:'📋',cat:'תקנים',he:'תקני מדידה ו-CMM',en:'CMM ISO ASME B89.4 Performance',tab:'standards',sub:'tolerances',def:'ISO 1: טמפרטורת הייחוס למדידה: 20°C · ISO 10360: בדיקת ביצועים של CMM · ASME B89.4: המקבילה האמריקאית · VDI/VDE 2617: הנחיות גרמניות ל-CMM · ISO 14253-1: כללי החלטה: איך אי-הוודאות משפיעה על פסילה וקבלה · GUM: ISO/IEC Guide 98, חישוב אי-ודאות'},
   {icon:'📋',cat:'תקנים',he:'פלדות מבנה — ASTM/EN',en:'ASTM/EN ASTM A36 MPa A572 HSLA Steel Grade S235/S275/S355',tab:'standards',sub:'materials',def:'ASTM A36: כניעה 250 MPa לפחות · ASTM A572: Grade 50: כניעה 345 MPa לפחות · EN 10025-2: S235, S275, S355. המספר הוא הכניעה ב-MPa · S355 לפי עובי: 355 עד 16 mm, 345 עד 40, 335 עד 63, 325 עד 80 · EN 10025-3: מנורמלות, סיומת N · EN 10025-4: ערגול…'},
   {icon:'📋',cat:'תקנים',he:'פלדת פחמן — AISI/SAE',en:'AISI/SAE AISI Low Carbon C15 Medium C45 Cr-Mo CrMo4',tab:'standards',sub:'materials',def:'1018: C15, קרובה · 1045: C45 · 4140: 42CrMo4 · 4340: 36CrNiMo4 או 34CrNiMo6, קרובות · 8620: 20NiCrMo2-2 · ASTM A108: מוטות בגימור קר'},

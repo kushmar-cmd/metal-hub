@@ -299,15 +299,17 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="mc-title" style="color:var(--cyan,#67e8f9)">ISO 286 — טבלת Fits נפוצים</div>
 <div><span class="mc-badge b-orange">Quick Ref</span></div>
 <table style="font-size:11px;margin-top:4px">
-<tr><th>Fit</th><th>סוג</th><th>שימוש</th></tr>
-<tr><td>H7/h6</td><td>Sliding</td><td>ציר חלק — ניתן לזזה</td></tr>
-<tr><td>H7/g6</td><td>Running</td><td>מיסב ← ← ← נפוץ</td></tr>
-<tr><td>H7/f7</td><td>Running</td><td>מהיר · שמן</td></tr>
-<tr><td>H7/k6</td><td>Transition</td><td>Locating — כבש</td></tr>
-<tr><td>H7/n6</td><td>Transition</td><td>Light Press</td></tr>
-<tr><td>H7/p6</td><td>Interference</td><td>Press Fit — מקיש</td></tr>
-<tr><td>H7/s6</td><td>Interference</td><td>Heavy Press</td></tr>
+<tr><th>התאמה</th><th>אופי</th><th>שימוש</th></tr>
+<tr><td>⁦H8/f7⁩</td><td>ריצה</td><td>ציר במסב החלקה, מהירות ועומס בינוניים</td></tr>
+<tr><td>⁦H7/g6⁩</td><td>החלקה</td><td>מיקום מדויק. לא לריצה חופשית</td></tr>
+<tr><td>⁦H7/h6⁩</td><td>מיקום עם רווח</td><td>חלק נייח, הרכבה ופירוק ביד</td></tr>
+<tr><td>⁦H7/k6⁩</td><td>מעבר</td><td>מיקום מדויק, רווח או חפיפה קטנים</td></tr>
+<tr><td>⁦H7/n6⁩</td><td>מעבר</td><td>כמו ⁦k6⁩, עם יותר חפיפה</td></tr>
+<tr><td>⁦H7/p6⁩</td><td>חפיפה למיקום</td><td>קשיחות ויישור מדויק</td></tr>
+<tr><td>⁦H7/s6⁩</td><td>לחץ בינוני</td><td>חלקי פלדה. ההדוקה ביותר ליציקת ברזל</td></tr>
+<tr><td>⁦H7/u6⁩</td><td>לחץ וכיווץ</td><td>חלקים שעומדים במאמץ גבוה</td></tr>
 </table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://engineersedge.com/mechanical,045tolerances/cylindrical_fits_and_tolerances__15861.htm" target="_blank" rel="noopener">⁦Engineers Edge, Fit descriptions⁩</a>. ערכים ב-⁦μm⁩ נמצאים בדף הסובלנויות.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=ISO%20286%20common%20fits%20H7%20g6%20H7%20p6%20table%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -810,66 +812,77 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="card"><div class="ctitle">🌍 השוואות — AISI/SAE vs EN vs JIS</div>
 
 <div class="card" style="margin-top:12px"><div class="ctitle" style="font-size:13px">פלדות פחמן ופלדות סגסוגת</div>
-<table><tr><th>AISI/SAE (US)</th><th>EN (אירופה)</th><th>DIN (גרמניה)</th><th>JIS (יפן)</th><th>תיאור</th></tr>
-<tr><td>1018</td><td>S235/C15</td><td>St37/Ck15</td><td>SS400/S15C</td><td>פחמן נמוך, רך</td></tr>
-<tr><td>1020</td><td>C20</td><td>Ck20</td><td>S20C</td><td>פחמן נמוך</td></tr>
-<tr><td>1045</td><td>C45</td><td>Ck45</td><td>S45C</td><td>פחמן בינוני, נפוץ</td></tr>
-<tr><td>1060</td><td>C60</td><td>Ck60</td><td>S60C</td><td>פחמן גבוה, קפיצים</td></tr>
-<tr><td>4130</td><td>25CrMo4</td><td>25CrMo4</td><td>SCM430</td><td>Cr-Mo, Aerospace</td></tr>
-<tr><td>4140</td><td>42CrMo4</td><td>42CrMo4</td><td>SCM440</td><td>Cr-Mo, הנפוץ</td></tr>
-<tr><td>4340</td><td>36CrNiMo4</td><td>36NiCrMo4</td><td>SNCM439</td><td>Ni-Cr-Mo, חוזק גבוה</td></tr>
-<tr><td>8620</td><td>20NiCrMo2-2</td><td>21NiCrMo2</td><td>SNCM220</td><td>Case Hardening</td></tr>
-<tr><td>9310</td><td>—</td><td>—</td><td>—</td><td>Aerospace Gear Steel</td></tr>
-</table></div>
+<table>
+<tr><th>⁦AISI⁩</th><th>אירופה</th><th>⁦JIS⁩</th></tr>
+<tr><td>⁦1018⁩, פחמן נמוך</td><td>⁦C15⁩, קרובה</td><td>⁦S15C⁩, קרובה</td></tr>
+<tr><td>⁦1020⁩, פחמן נמוך</td><td>⁦C22 (1.0402)⁩</td><td>⁦S20C⁩</td></tr>
+<tr><td>⁦1045⁩, פחמן בינוני</td><td>⁦C45 (1.0503)⁩</td><td>⁦S45C⁩</td></tr>
+<tr><td>⁦1060⁩, פחמן גבוה</td><td>⁦C60 (1.0601)⁩</td><td>⁦S58C⁩</td></tr>
+<tr><td>⁦4130, Cr-Mo⁩</td><td>⁦25CrMo4 (1.7218)⁩</td><td>⁦SCM430⁩</td></tr>
+<tr><td>⁦4140, Cr-Mo⁩</td><td>⁦42CrMo4 (1.7225)⁩</td><td>⁦SCM440⁩</td></tr>
+<tr><td>⁦4340, Ni-Cr-Mo⁩</td><td>⁦34CrNiMo6 (1.6582)⁩</td><td>⁦SNCM439⁩</td></tr>
+<tr><td>⁦8620⁩, לקרבורציה</td><td>⁦20NiCrMo2-⁠2 (1.6523)⁩</td><td>⁦SNCM220⁩</td></tr>
+<tr><td>⁦9310⁩, לקרבורציה</td><td>⁦10NiCrMo13-⁠5⁩</td><td>—</td></tr>
+</table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://mitsubishicarbide.net/contents/mmus/enus/manual/material_cross_reference.pdf" target="_blank" rel="noopener">⁦Mitsubishi, Material cross reference⁩</a>, <a href="https://sg.misumi-ec.com/tech-info/categories/technical_data/td01/a0203.html" target="_blank" rel="noopener">⁦Misumi, JIS steels⁩</a>, <a href="https://www.aubertduval.com/wp-content/uploads/2026/04/012026_brochure-transmission-steels_web1.pdf" target="_blank" rel="noopener">⁦Aubert &amp; Duval, Transmission steels⁩</a>, <a href="https://www.makeitfrom.com/material-properties/SAE-AISI-9310-1.6657-G93106-Ni-Cr-Mo-Steel" target="_blank" rel="noopener">⁦MakeItFrom, SAE 9310⁩</a>. ⚠️ מקבילה היא פלדה דומה, לא זהה. לפני החלפה משווים הרכב ותכונות בתעודת החומר. ל-⁦9310⁩ נהוג לרשום גם ⁦1.6657⁩, אבל ל-⁦14NiCrMo13-⁠4⁩ יש יותר פחמן.</div></div>
 
 <div class="card" style="margin-top:12px"><div class="ctitle" style="font-size:13px">אל-חלד — Stainless Steel</div>
-<table><tr><th>AISI/UNS (US)</th><th>EN/W-Nr (EU)</th><th>DIN</th><th>תיאור</th><th>שימוש</th></tr>
-<tr><td>304 / S30400</td><td>1.4301</td><td>X5CrNi18-10</td><td>אוסטניטי 18-8</td><td>כלל שימוש</td></tr>
-<tr><td>304L / S30403</td><td>1.4307</td><td>X2CrNi18-9</td><td>C נמוך — ריתוך</td><td>ריתוך 304</td></tr>
-<tr><td>316 / S31600</td><td>1.4401</td><td>X5CrNiMo17-12-2</td><td>Mo — קורוזיה</td><td>ים, כימיה</td></tr>
-<tr><td>316L / S31603</td><td>1.4404</td><td>X2CrNiMo17-12-2</td><td>C נמוך + Mo</td><td>ריתוך ים</td></tr>
-<tr><td>321 / S32100</td><td>1.4541</td><td>X6CrNiTi18-10</td><td>Ti Stabilized</td><td>T גבוהה</td></tr>
-<tr><td>347 / S34700</td><td>1.4550</td><td>X6CrNiNb18-10</td><td>Nb Stabilized</td><td>T גבוהה</td></tr>
-<tr><td>410 / S41000</td><td>1.4006</td><td>X12Cr13</td><td>מרטנזיטי</td><td>סכינים, מסבים</td></tr>
-<tr><td>17-4PH / S17400</td><td>1.4542</td><td>X5CrNiCuNb16-4</td><td>Precip. Hardened</td><td>תעופה, ביטחוני</td></tr>
-<tr><td>2205 / S32205</td><td>1.4462</td><td>X2CrNiMoN22-5-3</td><td>דופלקס</td><td>ים, כימיה</td></tr>
-</table></div>
+<table>
+<tr><th>⁦AISI⁩</th><th>אירופה</th><th>תיאור</th></tr>
+<tr><td>⁦304⁩</td><td>⁦1.4301 X5CrNi18-⁠10⁩</td><td>אוסטניטית, לשימוש כללי</td></tr>
+<tr><td>⁦304L⁩</td><td>⁦1.4307 X2CrNi18-⁠9⁩</td><td>כמו ⁦304⁩, מעט פחמן, לריתוך</td></tr>
+<tr><td>⁦316⁩</td><td>⁦1.4401 X5CrNiMo17-⁠12-⁠2⁩</td><td>עם מוליבדן, נגד כלורידים</td></tr>
+<tr><td>⁦316L⁩</td><td>⁦1.4404 X2CrNiMo17-⁠12-⁠2⁩</td><td>כמו ⁦316⁩, מעט פחמן, לריתוך</td></tr>
+<tr><td>⁦321⁩</td><td>⁦1.4541 X6CrNiTi18-⁠10⁩</td><td>מיוצבת בטיטניום</td></tr>
+<tr><td>⁦347⁩</td><td>⁦1.4550 X6CrNiNb18-⁠10⁩</td><td>מיוצבת בניוביום</td></tr>
+<tr><td>⁦410⁩</td><td>⁦1.4006 X12Cr13⁩</td><td>מרטנזיטית: שסתומים, משאבות</td></tr>
+<tr><td>⁦17-⁠4PH⁩</td><td>⁦1.4542 X5CrNiCuNb16-⁠4⁩</td><td>מתקשה בהזדקנות</td></tr>
+<tr><td>⁦2205⁩</td><td>⁦1.4462 X2CrNiMoN22-⁠5-⁠3⁩</td><td>דופלקס, חזקה ועמידה</td></tr>
+</table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.twi-global.com/technical-knowledge/faqs/faq-what-are-the-equivalent-european-and-american-standards-for-common-stainless-steels" target="_blank" rel="noopener">⁦TWI, Stainless equivalents⁩</a>, <a href="https://atlassteels.com.au/wp-content/uploads/2021/08/Atlas-Steels-Product-Manual-Section-9.pdf" target="_blank" rel="noopener">⁦Atlas Steels, Grade comparison⁩</a>, <a href="https://mitsubishicarbide.net/contents/mmus/enus/manual/material_cross_reference.pdf" target="_blank" rel="noopener">⁦Mitsubishi, Material cross reference⁩</a>, <a href="https://www.edelstahl-rostfrei.de/fileadmin/user_upload/ISER/downloads/Tables_Fabrication_Parameters_EN.pdf" target="_blank" rel="noopener">⁦ISER, Typical uses⁩</a>. ⁦17-⁠4PH⁩ רשומה גם כ-⁦630⁩. לשם ⁦X5CrNiCuNb16-⁠4⁩ לא צורף מקור.</div></div>
 
 <div class="card" style="margin-top:12px"><div class="ctitle" style="font-size:13px">אלומיניום</div>
-<table><tr><th>AA (US)</th><th>EN (EU)</th><th>מצב</th><th>Rm (MPa)</th><th>שימוש</th></tr>
-<tr><td>1050</td><td>EN AW-1050A</td><td>H14</td><td>105</td><td>כלל, מוליכות</td></tr>
-<tr><td>2024</td><td>EN AW-2024</td><td>T3/T4</td><td>440-470</td><td>תעופה</td></tr>
-<tr><td>5052</td><td>EN AW-5052</td><td>H32</td><td>230</td><td>ים, ריתוך</td></tr>
-<tr><td>6061</td><td>EN AW-6061</td><td>T6</td><td>310</td><td>כלל, מבני</td></tr>
-<tr><td>6063</td><td>EN AW-6063</td><td>T5/T6</td><td>190-245</td><td>פרופילים</td></tr>
-<tr><td>7050</td><td>EN AW-7050</td><td>T7451</td><td>510</td><td>תעופה מבני</td></tr>
-<tr><td>7075</td><td>EN AW-7075</td><td>T6/T651</td><td>500-570</td><td>תעופה, ביטחוני</td></tr>
-<tr><td>7068</td><td>—</td><td>T6511</td><td>690</td><td>ביצועים גבוהים</td></tr>
-</table></div>
+<table>
+<tr><th>סגסוגת</th><th>מצב</th><th>⁦Rm⁩ אופייני ⁦(MPa)⁩</th><th>שימוש</th></tr>
+<tr><td>⁦1050⁩</td><td>⁦H14⁩</td><td>⁦110⁩</td><td>פח כללי, תעשייה כימית</td></tr>
+<tr><td>⁦2024⁩</td><td>⁦T3⁩</td><td>⁦485⁩</td><td>מטוסים</td></tr>
+<tr><td>⁦2024⁩</td><td>⁦T4, T351⁩</td><td>⁦470⁩</td><td>מטוסים</td></tr>
+<tr><td>⁦5052⁩</td><td>⁦H32⁩</td><td>⁦230⁩</td><td>כלי שיט, פח</td></tr>
+<tr><td>⁦6061⁩</td><td>⁦T6, T651⁩</td><td>⁦310⁩</td><td>מבנים, חלקים כלליים</td></tr>
+<tr><td>⁦6063⁩</td><td>⁦T5⁩</td><td>⁦185⁩</td><td>פרופילים</td></tr>
+<tr><td>⁦6063⁩</td><td>⁦T6⁩</td><td>⁦240⁩</td><td>פרופילים</td></tr>
+<tr><td>⁦7050⁩</td><td>⁦T7451⁩</td><td>⁦525⁩</td><td>לוח עבה למטוסים</td></tr>
+<tr><td>⁦7075⁩</td><td>⁦T6, T651⁩</td><td>⁦570⁩</td><td>חוזק גבוה</td></tr>
+<tr><td>⁦7068⁩</td><td>⁦T6511⁩</td><td>⁦710⁩</td><td>מהחזקות ביותר</td></tr>
+</table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://materialsdata.nist.gov/bitstream/handle/11115/186/Understanding%20Temper%20Designation.pdf?sequence=3" target="_blank" rel="noopener">⁦NIST, Typical properties⁩</a>, <a href="https://materialsdata.nist.gov/bitstream/handle/11115/179/Properties%20of%20Wrought%20Aluminum.pdf?sequence=3" target="_blank" rel="noopener">⁦NIST, Wrought aluminum⁩</a>, <a href="https://en.wikipedia.com/wiki/7068_aluminium_alloy" target="_blank" rel="noopener">⁦Wikipedia, 7068⁩</a>. ⚠️ ערכים אופייניים, לא לתכן: לתכן לוקחים את המינימום מהתקן, לפי עובי. באירופה כותבים ⁦EN AW⁩ לפני המספר, למשל ⁦EN AW-⁠6061⁩.</div></div>
 
 <div class="card" style="margin-top:12px"><div class="ctitle" style="font-size:13px">כלי עבודה — Tool Steel</div>
-<table><tr><th>AISI (US)</th><th>EN (EU)</th><th>DIN</th><th>סוג</th><th>שימוש</th></tr>
-<tr><td>H13</td><td>X40CrMoV5-1</td><td>1.2344</td><td>Hot Work</td><td>יציקה, חישול חם</td></tr>
-<tr><td>H11</td><td>X38CrMoV5-1</td><td>1.2343</td><td>Hot Work</td><td>מנסרות, ביטחוני</td></tr>
-<tr><td>D2</td><td>X153CrMoV12</td><td>1.2379</td><td>Cold Work</td><td>штампים, חיתוך</td></tr>
-<tr><td>A2</td><td>X100CrMoV5</td><td>1.2363</td><td>Cold Work</td><td>חיתוך, ניקוב</td></tr>
-<tr><td>O1</td><td>100MnCrW4</td><td>1.2510</td><td>Oil Hardening</td><td>כלים כלליים</td></tr>
-<tr><td>M2</td><td>S6-5-2</td><td>1.3343</td><td>HSS</td><td>מקדחות, פרזות</td></tr>
-<tr><td>M42</td><td>S2-10-1-8</td><td>1.3247</td><td>HSS-Co</td><td>קשיות גבוהה</td></tr>
-<tr><td>P20</td><td>40CrMnMo7</td><td>1.2311</td><td>Mold Steel</td><td>תבניות פלסטיק</td></tr>
-</table></div>
+<table>
+<tr><th>⁦AISI⁩</th><th>מספר</th><th>שם ⁦EN⁩</th><th>סוג ושימוש</th></tr>
+<tr><td>⁦H13⁩</td><td>⁦1.2344⁩</td><td>⁦X40CrMoV5-⁠1⁩</td><td>חם: תבניות ליציקת לחץ</td></tr>
+<tr><td>⁦H11⁩</td><td>⁦1.2343⁩</td><td>⁦X37CrMoV5-⁠1⁩</td><td>חם: תבניות לשיחול</td></tr>
+<tr><td>⁦D2⁩</td><td>⁦1.2379⁩</td><td>⁦X153CrMoV12⁩</td><td>קר: מבלטים</td></tr>
+<tr><td>⁦A2⁩</td><td>⁦1.2363⁩</td><td>⁦X100CrMoV5⁩</td><td>קר: חיתוך והטבעה</td></tr>
+<tr><td>⁦O1⁩</td><td>⁦1.2510⁩</td><td>⁦100MnCrW4⁩</td><td>קר, כיבוי בשמן</td></tr>
+<tr><td>⁦M2⁩</td><td>⁦1.3343⁩</td><td>⁦HS6-⁠5-⁠2C⁩</td><td>⁦HSS⁩, לשימוש כללי</td></tr>
+<tr><td>⁦M42⁩</td><td>⁦1.3247⁩</td><td>⁦HS2-⁠9-⁠1-⁠8⁩</td><td>⁦HSS⁩ עם ⁦8%⁩ קובלט</td></tr>
+<tr><td>⁦P20⁩</td><td>⁦1.2311⁩</td><td>⁦40CrMnMo7⁩</td><td>תבניות לפלסטיק</td></tr>
+</table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.westyorkssteel.com/steel-specifications/international-standards/tool-steel/" target="_blank" rel="noopener">⁦West Yorkshire Steel, Tool steel⁩</a>, <a href="https://www.voestalpine.com/highperformancemetals/india/en/our-products/" target="_blank" rel="noopener">⁦voestalpine, Grades⁩</a>, <a href="https://www.erasteel.com/cn/wp-content/uploads/sites/2/2023/09/SUMMARY-GRADE-EN.pdf" target="_blank" rel="noopener">⁦Erasteel, High speed steels⁩</a>, <a href="https://www.Meusburger.com/EN/US/media/DOC_PRO_LEA_Materialqualitaeten_IN.pdf" target="_blank" rel="noopener">⁦Meusburger, Material grades⁩</a>, <a href="https://www.iscar.com/Catalogs/flipview/russia-33/DieAndMoldUserGuide_7861524_2017_RU/files/basic-html/page7.html" target="_blank" rel="noopener">⁦Iscar, Die and mold steels⁩</a>. בשרטוטים ישנים ⁦M42⁩ כתובה ⁦S2-⁠10-⁠1-⁠8⁩.</div></div>
 
 <div class="card" style="margin-top:12px"><div class="ctitle" style="font-size:13px">השוואת מערכות GD&T</div>
-<table><tr><th>נושא</th><th>ASME Y14.5-2018</th><th>ISO 1101:2017</th><th>הערה</th></tr>
-<tr><td>עקרון ברירת מחדל</td><td>Rule #1 / Envelope</td><td>Independence</td><td>הבדל קריטי!</td></tr>
-<tr><td>RFS</td><td>ברירת מחדל (Ⓢ הוסר)</td><td>ברירת מחדל</td><td>זהה</td></tr>
-<tr><td>הקרנה</td><td>Third Angle (ISO A)</td><td>First Angle (ISO E)</td><td>חשוב בשרטוט!</td></tr>
-<tr><td>Symmetry</td><td>בוטל → Position</td><td>קיים</td><td>שינוי 2018</td></tr>
-<tr><td>Concentricity</td><td>בוטל → Position</td><td>קיים</td><td>שינוי 2018</td></tr>
-<tr><td>Datum Target</td><td>DT</td><td>DT</td><td>זהה</td></tr>
-<tr><td>Basic Dimension</td><td>מסגרת מרובעת</td><td>מסגרת מרובעת</td><td>זהה</td></tr>
-<tr><td>גימור משטח</td><td>Y14.36M</td><td>ISO 1302/21920</td><td>שונה!</td></tr>
-</table></div>
+<table>
+<tr><th>נושא</th><th>⁦ASME Y14.5-⁠2018⁩</th><th>⁦ISO⁩</th></tr>
+<tr><td>מבנה</td><td>תקן אחד</td><td>הרבה תקנים, כל אחד לנושא</td></tr>
+<tr><td>מידה וצורה</td><td>כלל ⁦1⁩: המידה מגבילה גם את הצורה</td><td>עצמאיות: המידה לא מגבילה צורה, אלא אם כתוב ⁦Ⓔ⁩</td></tr>
+<tr><td>ברירת מחדל</td><td>⁦RFS⁩, בלי סימון</td><td>אותו דבר</td></tr>
+<tr><td>היטל</td><td>לרוב זווית שלישית</td><td>לרוב זווית ראשונה</td></tr>
+<tr><td>ריכוזיות וסימטריה</td><td>הוסרו ב-⁦2018⁩</td><td>קיימות</td></tr>
+<tr><td>פרופיל לא שווה</td><td>⁦Ⓤ⁩</td><td>⁦UZ⁩</td></tr>
+<tr><td>גימור משטח</td><td>⁦Y14.36, B46.1⁩</td><td>⁦ISO 21920⁩</td></tr>
+</table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.wevolver.com/article/gdt-explained-symbols-datums-and-tolerances" target="_blank" rel="noopener">⁦Wevolver, GD&amp;T⁩</a>, <a href="https://qualityforum.zeiss.com/migration/images/164_7dbf6b039a080958cc59411c619ac190.pdf" target="_blank" rel="noopener">⁦ZEISS forum, ASME and ISO⁩</a>, <a href="https://www.mitutoyo.com/webfoo/wp-content/uploads/ASME_Y14.5-2018_Salsbury.pdf" target="_blank" rel="noopener">⁦Mitutoyo, Y14.5-⁠2018 changes⁩</a>. ⚠️ אותו שרטוט אומר דבר אחר בכל תקן, ולכן התקן חייב להיות כתוב בכותרת.</div></div>
 
 </div></div>
 </div>

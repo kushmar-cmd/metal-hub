@@ -80,14 +80,17 @@
 <div style="font-family:monospace;background:var(--surface);border-radius:8px;padding:12px;font-size:13px;color:var(--text);margin-bottom:10px">
 PREN = %Cr + 3.3×%Mo + 16×%N
 </div>
-<table><tr><th>סגסוגת</th><th>PREN</th><th>שימוש</th></tr>
-<tr><td>SS 304</td><td>~18</td><td>פנים, מזון</td></tr>
-<tr><td>SS 316L</td><td>~24</td><td>ים קל, כימיה</td></tr>
-<tr><td>SS 317L</td><td>~30</td><td>ים בינוני</td></tr>
-<tr><td>SS 2205 Duplex</td><td>~35</td><td>ים, נפט/גז</td></tr>
-<tr><td>SS 2507 Super</td><td>>40</td><td>ים קשה</td></tr>
-<tr><td>904L</td><td>~36</td><td>חומצה</td></tr>
-<tr><td>Hastelloy C276</td><td>~70+</td><td>הכל</td></tr></table>
+<table>
+<tr><th>פלדה</th><th>⁦PREN⁩</th><th>שימוש</th></tr>
+<tr><td>⁦304⁩</td><td>⁦18⁩</td><td>פנים, מזון</td></tr>
+<tr><td>⁦316L⁩</td><td>⁦24–⁠26⁩</td><td>חוף באקלים קר, כימיה קלה</td></tr>
+<tr><td>⁦317⁩</td><td>⁦30⁩</td><td>כימיה</td></tr>
+<tr><td>⁦2205⁩</td><td>⁦34⁩</td><td>ים, נפט וגז</td></tr>
+<tr><td>⁦904L⁩</td><td>⁦34–⁠35⁩</td><td>חומצות</td></tr>
+<tr><td>⁦254 SMO⁩</td><td>⁦43⁩</td><td>ים באקלים חם</td></tr>
+<tr><td>⁦2507⁩</td><td>⁦42–⁠43⁩</td><td>ים באקלים חם</td></tr>
+</table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://jpt.spe.org/how-optimize-tubing-material-selections-using-pren-value" target="_blank" rel="noopener">⁦JPT, PREN⁩</a>, <a href="https://www.atlassteels.com.au/documents/TN2-0506-pitting%20&amp;%20crevice%20corrosion.pdf" target="_blank" rel="noopener">⁦Atlas Steels, Tech Note 2⁩</a>, <a href="https://langleyalloys.com/?p=37853" target="_blank" rel="noopener">⁦Langley Alloys, PREN⁩</a>. הערך של ⁦304⁩ מחושב מ-⁦18%⁩ כרום בלי חנקן. השימושים של ⁦304⁩, ⁦317⁩, ⁦904L⁩ ו-⁦2205⁩ הם דוגמה בלי מקור. ⁦PREN⁩ מיועד לנירוסטות, ולכן סגסוגת הניקל ⁦C276⁩ הוסרה.</div>
 <div class="note">מעל ⁦PREN 32⁩ הפלדה עשויה לעמוד ב-Pitting במי ים, אבל רק בתנאים טובים. לשירות במי ים דורשים בדרך כלל מעל ⁦PREN 40⁩, כי גם קורוזיית סדק היא סיכון, לפי <a href="https://en.wikipedia.org/wiki/Pitting_resistance_equivalent_number" target="_blank" rel="noopener">⁦Wikipedia⁩</a>. <a href="https://www.youtube.com/results?search_query=pitting%20crevice%20corrosion%20stainless%20steel%20identification%20examples" target="_blank" class="yt-btn">🔎 חיפוש ב-YouTube</a></div></div>
 <div class="card"><div class="ctitle">🌡️ Critical Pitting Temperature (CPT)</div>
 <div style="font-size:13px;line-height:1.9">
@@ -330,15 +333,20 @@ html.light-mode .m-crater{fill:#a5672a}
 <div style="font-size:13px;line-height:1.9;color:var(--muted)">
 בדיקות מואצות מדמות שנים של חשיפה סביבתית בשבועות בודדים — כלי חיוני לאישור חומר/ציפוי לפני ייצור סדרתי.
 </div></div>
-<div style="overflow-x:auto"><table><tr><th>שיטה</th><th>תקן</th><th>משך אופייני</th><th>מדמה</th></tr>
-<tr><td>Salt Spray (Fog) Test</td><td>ASTM B117</td><td>24-1000+ שעות</td><td>סביבה ימית/מלח</td></tr>
-<tr><td>Cyclic Corrosion Test (CCT)</td><td>ASTM D5894 / GMW14872</td><td>שבועות</td><td>מחזורי לחות/יובש/מלח — ריאלי יותר</td></tr>
-<tr><td>Immersion Test</td><td>ASTM G31</td><td>ימים-שבועות</td><td>טבילה מתמדת בכימיקל/תמיסה</td></tr>
-<tr><td>Potentiodynamic Polarization</td><td>ASTM G5 / G61</td><td>שעות</td><td>מדידה חשמלית — קצב קורוזיה מדויק</td></tr>
-<tr><td>Pitting Resistance (FeCl₃)</td><td>ASTM G48</td><td>72 שעות</td><td>עמידות Pitting/Crevice בנירוסטה</td></tr>
-<tr><td>Intergranular Corrosion Test</td><td>ASTM A262</td><td>ימים</td><td>רגישות Sensitization בריתוכי SS</td></tr>
-<tr><td>Stress Corrosion Test</td><td>ASTM G30 / G36</td><td>ימים-שבועות</td><td>SCC תחת מאמץ מתמשך</td></tr>
-<tr><td>Humidity/Condensation Test</td><td>ASTM D2247</td><td>ימים</td><td>לחות גבוהה מתמדת (100% RH)</td></tr></table></div>
+<div style="overflow-x:auto"><table>
+<tr><th>בדיקה</th><th>תקן</th><th>מה מקבלים</th></tr>
+<tr><td>ערפל מלח</td><td>⁦ASTM B117⁩</td><td>השוואה בין ציפויים. לא חיזוי של שנים</td></tr>
+<tr><td>מחזורית: ערפל מלח ו-⁦UV⁩</td><td>⁦ASTM D5894⁩</td><td>קרובה יותר לתנאי חוץ, לפלדה צבועה</td></tr>
+<tr><td>טבילה</td><td>⁦ASTM G31⁩</td><td>איבוד משקל וקצב קורוזיה בתמיסה</td></tr>
+<tr><td>קיטוב אנודי</td><td>⁦ASTM G5⁩</td><td>עקומת קיטוב לפי שיטת ייחוס</td></tr>
+<tr><td>קיטוב מחזורי</td><td>⁦ASTM G61⁩</td><td>רגישות לקורוזיה מקומית</td></tr>
+<tr><td>כלוריד ברזל</td><td>⁦ASTM G48⁩</td><td>⁦Pitting⁩ ו-⁦Crevice⁩ בנירוסטה</td></tr>
+<tr><td>קורוזיה בין-גרעינית</td><td>⁦ASTM A262⁩</td><td>רגישות של נירוסטה אוסטניטית</td></tr>
+<tr><td>⁦SCC⁩, דוגמת ⁦U⁩</td><td>⁦ASTM G30⁩</td><td>סדיקה תחת מאמץ</td></tr>
+<tr><td>⁦SCC⁩, מגנזיום כלורי רותח</td><td>⁦ASTM G36⁩</td><td>סדיקה תחת מאמץ, תנאי קיצון</td></tr>
+<tr><td>לחות</td><td>⁦ASTM D2247⁩</td><td>עמידות ציפוי ב-⁦100%⁩ לחות</td></tr>
+</table></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.astm.org/Standards/corrosion-and-wear-standards.html" target="_blank" rel="noopener">⁦ASTM, Corrosion standards⁩</a>, <a href="https://webdesk.jsa.or.jp/link/annualbook/astm24_0302.pdf" target="_blank" rel="noopener">⁦ASTM list, Volume 03.02⁩</a>, <a href="https://standards.iteh.ai/catalog/standards/astm/4bad00f3-392b-45c0-928c-47d85f857388/astm-g31-21" target="_blank" rel="noopener">⁦iTeh, ASTM G31⁩</a>, <a href="https://store.astm.org/d5894-16.html" target="_blank" rel="noopener">⁦ASTM D5894⁩</a>, <a href="https://standards.iteh.ai/catalog/standards/astm/91c564e0-9733-4fb1-b300-e9889110da5e/astm-d1654-08" target="_blank" rel="noopener">⁦iTeh, ASTM D1654⁩</a>. משכי הבדיקה שהיו כאן לא אומתו והוסרו: המשך נקבע במפרט או בהזמנה.</div>
 <div class="note">⚠️ <b>קורלציה בין Salt Spray לביצועים בשטח אינה ליניארית!</b> "500 שעות Salt Spray" הוא מדד יחסי להשוואת חומרים/ציפויים — לא תחזית ישירה לזמן חיים בפועל בסביבה אמיתית.</div>
 
 <div class="machine-grid">
@@ -379,17 +387,22 @@ html.light-mode .m-crater{fill:#a5672a}
 <!-- ============ STANDARDS (new) ============ -->
 <div id="corr-standards" class="corr-sec">
 <div class="card"><div class="ctitle">📋 תקנים מרכזיים בתחום הקורוזיה</div></div>
-<table><tr><th>תקן</th><th>נושא</th></tr>
-<tr><td>ASTM B117</td><td>Salt Spray (Fog) Testing — הבדיקה הנפוצה ביותר</td></tr>
-<tr><td>ASTM G31</td><td>Laboratory Immersion Corrosion Testing</td></tr>
-<tr><td>ASTM G48</td><td>Pitting and Crevice Corrosion Resistance (FeCl₃)</td></tr>
-<tr><td>ASTM G5 / G61</td><td>Potentiodynamic Polarization Measurements</td></tr>
-<tr><td>ASTM A262</td><td>Intergranular Attack Susceptibility (Stainless)</td></tr>
-<tr><td>ASTM G30 / G36 / G38</td><td>Stress Corrosion Cracking Testing</td></tr>
-<tr><td>NACE MR0175 / ISO 15156</td><td>חומרים לסביבת נפט/גז חמצני (Sour Service)</td></tr>
-<tr><td>ASTM B850</td><td>Post-Coating Baking למניעת Hydrogen Embrittlement</td></tr>
-<tr><td>ISO 9223/9224</td><td>סיווג קורוזיביות אטמוספרית (C1-CX)</td></tr>
-<tr><td>ASTM D1654 / D610</td><td>הערכת דירוג קורוזיה על משטחים מצופים</td></tr></table>
-<div class="note">💡 <b>NACE MR0175</b> קריטי בתעשיית נפט/גז — קובע אילו חומרים מותרים בסביבת H₂S (Sour Service) כדי למנוע Sulfide Stress Cracking, תת-סוג של SCC.</div>
+<table>
+<tr><th>תקן</th><th>נושא</th></tr>
+<tr><td>⁦ASTM B117⁩</td><td>הפעלת תא ערפל מלח</td></tr>
+<tr><td>⁦ASTM G31⁩</td><td>טבילה במעבדה</td></tr>
+<tr><td>⁦ASTM G48⁩</td><td>⁦Pitting⁩ ו-⁦Crevice⁩ בנירוסטה, בכלוריד ברזל</td></tr>
+<tr><td>⁦ASTM G5⁩</td><td>קיטוב אנודי, שיטת ייחוס</td></tr>
+<tr><td>⁦ASTM G61⁩</td><td>קיטוב מחזורי, קורוזיה מקומית</td></tr>
+<tr><td>⁦ASTM A262⁩</td><td>קורוזיה בין-גרעינית בנירוסטה</td></tr>
+<tr><td>⁦ASTM G30, G36, G38⁩</td><td>⁦SCC⁩: דוגמת ⁦U⁩, מגנזיום כלורי רותח, טבעת ⁦C⁩</td></tr>
+<tr><td>⁦ASTM D1654⁩</td><td>הערכת ציפוי אחרי חשיפה, כולל חריץ</td></tr>
+<tr><td>⁦ASTM D610⁩</td><td>דירוג חלודה על פלדה צבועה</td></tr>
+<tr><td>⁦ASTM B850⁩</td><td>אפייה אחרי ציפוי, נגד פריכות מימן</td></tr>
+<tr><td>⁦NACE MR0175, ISO 15156⁩</td><td>חומרים לסביבת ⁦H₂S⁩ בנפט ובגז</td></tr>
+<tr><td>⁦ISO 9223⁩</td><td>דרגות קורוזיביות של האוויר, ⁦C1⁩ עד ⁦CX⁩</td></tr>
+</table>
+<div class="note">⚠️ ⁦MR0175⁩ מכסה כל סדיקה שנגרמת מ-⁦H₂S⁩, לא רק ⁦SSC⁩. הוא לא מכסה איבוד חומר מקורוזיה רגילה.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://webdesk.jsa.or.jp/link/annualbook/astm24_0302.pdf" target="_blank" rel="noopener">⁦ASTM list, Volume 03.02⁩</a>, <a href="https://www.astm.org/Standards/corrosion-and-wear-standards.html" target="_blank" rel="noopener">⁦ASTM, Corrosion standards⁩</a>, <a href="https://standards.iteh.ai/catalog/standards/astm/91c564e0-9733-4fb1-b300-e9889110da5e/astm-d1654-08" target="_blank" rel="noopener">⁦iTeh, ASTM D1654⁩</a>, <a href="https://standards.iteh.ai/catalog/standards/astm/6de9c343-7749-493d-bfdf-1cc763d6c9fe/astm-b850-98-2022" target="_blank" rel="noopener">⁦iTeh, ASTM B850⁩</a>, <a href="https://www.bsee.gov/sites/bsee.gov/files/technical-presentations/bsee/howie-nace.pdf" target="_blank" rel="noopener">⁦BSEE, MR0175⁩</a>. ל-⁦ISO 9223⁩ לא צורף מקור.</div>
 </div>
 </div>

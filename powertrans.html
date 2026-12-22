@@ -152,7 +152,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="card">
 <h1 style="font-size:28px;font-weight:800;color:var(--text);margin-bottom:10px">מדריך העברת כוח</h1>
 <p style="font-size:13px;line-height:1.9;color:var(--muted)">
-מדריך מלא להעברת כוח בין צירים: <b>חגורות V-Belt וטיימינג</b>, <b>שרשראות גלגלת</b> (ANSI/ISO), <b>צירופי ציר</b> (קשיח וגמיש), <b>חריצי מפתח וספליינים</b>, ומצמדים/בלמים — עם מחשבונים אינטראקטיביים חיים.
+מדריך מלא להעברת כוח בין צירים: <b>חגורות V-Belt וטיימינג</b>, <b>שרשראות גלגלת</b> (ANSI/ISO), <b>צירופי ציר</b> (קשיח וגמיש), <b>חריצי שגם וספליינים</b>, ומצמדים/בלמים — עם מחשבונים אינטראקטיביים חיים.
 </p>
 </div>
 
@@ -163,7 +163,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <span style="font-size:36px">⛓️</span>
   <div>
     <div style="font-size:20px;font-weight:800;color:var(--blue)">העברת כוח</div>
-    <div style="font-size:12px;color:var(--muted)">חגורות · שרשראות · צירופים · חריצי מפתח · ספליינים · מצמדים · מחשבונים</div>
+    <div style="font-size:12px;color:var(--muted)">חגורות · שרשראות · צירופים · חריצי שגם · ספליינים · מצמדים · מחשבונים</div>
   </div>
 </div>
 </div>
@@ -172,7 +172,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <button class="pt-tab active" onclick="showPT('belts',this)">🔗 חגורות</button>
   <!--figs:pt26b-btn--><!--/figs:pt26b-btn--><button class="pt-tab" onclick="showPT('chains',this)">⛓️ שרשראות</button>
   <button class="pt-tab" onclick="showPT('couplings',this)">🔧 צירופים</button>
-  <!--figs:pt26c-btn--><!--/figs:pt26c-btn--><button class="pt-tab" onclick="showPT('keyways',this)">🔑 חריצי מפתח וספליינים</button>
+  <!--figs:pt26c-btn--><!--/figs:pt26c-btn--><button class="pt-tab" onclick="showPT('keyways',this)">🔑 חריצי שגם וספליינים</button>
   <button class="pt-tab" onclick="showPT('clutches',this)">🛑 מצמדים ובלמים</button>
   <button class="pt-tab" onclick="showPT('calc',this)">🧮 מחשבונים</button>
 </div>
@@ -315,15 +315,16 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="mc-title">גדלי שרשרת גלגלת ANSI</div>
 <div style="font-size:12px;line-height:1.8;color:var(--text)">
 <table style="width:100%;font-size:11px;border-collapse:collapse">
-<tr style="background:var(--card)"><th style="padding:4px 6px;text-align:right">ANSI No.</th><th>פיץ' (אינץ')</th><th>הספק מקס' @100 RPM (הערכה)</th></tr>
-<tr><td style="padding:4px 6px">40</td><td>0.500</td><td>~2 קילוואט</td></tr>
-<tr><td style="padding:4px 6px">50</td><td>0.625</td><td>~4 קילוואט</td></tr>
-<tr><td style="padding:4px 6px">60</td><td>0.750</td><td>~6 קילוואט</td></tr>
-<tr><td style="padding:4px 6px">80</td><td>1.000</td><td>~11 קילוואט</td></tr>
-<tr><td style="padding:4px 6px">100</td><td>1.250</td><td>~18 קילוואט</td></tr>
-<tr><td style="padding:4px 6px">120</td><td>1.500</td><td>~27 קילוואט</td></tr>
+<tr><th style="padding:4px 5px;text-align:right">⁦ANSI⁩</th><th style="padding:4px 5px;text-align:right">פסיעה ⁦(mm)⁩</th><th style="padding:4px 5px;text-align:right">⁦kW⁩, גלגל ⁦17⁩ שיניים</th><th style="padding:4px 5px;text-align:right">⁦kW⁩, גלגל ⁦19⁩ שיניים</th></tr>
+<tr><td style="padding:4px 5px;text-align:right">⁦40⁩</td><td style="padding:4px 5px;text-align:right">⁦12.70⁩</td><td style="padding:4px 5px;text-align:right">⁦0.60⁩</td><td style="padding:4px 5px;text-align:right">⁦0.66⁩</td></tr>
+<tr><td style="padding:4px 5px;text-align:right">⁦50⁩</td><td style="padding:4px 5px;text-align:right">⁦15.88⁩</td><td style="padding:4px 5px;text-align:right">⁦1.16⁩</td><td style="padding:4px 5px;text-align:right">⁦1.29⁩</td></tr>
+<tr><td style="padding:4px 5px;text-align:right">⁦60⁩</td><td style="padding:4px 5px;text-align:right">⁦19.05⁩</td><td style="padding:4px 5px;text-align:right">⁦1.98⁩</td><td style="padding:4px 5px;text-align:right">⁦2.22⁩</td></tr>
+<tr><td style="padding:4px 5px;text-align:right">⁦80⁩</td><td style="padding:4px 5px;text-align:right">⁦25.40⁩</td><td style="padding:4px 5px;text-align:right">⁦4.64⁩</td><td style="padding:4px 5px;text-align:right">⁦5.18⁩</td></tr>
+<tr><td style="padding:4px 5px;text-align:right">⁦100⁩</td><td style="padding:4px 5px;text-align:right">⁦31.75⁩</td><td style="padding:4px 5px;text-align:right">⁦8.89⁩</td><td style="padding:4px 5px;text-align:right">⁦9.93⁩</td></tr>
+<tr><td style="padding:4px 5px;text-align:right">⁦120⁩</td><td style="padding:4px 5px;text-align:right">⁦38.10⁩</td><td style="padding:4px 5px;text-align:right">⁦15.0⁩</td><td style="padding:4px 5px;text-align:right">⁦16.8⁩</td></tr>
 </table>
-<b>מקבילה ISO:</b> ISO 08B ≈ ANSI 40, ISO 10B ≈ ANSI 50 וכו' (פיץ' מטרי, מידות שונות מעט).
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://mech.sharif.edu/~durali/design/Chain/acahpr122001.pdf" target="_blank" rel="noopener">⁦American Chain Association, Ratings⁩</a>, <a href="https://catalog.ustsubaki.com/view/304010177/258-259/" target="_blank" rel="noopener">⁦Tsubaki, Chain selection⁩</a>. ב-⁦100 RPM⁩, שרשרת אחת, עומס חלק. הומר מכוח סוס. ⚠️ הערכים הקודמים כאן היו גבוהים פי ⁦1.8⁩ עד ⁦3.5⁩ מהדירוג ל-⁦17⁩ שיניים. בעומס עם הלמים מחלקים ב-⁦1.3⁩ עד ⁦1.5⁩.</div>
+<b>ISO:</b> ל-⁦08B⁩ ול-⁦ANSI 40⁩ אותה פסיעה, וכך גם ל-⁦10B⁩ ול-⁦ANSI 50⁩. שאר המידות שונות, ולכן לא מערבבים שרשרת וגלגל.
 </div>
 <a href="https://www.youtube.com/results?search_query=roller+chain+drive+ANSI+sprocket+selection" target="_blank" class="yt-btn">🔎 חיפוש ב-YouTube</a>
 </div>
@@ -489,33 +490,39 @@ html.light-mode .m-crater{fill:#a5672a}
 
 <!-- ═══ KEYWAYS & SPLINES ═══ -->
 <div class="pt-sec" id="pt-keyways">
-<div class="card"><div class="ctitle">🔑 חריצי מפתח וספליינים</div>
+<div class="card"><div class="ctitle">🔑 חריצי שגם וספליינים</div>
 <div class="mc-grid">
 
 <div class="mc-item">
-<div class="mc-title">מפתחות מקבילים (DIN 6885 / ANSI B17.1)</div>
+<div class="mc-title">שגמים מקבילים (DIN 6885 / ANSI B17.1)</div>
 <div style="font-size:12px;line-height:1.8;color:var(--text)">
-<b>כלל אצבע לגודל (מטרי, DIN 6885):</b><br>
+<b>מידות שגם וחריץ לפי ⁦DIN 6885-1⁩:</b><br>
 <table style="width:100%;font-size:11px;border-collapse:collapse">
-<tr style="background:var(--card)"><th style="padding:4px 6px;text-align:right">קוטר ציר (mm)</th><th>מפתח W×H (mm)</th></tr>
-<tr><td style="padding:4px 6px">10-12</td><td>4×4</td></tr>
-<tr><td style="padding:4px 6px">17-22</td><td>6×6</td></tr>
-<tr><td style="padding:4px 6px">30-38</td><td>10×8</td></tr>
-<tr><td style="padding:4px 6px">44-50</td><td>14×9</td></tr>
-<tr><td style="padding:4px 6px">58-65</td><td>18×11</td></tr>
+<tr><th style="padding:4px 5px;text-align:right">קוטר ציר</th><th style="padding:4px 5px;text-align:right">שגם</th><th style="padding:4px 5px;text-align:right">עומק בציר</th><th style="padding:4px 5px;text-align:right">עומק ברכזת</th></tr>
+<tr><td style="padding:4px 5px;text-align:right">⁦10–⁠12⁩</td><td style="padding:4px 5px;text-align:right">⁦4×4⁩</td><td style="padding:4px 5px;text-align:right">⁦2.5⁩</td><td style="padding:4px 5px;text-align:right">⁦1.8⁩</td></tr>
+<tr><td style="padding:4px 5px;text-align:right">⁦12–⁠17⁩</td><td style="padding:4px 5px;text-align:right">⁦5×5⁩</td><td style="padding:4px 5px;text-align:right">⁦3⁩</td><td style="padding:4px 5px;text-align:right">⁦2.3⁩</td></tr>
+<tr><td style="padding:4px 5px;text-align:right">⁦17–⁠22⁩</td><td style="padding:4px 5px;text-align:right">⁦6×6⁩</td><td style="padding:4px 5px;text-align:right">⁦3.5⁩</td><td style="padding:4px 5px;text-align:right">⁦2.8⁩</td></tr>
+<tr><td style="padding:4px 5px;text-align:right">⁦22–⁠30⁩</td><td style="padding:4px 5px;text-align:right">⁦8×7⁩</td><td style="padding:4px 5px;text-align:right">⁦4⁩</td><td style="padding:4px 5px;text-align:right">⁦3.3⁩</td></tr>
+<tr><td style="padding:4px 5px;text-align:right">⁦30–⁠38⁩</td><td style="padding:4px 5px;text-align:right">⁦10×8⁩</td><td style="padding:4px 5px;text-align:right">⁦5⁩</td><td style="padding:4px 5px;text-align:right">⁦3.3⁩</td></tr>
+<tr><td style="padding:4px 5px;text-align:right">⁦38–⁠44⁩</td><td style="padding:4px 5px;text-align:right">⁦12×8⁩</td><td style="padding:4px 5px;text-align:right">⁦5⁩</td><td style="padding:4px 5px;text-align:right">⁦3.3⁩</td></tr>
+<tr><td style="padding:4px 5px;text-align:right">⁦44–⁠50⁩</td><td style="padding:4px 5px;text-align:right">⁦14×9⁩</td><td style="padding:4px 5px;text-align:right">⁦5.5⁩</td><td style="padding:4px 5px;text-align:right">⁦3.8⁩</td></tr>
+<tr><td style="padding:4px 5px;text-align:right">⁦50–⁠58⁩</td><td style="padding:4px 5px;text-align:right">⁦16×10⁩</td><td style="padding:4px 5px;text-align:right">⁦6⁩</td><td style="padding:4px 5px;text-align:right">⁦4.3⁩</td></tr>
+<tr><td style="padding:4px 5px;text-align:right">⁦58–⁠65⁩</td><td style="padding:4px 5px;text-align:right">⁦18×11⁩</td><td style="padding:4px 5px;text-align:right">⁦7⁩</td><td style="padding:4px 5px;text-align:right">⁦4.4⁩</td></tr>
+<tr><td style="padding:4px 5px;text-align:right">⁦65–⁠75⁩</td><td style="padding:4px 5px;text-align:right">⁦20×12⁩</td><td style="padding:4px 5px;text-align:right">⁦7.5⁩</td><td style="padding:4px 5px;text-align:right">⁦4.9⁩</td></tr>
 </table>
-<b>אורך מפתח:</b> טיפוסית 1.0-1.5× קוטר הציר, אבל בדוק מאמצי גזירה/מגע לעומסים בפועל.
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://fasten.it/en/norms/norm/din_6885-1" target="_blank" rel="noopener">⁦Fasten.it, DIN 6885-⁠1⁩</a>, <a href="https://eclass.upatras.gr/modules/document/file.php/MECH1178/12.%20%CE%86%CE%BE%CE%BF%CE%BD%CE%B5%CF%82/Specifying%20Rectangular%20Keyways.pdf" target="_blank" rel="noopener">⁦University of Patras, Keyways⁩</a>, <a href="https://engineersedge.com/hardware/parallel_key_and_taper_keys_dimensions_15236.htm" target="_blank" rel="noopener">⁦Engineers Edge, Parallel keys⁩</a>. הכול ב-⁦mm⁩. הקוטר הוא מעל המספר הראשון ועד השני, כולל: ציר ⁦30⁩ מקבל ⁦8×7⁩. לכלל האורך לא צורף מקור.</div>
+<b>אורך שגם:</b> טיפוסית 1.0-1.5× קוטר הציר, אבל בדוק מאמצי גזירה/מגע לעומסים בפועל.
 </div>
 <a href="https://www.youtube.com/results?search_query=keyway+key+shaft+design+calculation+DIN+6885" target="_blank" class="yt-btn">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="mc-item">
-<div class="mc-title">אופני כשל מפתח</div>
+<div class="mc-title">אופני כשל שגם</div>
 <div style="font-size:12px;line-height:1.8;color:var(--text)">
-<b>כשל גזירה:</b> המפתח נגזר לרוחב חתכו — בדוק τ = F/(L×W) מול מאמץ הגזירה המותר.<br><br>
-<b>כשל מגע/מעיכה:</b> דופן המפתח או החריץ מתעוותת — בדוק σ = F/(L×H/2) מול מאמץ המגע המותר.<br><br>
-<b>בכוונה תכנונית:</b> מפתחות לרוב מתוכננים בכוונה להיות "הקישור החלש" — בגודל שיגזור לפני שרכיבים יקרים יותר (תיבת הילוכים, ציר מנוע) ניזוקים באירוע עומס-יתר. זו החלטת תכן בטיחות מכוונת ביישומים מסוימים.<br><br>
-<b>Fretting בחריץ המפתח:</b> אתר יזום עייפות נפוץ — פינות חדות בחריץ הן מרימי מאמצים (Kt עד 2-3).
+<b>כשל גזירה:</b> השגם נגזר לרוחב חתכו — בדוק τ = F/(L×W) מול מאמץ הגזירה המותר.<br><br>
+<b>כשל מגע/מעיכה:</b> דופן השגם או החריץ מתעוותת — בדוק σ = F/(L×H/2) מול מאמץ המגע המותר.<br><br>
+<b>בכוונה תכנונית:</b> שגמים לרוב מתוכננים בכוונה להיות "הקישור החלש" — בגודל שיגזור לפני שרכיבים יקרים יותר (תיבת הילוכים, ציר מנוע) ניזוקים באירוע עומס-יתר. זו החלטת תכן בטיחות מכוונת ביישומים מסוימים.<br><br>
+<b>Fretting בחריץ השגם:</b> אתר יזום עייפות נפוץ — פינות חדות בחריץ הן מרימי מאמצים (Kt עד 2-3).
 </div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=coupling%20failure%20modes%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
@@ -523,8 +530,8 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="mc-item">
 <div class="mc-title">ספליינים (DIN 5480 / ANSI B92.1)</div>
 <div style="font-size:12px;line-height:1.8;color:var(--text)">
-<b>ספליינים אבולוטיים:</b> כמו שיני גלגל פנימיות/חיצוניות קטנות. מפזרים עומס על שיניים רבות (לעומת מפתח בודד) → קיבולת מומנט גבוהה בהרבה באותו קוטר.<br><br>
-<b>יתרונות מול מפתחות:</b><br>
+<b>ספליינים אבולוטיים:</b> כמו שיני גלגל פנימיות/חיצוניות קטנות. מפזרים עומס על שיניים רבות (לעומת שגם בודד) → קיבולת מומנט גבוהה בהרבה באותו קוטר.<br><br>
+<b>יתרונות מול שגמים:</b><br>
 • מרכוז עצמי (אין אקסצנטריות)<br>
 • צפיפות מומנט גבוהה יותר<br>
 • עמידות עייפות טובה יותר (אין מרים אחד של מאמץ)<br>
@@ -538,10 +545,10 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="mc-item">
 <div class="mc-title">התאמת לחץ/הידוק כאלטרנטיבה</div>
 <div style="font-size:12px;line-height:1.8;color:var(--text)">
-לחיבורים קבועים או חצי-קבועים ללא מפתח כלל:<br><br>
+לחיבורים קבועים או חצי-קבועים ללא שגם כלל:<br><br>
 <b>הידוק לחץ:</b> כוח מכני להרכבה — ראה עמוד הסובלנויות לחישובי התאמה (H7/p6, H7/s6 וכו').<br><br>
 <b>הידוק תרמי (Shrink Fit):</b> חימום הרכזת (או קירור הציר) לרווח התפשטות תרמית בהרכבה, ואז זה ננעל בהידוק בטמפ' חדר — ראה עמוד העומסים למחשבון ΔT.<br><br>
-<b>יתרון:</b> אפס backlash, אין ריכוז מאמצים מחריץ מפתח.<br>
+<b>יתרון:</b> אפס backlash, אין ריכוז מאמצים מחריץ שגם.<br>
 <b>חיסרון:</b> לא ניתן לפירוק בקלות; דורש בקרת סבילות הדוקה.
 </div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=press%20fit%20interference%20fit%20shaft%20hub%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
@@ -628,13 +635,13 @@ html.light-mode .m-crater{fill:#a5672a}
 </div>
 
 <div class="mc-item">
-<div class="mc-title">מאמץ גזירה ומגע במפתח</div>
+<div class="mc-title">מאמץ גזירה ומגע בשגם</div>
 <div class="cg">
 <div><label>מומנט (N·m)</label><input id="pt-t" type="number" value="50" oninput="calcPTKey()"></div>
 <div><label>קוטר ציר (mm)</label><input id="pt-sd" type="number" value="25" oninput="calcPTKey()"></div>
-<div><label>רוחב מפתח (mm)</label><input id="pt-kw" type="number" value="8" oninput="calcPTKey()"></div>
-<div><label>גובה מפתח (mm)</label><input id="pt-kh" type="number" value="7" oninput="calcPTKey()"></div>
-<div><label>אורך מפתח (mm)</label><input id="pt-kl" type="number" value="30" oninput="calcPTKey()"></div>
+<div><label>רוחב שגם (mm)</label><input id="pt-kw" type="number" value="8" oninput="calcPTKey()"></div>
+<div><label>גובה שגם (mm)</label><input id="pt-kh" type="number" value="7" oninput="calcPTKey()"></div>
+<div><label>אורך שגם (mm)</label><input id="pt-kl" type="number" value="30" oninput="calcPTKey()"></div>
 </div>
 <div class="pt-res" id="pt-key-r">—</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=key%20shear%20bearing%20stress%20calculation%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
@@ -692,7 +699,7 @@ function calcPTKey(){
   const F=(t*1000)/(d/2);
   const tauShear=F/(l*w);
   const sigBearing=F/(l*(h/2));
-  document.getElementById('pt-key-r').innerHTML=`<b>כוח מועבר:</b> ${F.toFixed(0)} N<br><b>מאמץ גזירה:</b> ${tauShear.toFixed(1)} MPa<br><b>מאמץ מגע:</b> ${sigBearing.toFixed(1)} MPa<br><span style="color:var(--muted);font-size:11px">השווה למאמץ גזירה מותר (~0.4×Sy) ומגע (~0.9×Sy) של חומר המפתח.</span>`;
+  document.getElementById('pt-key-r').innerHTML=`<b>כוח מועבר:</b> ${F.toFixed(0)} N<br><b>מאמץ גזירה:</b> ${tauShear.toFixed(1)} MPa<br><b>מאמץ מגע:</b> ${sigBearing.toFixed(1)} MPa<br><span style="color:var(--muted);font-size:11px">השווה למאמץ גזירה מותר (~0.4×Sy) ומגע (~0.9×Sy) של חומר השגם.</span>`;
 }
 
 function calcPTEnergy(){

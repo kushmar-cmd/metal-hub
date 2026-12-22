@@ -256,14 +256,17 @@ A critical rule many overlook: <b>it's not only the potential difference that ma
 <div style="font-family:monospace;background:var(--surface);border-radius:8px;padding:12px;font-size:13px;color:var(--text);margin-bottom:10px">
 PREN = %Cr + 3.3&#215;%Mo + 16&#215;%N
 </div>
-<table><tr><th>Alloy</th><th>PREN</th><th>Use</th></tr>
-<tr><td>SS 304</td><td>~18</td><td>Interior, food</td></tr>
-<tr><td>SS 316L</td><td>~24</td><td>Light marine, chemical</td></tr>
-<tr><td>SS 317L</td><td>~30</td><td>Medium marine</td></tr>
-<tr><td>SS 2205 Duplex</td><td>~35</td><td>Marine, oil/gas</td></tr>
-<tr><td>904L</td><td>~36</td><td>Acid</td></tr>
-<tr><td>SS 2507 Super</td><td>&gt;40</td><td>Severe marine</td></tr>
-<tr><td>Hastelloy C276</td><td>~70+</td><td>Everything</td></tr></table>
+<table>
+<tr><th>Steel</th><th>PREN</th><th>Use</th></tr>
+<tr><td>304</td><td>18</td><td>Indoors, food</td></tr>
+<tr><td>316L</td><td>24–⁠26</td><td>Coast in a cold climate, mild chemicals</td></tr>
+<tr><td>317</td><td>30</td><td>Chemicals</td></tr>
+<tr><td>2205</td><td>34</td><td>Sea, oil and gas</td></tr>
+<tr><td>904L</td><td>34–⁠35</td><td>Acids</td></tr>
+<tr><td>254 SMO</td><td>43</td><td>Sea in a hot climate</td></tr>
+<tr><td>2507</td><td>42–⁠43</td><td>Sea in a hot climate</td></tr>
+</table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://jpt.spe.org/how-optimize-tubing-material-selections-using-pren-value" target="_blank" rel="noopener">JPT, PREN</a>, <a href="https://www.atlassteels.com.au/documents/TN2-0506-pitting%20&amp;%20crevice%20corrosion.pdf" target="_blank" rel="noopener">Atlas Steels, Tech Note 2</a>, <a href="https://langleyalloys.com/?p=37853" target="_blank" rel="noopener">Langley Alloys, PREN</a>. The value of 304 is computed from 18% chromium without nitrogen. The uses of 304, 317, 904L and 2205 are examples without a source. PREN is for stainless steels, so the nickel alloy C276 was removed.</div>
 <div class="note">Above PREN 32 a steel may resist pitting in seawater, but only under good conditions. Seawater service usually calls for above PREN 40, because crevice corrosion is a risk too, per <a href="https://en.wikipedia.org/wiki/Pitting_resistance_equivalent_number" target="_blank" rel="noopener">Wikipedia</a>. <a href="https://www.youtube.com/results?search_query=pitting%20crevice%20corrosion%20stainless%20steel%20identification%20examples" target="_blank" class="yt-btn">🔎 Search YouTube</a></div></div>
 <div class="card"><div class="ctitle">🧮 PREN calculator</div><p style="font-size:13px;line-height:1.9">A calculator that takes Cr, Mo, N and W percentages and computes PREN is in the drawings and examples tab. <a href="#sub=figs" onclick="var b=document.querySelector('[onclick*=&quot;showCorr(\'figs\'&quot;]');if(b)b.click();var c=document.querySelector('[data-fig=&quot;pren-ex&quot;]');if(c){c.scrollIntoView({block:'start'});window.scrollBy(0,-70);}return false" style="color:var(--blue);font-weight:700">Open the calculator</a></p></div>
 <div class="card"><div class="ctitle">&#127777;&#65039; Critical Pitting Temperature (CPT)</div>
@@ -507,15 +510,20 @@ html.light-mode .m-crater{fill:#a5672a}
 <div style="font-size:13px;line-height:1.9;color:var(--muted)">
 Accelerated tests simulate years of environmental exposure in just a few weeks — an essential tool for approving a material/coating before series production.
 </div></div>
-<div style="overflow-x:auto"><table><tr><th>Method</th><th>Standard</th><th>Typical Duration</th><th>Simulates</th></tr>
-<tr><td>Salt Spray (Fog) Test</td><td>ASTM B117</td><td>24-1000+ hours</td><td>Marine/salt environment</td></tr>
-<tr><td>Cyclic Corrosion Test (CCT)</td><td>ASTM D5894 / GMW14872</td><td>Weeks</td><td>Cyclic humidity/dry/salt — more realistic</td></tr>
-<tr><td>Immersion Test</td><td>ASTM G31</td><td>Days-weeks</td><td>Continuous immersion in a chemical/solution</td></tr>
-<tr><td>Potentiodynamic Polarization</td><td>ASTM G5 / G61</td><td>Hours</td><td>Electrical measurement — precise corrosion rate</td></tr>
-<tr><td>Pitting Resistance (FeCl&#8323;)</td><td>ASTM G48</td><td>72 hours</td><td>Pitting/crevice resistance in stainless steel</td></tr>
-<tr><td>Intergranular Corrosion Test</td><td>ASTM A262</td><td>Days</td><td>Sensitization susceptibility in SS welds</td></tr>
-<tr><td>Stress Corrosion Test</td><td>ASTM G30 / G36</td><td>Days-weeks</td><td>SCC under sustained stress</td></tr>
-<tr><td>Humidity/Condensation Test</td><td>ASTM D2247</td><td>Days</td><td>Constant high humidity (100% RH)</td></tr></table></div>
+<div style="overflow-x:auto"><table>
+<tr><th>Test</th><th>Standard</th><th>What you get</th></tr>
+<tr><td>Salt spray</td><td>ASTM B117</td><td>Comparison of coatings. Not a forecast in years</td></tr>
+<tr><td>Cyclic: salt fog and UV</td><td>ASTM D5894</td><td>Closer to outdoors, for painted steel</td></tr>
+<tr><td>Immersion</td><td>ASTM G31</td><td>Mass loss and corrosion rate in a solution</td></tr>
+<tr><td>Anodic polarization</td><td>ASTM G5</td><td>A polarization curve by a reference method</td></tr>
+<tr><td>Cyclic polarization</td><td>ASTM G61</td><td>Susceptibility to localized corrosion</td></tr>
+<tr><td>Ferric chloride</td><td>ASTM G48</td><td>Pitting and crevice in stainless steel</td></tr>
+<tr><td>Intergranular</td><td>ASTM A262</td><td>Susceptibility of austenitic stainless</td></tr>
+<tr><td>SCC, U-bend</td><td>ASTM G30</td><td>Cracking under stress</td></tr>
+<tr><td>SCC, boiling magnesium chloride</td><td>ASTM G36</td><td>Cracking under stress, extreme conditions</td></tr>
+<tr><td>Humidity</td><td>ASTM D2247</td><td>Coating resistance at 100% humidity</td></tr>
+</table></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www.astm.org/Standards/corrosion-and-wear-standards.html" target="_blank" rel="noopener">ASTM, Corrosion standards</a>, <a href="https://webdesk.jsa.or.jp/link/annualbook/astm24_0302.pdf" target="_blank" rel="noopener">ASTM list, Volume 03.02</a>, <a href="https://standards.iteh.ai/catalog/standards/astm/4bad00f3-392b-45c0-928c-47d85f857388/astm-g31-21" target="_blank" rel="noopener">iTeh, ASTM G31</a>, <a href="https://store.astm.org/d5894-16.html" target="_blank" rel="noopener">ASTM D5894</a>, <a href="https://standards.iteh.ai/catalog/standards/astm/91c564e0-9733-4fb1-b300-e9889110da5e/astm-d1654-08" target="_blank" rel="noopener">iTeh, ASTM D1654</a>. The test durations that were here were not verified and were removed: the specification or the order sets the duration.</div>
 <div class="note">&#9888;&#65039; <b>The correlation between salt spray and field performance is not linear!</b> "500 hours salt spray" is a relative measure for comparing materials/coatings — not a direct prediction of actual service life in a real environment.</div>
 
 <div class="machine-grid">
@@ -556,18 +564,23 @@ Accelerated tests simulate years of environmental exposure in just a few weeks �
 <!-- ============ STANDARDS (new) ============ -->
 <div id="corr-standards" class="corr-sec">
 <div class="card"><div class="ctitle">&#128203; Key Corrosion Standards</div></div>
-<table><tr><th>Standard</th><th>Topic</th></tr>
-<tr><td>ASTM B117</td><td>Salt Spray (Fog) Testing — the most common test</td></tr>
-<tr><td>ASTM G31</td><td>Laboratory Immersion Corrosion Testing</td></tr>
-<tr><td>ASTM G48</td><td>Pitting and Crevice Corrosion Resistance (FeCl&#8323;)</td></tr>
-<tr><td>ASTM G5 / G61</td><td>Potentiodynamic Polarization Measurements</td></tr>
-<tr><td>ASTM A262</td><td>Intergranular Attack Susceptibility (Stainless)</td></tr>
-<tr><td>ASTM G30 / G36 / G38</td><td>Stress Corrosion Cracking Testing</td></tr>
-<tr><td>NACE MR0175 / ISO 15156</td><td>Materials for sour oil/gas environments (Sour Service)</td></tr>
-<tr><td>ASTM B850</td><td>Post-Coating Baking to prevent hydrogen embrittlement</td></tr>
-<tr><td>ISO 9223/9224</td><td>Atmospheric corrosivity classification (C1-CX)</td></tr>
-<tr><td>ASTM D1654 / D610</td><td>Corrosion rating evaluation on coated surfaces</td></tr></table>
-<div class="note">&#128161; <b>NACE MR0175</b> is critical in the oil/gas industry — it determines which materials are permitted in H&#8322;S environments (sour service) to prevent sulfide stress cracking, a subtype of SCC.</div>
+<table>
+<tr><th>Standard</th><th>Topic</th></tr>
+<tr><td>ASTM B117</td><td>Operating a salt spray cabinet</td></tr>
+<tr><td>ASTM G31</td><td>Laboratory immersion</td></tr>
+<tr><td>ASTM G48</td><td>Pitting and crevice in stainless steel, in ferric chloride</td></tr>
+<tr><td>ASTM G5</td><td>Anodic polarization, reference method</td></tr>
+<tr><td>ASTM G61</td><td>Cyclic polarization, localized corrosion</td></tr>
+<tr><td>ASTM A262</td><td>Intergranular corrosion in stainless steel</td></tr>
+<tr><td>ASTM G30, G36, G38</td><td>SCC: U-bend, boiling magnesium chloride, C-ring</td></tr>
+<tr><td>ASTM D1654</td><td>Rating a coating after exposure, with a scribe</td></tr>
+<tr><td>ASTM D610</td><td>Rating rust on painted steel</td></tr>
+<tr><td>ASTM B850</td><td>Baking after plating, against hydrogen embrittlement</td></tr>
+<tr><td>NACE MR0175, ISO 15156</td><td>Materials for H₂S in oil and gas</td></tr>
+<tr><td>ISO 9223</td><td>Corrosivity classes of the air, C1 to CX</td></tr>
+</table>
+<div class="note">⚠️ MR0175 covers every cracking mechanism caused by H₂S, not only SSC. It does not cover metal loss from ordinary corrosion.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://webdesk.jsa.or.jp/link/annualbook/astm24_0302.pdf" target="_blank" rel="noopener">ASTM list, Volume 03.02</a>, <a href="https://www.astm.org/Standards/corrosion-and-wear-standards.html" target="_blank" rel="noopener">ASTM, Corrosion standards</a>, <a href="https://standards.iteh.ai/catalog/standards/astm/91c564e0-9733-4fb1-b300-e9889110da5e/astm-d1654-08" target="_blank" rel="noopener">iTeh, ASTM D1654</a>, <a href="https://standards.iteh.ai/catalog/standards/astm/6de9c343-7749-493d-bfdf-1cc763d6c9fe/astm-b850-98-2022" target="_blank" rel="noopener">iTeh, ASTM B850</a>, <a href="https://www.bsee.gov/sites/bsee.gov/files/technical-presentations/bsee/howie-nace.pdf" target="_blank" rel="noopener">BSEE, MR0175</a>. No source is attached for ISO 9223.</div>
 </div>
 
 
@@ -603,7 +616,7 @@ function toggleTheme(){
 </script>
 <script src="/analytics.js" defer></script>
 <script src="/menu.js?v=13" defer></script><script src="/gsearch.js?v=4" defer></script>
-<script src="/en/search.js?v=36" defer></script>
+<script src="/en/search.js?v=37" defer></script>
 <script src="/a11y.js?v=6" defer></script>
 <script src="/a11y-fix.js?v=8" defer></script>
 </body>
