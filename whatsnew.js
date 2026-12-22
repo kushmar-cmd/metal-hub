@@ -12,6 +12,11 @@
    "en": "Values checked against sources",
    "items": [
     {
+     "he": "מקורות שלא נפתחים: בדף הציפויים וב-⁦13⁩ דפים נוספים הוחלפו קישורים ל-⁦Scribd⁩ במקורות פתוחים, רובם של גופי תקינה, יצרנים ואוניברסיטאות",
+     "en": "Sources that do not open: on the coatings page and 13 more pages, Scribd links were replaced with open sources, most of them from standards bodies, makers and universities",
+     "u": "coatings.html"
+    },
+    {
      "he": "תקני ציפוי ומחברים, תיקון בטיחות: ⁦DEF STAN 03-2⁩ ו-⁦03-5⁩, ⁦MS21250⁩, ⁦AMS 2460⁩ ו-⁦AMS 5662⁩ הופיעו עם תיאור שגוי, והזמנה לפיהם הייתה נותנת מוצר אחר. תוקן גם זמן ההתחלה של אפיית מימן",
      "en": "Coating and fastener standards, safety correction: DEF STAN 03-2 and 03-5, MS21250, AMS 2460 and AMS 5662 had wrong descriptions, and ordering by them would have given a different product. The start time for a hydrogen bake was corrected too",
      "u": "standards.html"
