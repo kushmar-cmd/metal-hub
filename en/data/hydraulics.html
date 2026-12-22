@@ -58,13 +58,14 @@
 <div class="mc-title" style="color:var(--blue)">Typical Operating Pressures</div>
 <table style="font-size:11px;margin-top:6px">
 <tr><th>System</th><th>Pressure (bar)</th></tr>
-<tr><td>Industrial pneumatics</td><td>4-8</td></tr>
-<tr><td>Light mobile hydraulics</td><td>150-180</td></tr>
-<tr><td>Mobile hydraulics (excavators)</td><td>250-350</td></tr>
-<tr><td>Industrial hydraulics</td><td>140-210</td></tr>
-<tr><td>Hydraulic presses</td><td>300-700</td></tr>
-<tr><td>Aerospace systems</td><td>210-280 bar</td></tr>
+<tr><td>Plant pneumatics</td><td>4–⁠8</td></tr>
+<tr><td>Workholding</td><td>70, 350, and up to 500</td></tr>
+<tr><td>Machine tools and plant</td><td>100–⁠210</td></tr>
+<tr><td>Excavators and heavy mobile</td><td>350 on average</td></tr>
+<tr><td>Presses</td><td>Up to 700</td></tr>
+<tr><td>Aircraft</td><td>206, and 345 in newer ones</td></tr>
 </table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www.carrlane.com/engineering-resources/technical-information/power-workholding/design-information/operating-pressure" target="_blank" rel="noopener">Carr Lane, Workholding pressure</a>, <a href="https://kindle-tech.com/faqs/what-is-considered-high-pressure-for-hydraulics" target="_blank" rel="noopener">Kintek, Pressure ranges</a>, <a href="https://www.machinerylubrication.com/Articles/Print/1287" target="_blank" rel="noopener">Machinery Lubrication, Mobile pressure</a>, <a href="https://rd.springer.com/chapter/10.1007/978-94-015-9427-1_3" target="_blank" rel="noopener">Springer, Hydraulic control systems</a>, <a href="https://www.fzt.haw-hamburg.de/pers/Scholz/materialFS/FS-Notes-ATA29.pdf" target="_blank" rel="noopener">HAW Hamburg, ATA 29</a>. No source is attached for pneumatics. The allowed pressure follows the weakest component in the circuit.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20system%20typical%20operating%20pressures%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -246,17 +247,18 @@ Reservoir → Suction filter → Pump → Relief valve (protection) → Directio
 <div class="mc-title" style="color:var(--blue)">Full Valve Table</div>
 <table style="font-size:11px;margin-top:6px">
 <tr><th>Valve</th><th>Function</th><th>Note</th></tr>
-<tr><td><b>Relief Valve</b></td><td>Limits maximum pressure</td><td>First line of protection — mandatory in every circuit</td></tr>
-<tr><td><b>Check Valve</b></td><td>One-direction flow</td><td>Cracking 0.3-3 bar</td></tr>
-<tr><td><b>Pilot Operated Check</b></td><td>Load Holding lock</td><td>Prevents piston drift</td></tr>
-<tr><td><b>Directional Valve 4/3</b></td><td>Piston direction — 4 ports 3 positions</td><td>Closed/Open/Float/Tandem</td></tr>
-<tr><td><b>Flow Control</b></td><td>Flow/speed regulation</td><td>Meter-In / Meter-Out</td></tr>
-<tr><td><b>Pressure Reducing</b></td><td>Reduces pressure for a secondary circuit</td><td>Normally open</td></tr>
-<tr><td><b>Sequence Valve</b></td><td>Triggers action B after A</td><td>By pressure threshold</td></tr>
-<tr><td><b>Counterbalance Valve</b></td><td>Supports a hanging load</td><td>Prevents free fall</td></tr>
-<tr><td><b>Proportional Valve</b></td><td>Continuous electrical control</td><td>±5% hysteresis</td></tr>
-<tr><td><b>Servo Valve</b></td><td>High precision with feedback</td><td>±0.1% — simulators</td></tr>
+<tr><td>Relief Valve</td><td>Limits the maximum pressure</td><td>Mandatory in every circuit with a pump</td></tr>
+<tr><td>Check Valve</td><td>Flow in one direction</td><td>Cracking pressure is set by the spring, per catalog</td></tr>
+<tr><td>Pilot Operated Check</td><td>Holds a load in place</td><td>Opens only with pilot pressure</td></tr>
+<tr><td>Directional 4/3</td><td>Piston direction</td><td>4 ports, 3 positions. Choose the center position</td></tr>
+<tr><td>Flow Control</td><td>Sets speed</td><td>Meter-In or Meter-Out</td></tr>
+<tr><td>Pressure Reducing</td><td>Low pressure for a branch</td><td>Normally open</td></tr>
+<tr><td>Sequence Valve</td><td>A second action after the first</td><td>Opens at a set pressure</td></tr>
+<tr><td>Counterbalance</td><td>Stops a hanging load from falling</td><td>Mounted at the cylinder</td></tr>
+<tr><td>Proportional Valve</td><td>Continuous electric control</td><td>Overlap of 3% or more, so there is a dead zone at center</td></tr>
+<tr><td>Servo Valve</td><td>Precise control with feedback</td><td>Almost no overlap. Needs cleaner oil</td></tr>
 </table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://en.wikipedia.org/wiki/Hydraulic_machinery" target="_blank" rel="noopener">Wikipedia, Hydraulic machinery</a>, <a href="https://www.hydraulicspneumatics.com/controls-instrumentation/questions-answered-electrohydraulic-control" target="_blank" rel="noopener">Hydraulics &amp; Pneumatics, Servo and proportional</a>, <a href="https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%203/Lecture%2022.pdf" target="_blank" rel="noopener">NPTEL, Proportional valves</a>. The gap between proportional and servo has narrowed, so compare hysteresis and response in the model data sheet.</div>
 <a href="https://www.youtube.com/results?search_query=hydraulic%20valve%20types%20explained%20directional%20relief" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
 
 <div class="machine-card">
@@ -284,19 +286,16 @@ Reservoir → Suction filter → Pump → Relief valve (protection) → Directio
 <div class="machine-card" style="grid-column:span 2">
 <div class="mc-title" style="color:var(--blue)">Viscosity Grades — ISO VG</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>ISO VG</th><th>cSt @40°C</th><th>Hydraulics</th><th>Gear</th></tr>
-<tr><td>VG 10</td><td>10</td><td>Cold systems</td><td>—</td></tr>
-<tr><td>VG 22</td><td>22</td><td>Light-duty tools</td><td>—</td></tr>
-<tr><td><b style="color:var(--orange)">VG 32 ★</b></td><td>32</td><td>Standard hydraulics</td><td>—</td></tr>
-<tr><td><b style="color:var(--orange)">VG 46 ★</b></td><td>46</td><td>Medium hydraulics (most common)</td><td>—</td></tr>
-<tr><td>VG 68</td><td>68</td><td>Heavy-duty hydraulics</td><td>—</td></tr>
-<tr><td>VG 100</td><td>100</td><td>Lathes</td><td>Light gear</td></tr>
-<tr><td>VG 150</td><td>150</td><td>—</td><td>Medium gear</td></tr>
-<tr><td>VG 220</td><td>220</td><td>—</td><td>Heavy gear (automotive)</td></tr>
-<tr><td>VG 320</td><td>320</td><td>—</td><td>Industrial gear</td></tr>
-<tr><td>VG 680</td><td>680</td><td>—</td><td>Gearbox — mill drive</td></tr>
+<tr><th>ISO VG</th><th>cSt at 40°C</th><th>Oil temperature for 36–⁠16 cSt</th><th>Where</th></tr>
+<tr><td>VG 22</td><td>22</td><td>27–⁠50°C</td><td>Cold environment</td></tr>
+<tr><td>VG 32</td><td>32</td><td>37–⁠60°C</td><td>Ambient up to 35°C</td></tr>
+<tr><td>VG 46</td><td>46</td><td>46–⁠71°C</td><td>Ambient up to 45°C. The common one</td></tr>
+<tr><td>VG 68</td><td>68</td><td>Up to about 75°C</td><td>Hot oil, axial piston pump</td></tr>
+<tr><td>VG 100</td><td>100</td><td>—</td><td>Gear pump in a hot environment</td></tr>
+<tr><td>VG 150–⁠680</td><td>150–⁠680</td><td>—</td><td>Gearboxes, per the gearbox maker</td></tr>
 </table>
-<div class="tip-box">▸ Choose VG so viscosity at operating temperature is 16-36cSt at the pump<br>▸ High Viscosity Index (VI) = less sensitive to temperature changes</div>
+<div class="tip-box">▸ 16–⁠36 cSt is the optimum range for an axial piston pump. For bearing life keep at least 25 cSt<br>▸ A high viscosity index (VI): viscosity changes less with temperature</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://palfinger.com/en/services/lubricants/premium-hydraulicoil" target="_blank" rel="noopener">PALFINGER, Hydraulic oil</a>, <a href="https://www.machinerylubrication.com/Articles/Print/772?id=772" target="_blank" rel="noopener">Machinery Lubrication, Viscosity</a>, <a href="https://www.idemitsu.com/en/business/lube/select/operation/index.html" target="_blank" rel="noopener">Idemitsu, Hydraulic oil</a>. The temperatures for VG 22 to 46 are computed from data of an oil with a VI of 142. For a regular oil the range is narrower. No source is attached for the gearbox row.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20oil%20viscosity%20grade%20ISO%20VG%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -372,11 +371,12 @@ Reservoir → Suction filter → Pump → Relief valve (protection) → Directio
 <div class="mc-title" style="color:var(--blue)">Filters — Filtration</div>
 <table style="font-size:11px;margin-top:6px">
 <tr><th>Location</th><th>Rating (μm)</th><th>Function</th></tr>
-<tr><td>Suction</td><td>100-150</td><td>Pump protection from debris</td></tr>
-<tr><td>Pressure</td><td>10-25</td><td>Protects sensitive valves</td></tr>
-<tr><td>Return</td><td>10-25</td><td>Catches component wear debris</td></tr>
-<tr><td>Off-Line/Kidney</td><td>3-6</td><td>Continuous cleaning — critical systems</td></tr>
+<tr><td>Suction</td><td>74–⁠149</td><td>Coarse on purpose: a fine filter causes cavitation</td></tr>
+<tr><td>Pressure</td><td>3–⁠10</td><td>Protects the valves after it</td></tr>
+<tr><td>Return</td><td>Usually 10</td><td>Catches wear before the tank</td></tr>
+<tr><td>Separate loop (Kidney)</td><td>3–⁠10</td><td>The finest, runs without a stop</td></tr>
 </table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://machinerylubrication.com/Articles/Print/31433?id=31433" target="_blank" rel="noopener">Machinery Lubrication, Filtration</a>, <a href="https://machinerylubrication.com/Articles/Print/26929?id=26929" target="_blank" rel="noopener">Machinery Lubrication, Filter location</a>, <a href="https://www.filtermart.com/blogs/hydraulic-filter-guide-types-micron-ratings" target="_blank" rel="noopener">Filter Mart, Micron ratings</a>. A micron rating without a β ratio does not say how much is caught. Ask for a β of at least 75 at the required size.</div>
 <a href="https://www.youtube.com/results?search_query=hydraulic%20filter%20how%20it%20works%20cutaway" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
 
 <div class="machine-card">

@@ -225,16 +225,19 @@ tan(2θp) = 2τ / σ
 <!-- ============ KT ============ -->
 <div id="str-kt" class="str-sec">
 <div class="card"><div class="ctitle">📊 Kt — Common Stress Concentration Factors</div>
-<table><tr><th>Geometry</th><th>Kt Bending</th><th>Kt Torsion</th><th>Kt Tension</th><th>Notes</th></tr>
-<tr><td>Round notch (r/d=0.1)</td><td>1.8</td><td>1.5</td><td>2.0</td><td>↑ r → ↓ Kt</td></tr>
-<tr><td>Round notch (r/d=0.05)</td><td>2.3</td><td>1.8</td><td>2.5</td><td>Small r = large Kt</td></tr>
-<tr><td>Keyway</td><td>2.0–2.5</td><td>2.5–3.0</td><td>—</td><td>End-milled keyway</td></tr>
-<tr><td>Through hole (round)</td><td>2.5</td><td>—</td><td>3.0</td><td>Infinite plate</td></tr>
-<tr><td>Diameter step (r/d=0.1)</td><td>1.5</td><td>1.3</td><td>1.6</td><td>D/d=2</td></tr>
-<tr><td>Diameter step (r/d=0.02)</td><td>2.2</td><td>1.8</td><td>2.3</td><td>Small r — dangerous!</td></tr>
-<tr><td>Rectangular internal notch</td><td>3.0–4.0</td><td>2.5–3.5</td><td>3.5–4.5</td><td>Worst case!</td></tr>
+<table>
+<tr><th>Geometry</th><th>Bending</th><th>Tension</th><th>Torsion</th></tr>
+<tr><td>Shaft step, D/d = 1.2, r/d = 0.05</td><td>1.95</td><td>2.02</td><td>—</td></tr>
+<tr><td>Shaft step, D/d = 1.2, r/d = 0.1</td><td>1.64</td><td>1.69</td><td>—</td></tr>
+<tr><td>Shaft step, D/d = 1.2, r/d = 0.2</td><td>1.43</td><td>1.46</td><td>—</td></tr>
+<tr><td>Shaft step, D/d = 1.4, r/d = 0.1</td><td>1.71</td><td>1.82</td><td>—</td></tr>
+<tr><td>Shaft step, D/d = 1.4, r/d = 0.2</td><td>1.45</td><td>1.53</td><td>—</td></tr>
+<tr><td>Keyseat, end mill</td><td>2.26</td><td>2.81</td><td>2.20</td></tr>
+<tr><td>Keyseat, sled runner</td><td>2.02</td><td>2.16</td><td>2.22</td></tr>
+<tr><td>Small hole in a wide plate</td><td>—</td><td>3</td><td>—</td></tr>
 </table>
-<div class="note">↑ r (transition radius) → ↓ Kt → ↑ fatigue life. Always use a fillet at diameter steps!</div>
+<div class="note">Doubling the radius is the cheap way to cut stress. ⚠️ Peterson’s curves for steps are up to 24% below the true value, per FEA by the University of Tulsa. For a critical part add margin or calculate. In torsion a step concentrates less stress than in bending: take the value from the AmesWeb calculator.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://peer.asee.org/57831.pdf" target="_blank" rel="noopener">ASEE, Roark equations</a>, <a href="https://amesweb.info/StressConcentrationFactor/SteppedShaftWithShoulderFillet.aspx" target="_blank" rel="noopener">AmesWeb, Shoulder fillet</a>, <a href="https://peer.asee.org/stress-concentration-factors-due-to-typical-geometric-discontinuities-for-shaft-design-by-numerical-simulation.pdf" target="_blank" rel="noopener">ASEE 2013, Key seats</a>, <a href="https://en.wikipedia.org/wiki/Stress_concentration" target="_blank" rel="noopener">Wikipedia, Stress concentration</a>, <a href="https://www.machinedesign.com/additive-3d-printing/fea-and-simulation/article/21832451/shoulder-fillet-stresses-finesse" target="_blank" rel="noopener">Machine Design, Shoulder fillets</a>. The step values are computed from the Roark equations in the sources. The keyseats are for a corner radius to key width ratio of 0.083.</div>
 </div>
 
 <div class="card"><div class="ctitle">🎯 Kf — Fatigue Stress Concentration Factor (Notch Sensitivity)</div>
@@ -402,11 +405,14 @@ Slenderness Ratio = K×L / r &nbsp;&nbsp; (r = √(I/A))
 <div style="font-size:13px;line-height:1.9">
 The model is divided into thousands of small "elements" (Tet4/Tet10/Hex8) where the stress equations are solved individually and joined together.
 </div>
-<table style="margin-top:8px"><tr><th>Element Type</th><th>Speed</th><th>Accuracy</th><th>Use</th></tr>
-<tr><td>Tet4 (simple tetrahedron)</td><td>Fast</td><td>Low</td><td>Quick initial mesh</td></tr>
-<tr><td>Tet10 (2nd-order tetrahedron)</td><td>Moderate</td><td>Good</td><td>The standard for complex geometry</td></tr>
-<tr><td>Hex8/Hex20 (hexahedron)</td><td>Slow (manual meshing)</td><td>Excellent</td><td>Most accurate — hard to auto-mesh</td></tr></table>
-<div class="note">Mesh Convergence: refine the mesh size until the result stops changing (±5%). Local refinement at stress concentration zones (holes, radii)!</div>
+<table style="margin-top:8px">
+<tr><th>Element type</th><th>Accuracy</th><th>When to use</th></tr>
+<tr><td>Tet4, simple tetrahedron</td><td>Low: too stiff</td><td>Only as filler, far from the area checked</td></tr>
+<tr><td>Tet10, second order</td><td>Good</td><td>Complex geometry, automatic mesh</td></tr>
+<tr><td>Hex8, Hex20, bricks</td><td>Best for the element count</td><td>A simple shape that can be split into bricks</td></tr>
+</table>
+<div class="note">Convergence check: make the elements smaller and run again until the stress hardly changes, for example less than 5%. Refine only near holes and radii. ⚠️ A mesh made only of Tet4 shows stress and deflection that are too low.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://abaqus-docs.mit.edu/2017/English/SIMACAEGSARefMap/simagsa-c-ctmselecting.htm" target="_blank" rel="noopener">Abaqus, Selecting elements</a>, <a href="https://docs.software.vt.edu/abaqusv2025/English/SIMACAEELMRefMap/simaelm-c-solidcont.htm" target="_blank" rel="noopener">Abaqus, Solid elements</a>. The 5% limit is an example.</div>
 </div>
 
 <div class="card"><div class="ctitle">⚠️ Common FEA Pitfalls</div>

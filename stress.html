@@ -407,16 +407,19 @@ tan(2θp) = 2τ / σ
 <!-- ============ KT ============ -->
 <div id="str-kt" class="str-sec">
 <div class="card"><div class="ctitle">📊 Kt — מקדמי ריכוז מאמצים נפוצים</div>
-<table><tr><th>גיאומטריה</th><th>Kt כיפוף</th><th>Kt פיתול</th><th>Kt מתיחה</th><th>הערות</th></tr>
-<tr><td>חריץ עגול (r/d=0.1)</td><td>1.8</td><td>1.5</td><td>2.0</td><td>↑ r → ↓ Kt</td></tr>
-<tr><td>חריץ עגול (r/d=0.05)</td><td>2.3</td><td>1.8</td><td>2.5</td><td>r קטן = Kt גדול</td></tr>
-<tr><td>חריץ מפתח (Keyway)</td><td>2.0–2.5</td><td>2.5–3.0</td><td>—</td><td>End-milled keyway</td></tr>
-<tr><td>חור מעבר (עגול)</td><td>2.5</td><td>—</td><td>3.0</td><td>שדה אינסופי</td></tr>
-<tr><td>שינוי קוטר (r/d=0.1)</td><td>1.5</td><td>1.3</td><td>1.6</td><td>D/d=2</td></tr>
-<tr><td>שינוי קוטר (r/d=0.02)</td><td>2.2</td><td>1.8</td><td>2.3</td><td>r קטן — מסוכן!</td></tr>
-<tr><td>חריץ פנימי rectangular</td><td>3.0–4.0</td><td>2.5–3.5</td><td>3.5–4.5</td><td>הכי גרוע!</td></tr>
+<table>
+<tr><th>גיאומטריה</th><th>כיפוף</th><th>מתיחה</th><th>פיתול</th></tr>
+<tr><td>מדרגה בציר, ⁦D/d = 1.2⁩, ⁦r/d = 0.05⁩</td><td>⁦1.95⁩</td><td>⁦2.02⁩</td><td>—</td></tr>
+<tr><td>מדרגה בציר, ⁦D/d = 1.2⁩, ⁦r/d = 0.1⁩</td><td>⁦1.64⁩</td><td>⁦1.69⁩</td><td>—</td></tr>
+<tr><td>מדרגה בציר, ⁦D/d = 1.2⁩, ⁦r/d = 0.2⁩</td><td>⁦1.43⁩</td><td>⁦1.46⁩</td><td>—</td></tr>
+<tr><td>מדרגה בציר, ⁦D/d = 1.4⁩, ⁦r/d = 0.1⁩</td><td>⁦1.71⁩</td><td>⁦1.82⁩</td><td>—</td></tr>
+<tr><td>מדרגה בציר, ⁦D/d = 1.4⁩, ⁦r/d = 0.2⁩</td><td>⁦1.45⁩</td><td>⁦1.53⁩</td><td>—</td></tr>
+<tr><td>חריץ שגם, כרסום קצה</td><td>⁦2.26⁩</td><td>⁦2.81⁩</td><td>⁦2.20⁩</td></tr>
+<tr><td>חריץ שגם, כרסום דיסק</td><td>⁦2.02⁩</td><td>⁦2.16⁩</td><td>⁦2.22⁩</td></tr>
+<tr><td>חור קטן בלוח רחב</td><td>—</td><td>⁦3⁩</td><td>—</td></tr>
 </table>
-<div class="note">↑ r (רדיוס מעבר) → ↓ Kt → ↑ חיי עייפות. תמיד Fillet בשינויי קוטר!</div>
+<div class="note">הכפלת הרדיוס היא הדרך הזולה להוריד מאמץ. ⚠️ העקומות של ⁦Peterson⁩ למדרגות נמוכות מהאמת עד ⁦24%⁩, לפי חישוב ⁦FEA⁩ של אוניברסיטת ⁦Tulsa⁩. בחלק קריטי מוסיפים מרווח או מחשבים. בפיתול מדרגה מרכזת פחות מאמץ מאשר בכיפוף: את הערך לוקחים מהמחשבון של ⁦AmesWeb⁩.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://peer.asee.org/57831.pdf" target="_blank" rel="noopener">⁦ASEE, Roark equations⁩</a>, <a href="https://amesweb.info/StressConcentrationFactor/SteppedShaftWithShoulderFillet.aspx" target="_blank" rel="noopener">⁦AmesWeb, Shoulder fillet⁩</a>, <a href="https://peer.asee.org/stress-concentration-factors-due-to-typical-geometric-discontinuities-for-shaft-design-by-numerical-simulation.pdf" target="_blank" rel="noopener">⁦ASEE 2013, Key seats⁩</a>, <a href="https://en.wikipedia.org/wiki/Stress_concentration" target="_blank" rel="noopener">⁦Wikipedia, Stress concentration⁩</a>, <a href="https://www.machinedesign.com/additive-3d-printing/fea-and-simulation/article/21832451/shoulder-fillet-stresses-finesse" target="_blank" rel="noopener">⁦Machine Design, Shoulder fillets⁩</a>. ערכי המדרגה מחושבים מהנוסחאות של ⁦Roark⁩ שבמקורות. חריצי השגם הם ליחס של ⁦0.083⁩ בין רדיוס הפינה לרוחב השגם.</div>
 </div>
 
 <div class="card"><div class="ctitle">🎯 Kf — מקדם ריכוז מאמצים לעייפות (Notch Sensitivity)</div>
@@ -584,11 +587,14 @@ Slenderness Ratio = K×L / r &nbsp;&nbsp; (r = √(I/A))
 <div style="font-size:13px;line-height:1.9">
 המודל מחולק לאלפי "אלמנטים" קטנים (Tet4/Tet10/Hex8) שבהם נפתרות משוואות המאמצים בנפרד ומחוברות יחד.
 </div>
-<table style="margin-top:8px"><tr><th>סוג אלמנט</th><th>מהירות</th><th>דיוק</th><th>שימוש</th></tr>
-<tr><td>Tet4 (טטרהדרון פשוט)</td><td>מהיר</td><td>נמוך</td><td>Mesh ראשוני מהיר</td></tr>
-<tr><td>Tet10 (טטרהדרון מסדר-2)</td><td>בינוני</td><td>טוב</td><td>הסטנדרט לגיאומטריה מורכבת</td></tr>
-<tr><td>Hex8/Hex20 (הקסהדרון)</td><td>איטי (Mesh ידני)</td><td>מעולה</td><td>הכי מדויק — קשה ל-Mesh אוטומטי</td></tr></table>
-<div class="note">Mesh Convergence: עדן את גודל הרשת עד שהתוצאה מפסיקה להשתנות (±5%). Refinement מקומי באזורי ריכוז מאמצים (חורים, רדיוסים)!</div>
+<table style="margin-top:8px">
+<tr><th>סוג אלמנט</th><th>דיוק</th><th>מתי משתמשים</th></tr>
+<tr><td>⁦Tet4⁩, טטרהדרון פשוט</td><td>נמוך: קשיח מדי</td><td>רק למילוי, רחוק מהאזור שבודקים</td></tr>
+<tr><td>⁦Tet10⁩, טטרהדרון מסדר ⁦2⁩</td><td>טוב</td><td>גיאומטריה מורכבת, רשת אוטומטית</td></tr>
+<tr><td>⁦Hex8⁩, ⁦Hex20⁩, קוביות</td><td>הטוב ביותר למספר האלמנטים</td><td>צורה פשוטה שאפשר לחלק לקוביות</td></tr>
+</table>
+<div class="note">בדיקת התכנסות: מקטינים את האלמנטים ומריצים שוב, עד שהמאמץ כמעט לא משתנה, למשל פחות מ-⁦5%⁩. מצופפים רק ליד חורים ורדיוסים. ⚠️ רשת שלמה של ⁦Tet4⁩ מראה מאמץ ושקיעה נמוכים מדי.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://abaqus-docs.mit.edu/2017/English/SIMACAEGSARefMap/simagsa-c-ctmselecting.htm" target="_blank" rel="noopener">⁦Abaqus, Selecting elements⁩</a>, <a href="https://docs.software.vt.edu/abaqusv2025/English/SIMACAEELMRefMap/simaelm-c-solidcont.htm" target="_blank" rel="noopener">⁦Abaqus, Solid elements⁩</a>. הסף של ⁦5%⁩ הוא דוגמה.</div>
 </div>
 
 <div class="card"><div class="ctitle">⚠️ המלכודות הנפוצות ב-FEA</div>

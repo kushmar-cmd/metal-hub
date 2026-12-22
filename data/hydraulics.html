@@ -57,14 +57,15 @@
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">לחצי עבודה טיפוסיים</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>מערכת</th><th>לחץ (bar)</th></tr>
-<tr><td>פנאומטיקה תעשייתית</td><td>4-8</td></tr>
-<tr><td>הידראוליקה ניידת קלה</td><td>150-180</td></tr>
-<tr><td>הידראוליקה ניידת (מחפרים)</td><td>250-350</td></tr>
-<tr><td>הידראוליקה תעשייתית</td><td>140-210</td></tr>
-<tr><td>מכבשי הידראוליקה</td><td>300-700</td></tr>
-<tr><td>מערכות תעופה</td><td>210-280 bar</td></tr>
+<tr><th>מערכת</th><th>לחץ ⁦(bar)⁩</th></tr>
+<tr><td>פנאומטיקה במפעל</td><td>⁦4–⁠8⁩</td></tr>
+<tr><td>הידוק מתקני עיבוד</td><td>⁦70⁩, ⁦350⁩, ועד ⁦500⁩</td></tr>
+<tr><td>מכונות כלים ומפעל</td><td>⁦100–⁠210⁩</td></tr>
+<tr><td>מחפרים וציוד נייד כבד</td><td>⁦350⁩ בממוצע</td></tr>
+<tr><td>מכבשים</td><td>עד ⁦700⁩</td></tr>
+<tr><td>מטוסים</td><td>⁦206⁩, ובחדשים ⁦345⁩</td></tr>
 </table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.carrlane.com/engineering-resources/technical-information/power-workholding/design-information/operating-pressure" target="_blank" rel="noopener">⁦Carr Lane, Workholding pressure⁩</a>, <a href="https://kindle-tech.com/faqs/what-is-considered-high-pressure-for-hydraulics" target="_blank" rel="noopener">⁦Kintek, Pressure ranges⁩</a>, <a href="https://www.machinerylubrication.com/Articles/Print/1287" target="_blank" rel="noopener">⁦Machinery Lubrication, Mobile pressure⁩</a>, <a href="https://rd.springer.com/chapter/10.1007/978-94-015-9427-1_3" target="_blank" rel="noopener">⁦Springer, Hydraulic control systems⁩</a>, <a href="https://www.fzt.haw-hamburg.de/pers/Scholz/materialFS/FS-Notes-ATA29.pdf" target="_blank" rel="noopener">⁦HAW Hamburg, ATA 29⁩</a>. לפנאומטיקה לא צורף מקור. הלחץ המותר נקבע לפי הרכיב החלש במעגל.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20system%20typical%20operating%20pressures%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -246,17 +247,18 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="mc-title" style="color:var(--blue)">טבלת שסתומים מלאה</div>
 <table style="font-size:11px;margin-top:6px">
 <tr><th>שסתום</th><th>תפקיד</th><th>הערה</th></tr>
-<tr><td><b>Relief Valve</b></td><td>הגבלת לחץ מקסימלי</td><td>הגנה ראשונה — חובה בכל מעגל</td></tr>
-<tr><td><b>Check Valve</b></td><td>כיוון זרימה אחד</td><td>Cracking 0.3-3 bar</td></tr>
-<tr><td><b>Pilot Operated Check</b></td><td>נעילת עומס (Load Holding)</td><td>מונע שקיעת בוכנה</td></tr>
-<tr><td><b>Directional Valve 4/3</b></td><td>כיוון בוכנה — 4 פתחים 3 מצבים</td><td>Closed/Open/Float/Tandem</td></tr>
-<tr><td><b>Flow Control</b></td><td>ויסות ספיקה/מהירות</td><td>Meter-In / Meter-Out</td></tr>
-<tr><td><b>Pressure Reducing</b></td><td>הפחתת לחץ ל-Circuit משני</td><td>נורמלית פתוחה</td></tr>
-<tr><td><b>Sequence Valve</b></td><td>הפעלת פעולה ב' אחרי א'</td><td>לפי לחץ סף</td></tr>
-<tr><td><b>Counterbalance Valve</b></td><td>תמיכה במשא תלוי</td><td>מונע נפילה חופשית</td></tr>
-<tr><td><b>Proportional Valve</b></td><td>שליטה רציפה אלקטרית</td><td>±5% היסטרזיס</td></tr>
-<tr><td><b>Servo Valve</b></td><td>דיוק גבוה עם משוב</td><td>±0.1% — סימולטורים</td></tr>
+<tr><td>⁦Relief Valve⁩</td><td>מגביל את הלחץ המרבי</td><td>חובה בכל מעגל עם משאבה</td></tr>
+<tr><td>⁦Check Valve⁩</td><td>זרימה בכיוון אחד</td><td>לחץ הפתיחה נקבע בקפיץ, לפי הקטלוג</td></tr>
+<tr><td>⁦Pilot Operated Check⁩</td><td>מחזיק עומס במקום</td><td>נפתח רק בלחץ פיקוד</td></tr>
+<tr><td>⁦Directional 4/3⁩</td><td>כיוון הבוכנה</td><td>⁦4⁩ פתחים, ⁦3⁩ מצבים. בוחרים את מצב האמצע</td></tr>
+<tr><td>⁦Flow Control⁩</td><td>קובע מהירות</td><td>⁦Meter-In⁩ או ⁦Meter-Out⁩</td></tr>
+<tr><td>⁦Pressure Reducing⁩</td><td>לחץ נמוך לענף משני</td><td>פתוח במצב רגיל</td></tr>
+<tr><td>⁦Sequence Valve⁩</td><td>פעולה שנייה אחרי הראשונה</td><td>נפתח בלחץ סף</td></tr>
+<tr><td>⁦Counterbalance⁩</td><td>מונע נפילת עומס תלוי</td><td>מותקן צמוד לצילינדר</td></tr>
+<tr><td>⁦Proportional Valve⁩</td><td>שליטה חשמלית רציפה</td><td>חפיפה של ⁦3%⁩ ומעלה, ולכן יש אזור מת במרכז</td></tr>
+<tr><td>⁦Servo Valve⁩</td><td>שליטה מדויקת במשוב</td><td>כמעט בלי חפיפה. דורש שמן נקי יותר</td></tr>
 </table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://en.wikipedia.org/wiki/Hydraulic_machinery" target="_blank" rel="noopener">⁦Wikipedia, Hydraulic machinery⁩</a>, <a href="https://www.hydraulicspneumatics.com/controls-instrumentation/questions-answered-electrohydraulic-control" target="_blank" rel="noopener">⁦Hydraulics &amp; Pneumatics, Servo and proportional⁩</a>, <a href="https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%203/Lecture%2022.pdf" target="_blank" rel="noopener">⁦NPTEL, Proportional valves⁩</a>. ההבדל בין פרופורציונלי לסרוו הצטמצם, ולכן משווים היסטרזיס ותגובה בגיליון הדגם.</div>
 <a href="https://www.youtube.com/results?search_query=hydraulic%20valve%20types%20explained%20directional%20relief" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
@@ -284,19 +286,16 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="machine-card" style="grid-column:span 2">
 <div class="mc-title" style="color:var(--blue)">דרגות ויסקוזיטי — ISO VG</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>ISO VG</th><th>cSt @40°C</th><th>הידראוליקה</th><th>תיבת הילוכים</th></tr>
-<tr><td>VG 10</td><td>10</td><td>מערכות קרות</td><td>—</td></tr>
-<tr><td>VG 22</td><td>22</td><td>כלי עבודה קלים</td><td>—</td></tr>
-<tr><td><b style="color:var(--orange)">VG 32 ★</b></td><td>32</td><td>הידראוליקה רגילה</td><td>—</td></tr>
-<tr><td><b style="color:var(--orange)">VG 46 ★</b></td><td>46</td><td>הידראוליקה בינונית (הנפוץ)</td><td>—</td></tr>
-<tr><td>VG 68</td><td>68</td><td>הידראוליקה כבדה</td><td>—</td></tr>
-<tr><td>VG 100</td><td>100</td><td>מחרטות</td><td>תיבת הילוכים קלה</td></tr>
-<tr><td>VG 150</td><td>150</td><td>—</td><td>תיבת הילוכים בינונית</td></tr>
-<tr><td>VG 220</td><td>220</td><td>—</td><td>תיבת הילוכים כבדה (רכב)</td></tr>
-<tr><td>VG 320</td><td>320</td><td>—</td><td>תיבת הילוכים תעשייתית</td></tr>
-<tr><td>VG 680</td><td>680</td><td>—</td><td>תיבת הילוכים של כרסומת</td></tr>
+<tr><th>⁦ISO VG⁩</th><th>⁦cSt⁩ ב-⁦40°C⁩</th><th>טמפרטורת שמן ל-⁦36–⁠16 cSt⁩</th><th>איפה</th></tr>
+<tr><td>⁦VG 22⁩</td><td>⁦22⁩</td><td>⁦27–⁠50°C⁩</td><td>סביבה קרה</td></tr>
+<tr><td>⁦VG 32⁩</td><td>⁦32⁩</td><td>⁦37–⁠60°C⁩</td><td>סביבה של עד ⁦35°C⁩</td></tr>
+<tr><td>⁦VG 46⁩</td><td>⁦46⁩</td><td>⁦46–⁠71°C⁩</td><td>סביבה של עד ⁦45°C⁩. הנפוץ</td></tr>
+<tr><td>⁦VG 68⁩</td><td>⁦68⁩</td><td>עד כ-⁦75°C⁩</td><td>שמן חם, משאבת בוכנות צירית</td></tr>
+<tr><td>⁦VG 100⁩</td><td>⁦100⁩</td><td>—</td><td>משאבת שיניים בסביבה חמה</td></tr>
+<tr><td>⁦VG 150–⁠680⁩</td><td>⁦150–⁠680⁩</td><td>—</td><td>גירים, לפי יצרן הגיר</td></tr>
 </table>
-<div class="tip-box">▸ בחר VG כך שהצמיגות בטמפ' עבודה תהיה 16-36cSt במשאבה<br>▸ Viscosity Index (VI) גבוה = פחות רגיש לשינויי טמפרטורה</div>
+<div class="tip-box">▸ הטווח ⁦16–⁠36 cSt⁩ הוא האופטימלי למשאבת בוכנות צירית. לחיי מסבים שומרים על ⁦25 cSt⁩ לפחות<br>▸ מדד צמיגות ⁦(VI)⁩ גבוה: הצמיגות משתנה פחות עם הטמפרטורה</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://palfinger.com/en/services/lubricants/premium-hydraulicoil" target="_blank" rel="noopener">⁦PALFINGER, Hydraulic oil⁩</a>, <a href="https://www.machinerylubrication.com/Articles/Print/772?id=772" target="_blank" rel="noopener">⁦Machinery Lubrication, Viscosity⁩</a>, <a href="https://www.idemitsu.com/en/business/lube/select/operation/index.html" target="_blank" rel="noopener">⁦Idemitsu, Hydraulic oil⁩</a>. הטמפרטורות ל-⁦VG 22⁩ עד ⁦46⁩ מחושבות מנתוני שמן עם ⁦VI⁩ של ⁦142⁩. בשמן רגיל הטווח צר יותר. לשורת הגירים לא צורף מקור.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20oil%20viscosity%20grade%20ISO%20VG%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -371,12 +370,13 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">פילטרים — Filtration</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>מיקום</th><th>דירוג (μm)</th><th>תפקיד</th></tr>
-<tr><td>יניקה (Suction)</td><td>100-150</td><td>הגנת משאבה מגושים</td></tr>
-<tr><td>לחץ (Pressure)</td><td>10-25</td><td>הגנת שסתומים עדינים</td></tr>
-<tr><td>חזרה (Return)</td><td>10-25</td><td>תפיסת שחיקת רכיבים</td></tr>
-<tr><td>Off-Line/Kidney</td><td>3-6</td><td>ניקוי מתמשך — מערכות קריטיות</td></tr>
+<tr><th>מיקום</th><th>דירוג (μ⁦m⁩)</th><th>תפקיד</th></tr>
+<tr><td>יניקה</td><td>⁦74–⁠149⁩</td><td>גס בכוונה: מסנן עדין גורם לקוויטציה</td></tr>
+<tr><td>לחץ</td><td>⁦3–⁠10⁩</td><td>מגן על השסתומים שאחריו</td></tr>
+<tr><td>חזרה</td><td>לרוב ⁦10⁩</td><td>תופס שחיקה לפני המכל</td></tr>
+<tr><td>מעגל נפרד ⁦(Kidney Loop)⁩</td><td>⁦3–⁠10⁩</td><td>העדין ביותר, עובד בלי הפסקה</td></tr>
 </table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://machinerylubrication.com/Articles/Print/31433?id=31433" target="_blank" rel="noopener">⁦Machinery Lubrication, Filtration⁩</a>, <a href="https://machinerylubrication.com/Articles/Print/26929?id=26929" target="_blank" rel="noopener">⁦Machinery Lubrication, Filter location⁩</a>, <a href="https://www.filtermart.com/blogs/hydraulic-filter-guide-types-micron-ratings" target="_blank" rel="noopener">⁦Filter Mart, Micron ratings⁩</a>. מיקרון בלי יחס β לא אומר כמה נתפס. מבקשים β של ⁦75⁩ לפחות בגודל הנדרש.</div>
 <a href="https://www.youtube.com/results?search_query=hydraulic%20filter%20how%20it%20works%20cutaway" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">

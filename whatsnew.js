@@ -12,6 +12,31 @@
    "en": "Values checked against sources",
    "items": [
     {
+     "he": "אטמים, תיקון בטיחות: אין גומי שמתאים לגז נוזלי. ⁦Viton⁩ סומן בטעות כמתאים ל-⁦LNG⁩ ולחנקן נוזלי",
+     "en": "Seals, safety correction: no rubber suits liquefied gas. A Viton grade was wrongly marked as fit for LNG and liquid nitrogen",
+     "u": "seals.html"
+    },
+    {
+     "he": "אטמים: טווחי הטמפרטורה עודכנו לפי ⁦Parker⁩, וטבלת הלחץ המרבי לפי קשיות הוסרה, כי הלחץ תלוי במרווח. נוספו חתכי החוט לפי תקן",
+     "en": "Seals: temperature ranges were updated per Parker, and the maximum pressure by hardness table was removed, because pressure depends on clearance. Cross sections by standard were added",
+     "u": "seals.html"
+    },
+    {
+     "he": "ברגים: סומן אילו ברגים נושאים פחות עומס בראש. בורג כפתור ובורג שקוע: ⁦80%⁩",
+     "en": "Bolts: screws whose head carries less load are now marked. Button head and countersunk: 80%",
+     "u": "fasteners.html"
+    },
+    {
+     "he": "חוזק: מקדמי ⁦Kt⁩ חושבו מחדש מנוסחאות ⁦Roark⁩, ונוספו ערכים לחריץ שגם",
+     "en": "Strength: Kt factors were recalculated from the Roark equations, and keyseat values were added",
+     "u": "stress.html"
+    },
+    {
+     "he": "הידראוליקה: לחצי עבודה, שסתומים, סינון ובחירת שמן לפי טמפרטורה נכתבו מחדש עם מקורות",
+     "en": "Hydraulics: working pressures, valves, filtration and oil choice by temperature were rewritten with sources",
+     "u": "hydraulics.html"
+    },
+    {
      "he": "מקדמי בטיחות, תיקון: ברצועות טקסטיל להרמה המקדם הוא ⁦7⁩, בכבל פלדה ⁦5⁩ ובשרשרת ⁦4⁩. קודם היה כתוב טווח אחד של ⁦4–6⁩",
      "en": "Safety factors, correction: for textile lifting slings the factor is 7, for wire rope 5 and for chain 4. Before, one range of 4–6 was given",
      "u": "stress.html"
