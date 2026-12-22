@@ -1661,7 +1661,7 @@ How much material do you need to buy to produce one part? The finished part's we
   </div>
   <div>
     <label>Waste Factor — Buy-to-Fly (BTF)</label>
-    <div style="font-size:9px;color:var(--muted)">How many kg of raw stock you need to buy for every kg of finished part. BTF 1.3 = 30% waste.</div>
+    <div style="font-size:9px;color:var(--muted)">How many kg of raw stock you need to buy for every kg of finished part. BTF 1.3: you buy 1.3 kg per kg of part, and about 23% of the stock becomes chips.</div>
     <select id="cx-pc-btf" data-cx-change="calcFullPrice()" onchange="cxR(this,event)">
       <option value="1.1">1.1 — Bar shaft, almost no waste</option>
       <option value="1.3" selected>1.3 — Turning + light milling (common)</option>
@@ -1695,6 +1695,7 @@ How much material do you need to buy to produce one part? The finished part's we
   </div>
 </div>
 <div class="res" id="cx-pc-r1" style="margin-top:8px">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">BTF definition (weight bought divided by part weight): <a href="https://static.asminternational.org/amp/202403/29/" target="_blank" rel="noopener">ASM International</a>. Aerospace structural parts reach 10:1–20:1 (<a href="https://alloyfyi.com/guides/cost-analysis-when-does-metal-am-make-sense/" target="_blank" rel="noopener">AlloyFYI</a>). The BTF values listed and the prices per kg are demo estimates with no public source. For a quote, enter a supplier price.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20raw%20material%20cost%20estimating%20bar%20stock%20plate" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -1743,6 +1744,7 @@ How long it takes to set up the machine (Setup) and how long the machine runs on
   </div>
 </div>
 <div class="res" id="cx-pc-r2" style="margin-top:8px">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">The hourly rates are demo estimates with no public source. For a quote, enter your shop's rate. The example times (pin, complex part) are illustrative.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20machining%20cost%20estimating%20cycle%20time%20machine%20hour%20rate" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -1805,6 +1807,7 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
   </div>
 </div>
 <div class="res" id="cx-pc-r3" style="margin-top:8px">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">All prices per part are demo estimates with no public source. In practice plating and heat-treat vendors price by weight, area or a lot minimum, so ask for a quote.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20job%20quote%20finishing%20inspection%20extras%20cost%20estimating" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -2100,14 +2103,14 @@ The overhead and profit percentages in the fields are demo values, not checked a
 <div class="spec-row"><span class="spec-key">Type III Temp.</span><span class="spec-val">0-5°C (! cold)</span></div>
 <div class="spec-row"><span class="spec-key">Current</span><span class="spec-val">1.5-3 A/dm² (Type II) | 3-5 (III)</span></div>
 <div class="spec-row"><span class="spec-key">Growth Rate</span><span class="spec-val">~0.4μm/minute (Type II)</span></div>
-<div class="spec-row"><span class="spec-key">Ratio</span><span class="spec-val">50% penetration into Al, 50% growth outward</span></div>
+<div class="spec-row"><span class="spec-key">Ratio</span><span class="spec-val">Outward growth: Type III about 50% of thickness · Type II about 33–40%</span></div>
 <div style="font-size:11px;margin-top:8px;color:var(--muted)">
-<b>Sealing:</b> boiling water (DI) 96°C/30min or Nickel Acetate<br>
+<b>Sealing:</b> hot water (DI) 96°C/30min or Nickel Acetate<br>
 <b>Dyeing:</b> before Sealing — organic/inorganic dye<br>
 <span style="color:var(--red)">⚠️</span> H2SO4 + electricity = H2 evolves! ventilation mandatory
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div><a href="https://www.youtube.com/results?search_query=anodizing%20process%20aluminum%20electrochemical%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Growth ratio, concentration and temperature for Type III: <a href="https://finishing.com/74/29.shtml" target="_blank" rel="noopener">finishing.com</a>. Type II bath (about 15% by weight, 20°C): <a href="https://www.finishing.com/anodizing.shtml" target="_blank" rel="noopener">finishing.com</a>. The other data are typical values, not checked against a source.</div>
+<a href="https://www.youtube.com/results?search_query=anodizing%20process%20aluminum%20electrochemical%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Electroplating</div>
 <div class="spec-row"><span class="spec-key">Zinc</span><span class="spec-val">ZnSO4/ZnCl2 — 50-100 g/L, pH 4-6</span></div>
@@ -2121,22 +2124,21 @@ The overhead and profit percentages in the fields are demo values, not checked a
 m=weight[g], M=molar mass, I=current[A], t=time[s], n=valence, F=96485<br>
 <span style="color:var(--red)">⚠️</span> Hex Chrome = Cr6+ — carcinogenic! REACH/RoHS
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div>
 <div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a> · <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a></div><a href="https://www.youtube.com/results?search_query=electroplating%20process%20how%20it%20works" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Electroless Nickel — EN</div>
 <div><span class="mc-badge b-green">No Electricity</span><span class="mc-badge b-blue">100% Uniform</span></div>
 <div class="spec-row"><span class="spec-key">Mechanism</span><span class="spec-val">chemical reduction — NaH2PO2</span></div>
 <div class="spec-row"><span class="spec-key">Low P (2-5%)</span><span class="spec-val">HRC 65 after HT, magnetic</span></div>
-<div class="spec-row"><span class="spec-key">Mid P (6-9%)</span><span class="spec-val">HRC 52, general</span></div>
-<div class="spec-row"><span class="spec-key">High P (10-13%)</span><span class="spec-val">HRC 48, maximum corrosion resistance</span></div>
+<div class="spec-row"><span class="spec-key">Mid P (6-9%)</span><span class="spec-val">about HRC 52 as plated, general</span></div>
+<div class="spec-row"><span class="spec-key">High P (10-13%)</span><span class="spec-val">about HRC 48 as plated, maximum corrosion resistance</span></div>
 <div class="spec-row"><span class="spec-key">Hardening HT</span><span class="spec-val">400°C/1h → HRC 65-70!</span></div>
 <div style="font-size:11px;margin-top:8px;color:var(--muted)">
 Advantage: uniform thickness on holes/slots/complex parts<br>
 <span style="color:var(--green)">✓</span> ↑wear resistance, ↑hardness, ↑corrosion resistance
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a> · <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a></div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a> · <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a></div><a href="https://www.youtube.com/results?search_query=electroless%20nickel%20plating%20process%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
+<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.macdermidenthone.com" target="_blank" style="color:var(--blue)">MacDermid Enthone</a> · <a href="https://www.atotech.com" target="_blank" style="color:var(--blue)">Atotech</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Mid P: 525–600 HV as plated, 850–1000 HV after one hour at 400°C, per <a href="https://atotech.com/wp-content/uploads/2024/09/Flyer23_10_EN_Nichem_ONE_MP_low_res.pdf" target="_blank" rel="noopener">Atotech</a>. High P: 46–50 HRC as plated, per <a href="https://finishing.com/297/81.shtml" target="_blank" rel="noopener">finishing.com</a>. Low P is a typical value, not checked against a source.</div>
+<a href="https://www.youtube.com/results?search_query=electroless%20nickel%20plating%20process%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
 <div class="machine-card">
 <div class="mc-title" style="color:#bc8cff">Passivation</div>
 <div><span class="mc-badge b-blue">Stainless</span><span class="mc-badge b-orange">AMS 2700</span></div>
@@ -2148,7 +2150,6 @@ Advantage: uniform thickness on holes/slots/complex parts<br>
 Standard: ASTM A967 / AMS 2700 (in AMS 2700: Method 1 = nitric acid, Method 2 = citric acid)<br>
 Purpose: remove free Fe → resistant Cr2O3 layer
 </div>
-<div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.chemetall.com" target="_blank" style="color:var(--blue)">Chemetall</a> · <a href="https://www.henkel.com" target="_blank" style="color:var(--blue)">Henkel / Bonderite</a></div>
 <div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.chemetall.com" target="_blank" style="color:var(--blue)">Chemetall</a> · <a href="https://www.henkel.com" target="_blank" style="color:var(--blue)">Henkel / Bonderite</a></div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: Nitric and Citric treatments per ASTM A967, as given by <a href="https://advancedplatingtech.com/wp-content/uploads/2019/07/Nitric-vs-Citric-Passivation-Methods-Blog.pdf" target="_blank" rel="noopener">Advanced Plating Technologies</a>; the AMS 2700 methods per <a href="https://www.osti.gov/servlets/purl/1890611" target="_blank" rel="noopener">OSTI</a>.</div>
 <a href="https://www.youtube.com/results?search_query=stainless%20steel%20passivation%20process%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
 </div>
@@ -3500,7 +3501,7 @@ if(document.readyState==='complete')run();else window.addEventListener('load',ru
 </script>
 <script src="/analytics.js" defer></script>
 <script src="/menu.js?v=13" defer></script><script src="/gsearch.js?v=4" defer></script>
-<script src="/en/search.js?v=14" defer></script>
+<script src="/en/search.js?v=15" defer></script>
 <script src="/a11y.js?v=6" defer></script>
 <script src="/a11y-fix.js?v=8" defer></script>
 <script src="/fasteners-calc.js?v=1" defer></script>

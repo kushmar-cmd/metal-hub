@@ -1779,7 +1779,7 @@ det:'<b>Composition:</b> 0.42–0.48%C · about 1.1%Cr · 0.6%Ni · 1.0%Mo · 0.
 mach:'Good',weld:'Possible — for mold repair',
 equiv:{EN:"40CrMnNiMo8-6-4",Names:"P20+Ni · BÖHLER M238"},stds:'EN ISO 4957',forms:'plates · blocks · bars',makers:'voestalpine BÖHLER · Meusburger · Industeel',
 det:'<b>Composition:</b> 0.38%C · 1.5%Mn · 2.0%Cr · 1.1%Ni · 0.2%Mo<br><b>Use:</b> plastic injection molds, mold plates and standard parts, tool holders and machine components.<br><b>Advantage:</b> supplied hardened to 290–330 HB; nickel keeps the strength uniform even in blocks up to 600 mm thick.<br><b>⚠️</b> Not corrosion resistant; for corrosive materials choose a stainless mold steel.'},
-{id:'music_wire',name:'Music Wire ASTM A228',group:'High-Carbon Steel Spring Wire',color:'#ffa657',props:{RM:'1586–3344 MPa (by diameter)',E:'190 GPa',G:'72 GPa',ρ:'7.8',Tmax:'121°C'},
+{id:'music_wire',name:'Music Wire ASTM A228',group:'High-Carbon Steel Spring Wire',color:'#ffa657',props:{RM:'1586–3344 MPa (by diameter)',E:'207 GPa',G:'79 GPa',ρ:'7.8',Tmax:'121°C'},
 mach:'—',weld:'Not welded',
 equiv:{UNS:"K08500",JIS:"SWP-A",AMS:"5112"},stds:'ASTM A228/A228M · AMS 5112',forms:'wire 0.13–7.19 mm',makers:'Gibbs Wire · spring-wire producers',
 det:'<b>Composition:</b> 0.70–1.00%C · 0.20–0.60%Mn · 0.10–0.30%Si<br><b>Use:</b> small springs — compression, extension and torsion.<br><b>Advantage:</b> among the highest tensile strengths of spring wires — up to about 3,340 MPa at 0.1 mm — and good fatigue resistance.<br><b>⚠️</b> Not recommended below −18 °C or above 121 °C; not corrosion resistant.'},

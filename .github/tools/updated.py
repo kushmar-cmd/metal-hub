@@ -13,6 +13,7 @@ The topic pages are the CATS list in explore.js (the same list as the smart sear
 import json, re, subprocess, datetime
 
 VER = re.compile(r'\?v=[0-9A-Za-z]+')
+CSS = re.compile(r'^\s*[.#][\w .,#:>-]+\{[^{}]*\}\s*$')  # a line that is only a style rule is not content
 SPAN = re.compile(r'<span class="mh-updated">.*?</span> · ')
 
 
@@ -31,6 +32,8 @@ def meaningful(diff):
     rem, add = [], []
     for l in diff.splitlines():
         if l.startswith('---') or l.startswith('+++'):
+            continue
+        if CSS.match(l[1:]):
             continue
         if l.startswith('-'):
             rem.append(clean(l[1:]))

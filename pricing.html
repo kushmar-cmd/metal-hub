@@ -121,6 +121,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
 /* nav strip removed: keep the content clear of the fixed top bar */
 #main{padding-top:76px}
+.yt-btn{display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700}
 </style>
 <!--app--><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png"><meta name="theme-color" content="#0d1117"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="METAL HUB"><script src="/pwa.js?v=2" defer></script><script src="/report.js?v=1" defer></script><!--/app-->
 </head>
@@ -250,7 +251,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </div>
   <div>
     <label>פקטור בזבוז — Buy-to-Fly (BTF)</label>
-    <div style="font-size:9px;color:var(--muted)">כמה ק"ג גלם צריך לקנות עבור כל ק"ג של חלק גמור. BTF 1.3 = 30% בזבוז.</div>
+    <div style="font-size:9px;color:var(--muted)">כמה ק"ג גלם צריך לקנות עבור כל ק"ג של חלק גמור. BTF 1.3: קונים 1.3 ק"ג לכל ק"ג בחלק, וכ-23% מהחומר הופך לשבבים.</div>
     <select id="pc-btf" onchange="calcFullPrice()">
       <option value="1.1">1.1 — ציר מבר, כמעט ללא בזבוז</option>
       <option value="1.3" selected>1.3 — חריטה + כרסום קל (נפוץ)</option>
@@ -284,6 +285,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </div>
 </div>
 <div class="res" id="pc-r1" style="margin-top:8px">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הגדרת BTF (משקל שנקנה חלקי משקל החלק): <a href="https://static.asminternational.org/amp/202403/29/" target="_blank" rel="noopener">ASM International</a>. בחלקי מבנה לתעופה היחס מגיע ל-⁦10:1–20:1⁩ (<a href="https://alloyfyi.com/guides/cost-analysis-when-does-metal-am-make-sense/" target="_blank" rel="noopener">AlloyFYI</a>). ערכי ה-BTF ברשימה והמחירים לק"ג הם הערכה להדגמה, בלי מקור ציבורי. לתמחור מזינים מחיר מהצעת ספק.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20raw%20material%20cost%20estimating%20bar%20stock%20plate" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -332,6 +334,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </div>
 </div>
 <div class="res" id="pc-r2" style="margin-top:8px">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">תעריפי השעה הם הערכה להדגמה, בלי מקור ציבורי. לתמחור מזינים את התעריף של המפעל. זמני הדוגמה (פין, חלק מורכב) הם להמחשה.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20machining%20cost%20estimating%20cycle%20time%20machine%20hour%20rate" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -387,13 +390,14 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
     <select id="pc-deb" onchange="calcFullPrice()">
       <option value="0">ללא (0₪)</option>
       <option value="8" selected>Deburr ידני — 8₪</option>
-      <option value="15">Tumbling (בטון סיבובי) — 15₪</option>
+      <option value="15">Tumbling (תוף מסתובב) — 15₪</option>
       <option value="30">Electropolish — 30₪ (נירוסטה)</option>
       <option value="12">Bead Blast — 12₪ (מראה מט)</option>
     </select>
   </div>
 </div>
 <div class="res" id="pc-r3" style="margin-top:8px">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">כל המחירים לחלק הם הערכה להדגמה, בלי מקור ציבורי. בפועל קבלני הציפוי וטיפול החום מתמחרים לפי משקל, שטח או מינימום לאצווה, ולכן מבקשים הצעה.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20job%20quote%20finishing%20inspection%20extras%20cost%20estimating" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -505,6 +509,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <tr><td>PEEK</td><td>800–1200</td><td>1200–1800</td><td>הזמנה</td><td>★★</td><td>רפואה/תעופה</td></tr>
 </table>
 <div class="tip-box">▸ <b>כמות:</b> מחיר ק"ג יורד ב-20–40% בהזמנה של 100ק"ג+<br>▸ <b>ספקים בישראל:</b> מטלוקס, MLS, אלמט, סטנדרט מתכות, א.ל.מ<br>▸ <b>תעודת חומר:</b> Mill Cert (3.1) = +5–15₪/חלק</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">המחירים, הנחת הכמות ותוספת התעודה: הערכה, בלי מקור ציבורי. לתמחור מבקשים הצעה מעודכנת מהספק.</div>
 </div>
 
 <div class="machine-card">
@@ -830,7 +835,7 @@ html.light-mode .m-crater{fill:#a5672a}
 
 </div>
 
-<footer>METAL HUB · פורטל ידע הנדסי מכני · <span class="mh-updated">עודכן לאחרונה: ⁦21.12.2026⁩</span> · <a class="home-link" href="https://metal.kushmar.com/" style="display:inline">חזרה לעמוד הראשי</a></footer>
+<footer>METAL HUB · פורטל ידע הנדסי מכני · <span class="mh-updated">עודכן לאחרונה: ⁦22.12.2026⁩</span> · <a class="home-link" href="https://metal.kushmar.com/" style="display:inline">חזרה לעמוד הראשי</a></footer>
 
 <script>
 function showPrc(id,btn){

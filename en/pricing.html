@@ -116,6 +116,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
 /* nav strip removed: keep the content clear of the fixed top bar */
 #main{padding-top:76px}
+.yt-btn{display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700}
 </style>
 
 <!--app--><link rel="manifest" href="/en/manifest.webmanifest"><link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png"><meta name="theme-color" content="#0d1117"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="METAL HUB"><script src="/pwa.js?v=2" defer></script><script src="/report.js?v=1" defer></script><!--/app-->
@@ -246,7 +247,7 @@ How much material do you need to buy to produce one part? The finished part's we
   </div>
   <div>
     <label>Waste Factor — Buy-to-Fly (BTF)</label>
-    <div style="font-size:9px;color:var(--muted)">How many kg of raw stock you need to buy for every kg of finished part. BTF 1.3 = 30% waste.</div>
+    <div style="font-size:9px;color:var(--muted)">How many kg of raw stock you need to buy for every kg of finished part. BTF 1.3: you buy 1.3 kg per kg of part, and about 23% of the stock becomes chips.</div>
     <select id="pc-btf" onchange="calcFullPrice()">
       <option value="1.1">1.1 — Bar shaft, almost no waste</option>
       <option value="1.3" selected>1.3 — Turning + light milling (common)</option>
@@ -280,6 +281,7 @@ How much material do you need to buy to produce one part? The finished part's we
   </div>
 </div>
 <div class="res" id="pc-r1" style="margin-top:8px">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">BTF definition (weight bought divided by part weight): <a href="https://static.asminternational.org/amp/202403/29/" target="_blank" rel="noopener">ASM International</a>. Aerospace structural parts reach 10:1–20:1 (<a href="https://alloyfyi.com/guides/cost-analysis-when-does-metal-am-make-sense/" target="_blank" rel="noopener">AlloyFYI</a>). The BTF values listed and the prices per kg are demo estimates with no public source. For a quote, enter a supplier price.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20raw%20material%20cost%20estimating%20bar%20stock%20plate" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -328,6 +330,7 @@ How long it takes to set up the machine (Setup) and how long the machine runs on
   </div>
 </div>
 <div class="res" id="pc-r2" style="margin-top:8px">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">The hourly rates are demo estimates with no public source. For a quote, enter your shop's rate. The example times (pin, complex part) are illustrative.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20machining%20cost%20estimating%20cycle%20time%20machine%20hour%20rate" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -390,6 +393,7 @@ Additional costs after machining: coating (anodize, zinc...), heat treatment (ha
   </div>
 </div>
 <div class="res" id="pc-r3" style="margin-top:8px">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">All prices per part are demo estimates with no public source. In practice plating and heat-treat vendors price by weight, area or a lot minimum, so ask for a quote.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=CNC%20job%20quote%20finishing%20inspection%20extras%20cost%20estimating" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -501,6 +505,7 @@ The overhead and profit percentages in the fields are demo values, not checked a
 <tr><td>PEEK</td><td>800–1200</td><td>1200–1800</td><td>Order</td><td>★★</td><td>Medical/aerospace</td></tr>
 </table>
 <div class="tip-box">▸ <b>Quantity:</b> price per kg drops 20–40% on an order of 100kg+<br>▸ <b>Israeli suppliers:</b> Metalux, MLS, Almet, Standard Metals, A.L.M<br>▸ <b>Material certificate:</b> Mill Cert (3.1) = +₪5–15/part</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">The prices, quantity discount and certificate surcharge are estimates with no public source. For a quote, ask the supplier for a current price.</div>
 </div>
 
 <div class="machine-card">
@@ -825,7 +830,7 @@ html.light-mode .m-crater{fill:#a5672a}
 
 </div>
 
-<footer>METAL HUB · Mechanical Engineering Knowledge Portal · <span class="mh-updated">Last updated: 21 December 2026</span> · <a class="home-link" href="https://metal.kushmar.com/" style="display:inline">Back to main site</a></footer>
+<footer>METAL HUB · Mechanical Engineering Knowledge Portal · <span class="mh-updated">Last updated: 22 December 2026</span> · <a class="home-link" href="https://metal.kushmar.com/" style="display:inline">Back to main site</a></footer>
 
 <script>
 function showPrc(id,btn){
@@ -949,7 +954,7 @@ function toggleTheme(){
 </script>
 <script src="/analytics.js" defer></script>
 <script src="/menu.js?v=13" defer></script><script src="/gsearch.js?v=4" defer></script>
-<script src="/en/search.js?v=14" defer></script>
+<script src="/en/search.js?v=15" defer></script>
 <script src="/a11y.js?v=6" defer></script>
 <script src="/a11y-fix.js?v=8" defer></script>
 <script src="/figs.js?v=26" defer></script>
