@@ -174,9 +174,9 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="mc-title" style="color:var(--yellow,#fde047)">N-Grade — טבלה מלאה</div>
 <table style="font-size:11px;margin-top:6px">
 <tr><th>N</th><th>Ra μm</th><th>Ra μin</th><th>Rz μm (משוער)</th><th>שיטת עיבוד</th><th>שימוש</th></tr>
-<tr style="color:var(--red)"><td><b>N1</b></td><td>0.025</td><td>1</td><td>0.1</td><td>ליטוש מראה / לאפינג</td><td>אופטיקה, אטמי פיסטון</td></tr>
-<tr style="color:var(--red)"><td><b>N2</b></td><td>0.05</td><td>2</td><td>0.2</td><td>Superfinish / לאפינג</td><td>גלגורות מסבים, שסתומים</td></tr>
-<tr style="color:var(--red)"><td><b>N3</b></td><td>0.1</td><td>4</td><td>0.4</td><td>האנינג / לאפינג</td><td>צירי מסבים דיוק</td></tr>
+<tr style="color:var(--red)"><td><b>N1</b></td><td>0.025</td><td>1</td><td>0.1</td><td>ליטוש מראה / לפינג</td><td>אופטיקה, אטמי פיסטון</td></tr>
+<tr style="color:var(--red)"><td><b>N2</b></td><td>0.05</td><td>2</td><td>0.2</td><td>Superfinish / לפינג</td><td>גלגורות מסבים, שסתומים</td></tr>
+<tr style="color:var(--red)"><td><b>N3</b></td><td>0.1</td><td>4</td><td>0.4</td><td>הונינג / לפינג</td><td>צירי מסבים דיוק</td></tr>
 <tr style="color:var(--orange,#fb923c)"><td><b>N4</b></td><td>0.2</td><td>8</td><td>0.8</td><td>השחזה עדינה</td><td>גלגלי שיניים מדויקים, Gauges</td></tr>
 <tr style="color:var(--orange,#fb923c)"><td><b>N5</b></td><td>0.4</td><td>16</td><td>1.6</td><td>השחזה</td><td>התאמת לחץ, ציר מנוע</td></tr>
 <tr><td><b>N6</b></td><td>0.8</td><td>32</td><td>3.2</td><td>השחזה גסה / חריטת גמר</td><td>התאמת הזזה, אטם O-Ring סטטי</td></tr>
@@ -200,29 +200,11 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="machine-grid">
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--yellow,#fde047)">סימן בסיסי</div>
-<div class="spec-row"><span class="spec-key">√ (בסיסי)</span><span class="spec-val">כל שיטת עיבוד — לא מוגדר</span></div>
-<div class="spec-row"><span class="spec-key">√ + עיגול</span><span class="spec-val">עיבוד אסור! משטח כפי שהוא (יציקה/חישול)</span></div>
-<div class="spec-row"><span class="spec-key">√ + קו</span><span class="spec-val">עיבוד שבבי נדרש — Material Removal Required</span></div>
-<div class="spec-row"><span class="spec-key">מיקום a</span><span class="spec-val">Ra ערך — למעלה משמאל (ראשי)</span></div>
-<div class="spec-row"><span class="spec-key">מיקום b</span><span class="spec-val">שיטת ייצור — למעלה מימין</span></div>
-<div class="spec-row"><span class="spec-key">מיקום c</span><span class="spec-val">Cutoff λc — אם שונה מברירת מחדל</span></div>
-<div class="spec-row"><span class="spec-key">מיקום d</span><span class="spec-val">כיוון Lay — ⊥ / = / × / M / C / R / P</span></div>
-<div class="spec-row"><span class="spec-key">מיקום e</span><span class="spec-val">Stock Removal — כמות חומר להסרה (mm)</span></div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=surface+finish+symbols+drawing+ISO+1302+Ra+Rz+how+to+read" target="_blank">🔎 חיפוש ב-YouTube</a>
+<div class="mc-title" style="color:var(--yellow,#fde047)">סימן בסיסי</div><div style="margin-bottom:7px"><span class="mc-badge b-blue">⁦ISO 1302⁩</span></div><div class="spec-row"><span class="spec-key">√</span><span class="spec-val">כל תהליך מותר</span></div><div class="spec-row"><span class="spec-key">⁦√⁩ עם קו סוגר</span><span class="spec-val">חובה להסיר חומר</span></div><div class="spec-row"><span class="spec-key">⁦√⁩ עם עיגול</span><span class="spec-val">אסור להסיר חומר</span></div><div class="spec-row"><span class="spec-key">מקום ⁦a⁩</span><span class="spec-val">הפרמטר הראשון והגבול שלו, למשל ⁦Ra 1.6⁩</span></div><div class="spec-row"><span class="spec-key">מקום ⁦b⁩</span><span class="spec-val">פרמטר שני, אם יש</span></div><div class="spec-row"><span class="spec-key">מקום ⁦c⁩</span><span class="spec-val">שיטת הייצור, טיפול או ציפוי</span></div><div class="spec-row"><span class="spec-key">מקום ⁦d⁩</span><span class="spec-val">כיוון סימני העיבוד, ⁦Lay⁩</span></div><div class="spec-row"><span class="spec-key">מקום ⁦e⁩</span><span class="spec-val">תוספת לעיבוד, ב-⁦mm⁩</span></div><div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">בשרטוט ישן האותיות עלולות להיות במקומות אחרים. ⁦ISO 21920-⁠1⁩ החליף את ⁦ISO 1302⁩, ולכן בודקים לפי איזה תקן השרטוט.</div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://online.flippingbook.com/view/954192180/920" target="_blank" rel="noopener">Machinery’s Handbook 31, ISO 1302</a>. </div><a class="yt-btn" href="https://www.youtube.com/results?search_query=surface+finish+symbols+drawing+ISO+1302+Ra+Rz+how+to+read" target="_blank">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--yellow,#fde047)">כיוון Lay — סימנים</div>
-<div class="spec-row"><span class="spec-key">= (מקביל)</span><span class="spec-val">קווי עיבוד מקבילים לשפת ההשקה — חריטה OD</span></div>
-<div class="spec-row"><span class="spec-key">⊥ (ניצב)</span><span class="spec-val">קווי עיבוד ניצבים לשפת ההשקה — Facing</span></div>
-<div class="spec-row"><span class="spec-key">× (צולב)</span><span class="spec-val">שתי כיוונים — האנינג צילינדרים</span></div>
-<div class="spec-row"><span class="spec-key">M (רב-כיווני)</span><span class="spec-val">ללא כיוון מועדף — לאפינג, Shot Blast</span></div>
-<div class="spec-row"><span class="spec-key">C (מעגלי)</span><span class="spec-val">מעגלים קונצנטריים — Facing, השחזה על שולחן מסתובב</span></div>
-<div class="spec-row"><span class="spec-key">R (רדיאלי)</span><span class="spec-val">קרניים מהמרכז</span></div>
-<div class="spec-row"><span class="spec-key">P (ללא דפוס)</span><span class="spec-val">ללא Lay — ציפוי, הדפסה</span></div>
-<div class="tip-box">▸ <b>Lay חשוב לאטימה:</b> O-Ring על משטח = ← כיוון Lay ⊥ לכיוון הדליפה!<br>▸ <b>האנינג</b> = × (Cross-Hatch) ← ← Honing Angle 45°–60°</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=surface%20lay%20direction%20symbols%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
+<div class="mc-title" style="color:var(--yellow,#fde047)">כיוון Lay — סימנים</div><div style="margin-bottom:7px"><span class="mc-badge b-blue">מקום ⁦d⁩ בסימן</span></div><div class="spec-row"><span class="spec-key">=</span><span class="spec-val">מקביל לקו של המשטח בשרטוט</span></div><div class="spec-row"><span class="spec-key">⊥</span><span class="spec-val">ניצב לקו של המשטח</span></div><div class="spec-row"><span class="spec-key">⁦X⁩</span><span class="spec-val">שני כיוונים מצטלבים, כמו בהונינג</span></div><div class="spec-row"><span class="spec-key">⁦M⁩</span><span class="spec-val">כיוונים רבים, כמו בלפינג</span></div><div class="spec-row"><span class="spec-key">⁦C⁩</span><span class="spec-val">מעגלים סביב המרכז, כמו בחריטת פנים</span></div><div class="spec-row"><span class="spec-key">⁦R⁩</span><span class="spec-val">קרניים מהמרכז החוצה</span></div><div class="spec-row"><span class="spec-key">⁦P⁩</span><span class="spec-val">נקודתי, בלי כיוון. למשל התזת חול או ארוזיה</span></div><div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">באטימה הסימנים צריכים להיות ניצבים לכיוון שבו הנוזל מנסה לברוח. שריטה אחת לאורך הדליפה מספיקה כדי לדלוף.</div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://www.keyence.com/blog/surface-finish-symbols-and-chart.jsp" target="_blank" rel="noopener">Keyence, Surface finish symbols</a>. </div><a class="yt-btn" href="https://www.youtube.com/results?search_query=surface%20lay%20direction%20symbols%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <!-- CL:start -->
@@ -237,7 +219,7 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="spec-row"><span class="spec-key">פני אוגן</span><span class="spec-val">ASME B16.5: גימור Serrated קונצנטרי או ספירלי, <span dir="ltr" style="unicode-bidi:isolate">3.2 – 6.3 µm Ra (125 – 250 µin)</span></span></div>
 <div class="spec-row"><span class="spec-key">מה פוסל</span><span class="spec-val">שריטה רדיאלית, גומה, או סימן כניסה ויציאה של הכלי שחוצה את רצועת האיטום</span></div>
 <div class="tip-box">▸ <b>בשרטוט:</b> האות C במיקום d של סימן טיב השטח, על משטח האיטום בלבד<br>▸ <b>בתמחור:</b> בכרסום זה מסלול ארוך יותר, ולעיתים מעבר גימור נפרד לרצועת האיטום</div>
-<div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6"><b>מקורות:</b> <span dir="rtl">ASME Y14.36M / ISO 1302, הגדרת Lay C כפי שמובאת בתיעוד PTC Creo</span> · <span dir="rtl">Parker O-Ring Handbook, Static O-Ring Sealing</span> · <span dir="rtl">Parker Metal Seal Design Guide, Installation Guidelines</span> · <span dir="rtl">ASME B16.5 סעיף 6.5.4.3, כפי שמצוטט ב-Eng-Tips</span></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6"><b>מקורות:</b> <span dir="rtl">ASME Y14.36M / ISO 1302, הגדרת Lay C כפי שמובאת בתיעוד PTC Creo</span> · <span dir="rtl">Parker O-Ring Handbook, Static O-Ring Sealing</span> · <span dir="rtl">Parker Metal Seal Design Guide, Installation Guidelines</span> · <span dir="rtl">ASME B16.5 סעיף 6.5.4.3, כפי שמצוטט ב-Eng-Tips</span></div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=circular%20lay%20surface%20finish%20O-ring%20face%20seal%20machining" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 <!-- CL:end -->
@@ -246,7 +228,7 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="mc-title" style="color:var(--yellow,#fde047)">דוגמאות סימון בשרטוט</div>
 <div class="spec-row"><span class="spec-key">Ra 0.8</span><span class="spec-val">טיב שטח Ra מקסימום 0.8μm — כל שיטה</span></div>
 <div class="spec-row"><span class="spec-key">Ra 0.8 / Rz 4.0</span><span class="spec-val">Ra + Rz ביחד — ↑בקרה</span></div>
-<div class="spec-row"><span class="spec-key">Ra 0.8 (השחזה)</span><span class="spec-val">Ra 0.8 בשיטת שחיקה ספציפית</span></div>
+<div class="spec-row"><span class="spec-key">Ra 0.8 (השחזה)</span><span class="spec-val">Ra 0.8 בהשחזה</span></div>
 <div class="spec-row"><span class="spec-key">Ra 3.2 כללי</span><span class="spec-val">בפינת השרטוט — חל על כל המשטחים ללא סימון</span></div>
 <div class="spec-row"><span class="spec-key">U/L</span><span class="spec-val">Upper/Lower limit — Ra 0.4U / Ra 0.1L = טווח</span></div>
 <div class="spec-row"><span class="spec-key">16% Rule</span><span class="spec-val">ברירת מחדל: עד 16% מהמדידות יכולות לחרוג</span></div>
@@ -267,7 +249,7 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="mc-title" style="color:var(--yellow,#fde047)">טווח Ra לפי תהליך ייצור</div>
 <table style="font-size:11px;margin-top:6px"><tr><th>תהליך</th><th>Ra שכיח (μm)</th><th>Ra אפשרי (μm)</th></tr>
 <tr><td>סופרפיניש</td><td>⁦0.05–0.2⁩</td><td>⁦0.025–0.8⁩</td></tr>
-<tr><td>לאפינג</td><td><span style="white-space:nowrap">⁦0.2–0.4⁩</span></td><td>⁦0.025–0.8⁩</td></tr>
+<tr><td>לפינג</td><td><span style="white-space:nowrap">⁦0.2–0.4⁩</span></td><td>⁦0.025–0.8⁩</td></tr>
 <tr><td>ליטוש</td><td><span style="white-space:nowrap">⁦0.2–0.4⁩</span></td><td>⁦0.025–0.8⁩</td></tr>
 <tr><td>הונינג</td><td>⁦0.2–0.8⁩</td><td>⁦0.05–1.6⁩</td></tr>
 <tr><td>ליטוש אלקטרוליטי</td><td>⁦0.2–0.8⁩</td><td>⁦0.025–1.6⁩</td></tr>
@@ -328,30 +310,11 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="machine-grid">
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--yellow,#fde047)">Contact Profilometer — מחט סריקה</div>
-<div><span class="mc-badge b-blue">הנפוץ ביותר</span></div>
-<div class="spec-row"><span class="spec-key">עקרון</span><span class="spec-val">Stylus (מחט יהלום R=2μm) סורקת על פני השטח</span></div>
-<div class="spec-row"><span class="spec-key">פרמטרים</span><span class="spec-val">Ra, Rz, Rq, Rsm, Rmr — כל פרמטרי 2D</span></div>
-<div class="spec-row"><span class="spec-key">טווח</span><span class="spec-val">Ra 0.01–100μm</span></div>
-<div class="spec-row"><span class="spec-key">רזולוציה</span><span class="spec-val">0.001μm אנכי (Z) · 0.5μm אופקי (X)</span></div>
-<div class="spec-row"><span class="spec-key">מגבלות</span><span class="spec-val">מגע פיזי ← שריטה בחומרים רכים. 2D בלבד</span></div>
-<div class="spec-row"><span class="spec-key">נייד</span><span class="spec-val">Mitutoyo SJ-210/310 — ← ← ← נפוץ בשטח!</span></div>
-<div class="spec-row"><span class="spec-key">שולחני</span><span class="spec-val">Taylor Hobson Surtronic / Mahr MarSurf</span></div>
-<div class="spec-row"><span class="spec-key">כיול</span><span class="spec-val">Ra Reference Standard — Type C1/D1 לפי ISO 5436</span></div>
-<div class="tip-box">▸ <b>הנחת מכשיר:</b> ⊥ לכיוון ה-Lay! מדידה ∥ ← Ra נמוך מדי<br>▸ <b>כיול:</b> לפני כל סדרת מדידות — Reference Specimen<br>▸ <b>חזרתיות:</b> 3 מדידות מינימום, ממוצע</div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=surface+roughness+tester+profilometer+Mitutoyo+SJ-210+how+to+measure+Ra" target="_blank">🔎 חיפוש ב-YouTube</a>
+<div class="mc-title" style="color:var(--yellow,#fde047)">Contact Profilometer — מחט סריקה</div><div style="margin-bottom:7px"><span class="mc-badge b-green">הנפוץ ביותר</span></div><div class="spec-row"><span class="spec-key">עיקרון</span><span class="spec-val">מחט יהלום נגררת על המשטח ורושמת את הגובה</span></div><div class="spec-row"><span class="spec-key">רדיוס החוד</span><span class="spec-val">⁦2⁩, ⁦5⁩ או ⁦10 μm⁩, לפי ⁦ISO 3274⁩</span></div><div class="spec-row"><span class="spec-key">זווית החרוט</span><span class="spec-val">⁦60°⁩ או ⁦90°⁩</span></div><div class="spec-row"><span class="spec-key">כוח מדידה</span><span class="spec-val">לדוגמה ⁦0.72 mN⁩, לפי התקן, במעבדת ⁦METAS⁩</span></div><div class="spec-row"><span class="spec-key">נעל החלקה</span><span class="spec-val">מסננת צורה וגליות. נוח בשטח, ומודד חספוס בלבד</span></div><div class="spec-row"><span class="spec-key">כיוון המדידה</span><span class="spec-val">בניצב לסימני העיבוד</span></div><div class="spec-row"><span class="spec-key">מגבלה</span><span class="spec-val">קו אחד בלבד, ועלול לשרוט חומר רך</span></div><div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">חוד גדול לא נכנס לעמקים צרים, ולכן מראה חספוס נמוך מהאמיתי. כשמשווים שני מכשירים בודקים שהחוד זהה.</div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.southampton.ac.uk/~assets/doc/Engineering/TH%20Styli%20Catalogue%202019.pdf" target="_blank" rel="noopener">Taylor Hobson, Styli</a>, <a href="https://www.metas.admin.ch/en/stylus-profilometer-marsurf-ld130" target="_blank" rel="noopener">METAS, MarSurf LD 130</a>, <a href="https://guide.digitalsurf.com/en/guide-stylus-profilometers.html" target="_blank" rel="noopener">Digital Surf, Stylus profilometers</a>. לכיוון המדידה לא צורף מקור.</div><a class="yt-btn" href="https://www.youtube.com/results?search_query=surface+roughness+tester+profilometer+Mitutoyo+SJ-210+how+to+measure+Ra" target="_blank">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--yellow,#fde047)">Optical — ללא מגע</div>
-<div><span class="mc-badge b-purple">3D</span><span class="mc-badge b-blue">ISO 25178</span></div>
-<div class="spec-row"><span class="spec-key">White Light Interferometry</span><span class="spec-val">↑↑רזולוציה (0.1nm Z!) — Zygo, Bruker</span></div>
-<div class="spec-row"><span class="spec-key">Confocal Microscopy</span><span class="spec-val">סריקת שכבות — 3D מלא — Keyence, Sensofar</span></div>
-<div class="spec-row"><span class="spec-key">Focus Variation</span><span class="spec-val">Alicona InfiniteFocus — חלקים מורכבים</span></div>
-<div class="spec-row"><span class="spec-key">Structured Light</span><span class="spec-val">הקרנת פסים — מהיר, פחות מדויק</span></div>
-<div class="spec-row"><span class="spec-key">יתרון</span><span class="spec-val">ללא מגע ← חומרים רכים, 3D ← Sa/Sz/Ssk</span></div>
-<div class="spec-row"><span class="spec-key">חסרון</span><span class="spec-val">יקר ×10–50 מ-Contact, רגיש לזוהר/שקיפות</span></div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=optical+profilometer+confocal+white+light+interferometer+surface+3D" target="_blank">🔎 חיפוש ב-YouTube</a>
+<div class="mc-title" style="color:var(--yellow,#fde047)">Optical — ללא מגע</div><div style="margin-bottom:7px"><span class="mc-badge b-blue">⁦ISO 25178⁩</span><span class="mc-badge b-green">בלי מגע</span></div><div class="spec-row"><span class="spec-key">⁦White Light⁩</span><span class="spec-val">פסי התאבכות. מתחת לננומטר בגובה. למשטח חלק</span></div><div class="spec-row"><span class="spec-key">⁦Confocal⁩</span><span class="spec-val">רק מה שבמוקד נקלט. טוב למשטח מחוספס או משופע</span></div><div class="spec-row"><span class="spec-key">⁦Focus Variation⁩</span><span class="spec-val">לפי חדות התמונה. צריך מרקם, ולכן קשה במשטח מבריק</span></div><div class="spec-row"><span class="spec-key">יתרון</span><span class="spec-val">מודד שטח שלם, בלי לשרוט</span></div><div class="spec-row"><span class="spec-key">חיסרון</span><span class="spec-val">רגיש לברק ולשקיפות, ויקר ממכשיר מחט</span></div><div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">לא משווים ישירות תוצאה אופטית לתוצאת מחט: הסינון ושטח המדידה שונים. בשרטוט שדורש ⁦Ra⁩ מודדים לפי השיטה שסוכמה עם הלקוח.</div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://nottingham-repository.worktribe.com/OutputFile/23464087" target="_blank" rel="noopener">University of Nottingham, 2023</a>, <a href="https://www.polytec.com/fileadmin/website/surface-metrology/pdf/OM_WP_TMS_Technology_Comparison_E_52159.pdf" target="_blank" rel="noopener">Polytec, Technology comparison</a>, <a href="https://www.keyence.com/blog/confocal-laser-scanning-profilometry-vs-white-light-interferometry.jsp" target="_blank" rel="noopener">Keyence, Confocal and WLI</a>. למחיר לא צורף מקור.</div><a class="yt-btn" href="https://www.youtube.com/results?search_query=optical+profilometer+confocal+white+light+interferometer+surface+3D" target="_blank">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -361,7 +324,7 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="spec-row"><span class="spec-key">Ra Comparator</span><span class="spec-val">Rubert / GAR — 6 דגמים לפי תהליך</span></div>
 <div class="spec-row"><span class="spec-key">דיוק</span><span class="spec-val">מספיק לבקרת קו</span></div>
 <div class="spec-row"><span class="spec-key">כלל הציפורן</span><span class="spec-val">מורגש בציפורן: גס. לא מורגש: צריך מכשיר</span></div>
-<div class="tip-box">▸ <b>Comparator = בקרה מהירה בקו ייצור</b><br>▸ לא מחליף מדידה! רק Go/No-Go ראשוני<br>▸ דגם נפרד לכל תהליך: חריטה ≠ כרסום ≠ שחיקה</div>
+<div class="tip-box">▸ <b>Comparator = בקרה מהירה בקו ייצור</b><br>▸ לא מחליף מדידה! רק Go/No-Go ראשוני<br>▸ דגם נפרד לכל תהליך: חריטה ≠ כרסום ≠ השחזה</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=surface%20roughness%20comparator%20visual%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -399,7 +362,7 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="spec-row"><span class="spec-key">Split Block</span><span class="spec-val">חלק שמכורסם בשני חצאים: קו החיבור ממוקם באמצע הדופן הרחבה, שם זרם ה-RF אפס. קו חיבור במקום אחר דורש עיבוד מדויק של משטחי ההשקה</span></div>
 <div class="spec-row"><span class="spec-key">ציפוי</span><span class="spec-val">ציפוי כסף נפוץ בחלקי RF כדי להקטין הפסדים</span></div>
 <div class="tip-box">▸ <b>בתמחור:</b> רדיוסי פינה קטנים וגימור דפנות מוסיפים כלים קטנים, מעברים וזמן. מבררים את דרישת הרדיוס והגימור לפני שמתמחרים<br>▸ <b>לזכור:</b> שריטה בתוך החלל היא פגם תפקודי, לא קוסמטי</div>
-<div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6"><b>מקורות:</b> <span dir="rtl">CERN Accelerator School, Manufacturing and Assembly for Vacuum Technology (arXiv:2006.12072)</span> · <span dir="rtl">RF Essentials, מילון RF: Waveguide Surface Finish, Skin Effect, Cavity Machining, CNC Machining</span> · <span dir="rtl">European Patent EP 0296887, A waveguide (מיקום קו החיבור)</span> · <span dir="rtl">US Patent 9178258 (עיבוד קו החיבור) · US Patent 8362855 (ציפוי כסף)</span></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6"><b>מקורות:</b> <span dir="rtl">CERN Accelerator School, Manufacturing and Assembly for Vacuum Technology (arXiv:2006.12072)</span> · <span dir="rtl">RF Essentials, מילון RF: Waveguide Surface Finish, Skin Effect, Cavity Machining, CNC Machining</span> · <span dir="rtl">European Patent EP 0296887, A waveguide (מיקום קו החיבור)</span> · <span dir="rtl">US Patent 9178258 (עיבוד קו החיבור) · US Patent 8362855 (ציפוי כסף)</span></div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=waveguide%20machining%20split%20block%20surface%20finish%20skin%20effect" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 <!-- RFM:end -->
@@ -411,15 +374,7 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="machine-grid">
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--yellow,#fde047)">חריטה — שיפור Ra</div>
-<div class="spec-row"><span class="spec-key">↓ fn</span><span class="spec-val">הזנה נמוכה = Ra נמוך. Ra ∝ fn² ← ← השפעה מרכזית!</span></div>
-<div class="spec-row"><span class="spec-key">↑ R_nose</span><span class="spec-val">רדיוס חוד גדול = Ra נמוך. R0.8 → R1.2 = ↓Ra ×33%</span></div>
-<div class="spec-row"><span class="spec-key">Wiper Insert</span><span class="spec-val">↑fn בלי ↑Ra — ← ← הפתרון הכלכלי ביותר</span></div>
-<div class="spec-row"><span class="spec-key">↑ Vc</span><span class="spec-val">מהירות גבוהה יותר = ↓BUE = ↓Ra (בד"כ)</span></div>
-<div class="spec-row"><span class="spec-key">Coolant</span><span class="spec-val">קירור מספיק = ↓חום = ↓BUE = ↓Ra</span></div>
-<div class="spec-row"><span class="spec-key">כלי חד</span><span class="spec-val">VB < 0.1mm ← כלי שחוק = ↑Ra!</span></div>
-<div class="spec-row"><span class="spec-key">קשיחות</span><span class="spec-val">↑Clamping + ↓Overhang = ↓Chatter = ↓Ra</span></div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=improving%20surface%20finish%20turning%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
+<div class="mc-title" style="color:var(--yellow,#fde047)">חריטה — שיפור Ra</div><div style="margin-bottom:7px"><span class="mc-badge b-green">קודם ההזנה</span></div><div class="spec-row"><span class="spec-key">נוסחה</span><span class="spec-val">⁦Rt = f² / (8 × r)⁩, גובה תאורטי</span></div><div class="spec-row"><span class="spec-key">הזנה ⁦f⁩</span><span class="spec-val">חצי הזנה מורידה את הגובה פי ⁦4⁩</span></div><div class="spec-row"><span class="spec-key">רדיוס חוד ⁦r⁩</span><span class="spec-val">מ-⁦0.8⁩ ל-⁦1.2 mm⁩: ירידה של ⁦33%⁩</span></div><div class="spec-row"><span class="spec-key">אינסרט ⁦Wiper⁩</span><span class="spec-val">הזנה כפולה באותו חספוס, או חצי חספוס באותה הזנה</span></div><div class="spec-row"><span class="spec-key">רעד</span><span class="spec-val">מקטינים בליטה, ואם צריך בוחרים רדיוס קטן יותר</span></div><div class="spec-row"><span class="spec-key">חומר דביק</span><span class="spec-val">כלי חד, מהירות גבוהה יותר וקירור, נגד ⁦BUE⁩</span></div><div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">הנוסחה נותנת את המצב הטוב ביותר. רעד, בלאי ושבבים מוסיפים עליו. ⁦Wiper⁩ מיועד לחריטה ישרה ולפנים, ולא לרדיוס או לחרוט.</div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-achieve-good-component-quality-in-turning" target="_blank" rel="noopener">Sandvik Coromant, Turning quality</a>, <a href="https://mmsonline.com/articles/winner-by-a-nose" target="_blank" rel="noopener">MMS, Wiper</a>, <a href="https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-ff5aa503-5a3b-4c11-bf8a-0be473336692/c/pdf-143475-71313.pdf" target="_blank" rel="noopener">ASTRJ, 2022</a>. היחסים חושבו מהנוסחה.</div><a class="yt-btn" href="https://www.youtube.com/results?search_query=improving%20surface%20finish%20turning%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
@@ -434,25 +389,11 @@ html.light-mode .m-crater{fill:#a5672a}
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--yellow,#fde047)">שחיקה — שיפור Ra</div>
-<div class="spec-row"><span class="spec-key">↓ Infeed</span><span class="spec-val">גמר כ-⁦0.005 mm⁩ למעבר, חספוס ⁦0.01–0.025 mm⁩ (<a href="https://online.flippingbook.com/view/954192180/1417" target="_blank" rel="noopener">Machinery's Handbook 31</a>)</span></div>
-<div class="spec-row"><span class="spec-key">Spark Out</span><span class="spec-val">מעברים בלי הזנה בסוף השחיקה</span></div>
-<div class="spec-row"><span class="spec-key">Dress Wheel</span><span class="spec-val">גלגל מכויל = Ra נמוך. Diamond Single Point</span></div>
-<div class="spec-row"><span class="spec-key">Fine Grit</span><span class="spec-val">F120 → F220 ← ↓Ra (אבל ↓MRR)</span></div>
-<div class="spec-row"><span class="spec-key">Coolant</span><span class="spec-val">חובה! ← מניעת Thermal Damage ו-Grinding Burn</span></div>
-<div class="spec-row"><span class="spec-key">CBN Wheel</span><span class="spec-val">↑יציבות ← Ra עקבי לאורך כל הסדרה</span></div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=improving%20surface%20finish%20grinding%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
+<div class="mc-title" style="color:var(--yellow,#fde047)">השחזה — שיפור Ra</div><div style="margin-bottom:7px"><span class="mc-badge b-blue">⁦Spark-out⁩</span></div><div class="spec-row"><span class="spec-key">הזנה לעומק</span><span class="spec-val">גמר: כ-⁦0.005 mm⁩ למעבר. חספוס: ⁦0.01–⁠0.025 mm⁩</span></div><div class="spec-row"><span class="spec-key">⁦Spark-out⁩</span><span class="spec-val">מעברים בלי הזנה, עד שהניצוצות כמעט נעלמים</span></div><div class="spec-row"><span class="spec-key">יישור האבן</span><span class="spec-val">יישור עדין ואיטי נותן משטח חלק יותר</span></div><div class="spec-row"><span class="spec-key">גרעין</span><span class="spec-val">עדין יותר נותן ⁦Ra⁩ נמוך, אבל מסיר פחות חומר</span></div><div class="spec-row"><span class="spec-key">קירור</span><span class="spec-val">זרם שמגיע לנקודת המגע, נגד כוויות</span></div><div class="spec-row"><span class="spec-key">⁦CBN⁩</span><span class="spec-val">שומרת על צורה לאורך סדרה, ולכן התוצאה יציבה</span></div><div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">אבן סתומה או קהה משפשפת במקום לחתוך: המשטח מבריק, אבל יש סכנה לכוויה. ההזנה לעומק לפי ⁦Machinery’s Handbook 31⁩. לשאר השורות לא צורף מקור.</div><a class="yt-btn" href="https://www.youtube.com/results?search_query=improving%20surface%20finish%20grinding%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--yellow,#fde047)">תהליכי גמר מיוחדים</div>
-<div class="spec-row"><span class="spec-key">Burnishing</span><span class="spec-val">לחיצת גלגלת או כדור, בלי הסרת חומר. ⁦Ra 0.2–0.8⁩</span></div>
-<div class="spec-row"><span class="spec-key">Tumbling</span><span class="spec-val">תוף מסתובב עם Media, להסרת שבבים ולגימור. ⁦Ra 0.4–0.8⁩</span></div>
-<div class="spec-row"><span class="spec-key">Shot Peening</span><span class="spec-val">↑Ra (מחספס!) אבל ↑↑חיי עייפות</span></div>
-<div class="spec-row"><span class="spec-key">Electropolish</span><span class="spec-val">חומצה וזרם. בעיקר לנירוסטה. ⁦Ra 0.2–0.8⁩</span></div>
-<div class="spec-row"><span class="spec-key">Bead Blasting</span><span class="spec-val">חרוזי זכוכית, מראה מט אחיד</span></div>
-<div class="spec-row"><span class="spec-key">Vapor Honing</span><span class="spec-val">מים ו-Media, גימור אחיד ועדין</span></div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=surface+finish+improvement+burnishing+electropolish+tumbling+deburr" target="_blank">🔎 חיפוש ב-YouTube</a>
+<div class="mc-title" style="color:var(--yellow,#fde047)">תהליכי גמר מיוחדים</div><div style="margin-bottom:7px"><span class="mc-badge b-blue">אחרי העיבוד</span></div><div class="spec-row"><span class="spec-key">⁦Burnishing⁩</span><span class="spec-val">גלגלת או כדור מועכים פסגות, בלי להסיר חומר</span></div><div class="spec-row"><span class="spec-key">⁦Electropolish⁩</span><span class="spec-val">מוריד את ⁦Ra⁩ לחצי בערך. לא יורד מתחת ל-⁦0.1 μm⁩</span></div><div class="spec-row"><span class="spec-key">⁦Tumbling⁩</span><span class="spec-val">גרד וקצוות, בהרבה חלקים יחד</span></div><div class="spec-row"><span class="spec-key">⁦Shot Peening⁩</span><span class="spec-val">לעייפות, ולא לחספוס. לרוב מעלה את ⁦Ra⁩</span></div><div class="spec-row"><span class="spec-key">⁦Bead Blasting⁩</span><span class="spec-val">מראה מט אחיד</span></div><div class="spec-row"><span class="spec-key">⁦Vapor Honing⁩</span><span class="spec-val">מים וחומר שוחק, מראה עדין ואחיד</span></div><div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">ליטוש אלקטרוכימי משפר את מה שיש: ⁦Ra 1.6⁩ יהפוך לכ-⁦0.8⁩, ולא למראה. שריטות עמוקות מסירים קודם בעיבוד.</div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://www.thefabricator.com/article/finishing/electropolishing-applications-and-techniques" target="_blank" rel="noopener">The Fabricator, Electropolishing</a>, <a href="https://www.nasa.gov/wp-content/uploads/2026/08/prc-5009-rev-c.pdf" target="_blank" rel="noopener">NASA PRC-5009</a>, <a href="https://mmsonline.com/articles/what-is-roller-burnishing" target="_blank" rel="noopener">MMS, Roller burnishing</a>. הדוגמה מחושבת לפי הכלל של חצי. הגבול במקור הוא ⁦4 µin⁩.</div><a class="yt-btn" href="https://www.youtube.com/results?search_query=surface+finish+improvement+burnishing+electropolish+tumbling+deburr" target="_blank">🔎 חיפוש ב-YouTube</a>
 </div>
 
 </div></div></div>
@@ -470,7 +411,7 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="spec-row"><span class="spec-key">Tool Drag</span><span class="spec-val">שריטה ברגע עצירת Spindle — הרם כלי לפני עצירה!</span></div>
 <div class="spec-row"><span class="spec-key">Smearing</span><span class="spec-val">מריחת חומר רך (Al/Cu) — ↑Vc, כלי DLC, Coolant</span></div>
 <div class="spec-row"><span class="spec-key">Grinding Burn</span><span class="spec-val">שינוי צבע/מיקרו-מבנה מחום ← Temper Etch לבדיקה</span></div>
-<div class="spec-row"><span class="spec-key">Orange Peel</span><span class="spec-val">מרקם תפוז — מיקרו-מבנה גס. ↑גריינדינג/ליטוש</span></div>
+<div class="spec-row"><span class="spec-key">Orange Peel</span><span class="spec-val">מרקם תפוז — מיקרו-מבנה גס. השחזה או ליטוש</span></div>
 <div class="spec-row"><span class="spec-key">Burr</span><span class="spec-val">שפם מתכתי ← Deburr ידני / Tumbling / Electrochemical</span></div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=machining+surface+defects+chatter+marks+BUE+grinding+burn+prevention" target="_blank">🔎 חיפוש ב-YouTube</a>
 </div>
@@ -489,14 +430,7 @@ html.light-mode .m-crater{fill:#a5672a}
 </div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--yellow,#fde047)">White Layer / Rehardened Layer</div>
-<div class="spec-row"><span class="spec-key">מהו</span><span class="spec-val">שכבה דקה מאוד קשיחה מ-Martensite שנוצר מחום + קירור מהיר</span></div>
-<div class="spec-row"><span class="spec-key">עובי</span><span class="spec-val">5–50μm — לא נראית בעין!</span></div>
-<div class="spec-row"><span class="spec-key">בעיה</span><span class="spec-val">שברירית, מאמצי מתיחה ← סדיקת עייפות</span></div>
-<div class="spec-row"><span class="spec-key">נגרם ע"י</span><span class="spec-val">השחזה אגרסיבית, EDM, Hard Turning בלי Coolant</span></div>
-<div class="spec-row"><span class="spec-key">בדיקה</span><span class="spec-val">מטלוגרפיה — חתך + Etch + מיקרוסקופ</span></div>
-<div class="spec-row"><span class="spec-key">מניעה</span><span class="spec-val">↑Coolant, ↓אגרסיביות, Stress Relief אחרי EDM</span></div>
-<a class="yt-btn" href="https://www.youtube.com/results?search_query=white%20layer%20rehardened%20layer%20machining%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
+<div class="mc-title" style="color:var(--yellow,#fde047)">White Layer / Rehardened Layer</div><div style="margin-bottom:7px"><span class="mc-badge b-red">פגם נסתר</span></div><div class="spec-row"><span class="spec-key">מהי</span><span class="spec-val">שכבה דקה, קשה ושבירה, שנראית לבנה אחרי צריבה</span></div><div class="spec-row"><span class="spec-key">איך נוצרת</span><span class="spec-val">חימום מהיר מעל טמפרטורת האוסטניט וקירור מהיר, או עיוות חזק</span></div><div class="spec-row"><span class="spec-key">חריטה קשה</span><span class="spec-val">לדוגמה: פחות מ-⁦1 μm⁩, ו-⁦2–⁠3 μm⁩ בכלי שחוק</span></div><div class="spec-row"><span class="spec-key">השחזה</span><span class="spec-val">לדוגמה: כ-⁦5 μm⁩ בפלדת מסבים</span></div><div class="spec-row"><span class="spec-key">הסיכון</span><span class="spec-val">סדקים וחיי עייפות קצרים, בעיקר כשיש מאמצי מתיחה</span></div><div class="spec-row"><span class="spec-key">איך מגלים</span><span class="spec-val">חתך, ליטוש, צריבה ומיקרוסקופ</span></div><div class="spec-row"><span class="spec-key">מניעה</span><span class="spec-val">מחליפים כלי בזמן, מקררים, ומסירים את השכבה בהונינג</span></div><div style="font-size:11px;margin-top:8px;line-height:1.8;color:var(--muted)">לא כל שכבה לבנה זהה: זו שנוצרת מעיוות יכולה להיות בלחיצה ולא להזיק. בארוזיה נוצרת שכבה מותכת, ומסירים אותה בחלק שעובד בעייפות.</div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9144910" target="_blank" rel="noopener">PMC, AISI 52100 finishing</a>, <a href="https://publikationen.bibliothek.kit.edu/1000137742/127234716" target="_blank" rel="noopener">KIT, Surface conditioning review</a>, <a href="https://publikationen.bibliothek.kit.edu/1000122097/83589735" target="_blank" rel="noopener">KIT, White layers 2020</a>. לשכבת הארוזיה לא צורף מקור.</div><a class="yt-btn" href="https://www.youtube.com/results?search_query=white%20layer%20rehardened%20layer%20machining%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 </div></div></div>

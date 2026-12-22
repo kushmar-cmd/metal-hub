@@ -12,6 +12,26 @@
    "en": "Values checked against sources",
    "items": [
     {
+     "he": "בדיקת לחץ, תיקון בטיחות: המתכת צריכה להיות לפחות ⁦17°C⁩ מעל ⁦MDMT⁩, ולא ⁦5°C⁩. גם נוזל לא מבטל את הסכנה, כי אוויר לכוד אוגר אנרגיה",
+     "en": "Pressure testing, safety correction: the metal should be at least 17°C above MDMT, not 5°C. Liquid does not remove the danger either, because trapped air stores energy",
+     "u": "pressure.html"
+    },
+    {
+     "he": "בדיקות לחץ, דליפה וואקום: ⁦16⁩ כרטיסים נכתבו מחדש ונבדקו. בין התיקונים: מקדם התכן בפיצוץ, הסף לניתוח עייפות, וקצב הקירור בקו קריוגני",
+     "en": "Pressure, leak and vacuum testing: 16 cards were rewritten and checked. Among the corrections: the burst design margin, the fatigue analysis limit and the cooldown rate of a cryogenic line",
+     "u": "pressure.html"
+    },
+    {
+     "he": "טיב שטח: ⁦8⁩ כרטיסים נכתבו מחדש. תוקנו מיקומי האותיות ⁦a⁩ עד ⁦e⁩ בסימן שבשרטוט ועובי השכבה הלבנה",
+     "en": "Surface finish: 8 cards were rewritten. The positions of letters a to e in the drawing symbol and the white layer thickness were corrected",
+     "u": "surface.html"
+    },
+    {
+     "he": "ביקורת איכות: ⁦9⁩ כרטיסים נכתבו מחדש, בהם ברינל, תרשימי בקרה ובדיקת הסכמה בין בודקים",
+     "en": "Quality inspection: 9 cards were rewritten, among them Brinell, control charts and attribute agreement",
+     "u": "inspection.html"
+    },
+    {
      "he": "טבעת גיבוי, תיקון בטיחות: הכרטיס אמר להרכיב אותה בצד הלחץ. המקום הנכון הוא צד הלחץ הנמוך, מול המרווח",
      "en": "Backup ring, safety correction: the card said to fit it on the pressure side. The right place is the low-pressure side, facing the gap",
      "u": "seals.html"
