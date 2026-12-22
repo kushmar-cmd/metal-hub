@@ -3479,16 +3479,16 @@ const STATIC_INDEX = [
 {t:"H7/s6 — Heavy Press Fit",icon:'📏',cat:'Tolerances',he:'H7/s6 — התאמת לחץ כבד',en:'H7/s6 Heavy Press',tab:'tol',def:'Heat only. Gear rings, clutches.'},
 {t:"ISO 2768-mK — General Tolerances",icon:'📏',cat:'Tolerances',he:'ISO 2768-mK — סובלנות כללית',en:'ISO 2768 General Tolerance',tab:'tol',def:'m=medium ±0.1-0.5mm. K=geometric. The most common in industry.'},
 // ── הברגות ──
-{t:"M3×0.5 — Tap Drill 2.5mm",icon:'🔩',cat:'Threads & Fasteners',he:'M3×0.5 — קוטר קידוח 2.5mm',en:'M3 Thread',tab:'threads',def:'d2=2.675 · d1=2.459 · Drill ⌀2.5mm · Force ~0.5kN',sub:'iso'},
-{t:"M4×0.7 — Tap Drill 3.3mm",icon:'🔩',cat:'Threads & Fasteners',he:'M4×0.7 — קוטר קידוח 3.3mm',en:'M4 Thread',tab:'threads',def:'d2=3.545 · d1=3.242 · Drill ⌀3.3mm · Force ~0.9kN',sub:'iso'},
-{t:"M5×0.8 — Tap Drill 4.2mm",icon:'🔩',cat:'Threads & Fasteners',he:'M5×0.8 — קוטר קידוח 4.2mm',en:'M5 Thread',tab:'threads',def:'d2=4.480 · d1=4.134 · Drill ⌀4.2mm · Force ~1.4kN',sub:'iso'},
-{t:"M6×1.0 — Tap Drill 5.0mm",icon:'🔩',cat:'Threads & Fasteners',he:'M6×1.0 — קוטר קידוח 5.0mm',en:'M6 Thread',tab:'threads',def:'d2=5.350 · d1=4.917 · Drill ⌀5.0mm · Force ~2.0kN',sub:'iso'},
-{t:"M8×1.25 — Tap Drill 6.8mm",icon:'🔩',cat:'Threads & Fasteners',he:'M8×1.25 — קוטר קידוח 6.8mm',en:'M8 Thread',tab:'threads',def:'d2=7.188 · d1=6.647 · Drill ⌀6.8mm · Force ~3.7kN',sub:'iso'},
-{t:"M10×1.5 — Tap Drill 8.5mm",icon:'🔩',cat:'Threads & Fasteners',he:'M10×1.5 — קוטר קידוח 8.5mm',en:'M10 Thread',tab:'threads',def:'d2=9.026 · d1=8.376 · Drill ⌀8.5mm · Force ~5.8kN',sub:'iso'},
-{t:"M12×1.75 — Tap Drill 10.2mm",icon:'🔩',cat:'Threads & Fasteners',he:'M12×1.75 — קוטר קידוח 10.2mm',en:'M12 Thread',tab:'threads',def:'d2=10.863 · d1=10.106 · Drill ⌀10.2mm · Force ~8.4kN',sub:'iso'},
-{t:"M16×2.0 — Tap Drill 14.0mm",icon:'🔩',cat:'Threads & Fasteners',he:'M16×2.0 — קוטר קידוח 14.0mm',en:'M16 Thread',tab:'threads',def:'d2=14.701 · d1=13.835 · Drill ⌀14.0mm · Force ~15kN',sub:'iso'},
-{t:"M20×2.5 — Tap Drill 17.5mm",icon:'🔩',cat:'Threads & Fasteners',he:'M20×2.5 — קוטר קידוח 17.5mm',en:'M20 Thread',tab:'threads',def:'d2=18.376 · d1=17.294 · Drill ⌀17.5mm · Force ~24kN',sub:'iso'},
-{t:"M24×3.0 — Tap Drill 21.0mm",icon:'🔩',cat:'Threads & Fasteners',he:'M24×3.0 — קוטר קידוח 21.0mm',en:'M24 Thread',tab:'threads',def:'d2=22.051 · d1=20.752 · Drill ⌀21.0mm · Force ~35kN',sub:'iso'},
+{t:"M3×0.5 — Tap Drill 2.5mm",icon:'🔩',cat:'Threads & Fasteners',he:'M3×0.5 — קוטר קידוח 2.5mm',en:'M3 Thread',tab:'threads',def:'d2=2.675 · d1=2.459 · Drill ⌀2.5mm',sub:'iso'},
+{t:"M4×0.7 — Tap Drill 3.3mm",icon:'🔩',cat:'Threads & Fasteners',he:'M4×0.7 — קוטר קידוח 3.3mm',en:'M4 Thread',tab:'threads',def:'d2=3.545 · d1=3.242 · Drill ⌀3.3mm',sub:'iso'},
+{t:"M5×0.8 — Tap Drill 4.2mm",icon:'🔩',cat:'Threads & Fasteners',he:'M5×0.8 — קוטר קידוח 4.2mm',en:'M5 Thread',tab:'threads',def:'d2=4.480 · d1=4.134 · Drill ⌀4.2mm',sub:'iso'},
+{t:"M6×1.0 — Tap Drill 5.0mm",icon:'🔩',cat:'Threads & Fasteners',he:'M6×1.0 — קוטר קידוח 5.0mm',en:'M6 Thread',tab:'threads',def:'d2=5.350 · d1=4.917 · Drill ⌀5.0mm',sub:'iso'},
+{t:"M8×1.25 — Tap Drill 6.8mm",icon:'🔩',cat:'Threads & Fasteners',he:'M8×1.25 — קוטר קידוח 6.8mm',en:'M8 Thread',tab:'threads',def:'d2=7.188 · d1=6.647 · Drill ⌀6.8mm',sub:'iso'},
+{t:"M10×1.5 — Tap Drill 8.5mm",icon:'🔩',cat:'Threads & Fasteners',he:'M10×1.5 — קוטר קידוח 8.5mm',en:'M10 Thread',tab:'threads',def:'d2=9.026 · d1=8.376 · Drill ⌀8.5mm',sub:'iso'},
+{t:"M12×1.75 — Tap Drill 10.2mm",icon:'🔩',cat:'Threads & Fasteners',he:'M12×1.75 — קוטר קידוח 10.2mm',en:'M12 Thread',tab:'threads',def:'d2=10.863 · d1=10.106 · Drill ⌀10.2mm',sub:'iso'},
+{t:"M16×2.0 — Tap Drill 14.0mm",icon:'🔩',cat:'Threads & Fasteners',he:'M16×2.0 — קוטר קידוח 14.0mm',en:'M16 Thread',tab:'threads',def:'d2=14.701 · d1=13.835 · Drill ⌀14.0mm',sub:'iso'},
+{t:"M20×2.5 — Tap Drill 17.5mm",icon:'🔩',cat:'Threads & Fasteners',he:'M20×2.5 — קוטר קידוח 17.5mm',en:'M20 Thread',tab:'threads',def:'d2=18.376 · d1=17.294 · Drill ⌀17.5mm',sub:'iso'},
+{t:"M24×3.0 — Tap Drill 21.0mm",icon:'🔩',cat:'Threads & Fasteners',he:'M24×3.0 — קוטר קידוח 21.0mm',en:'M24 Thread',tab:'threads',def:'d2=22.051 · d1=20.752 · Drill ⌀21.0mm',sub:'iso'},
 {t:"UNC 1/4\"-20 — Tap Drill 5.1mm",icon:'🔩',cat:'Threads & Fasteners',he:'UNC 1/4"-20 — קוטר קידוח 5.1mm',en:'UNC 1/4-20',tab:'threads',def:'American coarse. 20 TPI. Drill 5.1mm.',sub:'un'},
 {t:"UNC 3/8\"-16 — Tap Drill 8.0mm",icon:'🔩',cat:'Threads & Fasteners',he:'UNC 3/8"-16 — קוטר קידוח 8.0mm',en:'UNC 3/8-16',tab:'threads',def:'American coarse. 16 TPI. Drill 8.0mm.',sub:'un'},
 {t:"UNC 1/2\"-13 — Tap Drill 10.7mm",icon:'🔩',cat:'Threads & Fasteners',he:'UNC 1/2"-13 — קוטר קידוח 10.7mm',en:'UNC 1/2-13',tab:'threads',def:'American coarse. 13 TPI. Drill 10.7mm (27/64").',sub:'un'},
@@ -3871,12 +3871,12 @@ const STATIC_INDEX = [
 {t:"NPT — National Pipe Thread USA",icon:'&#128297;',cat:'Threads & Fasteners',he:'NPT — National Pipe Thread USA',en:'NPT NPTF pipe thread American standard 1/2-14 taper',tab:'threads',def:'ASME B1.20.1. 60°, 1:16 taper. Not BSPT-compatible! NPTF=Dryseal. USA standard.',sub:'bsp'},
 {t:"Acme / Tr — Lathe Lead Screws",icon:'&#128297;',cat:'Threads & Fasteners',he:'Acme / Tr — הנעת מחרטה',en:'Acme trapezoidal thread lead screw power transmission CNC',tab:'threads',def:'Acme=29 deg ASME B1.5. Tr=30 deg ISO 2901. Lead Screw, Vise, Press, CNC Lathe.',sub:'acme'},
 {t:"Ball Screw — CNC Ball Bearing Screw",icon:'&#128297;',cat:'Threads & Fasteners',he:'Ball Screw — CNC מסב כדורים',en:'ball screw CNC efficiency preload backlash THK NSK',tab:'threads',def:'Efficiency=90-95%! C5/C3 accuracy. Zero backlash preload. THK, NSK. CNC mandatory.',sub:'acme'},
-{t:"UNJ / MJ — Aerospace Root Radius",icon:'&#128297;',cat:'Threads & Fasteners',he:'UNJ / MJ — תעופה Root Radius',en:'UNJ MJ aerospace thread fatigue root radius Airbus Boeing',tab:'threads',def:'UNJ=MIL-S-8879. MJ=ISO 5855. Root Radius = +40% Fatigue Life! F-35, Airbus, Boeing.',sub:'aero'},
+{t:"UNJ / MJ — Aerospace Root Radius",icon:'&#128297;',cat:'Threads & Fasteners',he:'UNJ / MJ — תעופה Root Radius',en:'UNJ MJ aerospace thread fatigue root radius Airbus Boeing',tab:'threads',def:'Aerospace threads: UNJ per ASME B1.15 and AS8879, MJ per ISO 5855. Controlled root radius 0.15011·P – 0.18042·P. Fatigue.',sub:'aero'},
 {t:"Buttress Thread — One-Way Load",icon:'&#128297;',cat:'Threads & Fasteners',he:'Buttress Thread — עומס חד-כיווני',en:'buttress thread ASME B1.9 one way load press vise gun',tab:'threads',def:'ASME B1.9. 7°/45°. Maximum one-directional load. Presses, vises, artillery, oil.',sub:'special'},
-{t:"Form Tap — Cold Forming Without Cutting",icon:'&#128297;',cat:'Threads & Fasteners',he:'Form Tap — Cold Forming ללא חיתוך',en:'form tap cold forming thread no chips aluminum copper strength',tab:'threads',def:'Cold form — no chips! +25% thread strength. For Al/Cu/SS. A larger tap drill!',sub:'tapping'},
+{t:"Form Tap — Cold Forming Without Cutting",icon:'&#128297;',cat:'Threads & Fasteners',he:'Form Tap — Cold Forming ללא חיתוך',en:'form tap cold forming thread no chips aluminum copper strength',tab:'threads',def:'Cold form — no chips. For Al/Cu/SS. Needs a larger tap drill than a cut tap.',sub:'tapping'},
 {t:"Thread Milling — CNC Thread Milling",icon:'&#128297;',cat:'Threads & Fasteners',he:'Thread Milling — כרסום הברגה CNC',en:'thread milling CNC carbide internal external titanium Inconel',tab:'threads',def:'One tool for every size! ±0.01mm. Al/Ti/Inconel. Blind+through. CNC only.',sub:'tapping'},
 {t:"Helicoil / STI — Thread Insert",icon:'&#128297;',cat:'Threads & Fasteners',he:'Helicoil / STI — הכנסת הברגה',en:'Helicoil thread insert repair aluminum STI NASM 21209',tab:'threads',def:'NASM 21209. M3-M30. A larger tap drill! Strength = higher than original in Al. Keensert for M6+.',sub:'aero'},
-{t:"Tightening Torque T = K·F·D",icon:'&#128297;',cat:'Threads & Fasteners',he:'מומנט הידוק T=K.F.D',en:'bolt torque calculation K factor clamp force nut factor',tab:'threads',def:'T=KFD. K Dry=0.20-0.22. K Oil=0.13. K MoS2=0.10. Torque Wrench +/-30%!',sub:'torque'},
+{t:"Tightening Torque T = K·F·D",icon:'&#128297;',cat:'Threads & Fasteners',he:'מומנט הידוק T=K.F.D',en:'bolt torque calculation K factor clamp force nut factor',tab:'threads',def:'T = K·F·d. K: non-plated 0.30, zinc-plated 0.20, lubricated 0.18, anti-seize 0.12. Torque wrench scatter about ±25%.',sub:'torque'},
 {t:"Property Class 8.8/10.9/12.9 ISO 898",icon:'&#128297;',cat:'Threads & Fasteners',he:'Property Class 8.8/10.9/12.9 ISO 898',en:'bolt grade 8.8 10.9 12.9 ISO 898 strength property class',tab:'threads',def:'ISO 898-1. 8.8=RM800/Rp640. 10.9=RM1040. 12.9=RM1220 HE Risk! SAE Grade 5=8.8.',sub:'torque'},
 {t:"Locking Methods — Bolt Locking",icon:'&#128297;',cat:'Threads & Fasteners',he:'Locking Methods — נעילת ברגים',en:'bolt locking Nordlock safety wire Loctite Nylock aerospace',tab:'threads',def:'Safety wire=MIL gold standard. Nordlock=vibration. Loctite 243/263. Nylock<120°C.',sub:'aero'}
 ,
@@ -4411,7 +4411,7 @@ const STATIC_INDEX = [
   {t:"ISO Metric Coarse (the Most Common)",icon:'🔩',cat:'Threads & Fasteners',he:'ISO Metric Coarse — גס (הנפוץ)',en:'ISO Metric Coarse DIN JIS B0205 M10 Included Angle',tab:'threads',sub:'iso',def:'ISO 724, DIN 13, the most common worldwide. Standard: ISO 724 / DIN 13 / JIS B0205 · Notation: M10 (M + nominal) · Angle: 60° included'},
   {t:"Tolerance Classes — ISO Thread Classes",icon:'🔩',cat:'Threads & Fasteners',he:'Tolerance Classes — דרגות סבילות ISO',en:'Tolerance Classes ISO Nut Standard Internal. Bolt External. Close Fit. Clearance',tab:'threads',sub:'iso',def:'6H/6g, 4H/4g, 7H/7g. 6H (Nut): standard internal, free running · 6g (Bolt): standard external, free running · 4H/4g: close fit'},
   {t:"UNC — Unified National Coarse",icon:'🔩',cat:'Threads & Fasteners',he:'UNC — Unified National Coarse',en:'UNC Unified National Coarse ASME B1.1 SAE J475 TPI ISO',tab:'threads',sub:'un',def:'ASME B1.1, SAE, USA/Canada. Standard: ASME B1.1 / SAE J475 · Notation: 1/4-20 UNC (inch-TPI-UNC) · Angle: 60° (like ISO)'},
-  {t:"UNF — Unified National Fine",icon:'🔩',cat:'Threads & Fasteners',he:'UNF — Unified National Fine',en:'UNF Unified National Fine TPI. Tap Drill',tab:'threads',sub:'un',def:'ASME B1.1, automotive/defense. Notation: 1/4-28 UNF · 1/4-28: 28 TPI, tap drill #3 (5.487mm) · 3/8-24: 24 TPI'},
+  {t:"UNF — Unified National Fine",icon:'🔩',cat:'Threads & Fasteners',he:'UNF — Unified National Fine',en:'UNF Unified National Fine TPI. Tap Drill',tab:'threads',sub:'un',def:'ASME B1.1, automotive/defense. Notation: 1/4-28 UNF · 1/4-28: 28 TPI, tap drill #3 (5.410mm) · 3/8-24: 24 TPI'},
   {t:"UNEF + UN Special",icon:'🔩',cat:'Threads & Fasteners',he:'UNEF + UN Special',en:'UNEF Special Extra Fine. High TPI. Precision instruments TPI',tab:'threads',sub:'un',def:'ASME B1.1, extra fine. UNEF: extra fine, high TPI, precision instruments · 1/4-32 UNEF: 32 TPI — very fine!'},
   {t:"BSPP — British Standard Pipe Parallel",icon:'🔩',cat:'Threads & Fasteners',he:'BSPP — British Standard Pipe Parallel',en:'BSPP British Standard Pipe Parallel ISO G1/2 Whitworth',tab:'threads',sub:'bsp',def:'ISO 228, G thread, hydraulics. Standard: ISO 228-1 / BS 2779 · Notation: G1/2 (G + pipe size in inches) · Angle: 55° Whitworth'},
   {t:"BSPT — British Standard Pipe Taper",icon:'🔩',cat:'Threads & Fasteners',he:'BSPT — British Standard Pipe Taper',en:'BSPT British Standard Pipe Taper ISO R1/2 Rc1/2 Seal',tab:'threads',sub:'bsp',def:'BS 21, self-sealing, R thread. Standard: BS 21 / ISO 7-1 · Notation: R1/2 (external) / Rc1/2 (internal) · Taper: 1:16'},
@@ -4427,18 +4427,18 @@ const STATIC_INDEX = [
   {t:"Watchmaker Threads",icon:'🔩',cat:'Threads & Fasteners',he:'Watchmaker Threads —',en:'Watchmaker Threads Swiss M0.3-M1.6 ISO Metric British Association. mm. Pitch',tab:'threads',sub:'special',def:'0.25-2mm 60 Swiss: M0.3-M1.6 ISO Metric · BA: British Association. 0BA=6mm. BA= · 0BA: 6.0mm / 1.0mm Pitch'},
   {t:"Worm Gear Thread",icon:'🔩',cat:'Threads & Fasteners',he:'Worm Gear Thread —',en:'Worm Gear Thread AGMA ISO Pressure Angle Lead Self-Locking',tab:'threads',sub:'special',def:'AGMA, gear. Standard: AGMA 6022 / ISO 3408 · Angle: 20° pressure angle (most) · Lead Angle: 5-30° — determines self-locking'},
   {t:"ACME Stub + Left-Hand",icon:'🔩',cat:'Threads & Fasteners',he:'ACME-Stub + Left-Hand',en:'ACME-Stub Left-Hand L.H. Lathe Leadscrew Stub Acme Depth Full Height Strength RH',tab:'threads',sub:'special',def:'Left hand, stub. Left-Hand: L.H. notation, reverse thread, lathe leadscrews, gas cylinders · Stub Acme: depth=0.3P vs Full Acme'},
-  {t:"UNJ — Unified Inch (Aerospace)",icon:'🔩',cat:'Threads & Fasteners',he:'UNJ — Unified Inch (Aerospace)',en:'UNJ Unified Inch Aerospace ASME B1.15 MIL-S-8879 Root Radius V-Sharp Fatigue Lif',tab:'threads',sub:'aero',def:'MIL-S-8879, root radius, fatigue. Standard: ASME B1.15 / MIL-S-8879 · Difference: root radius = 0.15875P (vs V-sharp in UN!)'},
-  {t:"MJ — Metric Aerospace Thread",icon:'🔩',cat:'Threads & Fasteners',he:'MJ — Metric Aerospace Thread',en:'Metric Aerospace Thread ISO NAS ASME B1.21M Root Radius Sharp MJ10 Pitch',tab:'threads',sub:'aero',def:'ISO 5855, root radius, Airbus/Boeing. Standard: ISO 5855 / NAS 619 / ASME B1.21M · Difference: root radius 0.125P (vs ISO sharp)'},
+  {t:"UNJ — Unified Inch (Aerospace)",icon:'🔩',cat:'Threads & Fasteners',he:'UNJ — Unified Inch (Aerospace)',en:'UNJ Unified Inch Aerospace ASME B1.15 MIL-S-8879 Root Radius V-Sharp Fatigue Lif',tab:'threads',sub:'aero',def:'ASME B1.15 / SAE AS8879 (MIL-S-8879). Controlled root radius 0.15011·P – 0.18042·P, for fatigue strength.'},
+  {t:"MJ — Metric Aerospace Thread",icon:'🔩',cat:'Threads & Fasteners',he:'MJ — Metric Aerospace Thread',en:'Metric Aerospace Thread ISO NAS ASME B1.21M Root Radius Sharp MJ10 Pitch',tab:'threads',sub:'aero',def:'ISO 5855 / ASME B1.21M / SAE MA1370. Controlled root radius 0.15011·P – 0.18042·P.'},
   {t:"Locking Features — Bolt Locking",icon:'🔩',cat:'Threads & Fasteners',he:'Locking Features — נעילת ברגים',en:'Locking Features Nylon Insert Nylock ISO Reuse All-Metal Nut Stover/Oval Distort',tab:'threads',sub:'aero',def:'Prevailing torque, self-lock. Nylon Insert: Nylock — ISO 7040, limited reuse · All-Metal Nut: Stover'},
   {t:"Thread Inserts",icon:'🔩',cat:'Threads & Fasteners',he:'Thread Inserts — הכנסות הברגה',en:'Thread Inserts Helicoil STI Stainless Spring Insert. M3-M30. NASM Keensert Solid',tab:'threads',sub:'aero',def:'Helicoil Keensert Al Repair Helicoil (STI): Stainless Spring Insert. M3-M30. NASM 21209 · Keensert: Solid Key-'},
   {t:"Tapping — Hand / Machine Taps",icon:'🔩',cat:'Threads & Fasteners',he:'Tapping — הברזה ידנית/במכונה',en:'Tapping Taper Tap Plug Bottom',tab:'threads',sub:'tapping',def:'Taper/Plug/Bottom, HSS/carbide. Taper Tap: 6-7 threads, gentle entry, for through holes · Plug Tap: 3-5 threads, the common one'},
   {t:"Thread Milling",icon:'🔩',cat:'Threads & Fasteners',he:'Thread Milling — כרסום הברגה',en:'Thread Milling End Mill Helical Path Profile Tap Accuracy',tab:'threads',sub:'tapping',def:'CNC, internal+external, accuracy. Principle: an end mill in a helical path forms the thread profile · Advantage: one tool for everything!'},
-  {t:"Drill + Tap Sizes — Quick Guide",icon:'🔩',cat:'Threads & Fasteners',he:'Drill + Tap Sizes — מדריך מהיר',en:'Drill Tap Sizes Engage',tab:'threads',sub:'tapping',def:'75% Thread ISO M3 0.5: Drill 2.5mm | 75% Engage · M4 0.7: Drill 3.3mm · M5 0.8: Drill 4.2mm'},
-  {t:"Lubrication + Speeds",icon:'🔩',cat:'Threads & Fasteners',he:'Lubrication + Speeds',en:'Lubrication Speeds Brass m/min. Kerosene Soluble C-Steel Sulphurized Oil Tap Mag',tab:'threads',sub:'tapping',def:'SFM Cutting Oil Al / Brass: Vc=30-60 m/min. Kerosene / Soluble · C-Steel: Vc=8-15 m/min. Sulphurized Oil / Tap'},
-  {t:"Torque — Tightening Torque",icon:'🔩',cat:'Threads & Fasteners',he:'Torque — מומנט הידוק',en:'Torque Nut Factor',tab:'threads',sub:'torque',def:'K Factor, clamp force, tension. Formula: T = K·F·D · T: torque (N·m) · K: Nut Factor: 0.11-0.22 (depends on lubrication)'},
-  {t:"Property Classes — Metric Bolt Grades",icon:'🔩',cat:'Threads & Fasteners',he:'Property Classes — דרגות ברגים מטריים',en:'Property Classes MPa Rp0 Proof Load',tab:'threads',sub:'torque',def:'ISO 898-1, 8.8/10.9/12.9 grade. 4.6: RM=400 MPa, Rp0=240, general cheap bolts · 4.8: RM=420 MPa, Rp0=336, proof'},
-  {t:"SAE Bolt Grades — USA",icon:'🔩',cat:'Threads & Fasteners',he:'SAE Bolt Grades — USA',en:'SAE Bolt Grades USA Grade MPa. Metric. Radial Lines',tab:'threads',sub:'torque',def:'SAE J429, grade 5/8. Grade 2: RM=380-450 MPa, low carbon, non-critical · Grade 5: RM=830 MPa, 8.8 metric, 3 radial lines'},
-  {t:"VDI 2230 — Bolt Joint Analysis",icon:'🔩',cat:'Threads & Fasteners',he:'VDI 2230 — Bolt Joint Analysis',en:'VDI Bolt Joint Analysis Clamp Force Fatigue Life Embedding Scatter Torque Wrench',tab:'threads',sub:'torque',def:'VDI 2230, fatigue. Purpose: comprehensive calculation: clamp force, fatigue life · Embedding: settling: 5-15% clamp force loss!'}
+  {t:"Drill + Tap Sizes — Quick Guide",icon:'🔩',cat:'Threads & Fasteners',he:'Drill + Tap Sizes — מדריך מהיר',en:'Drill Tap Sizes Engage',tab:'threads',sub:'tapping',def:'ISO M3 0.5: Drill 2.5mm · M4 0.7: Drill 3.3mm · M5 0.8: Drill 4.2mm'},
+  {t:"Lubrication + Speeds",icon:'🔩',cat:'Threads & Fasteners',he:'Lubrication + Speeds',en:'Lubrication Speeds Brass m/min. Kerosene Soluble C-Steel Sulphurized Oil Tap Mag',tab:'threads',sub:'tapping',def:'SFM Cutting Oil. Al: Vc=12-20 m/min. Kerosene / Soluble · C-Steel: Vc=15-24 m/min. Sulphurized Oil / Tap Magic · SS 316: Vc=4-5 m/min'},
+  {t:"Torque — Tightening Torque",icon:'🔩',cat:'Threads & Fasteners',he:'Torque — מומנט הידוק',en:'Torque Nut Factor',tab:'threads',sub:'torque',def:'K Factor, clamp force, tension. Formula: T = K·F·D · T: torque (N·m) · K: Nut Factor: 0.12-0.30 (by plating and lubrication)'},
+  {t:"Property Classes — Metric Bolt Grades",icon:'🔩',cat:'Threads & Fasteners',he:'Property Classes — דרגות ברגים מטריים',en:'Property Classes MPa Rp0 Proof Load',tab:'threads',sub:'torque',def:'ISO 898-1, 8.8/10.9/12.9 grade. 4.6: RM=400 MPa, Rp0=240, general cheap bolts · 4.8: RM=420 MPa, Rp0=340, proof'},
+  {t:"SAE Bolt Grades — USA",icon:'🔩',cat:'Threads & Fasteners',he:'SAE Bolt Grades — USA',en:'SAE Bolt Grades USA Grade MPa. Metric. Radial Lines',tab:'threads',sub:'torque',def:'SAE J429, grade 5/8. Grade 2: RM=510 MPa up to 3/4 in, 414 above · Grade 5: RM=827 MPa, 3 radial lines · Grade 8: RM=1034 MPa, 6 radial lines'},
+  {t:"VDI 2230 — Bolt Joint Analysis",icon:'🔩',cat:'Threads & Fasteners',he:'VDI 2230 — Bolt Joint Analysis',en:'VDI Bolt Joint Analysis Clamp Force Fatigue Life Embedding Scatter Torque Wrench',tab:'threads',sub:'torque',def:'VDI 2230, fatigue. Comprehensive bolted joint calculation: clamp force, fatigue life, embedding, scatter'}
 ,
   // === BEARINGS ===
   {icon:'⚙️',cat:'Bearings',he:'Deep Groove Ball — כדורים מחורץ עמוק',en:'Deep Groove Ball',tab:'bearings',sub:'types',def:'The most common. Radial load: ⭐⭐⭐ — good · Axial load: ⭐⭐ — both directions, limited · Speed: ⭐⭐⭐⭐⭐ — very high'},
@@ -5237,8 +5237,8 @@ const STATIC_INDEX = [
   {icon:'⛓️',cat:'Tolerances',he:'Selective Assembly — הרכבה סלקטיבית',en:'Selective Assembly',tab:'tol',sub:'stack',def:'Sorting parts into groups and matching them. Solves a stack-up that doesn\'t close without tightening manufacturing tolerances.'},
   {t:"RC — Running and Sliding Clearance",icon:'🇺🇸',cat:'Tolerances',he:'RC — Running Sliding Clearance',en:'ANSI RC Fit Class',tab:'tol',sub:'ansi',def:'An American running/sliding fit class. RC5-6=general, RC1-3=precise.'},
   {t:"LC/LT/LN — Locational Fits",icon:'🇺🇸',cat:'Tolerances',he:'LC/LT/LN — Locational Fits',en:'ANSI Locational Fit Classes',tab:'tol',sub:'ansi',def:'LC=locational clearance, LT=locational transition, LN=locational light press. ASME B4.1 standard.'},
-  {t:"FN — Force / Shrink Fit",icon:'🇺🇸',cat:'Tolerances',he:'FN — Force / Shrink Fit',en:'ANSI FN Force Fit Class',tab:'tol',sub:'ansi',def:'American press/shrink fit. FN1=light (hand press) to FN5=shrink fit (heating 300°C+).'},
-  {t:"Cost-Tolerance Curve",icon:'💰',cat:'Tolerances',he:'עקומת עלות-סובלנות',en:'Tolerance Cost Curve',tab:'tol',sub:'cost',def:'Exponential, not linear! IT7→IT6 (grinding) ≈ ×2 cost. IT4→IT2 (lapping) ≈ ×2.3.'},
+  {t:"FN — Force / Shrink Fit",icon:'🇺🇸',cat:'Tolerances',he:'FN — Force / Shrink Fit',en:'ANSI FN Force Fit Class',tab:'tol',sub:'ansi',def:'American press/shrink fit. FN1=light (hand press) to FN5=shrink fit (heating the outer part).'},
+  {t:"Cost-Tolerance Curve",icon:'💰',cat:'Tolerances',he:'עקומת עלות-סובלנות',en:'Tolerance Cost Curve',tab:'tol',sub:'cost',def:'A tighter tolerance needs a more precise, costlier process: IT7 finish turning or milling, IT6 grinding, IT2-3 lapping.'},
   {icon:'🧮',cat:'Tolerances',he:'מחשבון גבולות התאמה',en:'Fit Limits Calculator',tab:'tol',sub:'calc',def:'Calculates hole/shaft limits and fit type (clearance/transition/press) from ES/EI/es/ei.'},
   {t:"Stack-up Calculator — WC/RSS",icon:'🧮',cat:'Tolerances',he:'מחשבון Stack-up — WC/RSS',en:'Stack-up Calculator',tab:'tol',sub:'calc',def:'Automatically calculates Worst Case vs. RSS for up to 5 links plus percent savings.'},
 
@@ -6275,12 +6275,11 @@ function calcTapDrill(){
   const D=parseFloat(document.getElementById('tap-d').value)||10;
   const P=parseFloat(document.getElementById('tap-p').value)||1.5;
   const eng=parseFloat(document.getElementById('tap-eng').value)||75;
-  // Practical shop formula: 75% = D-P (universal quick rule), 100% = D-1.083P, 65% = D-0.85P
-  const multiplier = eng>=100 ? 1.083 : (eng>=75 ? 1.000 : 0.850);
-  const drill = D - multiplier*P;
+  // drill = D - %*P/76.98 (Sandvik Coromant)
+  const drill = D - eng*P/76.98;
   document.getElementById('tap-result').innerHTML=
     `Drill diameter: <b style="color:var(--green);font-size:16px;font-weight:800">⌀${drill.toFixed(2)}mm</b><br>`+
-    `<span style="color:var(--muted);font-size:11px">M${D}×${P} @ ${eng}% engagement — nearest standard drill: ⌀${(Math.round(drill*10)/10).toFixed(1)}mm</span>`;
+    `<span style="color:var(--muted);font-size:11px">M${D}×${P} @ ${eng}% engagement — rounded to 0.1: ⌀${(Math.round(drill*10)/10).toFixed(1)}mm</span>`;
 }
 
 function calcRaFinish(){
@@ -6332,7 +6331,7 @@ function calcPressFit(){
   document.getElementById('pf-result').innerHTML=
     `Minimum ΔT (interference only): <b>${dT_min.toFixed(0)}°C</b><br>`+
     `Recommended ΔT (with margin): <b style="color:var(--green);font-size:16px;font-weight:800">${dT_total.toFixed(0)}°C</b><br>`+
-    `<span style="color:var(--muted);font-size:11px">Heat to ${dT_total.toFixed(0)}°C above room temp before assembly</span>`;
+    `<span style="color:var(--muted);font-size:11px">Heat the housing by ${dT_total.toFixed(0)}°C above its temperature before assembly</span>`;
 }
 
 
@@ -6980,11 +6979,11 @@ function calcDrillTap(){
   const mat=document.getElementById('dr-mat').value;
   const drillDiam=(d-p).toFixed(2);
   const depthMm=(d*depth).toFixed(1);
-  const matMap={al:'Al — Vc=30-60m/min',steel:'Steel — Vc=15-30m/min',ss:'SS — Vc=10-20m/min',ci:'CI — Vc=20-40m/min'};
+  const matMap={al:'Al — Vc=12-20 m/min',steel:'Carbon steel — Vc=15-24 m/min',ss:'SS 316 — Vc=4-5 m/min',ci:'Cast iron — Vc=9-27 m/min'};
   document.getElementById('m-res5').innerHTML=
     `<b>Drill:</b> <span style="color:var(--green);font-size:16px;font-weight:800">⌀${drillDiam}mm</span><br>
      <b>Tap Depth:</b> ${depthMm}mm (${depth}×D)<br>
-     <b>Drill Depth:</b> ${(d*depth*1.3).toFixed(1)}mm (including point)<br>
+     <b>Drill Depth:</b> ${(d*depth+4*p).toFixed(1)}mm (without the drill point)<br>
      <b>Material:</b> <span style="color:var(--muted)">${matMap[mat]}</span>`;
 }
 
@@ -7128,7 +7127,7 @@ function calcTorque(){
   const d=parseFloat(sv[0]),p=parseFloat(sv[1]);
   const gv=document.getElementById('tq-grade').value.split(',');
   const fy=parseFloat(gv[0]);
-  const K=parseFloat(document.getElementById('tq-k').value)||0.17;
+  const K=parseFloat(document.getElementById('tq-k').value)||0.20;
   const pct=(parseFloat(document.getElementById('tq-pct').value)||70)/100;
   const As=Math.PI/4*Math.pow(d-0.9382*p,2);
   const F=As*fy*pct;
@@ -7535,15 +7534,12 @@ function calcFaradayFull(){
 
 // ====== ADHESIVES ======
 function calcLoctiteFull(){
-  const pv=document.getElementById('lt-prod').value.split(',');
-  const [prod,fac]=[pv[0],parseFloat(pv[1])];
-  const size=parseInt(document.getElementById('lt-size').value)||6;
-  const breakTorque=fac*size*0.3;
-  const prevTorque=breakTorque*0.6;
+  const prod=document.getElementById('lt-prod').value.split(',')[0];
+  // breakaway torque, M10 steel, ISO 10964 (datasheets)
+  const M10={222:6,243:26,263:33,270:33,290:10};
   document.getElementById('ad-res1').innerHTML=
-    `<b>Loctite ${prod} — M${size}</b><br>
-     <b>Breakaway Torque:</b> <span style="color:var(--green);font-size:16px;font-weight:800">${breakTorque.toFixed(1)} N·m</span><br>
-     <b>Prevailing Torque:</b> ${prevTorque.toFixed(1)} N·m`;
+    `<b>Loctite ${prod} — M10</b><br>
+     <b>Break-loose torque:</b> <span style="color:var(--green);font-size:16px;font-weight:800">${M10[prod]} N·m</span>`;
 }
 
 function calcAdhesiveFull(){

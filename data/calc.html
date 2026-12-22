@@ -179,6 +179,8 @@
   </select></div>
 </div>
 <div class="res" id="m-res5">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">קדח: ⁦D − P⁩. עומק הקדח: עומק ההברגה ועוד ⁦4P⁩ (מדרג מברז Form C עד ⁦3P⁩: <a href="https://kennametal.com/mx/en/resources/technical-tips/technical-tips--threading/tech-tip--65---chamfer-length-vs-tool-life-in-threading.html" target="_blank" rel="noopener">Kennametal</a>, <a href="https://iscar.com/Catalogs/flipview/flipview2022/english-1/HOLE-MAKING-CATALOG_65_2022-p311-382/files/basic-html/page53.html" target="_blank" rel="noopener">ISCAR</a>; ועוד צעד אחד מרווח). מהירויות: <a href="https://haascnc.com/content/dam/haascnc/ecommerce-assets/speeds-and-feeds/Haas_Stainless%20%2BCast%20Taps_Feeds_Speeds.pdf" target="_blank" rel="noopener">Haas</a>, <a href="https://online.flippingbook.com/view/954046886/797" target="_blank" rel="noopener">Machinery's Handbook 31</a>.</div>
+
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=drill%20and%20tap%20size%20chart%20how%20to%20calculate%20tap%20drill" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -200,12 +202,14 @@
   <div><label>D — קוטר נומינלי (mm)</label><input id="tap-d" type="number" value="10" step="0.5" oninput="calcTapDrill()"></div>
   <div><label>P — צעד הברגה (mm)</label><input id="tap-p" type="number" value="1.5" step="0.05" oninput="calcTapDrill()"></div>
   <div><label>% אחיזת חוט</label><select id="tap-eng" onchange="calcTapDrill()">
-    <option value="100">100% (חומרים רכים בלבד)</option>
-    <option value="75" selected>75% (סטנדרט — כמעט תמיד מספיק)</option>
-    <option value="65">65% (חומרים קשים — Ti/Inconel/SS)</option>
+    <option value="83">83% (מקסימום מעשי)</option>
+    <option value="75" selected>75% (מקובל)</option>
+    <option value="65">65% (חומרים קשים: Ti, Inconel, SS)</option>
   </select></div>
 </div>
 <div class="res" id="tap-result">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הנוסחה: ⁦D − %·P / 76.98⁩ (<a href="https://www.sandvik.coromant.com/en-gb/knowledge/machining-formulas-definitions/threading-formulas-definitions" target="_blank" rel="noopener">Sandvik Coromant</a>). במברז חיתוך. למברז לישה (Form Tap) הקדח גדול יותר.</div>
+
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=tap%20drill%20size%20calculation%20thread%20percentage%20formula" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -446,20 +450,24 @@
   </select></div>
   <div><label>דרגת חוזק</label>
   <select id="tq-grade" onchange="calcTorque()">
-    <option value="400,0.9">4.6 — Fy=240MPa</option><option value="400,0.9">4.8</option>
-    <option value="640,0.9">8.8 — Fy=640MPa ★</option><option value="940,0.9">10.9 — Fy=940MPa</option>
-    <option value="1100,0.9">12.9 — Fy=1100MPa</option><option value="450,0.9">A2-70 SS</option>
-    <option value="600,0.9">A4-80 SS</option>
+    <option value="240">4.6 — Fy=240MPa</option><option value="340">4.8 — Fy=340MPa</option>
+    <option value="640">8.8 — Fy=640MPa ★</option><option value="940">10.9 — Fy=940MPa</option>
+    <option value="1100">12.9 — Fy=1100MPa</option><option value="450">A2-70 SS — Rp0.2=450MPa</option>
+    <option value="600">A4-80 SS — Rp0.2=600MPa</option>
   </select></div>
-  <div><label>K — גורם אום (0.15-0.20)</label>
+  <div><label>K — גורם אום</label>
   <select id="tq-k" onchange="calcTorque()">
-    <option value="0.12">0.12 — MoS₂/PTFE</option><option value="0.15">0.15 — שמן קל</option>
-    <option value="0.17" selected>0.17 — יבש מטופל</option><option value="0.20">0.20 — יבש</option>
-    <option value="0.22">0.22 — חלוד/גס</option>
+    <option value="0.30">0.30 — ללא ציפוי (שחור)</option>
+    <option value="0.20" selected>0.20 — מצופה אבץ</option>
+    <option value="0.18">0.18 — משומן</option>
+    <option value="0.16">0.16 — מצופה קדמיום</option>
+    <option value="0.12">0.12 — Anti-Seize</option>
   </select></div>
-  <div><label>% מה-Dowel Load</label><input id="tq-pct" type="number" value="70" min="50" max="90" oninput="calcTorque()"></div>
+  <div><label>% ממאמץ הכניעה</label><input id="tq-pct" type="number" value="70" min="50" max="90" oninput="calcTorque()"></div>
 </div>
 <div class="res" id="mec-res5">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">ערכי K לפי Shigley, מאמצי כניעה לפי ISO 898-1 ו-ISO 3506. המקורות בדף <a href="/fasteners.html">המחברים</a>. פיזור כוח ההידוק עם מפתח מומנט: כ-⁦±25%⁩.</div>
+
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=bolt%20tightening%20torque%20calculation%20preload%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -1859,20 +1867,16 @@
 <div class="cg">
   <div><label>מוצר Loctite</label>
   <select id="lt-prod" onchange="calcLoctiteFull()">
-    <option value="222,1.5">222 — Blue Low Strength</option>
-    <option value="243,2.5" selected>243 — Blue Medium Strength</option>
-    <option value="263,4.0">263 — Red High Strength</option>
-    <option value="270,5.0">270 — Red Max Strength</option>
-    <option value="290,2.0">290 — Green Wicking</option>
-  </select></div>
-  <div><label>מידת בורג</label>
-  <select id="lt-size" onchange="calcLoctiteFull()">
-    <option value="3">M3</option><option value="4">M4</option><option value="5">M5</option>
-    <option value="6" selected>M6</option><option value="8">M8</option><option value="10">M10</option>
-    <option value="12">M12</option>
+    <option value="222">222 — סגול, חוזק נמוך</option>
+    <option value="243" selected>243 — כחול, חוזק בינוני</option>
+    <option value="263">263 — אדום, חוזק גבוה</option>
+    <option value="270">270 — ירוק, חוזק גבוה</option>
+    <option value="290">290 — ירוק, חודר</option>
   </select></div>
 </div>
 <div class="res" id="ad-res1">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">ערך טיפוסי מדפי הנתונים, בורג ואום M10 מפלדה, ISO 10964: <a href="https://smarthost.maedler.de/datenblaetter/K43_N58_EN.pdf" target="_blank" rel="noopener">Mädler (222, 290)</a>, Henkel <a href="https://henkel-adhesives.com/es/en/product/threadlockers/loctite_243.html" target="_blank" rel="noopener">243</a>, <a href="https://www.henkel-adhesives.com/th/en/product/threadlockers/loctite_263.html" target="_blank" rel="noopener">263</a>, <a href="https://www.henkel-adhesives.com/uk/en/product/threadlockers/loctite_270.html" target="_blank" rel="noopener">270</a>. במידות אחרות הערך שונה, ואין נוסחת המרה פשוטה.</div>
+
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=Loctite%20thread%20locker%20breakaway%20torque" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 

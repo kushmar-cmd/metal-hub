@@ -525,8 +525,9 @@
 <div class="cg"><div><label>Nominal (mm)</label><input id="tl-n" type="number" value="50" oninput="calcTl()"></div><div><label>+ (mm)</label><input id="tl-p" type="number" value="0.025" step="0.001" oninput="calcTl()"></div><div><label>− (mm)</label><input id="tl-m" type="number" value="0.025" step="0.001" oninput="calcTl()"></div></div>
 <div class="res" id="tl-r">—</div></div>
 <div class="card"><div class="ctitle">🔩 Torque Calculator</div>
-<div class="cg"><div><label>Diameter D (mm)</label><input id="tq-d" type="number" value="10" oninput="calcTq()"></div><div><label>Force F (kN)</label><input id="tq-f" type="number" value="30" oninput="calcTq()"></div><div><label>K-factor</label><select id="tq-k" onchange="calcTq()"><option value="0.13">MoS₂ (0.13)</option><option value="0.20" selected>Lubricated (0.20)</option><option value="0.25">Dry (0.25)</option></select></div></div>
-<div class="res" id="tq-r">—</div></div>
+<div class="cg"><div><label>Diameter D (mm)</label><input id="tq-d" type="number" value="10" oninput="calcTq()"></div><div><label>Force F (kN)</label><input id="tq-f" type="number" value="30" oninput="calcTq()"></div><div><label>K-factor</label><select id="tq-k" onchange="calcTq()"><option value="0.30">Non-plated (0.30)</option><option value="0.20" selected>Zinc-plated (0.20)</option><option value="0.18">Lubricated (0.18)</option><option value="0.12">Anti-seize (0.12)</option></select></div></div>
+<div class="res" id="tq-r">—</div><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">K values per Shigley. Source on the <a href="/en/fasteners.html">Fasteners</a> page.</div>
+</div>
 </div>
 </div>
 
@@ -609,7 +610,7 @@
 
 </div><!-- /main -->
 
-<script src="/en/home-app.js?v=c7e415a7"></script>
+<script src="/en/home-app.js?v=1bc292e8"></script>
 
 <div id="site-footer">
 

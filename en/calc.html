@@ -352,6 +352,8 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </select></div>
 </div>
 <div class="res" id="m-res5">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Drill: ⁦D − P⁩. Hole depth: thread depth plus ⁦4P⁩ (Form C tap chamfer up to ⁦3P⁩: <a href="https://kennametal.com/mx/en/resources/technical-tips/technical-tips--threading/tech-tip--65---chamfer-length-vs-tool-life-in-threading.html" target="_blank" rel="noopener">Kennametal</a>, <a href="https://iscar.com/Catalogs/flipview/flipview2022/english-1/HOLE-MAKING-CATALOG_65_2022-p311-382/files/basic-html/page53.html" target="_blank" rel="noopener">ISCAR</a>; plus one pitch of clearance). Speeds: <a href="https://haascnc.com/content/dam/haascnc/ecommerce-assets/speeds-and-feeds/Haas_Stainless%20%2BCast%20Taps_Feeds_Speeds.pdf" target="_blank" rel="noopener">Haas</a>, <a href="https://online.flippingbook.com/view/954046886/797" target="_blank" rel="noopener">Machinery's Handbook 31</a>.</div>
+
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=drill%20and%20tap%20size%20chart%20how%20to%20calculate%20tap%20drill" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -373,12 +375,14 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>D — Nominal Diameter (mm)</label><input id="tap-d" type="number" value="10" step="0.5" oninput="calcTapDrill()"></div>
   <div><label>P — Thread Pitch (mm)</label><input id="tap-p" type="number" value="1.5" step="0.05" oninput="calcTapDrill()"></div>
   <div><label>% Thread Engagement</label><select id="tap-eng" onchange="calcTapDrill()">
-    <option value="100">100% (soft materials only)</option>
-    <option value="75" selected>75% (standard — almost always sufficient)</option>
-    <option value="65">65% (hard materials — Ti/Inconel/SS)</option>
+    <option value="83">83% (practical maximum)</option>
+    <option value="75" selected>75% (common)</option>
+    <option value="65">65% (hard materials: Ti, Inconel, SS)</option>
   </select></div>
 </div>
 <div class="res" id="tap-result">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Formula: ⁦D − %·P / 76.98⁩ (<a href="https://www.sandvik.coromant.com/en-gb/knowledge/machining-formulas-definitions/threading-formulas-definitions" target="_blank" rel="noopener">Sandvik Coromant</a>). For cut taps. Form taps need a larger hole.</div>
+
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=tap%20drill%20size%20calculation%20thread%20percentage%20formula" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -644,20 +648,24 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </select></div>
   <div><label>Strength Grade</label>
   <select id="tq-grade" onchange="calcTorque()">
-    <option value="400,0.9">4.6 — Fy=240MPa</option><option value="400,0.9">4.8</option>
-    <option value="640,0.9">8.8 — Fy=640MPa ★</option><option value="940,0.9">10.9 — Fy=940MPa</option>
-    <option value="1100,0.9">12.9 — Fy=1100MPa</option><option value="450,0.9">A2-70 SS</option>
-    <option value="600,0.9">A4-80 SS</option>
+    <option value="240">4.6 — Fy=240MPa</option><option value="340">4.8 — Fy=340MPa</option>
+    <option value="640">8.8 — Fy=640MPa ★</option><option value="940">10.9 — Fy=940MPa</option>
+    <option value="1100">12.9 — Fy=1100MPa</option><option value="450">A2-70 SS — Rp0.2=450MPa</option>
+    <option value="600">A4-80 SS — Rp0.2=600MPa</option>
   </select></div>
-  <div><label>K — Nut Factor (0.15-0.20)</label>
+  <div><label>K — nut factor</label>
   <select id="tq-k" onchange="calcTorque()">
-    <option value="0.12">0.12 — MoS₂/PTFE</option><option value="0.15">0.15 — light oil</option>
-    <option value="0.17" selected>0.17 — dry treated</option><option value="0.20">0.20 — dry</option>
-    <option value="0.22">0.22 — rusty/coarse</option>
+    <option value="0.30">0.30 — non-plated, black</option>
+    <option value="0.20" selected>0.20 — zinc-plated</option>
+    <option value="0.18">0.18 — lubricated</option>
+    <option value="0.16">0.16 — cadmium-plated</option>
+    <option value="0.12">0.12 — anti-seize</option>
   </select></div>
-  <div><label>% of Proof Load</label><input id="tq-pct" type="number" value="70" min="50" max="90" oninput="calcTorque()"></div>
+  <div><label>% of yield strength</label><input id="tq-pct" type="number" value="70" min="50" max="90" oninput="calcTorque()"></div>
 </div>
 <div class="res" id="mec-res5">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">K values per Shigley, yield strengths per ISO 898-1 and ISO 3506. Sources on the <a href="/en/fasteners.html">Fasteners</a> page. Clamp force scatter with a torque wrench: about ±25%.</div>
+
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=bolt%20tightening%20torque%20calculation%20preload%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -2014,20 +2022,16 @@ The overhead and profit percentages in the fields are demo values, not checked a
 <div class="cg">
   <div><label>Loctite Product</label>
   <select id="lt-prod" onchange="calcLoctiteFull()">
-    <option value="222,1.5">222 — Blue Low Strength</option>
-    <option value="243,2.5" selected>243 — Blue Medium Strength</option>
-    <option value="263,4.0">263 — Red High Strength</option>
-    <option value="270,5.0">270 — Red Max Strength</option>
-    <option value="290,2.0">290 — Green Wicking</option>
-  </select></div>
-  <div><label>Bolt Size</label>
-  <select id="lt-size" onchange="calcLoctiteFull()">
-    <option value="3">M3</option><option value="4">M4</option><option value="5">M5</option>
-    <option value="6" selected>M6</option><option value="8">M8</option><option value="10">M10</option>
-    <option value="12">M12</option>
+    <option value="222">222 — purple, low strength</option>
+    <option value="243" selected>243 — blue, medium strength</option>
+    <option value="263">263 — red, high strength</option>
+    <option value="270">270 — green, high strength</option>
+    <option value="290">290 — green, wicking</option>
   </select></div>
 </div>
 <div class="res" id="ad-res1">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Typical datasheet value, M10 steel nut and bolt, ISO 10964: <a href="https://smarthost.maedler.de/datenblaetter/K43_N58_EN.pdf" target="_blank" rel="noopener">Mädler (222, 290)</a>, Henkel <a href="https://henkel-adhesives.com/es/en/product/threadlockers/loctite_243.html" target="_blank" rel="noopener">243</a>, <a href="https://www.henkel-adhesives.com/th/en/product/threadlockers/loctite_263.html" target="_blank" rel="noopener">263</a>, <a href="https://www.henkel-adhesives.com/uk/en/product/threadlockers/loctite_270.html" target="_blank" rel="noopener">270</a>. Other sizes differ, and there is no simple conversion.</div>
+
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=Loctite%20thread%20locker%20breakaway%20torque" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -2498,11 +2502,11 @@ function calcDrillTap(){
   const mat=document.getElementById('dr-mat').value;
   const drillDiam=(d-p).toFixed(2);
   const depthMm=(d*depth).toFixed(1);
-  const matMap={al:'Al — Vc=30-60m/min',steel:'Steel — Vc=15-30m/min',ss:'SS — Vc=10-20m/min',ci:'CI — Vc=20-40m/min'};
+  const matMap={al:'Al — Vc=12-20 m/min',steel:'Carbon steel — Vc=15-24 m/min',ss:'SS 316 — Vc=4-5 m/min',ci:'Cast iron — Vc=9-27 m/min'};
   document.getElementById('m-res5').innerHTML=
     `<b>Drill:</b> <span style="color:var(--green);font-size:16px;font-weight:800">⌀${drillDiam}mm</span><br>
      <b>Tap Depth:</b> ${depthMm}mm (${depth}×D)<br>
-     <b>Drill Depth:</b> ${(d*depth*1.3).toFixed(1)}mm (including point)<br>
+     <b>Drill Depth:</b> ${(d*depth+4*p).toFixed(1)}mm (without the drill point)<br>
      <b>Material:</b> <span style="color:var(--muted)">${matMap[mat]}</span>`;
 }
 
@@ -2702,15 +2706,12 @@ function calcInsDrillFull(){
 }
 
 function calcLoctiteFull(){
-  const pv=document.getElementById('lt-prod').value.split(',');
-  const [prod,fac]=[pv[0],parseFloat(pv[1])];
-  const size=parseInt(document.getElementById('lt-size').value)||6;
-  const breakTorque=fac*size*0.3;
-  const prevTorque=breakTorque*0.6;
+  const prod=document.getElementById('lt-prod').value.split(',')[0];
+  // breakaway torque, M10 steel, ISO 10964 (datasheets)
+  const M10={222:6,243:26,263:33,270:33,290:10};
   document.getElementById('ad-res1').innerHTML=
-    `<b>Loctite ${prod} — M${size}</b><br>
-     <b>Break-Loose Torque:</b> <span style="color:var(--green);font-size:16px;font-weight:800">${breakTorque.toFixed(1)} N·m</span><br>
-     <b>Prevailing Torque:</b> ${prevTorque.toFixed(1)} N·m`;
+    `<b>Loctite ${prod} — M10</b><br>
+     <b>Break-loose torque:</b> <span style="color:var(--green);font-size:16px;font-weight:800">${M10[prod]} N·m</span>`;
 }
 
 function calcMachining(){
@@ -2811,7 +2812,7 @@ function calcPressFit(){
   document.getElementById('pf-result').innerHTML=
     `Minimum ΔT (interference only): <b>${dT_min.toFixed(0)}°C</b><br>`+
     `Recommended ΔT (with margin): <b style="color:var(--green);font-size:16px;font-weight:800">${dT_total.toFixed(0)}°C</b><br>`+
-    `<span style="color:var(--muted);font-size:11px">Heat to ${dT_total.toFixed(0)}°C above the housing temperature before mounting</span>`;
+    `<span style="color:var(--muted);font-size:11px">Heat the housing by ${dT_total.toFixed(0)}°C above its temperature before mounting</span>`;
 }
 
 function calcToolLife(){
@@ -3064,12 +3065,11 @@ function calcTapDrill(){
   const D=parseFloat(document.getElementById('tap-d').value)||10;
   const P=parseFloat(document.getElementById('tap-p').value)||1.5;
   const eng=parseFloat(document.getElementById('tap-eng').value)||75;
-  // Practical shop formula: 75% = D-P (universal quick rule), 100% = D-1.083P, 65% = D-0.85P
-  const multiplier = eng>=100 ? 1.083 : (eng>=75 ? 1.000 : 0.850);
-  const drill = D - multiplier*P;
+  // drill = D - %*P/76.98 (Sandvik Coromant)
+  const drill = D - eng*P/76.98;
   document.getElementById('tap-result').innerHTML=
     `Drill Diameter: <b style="color:var(--green);font-size:16px;font-weight:800">⌀${drill.toFixed(2)}mm</b><br>`+
-    `<span style="color:var(--muted);font-size:11px">M${D}×${P} @ ${eng}% engagement — nearest standard drill: ⌀${(Math.round(drill*10)/10).toFixed(1)}mm</span>`;
+    `<span style="color:var(--muted);font-size:11px">M${D}×${P} @ ${eng}% engagement — rounded to 0.1: ⌀${(Math.round(drill*10)/10).toFixed(1)}mm</span>`;
 }
 
 function calcTorque(){
@@ -3077,7 +3077,7 @@ function calcTorque(){
   const d=parseFloat(sv[0]),p=parseFloat(sv[1]);
   const gv=document.getElementById('tq-grade').value.split(',');
   const fy=parseFloat(gv[0]);
-  const K=parseFloat(document.getElementById('tq-k').value)||0.17;
+  const K=parseFloat(document.getElementById('tq-k').value)||0.20;
   const pct=(parseFloat(document.getElementById('tq-pct').value)||70)/100;
   const As=Math.PI/4*Math.pow(d-0.9382*p,2);
   const F=As*fy*pct;
@@ -3501,7 +3501,7 @@ if(document.readyState==='complete')run();else window.addEventListener('load',ru
 </script>
 <script src="/analytics.js" defer></script>
 <script src="/menu.js?v=13" defer></script><script src="/gsearch.js?v=4" defer></script>
-<script src="/en/search.js?v=15" defer></script>
+<script src="/en/search.js?v=16" defer></script>
 <script src="/a11y.js?v=6" defer></script>
 <script src="/a11y-fix.js?v=8" defer></script>
 <script src="/fasteners-calc.js?v=1" defer></script>

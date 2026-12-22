@@ -3481,16 +3481,16 @@ const STATIC_INDEX = [
 {icon:'📏',cat:'סובלנויות',he:'H7/s6 — התאמת לחץ כבד',en:'H7/s6 Heavy Press',tab:'tol',def:'חימום בלבד. עטרות שיניים, מצמדים.'},
 {icon:'📏',cat:'סובלנויות',he:'ISO 2768-mK — סובלנות כללית',en:'ISO 2768 General Tolerance',tab:'tol',def:'m=בינוני ±0.1-0.5mm. K=גיאומטרי. הכי נפוץ בתעשייה.'},
 // ── הברגות ──
-{icon:'🔩',cat:'הברגות',he:'M3×0.5 — קוטר קידוח 2.5mm',en:'M3 Thread',tab:'threads',def:'d2=2.675 · d1=2.459 · קידוח ⌀2.5mm · כוח ~0.5kN',sub:'iso'},
-{icon:'🔩',cat:'הברגות',he:'M4×0.7 — קוטר קידוח 3.3mm',en:'M4 Thread',tab:'threads',def:'d2=3.545 · d1=3.242 · קידוח ⌀3.3mm · כוח ~0.9kN',sub:'iso'},
-{icon:'🔩',cat:'הברגות',he:'M5×0.8 — קוטר קידוח 4.2mm',en:'M5 Thread',tab:'threads',def:'d2=4.480 · d1=4.134 · קידוח ⌀4.2mm · כוח ~1.4kN',sub:'iso'},
-{icon:'🔩',cat:'הברגות',he:'M6×1.0 — קוטר קידוח 5.0mm',en:'M6 Thread',tab:'threads',def:'d2=5.350 · d1=4.917 · קידוח ⌀5.0mm · כוח ~2.0kN',sub:'iso'},
-{icon:'🔩',cat:'הברגות',he:'M8×1.25 — קוטר קידוח 6.8mm',en:'M8 Thread',tab:'threads',def:'d2=7.188 · d1=6.647 · קידוח ⌀6.8mm · כוח ~3.7kN',sub:'iso'},
-{icon:'🔩',cat:'הברגות',he:'M10×1.5 — קוטר קידוח 8.5mm',en:'M10 Thread',tab:'threads',def:'d2=9.026 · d1=8.376 · קידוח ⌀8.5mm · כוח ~5.8kN',sub:'iso'},
-{icon:'🔩',cat:'הברגות',he:'M12×1.75 — קוטר קידוח 10.2mm',en:'M12 Thread',tab:'threads',def:'d2=10.863 · d1=10.106 · קידוח ⌀10.2mm · כוח ~8.4kN',sub:'iso'},
-{icon:'🔩',cat:'הברגות',he:'M16×2.0 — קוטר קידוח 14.0mm',en:'M16 Thread',tab:'threads',def:'d2=14.701 · d1=13.835 · קידוח ⌀14.0mm · כוח ~15kN',sub:'iso'},
-{icon:'🔩',cat:'הברגות',he:'M20×2.5 — קוטר קידוח 17.5mm',en:'M20 Thread',tab:'threads',def:'d2=18.376 · d1=17.294 · קידוח ⌀17.5mm · כוח ~24kN',sub:'iso'},
-{icon:'🔩',cat:'הברגות',he:'M24×3.0 — קוטר קידוח 21.0mm',en:'M24 Thread',tab:'threads',def:'d2=22.051 · d1=20.752 · קידוח ⌀21.0mm · כוח ~35kN',sub:'iso'},
+{icon:'🔩',cat:'הברגות',he:'M3×0.5 — קוטר קידוח 2.5mm',en:'M3 Thread',tab:'threads',def:'d2=2.675 · d1=2.459 · קידוח ⌀2.5mm',sub:'iso'},
+{icon:'🔩',cat:'הברגות',he:'M4×0.7 — קוטר קידוח 3.3mm',en:'M4 Thread',tab:'threads',def:'d2=3.545 · d1=3.242 · קידוח ⌀3.3mm',sub:'iso'},
+{icon:'🔩',cat:'הברגות',he:'M5×0.8 — קוטר קידוח 4.2mm',en:'M5 Thread',tab:'threads',def:'d2=4.480 · d1=4.134 · קידוח ⌀4.2mm',sub:'iso'},
+{icon:'🔩',cat:'הברגות',he:'M6×1.0 — קוטר קידוח 5.0mm',en:'M6 Thread',tab:'threads',def:'d2=5.350 · d1=4.917 · קידוח ⌀5.0mm',sub:'iso'},
+{icon:'🔩',cat:'הברגות',he:'M8×1.25 — קוטר קידוח 6.8mm',en:'M8 Thread',tab:'threads',def:'d2=7.188 · d1=6.647 · קידוח ⌀6.8mm',sub:'iso'},
+{icon:'🔩',cat:'הברגות',he:'M10×1.5 — קוטר קידוח 8.5mm',en:'M10 Thread',tab:'threads',def:'d2=9.026 · d1=8.376 · קידוח ⌀8.5mm',sub:'iso'},
+{icon:'🔩',cat:'הברגות',he:'M12×1.75 — קוטר קידוח 10.2mm',en:'M12 Thread',tab:'threads',def:'d2=10.863 · d1=10.106 · קידוח ⌀10.2mm',sub:'iso'},
+{icon:'🔩',cat:'הברגות',he:'M16×2.0 — קוטר קידוח 14.0mm',en:'M16 Thread',tab:'threads',def:'d2=14.701 · d1=13.835 · קידוח ⌀14.0mm',sub:'iso'},
+{icon:'🔩',cat:'הברגות',he:'M20×2.5 — קוטר קידוח 17.5mm',en:'M20 Thread',tab:'threads',def:'d2=18.376 · d1=17.294 · קידוח ⌀17.5mm',sub:'iso'},
+{icon:'🔩',cat:'הברגות',he:'M24×3.0 — קוטר קידוח 21.0mm',en:'M24 Thread',tab:'threads',def:'d2=22.051 · d1=20.752 · קידוח ⌀21.0mm',sub:'iso'},
 {icon:'🔩',cat:'הברגות',he:'UNC 1/4"-20 — קוטר קידוח 5.1mm',en:'UNC 1/4-20',tab:'threads',def:'אמריקאי גס. 20 TPI. קידוח 5.1mm.',sub:'un'},
 {icon:'🔩',cat:'הברגות',he:'UNC 3/8"-16 — קוטר קידוח 8.0mm',en:'UNC 3/8-16',tab:'threads',def:'אמריקאי גס. 16 TPI. קידוח 8.0mm.',sub:'un'},
 {icon:'🔩',cat:'הברגות',he:'UNC 1/2"-13 — קוטר קידוח 10.7mm',en:'UNC 1/2-13',tab:'threads',def:'אמריקאי גס. 13 TPI. קידוח 10.7mm (27/64").',sub:'un'},
@@ -3864,12 +3864,12 @@ const STATIC_INDEX = [
 {icon:'&#128297;',cat:'הברגות',he:'NPT — National Pipe Thread USA',en:'NPT NPTF pipe thread American standard 1/2-14 taper',tab:'threads',def:'ASME B1.20.1. 60 deg 1:16 Taper. לא תואם BSPT! NPTF=Dryseal. USA Standard.',sub:'bsp'},
 {icon:'&#128297;',cat:'הברגות',he:'Acme / Tr — הנעת מחרטה',en:'Acme trapezoidal thread lead screw power transmission CNC',tab:'threads',def:'Acme=29 deg ASME B1.5. Tr=30 deg ISO 2901. Lead Screw, Vise, Press, CNC Lathe.',sub:'acme'},
 {icon:'&#128297;',cat:'הברגות',he:'Ball Screw — CNC מסב כדורים',en:'ball screw CNC efficiency preload backlash THK NSK',tab:'threads',def:'Efficiency=90-95%! C5/C3 Accuracy. Preload=0 Backlash. THK, NSK. CNC חובה.',sub:'acme'},
-{icon:'&#128297;',cat:'הברגות',he:'UNJ / MJ — תעופה Root Radius',en:'UNJ MJ aerospace thread fatigue root radius Airbus Boeing',tab:'threads',def:'UNJ=MIL-S-8879. MJ=ISO 5855. Root Radius = +40% Fatigue Life! F-35, Airbus, Boeing.',sub:'aero'},
+{icon:'&#128297;',cat:'הברגות',he:'UNJ / MJ — תעופה Root Radius',en:'UNJ MJ aerospace thread fatigue root radius Airbus Boeing',tab:'threads',def:'הברגות תעופה: UNJ לפי ASME B1.15 ו-AS8879, MJ לפי ISO 5855. רדיוס שורש מבוקר: ⁦0.15011·P – 0.18042·P⁩. Aerospace, Fatigue.',sub:'aero'},
 {icon:'&#128297;',cat:'הברגות',he:'Buttress Thread — עומס חד-כיווני',en:'buttress thread ASME B1.9 one way load press vise gun',tab:'threads',def:'ASME B1.9. 7/45 deg. עומס חד-כיווני מרבי. מכבשים, תותחים, נפט.',sub:'special'},
-{icon:'&#128297;',cat:'הברגות',he:'Form Tap — Cold Forming ללא חיתוך',en:'form tap cold forming thread no chips aluminum copper strength',tab:'threads',def:'Cold Form — ללא שבב! +25% Thread Strength. ל-Al/Cu/SS. Larger Tap Drill!',sub:'tapping'},
+{icon:'&#128297;',cat:'הברגות',he:'Form Tap — Cold Forming ללא חיתוך',en:'form tap cold forming thread no chips aluminum copper strength',tab:'threads',def:'Cold Form — ללא שבב. ל-Al/Cu/SS. הקדח גדול יותר מאשר במברז חיתוך. Larger Tap Drill!',sub:'tapping'},
 {icon:'&#128297;',cat:'הברגות',he:'Thread Milling — כרסום הברגה CNC',en:'thread milling CNC carbide internal external titanium Inconel',tab:'threads',def:'כלי אחד לכל גודל! +/-0.01mm. Al/Ti/Inconel. Blind+Through. CNC Only.',sub:'tapping'},
 {icon:'&#128297;',cat:'הברגות',he:'Helicoil / STI — הכנסת הברגה',en:'Helicoil thread insert repair aluminum STI NASM 21209',tab:'threads',def:'NASM 21209. M3-M30. Tap Drill גדול! חוזק = גבוה ממקורי ב-Al. Keensert לM6+.',sub:'aero'},
-{icon:'&#128297;',cat:'הברגות',he:'מומנט הידוק T=K.F.D',en:'bolt torque calculation K factor clamp force nut factor',tab:'threads',def:'T=KFD. K Dry=0.20-0.22. K Oil=0.13. K MoS2=0.10. Torque Wrench +/-30%!',sub:'torque'},
+{icon:'&#128297;',cat:'הברגות',he:'מומנט הידוק T=K.F.D',en:'bolt torque calculation K factor clamp force nut factor',tab:'threads',def:'⁦T = K·F·d⁩. K: ללא ציפוי 0.30, מצופה אבץ 0.20, משומן 0.18, Anti-Seize 0.12. פיזור במפתח מומנט כ-⁦±25%⁩. Torque Wrench.',sub:'torque'},
 {icon:'&#128297;',cat:'הברגות',he:'Property Class 8.8/10.9/12.9 ISO 898',en:'bolt grade 8.8 10.9 12.9 ISO 898 strength property class',tab:'threads',def:'ISO 898-1. 8.8=RM800/Rp640. 10.9=RM1040. 12.9=RM1220 HE Risk! SAE Grade 5=8.8.',sub:'torque'},
 {icon:'&#128297;',cat:'הברגות',he:'Locking Methods — נעילת ברגים',en:'bolt locking Nordlock safety wire Loctite Nylock aerospace',tab:'threads',def:'Safety Wire=MIL Gold Standard. Nordlock=רטט. Loctite 243/263. Nylock<120C.',sub:'aero'}
 ,
@@ -4404,7 +4404,7 @@ const STATIC_INDEX = [
   {icon:'🔩',cat:'הברגות',he:'ISO Metric Coarse — גס (הנפוץ)',en:'ISO Metric Coarse DIN JIS B0205 M10 Included Angle',tab:'threads',sub:'iso',def:'ISO 724 DIN 13 הנפוץ בעולם תקן: ISO 724 / DIN 13 / JIS B0205 · סימון: M10 (M + נומינלי) · זווית: 60 Included A'},
   {icon:'🔩',cat:'הברגות',he:'Tolerance Classes — דרגות סבילות ISO',en:'Tolerance Classes ISO Nut Standard Internal. Bolt External. Close Fit. Clearance',tab:'threads',sub:'iso',def:'6H/6g 4H/4g 7H/7g 6H (Nut): Standard Internal. ריצה חופשית · 6g (Bolt): Standard External. ריצה חופשית · 4H /'},
   {icon:'🔩',cat:'הברגות',he:'UNC — Unified National Coarse',en:'UNC Unified National Coarse ASME B1.1 SAE J475 TPI ISO',tab:'threads',sub:'un',def:'ASME B1.1 SAE USA/Canada תקן: ASME B1.1 / SAE J475 · סימון: 1/4-20 UNC ( אינץ` - TPI - UNC) · זווית: 60 (כמו I'},
-  {icon:'🔩',cat:'הברגות',he:'UNF — Unified National Fine',en:'UNF Unified National Fine TPI. Tap Drill',tab:'threads',sub:'un',def:'ASME B1.1 רכב/ביטחון סימון: 1/4-28 UNF · 1/4-28: 28 TPI. Tap Drill #3 (5.487mm) · 3/8-24: 24 TPI. Tap Drill Q'},
+  {icon:'🔩',cat:'הברגות',he:'UNF — Unified National Fine',en:'UNF Unified National Fine TPI. Tap Drill',tab:'threads',sub:'un',def:'ASME B1.1 רכב/ביטחון סימון: 1/4-28 UNF · 1/4-28: 28 TPI. Tap Drill #3 (5.410mm) · 3/8-24: 24 TPI. Tap Drill Q'},
   {icon:'🔩',cat:'הברגות',he:'UNEF + UN Special',en:'UNEF Special Extra Fine. High TPI. Precision instruments TPI',tab:'threads',sub:'un',def:'ASME B1.1 Extra Fine UNEF: Extra Fine. High TPI. Precision instruments · 1/4-32 UNEF: 32 TPI — דק מאוד! · UN S'},
   {icon:'🔩',cat:'הברגות',he:'BSPP — British Standard Pipe Parallel',en:'BSPP British Standard Pipe Parallel ISO G1/2 Whitworth',tab:'threads',sub:'bsp',def:'ISO 228 G Thread הידראוליקה תקן: ISO 228-1 / BS 2779 · סימון: G1/2 (G + גודל צינור בינץ`) · זווית: 55 Whitwort'},
   {icon:'🔩',cat:'הברגות',he:'BSPT — British Standard Pipe Taper',en:'BSPT British Standard Pipe Taper ISO R1/2 Rc1/2 Seal',tab:'threads',sub:'bsp',def:'BS 21 איטום עצמי R Thread תקן: BS 21 / ISO 7-1 · סימון: R1/2 (חיצוני) / Rc1/2 (פנימי) · חרוטיות: 1:16 (1.7899'},
@@ -4420,18 +4420,18 @@ const STATIC_INDEX = [
   {icon:'🔩',cat:'הברגות',he:'Watchmaker Threads —',en:'Watchmaker Threads Swiss M0.3-M1.6 ISO Metric British Association. mm. Pitch',tab:'threads',sub:'special',def:'0.25-2mm 60 Swiss: M0.3-M1.6 ISO Metric · BA: British Association. 0BA=6mm. BA= · 0BA: 6.0mm / 1.0mm Pitch'},
   {icon:'🔩',cat:'הברגות',he:'Worm Gear Thread —',en:'Worm Gear Thread AGMA ISO Pressure Angle Lead Self-Locking',tab:'threads',sub:'special',def:'AGMA Gear תקן: AGMA 6022 / ISO 3408 · זווית: 20 Pressure Angle (רוב) · Lead Angle: 5-30 — קובע Self-Locking'},
   {icon:'🔩',cat:'הברגות',he:'ACME-Stub + Left-Hand',en:'ACME-Stub Left-Hand L.H. Lathe Leadscrew Stub Acme Depth Full Height Strength RH',tab:'threads',sub:'special',def:'Left Hand Stub Left-Hand: L.H. סימון. בתיברוג. Lathe Leadscrew, בלוני גז · Stub Acme: Depth=0.3P vs Full Acme='},
-  {icon:'🔩',cat:'הברגות',he:'UNJ — Unified Inch (Aerospace)',en:'UNJ Unified Inch Aerospace ASME B1.15 MIL-S-8879 Root Radius V-Sharp Fatigue Lif',tab:'threads',sub:'aero',def:'MIL-S-8879 Root Radius Fatigue תקן: ASME B1.15 / MIL-S-8879 · הבדל: Root Radius = 0.15875 P (vs V-Sharp ב-UN!)'},
-  {icon:'🔩',cat:'הברגות',he:'MJ — Metric Aerospace Thread',en:'Metric Aerospace Thread ISO NAS ASME B1.21M Root Radius Sharp MJ10 Pitch',tab:'threads',sub:'aero',def:'ISO 5855 Root Radius Airbus/Boeing תקן: ISO 5855 / NAS 619 / ASME B1.21M · הבדל: Root Radius 0.125 P (vs ISO S'},
+  {icon:'🔩',cat:'הברגות',he:'UNJ — Unified Inch (Aerospace)',en:'UNJ Unified Inch Aerospace ASME B1.15 MIL-S-8879 Root Radius V-Sharp Fatigue Lif',tab:'threads',sub:'aero',def:'ASME B1.15 / SAE AS8879 (MIL-S-8879). רדיוס שורש מבוקר ⁦0.15011·P – 0.18042·P⁩, לחוזק עייפות. Root Radius, Fatigue.'},
+  {icon:'🔩',cat:'הברגות',he:'MJ — Metric Aerospace Thread',en:'Metric Aerospace Thread ISO NAS ASME B1.21M Root Radius Sharp MJ10 Pitch',tab:'threads',sub:'aero',def:'ISO 5855 / ASME B1.21M / SAE MA1370. רדיוס שורש מבוקר ⁦0.15011·P – 0.18042·P⁩. Root Radius, Aerospace.'},
   {icon:'🔩',cat:'הברגות',he:'Locking Features — נעילת ברגים',en:'Locking Features Nylon Insert Nylock ISO Reuse All-Metal Nut Stover/Oval Distort',tab:'threads',sub:'aero',def:'Prevailing Torque Self-Lock Nylon Insert: Nylock — ISO 7040. שימוש חוזר מוגבל · All-Metal Nut: Stover'},
   {icon:'🔩',cat:'הברגות',he:'Thread Inserts — הכנסות הברגה',en:'Thread Inserts Helicoil STI Stainless Spring Insert. M3-M30. NASM Keensert Solid',tab:'threads',sub:'aero',def:'Helicoil Keensert Al Repair Helicoil (STI): Stainless Spring Insert. M3-M30. NASM 21209 · Keensert: Solid Key-'},
   {icon:'🔩',cat:'הברגות',he:'Tapping — הברזה ידנית/במכונה',en:'Tapping Taper Tap Plug Bottom',tab:'threads',sub:'tapping',def:'Taper/Plug/Bottom HSS/Carbide Taper Tap: 6-7 שיניים. כניסה עדינה. לחורים עוברים · Plug Tap: 3-5 שיניים. הנפוץ.'},
   {icon:'🔩',cat:'הברגות',he:'Thread Milling — כרסום הברגה',en:'Thread Milling End Mill Helical Path Profile Tap Accuracy',tab:'threads',sub:'tapping',def:'CNC Internal+External Accuracy עיקרון: End Mill Helical Path Thread Profile · יתרון: כלי אחד כל ! לא צריך Tap'},
-  {icon:'🔩',cat:'הברגות',he:'Drill + Tap Sizes — מדריך מהיר',en:'Drill Tap Sizes Engage',tab:'threads',sub:'tapping',def:'75% Thread ISO M3 0.5: Drill 2.5mm | 75% Engage · M4 0.7: Drill 3.3mm · M5 0.8: Drill 4.2mm'},
-  {icon:'🔩',cat:'הברגות',he:'Lubrication + Speeds',en:'Lubrication Speeds Brass m/min. Kerosene Soluble C-Steel Sulphurized Oil Tap Mag',tab:'threads',sub:'tapping',def:'SFM Cutting Oil Al / Brass: Vc=30-60 m/min. Kerosene / Soluble · C-Steel: Vc=8-15 m/min. Sulphurized Oil / Tap'},
-  {icon:'🔩',cat:'הברגות',he:'Torque — מומנט הידוק',en:'Torque Nut Factor',tab:'threads',sub:'torque',def:'K Factor Clamp Force Tension נוסחה: T = K F D · T: Torque (N m) · K: Nut Factor: 0.11-0.22 (תלוי שמן)'},
-  {icon:'🔩',cat:'הברגות',he:'Property Classes — דרגות ברגים מטריים',en:'Property Classes MPa Rp0 Proof Load',tab:'threads',sub:'torque',def:'ISO 898-1 8.8/10.9/12.9 Grade 4.6: RM=400 MPa | Rp0=240. ברגים כלליים זולים · 4.8: RM=420 MPa | Rp0=336. Proof'},
-  {icon:'🔩',cat:'הברגות',he:'SAE Bolt Grades — USA',en:'SAE Bolt Grades USA Grade MPa. Metric. Radial Lines',tab:'threads',sub:'torque',def:'SAE J429 Grade 5/8 Grade 2: RM=380-450 MPa. פחמן נמוך. לא קריטי · Grade 5: RM=830 MPa. 8.8 Metric. 3 Radial Li'},
-  {icon:'🔩',cat:'הברגות',he:'VDI 2230 — Bolt Joint Analysis',en:'VDI Bolt Joint Analysis Clamp Force Fatigue Life Embedding Scatter Torque Wrench',tab:'threads',sub:'torque',def:'VDI 2230 Fatigue מטרה: חישוב מקיף: Clamp Force Fatigue Life · Embedding: התיישבות: 5-15% Clamp Force! · Scatte'}
+  {icon:'🔩',cat:'הברגות',he:'Drill + Tap Sizes — מדריך מהיר',en:'Drill Tap Sizes Engage',tab:'threads',sub:'tapping',def:'ISO M3 0.5: Drill 2.5mm · M4 0.7: Drill 3.3mm · M5 0.8: Drill 4.2mm'},
+  {icon:'🔩',cat:'הברגות',he:'Lubrication + Speeds',en:'Lubrication Speeds Brass m/min. Kerosene Soluble C-Steel Sulphurized Oil Tap Mag',tab:'threads',sub:'tapping',def:'SFM Cutting Oil. Al: Vc=12-20 m/min. Kerosene / Soluble · C-Steel: Vc=15-24 m/min. Sulphurized Oil / Tap Magic · SS 316: Vc=4-5 m/min'},
+  {icon:'🔩',cat:'הברגות',he:'Torque — מומנט הידוק',en:'Torque Nut Factor',tab:'threads',sub:'torque',def:'K Factor Clamp Force Tension נוסחה: T = K F D · T: Torque (N m) · K: Nut Factor: 0.12-0.30 (לפי ציפוי ושימון)'},
+  {icon:'🔩',cat:'הברגות',he:'Property Classes — דרגות ברגים מטריים',en:'Property Classes MPa Rp0 Proof Load',tab:'threads',sub:'torque',def:'ISO 898-1 8.8/10.9/12.9 Grade 4.6: RM=400 MPa | Rp0=240. ברגים כלליים זולים · 4.8: RM=420 MPa | Rp0=340. Proof'},
+  {icon:'🔩',cat:'הברגות',he:'SAE Bolt Grades — USA',en:'SAE Bolt Grades USA Grade MPa. Metric. Radial Lines',tab:'threads',sub:'torque',def:'SAE J429 Grade 5/8. Grade 2: RM=510 MPa עד 3/4 אינץ, 414 מעל · Grade 5: RM=827 MPa, 3 Radial Lines · Grade 8: RM=1034 MPa, 6 Radial Lines'},
+  {icon:'🔩',cat:'הברגות',he:'VDI 2230 — Bolt Joint Analysis',en:'VDI Bolt Joint Analysis Clamp Force Fatigue Life Embedding Scatter Torque Wrench',tab:'threads',sub:'torque',def:'VDI 2230 Fatigue. חישוב מקיף של חיבור בורג: Clamp Force, Fatigue Life, התיישבות (Embedding), פיזור (Scatter)'}
 ,
   // === BEARINGS ===
   {icon:'⚙️',cat:'מסבים',he:'Deep Groove Ball — כדורים מחורץ עמוק',en:'Deep Groove Ball',tab:'bearings',sub:'types',def:'הנפוץ ביותר עומס רדיאלי: ⭐⭐⭐ — טוב · עומס צירי: ⭐⭐ — שני כיוונים, מוגבל · מהירות: ⭐⭐⭐⭐⭐ — גבוהה מאוד'},
@@ -5230,8 +5230,8 @@ const STATIC_INDEX = [
   {icon:'⛓️',cat:'סובלנויות',he:'Selective Assembly — הרכבה סלקטיבית',en:'Selective Assembly',tab:'tol',sub:'stack',def:'מיון חלקים לקבוצות והתאמה. פותר Stack-up שלא נסגר בלי הידוק ייצור.'},
   {icon:'🇺🇸',cat:'סובלנויות',he:'RC — Running Sliding Clearance',en:'ANSI RC Fit Class',tab:'tol',sub:'ansi',def:'מחלקת התאמה אמריקאית להזזה/הרצה. RC5-6=כללי, RC1-3=מדויק.'},
   {icon:'🇺🇸',cat:'סובלנויות',he:'LC/LT/LN — Locational Fits',en:'ANSI Locational Fit Classes',tab:'tol',sub:'ansi',def:'LC=הזזה מיקום, LT=מעבר מיקום, LN=לחץ קל מיקום. תקן ASME B4.1.'},
-  {icon:'🇺🇸',cat:'סובלנויות',he:'FN — Force / Shrink Fit',en:'ANSI FN Force Fit Class',tab:'tol',sub:'ansi',def:'לחץ/כיווץ אמריקאי. FN1=קל (פרס יד) עד FN5=Shrink Fit (חימום 300°C+).'},
-  {icon:'💰',cat:'סובלנויות',he:'עקומת עלות-סובלנות',en:'Tolerance Cost Curve',tab:'tol',sub:'cost',def:'אקספוננציאלי לא ליניארי! IT7→IT6 (שחיקה) ≈ ×2 עלות. IT4→IT2 (לאפינג) ≈ ×2.3.'},
+  {icon:'🇺🇸',cat:'סובלנויות',he:'FN — Force / Shrink Fit',en:'ANSI FN Force Fit Class',tab:'tol',sub:'ansi',def:'לחץ/כיווץ אמריקאי. FN1=קל (פרס יד) עד FN5=Shrink Fit (חימום החלק החיצוני).'},
+  {icon:'💰',cat:'סובלנויות',he:'עקומת עלות-סובלנות',en:'Tolerance Cost Curve',tab:'tol',sub:'cost',def:'סובלנות צרה יותר דורשת תהליך מדויק ויקר יותר: IT7 חריטה או כרסום גמר, IT6 שחיקה, IT2-3 לאפינג.'},
   {icon:'🧮',cat:'סובלנויות',he:'מחשבון גבולות התאמה',en:'Fit Limits Calculator',tab:'tol',sub:'calc',def:'חישוב גבולות חור/ציר וסוג התאמה (הזזה/מעבר/לחץ) מתוך ES/EI/es/ei.'},
   {icon:'🧮',cat:'סובלנויות',he:'מחשבון Stack-up — WC/RSS',en:'Stack-up Calculator',tab:'tol',sub:'calc',def:'חישוב אוטומטי Worst Case מול RSS עד 5 חוליות + אחוז חיסכון.'},
 
@@ -6269,12 +6269,11 @@ function calcTapDrill(){
   const D=parseFloat(document.getElementById('tap-d').value)||10;
   const P=parseFloat(document.getElementById('tap-p').value)||1.5;
   const eng=parseFloat(document.getElementById('tap-eng').value)||75;
-  // Practical shop formula: 75% = D-P (universal quick rule), 100% = D-1.083P, 65% = D-0.85P
-  const multiplier = eng>=100 ? 1.083 : (eng>=75 ? 1.000 : 0.850);
-  const drill = D - multiplier*P;
+  // drill = D - %*P/76.98 (Sandvik Coromant)
+  const drill = D - eng*P/76.98;
   document.getElementById('tap-result').innerHTML=
     `קוטר קדח: <b style="color:var(--green);font-size:16px;font-weight:800">⌀${drill.toFixed(2)}mm</b><br>`+
-    `<span style="color:var(--muted);font-size:11px">M${D}×${P} @ ${eng}% אחיזה — קדח סטנדרטי הקרוב ביותר: ⌀${(Math.round(drill*10)/10).toFixed(1)}mm</span>`;
+    `<span style="color:var(--muted);font-size:11px">M${D}×${P} @ ${eng}% אחיזה — בעיגול ל-0.1: ⌀${(Math.round(drill*10)/10).toFixed(1)}mm</span>`;
 }
 
 function calcRaFinish(){
@@ -6326,7 +6325,7 @@ function calcPressFit(){
   document.getElementById('pf-result').innerHTML=
     `ΔT מינימלי (רק לחפיפה): <b>${dT_min.toFixed(0)}°C</b><br>`+
     `ΔT מומלץ (עם מרווח): <b style="color:var(--green);font-size:16px;font-weight:800">${dT_total.toFixed(0)}°C</b><br>`+
-    `<span style="color:var(--muted);font-size:11px">חמם ל-${dT_total.toFixed(0)}°C מעל טמפ' הבית לפני הרכבה</span>`;
+    `<span style="color:var(--muted);font-size:11px">חמם את הבית ב-${dT_total.toFixed(0)}°C מעל הטמפרטורה שלו לפני ההרכבה</span>`;
 }
 
 
@@ -6974,11 +6973,11 @@ function calcDrillTap(){
   const mat=document.getElementById('dr-mat').value;
   const drillDiam=(d-p).toFixed(2);
   const depthMm=(d*depth).toFixed(1);
-  const matMap={al:'Al — Vc=30-60m/min',steel:'פלדה — Vc=15-30m/min',ss:'SS — Vc=10-20m/min',ci:'CI — Vc=20-40m/min'};
+  const matMap={al:'Al — Vc=12-20 m/min',steel:'פלדת פחמן — Vc=15-24 m/min',ss:'SS 316 — Vc=4-5 m/min',ci:'ברזל יציקה — Vc=9-27 m/min'};
   document.getElementById('m-res5').innerHTML=
     `<b>קדח:</b> <span style="color:var(--green);font-size:16px;font-weight:800">⌀${drillDiam}mm</span><br>
-     <b>עומק ארבול:</b> ${depthMm}mm (${depth}×D)<br>
-     <b>עומק קידוח:</b> ${(d*depth*1.3).toFixed(1)}mm (כולל נקודה)<br>
+     <b>עומק הברגה:</b> ${depthMm}mm (${depth}×D)<br>
+     <b>עומק קידוח:</b> ${(d*depth+4*p).toFixed(1)}mm (ללא חוד המקדח)<br>
      <b>חומר:</b> <span style="color:var(--muted)">${matMap[mat]}</span>`;
 }
 
@@ -7122,7 +7121,7 @@ function calcTorque(){
   const d=parseFloat(sv[0]),p=parseFloat(sv[1]);
   const gv=document.getElementById('tq-grade').value.split(',');
   const fy=parseFloat(gv[0]);
-  const K=parseFloat(document.getElementById('tq-k').value)||0.17;
+  const K=parseFloat(document.getElementById('tq-k').value)||0.20;
   const pct=(parseFloat(document.getElementById('tq-pct').value)||70)/100;
   const As=Math.PI/4*Math.pow(d-0.9382*p,2);
   const F=As*fy*pct;
@@ -7529,15 +7528,12 @@ function calcFaradayFull(){
 
 // ====== ADHESIVES ======
 function calcLoctiteFull(){
-  const pv=document.getElementById('lt-prod').value.split(',');
-  const [prod,fac]=[pv[0],parseFloat(pv[1])];
-  const size=parseInt(document.getElementById('lt-size').value)||6;
-  const breakTorque=fac*size*0.3;
-  const prevTorque=breakTorque*0.6;
+  const prod=document.getElementById('lt-prod').value.split(',')[0];
+  // breakaway torque, M10 steel, ISO 10964 (datasheets)
+  const M10={222:6,243:26,263:33,270:33,290:10};
   document.getElementById('ad-res1').innerHTML=
-    `<b>Loctite ${prod} — M${size}</b><br>
-     <b>מומנט שבירה:</b> <span style="color:var(--green);font-size:16px;font-weight:800">${breakTorque.toFixed(1)} N·m</span><br>
-     <b>מומנט מניעה:</b> ${prevTorque.toFixed(1)} N·m`;
+    `<b>Loctite ${prod} — M10</b><br>
+     <b>מומנט שחרור:</b> <span style="color:var(--green);font-size:16px;font-weight:800">${M10[prod]} N·m</span>`;
 }
 
 function calcAdhesiveFull(){
