@@ -12,6 +12,21 @@
    "en": "Values checked against sources",
    "items": [
     {
+     "he": "תקני ציפוי ומחברים, תיקון בטיחות: ⁦DEF STAN 03-2⁩ ו-⁦03-5⁩, ⁦MS21250⁩, ⁦AMS 2460⁩ ו-⁦AMS 5662⁩ הופיעו עם תיאור שגוי, והזמנה לפיהם הייתה נותנת מוצר אחר. תוקן גם זמן ההתחלה של אפיית מימן",
+     "en": "Coating and fastener standards, safety correction: DEF STAN 03-2 and 03-5, MS21250, AMS 2460 and AMS 5662 had wrong descriptions, and ordering by them would have given a different product. The start time for a hydrogen bake was corrected too",
+     "u": "standards.html"
+    },
+    {
+     "he": "⁦ISO 2768:2026⁩: המהדורה החדשה לסבולות כלליות נוספה לדף התקנים, עם מה שהיא מחליפה ומה בוטל",
+     "en": "ISO 2768:2026: the new edition for general tolerances was added to the standards page, with what it replaces and what was withdrawn",
+     "u": "standards.html"
+    },
+    {
+     "he": "מסבים: ⁦23⁩ כרטיסים נכתבו מחדש ונבדקו. בין התיקונים: קידוד מסב זוויתי וחרוטי, גבולות מהירות לגריז (גם במחשבון) וטמפרטורות גריז",
+     "en": "Bearings: 23 cards were rewritten and checked. Among the corrections: angular contact and tapered bearing codes, grease speed limits (also in the calculator) and grease temperatures",
+     "u": "bearings.html"
+    },
+    {
      "he": "חוזק שן, תיקון בטיחות: בכרטיס של נוסחת לואיס המקדם הדינמי ⁦Kv⁩ חילק במקום להכפיל, והמאמץ יצא נמוך מדי. תוקנה גם נוסחת ⁦AGMA⁩. המחשבון חישב נכון, וקיבל ערכי ⁦Kv⁩ לפי שיטת הייצור והמהירות",
      "en": "Tooth strength, safety correction: on the Lewis card the dynamic factor Kv divided instead of multiplying, so the stress came out too low. The AGMA formula was corrected too. The calculator was already right, and now has Kv values by manufacturing method and speed",
      "u": "gears.html"

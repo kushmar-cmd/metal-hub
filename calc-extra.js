@@ -430,8 +430,8 @@ function calcNdm(){
   const n=parseFloat(document.getElementById('ndm-n').value)||12000;
   const dm=(d+D)/2;
   const ndm=n*dm;
-  const status=ndm<500000?'✅ גריז מתאים':ndm<750000?'⚠️ גריז מיוחד / שמן':' ❌ שמן חובה!';
-  const col=ndm<500000?'var(--green)':ndm<750000?'var(--orange)':'var(--red)';
+  const status=ndm<=300000?'גריז כללי, כמו ⁦LGMT 2⁩':ndm<=700000?'גריז למהירות גבוהה':'גריז מיוחד או שמן';
+  const col=ndm<=300000?'var(--green)':ndm<=700000?'var(--orange)':'var(--red)';
   document.getElementById('ndm-result').innerHTML=
     '<b>dm =</b> '+dm+'mm &nbsp;|&nbsp; <b>n×dm =</b> <span style="color:'+col+';font-size:16px;font-weight:800">'+Math.round(ndm).toLocaleString()+'</span> — '+status;
 }
