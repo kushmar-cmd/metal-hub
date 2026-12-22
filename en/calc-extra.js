@@ -447,12 +447,12 @@ function calcSpringFull(){
   const k=G*1000*Math.pow(d,4)/(8*Math.pow(D,3)*n);
   const delta=F/k;
   const tau=Kw*8*F*D/(Math.PI*Math.pow(d,3));
-  const col=tau<700?'var(--green)':tau<1000?'var(--orange)':'var(--red)';
+  const col='var(--blue)';
   document.getElementById('sp-result').innerHTML=
     '<b>C =</b> '+C.toFixed(2)+' &nbsp;|&nbsp; <b>Kw =</b> '+Kw.toFixed(3)+'<br>'+
     '<b>k =</b> '+k.toFixed(2)+' N/mm &nbsp;|&nbsp; <b>δ =</b> '+delta.toFixed(2)+' mm<br>'+
     '<b>τ =</b> <span style="color:'+col+';font-size:16px;font-weight:800">'+tau.toFixed(0)+'</span> MPa<br>'+
-    '<small style="color:var(--muted)">'+((C<4||C>12)?'⚠️ C='+C.toFixed(1)+' outside the 4-12 range!':'✅ C is ideal')+'</small>';
+    '<small style="color:var(--muted)">'+((C<4||C>12)?'⚠️ C='+C.toFixed(1)+' outside the 4-12 range!':'✅ C is ideal')+'<br>Compare with the allowable τ of the wire at this diameter (about 0.45 × Sut in static load).</small>';
 }
 function calcTorsionSpr(){
   const d=parseFloat(document.getElementById('st-d').value)||3;
@@ -465,7 +465,7 @@ function calcTorsionSpr(){
   const k_theta=E*1000*Math.pow(d,4)/(10.8*D*n);
   const theta=T/k_theta;
   const sigma=Ki*32*T/(Math.PI*Math.pow(d,3));
-  const col=sigma<600?'var(--green)':sigma<900?'var(--orange)':'var(--red)';
+  const col='var(--blue)';
   document.getElementById('st-result').innerHTML=
     '<b>Ki =</b> '+Ki.toFixed(3)+' &nbsp;|&nbsp; <b>k_θ =</b> '+k_theta.toFixed(2)+' N·mm/°<br>'+
     '<b>θ =</b> '+theta.toFixed(1)+'° &nbsp;|&nbsp; '+

@@ -16,7 +16,7 @@ const GDT_DATA=[
   {sym:"↗",name:"זריקה",en:"Runout",cat:"זריקה",anim:"runout",detail:"מגדיר נדנוד מרבי בחתך יחיד בסיבוב. Datum חובה.\n\nשימוש: גל מנוע, ספינדל, גלגל שיניים.\n\nמדידה פשוטה: מד גלגולים על ציר המסתובב."},
 ];
 let GLOSSARY=[];
-fetch('data/glossary.json?v=16').then(r=>r.json()).then(d=>{GLOSSARY=d;if(document.getElementById('sec-glossary')&&document.getElementById('sec-glossary').classList.contains('active')){filterG();}}).catch(e=>console.error('glossary load failed',e));
+fetch('data/glossary.json?v=17').then(r=>r.json()).then(d=>{GLOSSARY=d;if(document.getElementById('sec-glossary')&&document.getElementById('sec-glossary').classList.contains('active')){filterG();}}).catch(e=>console.error('glossary load failed',e));
 GLOSSARY.sort((a,b)=>a.he.localeCompare(b.he,'he'));
 const PITCHES={3:.5,4:.7,5:.8,6:1,8:1.25,10:1.5,12:1.75,14:2,16:2,20:2.5,24:3,27:3,30:3.5,33:3.5,36:4,39:4,42:4.5,45:4.5,48:5,52:5,56:5.5,60:5.5,64:6};
 const MATS=[
@@ -3252,12 +3252,12 @@ function calcSpringFull(){
   const k=G*1000*Math.pow(d,4)/(8*Math.pow(D,3)*n);
   const delta=F/k;
   const tau=Kw*8*F*D/(Math.PI*Math.pow(d,3));
-  const col=tau<700?'var(--green)':tau<1000?'var(--orange)':'var(--red)';
+  const col='var(--blue)';
   document.getElementById('sp-result').innerHTML=
     '<b>C =</b> '+C.toFixed(2)+' &nbsp;|&nbsp; <b>Kw =</b> '+Kw.toFixed(3)+'<br>'+
     '<b>k =</b> '+k.toFixed(2)+' N/mm &nbsp;|&nbsp; <b>δ =</b> '+delta.toFixed(2)+' mm<br>'+
     '<b>τ =</b> <span style="color:'+col+';font-size:16px;font-weight:800">'+tau.toFixed(0)+'</span> MPa<br>'+
-    '<small style="color:var(--muted)">'+((C<4||C>12)?'⚠️ C='+C.toFixed(1)+' מחוץ לטווח 4-12!':'✅ C אידיאלי')+'</small>';
+    '<small style="color:var(--muted)">'+((C<4||C>12)?'⚠️ C='+C.toFixed(1)+' מחוץ לטווח 4-12!':'✅ C אידיאלי')+'<br>משווים ל-\u2066τ\u2069 המותר של החוט בקוטר הזה (בערך \u20660.45 × Sut\u2069 בעומס סטטי).</small>';
 }
 function calcTorsionSpr(){
   const d=parseFloat(document.getElementById('st-d').value)||3;
@@ -3270,7 +3270,7 @@ function calcTorsionSpr(){
   const k_theta=E*1000*Math.pow(d,4)/(10.8*D*n);
   const theta=T/k_theta;
   const sigma=Ki*32*T/(Math.PI*Math.pow(d,3));
-  const col=sigma<600?'var(--green)':sigma<900?'var(--orange)':'var(--red)';
+  const col='var(--blue)';
   document.getElementById('st-result').innerHTML=
     '<b>Ki =</b> '+Ki.toFixed(3)+' &nbsp;|&nbsp; <b>k_θ =</b> '+k_theta.toFixed(2)+' N·mm/°<br>'+
     '<b>θ =</b> '+theta.toFixed(1)+'° &nbsp;|&nbsp; '+
@@ -3440,9 +3440,9 @@ const STATIC_INDEX = [
 {icon:'✦',cat:'גימור משטח',he:'N1 — Ra 0.025μm / 1μin',en:'Surface Finish N1',tab:'surface',def:'ליפוש מראה/לפינג. מנסרות אופטיות, אטמי פיסטון. הדק ביותר.'},
 {icon:'✦',cat:'גימור משטח',he:'N2 — Ra 0.05μm / 2μin',en:'Surface Finish N2',tab:'surface',def:'ליפוש. אטמי שפה, ראשי שסתומים (Poppets).'},
 {icon:'✦',cat:'גימור משטח',he:'N3 — Ra 0.1μm / 4μin',en:'Surface Finish N3',tab:'surface',def:'ליפוש/ריפוד. מסבים מדויקים, ספינדלים.'},
-{icon:'✦',cat:'גימור משטח',he:'N4 — Ra 0.2μm / 8μin',en:'Surface Finish N4',tab:'surface',def:'שחיקה עדינה. גלגלי שיניים דיוק.'},
-{icon:'✦',cat:'גימור משטח',he:'N5 — Ra 0.4μm / 16μin',en:'Surface Finish N5',tab:'surface',def:'שחיקה. התאמת לחץ, ציר מנוע.'},
-{icon:'✦',cat:'גימור משטח',he:'N6 — Ra 0.8μm / 32μin',en:'Surface Finish N6',tab:'surface',def:'שחיקה גסה/חריטה עדינה. התאמת הזזה.'},
+{icon:'✦',cat:'גימור משטח',he:'N4 — Ra 0.2μm / 8μin',en:'Surface Finish N4',tab:'surface',def:'השחזה עדינה. גלגלי שיניים מדויקים.'},
+{icon:'✦',cat:'גימור משטח',he:'N5 — Ra 0.4μm / 16μin',en:'Surface Finish N5',tab:'surface',def:'השחזה. התאמת לחץ, ציר מנוע.'},
+{icon:'✦',cat:'גימור משטח',he:'N6 — Ra 0.8μm / 32μin',en:'Surface Finish N6',tab:'surface',def:'השחזה גסה או חריטה עדינה. התאמת הזזה.'},
 {icon:'✦',cat:'גימור משטח',he:'N7 ★ — Ra 1.6μm / 63μin',en:'Surface Finish N7',tab:'surface',def:'ברירת מחדל! חריטת גמר. התאמה כלליות, משטחים כלליים.'},
 {icon:'✦',cat:'גימור משטח',he:'N8 — Ra 3.2μm / 125μin',en:'Surface Finish N8',tab:'surface',def:'חריטה רגילה. משטחים כלליים, צידי גוף.'},
 {icon:'✦',cat:'גימור משטח',he:'N9 — Ra 6.3μm / 250μin',en:'Surface Finish N9',tab:'surface',def:'חריטה גסה / כרסום. משטחים לא מתממשקים.'},
@@ -3560,7 +3560,7 @@ const STATIC_INDEX = [
 {icon:'📋',cat:'תקנים',he:'RoHS — הגבלת חומרים מסוכנים',en:'RoHS Restriction of Hazardous Substances',tab:'standards',def:'הגבלת Pb, Cd, Cr(VI), Hg. חל על ציפויים!'},
 {icon:'📋',cat:'תקנים',he:'ISO 8501 Sa2.5 — הכנת משטח',en:'ISO 8501 Sa2.5 Surface Preparation',tab:'standards',def:'פיצוץ קרוב ל-White Metal. חובה לפני Epoxy!'},
 // ── תמחיר ──
-{icon:'💰',cat:'תמחיר',he:'תקורה — Overhead 60%',en:'Overhead Rate',tab:'pricing',def:'סדנה קטנה: 30-50%. מפעל בינוני: 50-80%. ביטחוני: 100-180%.'},
+{icon:'💰',cat:'תמחיר',he:'תקורה — Overhead',en:'Overhead Rate',tab:'pricing',def:'תקורה: סך התקורה השנתית חלקי שעות המכונה או העלות הישירה. האחוז שונה בין מפעלים, ולכן לוקחים אותו מהספרים'},
 {icon:'💰',cat:'תמחיר',he:'רווח — Profit Margin',en:'Profit Margin',tab:'pricing',def:'תחרות קשה: 5-10%. רגיל: 12-18%. ביטחוני: 20-30%.'},
 {icon:'💰',cat:'תמחיר',he:'מחרטה CNC — 280-400 ₪/שעה',en:'CNC Lathe Rate Israel',tab:'pricing',def:'תעריף מחרטה CNC ישראל 2024. כולל מפעיל.'},
 {icon:'💰',cat:'תמחיר',he:'מרכז עיבוד CNC — 400-600 ₪/שעה',en:'CNC Machining Center Rate',tab:'pricing',def:'מרכז עיבוד 3-ציר. ישראל 2024.'},
@@ -3588,11 +3588,11 @@ const STATIC_INDEX = [
 {icon:'⚙️',cat:'מסבים',he:'NLGI 2 — גריז מסבים',en:'Bearing Grease NLGI 2',tab:'bearings',def:'ברירת מחדל. -20 עד +120°C. כמות: 30-50% מנפח חלל. יתר שומן = חום!'},
 // ── גלגלי שיניים ──
 {icon:'⚙️',cat:'גלגלי שיניים',he:'מודול m — מסדרת ISO 54',en:'Gear Module ISO 54',tab:'gears',def:'m=1,1.25,1.5,2,2.5,3,4,5,6,8,10. dp=m×z. תמיד בחר מסדרה 1!'},
-{icon:'⚙️',cat:'גלגלי שיניים',he:'Spur Gear — גלגל שיניים ישר',en:'Spur Gear',tab:'gears',def:'ציר מקביל. יחס עד 1:7. יעילות 98-99%. פשוט, זול, רועש. עומסים רדיאליים בלבד.'},
-{icon:'⚙️',cat:'גלגלי שיניים',he:'Helical Gear — גלגל שיניים אלכסוני',en:'Helical Gear',tab:'gears',def:'ציר מקביל. יחס עד 1:10. יעילות 97-98%. שקט, חלק. עומסים צירים! נדרש Thrust Bearing.'},
+{icon:'⚙️',cat:'גלגלי שיניים',he:'Spur Gear — גלגל שיניים ישר',en:'Spur Gear',tab:'gears',def:'ציר מקביל. יחס עד 1:6, יעילות 98–99%. פשוט, זול ורועש. עומס רדיאלי בלבד'},
+{icon:'⚙️',cat:'גלגלי שיניים',he:'Helical Gear — גלגל שיניים אלכסוני',en:'Helical Gear',tab:'gears',def:'ציר מקביל. יחס עד 1:10. שקט וחלק. יוצר עומס צירי, ולכן צריך מסב מתאים'},
 {icon:'⚙️',cat:'גלגלי שיניים',he:'Bevel Gear — גלגל שיניים חרוטי',en:'Bevel Gear',tab:'gears',def:'מצטלב 90°. שינוי כיוון ציר, דיפרנציאל. Spiral Bevel עדיף על ישר.'},
-{icon:'⚙️',cat:'גלגלי שיניים',he:'Worm Gear — תמסורת תולעת',en:'Worm Gear',tab:'gears',def:'ניצב. יחס עד 1:70. Self-locking! יעילות 30-90%. חום גבוה! שמן EP.'},
-{icon:'⚙️',cat:'גלגלי שיניים',he:'Planetary — תמסורת פלנטרית',en:'Planetary Gear',tab:'gears',def:'קואקסיאלי. יחס 1:12 לשלב. קומפקטי. מנועי סרוו, מרכז עיבוד.'},
+{icon:'⚙️',cat:'גלגלי שיניים',he:'Worm Gear — תמסורת תולעת',en:'Worm Gear',tab:'gears',def:'צירים ניצבים, יחס גבוה בשלב אחד, יעילות 49–90% לפי היחס. מתחמם, ולא תחליף לבלם'},
+{icon:'⚙️',cat:'גלגלי שיניים',he:'Planetary — תמסורת פלנטרית',en:'Planetary Gear',tab:'gears',def:'קואקסיאלי וקומפקטי, העומס מתחלק בין כמה גלגלים. מנועי סרוו ורובוטים'},
 {icon:'⚙️',cat:'גלגלי שיניים',he:'Rack & Pinion — מסרק',en:'Rack and Pinion',tab:'gears',def:'המרת סיבוב לתנועה ליניארית. CNC, הגה. v=π×dp×n/60000 m/s.'},
 {icon:'⚙️',cat:'גלגלי שיניים',he:'dp — קוטר מסתיים',en:'Pitch Diameter',tab:'gears',def:'dp = m × z. בסיס כל חישובי גלגלי שיניים. מרחק מרכזים: a = m×(z1+z2)/2.'},
 {icon:'⚙️',cat:'גלגלי שיניים',he:'da — קוטר ראש addendum',en:'Addendum Diameter',tab:'gears',def:'da = dp + 2×m = m×(z+2). הקוטר הגדול של גלגל השיניים.'},
@@ -3601,8 +3601,8 @@ const STATIC_INDEX = [
 {icon:'⚙️',cat:'גלגלי שיניים',he:'z_min = 17 — שיניים מינימום',en:'Minimum Gear Teeth',tab:'gears',def:'זווית לחץ 20°. מתחת ל-17 → Undercutting! מחליש את שורש השן.'},
 {icon:'⚙️',cat:'גלגלי שיניים',he:'Backlash — לוז בין השיניים',en:'Gear Backlash',tab:'gears',def:'0.05-0.1×m לגלגל שיניים רגיל. מדידה עם שעון מיקרון. חסר = חריקה. עודף = רעידות.'},
 {icon:'⚙️',cat:'גלגלי שיניים',he:'AGMA Quality — דיוק גלגלי שיניים',en:'AGMA Gear Quality',tab:'gears',def:'Q6-Q13. Q6=כללי, Q10=דיוק, Q13=אולטרא. DIN 1-12 (הפוך — 1 מדויק ביותר).'},
-{icon:'⚙️',cat:'גלגלי שיניים',he:'8620 Case Hardened — חומר לגלגלי שיניים',en:'Gear Material 8620',tab:'gears',def:'Carburize+Quench → שכבה HRC 58-63, ליבה HRC 28-33. σ_bend=380MPa. הנפוץ לגלגלי שיניים ברכב.'},
-{icon:'⚙️',cat:'גלגלי שיניים',he:'4340 Nitrided — חומר לגלגל שיניים מדויק',en:'Gear Material 4340 Nitrided',tab:'gears',def:'ניטרוד → HV 900+. ללא עיוות! σ_bend=350MPa. גלגל שיניים מדויק ללא שחיקה אחרי.'},
+{icon:'⚙️',cat:'גלגלי שיניים',he:'8620 Case Hardened — חומר לגלגלי שיניים',en:'Gear Material 8620',tab:'gears',def:'פחמון והקשיה: שכבה קשה וליבה עמידה. לרכב ולעומס גבוה. מאמץ מותר לפי AGMA 2001 או ISO 6336'},
+{icon:'⚙️',cat:'גלגלי שיניים',he:'4340 Nitrided — חומר לגלגל שיניים מדויק',en:'Gear Material 4340 Nitrided',tab:'gears',def:'ניטרוג בטמפרטורה נמוכה, עיוות קטן. לגלגל מדויק ולתעופה. מאמץ מותר לפי התקן'},
 // ── פלסטיים ──
 {icon:'🟡',cat:'פלסטיים',he:'PEEK — פולימר גבוה',en:'PEEK Polyether Ether Ketone',tab:'materials',def:'RM=100MPa · E=3.6GPa · Tmax=260°C · ρ=1.32. מלך הפלסטיקים ההנדסיים. עמיד כימיה+חום+בלאי. תעופה, רפואה.'},
 {icon:'🟡',cat:'פלסטיים',he:'POM Delrin Acetal — אצטל',en:'POM Polyoxymethylene Acetal Delrin',tab:'materials',def:'RM=70MPa · E=3.1GPa · ρ=1.41. Self-lubricating! גלגלי שיניים, בוש. דיוק ממדי מצוין.'},
@@ -3639,9 +3639,9 @@ const STATIC_INDEX = [
 {icon:'🌀',cat:'קפיצים',he:'קצב קפיץ k — Spring Rate',en:'Spring Rate Stiffness',tab:'springs',def:'k = Gd⁴/(8D³n) [N/mm]. G=מודול גזירה. d=חוט. D=קוטר ממוצע. n=כריכות פעילות.'},
 {icon:'🌀',cat:'קפיצים',he:'Wahl Factor — ריכוז מאמצים קפיץ',en:'Wahl Correction Factor',tab:'springs',def:'Kw = (4C-1)/(4C-4) + 0.615/C. C=D/d. מתקן עבור עקמומיות + גזירה ישירה.'},
 {icon:'🌀',cat:'קפיצים',he:'אינדקס C = D/d — עיצוב קפיץ',en:'Spring Index C',tab:'springs',def:'C=4-12 אידיאלי. C<4 קשה לייצור. C>12 לא יציב (Buckling). הנפוץ: C=6-10.'},
-{icon:'🌀',cat:'קפיצים',he:'Music Wire SW — חוט קפיצים',en:'Music Wire Spring Material',tab:'springs',def:'G=80 GPa. τ_max=1400-1700 MPa. Tmax=120°C. הזול והחזק. קפיצים כלליים.'},
-{icon:'🌀',cat:'קפיצים',he:'Cr-Si 9254 — קפיץ ביצועים',en:'Chrome Silicon Spring Steel',tab:'springs',def:'G=80 GPa. τ_max=1200-1450 MPa. Tmax=250°C. ביטחוני, אוטומוטיב.'},
-{icon:'🌀',cat:'קפיצים',he:'SS 17-7PH — קפיץ אל-חלד',en:'17-7PH Stainless Spring',tab:'springs',def:'G=76 GPa. τ_max=1100-1300 MPa. Tmax=343°C. ביטחוני — SS + חוזק גבוה.'},
+{icon:'🌀',cat:'קפיצים',he:'Music Wire SW — חוט קפיצים',en:'Music Wire Spring Material',tab:'springs',def:'G = 80 GPa, E = 207 GPa, עד 121°C. החוזק עולה ככל שהחוט דק. τ מותר סטטי כ-0.5 × Sut. לקפיצים כלליים'},
+{icon:'🌀',cat:'קפיצים',he:'Cr-Si 9254 — קפיץ ביצועים',en:'Chrome Silicon Spring Steel',tab:'springs',def:'G = 80 GPa, עד 246°C, Sut מינימלי 1545–2070 MPa לפי הקוטר. לשסתומים ולעומס גבוה'},
+{icon:'🌀',cat:'קפיצים',he:'SS 17-7PH — קפיץ אל-חלד',en:'17-7PH Stainless Spring',tab:'springs',def:'G = 76 GPa, עד 343°C, Sut מינימלי 1585–2365 MPa במצב CH900. לתעופה'},
 {icon:'🌀',cat:'קפיצים',he:'Shot Peening — עמידות עייפות',en:'Shot Peening Springs',tab:'springs',def:'↑עמידות עייפות 20-40%. מאמצי לחיצה שיוריים בשכבת משטח. חובה בקפיצי ביצועים.'},
 {icon:'🌀',cat:'קפיצים',he:'Buckling קפיץ — L/D>4',en:'Spring Buckling',tab:'springs',def:'L/D > 4 → סכנת Buckling (כפיפה). פתרון: מנחה פנימי/חיצוני.'},
 // ── קורוזיה ──
@@ -3702,8 +3702,8 @@ const STATIC_INDEX = [
 {icon:'🏭',cat:'טכנולוגיות',he:'חישול חם — Hot Forging',en:'Hot Forging',tab:'mfgtech',def:'פלדה: 760–1200°C · אלומיניום: 310–450°C · טיטניום: 825–900°C · סגסוגות ניקל: 750–1125°C · סבולת: +1.5 / −0.5 mm בחלק פלדה של 0.5–1 kg · Ra: 6.3–12.5 μm · שיפוע: 2–5°',sub:'forging'},
 {icon:'🏭',cat:'טכנולוגיות',he:'חישול קר — Cold Forging',en:'Cold Forging',tab:'mfgtech',def:'סבולת קוטר: 0.1–0.2 mm · סבולת אורך: 0.6–3 mm · Ra: 0.25–1.5 μm · חוזק מתיחה: עולה ב-30–120% · קצב: 600–1800 חלקים בשעה · כמות: מ-30,000 בשנה לחלק קטן',sub:'forging'},
 {icon:'🏭',cat:'טכנולוגיות',he:'Extrusion — דחיסת פרופיל',en:'Aluminum Extrusion',tab:'mfgtech',def:'אלומיניום: 400–500°C · פליז: 650°C · פלדה: 1100–1250°C · מהירות: אלומיניום טהור 70 m/min, סגסוגת מוקשית 1 m/min · סבולת: 0.16 mm ב-⌀10, 0.60 mm ב-⌀300 (מתכת רכה)',sub:'forging'},
-{icon:'🏭',cat:'טכנולוגיות',he:'Surface Grinding — שחיקת שטח',en:'Surface Grinding',tab:'mfgtech',def:'מישוריות: ±0.005 mm בייצור, ±0.0025 mm בעבודה מדויקת · עובי: ±0.0075 mm בייצור · Ra: לרוב 0.1–2 μm · עומק מעבר בגמר: 0.01–0.025 mm · מהירות גלגל: 30–35 m/s',sub:'grinding'},
-{icon:'🏭',cat:'טכנולוגיות',he:'Cylindrical Grinding — שחיקה גלילית',en:'Cylindrical Grinding OD ID',tab:'mfgtech',def:'קוטר חיצוני: ±0.0065 mm בייצור, ±0.0025 mm מדויק · חור: ±0.0065 mm בייצור, ±0.00125 mm מדויק · Centerless: ±0.0025 mm בייצור, ±0.00065 mm מדויק · Ra: לרוב 0.1–2 μm',sub:'grinding'},
+{icon:'🏭',cat:'טכנולוגיות',he:'Surface Grinding — השחזת שטח',en:'Surface Grinding',tab:'mfgtech',def:'מישוריות: ±0.005 mm בייצור, ±0.0025 mm בעבודה מדויקת · עובי: ±0.0075 mm בייצור · Ra: לרוב 0.1–2 μm · עומק מעבר בגמר: 0.01–0.025 mm · מהירות גלגל: 30–35 m/s',sub:'grinding'},
+{icon:'🏭',cat:'טכנולוגיות',he:'Cylindrical Grinding — השחזה גלילית',en:'Cylindrical Grinding OD ID',tab:'mfgtech',def:'קוטר חיצוני: ±0.0065 mm בייצור, ±0.0025 mm מדויק · חור: ±0.0065 mm בייצור, ±0.00125 mm מדויק · Centerless: ±0.0025 mm בייצור, ±0.00065 mm מדויק · Ra: לרוב 0.1–2 μm',sub:'grinding'},
 {icon:'🏭',cat:'טכנולוגיות',he:'Honing — האנינג',en:'Honing Cross Hatch',tab:'mfgtech',def:'אבנים מסתובבות ונעות הלוך ושוב. החריצים המוצלבים מחזיקים שמן. סבולת קוטר: ±0.005 mm והדוק יותר · Ra: 0.2–0.4 μm בשסתומים ובבלוקים הידראוליים · זווית Cross-hatch: 25–60°, לפי סוג המנוע',sub:'grinding'},
 {icon:'🏭',cat:'טכנולוגיות',he:'Lapping — ליפוש',en:'Lapping Superfinish',tab:'mfgtech',def:'אבקה שוחקת בין החלק לפלטה, בתנועה שמשתנה כל הזמן. גליליות: 0.0015 mm בחורים · עגוליות: 0.0004 mm · Ra: 0.10–0.15 μm בחורים, תחום 0.025–0.8 μm',sub:'grinding'},
 {icon:'🏭',cat:'טכנולוגיות',he:'Sinker EDM — EDM שקיעה',en:'Sinker EDM Die Sinking',tab:'mfgtech',def:'דיוק: ±0.025 mm בייצור, ±0.005 mm בתנאים מיטביים · Ra: לרוב 1.6–4.8 μm, מראה 0.05 μm · שכבה מושפעת: 0.0025–0.15 mm · אלקטרודה: גרפיט או נחושת · חור מינימלי: 0.05 mm',sub:'edm'},
@@ -4431,23 +4431,23 @@ const STATIC_INDEX = [
   {icon:'⚙️',cat:'מסבים',he:'Needle Roller — מסב מחט',en:'Needle Roller L/D',tab:'bearings',sub:'types',def:'עומס רדיאלי: ⭐⭐⭐⭐⭐ — גבוה מאוד לגודלו · עומס צירי: ❌ — אפס · L/D יחס: 3-10 (ארוך מקוטר)'},
   {icon:'⚙️',cat:'מסבים',he:'CARB / Toroidal — טורואידי',en:'CARB Toroidal',tab:'bearings',sub:'types',def:'SKF פטנט עומס רדיאלי: ⭐⭐⭐⭐⭐ — גבוה מאוד · יישור עצמי: ⭐⭐⭐⭐⭐ — מלא! זווית + אורך · הזזה צירית: ⭐⭐⭐⭐⭐ — חופשי לח'},
   {icon:'⚙️',cat:'מסבים',he:'שלבי בחירת מסב',en:'RPM ndm L10h',tab:'bearings',sub:'selection',def:'6 שלבים 1. עומסים: Fr (רדיאלי) · Fa (צירי) · כיוון · דינמיות · 2. מהירות: n (RPM) · ndm ≤ 500K גריז · 750K שמן'},
-  {icon:'⚙️',cat:'מסבים',he:'עומס שקול P — Equivalent Dynamic Load',en:'Equivalent Dynamic Load Fa/Fr catalog',tab:'bearings',sub:'selection',def:'P = X·Fr + Y·Fa X — גורם רדיאלי: 1.0 אם Fa/Fr ≤ e · 0.56 אם Fa/Fr > e · Y — גורם צירי: 0 אם Fa/Fr ≤ e · מ-catal'},
+  {icon:'⚙️',cat:'מסבים',he:'עומס שקול P — Equivalent Dynamic Load',en:'Equivalent Dynamic Load Fa/Fr catalog',tab:'bearings',sub:'selection',def:'X — גורם רדיאלי: 1.0 אם Fa/Fr ≤ e · 0.56 אם Fa/Fr > e · Y — גורם צירי: 0 אם Fa/Fr ≤ e · מ-catalog אם > e · e, מסב כדורים: 0.19–0.44, עולה עם f0 × Fa / C0 · דוגמה: Fr = 5 kN, Fa = 1 kN, e = 0.30: היחס 0.2 קטן מ-e, ולכן P = 5 kN · Static P0: P0 =…'},
   {icon:'⚙️',cat:'מסבים',he:'Clearance — לוז פנימי',en:'Clearance Preload Normal',tab:'bearings',sub:'selection',def:'C2 · CN · C3 · C4 · C5 C2: לוז קטן — דיוק גבוה, Preload · CN (Normal): ברירת מחדל — רוב היישומים · C3: לוז גדו'},
   {icon:'⚙️',cat:'מסבים',he:'דיוק מסב — Precision Class',en:'Precision Class Normal CNC',tab:'bearings',sub:'selection',def:'P0-P2 ISO 492 P0 (Normal): ברירת מחדל · תעשייה כללית · P6: ↑דיוק · מכונות כלליות, כרית · P5: ↑↑דיוק · ציר CNC,'},
-  {icon:'⚙️',cat:'מסבים',he:'מסב לטמפרטורות קיצוניות',en:'Stabilization S0 S1 S2 S3',tab:'bearings',sub:'selection',def:'מעל 120°C Stabilization S0: עד 150°C · S1: עד 200°C · S2: עד 250°C · S3: עד 300°C'},
+  {icon:'⚙️',cat:'מסבים',he:'מסב לטמפרטורות קיצוניות',en:'Stabilization S0 S1 S2 S3',tab:'bearings',sub:'selection',def:'Stabilization S0: עד 150°C · Stabilization S1: עד 200°C · Stabilization S2: עד 250°C · Stabilization S3: עד 300°C · Stainless 440C: עד 300°C, עם חומר סיכה מתאים · Si3N4, קרמי מלא בלי כלוב: מעל 800°C · ZrO2, קרמי מלא בלי כלוב: עד 400°C'},
   {icon:'⚙️',cat:'מסבים',he:'מסבים בתנאים מיוחדים',en:'Clean Room ESD/PFPE S/S ISO Class Vacuum PFPE MoS2 Dry Film UHV USDA NSF FDA',tab:'bearings',sub:'selection',def:'Clean Room · Vacuum · Food Clean Room: גריז ESD/PFPE · S/S · ISO Class 3 · Vacuum: גריז PFPE · ← MoS2 Dry Film'},
   {icon:'⚙️',cat:'מסבים',he:'מבנה קידוד ISO — 6-2-05-ZZ-C3',en:'ISO ZZ-C3 bore',tab:'bearings',sub:'coding',def:'ISO 15 / ISO 355 ספרה 1 — סוג: 1=מיישר כדורי · 2=גלילים כדוריים · 3=חרוטי · 6=DG · 7=AC · N=גלילים · 5=צירי · ספ'},
   {icon:'⚙️',cat:'מסבים',he:'Angular Contact — קידוד מיוחד',en:'Angular Contact',tab:'bearings',sub:'coding',def:'7xxx + סיומות B: 40° זווית מגע (7205B) · C: 15° זווית מגע · AC: 25° זווית מגע — הנפוץ'},
   {icon:'⚙️',cat:'מסבים',he:'Tapered Roller — קידוד ABMA',en:'Tapered Roller ABMA',tab:'bearings',sub:'coding',def:'30xxx / L/M series סדרה 30: 30205 = זווית קלה ~12° · סדרה 31/32: זווית בינונית ~15° · סדרה 33: זווית תלולה ~25'},
   {icon:'⚙️',cat:'מסבים',he:'מפענח מספר מסב — Bore Decoder',en:'Bore Decoder',tab:'bearings',sub:'coding',def:'כלי מהיר'},
   {icon:'⚙️',cat:'מסבים',he:'L10 — Basic Rating Life',en:'L10 Basic Rating Life C/P L10h',tab:'bearings',sub:'life',def:'ISO 281 90% הישרדות L10 (מיליוני סיבובים): L10 = (C/P)^p · p — מעריך: 3 לכדורים · 10/3 למסבי גלילים · L10h (שעות):'},
-  {icon:'⚙️',cat:'מסבים',he:'aISO Life — Modified Rating',en:'aISO Life Modified Rating Lnm L10',tab:'bearings',sub:'life',def:'ISO 281:2007 מדויק יותר Lnm = a1 × aISO × L10: — חיים שונים · a1 — גורם אמינות: 90%=1.0 · 95%=0.64 · 99%=0.25'},
+  {icon:'⚙️',cat:'מסבים',he:'aISO Life — Modified Rating',en:'aISO Life Modified Rating Lnm L10',tab:'bearings',sub:'life',def:'Lnm = a1 × aISO × L10: — חיים שונים · a1 — גורם אמינות: 90%=1.0 · 95%=0.64 · 99%=0.25 · aISO — גורם תנאים: סיכה + זיהום + עומס · κ = ν/ν₁: ν=צמיגות בפועל · ν₁=נדרשת · גבולות: aISO עד 50 לכל היותר. κ מעל 4 מחושב כ-4'},
   {icon:'⚙️',cat:'מסבים',he:'L10h מומלץ לפי יישום',en:'L10h',tab:'bearings',sub:'life',def:'ערכי ייחוס מכשור ביתי: 1,000-2,000 שעות · מנוע חשמלי כללי: 20,000-30,000 שעות · תעשייה 8h/יום: 20,000-30,000 ש'},
   {icon:'⚙️',cat:'מסבים',he:'מחשבון L10h',en:'L10h',tab:'bearings',sub:'life',def:''},
   {icon:'⚙️',cat:'מסבים',he:'מושבי ציר — Shaft Fits',en:'Shaft Fits js5',tab:'bearings',sub:'mounting',def:'ISO 286 סיבוב פנימי j5, js5: מעבר קל — ניתן להזזה ידנית · k5, m5: מעבר לחץ קל — נדרש מקיש (נפוץ) · n5, p5: לחץ'},
   {icon:'⚙️',cat:'מסבים',he:'מושבי גוף — Housing Fits',en:'Housing Fits JS7',tab:'bearings',sub:'mounting',def:'H7 — הנפוץ H8, G7: מעבר חופשי — ניתן להזזה ידנית · H7 (נפוץ): מעבר — סטנדרט לרוב היישומים · J7, JS7: מעבר לחץ'},
-  {icon:'⚙️',cat:'מסבים',he:'שיטות הרכבה — Mounting Methods',en:'Mounting Methods bore Press Fit',tab:'bearings',sub:'mounting',def:'קר · חם · לחץ מקיש + פד: הרכבה קרה — bore≤50mm · ↑סיכון נזק! · מכבש (Press Fit): bore 50-150mm · עד 200kN · מד'},
-  {icon:'⚙️',cat:'מסבים',he:'דרישות גמר משטח — Surface Finish',en:'Surface Finish bore',tab:'bearings',sub:'mounting',def:'ISO 1101 Ra ציר (bore ≤80mm): Ra ≤ 0.8μm (N6) · Ra ציר (bore >80mm): Ra ≤ 1.6μm (N7) · Ra גוף: Ra ≤ 1.6μm (N7)'},
+  {icon:'⚙️',cat:'מסבים',he:'שיטות הרכבה — Mounting Methods',en:'Mounting Methods bore Press Fit',tab:'bearings',sub:'mounting',def:'הרכבה קרה: מסבים קטנים, קוטר חיצוני עד כ-100 mm · מכבש: כוח ישר דרך הטבעת שבהתאמת לחץ · חימום אינדוקציה: ΔT = Δd / (α × d) · מעל הציר: 80–90°C בדרך כלל · SKF Induction Heater: TMBH1/TIH030 · את המסב לא מחממים מעל 120°C · הקפאה (מסב קטן): נוזל N2…'},
+  {icon:'⚙️',cat:'מסבים',he:'דרישות גמר משטח — Surface Finish',en:'Surface Finish bore',tab:'bearings',sub:'mounting',def:'Ra ציר: מסב קטן 0.8 µm, מסב גדול 1.6 µm · Ra גוף: מסב קטן 1.6 µm, מסב גדול 3.2 µm · עגוליות ציר: IT3–IT4 · עגוליות גוף: IT4–IT5 · ריצת כתף: ציר IT3, גוף IT3–IT4 · רדיוס פינה: קטן מ-r_min של המסב'},
   {icon:'⚙️',cat:'מסבים',he:'Preload — מתח מוקדם',en:'Preload Spring Rigid Spacer',tab:'bearings',sub:'mounting',def:'Angular Contact · Tapered מטרה: ↑דיוק · ↓רטט · ↑נוקשות · ↓רעש · Spring Preload: קפיץ קבוע — גמיש, פחות מדויק ·'},
   {icon:'⚙️',cat:'מסבים',he:'גריז — Grease Lubrication',en:'Grease Lubrication NLGI',tab:'bearings',sub:'lubrication',def:'70% מהמסבים NLGI 2 — ברירת מחדל NLGI 1: דלילה · מהירות גבוהה · טמפ` נמוכה · NLGI 2: רגיל · ברירת מחדל לרוב המס'},
   {icon:'⚙️',cat:'מסבים',he:'שמן — Oil Lubrication',en:'Oil Lubrication Splash Bath rpm Circulating Jet CNC',tab:'bearings',sub:'lubrication',def:'מהירות גבוהה ISO VG Splash / Bath: טובל חצי קוטר · ↓rpm · פשוט · Circulating Oil: משאבה + קירור · מהירויות גבוה'},
@@ -4458,8 +4458,8 @@ const STATIC_INDEX = [
   {icon:'⚙️',cat:'מסבים',he:'Fluting — חריצי גלוון',en:'Fluting VFD EDM Bearing CMRV',tab:'bearings',sub:'damage',def:'זרם חשמלי! מראה: חריצים מקבילים על מסלול · חלודה כהה · סיבה: זרם VFD עובר דרך מסב ← פריקות EDM · VFD Bearing:'},
   {icon:'⚙️',cat:'מסבים',he:'Contamination — זיהום',en:'Contamination Denting ISO',tab:'bearings',sub:'damage',def:'20% כל הכשלים מראה: גבשוש (Denting) · שחיקה מואצת · קלוף · מקורות: אבק · עשבשת · שבבים · מים · ISO 4406: ניקיו'},
   {icon:'⚙️',cat:'מסבים',he:'Smearing — גרירה',en:'Smearing Skidding',tab:'bearings',sub:'damage',def:'מהירות גבוהה! מראה: שריטות כיווניות · העברת חומר · סיבה: החלקה בזמן האצה/עצירה · Skidding · מסבים מועדים: NU ('},
-  {icon:'⚙️',cat:'מסבים',he:'Misalignment — אי-קו',en:'Misalignment Ball',tab:'bearings',sub:'damage',def:'10% כל הכשלים מראה: בלאי לא סימטרי · חום מוגבר · גורמים: שגיאת הרכבה · עיוות גוף · ציר כפוף · סף DG Ball: מרבי'},
-  {icon:'⚙️',cat:'מסבים',he:'Linear Ball Bearing — מסב כדורים ליניארי',en:'Linear Ball Bearing LM6UU bore LM8UU Printers CNC LM16UU',tab:'bearings',sub:'linear',def:'LM/LMUU ציר חלק LM6UU: bore 6mm · OD 12mm · L 19mm · LM8UU: bore 8mm — 3D Printers, CNC קל · LM16UU: bore 16mm'},
+  {icon:'⚙️',cat:'מסבים',he:'Misalignment — אי-קו',en:'Misalignment Ball',tab:'bearings',sub:'damage',def:'מראה: בלאי לא סימטרי · חום מוגבר · גורמים: שגיאת הרכבה · עיוות גוף · ציר כפוף · סף DG Ball: מרבי 2′–10′ (0.03–0.17°) — רגיש מאוד! · מניעה: Self-Aligning · CARB · יישור לייזר · יישור לייזר: הסבולת לפי מהירות הסיבוב והמצמד'},
+  {icon:'⚙️',cat:'מסבים',he:'Linear Ball Bearing — מסב כדורים ליניארי',en:'Linear Ball Bearing LM6UU bore LM8UU Printers CNC LM16UU',tab:'bearings',sub:'linear',def:'LM6UU: bore 6mm · OD 12mm · L 19mm · LM8UU: bore 8mm — 3D Printers, CNC קל · LM16UU: bore 16mm — CNC בינוני · עומס דינמי: LM6UU 206N · LM8UU 265N · LM16UU 775N · ציר: לפחות 58 HRC, Ra עד 0.4 µm, f6, g6 או h6 · אטמים: UU=אטם בשני הקצוות · LMF=פלנגה…'},
   {icon:'⚙️',cat:'מסבים',he:'Linear Guide Rail — מסילת ליניארית',en:'Linear Guide Rail Carriege Normal/High/Precision/Super Preload Z0/ZA/ZB/ZC',tab:'bearings',sub:'linear',def:'↑דיוק HG/EG/MG Series עקרון: Carriege + Rail · כדורים/גלילים · דיוק: Normal/High/Precision/Super P (±3μm) · Pre'},
   {icon:'⚙️',cat:'מסבים',he:'Slide Bushing — בוש ליניארי פלסטיק',en:'Slide Bushing PTFE iglidur J/G/X Self-Lubricated',tab:'bearings',sub:'linear',def:'ללא סיכה Igus חומר: PTFE + פוליאמיד / iglidur J/G/X · סיכה: Self-Lubricated — ללא שמן/גריז! · יתרון: שקט · אנט'},
   {icon:'⚙️',cat:'מסבים',he:'Crossed Roller Bearing — מסב גלילים צולבים',en:'Crossed Roller Bearing Runout A/B',tab:'bearings',sub:'linear',def:'↑↑דיוק רוטרי + ליניארי עקרון: גלגורות ב-90° לסירוגין — 4 עומסים · Runout: ≤ 1-5μm — דיוק גבוה מאוד · שימוש: שו'},
@@ -4474,12 +4474,12 @@ const STATIC_INDEX = [
   {icon:'⚙️',cat:'מסבים',he:'מפענח מספר מסב',en:'',tab:'bearings',sub:'calc_bear',def:''}
 ,
   // === GEARS ===
-  {icon:'⚙️',cat:'גלגלי שיניים',he:'Hypoid Gear — היפואיד',en:'Hypoid Gear Bevel Pinion',tab:'gears',sub:'types',def:'EP Oil חובה הבדל מ-Bevel: ציר Pinion מוסט — לא נפגש עם Gear · יחס מקסימלי: 1:10 · יעילות: 92-95% — נמוכה מ-Bevel'},
-  {icon:'⚙️',cat:'גלגלי שיניים',he:'Planetary / Epicyclic — ממסרה פלנטרית',en:'Planetary Epicyclic Sun Planet Ring Annulus Carrier',tab:'gears',sub:'types',def:'קואקסיאלי רכיבים: Sun · Planet(s) · Ring (Annulus) · Carrier · יחס בשלב: 1:3 עד 1:12 · יעילות: 97-99%'},
-  {icon:'⚙️',cat:'גלגלי שיניים',he:'Rack & Pinion — מסרק ופיניון',en:'Rack Pinion m/s',tab:'gears',sub:'types',def:'סיבוב→ליניארי עקרון: Pinion מסתובב על מסרק → תנועה ליניארית · מהירות קידום: v = π × m × z × n / 60,000 (m/s) ·'},
+  {icon:'⚙️',cat:'גלגלי שיניים',he:'Hypoid Gear — היפואיד',en:'Hypoid Gear Bevel Pinion',tab:'gears',sub:'types',def:'הבדל מ-Bevel: ציר Pinion מוסט — לא נפגש עם Gear · יעילות: נמוכה מ-Bevel, בגלל ההחלקה · יתרון: ↓רכב מרכז גבוה · שקט מאוד · ⚠️ סיכה: EP/GL-5 חובה — מגע גבוה מאוד! · שימושים: ציר אחורי רכב · LSD · Torsen Diff'},
+  {icon:'⚙️',cat:'גלגלי שיניים',he:'Planetary / Epicyclic — ממסרה פלנטרית',en:'Planetary Epicyclic Sun Planet Ring Annulus Carrier',tab:'gears',sub:'types',def:'רכיבים: Sun · Planet(s) · Ring (Annulus) · Carrier · יתרון: קומפקטי מאוד · עומסים מחולקים · קואקסיאלי · שימושים: סרוו · מנוע הגה · ATM · Printer · רובוט'},
+  {icon:'⚙️',cat:'גלגלי שיניים',he:'Rack & Pinion — מסרק ופיניון',en:'Rack Pinion m/s',tab:'gears',sub:'types',def:'עקרון: Pinion מסתובב על מסרק → תנועה ליניארית · מהירות קידום: v = π × m × z × n / 60,000 (m/s) · דיוק: AGMA Q8-Q12 · DIN 4-8 · Helical Rack: שקט יותר · מומץ ל-CNC מהירות גבוהה · שימושים: CNC · הגה · מנופים · מדפסות 3D'},
   {icon:'⚙️',cat:'גלגלי שיניים',he:'Internal Gear — גלגל שיניים פנימי',en:'Internal Gear contact ratio ring pinion Interference',tab:'gears',sub:'types',def:'Annulus Ring קומפקטי עקרון: שיניים בפנים הטבעת · מסתובב אותו כיוון! · יתרון: ↓מרחק מרכזים · ↑contact ratio · ש'},
   {icon:'⚙️',cat:'גלגלי שיניים',he:'נוסחאות יסוד — Basic Formulas',en:'Basic Formulas Pitch Addendum Dedendum',tab:'gears',sub:'geometry',def:'ISO 54 / DIN 867 dp = m × z: קוטר Pitch (mm) · da = dp + 2m: קוטר ראש Addendum · df = dp - 2.5m: קוטר שורש Ded'},
-  {icon:'⚙️',cat:'גלגלי שיניים',he:'Helical Gear — גיאומטריה אלכסונית',en:'Helical Gear Normal Module mn/cos Transverse arctan tan cos',tab:'gears',sub:'geometry',def:'Normal vs. Transverse mn (Normal Module): מודול נורמלי — מה שמציינים · mt = mn/cos(β): מודול Transverse · αt ='},
+  {icon:'⚙️',cat:'גלגלי שיניים',he:'Helical Gear — גיאומטריה אלכסונית',en:'Helical Gear Normal Module mn/cos Transverse arctan tan cos',tab:'gears',sub:'geometry',def:'זווית אלכסון β: 15°-30° — נפוץ · יחס מקסימלי: 1:10 בשלב · contact ratio: ε ≥ 1.5 — חלק יותר מ-Spur · ⚠️ עומס צירי: Fa = Ft × tan(β) → נדרש Thrust Bearing! · שימושים: רכב · מנועים תעשייתיים · תיבת הילוכים · Double Helical: Herringbone — מבטל עומס צירי'},
   {icon:'⚙️',cat:'גלגלי שיניים',he:'Contact Ratio — יחס מגע',en:'Contact Ratio Spur ra1 rb1 ra2 rb2 sin cos',tab:'gears',sub:'geometry',def:'ε ≥ 1.2 Spur ε: ε = (√(ra1²-rb1²) + √(ra2²-rb2²) - a×sin(α)) / (π×m×cos(α)) · ε 1.0: ❌ אסור — חוסר מגע! · ε 1.'},
   {icon:'⚙️',cat:'גלגלי שיניים',he:'מסדרות מודולים ISO 54',en:'ISO',tab:'gears',sub:'geometry',def:'סדרה 1 — עדיפה סדרה 1: 1 · 1.25 · 1.5 · 2 · 2.5 · 3 · 4 · 5 · 6 · 8 · 10 · 12 · 16 · 20 · סדרה 2: 1.75 · 2.25'},
   {icon:'⚙️',cat:'גלגלי שיניים',he:'Undercutting — חיתוך תת-שן',en:'Undercutting min',tab:'gears',sub:'geometry',def:'z_min = 17 z_min (20°): 17 שיניים ← ללא Undercutting · z_min (14.5°): 32 שיניים · z z_min: חיתוך שורש שן → ↓חו'},
@@ -4490,15 +4490,15 @@ const STATIC_INDEX = [
   {icon:'⚙️',cat:'גלגלי שיניים',he:'כוח משיקי Ft — Tangential Force',en:'Tangential Force Pitch RPM n/60 m/s',tab:'gears',sub:'strength',def:'נקודת התחלה Ft = 2T / dp: T=מומנט [N·mm], dp=קוטר Pitch [mm] · T = 9550 × P / n: P=kW, n=RPM → T [N·m] · Ft ='},
   {icon:'⚙️',cat:'גלגלי שיניים',he:'Safety Factors — מקדמי בטיחות',en:'Safety Factors Pinion',tab:'gears',sub:'strength',def:'AGMA / ISO SF_b (כיפוף): ≥ 1.2 (תעשייה) · ≥ 1.5 (בטיחות) · SF_c (מגע): ≥ 1.1-1.2 · כלל Pinion: Pinion חזק ב-25'},
   {icon:'⚙️',cat:'גלגלי שיניים',he:'Gear Failures — כשלי גלגלי שיניים',en:'Gear Failures Bending Fatigue Pitting Hertz Scuffing Scoring',tab:'gears',sub:'strength',def:'ניתוח כשלים Bending Fatigue: שבר שורש שן · עומס יתר/עייפות · Pitting: גבשוש Hertz מגע · ↓משטח · ↑רעש · Scuffin'},
-  {icon:'⚙️',cat:'גלגלי שיניים',he:'פלדה 4140 — AISI 4140 Q&T',en:'AISI HRC bend allow MPa',tab:'gears',sub:'materials',def:'הרכב: 0.40%C · 1%Cr · 0.2%Mo · HRC (Q&T): 28-34 HRC (280-330 HB) · σ_bend_allow: 280-320 MPa'},
-  {icon:'⚙️',cat:'גלגלי שיניים',he:'פלדה 8620 — Case Hardened',en:'Case Hardened Carburize Quench HRC Core',tab:'gears',sub:'materials',def:'Case HRC 58-63 רכב · אינטנסיבי תהליך: Carburize (0.8-1.2mm) + Quench · Case: HRC 58-63 · ↑↑עמידות מגע · Core:'},
-  {icon:'⚙️',cat:'גלגלי שיניים',he:'פלדה 4340 Nitrided — ניטרוד',en:'Nitrided Nitriding Case HRC',tab:'gears',sub:'materials',def:'HV 900+ Case ↓עיוות תהליך: Nitriding 500°C · 20-80h · 0.3-0.8mm · יתרון: ↓↓עיוות אחרי ט`ח! לא נדרש שחיקה · Cas'},
-  {icon:'⚙️',cat:'גלגלי שיניים',he:'ברונזה C932 — Worm Wheel',en:'C932 Worm Wheel Cu-Sn-Pb bend MPa',tab:'gears',sub:'materials',def:'Tin Bronze רק Worm Wheel הרכב: Cu-Sn-Pb: 83%Cu · 7%Sn · 7%Pb · 3%Zn · HB: 60-80 HB · σ_bend: 80-100 MPa'},
-  {icon:'⚙️',cat:'גלגלי שיניים',he:'פלסטיק — Nylon / Acetal',en:'Nylon Acetal PA66 POM vs. bend MPa',tab:'gears',sub:'materials',def:'שקט · קל ללא סיכה Nylon PA66: שקט · עמיד שחיקה · ↓עומסים · Acetal POM: דיוק ↑ · ↓ספיגת מים vs. Nylon · σ_bend:'},
-  {icon:'⚙️',cat:'גלגלי שיניים',he:'Cast Iron — יצוק ברזל',en:'Cast Iron GCI Gray SGI Ductile vs. bend MPa',tab:'gears',sub:'materials',def:'GCI / SGI ↓רטט GCI (Gray): 180-250 HB · ↓רעש · זול · SGI (Ductile): 250-350 HB · ↑חוזק vs. Gray · σ_bend GCI:'},
+  {icon:'⚙️',cat:'גלגלי שיניים',he:'פלדה 4140 — AISI 4140 Q&T',en:'AISI HRC bend allow MPa',tab:'gears',sub:'materials',def:'הרכב: 0.40%C · 1%Cr · 0.2%Mo · HRC (Q&T): 28-34 HRC (280-330 HB) · שימוש: גלגלי שיניים תעשייתיים כלליים · כלל שימוש · יתרון: זמין · ניתן לריתוך · ניתן לעיבוד'},
+  {icon:'⚙️',cat:'גלגלי שיניים',he:'פלדה 8620 — Case Hardened',en:'Case Hardened Carburize Quench HRC Core',tab:'gears',sub:'materials',def:'תהליך: Carburize (0.8-1.2mm) + Quench · Case: HRC 58-63 · ↑↑עמידות מגע · Core: HRC 25-35 · עיקש · ↓שבר פתאומי · ⚠️ אחרי טח: חובה השחזה! AGMA Q10+'},
+  {icon:'⚙️',cat:'גלגלי שיניים',he:'פלדה 4340 Nitrided — ניטרוד',en:'Nitrided Nitriding Case HRC',tab:'gears',sub:'materials',def:'תהליך: Nitriding 500°C · 20-80h · 0.3-0.8mm · יתרון: ↓↓עיוות אחרי טח! לא נדרשת השחזה · Case: HV 900-1100 (≈HRC 68) · שימוש: גלגל שיניים מדויק · תעופה · לא ניתן לתיקון'},
+  {icon:'⚙️',cat:'גלגלי שיניים',he:'ברונזה C932 — Worm Wheel',en:'C932 Worm Wheel Cu-Sn-Pb bend MPa',tab:'gears',sub:'materials',def:'הרכב: Cu-Sn-Pb: 83%Cu · 7%Sn · 7%Pb · 3%Zn · HB: 60-80 HB · יתרון: ↓מקדם חיכוך עם פלדה · ↓Scoring · ⚠️ Worm: Worm חייב להיות פלדה קשה! (HRC 50+)'},
+  {icon:'⚙️',cat:'גלגלי שיניים',he:'פלסטיק — Nylon / Acetal',en:'Nylon Acetal PA66 POM vs. bend MPa',tab:'gears',sub:'materials',def:'Nylon PA66: שקט · עמיד שחיקה · ↓עומסים · Acetal POM: דיוק ↑ · ↓ספיגת מים vs. Nylon · יתרון: ללא סיכה · קל · אנטי-קורוזיה · שקט · ⚠️ חיסרון: ↑ התפחה לחות · ↓חוזק בחמום · creep'},
+  {icon:'⚙️',cat:'גלגלי שיניים',he:'Cast Iron — יצוק ברזל',en:'Cast Iron GCI Gray SGI Ductile vs. bend MPa',tab:'gears',sub:'materials',def:'GCI (Gray): 180-250 HB · ↓רעש · זול · SGI (Ductile): 250-350 HB · ↑חוזק vs. Gray · שימוש: גלגל שיניים גדול ואיטי · מכבשים · רשתות · יתרון: ↑↑בליעת רטט · ↓מחיר · עובי קיר ↓'},
   {icon:'⚙️',cat:'גלגלי שיניים',he:'Hobbing — חריצה ב-Hob',en:'Hobbing Hob AGMA Q6-Q9 DIN',tab:'gears',sub:'manufacturing',def:'רציף עקרון: Hob (תולעת חותכת) והגלגל מסתובבים יחד · דיוק: AGMA Q6-Q9 · DIN 7-10 · יתרון: מהיר · כלכלי לייצור המ'},
   {icon:'⚙️',cat:'גלגלי שיניים',he:'Gear Shaping — עיצוב',en:'Gear Shaping Shaper AGMA Q5-Q8 Cluster',tab:'gears',sub:'manufacturing',def:'Shaper Cutter עקרון: כלי Shaper מעצב שן-שן · דיוק: AGMA Q5-Q8 · יתרון: גלגל שיניים פנימי · גלגל שיניים עם כתף · Cluster Gear'},
-  {icon:'⚙️',cat:'גלגלי שיניים',he:'Gear Grinding — שחיקה',en:'Gear Grinding Form Generative Niles/Reishauer AGMA Q10-Q13 DIN',tab:'gears',sub:'manufacturing',def:'AGMA Q10-Q13 לאחר ט`ח שיטות: Form Grinding · Generative (Niles/Reishauer) · דיוק: AGMA Q10-Q13 · DIN 3-6 · Ra:'},
+  {icon:'⚙️',cat:'גלגלי שיניים',he:'Gear Grinding — השחזה',en:'Gear Grinding Form Generative Niles/Reishauer AGMA Q10-Q13 DIN',tab:'gears',sub:'manufacturing',def:'AGMA Q10-Q13 לאחר ט`ח שיטות: Form Grinding · Generative (Niles/Reishauer) · דיוק: AGMA Q10-Q13 · DIN 3-6 · Ra:'},
   {icon:'⚙️',cat:'גלגלי שיניים',he:'AGMA Quality Grades — דרגות דיוק',en:'AGMA Quality Grades Q3-Q5 Q6-Q8 Hobbing Q9-Q11 Shaving/Grinding',tab:'gears',sub:'manufacturing',def:'AGMA 2000-A88 Q3-Q5: גלגלי שיניים גסים · חקלאות · קצב נמוך · Q6-Q8: גלגלי שיניים תעשייתיים רגילים · Hobbing · Q9-Q11: גלגלי שיניים מהירים · Shavi'},
   {icon:'⚙️',cat:'גלגלי שיניים',he:'Gear Inspection — בדיקת גלגלי שיניים',en:'Gear Inspection Single Flank Double Composite Error CMM Profile Lead Pitch Runou',tab:'gears',sub:'manufacturing',def:'AGMA / DIN Single Flank: בדיקת שגיאת מסלול פרופיל · Double Flank: Composite Error · מהיר · CMM Gear: מדידת Pro'},
   {icon:'⚙️',cat:'גלגלי שיניים',he:'Shot Peening — כיפוף לחץ',en:'Shot Peening AMS',tab:'gears',sub:'manufacturing',def:'↑↑חוזק עייפות עקרון: ירי כדורים → מאמץ דחיסה בשורש שן · שיפור: ↑20-40% חוזק עייפות שורש · AMS 2432: תקן Shot P'},
@@ -4509,7 +4509,7 @@ const STATIC_INDEX = [
   {icon:'⚙️',cat:'גלגלי שיניים',he:'Worm Gear — פרמטרים',en:'Worm Gear Number Starts Self-lock Lead Angle arctan worm Self-Lock',tab:'gears',sub:'worm',def:'Self-Locking חום גבוה Number of Starts n1: 1 (Self-lock) · 2 · 4 (↑יעילות) · Lead Angle γ: γ = arctan(n1 × m /'},
   {icon:'⚙️',cat:'גלגלי שיניים',he:'Worm — ייצור וחומרים',en:'Worm Case HRC Ground Wheel C932 Centrifugal cast Hobbed',tab:'gears',sub:'worm',def:'פלדה/ברונזה Worm (תולעת): פלדה 4140 · Case HRC 55+ · Ground · Wheel (גלגל): ברונזה C932 (Centrifugal cast) · H'},
   {icon:'⚙️',cat:'גלגלי שיניים',he:'Spiral Bevel — Gleason System',en:'Spiral Bevel Gleason System Tapered tooth depth Klingelnberg Palloid Uniform',tab:'gears',sub:'worm',def:'Gleason / Klingelnberg Gleason: Tapered tooth depth · נפוץ בארה`ב/אסיה · Klingelnberg (Palloid): Uniform depth'},
-  {icon:'⚙️',cat:'גלגלי שיניים',he:'בחירת צמיגות — Viscosity Selection',en:'Viscosity Selection m/s ISO',tab:'gears',sub:'lubrication',def:'ISO VG V 25 m/s: ISO VG 46-68 · V = 5-25 m/s: ISO VG 100-150 · V = 1-5 m/s: ISO VG 150-220'},
+  {icon:'⚙️',cat:'גלגלי שיניים',he:'בחירת צמיגות — Viscosity Selection',en:'Viscosity Selection m/s ISO',tab:'gears',sub:'lubrication',def:'1–2.5 m/s: ISO VG 460 · 2.5 m/s: ISO VG 320 · 5 m/s: ISO VG 220 · 10 m/s: ISO VG 150 · 15–25 m/s: ISO VG 68 · 30 m/s: ISO VG 46'},
   {icon:'⚙️',cat:'גלגלי שיניים',he:'שיטות סיכה — Lubrication Methods',en:'Lubrication Methods Splash m/s Spray/Mist Forced Circulation',tab:'gears',sub:'lubrication',def:'Splash · Circulating Splash (דיפ): V 15 m/s · שמן עד מרכז הגלגל התחתון · Spray/Mist: 15-50 m/s · חרירי ריסוס · Fo'},
   {icon:'⚙️',cat:'גלגלי שיניים',he:'תוספים — Additives',en:'Additives Extreme Pressure Sulfur-Phosphorus GL-1 GL-4 Helical/Spur',tab:'gears',sub:'lubrication',def:'EP חובה לכבד EP (Extreme Pressure): Sulfur-Phosphorus · נוצר שכבת מגן · GL-1: מינרלי בלבד · גלגל שיניים ישר בעומסים קלי'},
   {icon:'⚙️',cat:'גלגלי שיניים',he:'אינטרוולי טיפול',en:'Splash TAN OriginalValue Micron Filter',tab:'gears',sub:'lubrication',def:'לפי יצרן תיבת הילוכים סגורה (Splash): החלפה ראשונה: 500h · אחר כך: 2,000-5,000h · נקודת החלפה: TAN ↑3× OriginalValue ·'},
@@ -4538,7 +4538,7 @@ const STATIC_INDEX = [
   {icon:'🌀',cat:'קפיצים',he:'End Types — צורות קצה',en:'End Types Plain Open dead Closed Ground',tab:'springs',sub:'compression',def:'4 סוגים Plain (Open): קצה פתוח · n_dead=0 · פחות יציב · Plain Closed: קצה סגור · n_dead=1 ← נגד · Closed Groun'},
   {icon:'🌀',cat:'קפיצים',he:'Presetting — הגדרה מוקדמת',en:'Presetting Solid',tab:'springs',sub:'compression',def:'↑עמידות עקרון: לחץ מעל גבול גמישות → מאמץ שארי · תוצאה: ↑טווח עומס · ↑עמידות עייפות · שיטה: לחץ עד Solid → שחר'},
   {icon:'🌀',cat:'קפיצים',he:'כללי עיצוב מעשיים',en:'Deflection max Solid',tab:'springs',sub:'compression',def:'Rules of Thumb אינדקס C: 4 ≤ C ≤ 12 (אידיאלי C=6-9) · רוחב כריכה: פיסה ≥ 0.1×d בין כריכות בדחיסה מלאה · Deflec'},
-  {icon:'🌀',cat:'קפיצים',he:'Initial Tension — מתח ראשוני',en:'Initial Tension Sut Music Wire',tab:'springs',sub:'extension',def:'Ti עקרון: כריכות צמודות → מתח פנימי מוקדם Ti · F = Ti + k × δ: כוח כולל · Ti טיפוסי: τi = 0.3 × Sut ל-Music Wir'},
+  {icon:'🌀',cat:'קפיצים',he:'Initial Tension — מתח ראשוני',en:'Initial Tension Sut Music Wire',tab:'springs',sub:'extension',def:'עקרון: כריכות צמודות → מתח פנימי מוקדם Ti · F = Ti + k × δ: כוח כולל · Ti: נקבע לפי המדד C ותהליך הכריכה. מוגבל, ולכן מבקשים ערך מהיצרן · Length: L = n×d + 2×r_hook (ללא Pre-tension) · ⚠️ Hook: נקודת כשל! SCF גבוה בקצה ה-Hook'},
   {icon:'🌀',cat:'קפיצים',he:'Hook Types — סוגי קצוות',en:'Hook Types Full Loop Machine SCF Half Extended',tab:'springs',sub:'extension',def:'4 עיקריים Full Loop (Machine Hook): הנפוץ · SCF גבוה · זול · Half Loop: SCF נמוך יותר · חוזק Hook ↑ · Extended'},
   {icon:'🌀',cat:'קפיצים',he:'SCF ב-Hook — ריכוז מאמץ',en:'SCF Hook hook R1-d R1-4d Wahl Sut',tab:'springs',sub:'extension',def:'⚠️ נקודה קריטית K_hook = (4R1-d)/(4R1-4d): Wahl ב-Hook · σ_hook = K_hook × 32F×R/(πd³): כיפוף! · גבול: σ_hook ≤'},
   {icon:'🌀',cat:'קפיצים',he:'נוסחאות קפיץ פיתול',en:'mm/ C-1',tab:'springs',sub:'torsion',def:'כיפוף לא גזירה! k_θ = E×d⁴/(10.8×D×n): קצב [N·mm/°] · T = k_θ × θ: מומנט [N·mm], θ=[°] · Ki = (4C²-C-1)/(4C(C-'},
@@ -4547,19 +4547,19 @@ const STATIC_INDEX = [
   {icon:'🌀',cat:'קפיצים',he:'DIN 2093 — סדרות',en:'DIN Series',tab:'springs',sub:'belleville',def:'A · B · C Series A: h₀/t ≈ 0.4 · עקומת כוח-נסיגה ליניארית · Series B: h₀/t ≈ 0.75 · מגמה לא ליניארית · Series'},
   {icon:'🌀',cat:'קפיצים',he:'סידורי Stack',en:'Stack Parallel Series',tab:'springs',sub:'belleville',def:'מקביל × טורי מקביל (Parallel): ↑↑כוח · סטייה = יחידה בודדת · טורי (Series): ↑↑סטייה · כוח = יחידה בודדת · מעור'},
   {icon:'🌀',cat:'קפיצים',he:'שימושים Belleville',en:'Belleville Bolt Preload Overload Protection Crash Load',tab:'springs',sub:'belleville',def:'Preload · Safety Bolt Preload: שמירת כוח הידוק גם עם שחרור · Overload Protection: כוח מרבי מוגדר מראש · חגורת'},
-  {icon:'🌀',cat:'קפיצים',he:'Music Wire — EN 10270-1',en:'Music Wire GPa max MPa',tab:'springs',sub:'materials',def:'G: 80 GPa · E: 207 GPa · τ_max: 1400-1700 MPa (תלוי d)'},
-  {icon:'🌀',cat:'קפיצים',he:'Cr-V Steel — 6150 / EN 10270-2',en:'Cr-V Steel GPa max MPa',tab:'springs',sub:'materials',def:'רכב · ביצועים הרכב: 0.5%C · 1%Cr · 0.15%V · G: 80 GPa · τ_max: 1100-1300 MPa'},
-  {icon:'🌀',cat:'קפיצים',he:'Cr-Si Steel — 9254 / Si-Cr',en:'Cr-Si Steel Si-Cr max MPa',tab:'springs',sub:'materials',def:'ביטחוני ↑↑חוזק הרכב: 0.54%C · 1.4%Si · 0.7%Cr · τ_max: 1200-1450 MPa · T_max: 250°C'},
-  {icon:'🌀',cat:'קפיצים',he:'SS 302 / 304 — EN 10270-3',en:'GPa max MPa',tab:'springs',sub:'materials',def:'קורוזיה מזון · ים G: 69 GPa (נמוך מפלדה!) · E: 193 GPa · τ_max: 800-1000 MPa'},
-  {icon:'🌀',cat:'קפיצים',he:'SS 17-7PH — AMS 5678',en:'AMS GPa max MPa',tab:'springs',sub:'materials',def:'ביטחוני + SS G: 76 GPa · τ_max: 1100-1300 MPa · T_max: 343°C'},
-  {icon:'🌀',cat:'קפיצים',he:'Inconel 718 / X-750',en:'Inconel X-750 GPa max MPa',tab:'springs',sub:'materials',def:'T גבוהה עד 593°C G 718: 77 GPa · G X-750: 83 GPa · τ_max: 900-1100 MPa'},
-  {icon:'🌀',cat:'קפיצים',he:'Goodman Line — קפיצים',en:'Goodman Line a/S m/S max- min max',tab:'springs',sub:'fatigue',def:'Modified Goodman τ_a/S_e + τ_m/S_ut = 1/SF: — קו Goodman · τ_a: אמפליטודת מאמץ = (τ_max-τ_min)/2 · τ_m: מאמץ מ'},
+  {icon:'🌀',cat:'קפיצים',he:'Music Wire — EN 10270-1',en:'Music Wire GPa max MPa',tab:'springs',sub:'materials',def:'G: 80 GPa · E: 207 GPa · τ מותר, סטטי: כ-0.5 × Sut · Sut: כ-2410 MPa לפחות ל-d≈0.5 mm · ↓עם ↑d · T_max: 121°C — לא לטמפ גבוהה! · ייצור: Cold Drawn · Patented · גמיש מאוד · שימוש: קפיצים כלליים · מוצרים · כלי'},
+  {icon:'🌀',cat:'קפיצים',he:'Cr-V Steel — 6150 / EN 10270-2',en:'Cr-V Steel GPa max MPa',tab:'springs',sub:'materials',def:'הרכב: 0.5%C · 1%Cr · 0.15%V · G: 80 GPa · τ מותר, סטטי: כ-0.6 × Sut · T_max: 218°C · יתרון: ↑עמידות עייפות · ↑קשיות · שימוש: קפיצי רכב · שסתומים · עומסים גבוהים'},
+  {icon:'🌀',cat:'קפיצים',he:'Cr-Si Steel — 9254 / Si-Cr',en:'Cr-Si Steel Si-Cr max MPa',tab:'springs',sub:'materials',def:'הרכב: 0.54%C · 1.4%Si · 0.7%Cr · τ מותר, סטטי: כ-0.6 × Sut · T_max: 246°C · יתרון: ↑↑חוזק · ↑עמידות Sag · שימוש: ביטחוני · מנועי מטוס · ביצועים גבוהים'},
+  {icon:'🌀',cat:'קפיצים',he:'SS 302 / 304 — EN 10270-3',en:'GPa max MPa',tab:'springs',sub:'materials',def:'G: 69 GPa (נמוך מפלדה!) · E: 193 GPa · τ מותר, סטטי: כ-0.5 × Sut · T_max: 288°C · ⚠️ G נמוך: k נמוך ב-14% vs. Carbon → חשב מחדש! · שימוש: קורוזיה · מזון · ים · רפואה'},
+  {icon:'🌀',cat:'קפיצים',he:'SS 17-7PH — AMS 5678',en:'AMS GPa max MPa',tab:'springs',sub:'materials',def:'G: 76 GPa · Sut מינימלי: 1585–2365 MPa, מצב CH900 · T_max: 343°C · מצב: CH900 · RH950 — Precipitation Hardened · שימוש: ביטחוני, תעופה'},
+  {icon:'🌀',cat:'קפיצים',he:'Inconel 718 / X-750',en:'Inconel X-750 GPa max MPa',tab:'springs',sub:'materials',def:'G 718: 77 GPa · G X-750: 83 GPa · Sut מינימלי, 718: 1450–1725 MPa · T_max 718: 593°C · T_max X-750: 399–593°C (לפי הטמפר) · שימוש: מנוע סילון · שסתומי טורבינה · קיצוני'},
+  {icon:'🌀',cat:'קפיצים',he:'Goodman Line — קפיצים',en:'Goodman Line a/S m/S max- min max',tab:'springs',sub:'fatigue',def:'τ_a/S_e + τ_m/S_ut = 1/SF: — קו Goodman · τ_a: אמפליטודת מאמץ = (τ_max-τ_min)/2 · τ_m: מאמץ ממוצע = (τ_max+τ_min)/2 · S_e קפיצים: לפי Zimmerli, ראו הכרטיס הבא · SF מינימום: 1.3 כללי · 1.5 ביטחוני'},
   {icon:'🌀',cat:'קפיצים',he:'Zimmerli / Wahl Fatigue Lines',en:'Zimmerli Wahl Fatigue Lines Music Wire Shear MPa corrected Hardened Alloy',tab:'springs',sub:'fatigue',def:'ספציפי לקפיצים נתוני Zimmerli ללא Shot Peening: Ssa = 241 MPa, Ssm = 379 MPa · עם Shot Peening: Ssa = 398 MPa, Ssm = 534 MPa'},
-  {icon:'🌀',cat:'קפיצים',he:'Stress Relaxation — שחרור מאמץ',en:'Stress Relaxation Music Wire Sag Cr-Si',tab:'springs',sub:'fatigue',def:'Sag בטמפ׳ תופעה: קפיץ מאבד אורך בטמפ׳ + עומס קבוע · Music Wire 70°C: ↑↑Sag — לא מתאים! · Cr-Si 250°C: ≤2% Sag'},
+  {icon:'🌀',cat:'קפיצים',he:'Stress Relaxation — שחרור מאמץ',en:'Stress Relaxation Music Wire Sag Cr-Si',tab:'springs',sub:'fatigue',def:'תופעה: קפיץ מאבד אורך בטמפ׳ + עומס קבוע · בטמפרטורה גבוהה: השקיעה גדלה עם הטמפרטורה, המאמץ והזמן · Music Wire: גבול היצרן 121°C · Cr-Si, Inconel 718: גבול היצרן 246°C, 593°C · מניעה: Presetting · חומר מתאים · ↓τ_max'},
   {icon:'🌀',cat:'קפיצים',he:'Shot Peening לקפיצים',en:'Shot Peening Almen Strip A/N/C',tab:'springs',sub:'fatigue',def:'↑↑עמידות עקרון: מאמץ דחיסה בשכבה חיצונית → מנגד לסדק · שיפור: ↑20-40% חיי עייפות · Almen Strip: A/N/C — כיוון'},
-  {icon:'🌀',cat:'קפיצים',he:'Cold Coiling — כריכה קרה',en:'Cold Coiling CNC Stress Relief min',tab:'springs',sub:'manufacturing',def:'תהליך: חוט ← גלגול · כריכה · חיתוך · CNC Coiling: מחשב שולט ← כל פרמטר · דיוק ↑↑ · Stress Relief: 150-250°C ·'},
-  {icon:'🌀',cat:'קפיצים',he:'Hot Coiling — כריכה חמה',en:'Hot Coiling Cr-Si Cr-V En45/46',tab:'springs',sub:'manufacturing',def:'d 16mm טמפ` עבודה: 900-1100°C · תהליך: חימום ← כריכה חמה ← Q&T · חומרים: Cr-Si · Cr-V · En45/46'},
-  {icon:'🌀',cat:'קפיצים',he:'Grinding — שחיקת קצוות',en:'Grinding DIN',tab:'springs',sub:'manufacturing',def:'Closed Ground מטרה: קצה מישורי ← שיקרוי מדויק ← ↑יציבות · סקואריות: סבולת לפי דרגת האיכות שבתקן · שחוק קצה: מינימ'},
+  {icon:'🌀',cat:'קפיצים',he:'Cold Coiling — כריכה קרה',en:'Cold Coiling CNC Stress Relief min',tab:'springs',sub:'manufacturing',def:'תהליך: חוט ← גלגול · כריכה · חיתוך · CNC Coiling: מחשב שולט ← כל פרמטר · דיוק ↑↑ · הרפיה, Music Wire: 232°C, 30 דקות · הרפיה, 302 ו-Cr-V: 316°C, 371°C, 30 דקות'},
+  {icon:'🌀',cat:'קפיצים',he:'Hot Coiling — כריכה חמה',en:'Hot Coiling Cr-Si Cr-V En45/46',tab:'springs',sub:'manufacturing',def:'טמפרטורה: לפי גיליון הפלדה · תהליך: חימום ← כריכה חמה ← Q&T · חומרים: Cr-Si · Cr-V · En45/46 · שימוש: קפיצי משאיות · לחץ כבד · דיוק: לפי התקן, נמוך מכריכה קרה'},
+  {icon:'🌀',cat:'קפיצים',he:'Grinding — השחזת קצוות',en:'Grinding DIN',tab:'springs',sub:'manufacturing',def:'Closed Ground מטרה: קצה מישורי ← שיקרוי מדויק ← ↑יציבות · סקואריות: סבולת לפי דרגת האיכות שבתקן · השחזת קצה: מינימ'},
   {icon:'🌀',cat:'קפיצים',he:'DIN 2095 / 2096 — תקן כריכה',en:'DIN Static/Quasi-Static Dynamic N/mm',tab:'springs',sub:'manufacturing',def:'DIN 2095: קפיצי לחיצה בכריכה קרה (הוחלף ב-DIN EN 15800) · DIN 2096-1: קפיצי לחיצה בעיצוב חם'},
   {icon:'🌀',cat:'קפיצים',he:'ציפויים לקפיצים',en:'Zinc Phosphate Hot Dip Cadmium Zinc-Nickel',tab:'springs',sub:'manufacturing',def:'קורוזיה · מראה Zinc Phosphate: בסיס לצבע · לא לחשיפה · Hot Dip Zinc: ⚠️ סכנת HE! לא לקפיצים! · קדמיום מוגבל באירופה, מוחלף ב-Zn-Ni'},
   {icon:'🌀',cat:'קפיצים',he:'Associated Spring — Barnes',en:'Associated Spring Barnes Group SPEC Engineering Springs Standard Catalog Design ',tab:'springs',sub:'standards',def:'מוביל עולמי חברה: Barnes Group · SPEC Engineering Springs · קטלוג: Standard Springs Catalog — מיליוני פריטים ·'},
@@ -5218,7 +5218,7 @@ const STATIC_INDEX = [
   {icon:'🇺🇸',cat:'סובלנויות',he:'RC — Running Sliding Clearance',en:'ANSI RC Fit Class',tab:'tol',sub:'ansi',def:'מחלקת התאמה אמריקאית להזזה/הרצה. RC5-6=כללי, RC1-3=מדויק.'},
   {icon:'🇺🇸',cat:'סובלנויות',he:'LC/LT/LN — Locational Fits',en:'ANSI Locational Fit Classes',tab:'tol',sub:'ansi',def:'LC=הזזה מיקום, LT=מעבר מיקום, LN=לחץ קל מיקום. תקן ASME B4.1.'},
   {icon:'🇺🇸',cat:'סובלנויות',he:'FN — Force / Shrink Fit',en:'ANSI FN Force Fit Class',tab:'tol',sub:'ansi',def:'לחץ/כיווץ אמריקאי. FN1=קל (פרס יד) עד FN5=Shrink Fit (חימום החלק החיצוני).'},
-  {icon:'💰',cat:'סובלנויות',he:'עקומת עלות-סובלנות',en:'Tolerance Cost Curve',tab:'tol',sub:'cost',def:'סובלנות צרה יותר דורשת תהליך מדויק ויקר יותר: IT7 חריטה או כרסום גמר, IT6 שחיקה, IT2-3 לאפינג.'},
+  {icon:'💰',cat:'סובלנויות',he:'עקומת עלות-סובלנות',en:'Tolerance Cost Curve',tab:'tol',sub:'cost',def:'סובלנות צרה יותר דורשת תהליך מדויק ויקר יותר: IT7 חריטה או כרסום גמר, IT6 השחזה, IT2-3 לאפינג.'},
   {icon:'🧮',cat:'סובלנויות',he:'מחשבון גבולות התאמה',en:'Fit Limits Calculator',tab:'tol',sub:'calc',def:'חישוב גבולות חור/ציר וסוג התאמה (הזזה/מעבר/לחץ) מתוך ES/EI/es/ei.'},
   {icon:'🧮',cat:'סובלנויות',he:'מחשבון Stack-up — WC/RSS',en:'Stack-up Calculator',tab:'tol',sub:'calc',def:'חישוב אוטומטי Worst Case מול RSS עד 5 חוליות + אחוז חיסכון.'},
 

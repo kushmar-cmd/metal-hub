@@ -346,7 +346,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div><span class="mc-badge b-blue">4 סוגים</span></div>
 <div class="spec-row"><span class="spec-key">Plain (Open)</span><span class="spec-val">קצה פתוח · n_dead=0 · פחות יציב</span></div>
 <div class="spec-row"><span class="spec-key">Plain Closed</span><span class="spec-val">קצה סגור · n_dead=1 ← נגד</span></div>
-<div class="spec-row"><span class="spec-key">Closed Ground ✅</span><span class="spec-val">סגור + שחוק · n_dead=1 · מישורי!</span></div>
+<div class="spec-row"><span class="spec-key">Closed Ground ✅</span><span class="spec-val">סגור ומושחז · n_dead=1 · מישורי!</span></div>
 <div class="spec-row"><span class="spec-key">Pigtail</span><span class="spec-val">קצה מופחת · מניעת הידוק צידי</span></div>
 <div style="font-size:11px;margin-top:6px;color:var(--muted)">Closed Ground = ברירת מחדל לרוב היישומים<br>ליצרן: ציין "Both ends closed and ground"</div>
 <a href="https://www.youtube.com/results?search_query=compression%20spring%20end%20types%20open%20closed%20pigtail" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
@@ -384,7 +384,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div><span class="mc-badge b-blue">Ti</span></div>
 <div class="spec-row"><span class="spec-key">עקרון</span><span class="spec-val">כריכות צמודות → מתח פנימי מוקדם Ti</span></div>
 <div class="spec-row"><span class="spec-key">F = Ti + k × δ</span><span class="spec-val">כוח כולל</span></div>
-<div class="spec-row"><span class="spec-key">Ti טיפוסי</span><span class="spec-val">τi = 0.3 × Sut ל-Music Wire</span></div>
+<div class="spec-row"><span class="spec-key">⁦Ti⁩</span><span class="spec-val">נקבע לפי המדד ⁦C⁩ ותהליך הכריכה. מוגבל, ולכן מבקשים ערך מהיצרן</span></div>
 <div class="spec-row"><span class="spec-key">Length</span><span class="spec-val">L = n×d + 2×r_hook (ללא Pre-tension)</span></div>
 <div class="spec-row"><span class="spec-key">⚠️ Hook</span><span class="spec-val">נקודת כשל! SCF גבוה בקצה ה-Hook</span></div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=extension%20spring%20initial%20tension%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
@@ -502,12 +502,12 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div><span class="mc-badge" style="background:var(--blue);color:#fff">הנפוץ ביותר</span></div>
 <div class="spec-row"><span class="spec-key">G</span><span class="spec-val">80 GPa</span></div>
 <div class="spec-row"><span class="spec-key">E</span><span class="spec-val">207 GPa</span></div>
-<div class="spec-row"><span class="spec-key">τ_max</span><span class="spec-val">1400-1700 MPa (תלוי d)</span></div>
+<div class="spec-row"><span class="spec-key">τ מותר, סטטי</span><span class="spec-val">כ-⁦0.5 × Sut⁩</span></div>
 <div class="spec-row"><span class="spec-key">Sut</span><span class="spec-val">כ-⁦2410 MPa⁩ לפחות ל-⁦d≈0.5 mm⁩ · ↓עם ↑d</span></div>
-<div class="spec-row"><span class="spec-key">T_max</span><span class="spec-val">120°C — לא לטמפ' גבוהה!</span></div>
+<div class="spec-row"><span class="spec-key">T_max</span><span class="spec-val">121°C — לא לטמפ' גבוהה!</span></div>
 <div class="spec-row"><span class="spec-key">ייצור</span><span class="spec-val">Cold Drawn · Patented · גמיש מאוד</span></div>
 <div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">קפיצים כלליים · מוצרים · כלי</span></div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">G, E וטמפרטורה מרבית: <a href="https://leespring.com/spring-materials" target="_blank" rel="noopener">Lee Spring</a>. חוזק מינימלי בקוטר ⁦0.51 mm⁩ לפי <a href="https://online.flippingbook.com/view/954192180/434/" target="_blank" rel="noopener">Machinery's Handbook 31</a>. טווח τ_max: הערכה, לא נבדק מול מקור.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://leespring.com/spring-materials" target="_blank" rel="noopener">Lee Spring</a>, <a href="https://online.flippingbook.com/view/954192180/434/" target="_blank" rel="noopener">Machinery’s Handbook 31</a>, <a href="https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-Help/files/GUID-2504979C-11F3-4886-A9C1-C6E28F2E438D.htm" target="_blank" rel="noopener">Autodesk Inventor, Spring materials</a>. ל-⁦d⁩≈⁦0.5 mm⁩ זה כ-⁦1200 MPa⁩, ובחוט עבה יותר פחות. מאמץ הגזירה המותר הוא לעומס סטטי ומתייחס לחוזק החוט בקוטר שלו. בעייפות הוא נמוך יותר.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=music%20wire%20spring%20EN%2010270%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -516,11 +516,11 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div><span class="mc-badge b-orange">רכב · ביצועים</span></div>
 <div class="spec-row"><span class="spec-key">הרכב</span><span class="spec-val">0.5%C · 1%Cr · 0.15%V</span></div>
 <div class="spec-row"><span class="spec-key">G</span><span class="spec-val">80 GPa</span></div>
-<div class="spec-row"><span class="spec-key">τ_max</span><span class="spec-val">1100-1300 MPa</span></div>
-<div class="spec-row"><span class="spec-key">T_max</span><span class="spec-val">220°C</span></div>
+<div class="spec-row"><span class="spec-key">τ מותר, סטטי</span><span class="spec-val">כ-⁦0.6 × Sut⁩</span></div>
+<div class="spec-row"><span class="spec-key">T_max</span><span class="spec-val">218°C</span></div>
 <div class="spec-row"><span class="spec-key">יתרון</span><span class="spec-val">↑עמידות עייפות · ↑קשיות</span></div>
 <div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">קפיצי רכב · שסתומים · עומסים גבוהים</span></div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">G וטמפרטורה מרבית (⁦425°F ≈ 218°C⁩): <a href="https://leespring.com/spring-materials" target="_blank" rel="noopener">Lee Spring</a>. טווח τ_max: הערכה, לא נבדק מול מקור.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://leespring.com/spring-materials" target="_blank" rel="noopener">Lee Spring</a>, <a href="https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-Help/files/GUID-2504979C-11F3-4886-A9C1-C6E28F2E438D.htm" target="_blank" rel="noopener">Autodesk Inventor, Spring materials</a>. ⁦Sut⁩ מינימלי: ⁦1310–⁠2070 MPa⁩ לפי הקוטר. מאמץ הגזירה המותר הוא לעומס סטטי ומתייחס לחוזק החוט בקוטר שלו. בעייפות הוא נמוך יותר.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=chrome%20vanadium%20spring%20steel%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -528,10 +528,11 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="mc-title" style="color:var(--blue)">Cr-Si Steel — 9254 / Si-Cr</div>
 <div><span class="mc-badge b-red">ביטחוני</span><span class="mc-badge b-orange">↑↑חוזק</span></div>
 <div class="spec-row"><span class="spec-key">הרכב</span><span class="spec-val">0.54%C · 1.4%Si · 0.7%Cr</span></div>
-<div class="spec-row"><span class="spec-key">τ_max</span><span class="spec-val">1200-1450 MPa</span></div>
-<div class="spec-row"><span class="spec-key">T_max</span><span class="spec-val">250°C</span></div>
+<div class="spec-row"><span class="spec-key">τ מותר, סטטי</span><span class="spec-val">כ-⁦0.6 × Sut⁩</span></div>
+<div class="spec-row"><span class="spec-key">T_max</span><span class="spec-val">246°C</span></div>
 <div class="spec-row"><span class="spec-key">יתרון</span><span class="spec-val">↑↑חוזק · ↑עמידות Sag</span></div>
 <div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">ביטחוני · מנועי מטוס · ביצועים גבוהים</span></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://leespring.com/spring-materials" target="_blank" rel="noopener">Lee Spring</a>, <a href="https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-Help/files/GUID-2504979C-11F3-4886-A9C1-C6E28F2E438D.htm" target="_blank" rel="noopener">Autodesk Inventor, Spring materials</a>. ⁦Sut⁩ מינימלי: ⁦1545–⁠2070 MPa⁩ לפי הקוטר. מאמץ הגזירה המותר הוא לעומס סטטי ומתייחס לחוזק החוט בקוטר שלו. בעייפות הוא נמוך יותר.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=chrome%20silicon%20spring%20steel%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -540,11 +541,11 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div><span class="mc-badge b-blue">קורוזיה</span><span class="mc-badge b-green">מזון · ים</span></div>
 <div class="spec-row"><span class="spec-key">G</span><span class="spec-val">69 GPa (נמוך מפלדה!)</span></div>
 <div class="spec-row"><span class="spec-key">E</span><span class="spec-val">193 GPa</span></div>
-<div class="spec-row"><span class="spec-key">τ_max</span><span class="spec-val">800-1000 MPa</span></div>
-<div class="spec-row"><span class="spec-key">T_max</span><span class="spec-val">260°C</span></div>
+<div class="spec-row"><span class="spec-key">τ מותר, סטטי</span><span class="spec-val">כ-⁦0.5 × Sut⁩</span></div>
+<div class="spec-row"><span class="spec-key">T_max</span><span class="spec-val">288°C</span></div>
 <div class="spec-row"><span class="spec-key">⚠️ G נמוך</span><span class="spec-val">k נמוך ב-14% vs. Carbon → חשב מחדש!</span></div>
 <div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">קורוזיה · מזון · ים · רפואה</span></div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">G ו-E: <a href="https://leespring.com/spring-materials" target="_blank" rel="noopener">Lee Spring</a>; טמפרטורה מרבית ⁦260°C⁩: <a href="https://www.leespring.com/materials.asp" target="_blank" rel="noopener">Lee Spring</a>. טווח τ_max: הערכה, לא נבדק מול מקור.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://leespring.com/spring-materials" target="_blank" rel="noopener">Lee Spring</a>, <a href="https://www.leespring.com/materials.asp" target="_blank" rel="noopener">Lee Spring, materials</a>, <a href="https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-Help/files/GUID-2504979C-11F3-4886-A9C1-C6E28F2E438D.htm" target="_blank" rel="noopener">Autodesk Inventor, Spring materials</a>. ⁦Sut⁩ מינימלי: ⁦895–⁠2240 MPa⁩ לפי הקוטר. מאמץ הגזירה המותר הוא לעומס סטטי ומתייחס לחוזק החוט בקוטר שלו. בעייפות הוא נמוך יותר.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=stainless%20steel%20spring%20wire%20302%20304%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -552,11 +553,11 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="mc-title" style="color:var(--blue)">SS 17-7PH — AMS 5678</div>
 <div><span class="mc-badge b-red">ביטחוני + SS</span></div>
 <div class="spec-row"><span class="spec-key">G</span><span class="spec-val">76 GPa</span></div>
-<div class="spec-row"><span class="spec-key">τ_max</span><span class="spec-val">1100-1300 MPa</span></div>
+<div class="spec-row"><span class="spec-key">⁦Sut⁩ מינימלי</span><span class="spec-val">⁦1585–⁠2365 MPa⁩, מצב ⁦CH900⁩</span></div>
 <div class="spec-row"><span class="spec-key">T_max</span><span class="spec-val">343°C</span></div>
 <div class="spec-row"><span class="spec-key">מצב</span><span class="spec-val">CH900 · RH950 — Precipitation Hardened</span></div>
-<div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">ביטחוני · תעופה · מחצית מחיר Inconel</span></div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">G וטמפרטורה מרבית (⁦650°F⁩, מצב CH900): <a href="https://leespring.com/spring-materials" target="_blank" rel="noopener">Lee Spring</a>, <a href="https://resources.asme.org/hubfs/ME%20Mag/Assets/Smalley_Material%20Selection%20Guide.pdf" target="_blank" rel="noopener">Smalley</a>. טווח τ_max והשוואת המחיר: הערכה, לא נבדקו מול מקור.</div>
+<div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">ביטחוני, תעופה</span></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://leespring.com/spring-materials" target="_blank" rel="noopener">Lee Spring</a>, <a href="https://resources.asme.org/hubfs/ME%20Mag/Assets/Smalley_Material%20Selection%20Guide.pdf" target="_blank" rel="noopener">Smalley</a>. את המאמץ המותר לוקחים מיצרן הקפיץ.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=17-7PH%20spring%20steel%20precipitation%20hardening%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -565,28 +566,27 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div><span class="mc-badge b-red">T גבוהה</span><span class="mc-badge b-orange">עד ⁦593°C⁩</span></div>
 <div class="spec-row"><span class="spec-key">G 718</span><span class="spec-val">77 GPa</span></div>
 <div class="spec-row"><span class="spec-key">G X-750</span><span class="spec-val">83 GPa</span></div>
-<div class="spec-row"><span class="spec-key">τ_max</span><span class="spec-val">900-1100 MPa</span></div>
+<div class="spec-row"><span class="spec-key">⁦Sut⁩ מינימלי, ⁦718⁩</span><span class="spec-val">⁦1450–⁠1725 MPa⁩</span></div>
 <div class="spec-row"><span class="spec-key">T_max 718</span><span class="spec-val">593°C</span></div>
 <div class="spec-row"><span class="spec-key">T_max X-750</span><span class="spec-val">⁦399–593°C⁩ (לפי הטמפר)</span></div>
 <div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">מנוע סילון · שסתומי טורבינה · קיצוני</span></div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">G וטמפרטורות מרביות: <a href="https://leespring.com/spring-materials" target="_blank" rel="noopener">Lee Spring</a>. טווח τ_max: הערכה, לא נבדק מול מקור.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://leespring.com/spring-materials" target="_blank" rel="noopener">Lee Spring</a>. את המאמץ המותר לוקחים מיצרן הקפיץ.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=Inconel%20718%20X-750%20springs%20high%20temperature%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
 </div>
 <table style="margin-top:14px">
-<tr><th>חומר</th><th>G (GPa)</th><th>E (GPa)</th><th>τ_max (MPa)</th><th>T_max (°C)</th><th>שימוש</th></tr>
-<tr><td>Music Wire SW</td><td>80</td><td>207</td><td>1400-1700</td><td>120</td><td>כלל שימוש</td></tr>
-<tr><td>Oil Tempered OT</td><td>80</td><td>207</td><td>1000-1300</td><td>150</td><td>קפיצים גדולים</td></tr>
-<tr><td>Cr-V 6150</td><td>80</td><td>207</td><td>1100-1300</td><td>220</td><td>רכב, עומסים</td></tr>
-<tr><td>Cr-Si 9254</td><td>80</td><td>207</td><td>1200-1450</td><td>250</td><td>ביטחוני</td></tr>
-<tr><td>SS 302/304</td><td>69</td><td>193</td><td>800-1000</td><td>260</td><td>קורוזיה</td></tr>
-<tr><td>SS 17-7PH</td><td>76</td><td>203</td><td>1100-1300</td><td>343</td><td>ביטחוני+SS</td></tr>
-<tr><td>Inconel 718</td><td>77</td><td>200</td><td>900-1100</td><td>593</td><td>T גבוהה</td></tr>
-<tr><td>Phosphor Bronze</td><td>44</td><td>110</td><td>600-800</td><td>95</td><td>חשמל</td></tr>
-<tr><td>Beryllium Cu</td><td>48</td><td>131</td><td>900-1100</td><td>200</td><td>מוליכות מקס׳</td></tr>
-</table>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">G, E וטמפרטורה של ⁦Music Wire⁩, ⁦Cr-V⁩, ⁦Cr-Si⁩, נירוסטה ו-Inconel: <a href="https://leespring.com/spring-materials" target="_blank" rel="noopener">Lee Spring</a> (מעוגל). שאר השורות וכל טווחי τ_max הם הערכה, לא נבדקו מול מקור.</div>
+<tr><th>חומר</th><th>⁦G, GPa⁩</th><th>⁦E, GPa⁩</th><th>⁦Sut⁩ מינימלי, ⁦MPa⁩</th><th>τ מותר, סטטי</th><th>⁦T⁩ מרבית, °⁦C⁩</th><th>שימוש</th></tr>
+<tr><td>⁦Music Wire⁩</td><td>⁦80⁩</td><td>⁦207⁩</td><td>⁦1585–⁠2750⁩</td><td>⁦0.5 × Sut⁩</td><td>⁦121⁩</td><td>כללי</td></tr>
+<tr><td>⁦Oil Tempered⁩</td><td>⁦80⁩</td><td>⁦207⁩</td><td>⁦1140–⁠2020⁩</td><td>⁦0.6 × Sut⁩</td><td>⁦121⁩</td><td>קפיצים גדולים</td></tr>
+<tr><td>⁦Cr-V 6150⁩</td><td>⁦80⁩</td><td>⁦207⁩</td><td>⁦1310–⁠2070⁩</td><td>⁦0.6 × Sut⁩</td><td>⁦218⁩</td><td>רכב</td></tr>
+<tr><td>⁦Cr-Si 9254⁩</td><td>⁦80⁩</td><td>⁦207⁩</td><td>⁦1545–⁠2070⁩</td><td>⁦0.6 × Sut⁩</td><td>⁦246⁩</td><td>שסתומים, עומס גבוה</td></tr>
+<tr><td>⁦SS 302/304⁩</td><td>⁦69⁩</td><td>⁦193⁩</td><td>⁦895–⁠2240⁩</td><td>⁦0.5 × Sut⁩</td><td>⁦288⁩</td><td>קורוזיה</td></tr>
+<tr><td>⁦SS 17-⁠7PH⁩</td><td>⁦76⁩</td><td>⁦203⁩</td><td>⁦1585–⁠2365⁩</td><td>—</td><td>⁦343⁩</td><td>תעופה</td></tr>
+<tr><td>⁦Inconel 718⁩</td><td>⁦77⁩</td><td>⁦200⁩</td><td>⁦1450–⁠1725⁩</td><td>—</td><td>⁦593⁩</td><td>חום גבוה</td></tr>
+<tr><td>⁦Phosphor Bronze⁩</td><td>⁦43⁩</td><td>⁦103⁩</td><td>⁦725–⁠1000⁩</td><td>⁦0.45 × Sut⁩</td><td>⁦93⁩</td><td>חשמל</td></tr>
+<tr><td>⁦Beryllium Cu⁩</td><td>⁦48⁩</td><td>⁦128⁩</td><td>⁦1105–⁠1585⁩</td><td>—</td><td>⁦204⁩</td><td>הולכה חשמלית</td></tr>
+</table><div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://leespring.com/spring-materials" target="_blank" rel="noopener">Lee Spring</a>, <a href="https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-Help/files/GUID-2504979C-11F3-4886-A9C1-C6E28F2E438D.htm" target="_blank" rel="noopener">Autodesk Inventor, Spring materials</a>. הערכים הומרו מיחידות אמריקאיות ועוגלו. ⁦Sut⁩ יורד ככל שהחוט עבה יותר, ולכן לוקחים אותו לפי הקוטר. τ מותר הוא לעומס סטטי בלבד. ל-⁦302⁩ יש ב-⁦Lee Spring⁩ גם גבול של ⁦260°C⁩.</div>
 </div></div>
 
 <!-- ===== FATIGUE ===== -->
@@ -600,7 +600,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="spec-row"><span class="spec-key">τ_a/S_e + τ_m/S_ut = 1/SF</span><span class="spec-val">— קו Goodman</span></div>
 <div class="spec-row"><span class="spec-key">τ_a</span><span class="spec-val">אמפליטודת מאמץ = (τ_max-τ_min)/2</span></div>
 <div class="spec-row"><span class="spec-key">τ_m</span><span class="spec-val">מאמץ ממוצע = (τ_max+τ_min)/2</span></div>
-<div class="spec-row"><span class="spec-key">S_e קפיצים</span><span class="spec-val">0.45×Sut (Shear endurance, R=-1)</span></div>
+<div class="spec-row"><span class="spec-key">⁦S⁩_⁦e⁩ קפיצים</span><span class="spec-val">לפי ⁦Zimmerli⁩, ראו הכרטיס הבא</span></div>
 <div class="spec-row"><span class="spec-key">SF מינימום</span><span class="spec-val">1.3 כללי · 1.5 ביטחוני</span></div>
 <div style="font-size:11px;margin-top:6px;color:var(--muted)">Goodman: Zimmerli Line לקפיצי פלדה:<br>τ_a = 241 MPa (Music Wire, corrected)</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=Goodman%20diagram%20spring%20fatigue%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
@@ -622,11 +622,11 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="mc-title" style="color:var(--blue)">Stress Relaxation — שחרור מאמץ</div>
 <div><span class="mc-badge b-red">Sag בטמפ׳</span></div>
 <div class="spec-row"><span class="spec-key">תופעה</span><span class="spec-val">קפיץ מאבד אורך בטמפ׳ + עומס קבוע</span></div>
-<div class="spec-row"><span class="spec-key">Music Wire &gt;70°C</span><span class="spec-val">↑↑Sag — לא מתאים!</span></div>
-<div class="spec-row"><span class="spec-key">Cr-Si &lt;250°C</span><span class="spec-val">≤2% Sag — מקובל</span></div>
-<div class="spec-row"><span class="spec-key">Inconel 718 &lt;500°C</span><span class="spec-val">≤1% Sag — מעולה</span></div>
+<div class="spec-row"><span class="spec-key">בטמפרטורה גבוהה</span><span class="spec-val">השקיעה גדלה עם הטמפרטורה, המאמץ והזמן</span></div>
+<div class="spec-row"><span class="spec-key">⁦Music Wire⁩</span><span class="spec-val">גבול היצרן ⁦121°C⁩</span></div>
+<div class="spec-row"><span class="spec-key">⁦Cr-Si, Inconel 718⁩</span><span class="spec-val">גבול היצרן ⁦246°C⁩, ⁦593°C⁩</span></div>
 <div class="spec-row"><span class="spec-key">מניעה</span><span class="spec-val">Presetting · חומר מתאים · ↓τ_max</span></div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הטמפרטורות ואחוזי השקיעה הם הערכה, לא נבדקו מול מקור. גבולות הטמפרטורה של היצרן: <a href="https://leespring.com/spring-materials" target="_blank" rel="noopener">Lee Spring</a>.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://leespring.com/spring-materials" target="_blank" rel="noopener">Lee Spring</a>. גבול הטמפרטורה לא מבטיח אפס שקיעה. לדרישה הדוקה בודקים קפיץ בעומס ובטמפרטורה.</div>
 <a href="https://www.youtube.com/results?search_query=spring%20stress%20relaxation%20creep%20test%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
@@ -652,30 +652,30 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div><span class="mc-badge" style="background:var(--blue);color:#fff">עד d=16mm</span></div>
 <div class="spec-row"><span class="spec-key">תהליך</span><span class="spec-val">חוט ← גלגול · כריכה · חיתוך</span></div>
 <div class="spec-row"><span class="spec-key">CNC Coiling</span><span class="spec-val">מחשב שולט ← כל פרמטר · דיוק ↑↑</span></div>
-<div class="spec-row"><span class="spec-key">Stress Relief</span><span class="spec-val">150-250°C · 20-30 min · חובה!</span></div>
-<div class="spec-row"><span class="spec-key">דיוק</span><span class="spec-val">k: ±10% (כללי) · ±5% (בחירה) · ±2% (ספציפי)</span></div>
+<div class="spec-row"><span class="spec-key">הרפיה, ⁦Music Wire⁩</span><span class="spec-val">⁦232°C⁩, ⁦30⁩ דקות</span></div>
+<div class="spec-row"><span class="spec-key">הרפיה, ⁦302⁩ ו-⁦Cr-V⁩</span><span class="spec-val">⁦316°C⁩, ⁦371°C⁩, ⁦30⁩ דקות</span></div>
 <div style="font-size:11px;margin-top:6px;color:var(--muted)">תמיד ציין Stress Relief ב-Drawing!</div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">⁦EN 15800⁩ חל על כריכה קרה עד קוטר חוט של כ-⁦16 mm⁩ (<a href="https://knowledge.bsigroup.com/products/cylindrical-helical-springs-made-of-round-wire-quality-specifications-for-cold-coiled-compression-springs" target="_blank" rel="noopener">BSI</a>). טמפרטורת הרפיה, זמן ודיוק k: ערכים טיפוסיים, לא נבדקו מול מקור.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקורות: <a href="https://apps.dtic.mil/sti/tr/pdf/ADA013826.pdf" target="_blank" rel="noopener">US Army, Stress relieving</a>, <a href="https://knowledge.bsigroup.com/products/cylindrical-helical-springs-made-of-round-wire-quality-specifications-for-cold-coiled-compression-springs" target="_blank" rel="noopener">BSI, EN 15800</a>. הטמפרטורות מניסויי הצבא האמריקאי. ⁦EN 15800⁩ חל עד קוטר חוט של כ-⁦16 mm⁩, ובו גם דרגות הדיוק של קבוע הקפיץ.</div>
 <a href="https://www.youtube.com/results?search_query=spring%20cold%20coiling%20manufacturing%20process%20CNC" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Hot Coiling — כריכה חמה</div>
 <div><span class="mc-badge b-orange">d &gt; 16mm</span></div>
-<div class="spec-row"><span class="spec-key">טמפ' עבודה</span><span class="spec-val">900-1100°C</span></div>
+<div class="spec-row"><span class="spec-key">טמפרטורה</span><span class="spec-val">לפי גיליון הפלדה</span></div>
 <div class="spec-row"><span class="spec-key">תהליך</span><span class="spec-val">חימום ← כריכה חמה ← Q&T</span></div>
 <div class="spec-row"><span class="spec-key">חומרים</span><span class="spec-val">Cr-Si · Cr-V · En45/46</span></div>
 <div class="spec-row"><span class="spec-key">שימוש</span><span class="spec-val">קפיצי משאיות · לחץ כבד</span></div>
-<div class="spec-row"><span class="spec-key">דיוק</span><span class="spec-val">±5% Lf · ±10% k</span></div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">התקן הבינלאומי לכריכה חמה חל על חוט ⁦8–60 mm⁩ (<a href="https://knowledge.bsigroup.com/products/hot-formed-helical-compression-springs-technical-specifications/standard" target="_blank" rel="noopener">BSI</a>), כך שיש חפיפה עם כריכה קרה. טמפרטורה ודיוק: ערכים טיפוסיים, לא נבדקו מול מקור.</div>
+<div class="spec-row"><span class="spec-key">דיוק</span><span class="spec-val">לפי התקן, נמוך מכריכה קרה</span></div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: <a href="https://knowledge.bsigroup.com/products/hot-formed-helical-compression-springs-technical-specifications/standard" target="_blank" rel="noopener">BSI, hot formed</a>. התקן לכריכה חמה חל על חוט ⁦8–⁠60 mm⁩, ולכן יש חפיפה עם כריכה קרה.</div>
 <a href="https://www.youtube.com/results?search_query=spring%20hot%20coiling%20manufacturing%20process" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--blue)">Grinding — שחיקת קצוות</div>
+<div class="mc-title" style="color:var(--blue)">Grinding — השחזת קצוות</div>
 <div><span class="mc-badge b-green">Closed Ground</span></div>
 <div class="spec-row"><span class="spec-key">מטרה</span><span class="spec-val">קצה מישורי ← שיקרוי מדויק ← ↑יציבות</span></div>
 <div class="spec-row"><span class="spec-key">סקואריות</span><span class="spec-val">סבולת לפי דרגת האיכות שבתקן</span></div>
-<div class="spec-row"><span class="spec-key">שחוק קצה</span><span class="spec-val">מינימום 3/4 כריכה</span></div>
-<div class="spec-row"><span class="spec-key">⚠️ חום שחיקה</span><span class="spec-val">↑טמפ' = ↓Sut! צינון קפדני</span></div>
+<div class="spec-row"><span class="spec-key">השחזת קצה</span><span class="spec-val">מינימום 3/4 כריכה</span></div>
+<div class="spec-row"><span class="spec-key">⚠️ חום השחזה</span><span class="spec-val">↑טמפ' = ↓Sut! צינון קפדני</span></div>
 <a href="https://www.youtube.com/results?search_query=spring%20end%20grinding%20manufacturing%20process" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
@@ -1006,12 +1006,12 @@ function calcSpringFull(){
   const k=G*1000*Math.pow(d,4)/(8*Math.pow(D,3)*n);
   const delta=F/k;
   const tau=Kw*8*F*D/(Math.PI*Math.pow(d,3));
-  const col=tau<700?'var(--green)':tau<1000?'var(--orange)':'var(--red)';
+  const col='var(--blue)';
   document.getElementById('sp-result').innerHTML=
     '<b>C =</b> '+C.toFixed(2)+' &nbsp;|&nbsp; <b>Kw =</b> '+Kw.toFixed(3)+'<br>'+
     '<b>k =</b> '+k.toFixed(2)+' N/mm &nbsp;|&nbsp; <b>δ =</b> '+delta.toFixed(2)+' mm<br>'+
     '<b>τ =</b> <span style="color:'+col+';font-size:16px;font-weight:800">'+tau.toFixed(0)+'</span> MPa<br>'+
-    '<small style="color:var(--muted)">'+((C<4||C>12)?'⚠️ C='+C.toFixed(1)+' מחוץ לטווח 4-12!':'✅ C אידיאלי')+'</small>';
+    '<small style="color:var(--muted)">'+((C<4||C>12)?'⚠️ C='+C.toFixed(1)+' מחוץ לטווח 4-12!':'✅ C אידיאלי')+'<br>משווים ל-\u2066τ\u2069 המותר של החוט בקוטר הזה (בערך \u20660.45 × Sut\u2069 בעומס סטטי).</small>';
 }
 
 function calcTorsionSpr(){
@@ -1026,12 +1026,12 @@ function calcTorsionSpr(){
   const k_deg=k_turn/360;
   const theta=T/k_deg;
   const sigma=Ki*32*T/(Math.PI*Math.pow(d,3));
-  const col=sigma<600?'var(--green)':sigma<900?'var(--orange)':'var(--red)';
+  const col='var(--blue)';
   document.getElementById('st-result').innerHTML=
     '<b>Ki =</b> '+Ki.toFixed(3)+' &nbsp;|&nbsp; <b>k_θ =</b> '+k_turn.toFixed(0)+' N·mm/סיבוב = '+k_deg.toFixed(2)+' N·mm/°<br>'+
     '<b>θ =</b> '+theta.toFixed(1)+'° &nbsp;|&nbsp; '+
     '<b>σ =</b> <span style="color:'+col+';font-size:16px;font-weight:800">'+sigma.toFixed(0)+'</span> MPa<br>'+
-    '<small style="color:var(--muted)">מקדם ⁦10.8⁩ במקום ⁦10.2⁩ התאורטי, לפי <a href="https://www.acxesspring.com/torsion-spring-rate-force-constant.html" target="_blank" rel="noopener">⁦Acxess Spring⁩</a>, כי הוא קרוב יותר לתוצאות במדידה.</small>';
+    '<small style="color:var(--muted)">מקדם ⁦10.8⁩ במקום ⁦10.2⁩ התאורטי, לפי <a href="https://www.acxesspring.com/torsion-spring-rate-force-constant.html" target="_blank" rel="noopener">⁦Acxess Spring⁩</a>, כי הוא קרוב יותר לתוצאות במדידה.<br>משווים לחוזק החוט בקוטר הזה.</small>';
 }
 
 

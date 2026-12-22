@@ -12,6 +12,26 @@
    "en": "Values checked against sources",
    "items": [
     {
+     "he": "קפיצים, תיקון בטיחות: המאמצים המרביים שהופיעו לחוטי קפיץ היו גבוהים מדי. במקומם מופיע המאמץ המותר ביחס לחוזק החוט בקוטר שלו, והמחשבון מפנה להשוואה הזאת",
+     "en": "Springs, safety correction: the maximum stresses listed for spring wire were too high. They were replaced by the allowable stress relative to the wire strength at its diameter, and the calculator points to that comparison",
+     "u": "springs.html"
+    },
+    {
+     "he": "מסבים: תוקנו דרישות החספוס והעגוליות למושב, הגבולות של ⁦aISO⁩, והטמפרטורות של מסבי נירוסטה וקרמיקה, לפי היצרנים",
+     "en": "Bearings: seat roughness and roundness, the aISO limits, and the temperatures of stainless and ceramic bearings were corrected per the makers",
+     "u": "bearings.html"
+    },
+    {
+     "he": "גלגלי שיניים: בחירת צמיגות השמן לפי ⁦AGMA 9005⁩. מאמצים מותרים, יחסים ויעילויות בלי מקור הוסרו",
+     "en": "Gears: oil viscosity selection per AGMA 9005. Allowable stresses, ratios and efficiencies without a source were removed",
+     "u": "gears.html"
+    },
+    {
+     "he": "אטמי אוגנים, תמחור, קריוגניקה, ציפויי כלים ועוד: ערכים בלי מקור הוסרו או הוחלפו בערכים ממקור",
+     "en": "Flange gaskets, pricing, cryogenics, tool coatings and more: values without a source were removed or replaced with sourced ones",
+     "u": "seals.html"
+    },
+    {
      "he": "גזים, תיקון בטיחות: צבעי הגלילים בטבלה היו שגויים. בישראל חמצן הוא גוף ירוק עם כתף לבנה, ולא כחול. מזהים גז תמיד לפי התווית",
      "en": "Gases, safety correction: the cylinder colors in the table were wrong. In Israel oxygen is a green body with a white shoulder, not blue. Always identify a gas by its label",
      "u": "chem.html"

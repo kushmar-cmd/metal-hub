@@ -278,11 +278,11 @@ html.light-mode .m-crater{fill:#a5672a}
 <div><span class="mc-badge b-orange">P = X·Fr + Y·Fa</span></div>
 <div class="spec-row"><span class="spec-key">X — Radial Factor</span><span class="spec-val">1.0 if Fa/Fr ≤ e · 0.56 if Fa/Fr &gt; e</span></div>
 <div class="spec-row"><span class="spec-key">Y — Axial Factor</span><span class="spec-val">0 if Fa/Fr ≤ e · from catalog if &gt; e</span></div>
-<div class="spec-row"><span class="spec-key">e — Contact Factor</span><span class="spec-val">0.22-0.44 (depends on bearing and load)</span></div>
-<div class="spec-row"><span class="spec-key">6205 Example</span><span class="spec-val">Fr=5kN, Fa=1kN, e=0.30 → P=5×1+0=5kN</span></div>
+<div class="spec-row"><span class="spec-key">e, ball bearing</span><span class="spec-val">0.19–⁠0.44, rising with f0 × Fa / C0</span></div>
+<div class="spec-row"><span class="spec-key">Example</span><span class="spec-val">Fr = 5 kN, Fa = 1 kN, e = 0.30: the ratio 0.2 is below e, so P = 5 kN</span></div>
 <div class="spec-row"><span class="spec-key">Static P0</span><span class="spec-val">P0 = X0·Fr + Y0·Fa (for static load)</span></div>
 <div style="font-size:11px;margin-top:6px;color:var(--muted)">X, Y, e — from the manufacturer's catalog only!</div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">The example is calculated from the formula. The e and X values shown are illustrative, not checked against a source. For design, take them from the manufacturer's table.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: <a href="https://aimsindustrial.com.au/cdn/shop/files/NSK-Rolling-Bearings-Catalogue-Pages-176-178-179.pdf" target="_blank" rel="noopener">NSK, deep groove table</a>. e = 0.30 matches f0 × Fa / C0 = 1.38. For design take the values from the maker’s table.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=equivalent%20dynamic%20bearing%20load%20P%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -317,11 +317,11 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="spec-row"><span class="spec-key">Stabilization S1</span><span class="spec-val">Up to 200°C</span></div>
 <div class="spec-row"><span class="spec-key">Stabilization S2</span><span class="spec-val">Up to 250°C</span></div>
 <div class="spec-row"><span class="spec-key">Stabilization S3</span><span class="spec-val">Up to 300°C</span></div>
-<div class="spec-row"><span class="spec-key">Stainless 440C</span><span class="spec-val">Up to 200°C · anti-corrosion</span></div>
-<div class="spec-row"><span class="spec-key">Ceramic Si3N4</span><span class="spec-val">Up to 700°C · ↑speed · ↓weight</span></div>
-<div class="spec-row"><span class="spec-key">Full Ceramic</span><span class="spec-val">ZrO2/Al2O3 — electrical, corrosion</span></div>
+<div class="spec-row"><span class="spec-key">Stainless 440C</span><span class="spec-val">Up to 300°C, with a suitable lubricant</span></div>
+<div class="spec-row"><span class="spec-key">Si3N4, full ceramic, no cage</span><span class="spec-val">Above 800°C</span></div>
+<div class="spec-row"><span class="spec-key">ZrO2, full ceramic, no cage</span><span class="spec-val">Up to 400°C</span></div>
 <div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.skf.com" target="_blank" style="color:var(--blue)">SKF</a> · <a href="https://www.cerobear.com" target="_blank" style="color:var(--blue)">Cerobear (ceramic)</a></div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Suffixes S0–S3 (per DIN 623): <a href="https://issuu.com/eriksbv/docs/timken_cylindrical_roller_bearing_c/42" target="_blank" rel="noopener">Timken</a>. The 440C and ceramic limits are typical values, not checked against a source.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://issuu.com/eriksbv/docs/timken_cylindrical_roller_bearing_c/42" target="_blank" rel="noopener">Timken</a>, <a href="https://aubearing.com/product-category/product-categories/high-temperature-bearings" target="_blank" rel="noopener">AUB Bearing</a>, <a href="https://smbbearings.com/applications/high-temperature-bearings.html" target="_blank" rel="noopener">SMB Bearings</a>. A PEEK or PTFE cage or seal limits it to about 250°C. In a hybrid bearing the rings are steel and set the limit.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=bearings%20for%20extreme%20temperatures%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -419,9 +419,9 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="spec-row"><span class="spec-key">a1 — Reliability Factor</span><span class="spec-val">90%=1.0 · 95%=0.64 · 99%=0.25</span></div>
 <div class="spec-row"><span class="spec-key">aISO — Condition Factor</span><span class="spec-val">Lubrication + contamination + load</span></div>
 <div class="spec-row"><span class="spec-key">κ = ν/ν₁</span><span class="spec-val">ν=actual viscosity · ν₁=required</span></div>
-<div class="spec-row"><span class="spec-key">κ≥2 + Cleanliness</span><span class="spec-val">aISO up to 50! → L10m up to ×50</span></div>
+<div class="spec-row"><span class="spec-key">Limits</span><span class="spec-val">aISO is 50 at most. κ above 4 is taken as 4</span></div>
 <div style="font-size:11px;margin-top:6px;color:var(--muted)">SKF/FAG calculation tool: SKF Bearing Calculator</div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Formula: <a href="https://www.iso.org/standard/40622.html" target="_blank" rel="noopener">ISO 281</a>. The a1, κ and aISO values shown were not checked against a source.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://medias-at.schaeffler.com/en/load-carrying-capacity-and-life" target="_blank" rel="noopener">Schaeffler, rating life</a>, <a href="https://www.iso.org/standard/40622.html" target="_blank" rel="noopener">ISO/TR 1281-2</a>. A value of 50 needs good lubrication, high cleanliness and low load. Do not assume it without real data.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20modified%20rating%20life%20aISO%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -486,27 +486,27 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange)">Mounting Methods</div>
 <div><span class="mc-badge b-orange">Cold · Hot · Press</span></div>
-<div class="spec-row"><span class="spec-key">Tap + Pad</span><span class="spec-val">Cold mounting — bore≤50mm · ↑damage risk!</span></div>
-<div class="spec-row"><span class="spec-key">Press Fit</span><span class="spec-val">bore 50-150mm · up to 200kN · precise</span></div>
+<div class="spec-row"><span class="spec-key">Cold mounting</span><span class="spec-val">Small bearings, outside diameter up to about 100 mm</span></div>
+<div class="spec-row"><span class="spec-key">Press</span><span class="spec-val">Straight force through the ring with the press fit</span></div>
 <div class="spec-row"><span class="spec-key">Induction Heating</span><span class="spec-val">ΔT = Δd / (α × d) · usually 80–90°C above the shaft</span></div>
 <div class="spec-row"><span class="spec-key">SKF Induction Heater</span><span class="spec-val">TMBH1/TIH030 · never heat the bearing above 120°C</span></div>
 <div class="spec-row"><span class="spec-key">Freezing (small bearing)</span><span class="spec-val">Liquid N2 (-196°C) → shrinks the shaft or the outer ring</span></div>
 <div class="spec-row"><span class="spec-key">SKF Mounting Tools</span><span class="spec-val">TMFT · TMHN · TMFK — no damage to rollers!</span></div>
 <div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b>⚠️ Never strike the rolling elements!</b> Force must pass through the ring only<br><b style="color:var(--text)">Tool Manufacturer:</b> <a href="https://www.skf.com/tools" target="_blank" style="color:var(--blue)">SKF Mounting Tools</a></div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">120°C limit: <a href="https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/tpi/downloads_8/tpi_200_de_en.pdf" target="_blank" rel="noopener">Schaeffler TPI 200</a>. 90°C above the shaft: <a href="https://res.cloudinary.com/iwh/image/upload/q_auto,g_center/assets/1/26/SKFTIH_030M-110VC_Instructions_sheet.pdf" target="_blank" rel="noopener">SKF TIH 030m</a>. Bore ranges and press force are typical values, not checked against a source.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://bamason2.github.io/miet2510-module/lectures/week_4/readings/SKF+Bearings+Installation+and+Maintenance+Guide.pdf" target="_blank" rel="noopener">SKF, Installation guide</a>, <a href="https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/tpi/downloads_8/tpi_200_de_en.pdf" target="_blank" rel="noopener">Schaeffler TPI 200</a>, <a href="https://res.cloudinary.com/iwh/image/upload/q_auto,g_center/assets/1/26/SKFTIH_030M-110VC_Instructions_sheet.pdf" target="_blank" rel="noopener">SKF TIH 030m</a>. For a bearing with shields or seals do not exceed about 99°C, per SKF.</div>
 <a href="https://www.youtube.com/results?search_query=bearing%20mounting%20installation%20heat%20induction%20press%20fit" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange)">Surface Finish Requirements</div>
 <div><span class="mc-badge b-blue">ISO 1101</span></div>
-<div class="spec-row"><span class="spec-key">Ra Shaft (bore ≤80mm)</span><span class="spec-val">Ra ≤ 0.8μm (N6)</span></div>
-<div class="spec-row"><span class="spec-key">Ra Shaft (bore &gt;80mm)</span><span class="spec-val">Ra ≤ 1.6μm (N7)</span></div>
-<div class="spec-row"><span class="spec-key">Ra Housing</span><span class="spec-val">Ra ≤ 1.6μm (N7)</span></div>
-<div class="spec-row"><span class="spec-key">Shaft Roundness</span><span class="spec-val">≤ IT5/2 = ~5μm for ⌀50mm</span></div>
-<div class="spec-row"><span class="spec-key">Housing Roundness</span><span class="spec-val">≤ IT6/2 = ~8μm for ⌀80mm</span></div>
-<div class="spec-row"><span class="spec-key">Shoulder Support</span><span class="spec-val">Squareness ≤ IT4 · r ≤ bearing r_min</span></div>
-<div style="font-size:11px;margin-top:6px;color:var(--muted)">Poor finish = ↓bearing life by up to 50%!</div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Typical values, and the effect on bearing life is an estimate; they were not checked against a source. The binding requirement is the bearing manufacturer's.</div>
+<div class="spec-row"><span class="spec-key">Shaft Ra</span><span class="spec-val">Small bearing 0.8 µm, large bearing 1.6 µm</span></div>
+<div class="spec-row"><span class="spec-key">Housing Ra</span><span class="spec-val">Small bearing 1.6 µm, large bearing 3.2 µm</span></div>
+<div class="spec-row"><span class="spec-key">Shaft roundness</span><span class="spec-val">IT3–⁠IT4</span></div>
+<div class="spec-row"><span class="spec-key">Housing roundness</span><span class="spec-val">IT4–⁠IT5</span></div>
+<div class="spec-row"><span class="spec-key">Shoulder runout</span><span class="spec-val">Shaft IT3, housing IT3–⁠IT4</span></div>
+<div class="spec-row"><span class="spec-key">Fillet radius</span><span class="spec-val">Smaller than the bearing r_min</span></div>
+<div style="font-size:11px;margin-top:6px;color:var(--muted)">A rough seat wears down and the fit loosens over time.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: <a href="https://koyo.jtekt.co.jp/en/support/bearing-knowledge/14-1000.html" target="_blank" rel="noopener">JTEKT Koyo</a>. For bearings of normal and class 6 accuracy. The bearing maker’s requirement is binding.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=bearing%20seat%20surface%20finish%20roundness%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -634,14 +634,14 @@ html.light-mode .m-crater{fill:#a5672a}
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--orange)">Misalignment</div>
-<div><span class="mc-badge b-orange">10% of All Failures</span></div>
+<div><span class="mc-badge b-orange">Sensitive</span></div>
 <div class="spec-row"><span class="spec-key">Appearance</span><span class="spec-val">Asymmetric wear · increased heat</span></div>
 <div class="spec-row"><span class="spec-key">Causes</span><span class="spec-val">Mounting error · housing distortion · bent shaft</span></div>
 <div class="spec-row"><span class="spec-key">DG Ball Threshold</span><span class="spec-val">Maximum 2′–10′ (0.03–0.17°) — very sensitive!</span></div>
 <div class="spec-row"><span class="spec-key">Prevention</span><span class="spec-val">Self-Aligning · CARB · laser alignment</span></div>
-<div class="spec-row"><span class="spec-key">Laser Alignment</span><span class="spec-val">≤0.05mm/m Offset · ≤0.05mm/m Angular</span></div>
+<div class="spec-row"><span class="spec-key">Laser alignment</span><span class="spec-val">Tolerance by speed and coupling</span></div>
 <div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Alignment Tools:</b> <a href="https://www.skf.com/alignment" target="_blank" style="color:var(--blue)">SKF TKSA</a> · <a href="https://www.pruftechnik.com" target="_blank" style="color:var(--blue)">Pruftechnik</a></div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Permissible misalignment of a single-row ball bearing: <a href="https://www.coolenbearings.com/skf/ball-bearings/deep-groove/skf-deep-groove-ball-bearing-specifications" target="_blank" rel="noopener">SKF specification</a>. The failure share and alignment tolerances are estimates, not checked against a source.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: <a href="https://www.coolenbearings.com/skf/ball-bearings/deep-groove/skf-deep-groove-ball-bearing-specifications" target="_blank" rel="noopener">SKF, deep groove</a>. Permissible misalignment of a single-row ball bearing per SKF. The alignment tolerance is in the coupling and machine instructions.</div>
 <a href="https://www.youtube.com/results?search_query=bearing%20misalignment%20failure%20examples" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
 </div></div></div>
 
@@ -657,10 +657,10 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="spec-row"><span class="spec-key">LM8UU</span><span class="spec-val">bore 8mm — 3D Printers, light CNC</span></div>
 <div class="spec-row"><span class="spec-key">LM16UU</span><span class="spec-val">bore 16mm — medium CNC</span></div>
 <div class="spec-row"><span class="spec-key">Dynamic Load</span><span class="spec-val">LM6UU 206N · LM8UU 265N · LM16UU 775N</span></div>
-<div class="spec-row"><span class="spec-key">Shaft</span><span class="spec-val">Smooth: Ra≤0.4μm · HRC60+ · h6</span></div>
+<div class="spec-row"><span class="spec-key">Shaft</span><span class="spec-val">At least 58 HRC, Ra up to 0.4 µm, f6, g6 or h6</span></div>
 <div class="spec-row"><span class="spec-key">Seals</span><span class="spec-val">UU=seals at both ends · LMF=flanged · OP=open</span></div>
 <div style="font-size:11px;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;color:var(--muted)"><b style="color:var(--text)">Manufacturers:</b> <a href="https://www.hiwin.com" target="_blank" style="color:var(--blue)">HIWIN</a> · <a href="https://www.thomsonindustries.com" target="_blank" style="color:var(--blue)">Thomson</a> · <a href="https://www.nsk.com" target="_blank" style="color:var(--blue)">NSK</a></div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Dynamic loads: <a href="https://tech.thk.com/en/products/pdfs/en_a04_104.pdf" target="_blank" rel="noopener">THK</a>. Seal code: <a href="https://tech.thk.com/en/products/pdfs/en_a04_042.pdf" target="_blank" rel="noopener">THK</a>. Shaft requirements are typical values, not checked against a source.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://tech.thk.com/en/products/pdfs/en_a04_042.pdf" target="_blank" rel="noopener">THK, loads</a>, <a href="https://tech.thk.com/en/products/pdfs/en_a04_104.pdf" target="_blank" rel="noopener">THK, seals</a>, <a href="https://om-www.thk.com/sites/default/files/documents/us_pdf/products/generalB/LinearBushing/en_B_459otherdimension.pdf" target="_blank" rel="noopener">THK, LM shaft</a>, <a href="https://www.thk.com/sg/en/products/other_linear_motion_guides/linear_bushing/design/0001/" target="_blank" rel="noopener">THK, fits</a>. f6 or g6 for normal clearance, h6 for a small one.</div>
 <a href="https://www.youtube.com/results?search_query=linear%20ball%20bearing%20how%20it%20works%20CNC" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 Search YouTube</a></div>
 
 <div class="machine-card">

@@ -225,7 +225,7 @@ A complete guide to <b>hydraulics and pneumatics</b>: Pascal's principle and for
 <div><span style="color:var(--orange)">A_ext</span> = π×D²/4 &nbsp;&nbsp;<span style="color:var(--muted)">// Extend area (full)</span></div>
 <div><span style="color:var(--orange)">A_ret</span> = π(D²−d²)/4 &nbsp;&nbsp;<span style="color:var(--muted)">// Retract area (minus rod)</span></div>
 </div>
-<div class="tip-box">▸ Retract area is always smaller than extend area → faster retract speed at the same flow rate, but lower force!<br>▸ Typical area ratio (Regeneration): 1.6:1 to 2:1 (a common value, not checked against a source)</div>
+<div class="tip-box">▸ Retract area is always smaller than extend area → faster retract speed at the same flow rate, but lower force!<br>▸ The area ratio is A_ext / A_ret. Calculate it from the cylinder D and d</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=hydraulic%20formulas%20pressure%20flow%20force%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -531,12 +531,12 @@ Reservoir → Suction filter → Pump → Relief valve (protection) → Directio
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--blue)">Comparison to Hydraulics</div>
-<div class="spec-row"><span class="spec-key">Operating Pressure</span><span class="spec-val">4-8 bar (vs. 150-350 in hydraulics)</span></div>
+<div class="spec-row"><span class="spec-key">Working pressure</span><span class="spec-val">Far lower than in hydraulics, so the same force needs a larger cylinder</span></div>
 <div class="spec-row"><span class="spec-key">Efficiency</span><span class="spec-val">Low: often only 10–15% of the electricity becomes useful work</span></div>
 <div class="spec-row"><span class="spec-key">Force</span><span class="spec-val">F=P×A — same formula, lower pressure</span></div>
-<div class="spec-row"><span class="spec-key">Advantages</span><span class="spec-val">Clean, safe (no fluid burst risk), fast, cheap</span></div>
+<div class="spec-row"><span class="spec-key">Advantages</span><span class="spec-val">Clean, fast, low cost</span></div>
 <div class="spec-row"><span class="spec-key">Disadvantages</span><span class="spec-val">Low force, noisy, imprecise (air compressibility)</span></div>
-<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: compressed air system efficiency of 10–15% per the <a href="https://www.energy.gov/sites/prod/files/2014/05/f16/compressed_air1.pdf" target="_blank" rel="noopener">US Department of Energy (DOE)</a>. The pressure ranges are common values, not checked against a source.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: <a href="https://www.energy.gov/sites/prod/files/2014/05/f16/compressed_air1.pdf" target="_blank" rel="noopener">US DOE</a>. The efficiency is for a whole compressed air system. Compressed air stores energy and is dangerous: release the pressure before service.</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=pneumatics%20vs%20hydraulics%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -829,7 +829,7 @@ function toggleTheme(){
 </script>
 <script src="/analytics.js" defer></script>
 <script src="/menu.js?v=13" defer></script><script src="/gsearch.js?v=4" defer></script>
-<script src="/en/search.js?v=24" defer></script>
+<script src="/en/search.js?v=25" defer></script>
 <script src="/a11y.js?v=6" defer></script>
 <script src="/a11y-fix.js?v=8" defer></script>
 <script src="/calc-init.js?v=1" defer></script>
