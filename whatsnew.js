@@ -17,6 +17,26 @@
      "u": "seals.html"
     },
     {
+     "he": "GD&T, תיקון: פרופיל לא שווה מסומן ב-Ⓤ, והסימן Ⓢ הוסר מהטבלאות כי הוא כבר לא בתקן",
+     "en": "GD&T, correction: an unequal profile is marked with Ⓤ, and Ⓢ was removed from the tables because it is no longer in the standard",
+     "u": "gdt.html"
+    },
+    {
+     "he": "GD&T: טבלאות הסמלים, מסגרת הסובלנות וכלל ⁦3-2-1⁩ נכתבו מחדש עם מקורות",
+     "en": "GD&T: the symbol tables, the feature control frame and the 3-2-1 rule were rewritten with sources",
+     "u": "gdt.html"
+    },
+    {
+     "he": "סובלנויות: נוספו רווחים ב-⁦⌀50⁩ להתאמות ⁦H8, H9, H11⁩, וכל מחלקות ⁦RC1–RC9⁩ ו-⁦FN1–FN5⁩",
+     "en": "Tolerances: clearances at ⌀50 were added for H8, H9 and H11 fits, and all classes RC1–RC9 and FN1–FN5",
+     "u": "tol.html"
+    },
+    {
+     "he": "סובלנויות: דרגות ⁦IT⁩ לפי תהליך עודכנו, מיציקה ועד לפינג",
+     "en": "Tolerances: IT grades by process were updated, from casting to lapping",
+     "u": "tol.html"
+    },
+    {
      "he": "אטמים: טווחי הטמפרטורה עודכנו לפי ⁦Parker⁩, וטבלת הלחץ המרבי לפי קשיות הוסרה, כי הלחץ תלוי במרווח. נוספו חתכי החוט לפי תקן",
      "en": "Seals: temperature ranges were updated per Parker, and the maximum pressure by hardness table was removed, because pressure depends on clearance. Cross sections by standard were added",
      "u": "seals.html"

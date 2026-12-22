@@ -220,14 +220,17 @@ The shaft is always <b>h</b> (upper deviation = 0). The housing/hole varies: C11
 
 <div class="card">
 <div class="ctitle">🔗 Additional Fits — H8/H9/H11 (wider tolerance)</div>
-<table><tr><th>Fit</th><th>Type</th><th>Typical Use</th></tr>
-<tr><td><b style="color:var(--muted)">H8/e8</b></td><td>Wide clearance</td><td>Lightly-loaded plain bearings, heat</td></tr>
-<tr><td><b style="color:var(--orange)">H8/f7</b></td><td>Clearance</td><td>General mechanisms, free rotation</td></tr>
-<tr><td><b style="color:var(--green)">H9/h9</b></td><td>Sliding — commercial tolerance</td><td>General equipment, less critical</td></tr>
-<tr><td><b style="color:var(--muted)">H11/c11</b></td><td>Huge clearance</td><td>Sheet metal parts, rough assemblies, long shafts</td></tr>
-<tr><td><b style="color:var(--muted)">H11/h11</b></td><td>Rough sliding</td><td>Machine screws, large acceptable slack</td></tr>
+<table>
+<tr><th>Fit</th><th>Character</th><th>Clearance at ⌀50 (μm)</th><th>Use</th></tr>
+<tr><td>H8/f7</td><td>Close running</td><td>25–⁠89</td><td>Shaft in a plain bearing, moderate speed and load</td></tr>
+<tr><td>H8/e8</td><td>Easy running</td><td>50–⁠128</td><td>Several bearings on one shaft</td></tr>
+<tr><td>H9/d9</td><td>Free running</td><td>80–⁠204</td><td>High speed, temperature changes, accuracy not critical</td></tr>
+<tr><td>H9/h9</td><td>Commercial sliding</td><td>0–⁠124</td><td>Parts that do not turn, ordinary accuracy</td></tr>
+<tr><td>H11/h11</td><td>Coarse sliding</td><td>0–⁠320</td><td>Easy assembly, welded parts</td></tr>
+<tr><td>H11/c11</td><td>Loose</td><td>130–⁠450</td><td>Hinges, dirt and corrosion</td></tr>
 </table>
-<div class="note">The higher the IT grade (H8→H9→H11) — the wider and cheaper the tolerance to manufacture. Choose based on actual functional need, not "as precise as possible".</div>
+<div class="note">Choose the widest tolerance that still works: H11 costs less to make than H7.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://wikipedia.com/wiki/Slip_fit" target="_blank" rel="noopener">Wikipedia, Engineering fit</a>, <a href="https://engineersedge.com/mechanical,045tolerances/cylindrical_fits_and_tolerances__15861.htm" target="_blank" rel="noopener">Engineers Edge, Fit descriptions</a>, <a href="https://www.mikipulley.co.jp/en/resources/standards-fitting-tolerances" target="_blank" rel="noopener">Miki Pulley, Fit tolerances</a>. The clearance is computed from ISO 286 deviations. No source is attached for the use of H8/e8, H9/h9 and H11/h11.</div>
 </div>
 </div>
 
@@ -316,6 +319,7 @@ Nominal: 50 − 20 − 29.5 = <b>0.5mm</b> final gap<br>
 <b>RSS:</b> ±√(0.10²+0.05²+0.08²) = ±√(0.01+0.0025+0.0064) = <b>±0.137mm</b> → final range: 0.363 to 0.637mm
 </div>
 <div class="note">RSS gives a narrower (more realistic) range — a difference of 0.093mm on each side! In a stack-up with many links, the difference is far more dramatic.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: <a href="https://faculty.washington.edu/fscholz/DATAFILES498B2008/TOLSTACK.pdf" target="_blank" rel="noopener">University of Washington, Tolerance stack</a>. The example is computed, and the data are for demonstration.</div>
 </div>
 
 <div class="card">
@@ -339,33 +343,42 @@ The American (pre-ISO) system is still common on older American drawings, standa
 </div>
 </div>
 
-<table><tr><th>Class</th><th>Full Name</th><th>Type</th><th>Approximate ISO Equivalent</th></tr>
-<tr><td><b style="color:var(--blue)">RC</b></td><td>Running / Sliding Clearance</td><td>Running clearance</td><td>H7/f6...H11/c11</td></tr>
-<tr><td><b style="color:var(--green)">LC</b></td><td>Locational Clearance</td><td>Locational clearance</td><td>H7/h6, H7/g6</td></tr>
-<tr><td><b style="color:var(--yellow)">LT</b></td><td>Locational Transition</td><td>Locational transition</td><td>H7/k6, H7/js6</td></tr>
-<tr><td><b style="color:var(--orange)">LN</b></td><td>Locational Interference</td><td>Light locational interference</td><td>H7/n6, H7/p6</td></tr>
-<tr><td><b style="color:var(--red)">FN</b></td><td>Force / Shrink Fit</td><td>Force / shrink</td><td>H7/s6, H7/u6</td></tr>
+<table>
+<tr><th>Class</th><th>Type</th><th>What it gives</th><th>Similar ISO</th></tr>
+<tr><td>RC1–⁠RC9</td><td>Running and sliding</td><td>Clearance, from very close to large</td><td>H7/g6, H8/f7, H9/d9, H11/c11</td></tr>
+<tr><td>LC</td><td>Location, clearance</td><td>Stationary parts assembled by hand</td><td>H7/h6</td></tr>
+<tr><td>LT</td><td>Location, transition</td><td>Small clearance or small interference</td><td>H7/k6, H7/n6</td></tr>
+<tr><td>LN</td><td>Location, interference</td><td>Rigidity and alignment, not torque transfer</td><td>H7/p6</td></tr>
+<tr><td>FN1–⁠FN5</td><td>Force and shrink</td><td>A joint that carries load</td><td>H7/s6, H7/u6</td></tr>
 </table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://engineersedge.com/mechanical,045tolerances/cylindrical_fits_and_tolerances__15861.htm" target="_blank" rel="noopener">Engineers Edge, Fit descriptions</a>, <a href="https://abe.ufl.edu/faculty/tburks/Presentations/ABE4171/Tolerance%20and%20Fits.pdf" target="_blank" rel="noopener">University of Florida, Fits</a>. The similarity is by description in the standards. The dimensions differ, so do not swap without calculating.</div>
 
 <div class="card" style="margin-top:12px">
-<div class="ctitle">📋 RC Table — Common Running/Sliding Fits (⌀2" = 50.8mm)</div>
-<table><tr><th>Class</th><th>Character</th><th>Use</th></tr>
-<tr><td>RC1</td><td>Very precise</td><td>Instrumentation, measuring tools</td></tr>
-<tr><td>RC3</td><td>Precise</td><td>Shaft in a precision bearing, spindle</td></tr>
-<tr><td><b style="color:var(--orange)">RC5–RC6</b></td><td>General ★</td><td>Plain bearings, general industrial equipment</td></tr>
-<tr><td>RC8–RC9</td><td>Wide</td><td>Agricultural equipment, large acceptable slack</td></tr>
+<div class="ctitle">📋 RC Table — Common Running/Sliding Fits</div>
+<table>
+<tr><th>Class</th><th>Character</th><th>Use</th></tr>
+<tr><td>RC1</td><td>Close sliding</td><td>Accurate location, no perceptible play</td></tr>
+<tr><td>RC2</td><td>Sliding</td><td>Moves and turns by hand. Large sizes may seize when warm</td></tr>
+<tr><td>RC3</td><td>Precision running</td><td>Low speed and light load. Not with temperature differences</td></tr>
+<tr><td>RC4</td><td>Close running</td><td>Accurate machine, moderate speed and load</td></tr>
+<tr><td>RC5, RC6</td><td>Medium running</td><td>High speed, heavy load, or both</td></tr>
+<tr><td>RC7</td><td>Free running</td><td>Large temperature differences</td></tr>
+<tr><td>RC8, RC9</td><td>Loose running</td><td>Stock with commercial tolerance, as received</td></tr>
 </table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://engineersedge.com/mechanical,045tolerances/cylindrical_fits_and_tolerances__15861.htm" target="_blank" rel="noopener">Engineers Edge, Fit descriptions</a>, <a href="https://abe.ufl.edu/faculty/tburks/Presentations/ABE4171/Tolerance%20and%20Fits.pdf" target="_blank" rel="noopener">University of Florida, Fits</a>.</div>
 </div>
 
 <div class="card">
 <div class="ctitle">📋 FN Table — Force/Shrink Fits</div>
-<table><tr><th>Class</th><th>Press Force</th><th>Assembly</th><th>Use</th></tr>
-<tr><td>FN1</td><td>Light</td><td>Hand press</td><td>Light bushings, brass/bronze</td></tr>
-<tr><td>FN2</td><td>Medium</td><td>Hydraulic press</td><td>Bearings, industrial gears</td></tr>
-<tr><td>FN3</td><td>Heavy</td><td>Press + heat</td><td>Permanent joints, high load</td></tr>
-<tr><td>FN4–FN5</td><td>Shrink Fit</td><td>Heat only</td><td>Crowns, maximum-force joints</td></tr>
+<table>
+<tr><th>Class</th><th>Character</th><th>Use</th></tr>
+<tr><td>FN1</td><td>Light drive</td><td>Small assembly force, almost permanent</td></tr>
+<tr><td>FN2</td><td>Medium drive</td><td>Ordinary steel parts, or shrink fit on a thin section</td></tr>
+<tr><td>FN3</td><td>Heavy drive</td><td>Heavy steel parts, or shrink fit on a medium section</td></tr>
+<tr><td>FN4, FN5</td><td>Force and shrink</td><td>Parts that stand high stress. Heat when the press force is too large</td></tr>
 </table>
-<div class="note">TPI (Threads Per Inch) and inch dimensions use the same philosophy — always check whether the drawing/supplier is American (ASME) or metric (ISO) before converting!</div>
+<div class="note">⚠️ Check the stress in the outer part. In cast iron H7/s6 is the tightest fit used.<br>Before converting between RC, FN and ISO, check whether the drawing is ASME or ISO.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Source: <a href="https://engineersedge.com/mechanical,045tolerances/cylindrical_fits_and_tolerances__15861.htm" target="_blank" rel="noopener">Engineers Edge, Fit descriptions</a>.</div>
 </div>
 </div>
 
@@ -380,16 +393,18 @@ Tightening tolerance raises cost, and not evenly. Every step toward higher preci
 
 <div class="card">
 <div class="ctitle">📈 Tolerance Width and the Process It Needs</div>
-<table><tr><th>Tolerance width at ⌀50 (ISO 286)</th><th>IT Grade</th><th>Process</th></tr>
-<tr><td>0.25–0.39mm</td><td>IT12–13</td><td>Rough casting/forging</td></tr>
-<tr><td>0.10–0.16mm</td><td>IT10-11</td><td>Rough turning/milling</td></tr>
-<tr><td>0.039–0.062mm</td><td>IT8-9</td><td>Standard turning/milling</td></tr>
-<tr><td>0.025mm</td><td>IT7</td><td>Finish milling/turning, slow feed</td></tr>
-<tr><td>0.016mm</td><td>IT6</td><td>Grinding</td></tr>
-<tr><td>0.007–0.011mm</td><td>IT4-5</td><td>Precision grinding, honing</td></tr>
-<tr><td>0.0025–0.004mm</td><td>IT2-3</td><td>Lapping, superfinish</td></tr>
+<table>
+<tr><th>Width at ⌀50 (mm)</th><th>IT grade</th><th>Process</th></tr>
+<tr><td>0.62–⁠1.6</td><td>IT14–⁠16</td><td>Casting and forging, not machined</td></tr>
+<tr><td>0.16–⁠0.39</td><td>IT11–⁠13</td><td>Drilling, rough turning and milling</td></tr>
+<tr><td>0.039–⁠0.10</td><td>IT8–⁠10</td><td>Ordinary CNC turning and milling</td></tr>
+<tr><td>0.025</td><td>IT7</td><td>Finish turning or milling, broaching</td></tr>
+<tr><td>0.016</td><td>IT6</td><td>Grinding, honing</td></tr>
+<tr><td>0.011</td><td>IT5</td><td>Fine grinding, lapping</td></tr>
+<tr><td>0.0025–⁠0.007</td><td>IT2–⁠4</td><td>Lapping of gauges, not ordinary parts</td></tr>
 </table>
-<div class="note">Tolerance widths per ISO 286. The process is a common example. Cost rises with each step to a more precise process, and the amount depends on geometry, material and quantity.</div>
+<div class="note">The ranges are what the process usually gives. A good machine and a rigid part give more, and a thin or long part gives less. Cost rises with each step to a more precise process.</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Sources: <a href="https://www.zetwerk.com/?p=4817" target="_blank" rel="noopener">Zetwerk, IT grades</a>, <a href="https://faculty.ksu.edu.sa/sites/default/files/iso_fit_tables_ams_feb13_16.pdf" target="_blank" rel="noopener">KSU, Tolerance grades</a>, <a href="https://kesugroup.com/?p=4406" target="_blank" rel="noopener">Kesu, Machining precision</a>, <a href="https://Www.Wikipedia.org/wiki/IT_Grade" target="_blank" rel="noopener">Wikipedia, IT Grade</a>. The sources differ by one or two grades.</div>
 </div>
 
 <div class="machine-grid">
