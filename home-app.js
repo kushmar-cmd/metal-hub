@@ -4481,7 +4481,7 @@ const STATIC_INDEX = [
   {icon:'⚙️',cat:'מסבים',he:'Schaeffler — FAG / INA — גרמניה',en:'Schaeffler FAG INA Rolling Bearings High Precision Needle Rollers Linear Engine ',tab:'bearings',sub:'standards',def:'#2 עולמי FAG: Rolling Bearings · High Precision · INA: Needle Rollers · Linear · Engine · כלים: BEARINX · Life'},
   {icon:'⚙️',cat:'מסבים',he:'NSK · NTN · JTEKT — יפן',en:'NSK NTN JTEKT Precision Automotive Aerospace Industrial Koyo Toyota Group Steeri',tab:'bearings',sub:'standards',def:'יפן — #3-5 עולמי NSK: Precision · Automotive · ≥1916 · NTN: Aerospace · Industrial · ≥1918 · JTEKT (Koyo): Toy'},
   {icon:'⚙️',cat:'מסבים',he:'Timken — ארה`ב',en:'Timken North Canton Ohio Tapered Roller Steel Alloys Automotive Rail Aerospace M',tab:'bearings',sub:'standards',def:'מלך חרוטי מטה: North Canton, Ohio · 1899 · התמחות: Tapered Roller · Steel · Alloys · שימושים: Automotive · Rai'},
-  {icon:'⚙️',cat:'מסבים',he:'ספקים בישראל — Local Suppliers',en:'Local Suppliers SKF FAG',tab:'bearings',sub:'standards',def:'🇮🇱 ישראל אמריי: מפיץ SKF ו-FAG — מדינה · דן-רולר: מסבים, גלגלים, מסילות · טכני-רול: מסבים תעשייתיים, ייעוץ'},
+  
   {icon:'⚙️',cat:'מסבים',he:'מחשבון L10h — חיי מסב',en:'L10h',tab:'bearings',sub:'calc_bear',def:''},
   {icon:'⚙️',cat:'מסבים',he:'מחשבון ndm — מהירות מרבית',en:'ndm',tab:'bearings',sub:'calc_bear',def:''},
   {icon:'⚙️',cat:'מסבים',he:'מפענח מספר מסב',en:'',tab:'bearings',sub:'calc_bear',def:''}
@@ -4577,7 +4577,7 @@ const STATIC_INDEX = [
   {icon:'🌀',cat:'קפיצים',he:'ציפויים לקפיצים',en:'Zinc Phosphate Hot Dip Cadmium Zinc-Nickel',tab:'springs',sub:'manufacturing',def:'קורוזיה · מראה Zinc Phosphate: בסיס לצבע · לא לחשיפה · Hot Dip Zinc: ⚠️ סכנת HE! לא לקפיצים! · Cadmium (אסור E'},
   {icon:'🌀',cat:'קפיצים',he:'Associated Spring — Barnes',en:'Associated Spring Barnes Group SPEC Engineering Springs Standard Catalog Design ',tab:'springs',sub:'standards',def:'מוביל עולמי חברה: Barnes Group · SPEC Engineering Springs · קטלוג: Standard Springs Catalog — מיליוני פריטים ·'},
   {icon:'🌀',cat:'קפיצים',he:'Lesjöfors · Mubea · Lee Spring',en:'Lesj fors Mubea Lee Spring Standard Custom Europe Disc Springs Automotive ISO',tab:'springs',sub:'standards',def:'אירופה · עולמי Lesjöfors: שוודיה · Standard + Custom · Europe · Mubea: גרמניה · Disc Springs · Automotive · Le'},
-  {icon:'🌀',cat:'קפיצים',he:'ספקים בישראל 🇮🇱',en:'Custom Standard Stabilus Israel',tab:'springs',sub:'standards',def:'מקומי קפיצי ישראל: ייצור מקומי · Custom · Standard · אבנר-גל: קפיצים + מוצרי קפיץ · טלסקופ: קפיצי גז · Stabilu'},
+  
   {icon:'🌀',cat:'קפיצים',he:'תוכנות עיצוב קפיצים',en:'Springulator Lee Spring SPEC Barnes Associated KISSsoft FEA',tab:'springs',sub:'standards',def:'CAD · FEA Springulator: Lee Spring — חינמי · מקוון · SPEC (Barnes): Associated Spring — מקצועי · KISSsoft: מנג'},
   {icon:'🌀',cat:'קפיצים',he:'מחשבון קפיץ לחיצה / מתיחה',en:'',tab:'springs',sub:'calc_spr',def:''},
   {icon:'🌀',cat:'קפיצים',he:'מחשבון קפיץ פיתול',en:'',tab:'springs',sub:'calc_spr',def:''}
