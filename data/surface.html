@@ -134,14 +134,13 @@ html.light-mode .m-crater{fill:#a5672a}
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">יחסים בין פרמטרים</div>
-<table style="font-size:11px;margin-top:6px">
-<tr><th>יחס</th><th>ערך טיפוסי</th><th>הערה</th></tr>
-<tr><td>Rz / Ra</td><td>4–7</td><td>4 לשחיקה, 7 לחריטה</td></tr>
-<tr><td>Rq / Ra</td><td>1.1–1.3</td><td>~1.11 לפרופיל סינוסואידלי</td></tr>
-<tr><td>Rt / Rz</td><td>1.0–2.0</td><td>1.0=אחיד, 2.0=שריטה בודדת</td></tr>
-<tr><td>Rmax / Rz</td><td>1.0–1.5</td><td>גבוה = חריג מקומי</td></tr>
-</table>
-<div class="tip-box">▸ <b>כלל אצבע:</b> Rz ≈ 4×Ra (שחיקה) עד 7×Ra (חריטה)<br>▸ אם Rz/Ra > 8 ← חפש שריטה או פגם מקומי</div>
+<table style="font-size:11px;margin-top:6px"><tr><th>יחס</th><th>ערך טיפוסי</th><th>הערה</th></tr>
+<tr><td>Rz / Ra</td><td>⁦4–7⁩</td><td>הערכה בלבד, אין המרה מדויקת</td></tr>
+<tr><td>Rq / Ra</td><td>⁦1.11–2.1⁩</td><td>1.11 בפרופיל סינוסואידלי</td></tr>
+<tr><td>Rt / Rz</td><td>⁦≥ 1⁩</td><td>ערך גבוה: שריטה בודדת</td></tr>
+<tr><td>Rmax / Rz</td><td>⁦≥ 1⁩</td><td>ערך גבוה: חריג מקומי</td></tr></table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Rz/Ra: <a href="https://mmsonline.com/columns/surface-texture-from-ra-to-rz" target="_blank" rel="noopener">Modern Machine Shop</a>; Rq/Ra: <a href="https://www.qualitymag.com/articles/84224-apples-oranges-and-surface-finish-parameters" target="_blank" rel="noopener">Quality Magazine</a>.</div>
+
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=surface%20roughness%20parameters%20relationship%20Ra%20Rz%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -174,19 +173,19 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="machine-card" style="grid-column:span 2">
 <div class="mc-title" style="color:var(--yellow,#fde047)">N-Grade — טבלה מלאה</div>
 <table style="font-size:11px;margin-top:6px">
-<tr><th>N</th><th>Ra μm</th><th>Ra μin</th><th>Rz μm</th><th>שיטת עיבוד</th><th>שימוש</th><th>עלות</th></tr>
-<tr style="color:var(--red)"><td><b>N1</b></td><td>0.025</td><td>1</td><td>0.1</td><td>ליטוש מראה / לאפינג</td><td>אופטיקה, אטמי פיסטון</td><td>×50</td></tr>
-<tr style="color:var(--red)"><td><b>N2</b></td><td>0.05</td><td>2</td><td>0.2</td><td>Superfinish / לאפינג</td><td>גלגורות מסבים, שסתומים</td><td>×30</td></tr>
-<tr style="color:var(--red)"><td><b>N3</b></td><td>0.1</td><td>4</td><td>0.4</td><td>האנינג / לאפינג</td><td>צירי מסבים דיוק</td><td>×20</td></tr>
-<tr style="color:var(--orange,#fb923c)"><td><b>N4</b></td><td>0.2</td><td>8</td><td>0.8</td><td>שחיקה עדינה</td><td>גלגלי שיניים מדויקים, Gauges</td><td>×15</td></tr>
-<tr style="color:var(--orange,#fb923c)"><td><b>N5</b></td><td>0.4</td><td>16</td><td>1.6</td><td>שחיקה</td><td>התאמת לחץ, ציר מנוע</td><td>×10</td></tr>
-<tr><td><b>N6</b></td><td>0.8</td><td>32</td><td>3.2</td><td>שחיקה גסה / חריטת גמר</td><td>התאמת הזזה, מגשרים</td><td>×5</td></tr>
-<tr style="color:var(--green)"><td><b>N7 ★</b></td><td>1.6</td><td>63</td><td>6.3</td><td>חריטת גמר / כרסום גמר</td><td>O-Ring, אטמים, כללי</td><td>×3</td></tr>
-<tr style="color:var(--green)"><td><b>N8</b></td><td>3.2</td><td>125</td><td>12.5</td><td>חריטה / כרסום</td><td>התאמת מעבר, משטח כללי</td><td>×2</td></tr>
-<tr style="color:var(--green)"><td><b>N9</b></td><td>6.3</td><td>250</td><td>25</td><td>חריטה גסה / כרסום</td><td>לא פונקציונלי, פנימי</td><td>×1.5</td></tr>
-<tr><td>N10</td><td>12.5</td><td>500</td><td>50</td><td>ניסור / כרסום גס</td><td>חיתוך גלם</td><td>×1</td></tr>
-<tr><td>N11</td><td>25</td><td>1000</td><td>100</td><td>ניסור / חיתוך להבה</td><td>גלם לפני עיבוד</td><td>×1</td></tr>
-<tr><td>N12</td><td>50</td><td>2000</td><td>200</td><td>יציקה חול / חישול</td><td>גלם</td><td>—</td></tr>
+<tr><th>N</th><th>Ra μm</th><th>Ra μin</th><th>Rz μm (משוער)</th><th>שיטת עיבוד</th><th>שימוש</th></tr>
+<tr style="color:var(--red)"><td><b>N1</b></td><td>0.025</td><td>1</td><td>0.1</td><td>ליטוש מראה / לאפינג</td><td>אופטיקה, אטמי פיסטון</td></tr>
+<tr style="color:var(--red)"><td><b>N2</b></td><td>0.05</td><td>2</td><td>0.2</td><td>Superfinish / לאפינג</td><td>גלגורות מסבים, שסתומים</td></tr>
+<tr style="color:var(--red)"><td><b>N3</b></td><td>0.1</td><td>4</td><td>0.4</td><td>האנינג / לאפינג</td><td>צירי מסבים דיוק</td></tr>
+<tr style="color:var(--orange,#fb923c)"><td><b>N4</b></td><td>0.2</td><td>8</td><td>0.8</td><td>שחיקה עדינה</td><td>גלגלי שיניים מדויקים, Gauges</td></tr>
+<tr style="color:var(--orange,#fb923c)"><td><b>N5</b></td><td>0.4</td><td>16</td><td>1.6</td><td>שחיקה</td><td>התאמת לחץ, ציר מנוע</td></tr>
+<tr><td><b>N6</b></td><td>0.8</td><td>32</td><td>3.2</td><td>שחיקה גסה / חריטת גמר</td><td>התאמת הזזה, אטם O-Ring סטטי</td></tr>
+<tr style="color:var(--green)"><td><b>N7 ★</b></td><td>1.6</td><td>63</td><td>6.3</td><td>חריטת גמר / כרסום גמר</td><td>משטחים פונקציונליים, כללי</td></tr>
+<tr style="color:var(--green)"><td><b>N8</b></td><td>3.2</td><td>125</td><td>12.5</td><td>חריטה / כרסום</td><td>התאמת מעבר, משטח כללי</td></tr>
+<tr style="color:var(--green)"><td><b>N9</b></td><td>6.3</td><td>250</td><td>25</td><td>חריטה גסה / כרסום</td><td>לא פונקציונלי, פנימי</td></tr>
+<tr><td>N10</td><td>12.5</td><td>500</td><td>50</td><td>ניסור / כרסום גס</td><td>חיתוך גלם</td></tr>
+<tr><td>N11</td><td>25</td><td>1000</td><td>100</td><td>ניסור / חיתוך להבה</td><td>גלם לפני עיבוד</td></tr>
+<tr><td>N12</td><td>50</td><td>2000</td><td>200</td><td>יציקה חול / חישול</td><td>גלם</td></tr>
 </table>
 <div class="tip-box">▸ <b>★ N7 (Ra 1.6)</b> = ברירת מחדל סבירה לרוב המשטחים הפונקציונליים</div>
 <div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מקור: ערכי Ra לכל דרגת N (במיקרומטר ובמיקרואינץ') לפי ISO 1302, כפי שמובאים ב-<a href="https://www.keyence.com/blog/surface-finish-symbols-and-chart.jsp" target="_blank" rel="noopener">Keyence</a>. עמודת Rz היא קירוב (בערך ⁦4×Ra⁩), ועמודות שיטת העיבוד, השימוש והעלות הן הערכה ולא נבדקו מול מקור.</div>
@@ -266,55 +265,58 @@ html.light-mode .m-crater{fill:#a5672a}
 
 <div class="machine-card" style="grid-column:span 2">
 <div class="mc-title" style="color:var(--yellow,#fde047)">טווח Ra לפי תהליך ייצור</div>
-<table style="font-size:10px;margin-top:6px">
-<tr><th>תהליך</th><th>Ra Min (μm)</th><th>Ra Max (μm)</th><th>Ra טיפוסי</th><th>הערה</th></tr>
-<tr style="background:rgba(239,68,68,0.05)"><td>Superfinish</td><td>0.01</td><td>0.1</td><td>0.025–0.05</td><td>גלגורות מסבים, מדחסים</td></tr>
-<tr style="background:rgba(239,68,68,0.05)"><td>לאפינג</td><td>0.01</td><td>0.4</td><td>0.05–0.1</td><td>שסתומים, Gauge Blocks</td></tr>
-<tr style="background:rgba(239,68,68,0.05)"><td>האנינג</td><td>0.05</td><td>0.8</td><td>0.1–0.4</td><td>צילינדרים, Hydraulic Bores</td></tr>
-<tr style="background:rgba(239,68,68,0.05)"><td>ליטוש (Polishing)</td><td>0.01</td><td>0.4</td><td>0.05–0.2</td><td>תבניות, אופטיקה</td></tr>
-<tr style="background:rgba(253,224,71,0.05)"><td>שחיקה גלילית</td><td>0.1</td><td>1.6</td><td>0.2–0.8</td><td>צירים, התאמות</td></tr>
-<tr style="background:rgba(253,224,71,0.05)"><td>שחיקת משטח</td><td>0.1</td><td>1.6</td><td>0.2–0.8</td><td>שטוחים מדויקים</td></tr>
-<tr style="background:rgba(253,224,71,0.05)"><td>Burnishing</td><td>0.05</td><td>0.4</td><td>0.1–0.2</td><td>לחיצת פני השטח ← Ra נמוך</td></tr>
-<tr><td>חריטת גמר</td><td>0.4</td><td>3.2</td><td>0.8–1.6</td><td>fn נמוך, Wiper Insert</td></tr>
-<tr><td>כרסום גמר</td><td>0.4</td><td>3.2</td><td>0.8–1.6</td><td>ae קטן, fz נמוך</td></tr>
-<tr><td>Reaming</td><td>0.4</td><td>3.2</td><td>0.8–1.6</td><td>חורים H7</td></tr>
-<tr><td>Boring</td><td>0.2</td><td>1.6</td><td>0.4–0.8</td><td>Fine Boring ← 0.2</td></tr>
-<tr><td>חריטה רגילה</td><td>1.6</td><td>6.3</td><td>3.2</td><td>fn סטנדרטי</td></tr>
-<tr><td>כרסום רגיל</td><td>1.6</td><td>6.3</td><td>3.2</td><td>ae/fz סטנדרטי</td></tr>
-<tr style="background:rgba(74,222,128,0.05)"><td>קידוח</td><td>1.6</td><td>12.5</td><td>3.2–6.3</td><td>מקדח HSS/Carbide</td></tr>
-<tr style="background:rgba(74,222,128,0.05)"><td>חריטה גסה</td><td>3.2</td><td>25</td><td>6.3–12.5</td><td>ap/fn גבוהים</td></tr>
-<tr style="background:rgba(74,222,128,0.05)"><td>ניסור</td><td>6.3</td><td>25</td><td>12.5</td><td>חיתוך גלם</td></tr>
-<tr style="background:rgba(74,222,128,0.05)"><td>חיתוך להבה</td><td>12.5</td><td>50</td><td>25</td><td>Oxy-Fuel / Plasma</td></tr>
-<tr style="background:rgba(74,222,128,0.05)"><td>יציקת חול</td><td>12.5</td><td>50</td><td>25</td><td>Sand Casting</td></tr>
-<tr style="background:rgba(74,222,128,0.05)"><td>Die Casting</td><td>0.8</td><td>6.3</td><td>1.6–3.2</td><td>תבנית חדשה</td></tr>
-</table>
+<table style="font-size:11px;margin-top:6px"><tr><th>תהליך</th><th>Ra שכיח (μm)</th><th>Ra אפשרי (μm)</th></tr>
+<tr><td>סופרפיניש</td><td>⁦0.05–0.2⁩</td><td>⁦0.025–0.8⁩</td></tr>
+<tr><td>לאפינג</td><td><span style="white-space:nowrap">⁦0.2–0.4⁩</span></td><td>⁦0.025–0.8⁩</td></tr>
+<tr><td>ליטוש</td><td><span style="white-space:nowrap">⁦0.2–0.4⁩</span></td><td>⁦0.025–0.8⁩</td></tr>
+<tr><td>הונינג</td><td>⁦0.2–0.8⁩</td><td>⁦0.05–1.6⁩</td></tr>
+<tr><td>ליטוש אלקטרוליטי</td><td>⁦0.2–0.8⁩</td><td>⁦0.025–1.6⁩</td></tr>
+<tr><td>גלגול פני שטח (Burnishing)</td><td>⁦0.4⁩</td><td>⁦0.2–0.8⁩</td></tr>
+<tr><td>טמבלינג</td><td><span style="white-space:nowrap">⁦0.4–0.8⁩</span></td><td>⁦0.1–3.2⁩</td></tr>
+<tr><td>שחיקה</td><td>⁦0.2–1.6⁩</td><td>⁦0.05–6.3⁩</td></tr>
+<tr><td>חריטה וקידוח פנימי (Boring)</td><td>⁦0.8–6.3⁩</td><td>⁦0.05–25⁩</td></tr>
+<tr><td>כרסום</td><td>⁦1.6–6.3⁩</td><td>⁦0.4–25⁩</td></tr>
+<tr><td>קידוד (Reaming)</td><td>⁦1.6–3.2⁩</td><td>⁦0.8–6.3⁩</td></tr>
+<tr><td>ברוצ׳ינג</td><td>⁦1.6–3.2⁩</td><td>⁦0.8–6.3⁩</td></tr>
+<tr><td>קידוח</td><td><span style="white-space:nowrap">⁦3.2–6.3⁩</span></td><td>⁦1.6–12.5⁩</td></tr>
+<tr><td>EDM</td><td><span style="white-space:nowrap">⁦3.2–6.3⁩</span></td><td>⁦1.6–12.5⁩</td></tr>
+<tr><td>חיתוך לייזר</td><td>⁦1.6–6.3⁩</td><td>⁦0.4–6.3⁩</td></tr>
+<tr><td>ניסור</td><td>⁦3.2–25⁩</td><td>⁦1.6–50⁩</td></tr>
+<tr><td>חיתוך להבה</td><td>⁦25⁩</td><td>⁦12.5–50⁩</td></tr>
+<tr><td>יציקת חול</td><td>⁦25⁩</td><td>⁦12.5–50⁩</td></tr>
+<tr><td>יציקה מדויקת</td><td>⁦3.2⁩</td><td>⁦0.8–6.3⁩</td></tr>
+<tr><td>יציקת לחץ</td><td>⁦1.6⁩</td><td>⁦0.8–3.2⁩</td></tr>
+<tr><td>חישול</td><td>⁦6.3–12.5⁩</td><td>⁦3.2–25⁩</td></tr>
+<tr><td>שיחול</td><td>⁦1.6–3.2⁩</td><td>⁦0.8–12.5⁩</td></tr></table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">הטווחים לפי <a href="https://help.autodesk.com/cloudhelp/2020/ENU/Inventor-Help/files/GUID-AB89A817-38AB-4DC0-8594-54847FB0034B.htm" target="_blank" rel="noopener">Autodesk Inventor</a> ו-<a href="https://online.flippingbook.com/view/954192180/912" target="_blank" rel="noopener">Machinery's Handbook 31</a> (טבלת החספוס לפי תהליך). בתנאים מיוחדים מתקבלים גם ערכים מחוץ לטווח.</div>
+
 <a href="https://www.youtube.com/results?search_query=surface%20finish%20comparison%20machining%20processes%20Ra" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">חריטה — Ra לפי fn</div>
-<div style="font-size:11px;color:var(--muted);margin-bottom:6px">Ra ≈ fn² / (8×R_nose) × 1000</div>
-<table style="font-size:11px;margin-top:6px">
-<tr><th>fn (mm/rev)</th><th>R_nose 0.4mm</th><th>R_nose 0.8mm</th><th>R_nose 1.2mm</th></tr>
-<tr><td>0.05</td><td>0.39</td><td>0.20</td><td>0.13</td></tr>
-<tr><td>0.08</td><td>1.00</td><td>0.50</td><td>0.33</td></tr>
-<tr><td>0.10</td><td>1.56</td><td>0.78</td><td>0.52</td></tr>
-<tr><td>0.15</td><td>3.52</td><td>1.76</td><td>1.17</td></tr>
-<tr><td>0.20</td><td>6.25</td><td>3.13</td><td>2.08</td></tr>
-<tr><td>0.30</td><td>14.06</td><td>7.03</td><td>4.69</td></tr>
-</table>
-<div class="tip-box">▸ <b>Wiper Insert:</b> מכפיל fn בלי להעלות Ra!<br>▸ <b>R_nose גדול = Ra נמוך</b> ← אבל ↑Chatter בחומרים רכים<br>▸ <b>נוסחה:</b> Ra ≈ fn² / (8×Rε) × 1000 [μm]</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:6px">⁦Ra ≈ fn² / (32·Rε) × 1000⁩</div>
+<table style="font-size:11px;margin-top:6px"><tr><th>fn (mm/rev)</th><th>Rε 0.4 mm</th><th>Rε 0.8 mm</th><th>Rε 1.2 mm</th></tr>
+<tr><td>0.05</td><td>0.20</td><td>0.10</td><td>0.07</td></tr>
+<tr><td>0.08</td><td>0.50</td><td>0.25</td><td>0.17</td></tr>
+<tr><td>0.10</td><td>0.78</td><td>0.39</td><td>0.26</td></tr>
+<tr><td>0.15</td><td>1.76</td><td>0.88</td><td>0.59</td></tr>
+<tr><td>0.20</td><td>3.13</td><td>1.56</td><td>1.04</td></tr>
+<tr><td>0.30</td><td>7.03</td><td>3.52</td><td>2.34</td></tr></table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Ra תאורטי במיקרומטר. הנוסחאות: <a href="https://www.firgelliauto.com/blogs/engineering-calculators/surface-finish-calculator-theoretical-ra" target="_blank" rel="noopener">Firgelli</a>. החספוס בפועל גבוה יותר. Wiper: <a href="https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-achieve-good-component-quality-in-turning" target="_blank" rel="noopener">Sandvik Coromant</a>.</div>
+
+<div class="tip-box">▸ <b>Wiper Insert:</b> מכפיל fn בלי להעלות Ra!<br>▸ <b>R_nose גדול = Ra נמוך</b> ← אבל ↑Chatter בחומרים רכים<br>▸ <b>נוסחה:</b> ⁦Ra ≈ fn² / (32·Rε) × 1000⁩, וגובה מפסגה לעמק ⁦Rz ≈ fn² / (8·Rε) × 1000⁩ [μm]</div>
 <a href="https://www.youtube.com/results?search_query=turning%20surface%20finish%20feed%20rate%20Ra%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <div class="machine-card">
-<div class="mc-title" style="color:var(--yellow,#fde047)">כרסום — Ra לפי Step-Over</div>
+<div class="mc-title" style="color:var(--yellow,#fde047)">כרסום כדורי: גובה השיא לפי הצעד</div>
 <div style="font-size:11px;color:var(--muted);margin-bottom:6px">Ball End Mill — Scallop Height</div>
-<table style="font-size:11px;margin-top:6px">
-<tr><th>ae/D</th><th>Ball ⌀6</th><th>Ball ⌀10</th><th>Ball ⌀16</th></tr>
-<tr><td>0.05</td><td>Ra 0.3</td><td>Ra 0.2</td><td>Ra 0.1</td></tr>
-<tr><td>0.10</td><td>Ra 1.2</td><td>Ra 0.7</td><td>Ra 0.4</td></tr>
-<tr><td>0.20</td><td>Ra 4.7</td><td>Ra 2.8</td><td>Ra 1.8</td></tr>
-<tr><td>0.30</td><td>Ra 10.5</td><td>Ra 6.3</td><td>Ra 3.9</td></tr>
-</table>
+<table style="font-size:11px;margin-top:6px"><tr><th>ae/D</th><th>כדורי ⁦⌀6⁩</th><th>כדורי ⁦⌀10⁩</th><th>כדורי ⁦⌀16⁩</th></tr>
+<tr><td>0.05</td><td>h = 4</td><td>h = 6</td><td>h = 10</td></tr>
+<tr><td>0.10</td><td>h = 15</td><td>h = 25</td><td>h = 40</td></tr>
+<tr><td>0.20</td><td>h = 61</td><td>h = 101</td><td>h = 162</td></tr>
+<tr><td>0.30</td><td>h = 138</td><td>h = 230</td><td>h = 368</td></tr></table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">גובה השיא במיקרומטר, מחושב מ-⁦h = R − √(R² − (ae/2)²)⁩. זה המרחק משיא לעמק, לא Ra. ככל שהכלי גדול יותר, אותו צעד במילימטרים משאיר שיא נמוך יותר.</div>
+
 <div class="tip-box">▸ <b>Scallop Height = ae²/(8×R)</b><br>▸ כלי כדורי ⌀10: צעד צידי של 1 מ"מ משאיר שיא של 25 מיקרון, וצעד של 0.2 מ"מ משאיר 1 מיקרון</div>
 <a href="https://www.youtube.com/results?search_query=milling%20surface%20finish%20stepover%20Ra%20explained" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
@@ -357,8 +359,8 @@ html.light-mode .m-crater{fill:#a5672a}
 <div><span class="mc-badge b-green">מהיר</span><span class="mc-badge b-orange">סובייקטיבי</span></div>
 <div class="spec-row"><span class="spec-key">עקרון</span><span class="spec-val">השוואת משטח לדגמי התייחסות — ציפורן / עין</span></div>
 <div class="spec-row"><span class="spec-key">Ra Comparator</span><span class="spec-val">Rubert / GAR — 6 דגמים לפי תהליך</span></div>
-<div class="spec-row"><span class="spec-key">דיוק</span><span class="spec-val">±1 N-Grade — מספיק לבקרת קו</span></div>
-<div class="spec-row"><span class="spec-key">כלל הציפורן</span><span class="spec-val">Ra>1.6 = מרגיש. Ra<0.8 = חלק למגע</span></div>
+<div class="spec-row"><span class="spec-key">דיוק</span><span class="spec-val">מספיק לבקרת קו</span></div>
+<div class="spec-row"><span class="spec-key">כלל הציפורן</span><span class="spec-val">מורגש בציפורן: גס. לא מורגש: צריך מכשיר</span></div>
 <div class="tip-box">▸ <b>Comparator = בקרה מהירה בקו ייצור</b><br>▸ לא מחליף מדידה! רק Go/No-Go ראשוני<br>▸ דגם נפרד לכל תהליך: חריטה ≠ כרסום ≠ שחיקה</div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=surface%20roughness%20comparator%20visual%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
@@ -372,27 +374,17 @@ html.light-mode .m-crater{fill:#a5672a}
 
 <div class="machine-card" style="grid-column:span 2">
 <div class="mc-title" style="color:var(--yellow,#fde047)">Ra מומלץ לפי יישום הנדסי</div>
-<table style="font-size:11px;margin-top:6px">
-<tr><th>יישום</th><th>Ra (μm)</th><th>Rz (μm)</th><th>שיטה</th><th>הערות</th></tr>
-<tr><td>גלילים מסב</td><td>0.025–0.05</td><td>0.1–0.2</td><td>Superfinish</td><td>Rsk שלילי חובה</td></tr>
-<tr><td>ציר מסב</td><td>0.1–0.4</td><td>0.4–1.6</td><td>שחיקה</td><td>h5/h6 + Ra</td></tr>
-<tr><td>בית מסב</td><td>0.4–1.6</td><td>1.6–6.3</td><td>שחיקה / Boring</td><td>H7 + Ra</td></tr>
-<tr><td>פני שסתום (Seat)</td><td>0.05–0.2</td><td>0.2–0.8</td><td>לאפינג</td><td>Leak-tight!</td></tr>
-<tr><td>O-Ring Groove</td><td>0.4–0.8</td><td>1.6–3.2</td><td>חריטת גמר</td><td>Lay ⊥ לאטימה</td></tr>
-<tr><td>O-Ring מושב (Static)</td><td>0.2–0.8</td><td>0.8–3.2</td><td>שחיקה / חריטה</td><td>Ra 0.4 = בטוח</td></tr>
-<tr><td>O-Ring מושב (Dynamic)</td><td>0.1–0.4</td><td>0.4–1.6</td><td>שחיקה</td><td>Ra 0.2 אידיאלי</td></tr>
-<tr><td>גליל הידראולי</td><td>0.1–0.4</td><td>0.4–1.6</td><td>האנינג</td><td>Cross-Hatch Angle 45°</td></tr>
-<tr><td>גליל מנוע</td><td>0.2–0.8</td><td>0.8–3.2</td><td>האנינג</td><td>Plateau Honing</td></tr>
-<tr><td>התאמת לחץ H7/p6</td><td>0.4–0.8</td><td>1.6–3.2</td><td>שחיקה</td><td>Ra שני חלקים תואם</td></tr>
-<tr><td>התאמת הזזה H7/f7</td><td>0.4–1.6</td><td>1.6–6.3</td><td>שחיקה / חריטה</td><td>סיכה נדרשת</td></tr>
-<tr><td>גליל פנאומטי</td><td>0.1–0.4</td><td>0.4–1.6</td><td>האנינג / שחיקה</td><td>Chrome plated ID</td></tr>
-<tr><td>שטוח Gasket</td><td>1.6–3.2</td><td>6.3–12.5</td><td>כרסום / חריטה</td><td>Gasket מפצה</td></tr>
-<tr><td>Metal-to-Metal Seal</td><td>0.2–0.4</td><td>0.8–1.6</td><td>שחיקה</td><td>בלי Gasket!</td></tr>
-<tr><td>Flange Face (RF)</td><td>3.2–6.3</td><td>12.5–25</td><td>חריטה</td><td>ASME B16.5 — Serrated Finish</td></tr>
-<tr><td>חוט הברגה</td><td>1.6–3.2</td><td>6.3–12.5</td><td>חריטה / ארבול</td><td>כללי</td></tr>
-<tr><td>שן של גלגל שיניים</td><td>0.4–1.6</td><td>1.6–6.3</td><td>שחיקה / Shaving</td><td>תלוי AGMA Quality</td></tr>
-<tr><td>מגלש מדריכי CNC</td><td>0.2–0.8</td><td>0.8–3.2</td><td>שחיקה</td><td>+ Turcite/Scraped</td></tr>
-</table>
+<table style="font-size:11px;margin-top:6px"><tr><th>יישום</th><th>Ra (μm)</th><th>הערות</th></tr>
+<tr><td>ציר בתושבת מסב</td><td><span style="white-space:nowrap">⁦≤ 0.8⁩</span></td><td>מסב גדול: עד ⁦1.6⁩</td></tr>
+<tr><td>קדח בית מסב</td><td><span style="white-space:nowrap">⁦≤ 1.6⁩</span></td><td>מסב גדול: עד ⁦3.2⁩</td></tr>
+<tr><td>אטם O-Ring סטטי, נוזל</td><td><span style="white-space:nowrap">⁦≤ 0.8⁩</span></td><td>סימני עיבוד לאורך החריץ</td></tr>
+<tr><td>אטם O-Ring פנים, גז</td><td><span style="white-space:nowrap">⁦≤ 0.4⁩</span></td><td>סימני עיבוד מעגליים</td></tr>
+<tr><td>אטם מתכת, מים ושמן</td><td><span style="white-space:nowrap">⁦0.4–1.6⁩</span></td><td>סימני עיבוד מעגליים</td></tr>
+<tr><td>אטם מתכת, אוויר ודלק</td><td><span style="white-space:nowrap">⁦0.4–0.8⁩</span></td><td></td></tr>
+<tr><td>אטם מתכת, הליום ומימן</td><td><span style="white-space:nowrap">⁦0.2–0.4⁩</span></td><td></td></tr>
+<tr><td>פני פלנג׳ RF</td><td><span style="white-space:nowrap">⁦3.2–6.3⁩</span></td><td>גימור מחורץ, ASME B16.5</td></tr></table>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">מסבים: <a href="https://koyo.jtekt.co.jp/en/support/bearing-knowledge/14-1000.html" target="_blank" rel="noopener">Koyo</a>; O-Ring: <a href="https://www.parker.com/us/en/divisions/o-ring-and-engineered-seals-division/resources/oring-ehandbook/static-oring-sealing.html" target="_blank" rel="noopener">Parker</a>; אטם מתכת: <a href="https://www.parker.com/content/dam/Parker-com/Literature/Composite-Sealing-Systems-Division/metal-seal-ehandbook/Installation_Guidelines.pdf" target="_blank" rel="noopener">Parker</a>; פלנג׳: <a href="https://blog.projectmaterials.com/quick-answers/flanges/flange-surface-finish-requirements/" target="_blank" rel="noopener">Projectmaterials</a>. ליישום שלא מופיע כאן, קובעת הדרישה בשרטוט או בקטלוג היצרן.</div>
+
 <a href="https://www.youtube.com/results?search_query=surface%20roughness%20requirements%20engineering%20applications" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#ff0000;color:#fff;text-decoration:none;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700">🔎 חיפוש ב-YouTube</a></div>
 
 <!-- RFM:start -->
@@ -433,7 +425,7 @@ html.light-mode .m-crater{fill:#a5672a}
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">כרסום — שיפור Ra</div>
 <div class="spec-row"><span class="spec-key">↓ fz</span><span class="spec-val">הזנה לשן נמוכה = ↓Ra</span></div>
-<div class="spec-row"><span class="spec-key">↓ ae (Step-Over)</span><span class="spec-val">ae/D=0.05 במקום 0.2 = ↓Ra ×4 (Ball Mill)</span></div>
+<div class="spec-row"><span class="spec-key">↓ ae (Step-Over)</span><span class="spec-val">צעד קטן פי 4 מוריד את גובה השיא פי 16 (כרסום כדורי)</span></div>
 <div class="spec-row"><span class="spec-key">↑ z (מספר שיניים)</span><span class="spec-val">4-Flute במקום 2 = ↓fz באותו Vf</span></div>
 <div class="spec-row"><span class="spec-key">Climb Milling</span><span class="spec-val">תמיד Climb ← ↓Ra vs. Conventional</span></div>
 <div class="spec-row"><span class="spec-key">Spring Pass</span><span class="spec-val">מעבר נוסף בלי Feed = ↓Ra (Deflection)</span></div>
@@ -443,8 +435,8 @@ html.light-mode .m-crater{fill:#a5672a}
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">שחיקה — שיפור Ra</div>
-<div class="spec-row"><span class="spec-key">↓ Infeed</span><span class="spec-val">0.005mm/pass Finishing vs 0.02mm Roughing</span></div>
-<div class="spec-row"><span class="spec-key">Spark Out</span><span class="spec-val">3–5 מעברים ללא Feed ← ← חובה ל-Ra נמוך!</span></div>
+<div class="spec-row"><span class="spec-key">↓ Infeed</span><span class="spec-val">גמר כ-⁦0.005 mm⁩ למעבר, חספוס ⁦0.01–0.025 mm⁩ (<a href="https://online.flippingbook.com/view/954192180/1417" target="_blank" rel="noopener">Machinery's Handbook 31</a>)</span></div>
+<div class="spec-row"><span class="spec-key">Spark Out</span><span class="spec-val">מעברים בלי הזנה בסוף השחיקה</span></div>
 <div class="spec-row"><span class="spec-key">Dress Wheel</span><span class="spec-val">גלגל מכויל = Ra נמוך. Diamond Single Point</span></div>
 <div class="spec-row"><span class="spec-key">Fine Grit</span><span class="spec-val">F120 → F220 ← ↓Ra (אבל ↓MRR)</span></div>
 <div class="spec-row"><span class="spec-key">Coolant</span><span class="spec-val">חובה! ← מניעת Thermal Damage ו-Grinding Burn</span></div>
@@ -454,12 +446,12 @@ html.light-mode .m-crater{fill:#a5672a}
 
 <div class="machine-card">
 <div class="mc-title" style="color:var(--yellow,#fde047)">תהליכי גמר מיוחדים</div>
-<div class="spec-row"><span class="spec-key">Burnishing</span><span class="spec-val">לחיצת גלגלת/כדור ← משטח Ra 0.05–0.2 ללא הסרת חומר</span></div>
-<div class="spec-row"><span class="spec-key">Tumbling</span><span class="spec-val">תוף מסתובב עם Media ← ← Deburr + Ra 0.4–1.6</span></div>
+<div class="spec-row"><span class="spec-key">Burnishing</span><span class="spec-val">לחיצת גלגלת או כדור, בלי הסרת חומר. ⁦Ra 0.2–0.8⁩</span></div>
+<div class="spec-row"><span class="spec-key">Tumbling</span><span class="spec-val">תוף מסתובב עם Media, להסרת שבבים ולגימור. ⁦Ra 0.4–0.8⁩</span></div>
 <div class="spec-row"><span class="spec-key">Shot Peening</span><span class="spec-val">↑Ra (מחספס!) אבל ↑↑חיי עייפות</span></div>
-<div class="spec-row"><span class="spec-key">Electropolish</span><span class="spec-val">חומצה + זרם ← Ra 0.1–0.4 — נירוסטה בלבד</span></div>
-<div class="spec-row"><span class="spec-key">Bead Blasting</span><span class="spec-val">חרוזי זכוכית ← Ra אחיד 1.6–3.2, מראה מט</span></div>
-<div class="spec-row"><span class="spec-key">Vapor Honing</span><span class="spec-val">מים + Media ← Ra 0.4–1.6, ← ← אחיד ועדין</span></div>
+<div class="spec-row"><span class="spec-key">Electropolish</span><span class="spec-val">חומצה וזרם. בעיקר לנירוסטה. ⁦Ra 0.2–0.8⁩</span></div>
+<div class="spec-row"><span class="spec-key">Bead Blasting</span><span class="spec-val">חרוזי זכוכית, מראה מט אחיד</span></div>
+<div class="spec-row"><span class="spec-key">Vapor Honing</span><span class="spec-val">מים ו-Media, גימור אחיד ועדין</span></div>
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=surface+finish+improvement+burnishing+electropolish+tumbling+deburr" target="_blank">🔎 חיפוש ב-YouTube</a>
 </div>
 

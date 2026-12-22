@@ -268,17 +268,23 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="cg">
   <div><label>Vc — מהירות חיתוך (m/min)</label>
   <select id="m-vc-mat" onchange="calcMachining()">
-    <option value="80">פלדה C45 — 80</option><option value="120">פלדה 4140 Q&T — 120</option>
-    <option value="200">SS 304 — 200</option><option value="400">Al 6061 — 400</option>
-    <option value="60">Ti-6Al-4V — 60</option><option value="150">Cast Iron GCI — 150</option>
+    <option value="200">פלדה S235/C45 — 200</option>
+    <option value="120">פלדה משופרת 4140 — 120</option>
+    <option value="130">נירוסטה 304/316 — 130</option>
+    <option value="300">אלומיניום 6061 — 300</option>
+    <option value="200">ברזל יציקה אפור — 200</option>
+    <option value="35">Ti-6Al-4V — 35</option>
+    <option value="25">Inconel 718 — 25</option>
     <option value="custom">מותאם אישית →</option>
   </select></div>
-  <div><label>Vc מותאם (m/min)</label><input id="m-vc" type="number" value="120" oninput="calcMachining()"></div>
+  <div><label>Vc מותאם (m/min)</label><input id="m-vc" type="number" value="200" oninput="document.getElementById('m-vc-mat').value='custom';calcMachining()"></div>
   <div><label>D — קוטר כלי/חומר (mm)</label><input id="m-d" type="number" value="50" oninput="calcMachining()"></div>
   <div><label>fn — הזנה לסיבוב (mm/rev)</label><input id="m-fn" type="number" value="0.2" step="0.05" oninput="calcMachining()"></div>
   <div><label>ap — עומק חיתוך (mm)</label><input id="m-ap" type="number" value="2" step="0.5" oninput="calcMachining()"></div>
 </div>
 <div class="res" id="m-res1">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Vc: תחתית טווח החספוס בחריטה בקרביד מצופה, לפי <a href="https://metronq.com/en/cutting-parameters-calculator" target="_blank" rel="noopener">MetronQ</a>. לכרסום ולקידוח המהירויות שונות: הטבלה בדף <a href="/machining.html">עיבוד שבבי</a>.</div>
+
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=cutting%20speed%20RPM%20formula%20turning%20milling%20calculation" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -398,6 +404,8 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>Rε — רדיוס חוד הכלי (mm)</label><input id="raf-r" type="number" value="0.8" step="0.1" oninput="calcRaFinish()"></div>
 </div>
 <div class="res" id="raf-result">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">ערך תאורטי, לפי <a href="https://www.firgelliauto.com/blogs/engineering-calculators/surface-finish-calculator-theoretical-ra" target="_blank" rel="noopener">Firgelli</a>. החספוס בפועל גבוה יותר. Wiper: <a href="https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-achieve-good-component-quality-in-turning" target="_blank" rel="noopener">Sandvik Coromant</a>.</div>
+
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=turning%20surface%20finish%20Ra%20theoretical%20formula%20feed%20nose%20radius" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -405,15 +413,17 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="mc-title" style="color:var(--yellow,#fde047)">9 · חיי כלי עיבוד (Tool Life — Taylor)</div>
 <div style="font-size:11px;color:var(--muted);margin-bottom:6px">נוסחת טיילור: V×T^n = C — חיי כלי צפויים לפי מהירות חיתוך</div>
 <div class="cg">
-  <div><label>V — מהירות חיתוך נבחרת (m/min)</label><input id="tl-v" type="number" value="120" step="5" oninput="calcToolLife()"></div>
-  <div><label>C — קבוע טיילור (m/min)</label><input id="tl-c" type="number" value="350" step="10" oninput="calcToolLife()"></div>
-  <div><label>n — מעריך טיילור</label><select id="tl-n" onchange="calcToolLife()">
+  <div><label>V — מהירות חיתוך נבחרת (m/min)</label><input id="tl-v" type="number" value="200" step="5" oninput="calcToolLife()"></div>
+  <div><label>C — קבוע טיילור (m/min)</label><input id="tl-c" type="number" value="500" step="10" oninput="calcToolLife()"></div>
+  <div><label>n — מעריך טיילור</label><select id="tl-n" onchange="document.getElementById('tl-c').value={'0.125':70,'0.25':500,'0.6':3000}[this.value];calcToolLife()">
     <option value="0.125">HSS (n≈0.125)</option>
     <option value="0.25" selected>קרביד (n≈0.25)</option>
-    <option value="0.4">קרמיקה (n≈0.4)</option>
+    <option value="0.6">קרמיקה (n≈0.6)</option>
   </select></div>
 </div>
 <div class="res" id="tl-result">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">ערכי n ו-C לפלדה, לפי Groover (<a href="https://www.scribd.com/presentation/471107308/Machining-2-ppt" target="_blank" rel="noopener">טבלה</a>, <a href="https://www.egr.msu.edu/~pkwon/me478/cuttingtool.pdf" target="_blank" rel="noopener">Michigan State</a>). C משתנה מאוד לפי החומר, הציפוי וההזנה. לתכנון אמיתי מודדים או לוקחים מיצרן הכלי.</div>
+
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=Taylor%20tool%20life%20equation%20machining%20explained" target="_blank" rel="noopener">🔎 חיפוש ב-YouTube</a>
 </div>
 
@@ -485,10 +495,10 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
     <option value="ngrade">דרגת N (N1-N12)</option>
   </select></div>
   <div id="cx-sc-input-wrap"><label>ערך</label><input id="cx-sc-value" type="number" value="1.6" step="0.05" data-cx-input="calcSurfConv()" oninput="cxR(this,event)"></div>
-  <div><label>יחס Rz/Ra (לפי תהליך)</label><select id="cx-sc-ratio" data-cx-change="calcSurfConv()" onchange="cxR(this,event)">
-    <option value="4">שחיקה / ליטוש (×4)</option>
-    <option value="5.5" selected>כרסום / קידוח (×5.5, ברירת מחדל)</option>
-    <option value="7">חריטה (×7)</option>
+  <div><label>יחס Rz/Ra (הערכה)</label><select id="cx-sc-ratio" data-cx-change="calcSurfConv()" onchange="cxR(this,event)">
+    <option value="4">×4 (קצה תחתון)</option>
+    <option value="5.5" selected>×5.5 (אמצע הטווח)</option>
+    <option value="7">×7 (קצה עליון)</option>
   </select></div>
 </div>
 </div>
@@ -500,7 +510,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 </div>
 
-<div class="tip-box" style="margin-top:10px">▸ היחס Rz/Ra משתנה בין 4 (שחיקה/ליטוש, פרופיל אחיד) ל-7 (חריטה/כרסום, סימני כלי בולטים) — בחר לפי תהליך העיבוד בפועל לדיוק מרבי<br>▸ Rq (RMS) תמיד גבוה קצת מ-Ra (יחס ~1.11) — כי RMS מדגיש חריגות קיצוניות יותר מממוצע חשבוני<br>▸ דרגת N (N1-N12) היא סיווג ISO 1302 שמקבץ טווחי Ra — לא המרה מדויקת אלא "החלק" הקרוב ביותר</div>
+<div class="tip-box" style="margin-top:10px">▸ היחס Rz/Ra נע בדרך כלל בין 4 ל-7, ואין המרה מדויקת. כשהדרישה היא ב-Rz, מודדים Rz (<a href="https://mmsonline.com/columns/surface-texture-from-ra-to-rz" target="_blank" rel="noopener">Modern Machine Shop</a>)<br>▸ Rq (RMS) תמיד גבוה קצת מ-Ra (יחס ~1.11) — כי RMS מדגיש חריגות קיצוניות יותר מממוצע חשבוני<br>▸ דרגת N (N1-N12) היא סיווג ISO 1302 שמקבץ טווחי Ra — לא המרה מדויקת אלא "החלק" הקרוב ביותר</div>
 </div>
 </div>
 </div>
@@ -2820,7 +2830,7 @@ function calcPressFit(){
 
 function calcToolLife(){
   const v=parseFloat(document.getElementById('tl-v').value)||120;
-  const c=parseFloat(document.getElementById('tl-c').value)||350;
+  const c=parseFloat(document.getElementById('tl-c').value)||500;
   const n=parseFloat(document.getElementById('tl-n').value)||0.25;
   const T = Math.pow(c/v, 1/n);
   let status, color;

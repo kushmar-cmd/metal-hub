@@ -43,8 +43,8 @@
 
   /* ---------- worked turning example ---------- */
   var MATS = {
-    s235: { name: T('S235, פלדת פחמן', 'S235, carbon steel'), kc1: 1500, mc: 0.25, vlo: 80, vhi: 120 },
-    ss304: { name: T('נירוסטה 304/316', 'Stainless 304/316'), kc1: 2800, mc: 0.21, vlo: 40, vhi: 70 }
+    s235: { name: T('S235, פלדת פחמן', 'S235, carbon steel'), kc1: 1500, mc: 0.25, vlo: 200, vhi: 330 },
+    ss304: { name: T('נירוסטה 304/316', 'Stainless 304/316'), kc1: 2800, mc: 0.21, vlo: 130, vhi: 220 }
   };
   function r(x, d) { return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
   function fl(lb, f) { return '<div class="ex-fl">' + (lb ? '<span class="ex-lb">' + lb + '</span>' : '') + '<span class="ex-f">' + f + '</span></div>'; }

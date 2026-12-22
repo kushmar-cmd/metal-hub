@@ -264,17 +264,23 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="cg">
   <div><label>Vc — Cutting Speed (m/min)</label>
   <select id="m-vc-mat" onchange="calcMachining()">
-    <option value="80">Steel C45 — 80</option><option value="120">Steel 4140 Q&amp;T — 120</option>
-    <option value="200">SS 304 — 200</option><option value="400">Al 6061 — 400</option>
-    <option value="60">Ti-6Al-4V — 60</option><option value="150">Cast Iron GCI — 150</option>
+    <option value="200">Steel S235/C45 — 200</option>
+    <option value="120">Q&amp;T steel 4140 — 120</option>
+    <option value="130">Stainless 304/316 — 130</option>
+    <option value="300">Aluminum 6061 — 300</option>
+    <option value="200">Gray cast iron — 200</option>
+    <option value="35">Ti-6Al-4V — 35</option>
+    <option value="25">Inconel 718 — 25</option>
     <option value="custom">Custom →</option>
   </select></div>
-  <div><label>Custom Vc (m/min)</label><input id="m-vc" type="number" value="120" oninput="calcMachining()"></div>
+  <div><label>Custom Vc (m/min)</label><input id="m-vc" type="number" value="200" oninput="document.getElementById('m-vc-mat').value='custom';calcMachining()"></div>
   <div><label>D — Tool/Material Diameter (mm)</label><input id="m-d" type="number" value="50" oninput="calcMachining()"></div>
   <div><label>fn — Feed per Rev (mm/rev)</label><input id="m-fn" type="number" value="0.2" step="0.05" oninput="calcMachining()"></div>
   <div><label>ap — Depth of Cut (mm)</label><input id="m-ap" type="number" value="2" step="0.5" oninput="calcMachining()"></div>
 </div>
 <div class="res" id="m-res1">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Vc: bottom of the roughing range for turning with coated carbide, per <a href="https://metronq.com/en/cutting-parameters-calculator" target="_blank" rel="noopener">MetronQ</a>. Milling and drilling differ: see the table on the <a href="/en/machining.html">Machining</a> page.</div>
+
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=cutting%20speed%20RPM%20formula%20turning%20milling%20calculation" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -394,6 +400,8 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div><label>Rε — Tool Nose Radius (mm)</label><input id="raf-r" type="number" value="0.8" step="0.1" oninput="calcRaFinish()"></div>
 </div>
 <div class="res" id="raf-result">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">Theoretical value, per <a href="https://www.firgelliauto.com/blogs/engineering-calculators/surface-finish-calculator-theoretical-ra" target="_blank" rel="noopener">Firgelli</a>. Actual roughness is higher. Wiper: <a href="https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-achieve-good-component-quality-in-turning" target="_blank" rel="noopener">Sandvik Coromant</a>.</div>
+
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=turning%20surface%20finish%20Ra%20theoretical%20formula%20feed%20nose%20radius" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -401,15 +409,17 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="mc-title" style="color:var(--yellow,#fde047)">9 · Tool Life (Taylor Equation)</div>
 <div style="font-size:11px;color:var(--muted);margin-bottom:6px">V×T^n = C — expected tool life from cutting speed</div>
 <div class="cg">
-  <div><label>V — Selected Cutting Speed (m/min)</label><input id="tl-v" type="number" value="120" step="5" oninput="calcToolLife()"></div>
-  <div><label>C — Taylor Constant (m/min)</label><input id="tl-c" type="number" value="350" step="10" oninput="calcToolLife()"></div>
-  <div><label>n — Taylor Exponent</label><select id="tl-n" onchange="calcToolLife()">
+  <div><label>V — Selected Cutting Speed (m/min)</label><input id="tl-v" type="number" value="200" step="5" oninput="calcToolLife()"></div>
+  <div><label>C — Taylor Constant (m/min)</label><input id="tl-c" type="number" value="500" step="10" oninput="calcToolLife()"></div>
+  <div><label>n — Taylor Exponent</label><select id="tl-n" onchange="document.getElementById('tl-c').value={'0.125':70,'0.25':500,'0.6':3000}[this.value];calcToolLife()">
     <option value="0.125">HSS (n≈0.125)</option>
     <option value="0.25" selected>Carbide (n≈0.25)</option>
-    <option value="0.4">Ceramic (n≈0.4)</option>
+    <option value="0.6">Ceramic (n≈0.6)</option>
   </select></div>
 </div>
 <div class="res" id="tl-result">—</div>
+<div class="mh-src" style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px;border-top:1px solid var(--border);padding-top:6px">n and C for steel, per Groover (<a href="https://www.scribd.com/presentation/471107308/Machining-2-ppt" target="_blank" rel="noopener">table</a>, <a href="https://www.egr.msu.edu/~pkwon/me478/cuttingtool.pdf" target="_blank" rel="noopener">Michigan State</a>). C varies widely with material, coating and feed. For real planning, measure it or take it from the tool maker.</div>
+
 <a class="yt-btn" href="https://www.youtube.com/results?search_query=Taylor%20tool%20life%20equation%20machining%20explained" target="_blank" rel="noopener">🔎 Search YouTube</a>
 </div>
 
@@ -481,10 +491,10 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
     <option value="ngrade">N-Grade (N1-N12)</option>
   </select></div>
   <div id="cx-sc-input-wrap"><label>Value</label><input id="cx-sc-value" type="number" value="1.6" step="0.05" data-cx-input="calcSurfConv()" oninput="cxR(this,event)"></div>
-  <div><label>Rz/Ra Ratio (by process)</label><select id="cx-sc-ratio" data-cx-change="calcSurfConv()" onchange="cxR(this,event)">
-    <option value="4">Grinding / Lapping (×4)</option>
-    <option value="5.5" selected>Milling / Drilling (×5.5, default)</option>
-    <option value="7">Turning (×7)</option>
+  <div><label>Rz/Ra ratio (estimate)</label><select id="cx-sc-ratio" data-cx-change="calcSurfConv()" onchange="cxR(this,event)">
+    <option value="4">×4 (low end)</option>
+    <option value="5.5" selected>×5.5 (mid-range)</option>
+    <option value="7">×7 (high end)</option>
   </select></div>
 </div>
 </div>
@@ -496,7 +506,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 </div>
 
-<div class="tip-box" style="margin-top:10px">▸ The Rz/Ra ratio varies from 4 (grinding/lapping, uniform profile) to 7 (turning/milling, prominent tool marks) — select by actual process for best accuracy<br>▸ Rq (RMS) is always slightly higher than Ra (ratio ~1.11) — because RMS emphasizes extreme deviations more than the arithmetic mean<br>▸ N-Grade (N1-N12) is an ISO 1302 classification that groups Ra ranges — not an exact conversion, just the nearest "bucket"</div>
+<div class="tip-box" style="margin-top:10px">▸ The Rz/Ra ratio is usually between 4 and 7, with no exact conversion. If Rz is specified, measure Rz (<a href="https://mmsonline.com/columns/surface-texture-from-ra-to-rz" target="_blank" rel="noopener">Modern Machine Shop</a>)<br>▸ Rq (RMS) is always slightly higher than Ra (ratio ~1.11) — because RMS emphasizes extreme deviations more than the arithmetic mean<br>▸ N-Grade (N1-N12) is an ISO 1302 classification that groups Ra ranges — not an exact conversion, just the nearest "bucket"</div>
 </div>
 </div>
 </div>
@@ -2817,7 +2827,7 @@ function calcPressFit(){
 
 function calcToolLife(){
   const v=parseFloat(document.getElementById('tl-v').value)||120;
-  const c=parseFloat(document.getElementById('tl-c').value)||350;
+  const c=parseFloat(document.getElementById('tl-c').value)||500;
   const n=parseFloat(document.getElementById('tl-n').value)||0.25;
   const T = Math.pow(c/v, 1/n);
   let status, color;
@@ -3501,7 +3511,7 @@ if(document.readyState==='complete')run();else window.addEventListener('load',ru
 </script>
 <script src="/analytics.js" defer></script>
 <script src="/menu.js?v=13" defer></script><script src="/gsearch.js?v=4" defer></script>
-<script src="/en/search.js?v=17" defer></script>
+<script src="/en/search.js?v=18" defer></script>
 <script src="/a11y.js?v=6" defer></script>
 <script src="/a11y-fix.js?v=8" defer></script>
 <script src="/fasteners-calc.js?v=1" defer></script>
