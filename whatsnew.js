@@ -32,8 +32,8 @@
      "u": "seals.html"
     },
     {
-     "he": "מקורות: נבדקו כל קישורי המקור באתר, ו-⁦114⁩ קישורים שבורים טופלו: רובם הוחלפו בכתובת חדשה, בעותק שמור או במקור אחר",
-     "en": "Sources: every source link on the site was checked, and 114 broken links were handled: most were replaced with a new address, an archived copy or another source"
+     "he": "מקורות: נבדקו כל קישורי המקור באתר, ו-⁦149⁩ קישורים שבורים טופלו: רובם הוחלפו בכתובת חדשה, בעותק שמור או במקור אחר",
+     "en": "Sources: every source link on the site was checked, and 149 broken links were handled: most were replaced with a new address, an archived copy or another source"
     },
     {
      "he": "מקורות: ⁦27⁩ קישורים לאתרי העלאת מסמכים הוחלפו במקורות יציבים, כמו ⁦KHK⁩, ⁦DeFelsko⁩, ⁦TWI⁩ ו-⁦Machinery's Handbook⁩",
