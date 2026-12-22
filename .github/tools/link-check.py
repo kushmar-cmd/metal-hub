@@ -9,9 +9,12 @@
   DEAD     הדף לא קיים (404, 410) או שהאתר עצמו לא קיים
   SOFT     הדף נפתח, אבל הועבר לדף הבית או שהכותרת אומרת "לא נמצא"
   UNCLEAR  האתר חסם את הבדיקה, לא ענה או החזיר תקלה. זה לא אומר שהקישור שבור
+לכל קישור DEAD או SOFT מודפסת גם הצעה להחלפה, אם נמצאה:
+  VARIANT  אותה כתובת עם www או בלי www, שנפתחת
+  ARCHIVE  העותק השמור האחרון של אותו דף ב-Internet Archive, אחרי שנפתח ונבדק
 קישורי YouTube וקישורים לאתר עצמו לא נבדקים.
 """
-import collections, glob, html, os, re, socket, ssl, sys, time, urllib.error, urllib.parse, urllib.request
+import collections, glob, html, json, os, re, socket, ssl, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 SKIP = re.compile(r'youtube\.com|youtu\.be|kushmar\.com|fonts\.g|wa\.me')
 UA = 'Mozilla/5.0 (compatible; METAL HUB source link check; +https://metal.kushmar.com)'
@@ -64,6 +67,31 @@ def one(u):
         time.sleep(4)
     return 'UNCLEAR', err, u
 
+def fetch(u):
+    req = urllib.request.Request(u, headers={'User-Agent': UA})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read()
+
+def rescue(u):
+    p = urllib.parse.urlsplit(u)
+    v = u.replace('://www.', '://', 1) if p.netloc.lower().startswith('www.') else u.replace('://', '://www.', 1)
+    if one(v)[0] == 'OK':
+        return 'VARIANT', v, ''
+    for attempt in range(3):
+        try:
+            rows = json.loads(fetch('https://web.archive.org/cdx/search/cdx?output=json&filter=statuscode:200&limit=-4&fl=timestamp,original,mimetype,length&url=' + urllib.parse.quote(u, safe='')) or b'[]')
+            for ts, orig, mime, size in reversed(rows[1:]):
+                snap = 'https://web.archive.org/web/%s/%s' % (ts, orig)
+                k, why, final = one(snap)
+                if k == 'OK':
+                    t = re.search(rb'<title[^>]*>(.*?)</title>', fetch(quote(snap))[:80000], re.S | re.I) if 'html' in mime else None
+                    return 'ARCHIVE', snap, mime + ' ' + size + ' ' + (re.sub(r'\s+', ' ', t.group(1).decode('utf-8', 'replace')).strip()[:110] if t else '')
+                time.sleep(3)
+            return 'NONE', '', '%d snapshots' % max(0, len(rows) - 1)
+        except Exception as e:
+            err = str(e)[:80]; time.sleep(15)
+    return 'NONE', '', err
+
 def host(us):
     out = []
     for u in us:
@@ -91,6 +119,10 @@ if __name__ == '__main__':
     for u, k, why, final in sorted(res, key=lambda r: (r[1], r[0])):
         if k != 'OK':
             print('\t'.join((k, why, u, ','.join(sorted(f for f in d[u] if not f.startswith('en/')) or sorted(d[u])), '' if final == u else final)))
+    bad = [r[0] for r in sorted(res) if r[1] in ('DEAD', 'SOFT')]
+    with ThreadPoolExecutor(2) as ex:
+        for u, r in zip(bad, ex.map(rescue, bad)):
+            print('\t'.join((r[0], u, r[1], r[2])), flush=True)
     line = 'Summary: ' + ', '.join('%s %d' % x for x in sorted(c.items()))
     print(line)
     if os.environ.get('GITHUB_STEP_SUMMARY'):
