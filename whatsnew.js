@@ -8,6 +8,33 @@
  "d": "2026-12-23",
  "g": [
 {
+ "he": "חלון הגדלה חי בדגמי העיבוד בניצוץ (⁦EDM⁩)",
+ "en": "A live magnifier in the spark erosion (EDM) models",
+ "u": "machines.html",
+ "items": [
+  {
+   "he": "חיתוך חוט: החוט בתוך החריץ, הניצוצות, המכתשים והפינה הפנימית המעוגלת",
+   "en": "Wire EDM: the wire in its kerf, the sparks, the craters and the rounded inside corner",
+   "u": "machine-wire-edm.html"
+  },
+  {
+   "he": "שיקוע: מרווח הניצוץ בשמן, קפיצות השטיפה וגימור באורביט",
+   "en": "Sinker EDM: the spark gap in oil, the flushing jumps and the orbiting finish",
+   "u": "machine-sinker-edm.html"
+  },
+  {
+   "he": "קידוח בניצוץ: קצה הצינור בתוך הקרביד, עד הפריצה בצד השני",
+   "en": "EDM hole drilling: the tip of the tube inside the carbide, up to the breakthrough on the other side",
+   "u": "machine-edm-hole-drilling.html"
+  },
+  {
+   "he": "⁦ECM⁩: החלק מתמוסס ליונים, והמרווח מתייצב",
+   "en": "ECM: the part dissolves into ions, and the gap settles",
+   "u": "machine-ecm.html"
+  }
+ ]
+},
+{
  "he": "חלון הגדלה חי בדגמי הייצור התוספתי",
  "en": "A live magnifier in the additive manufacturing models",
  "u": "machines.html",
