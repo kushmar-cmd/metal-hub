@@ -721,6 +721,18 @@
       "u": "machine-black-oxide-line.html"
      }
     ]
+   },
+   {
+    "he": "דגם שנבנה מחדש",
+    "en": "A rebuilt model",
+    "items": [
+     {
+      "he": "כרסומת 3 צירים: הדגם נבנה מחדש לפי Haas VF-2SS, עם מעטה שנפתח, מחליף כלים של 30 כיסים, כיסויי מסילות, מסוע שבבים וחתך ספינדל מעודכן",
+      "en": "3-axis mill: the model is rebuilt after the Haas VF-2SS, with an enclosure that opens, a 30-pocket tool changer, way covers, a chip auger and an updated spindle section",
+      "u": "machine-vmc-3axis.html"
+     }
+    ],
+    "u": "machines.html"
    }
   ]
  },
