@@ -8,6 +8,53 @@
  "d": "2026-12-23",
  "g": [
 {
+ "he": "חלון הגדלה חי ב-8 דגמי ההשחזה",
+ "en": "A live magnifier in the 8 grinding models",
+ "u": "machines.html",
+ "items": [
+  {
+   "he": "השחזה עגולה: כל גרגר חותך שבב, והשבבים נעשים דקים מהזנה גסה ועד ⁦spark-out⁩. ביישור היהלום חושף גרגרים חדים",
+   "en": "Cylindrical grinding: every grain cuts a chip, and the chips get thinner from rough infeed to spark-out. In dressing the diamond exposes sharp grains",
+   "u": "machine-cyl-grinder.html"
+  },
+  {
+   "he": "השחזה שטוחה: שכבה אחרי שכבה, ומה קורה לחלק עקום על שולחן מגנטי. תוקן גם כיוון הניצוצות: הם תמיד עפים לאותו צד",
+   "en": "Surface grinding: layer after layer, and what happens to a bowed part on a magnetic chuck. The sparks were corrected too: they always fly to the same side",
+   "u": "machine-surface-grinder.html"
+  },
+  {
+   "he": "הונינג: קווי ההצלבה נוצרים, והשיאים נחתכים בגמר",
+   "en": "Honing: the crosshatch appears, and the peaks are cut in the finish",
+   "u": "machine-honing.html"
+  },
+  {
+   "he": "לפינג: גרגרים חופשיים מתגלגלים בין החלק לפלטה, ופסי האור מראים את המישוריות",
+   "en": "Lapping: loose grains roll between the part and the plate, and the light bands show the flatness",
+   "u": "machine-lapping.html"
+  },
+  {
+   "he": "השחזה ללא מרכזים: החלק מתעגל כשהוא מעל קו המרכזים, ונשאר עם בליטות כשהוא עליו",
+   "en": "Centerless grinding: the part gets round above the line of centres, and keeps its lobes on the line",
+   "u": "machine-centerless-grinder.html"
+  },
+  {
+   "he": "השחזת כלים: החריץ, השחרור וחריץ הקצה נוצרים בחתך הכלי",
+   "en": "Tool grinding: the flute, the relief and the end gash appear in a section of the tool",
+   "u": "machine-tool-grinder.html"
+  },
+  {
+   "he": "משחזת קואורדינטות: הגלגל מקיף את הקדח וציר ⁦U⁩ מגדיל אותו עד המידה",
+   "en": "Jig grinding: the wheel circles the hole, and the U axis brings it to size",
+   "u": "machine-jig-grinder.html"
+  },
+  {
+   "he": "השחזה פנימית: המוט מתכופף, והדופן מגיעה למידה רק במחזורי הגמר",
+   "en": "Internal grinding: the quill bends, and the wall reaches size only in the spark-out strokes",
+   "u": "machine-internal-grinder.html"
+  }
+ ]
+},
+{
  "he": "חלון הגדלה חי ב-5 דגמי גימור פני השטח",
  "en": "A live magnifier in the 5 surface finishing models",
  "u": "machines.html",
