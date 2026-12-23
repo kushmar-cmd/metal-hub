@@ -8,6 +8,63 @@
  "d": "2026-12-23",
  "g": [
 {
+ "he": "חלון הגדלה חי ב-10 דגמי החריטה והקידוח",
+ "en": "A live magnifier in the 10 turning and drilling models",
+ "u": "machines.html",
+ "items": [
+  {
+   "he": "מחרטת CNC: הפרופיל נחרט מעבר אחרי מעבר, ההברגה מעמיקה, והחלק מנותק מהמוט",
+   "en": "CNC lathe: the profile is turned pass after pass, the thread gets deeper, and the part is cut off",
+   "u": "machine-lathe.html"
+  },
+  {
+   "he": "מחרטה שוויצרית: החיתוך צמוד לתותב ההנחיה, ולכן מוט דק לא מתכופף",
+   "en": "Swiss lathe: the cut is right next to the guide bushing, so a thin bar does not bend",
+   "u": "machine-swiss.html"
+  },
+  {
+   "he": "מחרטה אנכית: פנים, קוטר חיצוני וקדח, ואיך הראם מתכופף כשהקורה גבוהה",
+   "en": "Vertical lathe: face, outside diameter and bore, and how the ram bends when the rail is high",
+   "u": "machine-vtl.html"
+  },
+  {
+   "he": "מחרטה רב-צירית: מלווים מוט אחד בשש התחנות",
+   "en": "Multi-spindle lathe: following one bar through the six stations",
+   "u": "machine-multispindle-lathe.html"
+  },
+  {
+   "he": "מחרטה קונבנציונלית: השבב, הפאזה והניתוק, וסימני ההזנה ב-⁦0.1⁩ מול ⁦0.3⁩ מ״מ לסיבוב",
+   "en": "Conventional lathe: the chip, the chamfer and parting off, and the feed marks at 0.1 against 0.3 mm per turn",
+   "u": "machine-conventional-lathe.html"
+  },
+  {
+   "he": "חריטה-כרסום: משושה בצירי C ו-Y, והעברת החלק מפוטר לפוטר",
+   "en": "Mill-turn: a hexagon with the C and Y axes, and the part passing from chuck to chuck",
+   "u": "machine-millturn.html"
+  },
+  {
+   "he": "רב-משימתית ב-9 צירים: שני כלים חותכים זה מול זה והכוחות מתאזנים",
+   "en": "9-axis multitasking: two tools cut opposite each other and the forces balance out",
+   "u": "machine-multitask-9axis.html"
+  },
+  {
+   "he": "שני צריחים: שני שטחים נכרסמים בבת אחת, ואיך החלק עובר ספינדל לפני הקיטוע",
+   "en": "Twin turret: two flats are milled at once, and how the part changes spindles before the cut-off",
+   "u": "machine-twin-turret-9axis.html"
+  },
+  {
+   "he": "קידוח עמוק: הנוזל שוטף את השבבים החוצה, ומה קורה כשהלחץ נמוך",
+   "en": "Gun drilling: the coolant flushes the chips out, and what happens when the pressure is low",
+   "u": "machine-gun-drilling.html"
+  },
+  {
+   "he": "מקדחה עמודית: מרכוז, חור מוקדם, הרחבה והברזה, ואיך המפלט מוציא את הקונוס",
+   "en": "Pillar drill: centring, a pilot hole, opening it up and tapping, and how the ejector frees the taper",
+   "u": "machine-pillar-drill.html"
+  }
+ ]
+},
+{
  "he": "חלון הגדלה חי ב-8 דגמי הכרסום",
  "en": "A live magnifier in the 8 milling models",
  "u": "machines.html",
@@ -23,7 +80,7 @@
    "u": "machine-cnc-5axis.html"
   },
   {
-   "he": "בורינג אופקי: חתך לאורך הקדח, הלהבית הופכת דופן גולמית לחלקה בהזנת הקנה",
+   "he": "בורינג אופקי: חתך לאורך הקדח, האינסרט הופך דופן גולמית לחלקה בהזנת הקנה",
    "en": "Horizontal boring: a section along the bore, where the insert turns a rough wall smooth as the quill feeds",
    "u": "machine-hbm-7axis.html"
   },

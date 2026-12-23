@@ -3263,7 +3263,7 @@ const DATA = {"PROGTEXT":{"N05":["N05 · T09 · probe","גשש: קביעת אפ�
       if (status.op === "M06") return [status.msg ? "אורך הכלי נמדד" : (!lensSwap() ? "מחליפים כלי" : held || !spindleId ? "הקונוס משתחרר ומתחלף" : "המוט מושך את הקונוס"), status.msg ? "\u2066" + status.msg + "\u2069" : d];
       switch (lensOp) {
         case "N05": return [trig > 0 ? "מגע: המיקום נרשם" : "הגשש מחפש את החלק", g54 ? "\u2066G54\u2069" : "—"];
-        case "N10": return [cut ? "להבית מקלפת שכבה" : "בין מעבר למעבר", d];
+        case "N10": return [cut ? "אינסרט מקלף שכבה" : "בין מעבר למעבר", d];
         case "N20": return [cut ? "ציר C מזין את החלק" : "יורדים מדרגה", d];
         case "N30": return [cut ? "חותך בצד הכדור" : "הכלי מתקרב לכיפה", "\u2066A " + (Math.round(q.a) || 0) + "° · C " + ((Math.round(q.c) % 360) + 360) % 360 + "°\u2069"];
         case "N40": return [cut ? "משטח מוטה: שבב חדש" : "ציר C פונה למשטח הבא", d];
