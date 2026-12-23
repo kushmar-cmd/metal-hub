@@ -2429,9 +2429,24 @@ function makeParts(k, G, P, D) {
   };
   function part(F, w, lit, uA, uB) {
     let svg = "";
+    // the turned length is drawn in convex pieces, from the far end to the near one, so a shoulder or a groove shows as a step and not as a cone
     const solid = (a, b) => {
       const prof = profileOf(w, a, b);
-      if (prof) svg += S(G.solidOf(prof, F, P, { steps: 56 }), { tone: "hi", lit, crease: "lo" });
+      if (!prof) return;
+      const runs = [[prof[0]]];
+      for (let i = 1; i < prof.length; i++) {
+        const run = runs[runs.length - 1], p = prof[i - 1], q = prof[i], n = prof[i + 1];
+        if (Math.abs(q[0] - p[0]) < 1e-6) { runs.push([q]); continue; }
+        run.push(q);
+        if (n && Math.abs(n[0] - q[0]) > 1e-6 && (q[0] - p[0]) * (n[1] - q[1]) - (q[1] - p[1]) * (n[0] - q[0]) > 1e-3) runs.push([q]);
+      }
+      const near = G.dot3(F.a, V) >= 0, list = runs.filter((r) => r.length > 1);
+      if (!near) list.reverse();
+      list.forEach((r, i) => {
+        const back = list[i - 1], join = near ? r[0] : r[r.length - 1], was = back ? (near ? back[back.length - 1] : back[0])[1] : 0;
+        if (!near || !back || join[1] > was + 1e-6) { svg += S(G.solidOf(r, F, P, { steps: 56 }), { tone: "hi", lit, crease: "lo" }); return; }
+        svg += S(G.lathe([...r, [r[r.length - 1][0], 0]], F, P, { steps: 56, rims: "last" }), { tone: "hi", lit, crease: "lo" }) + Ln(G.arcOf(F, join[0], join[1], P), { tone: "lo" });
+      });
     };
     const milled = w.flats > 0 || w.flat;
     if (milled && uA < W.hex[0] && uB > W.hex[1]) {
@@ -3337,8 +3352,8 @@ const DATA = {"PROGTEXT":{"N10":["N10 · T01 · G71","חספוס: חריטת פ�
   const lensTd = () => { const t = spindleId ? TOOLS[spindleId] : null, S9 = Math.round(Math.abs(q.rpm) / 10) * 10; return t && t.D ? "\u2066Ø" + t.D + (S9 ? " · " + S9 + " rpm" : "") + "\u2069" : "—"; };
   let lensOp = "", lensPu = 0, lensPr = 0, lensWy = "x", lensThD = [0, 0, 9]; const U9 = 10, LSC = { N10: 30, N20: 44, N30: 70, N80: 34 };
   const lensN8 = () => lensOp === "N80", lensLo = () => false;
-  const lensTu = () => tipU(), lensTrr = () => tipR(), lensCu = () => Boolean(cut);
-  function lensTick() { if (status.op !== "M06") lensOp = status.op; const u = lensTu(), r = lensTrr(), a = Math.abs(u - lensPu), b = Math.abs(r - lensPr); if (a + b > 1e-4) lensWy = b > a * 1.5 ? "y" : "x"; lensPu = u; lensPr = r; if (lensOp === "N30" && cut) { if (lensThD[2] - r > 0.005) lensThD = [lensThD[1], 3 - r, r]; } else if (lensOp !== "N30") lensThD = [0, 0, 9]; }
+  const lensTu = () => tipU(), lensTrr = () => tipR(), lensCw = () => Boolean(cut), lensCu = () => lensCw() || clock - lensLc < 0.13; let lensLc = -9;
+  function lensTick() { if (lensCw()) lensLc = clock; else if (clock < lensLc) lensLc = -9; if (status.op !== "M06") lensOp = status.op; const u = lensTu(), r = lensTrr(), a = Math.abs(u - lensPu), b = Math.abs(r - lensPr); if (a + b > 1e-4) lensWy = b > a * 1.5 ? "y" : "x"; lensPu = u; lensPr = r; if (lensOp === "N30" && cut) { if (lensThD[2] - r > 0.005) lensThD = [lensThD[1], 3 - r, r]; } else if (lensOp !== "N30") lensThD = [0, 0, 9]; }
   const lensHr = (a) => { const s = 5.8; let r = s; for (let i = 0; i < w.flats; i++) { const n = Math.PI / 2 + (q.c - i * 60) * rad, c = Math.cos(a - n); if (c > 0.1) r = Math.min(r, W.hexH / c); } if (w.flat) { const c = Math.sin(a), y = s * Math.cos(a), f = w.flat; if (c > 0.1 && y * f.dir < f.x * f.dir) r = Math.min(r, W.hexH / c); } return r; };
   const LENS = {
     corner: "tl", lead: () => (lensOp === "N70" ? [q.w, 0, CZ] : tipNow()),

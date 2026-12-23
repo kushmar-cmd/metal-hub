@@ -2430,9 +2430,24 @@ function makeParts(k, G, P, D) {
   };
   function part(F, w, lit, uA, uB) {
     let svg = "";
+    // the turned length is drawn in convex pieces, from the far end to the near one, so a shoulder or a groove shows as a step and not as a cone
     const solid = (a, b) => {
       const prof = profileOf(w, a, b);
-      if (prof) svg += S(G.solidOf(prof, F, P, { steps: 56 }), { tone: "hi", lit, crease: "lo" });
+      if (!prof) return;
+      const runs = [[prof[0]]];
+      for (let i = 1; i < prof.length; i++) {
+        const run = runs[runs.length - 1], p = prof[i - 1], q = prof[i], n = prof[i + 1];
+        if (Math.abs(q[0] - p[0]) < 1e-6) { runs.push([q]); continue; }
+        run.push(q);
+        if (n && Math.abs(n[0] - q[0]) > 1e-6 && (q[0] - p[0]) * (n[1] - q[1]) - (q[1] - p[1]) * (n[0] - q[0]) > 1e-3) runs.push([q]);
+      }
+      const near = G.dot3(F.a, V) >= 0, list = runs.filter((r) => r.length > 1);
+      if (!near) list.reverse();
+      list.forEach((r, i) => {
+        const back = list[i - 1], join = near ? r[0] : r[r.length - 1], was = back ? (near ? back[back.length - 1] : back[0])[1] : 0;
+        if (!near || !back || join[1] > was + 1e-6) { svg += S(G.solidOf(r, F, P, { steps: 56 }), { tone: "hi", lit, crease: "lo" }); return; }
+        svg += S(G.lathe([...r, [r[r.length - 1][0], 0]], F, P, { steps: 56, rims: "last" }), { tone: "hi", lit, crease: "lo" }) + Ln(G.arcOf(F, join[0], join[1], P), { tone: "lo" });
+      });
     };
     const milled = w.flats > 0 || w.flat;
     if (milled && uA < W.hex[0] && uB > W.hex[1]) {
@@ -3282,24 +3297,25 @@ const DATA = {"PROGTEXT":{"N10":["N10 · T06 · G83","Front drilling Ø6"],"N20"
   let lensOp = "", lensPu = 0, lensPr = 0, lensDu = 0, lensDr = 0, lensTd = [0, 0, 9];
   const lensTu = () => tipU(), lensTrr = () => q.gr, lensCx = [0, 0], LSC = { N10: 24, N20: 28, N30: 32, N40: 40, N50: 26 };
   const lensKd = () => { const t = TOOLS[toolId]; return t.tip === "turn" ? { k: "turn", a: t.nose } : t.tip === "blade" ? { k: "blade", w: t.wd * LSC[lensOp] || t.wd * 40 } : t.tip === "thread" ? { k: "thread" } : null; };
-  function lensTick() { if (status.op !== "M06") lensOp = status.op; const u = lensTu(), r = lensTrr(); lensDu = u - lensPu; lensDr = r - lensPr; if (Math.abs(lensDu) + Math.abs(lensDr) > 1e-4) lensCx[0] = Math.abs(lensDr) > Math.abs(lensDu) * 1.5 ? "y" : "x"; lensPu = u; lensPr = r; if (lensOp === "N40" && cut) { if (lensTd[2] - r > 0.005) lensTd = [lensTd[1], W.threadR - r, r]; } else if (lensOp !== "N40") lensTd = [0, 0, 9]; }
+  let lensLc = -9; const lensCc = () => Boolean(cut) || clock - lensLc < 0.13;
+  function lensTick() { if (cut) lensLc = clock; else if (clock < lensLc) lensLc = -9; if (status.op !== "M06") lensOp = status.op; const u = lensTu(), r = lensTrr(); lensDu = u - lensPu; lensDr = r - lensPr; if (Math.abs(lensDu) + Math.abs(lensDr) > 1e-4) lensCx[0] = Math.abs(lensDr) > Math.abs(lensDu) * 1.5 ? "y" : "x"; lensPu = u; lensPr = r; if (lensOp === "N40" && cut) { if (lensTd[2] - r > 0.005) lensTd = [lensTd[1], W.threadR - r, r]; } else if (lensOp !== "N40") lensTd = [0, 0, 9]; }
   const LENS = {
     corner: "tl", lead: () => tipNow(),
-    key: () => { lensTick(); return [lensOp, status.op, status.msg, toolId, lensTu().toFixed(2), lensTrr().toFixed(2), wv, q.gy.toFixed(2), q.w.toFixed(2), q.fade.toFixed(2), q.g.toFixed(2), Boolean(cut), Math.abs(q.rpm) > 5 || cut ? (clock * 30).toFixed(0) : 0].join(); },
+    key: () => { lensTick(); return [lensOp, status.op, status.msg, toolId, lensTu().toFixed(2), lensTrr().toFixed(2), wv, q.gy.toFixed(2), q.w.toFixed(2), q.fade.toFixed(2), q.g.toFixed(2), lensCc(), Math.abs(q.rpm) > 5 || cut ? (clock * 30).toFixed(0) : 0].join(); },
     cap: () => {
       const S9 = Math.round(Math.abs(q.rpm) / 10) * 10, d = "\u2066" + (status.msg && status.msg[0] === "Ø" ? status.msg : S9 ? S9 + " rpm" : "T0" + TOOLS[toolId].t) + "\u2069", nr = lensTrr() > 4 + 0.9; if (w.holder === "sub") return ["The back spindle takes it", "\u2066W\u2069"]; if (lensOp === "N50" && status.op === "N50" && Math.abs(q.g - START.g) > 0.02) return ["The headstock grips again", "\u2066Z1\u2069"];
       if (status.op === "M06") return ["The gang slide moves over", "\u2066T0" + TOOLS[toolId].t + "\u2069"];
       switch (lensOp) {
-        case "N10": return [cut ? "The part turns, not the drill" : "The drill at the centre", "\u2066Ø6" + (S9 ? " · " + S9 + " rpm" : "") + "\u2069"];
-        case "N20": return [cut ? "Cutting next to the bushing" : "Moving to the next place", d];
-        case "N30": return [cut ? "The blade goes straight in" : "Moving to the next place", d];
-        case "N40": return [cut ? "Every pass goes deeper" : "Moving to the next place", "\u2066M12×1" + (/\d\/\d/.test(status.msg) ? " · " + status.msg.match(/\d\/\d/)[0] : "") + "\u2069"];
-        case "N50": return [cut ? "Cut-off: the part is held" : "The back spindle grips it", d];
+        case "N10": return [lensCc() ? "The part turns, not the drill" : "The drill at the centre", "\u2066Ø6" + (S9 ? " · " + S9 + " rpm" : "") + "\u2069"];
+        case "N20": return [lensCc() ? "Cutting next to the bushing" : "Moving to the next place", d];
+        case "N30": return [lensCc() ? "The blade goes straight in" : "Moving to the next place", d];
+        case "N40": return [lensCc() ? "Every pass goes deeper" : "Moving to the next place", "\u2066M12×1" + (/\d\/\d/.test(status.msg) ? " · " + status.msg.match(/\d\/\d/)[0] : "") + "\u2069"];
+        case "N50": return [lensCc() ? "Cut-off: the part is held" : "The back spindle grips it", d];
       }
       return ["The tool is waiting", "\u2066T0" + TOOLS[toolId].t + "\u2069"];
     },
     art: () => {
-      const on = Boolean(cut), tu = lensTu(), tr = lensTrr(), kd = lensKd(), R0 = lensRf(w, W); if (status.op === "M06") return (() => { const F = LK.f; let r = lensBg() + LK.dot(0, 62, 40, "fill:" + LMT[1] + ";stroke:#20262c;stroke-width:2.2px") + LK.dot(0, 62, 3, "fill:#495057;stroke:none"); const s9 = 5.4, up = Math.max(0, Math.min(40, (q.gr - W.raw - 3) * 9)); r += LK.path("M" + F((Math.min(...IDS.map((i) => q.gy - gyOf(i))) ) * s9 - 30) + ",-140H" + F(Math.max(...IDS.map((i) => q.gy - gyOf(i))) * s9 + 30) + "V" + F(-66 - up) + "H" + F(Math.min(...IDS.map((i) => q.gy - gyOf(i))) * s9 - 30) + "Z", "fill:#5b6670;stroke:#16191c;stroke-width:2.2px"); for (const i of IDS) { const x = (q.gy - gyOf(i)) * s9; if (Math.abs(x) > 130) continue; const act = Math.abs(x) < 1; r += isDrill(i) ? LK.path("M" + F(x - 7) + "," + F(-70 - up) + "H" + F(x + 7) + "V" + F(-18 - up) + "H" + F(x - 7) + "Z", "fill:" + (act ? "#f2c037" : "#98a3ad") + ";stroke:#20262c;stroke-width:2px") : LK.path("M" + F(x - 13) + "," + F(-70 - up) + "H" + F(x + 13) + "V" + F(-26 - up) + "L" + F(x + 3) + "," + F(-6 - up) + "H" + F(x - 13) + "Z", "fill:" + (act ? "#f2c037" : "#98a3ad") + ";stroke:#20262c;stroke-width:2px"); } return r; })();
+      const on = lensCc(), tu = lensTu(), tr = lensTrr(), kd = lensKd(), R0 = lensRf(w, W); if (status.op === "M06") return (() => { const F = LK.f; let r = lensBg() + LK.dot(0, 62, 40, "fill:" + LMT[1] + ";stroke:#20262c;stroke-width:2.2px") + LK.dot(0, 62, 3, "fill:#495057;stroke:none"); const s9 = 5.4, up = Math.max(0, Math.min(40, (q.gr - W.raw - 3) * 9)); r += LK.path("M" + F((Math.min(...IDS.map((i) => q.gy - gyOf(i))) ) * s9 - 30) + ",-140H" + F(Math.max(...IDS.map((i) => q.gy - gyOf(i))) * s9 + 30) + "V" + F(-66 - up) + "H" + F(Math.min(...IDS.map((i) => q.gy - gyOf(i))) * s9 - 30) + "Z", "fill:#5b6670;stroke:#16191c;stroke-width:2.2px"); for (const i of IDS) { const x = (q.gy - gyOf(i)) * s9; if (Math.abs(x) > 130) continue; const act = Math.abs(x) < 1; r += isDrill(i) ? LK.path("M" + F(x - 7) + "," + F(-70 - up) + "H" + F(x + 7) + "V" + F(-18 - up) + "H" + F(x - 7) + "Z", "fill:" + (act ? "#f2c037" : "#98a3ad") + ";stroke:#20262c;stroke-width:2px") : LK.path("M" + F(x - 13) + "," + F(-70 - up) + "H" + F(x + 13) + "V" + F(-26 - up) + "L" + F(x + 3) + "," + F(-6 - up) + "H" + F(x - 13) + "Z", "fill:" + (act ? "#f2c037" : "#98a3ad") + ";stroke:#20262c;stroke-width:2px"); } return r; })();
       if (TOOLS[toolId].tip === "drill") { const s9 = 20, T9 = -26, dp = W.len - tu; if (!w.bore) lensHid = ""; const D9 = lensDeep("b", on ? dp * s9 : 0, w.bore && lensOp !== "N10" ? 8 * s9 : 0); return lensDrl({ rot: 90, hw: 4 * 20, R: TOOLS[toolId].cr * s9, top: T9, tip: lensTrr() > 1 ? -200 : T9 + dp * s9, dp: D9, on, spin: false, wet: coolant, arrow: on && lensDu < 0 }); }
       const s = LSC[lensOp] || 40, [cu, cr] = lensCam(R0, tu, tr, -1, W.len + 0.5, s), way = lensCx[0]; let R = R0; const sh = w.holder === "sub" ? q.w - (XT + W.cut + SB.at) : 0; if (w.holder === "sub") R = (u) => (u < -W.cut ? W.raw : R0(u - sh));
       if (lensOp === "N40" || w.thread < W.thread[1]) R = lensThr(R, { a: w.thread, b: W.thread[1] + 0.6, tu: lensOp === "N40" && on ? tu : w.thread, p: 0.4, h: 0.14, d: lensOp === "N40" ? lensTd[1] : 0.14, d0: lensOp === "N40" ? lensTd[0] : 0.14 });

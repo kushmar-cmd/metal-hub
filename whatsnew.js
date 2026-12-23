@@ -13,8 +13,8 @@
  "u": "machines.html",
  "items": [
   {
-   "he": "מחרטת CNC: הפרופיל נחרט מעבר אחרי מעבר, ההברגה מעמיקה, והחלק מנותק מהמוט",
-   "en": "CNC lathe: the profile is turned pass after pass, the thread gets deeper, and the part is cut off",
+   "he": "מחרטת CNC: הפרופיל נחרט מעבר אחרי מעבר, ההברגה מעמיקה, והחלק מנותק מהמוט. תוקן גם ציור החלק ב-4 דגמי חריטה: מדרגות וחריצים נראים עכשיו כמדרגות, ולא כקונוס",
+   "en": "CNC lathe: the profile is turned pass after pass, the thread gets deeper, and the part is cut off. The drawing of the part was corrected too in 4 turning models: steps and grooves now look like steps, not like a cone",
    "u": "machine-lathe.html"
   },
   {
