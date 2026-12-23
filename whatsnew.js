@@ -8,6 +8,68 @@
  "d": "2026-12-23",
  "g": [
 {
+ "he": "חלון הגדלה חי ב-11 דגמי עיבוד הפחים",
+ "en": "A live magnifier in the 11 sheet-metal models",
+ "u": "machines.html",
+ "items": [
+  {
+   "he": "חיתוך בלייזר: הקרן ממיסה את חזית החריץ והגז נושף את המתכת. תוקן גם הדגם: קווים פנימיים נחתכים נגד כיוון השעון וקווי מתאר עם כיוון השעון, כמו שכתוב בתוכנית, ו-Y נמדד מהפינה הקדמית",
+   "en": "Laser cutting: the beam melts the front of the kerf and the gas blows the metal out. The model was corrected too: inside lines are cut counter-clockwise and outlines clockwise, as the program says, and Y is measured from the front corner",
+   "u": "machine-laser-cutter.html"
+  },
+  {
+   "he": "פלזמה: הקשת בחריץ, השיפוע בדופן והקשת שמתארכת כשהפח מתרחק. תוקנו גם כיווני החיתוך ומערכת הצירים",
+   "en": "Plasma: the arc in the kerf, the bevel of the wall, and the arc that gets longer when the plate moves away. The cutting directions and the axes were corrected too",
+   "u": "machine-plasma-cutter.html"
+  },
+  {
+   "he": "סילון מים: גרגרי האברזיב שוחקים את הפח, והפסים שנשארים בתחתית הדופן. תוקנו הצירים וקוד הקשתות של קו המתאר",
+   "en": "Waterjet: the abrasive grains wear the plate away, and the striations that remain low on the wall. The axes and the arc code of the outline were corrected",
+   "u": "machine-waterjet.html"
+  },
+  {
+   "he": "כיפוף: הצד החיצוני נמתח, הפנימי נלחץ, והפח קופץ מעט חזרה",
+   "en": "Press brake: the outside is stretched, the inside compressed, and the sheet springs back",
+   "u": "machine-press-brake.html"
+  },
+  {
+   "he": "ניקוב: שפת החור בהילוך איטי, והגלים שנשארים בכרסום-ניקוב",
+   "en": "Punching: the edge of the hole in slow motion, and the ridges left by nibbling",
+   "u": "machine-turret-punch.html"
+  },
+  {
+   "he": "גיליוטינה: כיפוף, חדירה, סדק וגרד בשפה הגזורה",
+   "en": "Guillotine: bending, penetration, crack and burr at the sheared edge",
+   "u": "machine-guillotine-shear.html"
+  },
+  {
+   "he": "מערגלת: מתיחה ולחיצה בפח שמתעגל. תוקנה שליפת הגליל, שהופיע ליד הגליל העליון במקום סביבו",
+   "en": "Plate roll: stretch and compression in the plate as it curves. The unloading was repaired: the cylinder had appeared beside the top roll instead of around it",
+   "u": "machine-plate-roll.html"
+  },
+  {
+   "he": "משיכה עמוקה: הפח זורם על רדיוס התבנית, ומתי הוא מתקמט או נקרע",
+   "en": "Deep drawing: the sheet flows over the die radius, and when it wrinkles or tears",
+   "u": "machine-deep-drawing-press.html"
+  },
+  {
+   "he": "סטמפה מתקדמת: חמש התחנות עובדות באותה מכה",
+   "en": "Progressive die: five stations working in the same stroke",
+   "u": "machine-progressive-die-press.html"
+  },
+  {
+   "he": "לייזר לצינורות: הראש עולה עם פינת הצינור כדי לשמור על המרווח",
+   "en": "Tube laser: the head rises with the corner of the tube to keep the gap",
+   "u": "machine-laser-tube-cutter.html"
+  },
+  {
+   "he": "ספינינג: הגלגלת מקפלת את הדופן ממעבר למעבר. תוקן כיוון ציר Z",
+   "en": "Metal spinning: the roller folds the wall pass after pass. The direction of the Z axis was corrected",
+   "u": "machine-metal-spinning.html"
+  }
+ ]
+},
+{
  "he": "חלון הגדלה חי ב-12 דגמי היציקה והעיצוב",
  "en": "A live magnifier in the 12 casting and forming models",
  "u": "machines.html",
