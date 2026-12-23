@@ -4,1681 +4,1694 @@
    uhe (group or item): a link shown on the Hebrew page only, for content that has no English page yet */
 (function () {
   var WN = [
-{
- "d": "2026-12-23",
- "g": [
-{
- "he": "חלון הגדלה חי ב-8 דגמי הבדיקות",
- "en": "A live magnifier in the 8 testing models",
- "u": "machines.html",
- "items": [
-  {
-   "he": "מתיחה: האטומים מתרחקים, מישור מחליק, צוואר נפתח והדגימה נשברת",
-   "en": "Tensile test: atoms move apart, a plane slips, a neck opens and the specimen breaks",
-   "u": "machine-tensile-testing-machine.html"
-  },
-  {
-   "he": "קשיות Rockwell: החודר שוקע במתכת, והעומק שנשאר הוא התוצאה",
-   "en": "Rockwell hardness: the indenter sinks into the metal, and the depth left is the result",
-   "u": "machine-rockwell-hardness-tester.html"
-  },
-  {
-   "he": "חלקיקים מגנטיים: איזה סדק מתגלה בכל כיוון מגנוט, ולמה צריך שניים",
-   "en": "Magnetic particles: which crack shows in each direction of magnetization, and why two are needed",
-   "u": "machine-magnetic-particle-bench.html"
-  },
-  {
-   "he": "אולטרסאונד בטבילה: ההד מהפגם בתוך השער, ומפת סריקת C שנבנית",
-   "en": "Immersion ultrasound: the echo from the flaw inside the gate, and the C-scan map being built",
-   "u": "machine-ultrasonic-immersion-tank.html"
-  },
-  {
-   "he": "CT תעשייתי: מהצל על הגלאי אל חתך שמראה את הנקבוביות",
-   "en": "Industrial CT: from the shadow on the detector to a slice that shows the pores",
-   "u": "machine-industrial-ct.html"
-  },
-  {
-   "he": "דליפת הליום: מולקולות עוברות דרך הסדק אל הוואקום",
-   "en": "Helium leak: molecules pass through the crack into the vacuum",
-   "u": "machine-helium-leak-test.html"
-  },
-  {
-   "he": "ירידת לחץ: מה בא מהתקררות האוויר ומה בא מהדליפה",
-   "en": "Pressure decay: what comes from the air cooling and what comes from the leak",
-   "u": "machine-pressure-decay-leak-test.html"
-  },
-  {
-   "he": "לחץ ופיצוץ: הדופן נמתחת, מתנפחת ונקרעת, ולמה מים ולא אוויר",
-   "en": "Pressure and burst: the wall stretches, bulges and splits, and why water and not air",
-   "u": "machine-hydrostatic-burst-test.html"
-  }
- ]
-},
-{
- "he": "חלון הגדלה חי ב-7 דגמי החיבור המכני והמדידה",
- "en": "A live magnifier in the 7 mechanical joining and measuring models",
- "u": "machines.html",
- "items": [
-  {
-   "he": "מכבש clinching: איך שני פחים ננעלים זה בזה, ומה קורה כשהלחץ נמוך",
-   "en": "Clinching press: how two sheets lock together, and what happens when the pressure is low",
-   "u": "machine-clinching-press.html"
-  },
-  {
-   "he": "ריווט רדיאלי: הכלי מתגלגל על המסמרת והראש נוצר, מול לחיצה ישרה",
-   "en": "Radial riveting: the tool rolls on the rivet and the head is formed, against a straight press",
-   "u": "machine-radial-riveting.html"
-  },
-  {
-   "he": "כבישת מיסב: הלחץ בין הקדח למיסב, ועקומת הכוח מול החלונות",
-   "en": "Bearing press-fit: the pressure between bore and bearing, and the force curve against its windows",
-   "u": "machine-servo-press-fit.html"
-  },
-  {
-   "he": "מכונת מדידה CMM: הכדור נוגע, ולמה מוסיפים את הרדיוס שלו",
-   "en": "CMM: the ball touches the part, and why its radius is added",
-   "u": "machine-cmm.html"
-  },
-  {
-   "he": "זרוע מדידה: ארבע נגיעות בקדח, עיגול מותאם, ומרחק ממרכז למרכז",
-   "en": "Measuring arm: four touches in a hole, a fitted circle, and the distance from centre to centre",
-   "u": "machine-measuring-arm.html"
-  },
-  {
-   "he": "פרופיל פרויקטור: קצה הצל על הצלב, פוקוס, רוחב וזווית",
-   "en": "Profile projector: the edge of the shadow on the cross-hair, focus, width and angle",
-   "u": "machine-profile-projector.html"
-  },
-  {
-   "he": "מד קונטור וחספוס: החרט על המשטח, ומה המסנן עושה לפני חישוב Ra",
-   "en": "Contour and roughness tester: the stylus on the surface, and what the filter does before Ra is worked out",
-   "u": "machine-contour-roughness-tester.html"
-  }
- ]
-},
-{
- "he": "חלון הגדלה חי ב-9 דגמי גלגלי השיניים, השגמים והניסור",
- "en": "A live magnifier in the 9 gear, broaching, slotting and sawing models",
- "u": "machines.html",
- "items": [
-  {
-   "he": "עיבוד גלגלי שיניים ב-hobbing: כל שן של הכלי מורידה פס דק, וכך נוצרת הצלע המעוקלת",
-   "en": "Gear hobbing: every tooth of the tool takes a thin strip, and so the curved flank is made",
-   "u": "machine-gear-hobbing.html"
-  },
-  {
-   "he": "עיבוד גלגלי שיניים ב-shaping: מהלך אחרי מהלך, ומה קורה כשההזנה גסה",
-   "en": "Gear shaping: stroke after stroke, and what happens with a coarse feed",
-   "u": "machine-gear-shaper.html"
-  },
-  {
-   "he": "משחזת גלגלי שיניים: האבן במרווח השן, המרכוז, ויישור האבן",
-   "en": "Gear grinder: the wheel in the tooth space, centring, and dressing the wheel",
-   "u": "machine-gear-grinder.html"
-  },
-  {
-   "he": "מרכז מדידה לגלגלי שיניים: הכדור נע על הצלע, וסטיות הפרופיל, קו השן והפסיעה",
-   "en": "Gear measuring centre: the ball moves on the flank, and the profile, lead and pitch deviations",
-   "u": "machine-gear-measuring-center.html"
-  },
-  {
-   "he": "משיכה (broaching): כל שן בולטת יותר מקודמתה, והשבב מחכה בחלל",
-   "en": "Broaching: every tooth stands out more than the last, and the chip waits in the gullet",
-   "u": "machine-broaching.html"
-  },
-  {
-   "he": "חריצת שגמים (slotting): חיתוך למטה, הרחקה למעלה, ומה קורה בלי הרחקה",
-   "en": "Slotting: cutting on the way down, relief on the way up, and what happens without it",
-   "u": "machine-slotting.html"
-  },
-  {
-   "he": "מסור סרט אופקי: כמה שיניים נמצאות בחתך, ומה קורה כשהלהב עדין מדי",
-   "en": "Horizontal band saw: how many teeth are in the cut, and what happens when the blade is too fine",
-   "u": "machine-band-saw.html"
-  },
-  {
-   "he": "מסור סרט אנכי: שיני הסרט במוט, ולמה מוביל גבוה גורם ללהב לסטות",
-   "en": "Vertical band saw: the band teeth in the bar, and why a high guide lets the band drift",
-   "u": "machine-vertical-band-saw.html"
-  },
-  {
-   "he": "מסור דיסק: שיני הקרביד במוט, והזנה איטית בכניסה וביציאה",
-   "en": "Circular cold saw: carbide teeth in the bar, and a slow feed at the entry and the exit",
-   "u": "machine-cold-saw.html"
-  }
- ]
-},
-{
- "he": "חלון הגדלה חי ב-10 דגמי החריטה והקידוח",
- "en": "A live magnifier in the 10 turning and drilling models",
- "u": "machines.html",
- "items": [
-  {
-   "he": "מחרטת CNC: הפרופיל נחרט מעבר אחרי מעבר, ההברגה מעמיקה, והחלק מנותק מהמוט. תוקן גם ציור החלק ב-4 דגמי חריטה: מדרגות וחריצים נראים עכשיו כמדרגות, ולא כקונוס",
-   "en": "CNC lathe: the profile is turned pass after pass, the thread gets deeper, and the part is cut off. The drawing of the part was corrected too in 4 turning models: steps and grooves now look like steps, not like a cone",
-   "u": "machine-lathe.html"
-  },
-  {
-   "he": "מחרטה שוויצרית: החיתוך צמוד לתותב ההנחיה, ולכן מוט דק לא מתכופף",
-   "en": "Swiss lathe: the cut is right next to the guide bushing, so a thin bar does not bend",
-   "u": "machine-swiss.html"
-  },
-  {
-   "he": "מחרטה אנכית: פנים, קוטר חיצוני וקדח, ואיך הראם מתכופף כשהקורה גבוהה",
-   "en": "Vertical lathe: face, outside diameter and bore, and how the ram bends when the rail is high",
-   "u": "machine-vtl.html"
-  },
-  {
-   "he": "מחרטה רב-צירית: מלווים מוט אחד בשש התחנות",
-   "en": "Multi-spindle lathe: following one bar through the six stations",
-   "u": "machine-multispindle-lathe.html"
-  },
-  {
-   "he": "מחרטה קונבנציונלית: השבב, הפאזה והניתוק, וסימני ההזנה ב-⁦0.1⁩ מול ⁦0.3⁩ מ״מ לסיבוב",
-   "en": "Conventional lathe: the chip, the chamfer and parting off, and the feed marks at 0.1 against 0.3 mm per turn",
-   "u": "machine-conventional-lathe.html"
-  },
-  {
-   "he": "חריטה-כרסום: משושה בצירי C ו-Y, והעברת החלק מפוטר לפוטר",
-   "en": "Mill-turn: a hexagon with the C and Y axes, and the part passing from chuck to chuck",
-   "u": "machine-millturn.html"
-  },
-  {
-   "he": "רב-משימתית ב-9 צירים: שני כלים חותכים זה מול זה והכוחות מתאזנים",
-   "en": "9-axis multitasking: two tools cut opposite each other and the forces balance out",
-   "u": "machine-multitask-9axis.html"
-  },
-  {
-   "he": "שני צריחים: שני שטחים נכרסמים בבת אחת, ואיך החלק עובר ספינדל לפני הקיטוע",
-   "en": "Twin turret: two flats are milled at once, and how the part changes spindles before the cut-off",
-   "u": "machine-twin-turret-9axis.html"
-  },
-  {
-   "he": "קידוח עמוק: הנוזל שוטף את השבבים החוצה, ומה קורה כשהלחץ נמוך",
-   "en": "Gun drilling: the coolant flushes the chips out, and what happens when the pressure is low",
-   "u": "machine-gun-drilling.html"
-  },
-  {
-   "he": "מקדחה עמודית: מרכוז, חור מוקדם, הרחבה והברזה, ואיך המפלט מוציא את הקונוס",
-   "en": "Pillar drill: centring, a pilot hole, opening it up and tapping, and how the ejector frees the taper",
-   "u": "machine-pillar-drill.html"
-  }
- ]
-},
-{
- "he": "חלון הגדלה חי ב-8 דגמי הכרסום",
- "en": "A live magnifier in the 8 milling models",
- "u": "machines.html",
- "items": [
-  {
-   "he": "כרסומת 3 צירים: השבב נקלף, נוגס, עולה בחריצי המקדח ונחתך בהברזה, ואיך מוט המשיכה אוחז בכלי",
-   "en": "3-axis mill: the chip is peeled, bitten, lifted by the drill flutes and cut by the tap, and how the drawbar holds the tool",
-   "u": "machine-vmc-3axis.html"
-  },
-  {
-   "he": "כרסומת 5 צירים: למה מטים כרסום כדורי, ואיך קצה הכלי נשאר על הנקודה ב-⁦RTCP⁩",
-   "en": "5-axis mill: why a ball mill is tilted, and how the tool tip stays on the point with RTCP",
-   "u": "machine-cnc-5axis.html"
-  },
-  {
-   "he": "בורינג אופקי: חתך לאורך הקדח, האינסרט הופך דופן גולמית לחלקה בהזנת הקנה",
-   "en": "Horizontal boring: a section along the bore, where the insert turns a rough wall smooth as the quill feeds",
-   "u": "machine-hbm-7axis.html"
-  },
-  {
-   "he": "מרכז אופקי עם פאלטים: השבבים נופלים מהקדח, והפאלט משתחרר וננעל על קונוס המיקום",
-   "en": "Horizontal centre with pallets: the chips fall out of the hole, and the pallet is released and locked on its cone",
-   "u": "machine-hmc-pallet.html"
-  },
-  {
-   "he": "תא רובוטי: מודול ⁦zero-point⁩ בחתך – האוויר משחרר והקפיצים נועלים",
-   "en": "Robot cell: a zero-point module in section – air releases it and springs lock it",
-   "u": "machine-5axis-robot-cell.html"
-  },
-  {
-   "he": "מערכת פאלטים: הידוק הפאלט, ואחריו כל שן של הכרסום נוגסת פרוסה",
-   "en": "Pallet system: the pallet is clamped, and then every tooth of the cutter bites a slice",
-   "u": "machine-pallet-system.html"
-  },
-  {
-   "he": "כרסומת גשר: שבב עבה בחספוס ודק בגימור, ומה קורה כששני צדי הגשר לא מסונכרנים. תוקן גם כיוון הגימור בכיסים: הכלי נע בכיוון ההזנה (climb)",
-   "en": "Gantry mill: a thick chip in roughing and a thin one in finishing, and what happens when the two sides of the gantry are not coupled. The finishing direction in the pockets was corrected too: the tool now climb mills",
-   "u": "machine-gantry-mill.html"
-  },
-  {
-   "he": "כרסומת ברך: נגד כיוון ההזנה השן מתחילה דק, ובכיוון ההזנה (climb) היא מתחילה עבה והשולחן עלול לקפוץ",
-   "en": "Knee mill: in conventional milling the tooth starts thin, and in climb milling it starts thick and the table may jump",
-   "u": "machine-knee-mill.html"
-  }
- ]
-},
-{
- "he": "חלון הגדלה חי ב-8 דגמי ההשחזה",
- "en": "A live magnifier in the 8 grinding models",
- "u": "machines.html",
- "items": [
-  {
-   "he": "השחזה עגולה: כל גרגר חותך שבב, והשבבים נעשים דקים מהזנה גסה ועד ⁦spark-out⁩. ביישור היהלום חושף גרגרים חדים",
-   "en": "Cylindrical grinding: every grain cuts a chip, and the chips get thinner from rough infeed to spark-out. In dressing the diamond exposes sharp grains",
-   "u": "machine-cyl-grinder.html"
-  },
-  {
-   "he": "השחזה שטוחה: שכבה אחרי שכבה, ומה קורה לחלק עקום על שולחן מגנטי. תוקן גם כיוון הניצוצות: הם תמיד עפים לאותו צד",
-   "en": "Surface grinding: layer after layer, and what happens to a bowed part on a magnetic chuck. The sparks were corrected too: they always fly to the same side",
-   "u": "machine-surface-grinder.html"
-  },
-  {
-   "he": "הונינג: קווי ההצלבה נוצרים, והשיאים נחתכים בגמר",
-   "en": "Honing: the crosshatch appears, and the peaks are cut in the finish",
-   "u": "machine-honing.html"
-  },
-  {
-   "he": "לפינג: גרגרים חופשיים מתגלגלים בין החלק לפלטה, ופסי האור מראים את המישוריות",
-   "en": "Lapping: loose grains roll between the part and the plate, and the light bands show the flatness",
-   "u": "machine-lapping.html"
-  },
-  {
-   "he": "השחזה ללא מרכזים: החלק מתעגל כשהוא מעל קו המרכזים, ונשאר עם בליטות כשהוא עליו",
-   "en": "Centerless grinding: the part gets round above the line of centres, and keeps its lobes on the line",
-   "u": "machine-centerless-grinder.html"
-  },
-  {
-   "he": "השחזת כלים: החריץ, השחרור וחריץ הקצה נוצרים בחתך הכלי",
-   "en": "Tool grinding: the flute, the relief and the end gash appear in a section of the tool",
-   "u": "machine-tool-grinder.html"
-  },
-  {
-   "he": "משחזת קואורדינטות: הגלגל מקיף את הקדח וציר ⁦U⁩ מגדיל אותו עד המידה",
-   "en": "Jig grinding: the wheel circles the hole, and the U axis brings it to size",
-   "u": "machine-jig-grinder.html"
-  },
-  {
-   "he": "השחזה פנימית: המוט מתכופף, והדופן מגיעה למידה רק במחזורי הגמר",
-   "en": "Internal grinding: the quill bends, and the wall reaches size only in the spark-out strokes",
-   "u": "machine-internal-grinder.html"
-  }
- ]
-},
-{
- "he": "חלון הגדלה חי ב-5 דגמי גימור פני השטח",
- "en": "A live magnifier in the 5 surface finishing models",
- "u": "machines.html",
- "items": [
-  {
-   "he": "גימור ויברציה: המדיה מורידה את הגרד, מעגלת את הקצה ומחליקה את המשטח, ובהפרדה היא נופלת דרך הנפה",
-   "en": "Vibratory finishing: the media take the burr off, round the edge and smooth the surface, and fall through the screen in the separation step",
-   "u": "machine-vibratory-finishing.html"
-  },
-  {
-   "he": "ירי כדוריות (⁦Shot Peening⁩): כל פגיעה משאירה גומה, והשכבה הלחוצה נבנית מתחתיה. רואים גם את רצועת ⁦Almen⁩ מתקמרת אחרי השחרור",
-   "en": "Shot peening: every hit leaves a dimple, and the compressed layer builds up under it. The Almen strip is also seen curving after its release",
-   "u": "machine-shot-peening.html"
-  },
-  {
-   "he": "אלקטרופוליש: הפסגות מתמוססות קודם, ובזרם נמוך מדי המשטח נאכל",
-   "en": "Electropolishing: the peaks dissolve first, and when the current is too low the surface is etched",
-   "u": "machine-electropolishing.html"
-  },
-  {
-   "he": "ארון התזה: חרוזי הזכוכית שוברים את החלודה עד למתכת נקייה ומט",
-   "en": "Blast cabinet: the glass beads break the rust until clean, matt metal is left",
-   "u": "machine-blast-cabinet.html"
-  },
-  {
-   "he": "סימון בלייזר: קו שבנוי מפולסים, עם חפיפה או עם רווחים, ומה קורה לנקודה מחוץ למוקד",
-   "en": "Laser marking: a line made of pulses, overlapping or with gaps, and what happens to the spot out of focus",
-   "u": "machine-laser-marking.html"
-  }
- ]
-},
-{
- "he": "תיקון: מערכות צירים ימניות ב-22 דגמי מכונות",
- "en": "Correction: right-handed axes in 22 machine models",
- "u": "machines.html",
- "items": [
-  {
-   "he": "הצירים בדגמים צוירו במערכת שמאלית. עכשיו הם מערכת ימנית, כמו בתקן ⁦ISO 841⁩, והתצוגה והשליטה הידנית תואמות",
-   "en": "The axes in the models were drawn as a left-handed system. They are now right-handed, as in ISO 841, and the readout and manual control match",
-   "u": "machine-vmc-3axis.html"
-  },
-  {
-   "he": "כרסומת 3 צירים: קו המתאר נחתך עם כיוון השעון ודפנות הכיס נגדו: כרסום בכיוון ההזנה (⁦climb⁩) עם ⁦G41⁩ ו-⁦M03⁩",
-   "en": "3-axis mill: the outline is cut clockwise and the pocket walls counter-clockwise, climb milling with G41 and M03",
-   "u": "machine-vmc-3axis.html"
-  },
-  {
-   "he": "5 צירים ובורינג אופקי: סימני ציר ההטיה והקוד של המישור המוטה תוקנו",
-   "en": "5-axis mill and horizontal boring mill: the signs of the tilt axis and the tilted-plane code were corrected",
-   "u": "machine-cnc-5axis.html"
-  },
-  {
-   "he": "כרסומת ברך: כיווני השולחן בכרסום בכיוון ההזנה ובכרסום נגד כיוון ההזנה היו הפוכים, ותוקנו",
-   "en": "Knee mill: the table directions for climb and conventional milling were swapped, and are now correct",
-   "u": "machine-knee-mill.html"
-  },
-  {
-   "he": "ריתוך חיכוך סיבובי (⁦FSW⁩): תוקנו כיוון הסיבוב בחלון ההגדלה והצד המתקדם והצד הנסוג בחתך",
-   "en": "Friction stir welding: the rotation in the magnifier, and the advancing and retreating sides in the section, were corrected",
-   "u": "machine-friction-stir-welding.html"
-  },
-  {
-   "he": "חריצי הכלים מצוירים עכשיו כסליל ימני, גם במשחזת הכלים ובמחרטה",
-   "en": "Tool flutes are now drawn as a right-hand helix, also in the tool grinder and the lathe",
-   "u": "machine-tool-grinder.html"
-  }
- ]
-},
-{
- "he": "חלון הגדלה חי ב-11 דגמי עיבוד הפחים",
- "en": "A live magnifier in the 11 sheet-metal models",
- "u": "machines.html",
- "items": [
-  {
-   "he": "חיתוך בלייזר: הקרן ממיסה את חזית החריץ והגז נושף את המתכת. תוקן גם הדגם: קווים פנימיים נחתכים נגד כיוון השעון וקווי מתאר עם כיוון השעון, כמו שכתוב בתוכנית, ו-Y נמדד מהפינה הקדמית",
-   "en": "Laser cutting: the beam melts the front of the kerf and the gas blows the metal out. The model was corrected too: inside lines are cut counter-clockwise and outlines clockwise, as the program says, and Y is measured from the front corner",
-   "u": "machine-laser-cutter.html"
-  },
-  {
-   "he": "פלזמה: הקשת בחריץ, השיפוע בדופן והקשת שמתארכת כשהפח מתרחק. תוקנו גם כיווני החיתוך ומערכת הצירים",
-   "en": "Plasma: the arc in the kerf, the bevel of the wall, and the arc that gets longer when the plate moves away. The cutting directions and the axes were corrected too",
-   "u": "machine-plasma-cutter.html"
-  },
-  {
-   "he": "סילון מים: גרגרי האברזיב שוחקים את הפח, והפסים שנשארים בתחתית הדופן. תוקנו הצירים וקוד הקשתות של קו המתאר",
-   "en": "Waterjet: the abrasive grains wear the plate away, and the striations that remain low on the wall. The axes and the arc code of the outline were corrected",
-   "u": "machine-waterjet.html"
-  },
-  {
-   "he": "כיפוף: הצד החיצוני נמתח, הפנימי נלחץ, והפח קופץ מעט חזרה",
-   "en": "Press brake: the outside is stretched, the inside compressed, and the sheet springs back",
-   "u": "machine-press-brake.html"
-  },
-  {
-   "he": "ניקוב: שפת החור בהילוך איטי, והגלים שנשארים בכרסום-ניקוב",
-   "en": "Punching: the edge of the hole in slow motion, and the ridges left by nibbling",
-   "u": "machine-turret-punch.html"
-  },
-  {
-   "he": "גיליוטינה: כיפוף, חדירה, סדק וגרד בשפה הגזורה",
-   "en": "Guillotine: bending, penetration, crack and burr at the sheared edge",
-   "u": "machine-guillotine-shear.html"
-  },
-  {
-   "he": "מערגלת: מתיחה ולחיצה בפח שמתעגל. תוקנה שליפת הגליל, שהופיע ליד הגליל העליון במקום סביבו",
-   "en": "Plate roll: stretch and compression in the plate as it curves. The unloading was repaired: the cylinder had appeared beside the top roll instead of around it",
-   "u": "machine-plate-roll.html"
-  },
-  {
-   "he": "משיכה עמוקה: הפח זורם על רדיוס התבנית, ומתי הוא מתקמט או נקרע",
-   "en": "Deep drawing: the sheet flows over the die radius, and when it wrinkles or tears",
-   "u": "machine-deep-drawing-press.html"
-  },
-  {
-   "he": "סטמפה מתקדמת: חמש התחנות עובדות באותה מכה",
-   "en": "Progressive die: five stations working in the same stroke",
-   "u": "machine-progressive-die-press.html"
-  },
-  {
-   "he": "לייזר לצינורות: הראש עולה עם פינת הצינור כדי לשמור על המרווח",
-   "en": "Tube laser: the head rises with the corner of the tube to keep the gap",
-   "u": "machine-laser-tube-cutter.html"
-  },
-  {
-   "he": "ספינינג: הגלגלת מקפלת את הדופן ממעבר למעבר. תוקן כיוון ציר Z",
-   "en": "Metal spinning: the roller folds the wall pass after pass. The direction of the Z axis was corrected",
-   "u": "machine-metal-spinning.html"
-  }
- ]
-},
-{
- "he": "חלון הגדלה חי ב-12 דגמי היציקה והעיצוב",
- "en": "A live magnifier in the 12 casting and forming models",
- "u": "machines.html",
- "items": [
-  {
-   "he": "יציקת חול: גרגרי החול נדחסים והמתכת מתמצקת. גם הדגם עצמו תוקן: התבנית נשארת בתא עד שדוחפים אותה, הלוח המתרומם לא נוגע בשרשרת, והתבנית מתפרקת על הסבכה",
-   "en": "Sand casting: the sand is packed and the metal freezes. The model itself was repaired too: the mould stays in the chamber until it is pushed out, the swing plate clears the string, and the mould breaks up on the grate",
-   "u": "machine-sand-casting-line.html"
-  },
-  {
-   "he": "יציקת לחץ: סילון המתכת דרך השער וההתמצקות תחת לחץ",
-   "en": "Die casting: the jet of metal through the gate, and freezing under pressure",
-   "u": "machine-die-casting.html"
-  },
-  {
-   "he": "הזרקת פלסטיק: מילוי החלל, קיפאון השער ושקיעה מול צלע",
-   "en": "Injection molding: filling the cavity, the gate freezing and a sink mark at a rib",
-   "u": "machine-injection-molding.html"
-  },
-  {
-   "he": "חישול: סיבי החומר מתעקמים לפי צורת התבנית",
-   "en": "Forging: the grain flow bends with the shape of the die",
-   "u": "machine-forging-press.html"
-  },
-  {
-   "he": "כיפוף צינורות: הדופן נמתחת בחוץ ומתעבה בפנים",
-   "en": "Tube bending: the wall stretches on the outside and thickens on the inside",
-   "u": "machine-tube-bender.html"
-  },
-  {
-   "he": "גלגול הברגה: החומר עולה מהשורש אל הקודקוד",
-   "en": "Thread rolling: the metal rises from the root to the crest",
-   "u": "machine-thread-rolling.html"
-  },
-  {
-   "he": "אקסטרוזיה: הזרימה אל פתח התבנית והאזור המת",
-   "en": "Extrusion: the flow into the die and the dead zone",
-   "u": "machine-extrusion-press.html"
-  },
-  {
-   "he": "יציקה רציפה: הקליפה שמתעבה בתבנית הנחושת",
-   "en": "Continuous casting: the shell that thickens in the copper mould",
-   "u": "machine-continuous-casting.html"
-  },
-  {
-   "he": "יציקה בשעווה נעלמת: שכבות הקליפה הקרמית",
-   "en": "Investment casting: the layers of the ceramic shell",
-   "u": "machine-investment-casting.html"
-  },
-  {
-   "he": "⁦MIM⁩: מגרגירי אבקה במקשר למתכת צפופה",
-   "en": "MIM: from powder grains in a binder to dense metal",
-   "u": "machine-mim.html"
-  },
-  {
-   "he": "⁦Flow forming⁩: הדופן מתחת לגלגלת והגרגירים הנמתחים",
-   "en": "Flow forming: the wall under the roller and the stretched grains",
-   "u": "machine-flow-forming.html"
-  },
-  {
-   "he": "יציקה צנטריפוגלית: התמצקות מבחוץ פנימה תחת סיבוב",
-   "en": "Centrifugal casting: freezing from the outside in, under spin",
-   "u": "machine-centrifugal-casting.html"
-  }
- ]
-},
-{
- "he": "חלון הגדלה חי בדגמי העיבוד בניצוץ (⁦EDM⁩)",
- "en": "A live magnifier in the spark erosion (EDM) models",
- "u": "machines.html",
- "items": [
-  {
-   "he": "חיתוך חוט: החוט בתוך החריץ, הניצוצות, המכתשים והפינה הפנימית המעוגלת",
-   "en": "Wire EDM: the wire in its kerf, the sparks, the craters and the rounded inside corner",
-   "u": "machine-wire-edm.html"
-  },
-  {
-   "he": "שיקוע: מרווח הניצוץ בשמן, קפיצות השטיפה וגימור באורביט",
-   "en": "Sinker EDM: the spark gap in oil, the flushing jumps and the orbiting finish",
-   "u": "machine-sinker-edm.html"
-  },
-  {
-   "he": "קידוח בניצוץ: קצה הצינור בתוך הקרביד, עד הפריצה בצד השני",
-   "en": "EDM hole drilling: the tip of the tube inside the carbide, up to the breakthrough on the other side",
-   "u": "machine-edm-hole-drilling.html"
-  },
-  {
-   "he": "⁦ECM⁩: החלק מתמוסס ליונים, והמרווח מתייצב",
-   "en": "ECM: the part dissolves into ions, and the gap settles",
-   "u": "machine-ecm.html"
-  }
- ]
-},
-{
- "he": "חלון הגדלה חי בדגמי הייצור התוספתי",
- "en": "A live magnifier in the additive manufacturing models",
- "u": "machines.html",
- "items": [
-  {
-   "he": "מדפסת מתכת בלייזר: האבקה נמסה לאמבט שחודר לשכבות שמתחת, ובאנרגיה נמוכה נשארות נקבוביות",
-   "en": "Laser powder bed: the powder melts into a pool that reaches the layers below, and at low energy pores stay",
-   "u": "machine-metal-3d-printer.html"
-  },
-  {
-   "he": "קרן אלקטרונים: חימום מוקדם שמדביק את הגרגירים, ואחריו ההתכה",
-   "en": "Electron beam: a preheat that sticks the grains together, and then the melting",
-   "u": "machine-ebm-powder-bed.html"
-  },
-  {
-   "he": "⁦Binder Jetting⁩: טיפות מקשר נספגות בין הגרגירים ומתייבשות",
-   "en": "Binder jetting: drops of binder soak in between the grains and dry",
-   "u": "machine-metal-binder-jetting.html"
-  },
-  {
-   "he": "היברידית ⁦DED⁩: האבקה נושפת לאמבט, ואז הכרסום מחליק את הדופן",
-   "en": "Hybrid DED: powder is blown into the pool, and then milling smooths the wall",
-   "u": "machine-ded-hybrid.html"
-  },
-  {
-   "he": "קשת וחוט: תפר על תפר, וההמתנה לקירור בין השכבות",
-   "en": "Wire and arc: bead on bead, and the wait for cooling between layers",
-   "u": "machine-wire-arc-additive.html"
-  },
-  {
-   "he": "⁦FDM⁩: הפסים החמים נדבקים לשכנים, והתמיכה מרוחקת",
-   "en": "FDM: the hot roads stick to their neighbours, and the support is spaced apart",
-   "u": "machine-fdm-printer.html"
-  },
-  {
-   "he": "⁦SLA⁩: האור מקשה את השרף, ועומק ההקשיה מול עובי השכבה",
-   "en": "SLA: light hardens the resin, and the cure depth against the layer thickness",
-   "u": "machine-sla-printer.html"
-  },
-  {
-   "he": "⁦SLS⁩: גרגירי הפלסטיק מתאחים, והאבקה מסביב תומכת בחלק",
-   "en": "SLS: the plastic grains fuse, and the powder around supports the part",
-   "u": "machine-sls-printer.html"
-  }
- ]
-},
-{
- "he": "חלון ההגדלה בדגמי המכונות",
- "en": "The magnifier in the machine models",
- "u": "machines.html",
- "items": [
-  {
-   "he": "כפתור \"חלון הגדלה\" מעל הציור מכבה ומדליק את החלון. הוא דלוק תמיד כשפותחים את הדף",
-   "en": "A \"Magnifier\" button above the drawing turns the window off and on. It is always on when the page opens",
-   "u": "machine-hvof-spray-cell.html"
-  }
- ]
-},
-{
- "he": "חלון הגדלה חי בדגמי הריתוך",
- "en": "A live magnifier in the welding models",
- "u": "machines.html",
- "items": [
-  {
-   "he": "ריתוך רובוטי: החוט נמס לאמבט, התפר מתמצק, ורואים את האזור המושפע מחום",
-   "en": "Robotic welding: the wire melts into the pool, the seam solidifies, and you see the heat-affected zone",
-   "u": "machine-robot-welding.html"
-  },
-  {
-   "he": "ריתוך לייזר: תעלת אדים צרה ועמוקה, או אמבט רחב ורדוד כשהקרן לא ממוקדת",
-   "en": "Laser welding: a narrow, deep keyhole, or a wide, shallow pool when the beam is out of focus",
-   "u": "machine-laser-welding.html"
-  },
-  {
-   "he": "ריתוך נקודתי: העדשה נמסה בין שני הפחים, גדלה ומתמצקת בלחץ",
-   "en": "Spot welding: the nugget melts between the two sheets, grows and solidifies under force",
-   "u": "machine-spot-welder.html"
-  },
-  {
-   "he": "⁦FSW⁩: הפין מערבב את המתכת בלי להמיס אותה, והגרעינים מתעדנים",
-   "en": "FSW: the pin stirs the metal without melting it, and the grains get finer",
-   "u": "machine-friction-stir-welding.html"
-  },
-  {
-   "he": "קרן אלקטרונים: עומק החדירה מול תחתית המפרק",
-   "en": "Electron beam: the depth of the weld against the bottom of the joint",
-   "u": "machine-electron-beam-welding.html"
-  },
-  {
-   "he": "הלחמה בוואקום: המילוי הנוזלי נמשך למרווח ונקשר למתכת",
-   "en": "Vacuum brazing: the liquid filler is drawn into the gap and bonds to the metal",
-   "u": "machine-vacuum-brazing-furnace.html"
-  }
- ]
-},
-  {
-   "he": "חלון הגדלה חי בדגמי טיפולי החום",
-   "en": "A live magnifier in the heat treatment models",
-   "u": "machines.html",
-   "items": [
-    {
-     "he": "תנור טיפול תרמי: פריט ופרליט הופכים לאוסטניט, למרטנזיט ולמרטנזיט מורפה",
-     "en": "Heat treatment furnace: ferrite and pearlite turn to austenite, martensite and tempered martensite",
-     "u": "machine-heat-treat-furnace.html"
-    },
-    {
-     "he": "הקשיה באינדוקציה: חתך בדופן הציר, עם השכבה שמתחממת מול הסליל ומתקשה במים",
-     "en": "Induction hardening: a section of the shaft wall, with the layer heating at the coil and hardening in the water",
-     "u": "machine-induction-hardening.html"
-    },
-    {
-     "he": "תנור ואקום: מבנה פלדת התבנית והגז שמעליה, מוואקום עד זרם החנקן",
-     "en": "Vacuum furnace: the structure of the die steel and the gas above it, from vacuum to the nitrogen stream",
-     "u": "machine-vacuum-hardening-furnace.html"
-    },
-    {
-     "he": "צמנטציה: הפחמן חודר לשכבה, עם עקומת הפחמן והעומק",
-     "en": "Carburizing: carbon goes into the case, with the carbon curve and the depth",
-     "u": "machine-pit-carburizing-furnace.html"
-    },
-    {
-     "he": "ניטרידציה בפלזמה: שכבת התרכובת ואזור הדיפוזיה נבנים",
-     "en": "Plasma nitriding: the compound layer and the diffusion zone build up",
-     "u": "machine-plasma-nitriding-furnace.html"
-    },
-    {
-     "he": "אמבטי מלח: האוסטניט הופך לבייניט",
-     "en": "Salt baths: austenite turns to bainite",
-     "u": "machine-salt-bath-line.html"
-    }
-   ]
-  },
-  {
-   "he": "חלון הגדלה חי בדגמי הציפויים",
-   "en": "A live magnifier in the coating models",
-   "u": "machines.html",
-   "items": [
-    {
-     "he": "אנודייז: הנקבוביות גדלות, נצבעות ונאטמות",
-     "en": "Anodizing: the pores grow, take up dye and are sealed",
-     "u": "machine-anodizing-line.html"
-    },
-    {
-     "he": "ציפוי גלווני: שכבות הניקל, הכרום והאבץ נבנות מיונים",
-     "en": "Electroplating: the nickel, chromium and zinc layers build up from ions",
-     "u": "machine-electroplating-line.html"
-    },
-    {
-     "he": "⁦PVD⁩: ניקוי ביוני ארגון ובניית הניטריד בעמודות",
-     "en": "PVD: argon ion cleaning and the nitride building up in columns",
-     "u": "machine-pvd-coating.html"
-    },
-    {
-     "he": "צביעה באבקה: גרגירים נצמדים, נמסים ומתקשים",
-     "en": "Powder coating: grains stick, melt and harden",
-     "u": "machine-powder-coating.html"
-    },
-    {
-     "he": "צבע רטוב: הממס יוצא ושני הרכיבים נקשרים",
-     "en": "Wet paint: the solvent leaves and the two components link",
-     "u": "machine-wet-paint-line.html"
-    },
-    {
-     "he": "ציפוי תמורה: שכבת הג'ל נבנית ומתייבשת",
-     "en": "Conversion coating: the gel layer builds up and dries",
-     "u": "machine-conversion-coating-line.html"
-    },
-    {
-     "he": "פסיבציה: הברזל החופשי נמס ושכבת המגן נסגרת",
-     "en": "Passivation: free iron dissolves and the protective film closes",
-     "u": "machine-passivation-line.html"
-    },
-    {
-     "he": "השחרה: גבישי המגנטיט גדלים ומתכסים בחומר איטום",
-     "en": "Black oxide: magnetite crystals grow and are covered with sealant",
-     "u": "machine-black-oxide-line.html"
-    }
-   ]
-  }
- ]
-},
-{
- "d": "2026-12-22",
- "g": [
-  {
-   "he": "דגמי מכונות אינטראקטיביים חדשים",
-   "en": "New interactive machine models",
-   "u": "machines.html",
-   "items": [
-    {
-     "he": "מכבש איזוסטטי חם (⁦HIP⁩): ארגון חם בלחץ גבוה סוגר נקבוביות מיציקה ומהדפסה. המכל חתוך, ורואים את הנקבוביות נעלמות. כולל נקבובית פתוחה מול סגורה וחתך של העול",
-     "en": "Hot isostatic press (HIP): hot argon at high pressure closes pores from casting and printing. The vessel is cut open and you see the pores disappear, with an open vs closed pore and a section of the yoke",
-     "u": "machine-hot-isostatic-press.html"
-    },
-    {
-     "he": "תא ריסוס תרמי HVOF: רובוט מרסס קרביד טונגסטן על מוט הידראולי כתחליף לכרום קשה, עם הגדלה של בניית הציפוי, השוואה בלי ועם אוויר קירור וחתך באקדח",
-     "en": "HVOF thermal spray cell: a robot sprays tungsten carbide on a hydraulic rod as a hard chrome replacement, with a magnified view of the coating build-up, cooling air off vs on and a gun section",
-     "u": "machine-hvof-spray-cell.html"
-    }
-   ]
-  },
-  {
-   "he": "ערכים שנבדקו מול מקורות",
-   "en": "Values checked against sources",
-   "items": [
-    {
-     "he": "אטמים, תיקון בטיחות: אין גומי שמתאים לגז נוזלי. ⁦Viton⁩ סומן בטעות כמתאים ל-⁦LNG⁩ ולחנקן נוזלי",
-     "en": "Seals, safety correction: no rubber suits liquefied gas. A Viton grade was wrongly marked as fit for LNG and liquid nitrogen",
-     "u": "seals.html"
-    },
-    {
-     "he": "מחשבונים, תיקון: בכמה מחשבונים הזנה של ⁦0⁩ חושבה כאילו נכתב שם ערך ברירת המחדל. למשל עומס צירי ⁦0⁩ במסב חושב כ-⁦1000 N⁩, ו\"ללא ביקורת\" בתמחור הוסיף ⁦15₪⁩",
-     "en": "Calculators, correction: in several calculators an input of 0 was computed as the default value. For example a bearing axial load of 0 became 1000 N, and \"no inspection\" in pricing added ₪15",
-     "u": "calc.html"
-    },
-    {
-     "he": "מחשבונים, תיקון: אחוז ה-⁦GR&R⁩ מהסובלנות מחושב עכשיו לפי ⁦6σ⁩, ובלחץ מגע (הרץ) בגליל נוסף אורך המגע. קודם שניהם נתנו תוצאה שגויה",
-     "en": "Calculators, correction: GR&R as a percentage of tolerance now uses 6σ, and Hertz contact for a cylinder now takes the contact length. Both gave wrong results before",
-     "u": "calc.html"
-    },
-    {
-     "he": "מפענח המסבים נכתב מחדש: מזהה גם מסבים קטנים (⁦608⁩), חביות, חרוטיים וגלילים, וקודי קדח ⁦00–03⁩",
-     "en": "The bearing number decoder is rewritten: it now reads small bearings (608), spherical, tapered and cylindrical rollers, and bore codes 00–03",
-     "u": "bearings.html"
-    },
-    {
-     "he": "מחשבונים, תיקונים נוספים: התפשטות אינוואר (הייתה גבוהה פי ⁦4⁩), מקדם ⁦Y⁩ של ⁦Lewis⁩ בגלגלי שיניים, חריץ ⁦O-Ring⁩, גבולות הגריז במסבים, ומצבר הידראולי בפריקה מהירה",
-     "en": "More calculator corrections: Invar expansion (was 4 times too high), the Lewis Y factor for gears, the O-ring groove, bearing grease limits, and a hydraulic accumulator in fast discharge",
-     "u": "calc.html"
-    },
-    {
-     "he": "ברגים ואומים, תיקון: אום מדרגה גבוהה יותר מותרת, ולא אום מדרגה נמוכה יותר. בדף נכתב ההפך",
-     "en": "Bolts and nuts, correction: a higher class nut is allowed, a lower class nut is not. The page said the opposite",
-     "u": "fasteners.html"
-    },
-    {
-     "he": "מסבים, תיקון: מחשבון מרווח חידוש הגריז נתן מרווח קצר פי ⁦10⁩. מקדמי סוג המסב תוקנו לפי ⁦Noria⁩: ⁦10⁩ לכדורים, ⁦5⁩ לגלילים ו-⁦1⁩ לחרוטיים",
-     "en": "Bearings, correction: the regreasing interval calculator gave an interval 10 times too short. The bearing-type factors now follow Noria: 10 for ball, 5 for cylindrical and 1 for tapered",
-     "u": "bearings.html"
-    },
-    {
-     "he": "אטמים, תיקון: טבלת חריצי ה-⁦O-Ring⁩ הוחלפה בערכים של ⁦Parker⁩ ושל ⁦ERIKS⁩. העומק היה שגוי בחוטים דקים ובחוט ⁦6.99⁩",
-     "en": "Seals, correction: the O-Ring groove table was replaced with Parker and ERIKS values. The depth was wrong for thin cords and for the 6.99 cord",
-     "u": "seals.html"
-    },
-    {
-     "he": "תמחור, תיקון: ⁦AWS D1.1⁩ דורש בדיקה חזותית של כל הריתוכים. בדף נכתב בטעות ⁦PT⁩ כמינימום. ליד ⁦8⁩ טבלאות של מחירים וזמנים נוספו נתוני השוואה ממקורות ציבוריים",
-     "en": "Pricing, correction: AWS D1.1 requires visual inspection of all welds. The page wrongly gave PT as the minimum. Comparison figures from public sources were added beside 8 price and lead time tables",
-     "u": "pricing.html"
-    },
-    {
-     "he": "מקורות: נבדקו כל קישורי המקור באתר, ו-⁦158⁩ קישורים שבורים טופלו: רובם הוחלפו בכתובת חדשה, בעותק שמור או במקור אחר",
-     "en": "Sources: every source link on the site was checked, and 158 broken links were handled: most were replaced with a new address, an archived copy or another source"
-    },
-    {
-     "he": "מקורות: ⁦27⁩ קישורים לאתרי העלאת מסמכים הוחלפו במקורות יציבים, כמו ⁦KHK⁩, ⁦DeFelsko⁩, ⁦TWI⁩ ו-⁦Machinery's Handbook⁩",
-     "en": "Sources: 27 links to document-upload sites were replaced with stable sources such as KHK, DeFelsko, TWI and Machinery's Handbook"
-    },
-    {
-     "he": "נוזלי קירור: ריכוז אמולסיה לפי סוג העיבוד, והנחיות לפי חומר",
-     "en": "Coolants: emulsion concentration by operation, and advice by material",
-     "u": "machining.html"
-    },
-    {
-     "he": "ציפויים: טבלת הבחירה המהירה נכתבה מחדש, עם הערה על ⁦RoHS⁩ וכרום שש-ערכי",
-     "en": "Coatings: the quick selection table was rewritten, with a note on RoHS and hexavalent chromium",
-     "u": "coatings.html"
-    },
-    {
-     "he": "ניתוח עומסים: נוסחאות החתך והקורה וארבע הדוגמאות חושבו מחדש, עם קישורים למקורות",
-     "en": "Stress analysis: the section and beam formulas and the four worked examples were recalculated, with links to sources",
-     "u": "stress.html"
-    },
-    {
-     "he": "FMEA, תיקון: טבלת ה-⁦Action Priority⁩ הייתה שגויה בכמה שורות והוחלפה. גם ⁦S=9⁩ ו-⁦S=10⁩ תוקנו: עם אזהרה ובלי אזהרה",
-     "en": "FMEA, correction: the Action Priority table was wrong in several rows and was replaced. S=9 and S=10 were also corrected: with and without warning",
-     "u": "fmea.html"
-    },
-    {
-     "he": "בדיקות לחץ: השוואת מים מול גז נכתבה מחדש, עם גורמי הלחץ לצנרת ולמכלים ועם אזהרות",
-     "en": "Pressure tests: the water and gas comparison was rewritten, with pressure factors for piping and vessels and with warnings",
-     "u": "pressure.html"
-    },
-    {
-     "he": "מטלורגיה: טבלת גודל הגרגיר לפי ⁦ASTM E112⁩ חושבה מחדש, מ-⁦G 1⁩ עד ⁦G 14⁩",
-     "en": "Metallurgy: the ASTM E112 grain size table was recalculated, from G 1 to G 14",
-     "u": "metallurgy.html"
-    },
-    {
-     "he": "הברגות: טבלת השוואה חדשה של ⁦11⁩ סוגים לפי תקן, זווית ושימוש",
-     "en": "Threads: a new comparison table of 11 types by standard, angle and use",
-     "u": "threads.html"
-    },
-    {
-     "he": "ניהול שינויים: שדות כותרת השרטוט ואותיות ה-⁦REV⁩ לפי ⁦ASME Y14.35⁩",
-     "en": "Change management: title block fields and REV letters per ASME Y14.35",
-     "u": "changes.html"
-    },
-    {
-     "he": "שרשראות גלילים, תיקון: ההספק שהיה רשום ל-⁦ANSI 40–120⁩ היה גבוה פי ⁦1.8–3.5⁩ מהדירוג של היצרנים. הערכים הוחלפו",
-     "en": "Roller chains, correction: the power listed for ANSI 40–120 was 1.8 to 3.5 times the manufacturers' rating. The values were replaced",
-     "u": "powertrans.html"
-    },
-    {
-     "he": "שגמים: טבלת ⁦DIN 6885⁩ מלאה לצירים ⁦10–75 mm⁩, כולל עומק החריץ בציר וברכזת",
-     "en": "Keys: a full DIN 6885 table for 10–75 mm shafts, with keyway depth in the shaft and the hub",
-     "u": "powertrans.html"
-    },
-    {
-     "he": "תקנים: טבלאות המקבילות של פלדה, נירוסטה ופלדות כלים נבדקו מול מקורות, וחוזק האלומיניום עודכן",
-     "en": "Standards: the equivalents tables for steel, stainless and tool steel were checked against sources, and aluminum strength was updated",
-     "u": "standards.html"
-    },
-    {
-     "he": "קורוזיה: ערכי ⁦PREN⁩, שיטות הבדיקה והתקנים נכתבו מחדש עם מקורות",
-     "en": "Corrosion: PREN values, test methods and standards were rewritten with sources",
-     "u": "corrosion.html"
-    },
-    {
-     "he": "GD&T, תיקון: פרופיל לא שווה מסומן ב-Ⓤ, והסימן Ⓢ הוסר מהטבלאות כי הוא כבר לא בתקן",
-     "en": "GD&T, correction: an unequal profile is marked with Ⓤ, and Ⓢ was removed from the tables because it is no longer in the standard",
-     "u": "gdt.html"
-    },
-    {
-     "he": "GD&T: טבלאות הסמלים, מסגרת הסובלנות וכלל ⁦3-2-1⁩ נכתבו מחדש עם מקורות",
-     "en": "GD&T: the symbol tables, the feature control frame and the 3-2-1 rule were rewritten with sources",
-     "u": "gdt.html"
-    },
-    {
-     "he": "סובלנויות: נוספו רווחים ב-⁦⌀50⁩ להתאמות ⁦H8, H9, H11⁩, וכל מחלקות ⁦RC1–RC9⁩ ו-⁦FN1–FN5⁩",
-     "en": "Tolerances: clearances at ⌀50 were added for H8, H9 and H11 fits, and all classes RC1–RC9 and FN1–FN5",
-     "u": "tol.html"
-    },
-    {
-     "he": "סובלנויות: דרגות ⁦IT⁩ לפי תהליך עודכנו, מיציקה ועד לפינג",
-     "en": "Tolerances: IT grades by process were updated, from casting to lapping",
-     "u": "tol.html"
-    },
-    {
-     "he": "אטמים: טווחי הטמפרטורה עודכנו לפי ⁦Parker⁩, וטבלת הלחץ המרבי לפי קשיות הוסרה, כי הלחץ תלוי במרווח. נוספו חתכי החוט לפי תקן",
-     "en": "Seals: temperature ranges were updated per Parker, and the maximum pressure by hardness table was removed, because pressure depends on clearance. Cross sections by standard were added",
-     "u": "seals.html"
-    },
-    {
-     "he": "ברגים: סומן אילו ברגים נושאים פחות עומס בראש. בורג כפתור ובורג שקוע: ⁦80%⁩",
-     "en": "Bolts: screws whose head carries less load are now marked. Button head and countersunk: 80%",
-     "u": "fasteners.html"
-    },
-    {
-     "he": "חוזק: מקדמי ⁦Kt⁩ חושבו מחדש מנוסחאות ⁦Roark⁩, ונוספו ערכים לחריץ שגם",
-     "en": "Strength: Kt factors were recalculated from the Roark equations, and keyseat values were added",
-     "u": "stress.html"
-    },
-    {
-     "he": "הידראוליקה: לחצי עבודה, שסתומים, סינון ובחירת שמן לפי טמפרטורה נכתבו מחדש עם מקורות",
-     "en": "Hydraulics: working pressures, valves, filtration and oil choice by temperature were rewritten with sources",
-     "u": "hydraulics.html"
-    },
-    {
-     "he": "מקדמי בטיחות, תיקון: ברצועות טקסטיל להרמה המקדם הוא ⁦7⁩, בכבל פלדה ⁦5⁩ ובשרשרת ⁦4⁩. קודם היה כתוב טווח אחד של ⁦4–6⁩",
-     "en": "Safety factors, correction: for textile lifting slings the factor is 7, for wire rope 5 and for chain 4. Before, one range of 4–6 was given",
-     "u": "stress.html"
-    },
-    {
-     "he": "קריסה: לכל תנאי קצה נוסף מקדם ⁦K⁩ מומלץ לתכן, כי אין ריתום מושלם. המחשבון מזהיר עכשיו מתחת ליחס תמירות ⁦126⁩",
-     "en": "Buckling: a recommended design K factor was added for each end condition, because no end is perfectly fixed. The calculator now warns below a slenderness ratio of 126",
-     "u": "stress.html"
-    },
-    {
-     "he": "עייפות: מקדמי ⁦Marin⁩ נבדקו מול מקורות. תוקן מה שנכתב על טיטניום: יש לו גבול עייפות, אבל הוא לא מובטח במספר מחזורים גבוה מאוד",
-     "en": "Fatigue: the Marin factors were checked against sources. The text on titanium was corrected: it has a fatigue limit, but it is not guaranteed at very high cycle counts",
-     "u": "stress.html"
-    },
-    {
-     "he": "מחברים: טבלאות השייבות, הפינים והניטים נכתבו מחדש עם מקורות. תוקנו דרגות הקשיות של השייבות, קשיות פין הכיוון, ו-⁦E-Clip⁩ שכן דורשת חריץ",
-     "en": "Fasteners: the washer, pin and rivet tables were rewritten with sources. The washer hardness classes, the dowel pin hardness and the E-clip, which does need a groove, were corrected",
-     "u": "fasteners.html"
-    },
-    {
-     "he": "הידראוליקה, בטיחות: אקומולטור ממלאים בחנקן בלבד. חמצן או אוויר עלולים לגרום לשרפה או לפיצוץ, והוא נשאר בלחץ גם כשהמשאבה כבויה",
-     "en": "Hydraulics, safety: fill an accumulator with nitrogen only. Oxygen or air can cause fire or explosion, and it stays under pressure even with the pump off",
-     "u": "hydraulics.html"
-    },
-    {
-     "he": "הידראוליקה ופנאומטיקה: ⁦8⁩ כרטיסים נכתבו מחדש. יעדי הניקיון לשסתומים פרופורציונליים תוקנו, והתקן לאקומולטורים הוא ⁦EN 14359⁩",
-     "en": "Hydraulics and pneumatics: 8 cards were rewritten. The cleanliness targets for proportional valves were corrected, and the accumulator standard is EN 14359",
-     "u": "hydraulics.html"
-    },
-    {
-     "he": "קפיצים: ⁦11⁩ כרטיסים נכתבו מחדש. תוקנו נוסחת התדר העצמי, תנאי הקריסה הצידית, מספר הכריכות הפעילות ושינוי הקוטר בקפיץ פיתול",
-     "en": "Springs: 11 cards were rewritten. The natural frequency formula, the buckling condition, the active coil count and the diameter change of a torsion spring were corrected",
-     "u": "springs.html"
-    },
-    {
-     "he": "GD&T, תיקון: ⁦Rule #1⁩ תקף ב-⁦ASME⁩ בלבד. ב-⁦ISO⁩ ברירת המחדל היא עקרון העצמאות, ומבקשים מעטפת עם ⁦Ⓔ⁩",
-     "en": "GD&T, correction: Rule #1 applies in ASME only. In ISO the default is independency, and the envelope is requested with Ⓔ",
-     "u": "gdt.html"
-    },
-    {
-     "he": "נכתבו מחדש גם צבע נגד אש, מתקן ואקום, ⁦Binder Jetting⁩, ⁦RSS⁩ וחישוב כיסוי של צבע",
-     "en": "Also rewritten: intumescent paint, vacuum fixture, binder jetting, RSS and paint coverage calculation"
-    },
-    {
-     "he": "בדיקת לחץ, תיקון בטיחות: המתכת צריכה להיות לפחות ⁦17°C⁩ מעל ⁦MDMT⁩, ולא ⁦5°C⁩. גם נוזל לא מבטל את הסכנה, כי אוויר לכוד אוגר אנרגיה",
-     "en": "Pressure testing, safety correction: the metal should be at least 17°C above MDMT, not 5°C. Liquid does not remove the danger either, because trapped air stores energy",
-     "u": "pressure.html"
-    },
-    {
-     "he": "בדיקות לחץ, דליפה וואקום: ⁦16⁩ כרטיסים נכתבו מחדש ונבדקו. בין התיקונים: מקדם התכן בפיצוץ, הסף לניתוח עייפות, וקצב הקירור בקו קריוגני",
-     "en": "Pressure, leak and vacuum testing: 16 cards were rewritten and checked. Among the corrections: the burst design margin, the fatigue analysis limit and the cooldown rate of a cryogenic line",
-     "u": "pressure.html"
-    },
-    {
-     "he": "טיב שטח: ⁦8⁩ כרטיסים נכתבו מחדש. תוקנו מיקומי האותיות ⁦a⁩ עד ⁦e⁩ בסימן שבשרטוט ועובי השכבה הלבנה",
-     "en": "Surface finish: 8 cards were rewritten. The positions of letters a to e in the drawing symbol and the white layer thickness were corrected",
-     "u": "surface.html"
-    },
-    {
-     "he": "ביקורת איכות: ⁦9⁩ כרטיסים נכתבו מחדש, בהם ברינל, תרשימי בקרה ובדיקת הסכמה בין בודקים",
-     "en": "Quality inspection: 9 cards were rewritten, among them Brinell, control charts and attribute agreement",
-     "u": "inspection.html"
-    },
-    {
-     "he": "טבעת גיבוי, תיקון בטיחות: הכרטיס אמר להרכיב אותה בצד הלחץ. המקום הנכון הוא צד הלחץ הנמוך, מול המרווח",
-     "en": "Backup ring, safety correction: the card said to fit it on the pressure side. The right place is the low-pressure side, facing the gap",
-     "u": "seals.html"
-    },
-    {
-     "he": "אטמים: ⁦12⁩ כרטיסים נכתבו מחדש ונבדקו. בין התיקונים: קוד הצבעים של אטם ספירלי, הגבולות של ⁦U-cup⁩ ואטם ⁦PTFE⁩, ודליפה מותרת באטם מכני",
-     "en": "Seals: 12 cards were rewritten and checked. Among the corrections: spiral wound gasket colors, the limits of U-cup and PTFE seals, and the leakage allowed in a mechanical seal",
-     "u": "seals.html"
-    },
-    {
-     "he": "קשיחי הברגה: ⁦18⁩ כרטיסים נכתבו מחדש. בין התיקונים: ⁦Time-Sert⁩ צריך מברז מיוחד, ⁦NASM33537⁩ ו-⁦NAS1130⁩ הם תקנים לקשיח סליל, ו-⁦SS⁩ של ⁦PEM⁩ הוא פלדה ולא נירוסטה",
-     "en": "Threaded inserts: 18 cards were rewritten. Among the corrections: Time-Sert needs a special tap, NASM33537 and NAS1130 are coil insert standards, and SS from PEM is steel, not stainless",
-     "u": "inserts.html"
-    },
-    {
-     "he": "מקורות שלא נפתחים: כל הקישורים ל-⁦Scribd⁩ הוסרו מהאתר, ובמקומם יש מקורות פתוחים של גופי תקינה, יצרנים, אוניברסיטאות ואתרי מקצוע",
-     "en": "Sources that do not open: every Scribd link was removed from the site and replaced with open sources from standards bodies, makers, universities and trade sites",
-     "u": "coatings.html"
-    },
-    {
-     "he": "דרגת דיוק לגלגל שיניים לפי מהירות, וערכי ⁦n⁩ במשוואת טיילור לחיי כלי: עודכנו לפי מקורות פתוחים",
-     "en": "Gear accuracy grade by speed, and the n values in the Taylor tool life equation: updated to match open sources",
-     "u": "gears.html"
-    },
-    {
-     "he": "תקני ציפוי ומחברים, תיקון בטיחות: ⁦DEF STAN 03-2⁩ ו-⁦03-5⁩, ⁦MS21250⁩, ⁦AMS 2460⁩ ו-⁦AMS 5662⁩ הופיעו עם תיאור שגוי, והזמנה לפיהם הייתה נותנת מוצר אחר. תוקן גם זמן ההתחלה של אפיית מימן",
-     "en": "Coating and fastener standards, safety correction: DEF STAN 03-2 and 03-5, MS21250, AMS 2460 and AMS 5662 had wrong descriptions, and ordering by them would have given a different product. The start time for a hydrogen bake was corrected too",
-     "u": "standards.html"
-    },
-    {
-     "he": "⁦ISO 2768:2026⁩: המהדורה החדשה לסבולות כלליות נוספה לדף התקנים, עם מה שהיא מחליפה ומה בוטל",
-     "en": "ISO 2768:2026: the new edition for general tolerances was added to the standards page, with what it replaces and what was withdrawn",
-     "u": "standards.html"
-    },
-    {
-     "he": "מסבים: ⁦23⁩ כרטיסים נכתבו מחדש ונבדקו. בין התיקונים: קידוד מסב זוויתי וחרוטי, גבולות מהירות לגריז (גם במחשבון) וטמפרטורות גריז",
-     "en": "Bearings: 23 cards were rewritten and checked. Among the corrections: angular contact and tapered bearing codes, grease speed limits (also in the calculator) and grease temperatures",
-     "u": "bearings.html"
-    },
-    {
-     "he": "חוזק שן, תיקון בטיחות: בכרטיס של נוסחת לואיס המקדם הדינמי ⁦Kv⁩ חילק במקום להכפיל, והמאמץ יצא נמוך מדי. תוקנה גם נוסחת ⁦AGMA⁩. המחשבון חישב נכון, וקיבל ערכי ⁦Kv⁩ לפי שיטת הייצור והמהירות",
-     "en": "Tooth strength, safety correction: on the Lewis card the dynamic factor Kv divided instead of multiplying, so the stress came out too low. The AGMA formula was corrected too. The calculator was already right, and now has Kv values by manufacturing method and speed",
-     "u": "gears.html"
-    },
-    {
-     "he": "גלגלי שיניים: ⁦37⁩ כרטיסים נכתבו מחדש ונבדקו. בין התיקונים: קשיות ⁦4340⁩ אחרי ניטרוד, החופש בין השיניים, ברונזה לגלגל תולעת ושני סולמות הדיוק של ⁦AGMA⁩",
-     "en": "Gears: 37 cards were rewritten and checked. Among the corrections: 4340 hardness after nitriding, backlash, worm wheel bronze and the two AGMA accuracy scales",
-     "u": "gears.html"
-    },
-    {
-     "he": "הברגות: ⁦31⁩ כרטיסים נכתבו מחדש ונבדקו. בין התיקונים: דיוק בורג כדורים ⁦C3⁩ ו-⁦C5⁩, קידוח למברז מעצב, ואזהרה על מומנט עם ⁦Anti-Seize⁩",
-     "en": "Threads: 31 cards were rewritten and checked. Among the corrections: C3 and C5 ball screw accuracy, the drill for a forming tap, and a warning about torque with anti-seize",
-     "u": "threads.html"
-    },
-    {
-     "he": "ריתוך ⁦4140⁩ ו-⁦4340⁩, תיקון בטיחות: הן לא קלות לריתוך, וצריך חימום מוקדם גבוה יותר ממה שהופיע. נוספו גם ערכי החימום של ⁦AWS D1.1⁩ לפי עובי",
-     "en": "Welding 4140 and 4340, safety correction: they are not easy to weld and need a higher preheat than was listed. The AWS D1.1 preheat values by thickness were also added",
-     "u": "welding.html"
-    },
-    {
-     "he": "טיפול חום אחרי ריתוך ⁦P11⁩, ⁦P22⁩ ו-⁦P91⁩: לכל פלדה טווח משלה, במקום טווח אחד גבוה מדי. תוקן גם הייבוש החוזר של ⁦E7018⁩",
-     "en": "Post-weld heat treatment of P11, P22 and P91: each steel has its own range instead of one that was too high. E7018 redrying was corrected too",
-     "u": "welding.html"
-    },
-    {
-     "he": "כל ⁦30⁩ כרטיסי הריתוך נכתבו מחדש ונבדקו: תהליכים, חומרי מילוי, הכנת קצה, פגמים והסמכה",
-     "en": "All 30 welding cards were rewritten and checked: processes, fillers, edge preparation, defects and qualification",
-     "u": "welding.html"
-    },
-    {
-     "he": "טיפולי חום באלומיניום, תיקון חשוב: זמן המעבר מהתנור למים הוא ⁦5–15⁩ שניות לפי העובי, ולא 30, והמים לא מעל ⁦38°C⁩",
-     "en": "Aluminum heat treatment, important correction: the transfer from furnace to water is 5–15 seconds by thickness, not 30, and the water is not above 38°C",
-     "u": "heat.html"
-    },
-    {
-     "he": "ייצוב נירוסטה ⁦321⁩ ו-⁦347⁩: הטמפרטורה תוקנה לכ-⁦871°C⁩. הטווח הקודם היה בתוך האזור שפוגע בעמידות הקורוזיה",
-     "en": "Stabilizing 321 and 347 stainless: the temperature was corrected to about 871°C. The previous range was inside the zone that harms corrosion resistance",
-     "u": "heat.html"
-    },
-    {
-     "he": "כל ⁦32⁩ כרטיסי טיפולי החום נבדקו מול מקורות: ריכוך, הקשיה, הרפיה, הקשיית שטח, הזדקנות והפגת מאמצים",
-     "en": "All 32 heat treatment cards were checked against sources: annealing, hardening, tempering, case hardening, aging and stress relief",
-     "u": "heat.html"
-    },
-    {
-     "he": "קפיצים, תיקון בטיחות: המאמצים המרביים שהופיעו לחוטי קפיץ היו גבוהים מדי. במקומם מופיע המאמץ המותר ביחס לחוזק החוט בקוטר שלו, והמחשבון מפנה להשוואה הזאת",
-     "en": "Springs, safety correction: the maximum stresses listed for spring wire were too high. They were replaced by the allowable stress relative to the wire strength at its diameter, and the calculator points to that comparison",
-     "u": "springs.html"
-    },
-    {
-     "he": "מסבים: תוקנו דרישות החספוס והעגוליות למושב, הגבולות של ⁦aISO⁩, והטמפרטורות של מסבי נירוסטה וקרמיקה, לפי היצרנים",
-     "en": "Bearings: seat roughness and roundness, the aISO limits, and the temperatures of stainless and ceramic bearings were corrected per the makers",
-     "u": "bearings.html"
-    },
-    {
-     "he": "גלגלי שיניים: בחירת צמיגות השמן לפי ⁦AGMA 9005⁩. מאמצים מותרים, יחסים ויעילויות בלי מקור הוסרו",
-     "en": "Gears: oil viscosity selection per AGMA 9005. Allowable stresses, ratios and efficiencies without a source were removed",
-     "u": "gears.html"
-    },
-    {
-     "he": "אטמי אוגנים, תמחור, קריוגניקה, ציפויי כלים ועוד: ערכים בלי מקור הוסרו או הוחלפו בערכים ממקור",
-     "en": "Flange gaskets, pricing, cryogenics, tool coatings and more: values without a source were removed or replaced with sourced ones",
-     "u": "seals.html"
-    },
-    {
-     "he": "גזים, תיקון בטיחות: צבעי הגלילים בטבלה היו שגויים. בישראל חמצן הוא גוף ירוק עם כתף לבנה, ולא כחול. מזהים גז תמיד לפי התווית",
-     "en": "Gases, safety correction: the cylinder colors in the table were wrong. In Israel oxygen is a green body with a white shoulder, not blue. Always identify a gas by its label",
-     "u": "chem.html"
-    },
-    {
-     "he": "תאימות כימית, תיקון בטיחות: אצטון פוגע ב-⁦Viton⁩ וב-⁦NBR⁩, וחומצת מלח פוגעת ב-⁦SS 316⁩. בטבלה הופיע רק סימן אזהרה",
-     "en": "Chemical compatibility, safety correction: acetone attacks Viton and NBR, and hydrochloric acid attacks SS 316. The table showed only a caution mark",
-     "u": "chem.html"
-    },
-    {
-     "he": "מחשבון עובי הציפוי (פאראדיי) הציג עובי גדול פי ⁦100⁩ מהנכון, ותוקן. גם מחשבון ⁦Loctite⁩ עודכן לפי מדריכי היצרן",
-     "en": "The plating thickness (Faraday) calculator showed a thickness 100 times too large and was corrected. The Loctite calculator was also updated per the maker's guides",
-     "u": "chem.html"
-    },
-    {
-     "he": "כימיה הנדסית: הדף נבדק מול מקורות. נוספו אזהרות על ⁦HF⁩, ניטל, ציאניד וממסים דליקים, וערכים בלי מקור הוסרו",
-     "en": "Engineering chemistry: the page was checked against sources. Warnings on HF, nital, cyanide and flammable solvents were added, and values without a source were removed",
-     "u": "chem.html"
-    },
-    {
-     "he": "חיי עייפות, תיקון בטיחות: סימני עיבוד בניצב לעומס מקצרים את חיי החלק, ולכן מכוונים אותם במקביל לעומס. בדף נכתב ההפך",
-     "en": "Fatigue life, safety correction: machining marks across the load shorten part life, so run them parallel to the load. The page said the opposite",
-     "u": "inspection.html"
-    },
-    {
-     "he": "מחשבון ⁦AQL⁩ תוקן בשני הדפים: מספרי הקבלה היו גבוהים מדי. למנה של ⁦500⁩ ב-⁦AQL 1.0⁩ בודקים ⁦50⁩ ומקבלים עד פגום אחד, ולא חמישה. מי שהשתמש בתוצאה הישנה צריך לבדוק שוב",
-     "en": "The AQL calculator was corrected on both pages: acceptance numbers were too high. For a lot of 500 at AQL 1.0 you check 50 and accept up to one defective, not five. Recheck any plan based on the old result",
-     "u": "inspection.html"
-    },
-    {
-     "he": "בדיקה ואיכות: הדף נבדק מול מקורות. עודכנו ⁦ISO 9001:2026⁩, ⁦IA9100:2026⁩, ⁦AS9102 Rev C⁩ ומספרי ⁦Nadcap⁩, ותוקנו טבלת הקשיות ובחירת ה-⁦cutoff⁩. ערכים בלי מקור הוסרו",
-     "en": "Inspection and quality: the page was checked against sources. ISO 9001:2026, IA9100:2026, AS9102 Rev C and the Nadcap numbers were updated, and the hardness table and cutoff selection were corrected. Values without a source were removed",
-     "u": "inspection.html"
-    },
-    {
-     "he": "תכן לייצור, תיקון בטיחות: הרפיית מאמצים ברעידות (⁦VSR⁩) אינה תחליף ל-⁦PWHT⁩ שהתקן דורש, למשל במכלי לחץ. בדף נכתב שזו חלופה",
-     "en": "Design for manufacturing, safety correction: vibratory stress relief (VSR) does not replace PWHT required by a code, for example in pressure vessels. The page called it an alternative",
-     "u": "dfm.html"
-    },
-    {
-     "he": "תכן לייצור: כל הלשוניות נכתבו מחדש עם מקורות. תוקנו רדיוס הכיפוף של ⁦6061-T6⁩ (לפחות ⁦6t⁩), סוגי החריצים ב-⁦DIN 509⁩ וגודל ריתוך פילה. נוספה טבלה: כמה סובלנות מיקום צריך בורג. מחירים ומקדמי עלות בלי מקור הוסרו",
-     "en": "Design for manufacturing: all tabs rewritten with sources. The bend radius of 6061-T6 (at least 6t), the DIN 509 groove types and the fillet weld size were corrected. New table: how much position tolerance a bolt needs. Prices and cost factors without a source were removed",
-     "u": "dfm.html"
-    },
-    {
-     "he": "עיבוד שבבי בטכנולוגיות ייצור: חריטה, כרסום, קידוח, השחזה, כלים, ⁦G-code⁩, אחיזה, קירור ומדידה נכתבו מחדש עם מקורות. נוספה אזהרה להגביל סל\"ד ב-⁦G50⁩ לפני ⁦G96⁩, ותוקנו נוסחת ההספק בכרסום ודוגמת חיי הכלי",
-     "en": "Machining in manufacturing technologies: turning, milling, drilling, grinding, tools, G-code, workholding, coolant and measurement rewritten with sources. A warning to limit rpm with G50 before G96 was added, and the milling power formula and the tool life example were corrected",
-     "u": "mfgtech.html"
-    },
-    {
-     "he": "ניטים, תיקון בטיחות: מרחק מהקצה הוא לפחות ⁦2D⁩, ולפחות ⁦2.5D⁩ בראש שקוע (היה כתוב ⁦1.5D⁩)",
-     "en": "Rivets, safety correction: edge distance is at least 2D, and at least 2.5D for countersunk heads (the page said 1.5D)",
-     "u": "mfgtech.html"
-    },
-    {
-     "he": "טכנולוגיות ייצור: השחזה, ארוזיה, מתקני אחיזה, הדפסה, הזרקת פלסטיק, כבישה ועבודת יד נכתבו מחדש עם מקורות. תוקנו תקני ההדפסה, נוסחת כוח הסגירה ונוסחת ה-Snap-fit",
-     "en": "Manufacturing technologies: grinding, EDM, fixtures, printing, plastic injection, pressing and bench work rewritten with sources. Printing standards, the clamp force formula and the snap-fit formula were corrected",
-     "u": "mfgtech.html"
-    },
-    {
- "he": "טכנולוגיות ייצור: חיתוך פחים, כיפוף, ניקוב, יציקה, חישול וגלגול נכתבו מחדש עם מקורות, וכל לשונית מציגה עכשיו את התהליך שלה",
- "en": "Manufacturing technologies: sheet cutting, bending, punching, casting, forging and rolling rewritten with sources, and each tab now shows its own process",
- "u": "mfgtech.html"
-},
-{
-     "he": "ציפויים, תיקון בטיחות: קדמיום אסור על טיטניום ובמגע איתו, ואחרי קדמיום, ⁦Zn-Ni⁩ וניקל כימי אופים פלדה חזקה נגד פריכות מימן",
-     "en": "Coatings, safety correction: cadmium is forbidden on titanium and in contact with it, and high-strength steel is baked after cadmium, Zn-Ni and electroless nickel against hydrogen embrittlement",
-     "u": "coatings.html"
-    },
-    {
-     "he": "ציפויים: הכרטיסים והטבלאות נכתבו מחדש: עובי, קשיות, טמפרטורה וחיכוך, עם קישור למקור",
-     "en": "Coatings: cards and tables rewritten: thickness, hardness, temperature and friction, with source links",
-     "u": "coatings.html"
-    },
-    {
-     "he": "כרטיסי החומרים: מהירויות חיתוך מעודכנות, ומהירויות בלי מקור הוסרו",
-     "en": "Material cards: updated cutting speeds, and speeds with no source removed",
-     "u": "materials.html"
-    },
-    {
-     "he": "עיבוד שבבי: מהירויות חיתוך, הזנות לשן ולסיבוב ונוסחת דילול השבב",
-     "en": "Machining: cutting speeds, feeds per tooth and per revolution, and the chip thinning formula",
-     "u": "machining.html"
-    },
-    {
-     "he": "טיב פני שטח: חספוס לפי תהליך, חספוס תיאורטי בחריטה ובכרסום כדורי, וחספוס נדרש לפי שימוש",
-     "en": "Surface finish: roughness by process, theoretical roughness in turning and ball milling, and required roughness by application",
-     "u": "surface.html"
-    },
-    {
-     "he": "הברגות: קדחי הברגה",
-     "en": "Threads: tap drills",
-     "u": "threads.html"
-    },
-    {
-     "he": "סובלנויות: טבלאות הסבולות",
-     "en": "Tolerances: the tolerance tables",
-     "u": "tol.html"
-    },
-    {
-     "he": "מחברים: מומנטי הידוק ומקדמי החיכוך בהידוק",
-     "en": "Fasteners: tightening torques and nut factors",
-     "u": "fasteners.html"
-    },
-    {
-     "he": "קפיצים, מסבים וקשיחים: מקורות לכרטיסים, ותיקון קדחים לקשיחים",
-     "en": "Springs, bearings and inserts: sources for the cards, and corrected drill sizes for inserts",
-     "u": "inserts.html"
-    },
-    {
-     "he": "טכנולוגיות ייצור ותכן לייצור: מקורות לכרטיסים, וטבלאות חריטה וכרסום מעודכנות",
-     "en": "Manufacturing technologies and DFM: sources for the cards, and updated turning and milling tables",
-     "u": "mfgtech.html"
-    },
-    {
-     "he": "כימיה: מקורות לכרטיסים, ותיקונים בפסיבציה, בחומרי נגד היתפסות ובצבעי סרט ⁦PTFE⁩",
-     "en": "Chemistry: sources for the cards, and corrections to passivation, anti-seize and PTFE tape colors",
-     "u": "chem.html"
-    },
-    {
-     "he": "מחשבונים: ברירות מחדל וערכים מתוקנים במומנט, בקדחי הברגה ובמהירות חיתוך",
-     "en": "Calculators: corrected defaults and values for torque, tap drills and cutting speed",
-     "u": "calc.html"
-    },
-    {
-     "he": "תמחור: מחירים שאין להם מקור ציבורי מסומנים כהערכה",
-     "en": "Pricing: prices with no public source are marked as estimates",
-     "u": "pricing.html"
-    }
-   ]
-  }
- ]
-},
-{
- "d": "2026-12-21",
- "g": [
-  {
-   "he": "עדכונים באתר",
-   "en": "Site updates",
-   "items": [
-{
- "he": "אטמים: מחשבון טבעת ⁦O⁩ בודק את הלחיצה לפי סוג ההתקנה: סטטי, פנים, תנועה צירית או סיבוב",
- "en": "Seals: the O-ring calculator checks the squeeze by installation type: static, face, axial motion or rotary",
- "u": "calc.html"
-},
-{
- "he": "בדיקה ואיכות: מקורות לכרטיסים, ותיקונים בבלוקי כיול, במשטח גרניט ובטבלת הדגימה ⁦ISO 2859-1⁩",
- "en": "Inspection and quality: sources for the cards, and corrections to gauge blocks, the granite surface plate and the ISO 2859-1 sampling table",
- "u": "inspection.html"
-},
-    {
-     "he": "בכל דפי דגמי המכונות: חיפוש חכם, כפתור נושאים וכפתור נגישות בסרגל העליון",
-     "en": "On every machine model page: smart search, topics menu and accessibility button in the top bar",
-     "u": "machines.html"
-    },
-    {
-     "he": "בחיפוש: מי שמקליד שם של נושא (למשל מסב) מקבל קודם את עמוד הנושא, והכתובת של החיפוש החכם מתעדכנת כדי שאפשר יהיה לשתף או לחזור אחורה",
-     "en": "Search: typing a topic name (for example bearing) shows its topic page first, and the smart search address updates so a search can be shared or undone with Back",
-     "u": "explore.html"
-    },
-    {
-     "he": "בדף דגמי המכונות: סרגל עליון כמו בשאר האתר, עם חיפוש, כפתור נושאים, מצב יום/לילה ונגישות",
-     "en": "Machine models page: the same top bar as the rest of the site, with search, topics, day/night mode and accessibility",
-     "u": "machines.html"
-    },
-    {
-     "he": "מחשבון True Position בלשונית המיקום בדף ה-GD&T: חור או פין, MMC, LMC או בלי סימן, עם בונוס, סבולת מותרת, מיקום בפועל ומצב וירטואלי",
-     "en": "A True Position calculator in the position tab of the GD&T page: hole or pin, MMC, LMC or no modifier, with bonus, allowed tolerance, actual position and virtual condition",
-     "u": "gdt.html"
-    },
-    {
-     "he": "ב-GD&T: גרף של סבולת מיקום ללא תלות בגודל (⁦RFS⁩) מול ⁦MMC⁩, וסובלנות חד-צדדית ודו-צדדית על ציר אחד",
-     "en": "In GD&T: a graph of position tolerance regardless of feature size (RFS) against MMC, and unilateral and bilateral tolerances on one scale",
-     "u": "gdt.html"
-    },
-    {
-     "he": "תעופה בדף התקנים, בלשונית הביטחוני: מחבר ⁦Hi-Lok⁩ לפני ואחרי שבירת המשושה, ניט עיוור ⁦CherryMAX⁩ בשלושה שלבים, ורצועת אלמן עם מד ועקומת רוויה",
-     "en": "Aerospace on the standards page, defence tab: the Hi-Lok fastener before and after the hex shears, the CherryMAX blind rivet in three stages, and the Almen strip with its gauge and saturation curve",
-     "u": "standards.html"
-    },
-    {
-     "he": "ניהול שרטוטים בדף השינויים: עץ שרטוטים עם תתי-מכלולים ורשימת חלקים, ושרטוט טבלאי של משפחת פינים עם טבלת מק\"טים",
-     "en": "Drawing management on the changes page: a drawing tree with sub-assemblies and a parts list, and a tabulated drawing of a pin family with its part number table",
-     "u": "changes.html"
-    },
-    {
-     "he": "רכיבים אלקטרומכניים: רצועת שיניים ומצמדי צירים בדף ההעברות, בורג כדורים ובורג הובלה, מסילה ליניארית ומקודד סיבובי בלשונית ה-⁦CNC⁩, וחיישן ⁦LVDT⁩ בשרטוטי המדידה",
-     "en": "Electromechanical parts: timing belt and shaft couplings on the power transmission page, ball and lead screws, linear guide and rotary encoder in the CNC tab, and the LVDT in the measurement drawings",
-     "u": "powertrans.html"
-    },
-    {
-     "he": "כלי חיתוך בלשונית הגאומטריה והכלים: מקדח לולייני, מרחיב, סוגי כרסומי קצה, אינסרט ⁦Wiper⁩, מוט חריטה פנימית, קונוס ⁦BT⁩ מול ⁦HSK⁩ ומשוואת טיילור עם מחשבון חיי כלי",
-     "en": "Cutting tools in the geometry and tools tab: twist drill, reamer, end mill types, wiper insert, boring bar, BT against HSK tapers and the Taylor equation with a tool life calculator",
-     "u": "machining.html"
-    },
-    {
-     "he": "קריוגניקה וואקום בדף הלחץ: מבנה גבישי ומעבר משיך-שביר, בידוד רב-שכבתי, שסתום עם מכסה מוארך, חיבורי ⁦KF⁩ ו-⁦CF⁩ ומשאבת ואקום, עם מחשבון כיווץ תרמי בקור",
-     "en": "Cryogenics and vacuum on the pressure page: crystal structure and the ductile-brittle transition, multi-layer insulation, the extended bonnet valve, KF and CF fittings and a vacuum pump, with a cryogenic contraction calculator",
-     "u": "pressure.html"
-    },
-    {
-     "he": "טיב פני שטח: שרטוטים חדשים בלשונית השרטוטים: אורך סינון ⁦λc⁩ ואורך מדידה, ⁦Rq⁩ ו-⁦Rt⁩, אסימטריה ויחס חומר (עקומת אבוט), שטח מגע אמיתי, כוויית השחזה וסוגי גרדים",
-     "en": "Surface texture: new drawings in the drawings tab: cutoff λc and evaluation length, Rq and Rt, skewness and material ratio (Abbott curve), real contact area, grinding burn and burr types",
-     "u": "surface.html"
-    },
-    {
-     "he": "סובלנויות והתאמות: שיטת בסיס-ציר מול בסיס-חור, התאמה ⁦H7/f6⁩, מאפיין גודל וגודל בפועל, עקרון העצמאות מול המעטפת והתאמת כיווץ, עם ארבע דוגמאות פתורות: ⁦H7/f6⁩, דרגת ⁦IT⁩ מהנוסחה, ⁦ISO 2768⁩ וטמפרטורת חימום",
-     "en": "Tolerances and fits: shaft basis vs hole basis, the H7/f6 fit, feature of size and actual size, independence vs envelope, and shrink fits, with four worked examples: H7/f6, an IT grade from the formula, ISO 2768 and heating temperature",
-     "u": "tol.html"
-    },
-    {
-     "he": "צנרת בדף ההידראוליקה: צינור מול צנרת וסקדיול, אוגן ואטם, ריתוך שקע מול ריתוך קצה, חיבורי צינורות, דיאגרמת ⁦P&ID⁩, מלכודת קיטור ומכת מים, עם שתי דוגמאות פתורות",
-     "en": "Piping on the hydraulics page: tube vs pipe and schedule, flange and gasket, socket vs butt weld, tube fittings, a P&ID, a steam trap and water hammer, with two worked examples",
-     "u": "hydraulics.html"
-    },
-    {
-     "he": "יציקה וייצור תוספתי: שרטוטים חדשים בדף טכנולוגיות הייצור: ארבע שיטות יציקה, תוספת התכווצות (עם מחשבון מידת דגם), נקבוביות ביציקה, היתוך לייזר במיטת אבקה, זווית תלייה ותמיכות, מבנה סריג, כבישה איזוסטטית חמה וחספוס של חלקים מודפסים",
-     "en": "Casting and additive manufacturing: new drawings on the manufacturing page: four casting methods, shrinkage allowance (with a pattern size calculator), casting porosity, laser powder bed fusion, overhang angle and supports, lattice structures, hot isostatic pressing and as-built roughness",
-     "u": "mfgtech.html"
-    },
-    {
-     "he": "תהליכי ייצור: שרטוטים חדשים בלשונית השרטוטים: חישול חם, קר ומדויק, זרימת גרגר, גלגול טבעות, הידרופורמינג, מטלורגיית אבקה, כרסום כימי, אלקטרופורמינג, והסרת גרדים ושפות בהקפאה",
-     "en": "Manufacturing processes: new drawings in the drawings tab: hot, cold and precision forging, grain flow, ring rolling, hydroforming, powder metallurgy, chemical milling, electroforming, and deburring and cryogenic deflashing",
-     "u": "mfgtech.html"
-    },
-    {
-     "he": "תמחיר: בלשונית נוסחאות ומדדים נוספו שרטוטים של עקומת למידה, מבנה הצעת מחיר, מדרגות מחיר לכמות וייצור עצמי או רכש, ומחשבונים לעקומת למידה, הצעת מחיר, מחירון לפי כמויות, הפחתת עלות כלים, תעריף שעת מכונה, תקורה, שיעור פסולת, ייצור או רכש ומשקל חומר גלם",
-     "en": "Costing: the formulas tab now has drawings of the learning curve, quote breakdown, price breaks and make or buy, and calculators for the learning curve, a quote, a price list by quantity, tooling amortization, machine hour rate, overhead, scrap rate, make or buy and raw material weight",
-     "u": "pricing.html"
-    },
-    {
-     "he": "הברגות: שרטוטים חדשים בלשונית השרטוטים: הברגה פנימית וחיצונית, גסה ועדינה, NPT, הברגה עגולה, חריץ סיום, אורך השקעה, אחוז עומק חוט, גלם לגלגול, מדי עובר ולא-עובר, מד צעדים, בורג דו-צדדי ומחזור הברגה במחרטה, עם מחשבונים לאחוז עומק חוט, לגלם לגלגול ולאורך השקעה",
-     "en": "Threads: new drawings in the drawings tab: internal and external thread, coarse and fine, NPT, round thread, undercut, engagement length, percentage of thread, rolling blank, go and no-go gauges, pitch gauge, stud and the lathe threading cycle, with calculators for percentage of thread, rolling blank and engagement length",
-     "u": "threads.html"
-    },
-    {
-     "he": "תכן לייצור (DFM): לשונית שרטוטים ודוגמאות חדשה: כללי תכן לעיבוד CNC, פינה פנימית והקלת פינה, מאפיין חתור, זווית שחרור, קרוב לצורה סופית, תוספת עיבוד ליציקה, שיפוע או רדיוס בקצוות, מניעת טעויות, מרווחים להרכבה ומקדם K בכיפוף פח, עם מחשבונים ליחס חומר גלם לחלק, לגודל יציקה ולאורך פריסה של פח",
-     "en": "Design for manufacture (DFM): a new drawings and examples tab: CNC design rules, inside corners and corner relief, undercuts, draft angle, near net shape, machining allowance on castings, chamfer or fillet on edges, mistake-proofing, assembly clearance and the K-factor in sheet bending, with calculators for buy-to-fly ratio, raw casting size and sheet flat length",
-     "u": "dfm.html"
-    },
-    {
-     "he": "GD&T: שרטוטים חדשים בלשונית השרטוטים: מידה בסיסית וסמל מאפיין ייחוס, מדמה Datum, גבול חומר מרבי והזזת Datum, מסגרת בקרה מורכבת, דרישה בו-זמנית, הסימונים מסביב, \"בין\", CF, CZ ו-UF, ומצב חופשי, מצב מרוסן ומישור משיק, עם מחשבון הזזת Datum",
-     "en": "GD&T: new drawings in the drawings tab: basic dimension and datum feature symbol, datum feature simulator, maximum material boundary and datum shift, the composite feature control frame, simultaneous requirement, the all-around, between, CF, CZ and UF symbols, and free state, restrained state and tangent plane, with a datum shift calculator",
-     "u": "gdt.html"
-    },
-    {
-     "he": "עיבוד שבבי: שרטוטים ודוגמאות חדשים בלשונית גאומטריה וכלים: קצב הסרת חומר, כפיפת כלי וזריקה, כרסום טרוכואידי, רמפה וכרסום פנים, קידוח מרכוז וקירור דרך הכלי, שובר שבבים, מהירות פני שטח קבועה, עודף לגמר, סופר-פיניש, יישור צירים ואיזון דינמי. בלשונית תכנות CNC: מסלול הכלי ב-G83, אפס מכונה ואפס עבודה, אינטרפולציה וכרסום הברגה, גשש ומכשיר כיוון כלים, אחיזת חלקים, קולט ER ומחזיק כיווץ, כלים מונעים וציר רביעי והתפשטות תרמית. מחשבונים לקצב הסרה, כפיפה, זריקה ו-G83",
-     "en": "Machining: new drawings and examples in the geometry and tools tab: material removal rate, tool deflection and runout, trochoidal milling, ramping and face milling, spot drilling and through-tool coolant, chip breakers, constant surface speed, finishing allowance, superfinishing, shaft straightening and dynamic balancing. In the CNC programming tab: the G83 tool path, machine zero and work offsets, interpolation and thread milling, probes and tool presetters, workholding, ER collets and shrink-fit holders, live tooling and the fourth axis, and thermal growth. Calculators for removal rate, deflection, runout and G83",
-     "u": "machining.html"
-    },
-    {
-     "he": "מטלורגיה: לשונית שרטוטים חדשה: עקומת מאמץ–עיבור, יחס פואסון, שלוש שיטות קשיות, עייפות ועקומת S–N, זחילה, מאמץ שיורי, חומרים מרוכבים, התפשטות ומוליכות תרמית ופריכות מימן, עם מחשבונים לניסוי מתיחה, קשיות, התארכות תרמית ומשקל חלק",
-     "en": "Metallurgy: a new drawings tab: the stress–strain curve, Poisson's ratio, three hardness methods, fatigue and the S–N curve, creep, residual stress, composites, thermal expansion and conductivity and hydrogen embrittlement, with calculators for tensile test results, hardness, thermal expansion and part mass",
-     "u": "metallurgy.html"
-    },
-    {
-     "he": "ריתוך: שרטוטים חדשים בלשונית השרטוטים: ארבעה תהליכי קשת בחתך, בליטת תיל, האזור המושפע מחום, טיפול חום אחרי ריתוך, ריתוך פקק, חריץ ותפר רציף, פגמים וסדק מימן, סטיית קשת, נענוע, מיגון שורש, ריקוע, הלחמה רכה ועיוות, עם מחשבון חימום מוקדם",
-     "en": "Welding: new drawings in the drawings tab: four arc processes in section, stick-out, the heat-affected zone, PWHT, plug, slot and seam welds, defects and hydrogen cracking, arc blow, weaving, back purging, peening, soldering and distortion, with a preheat calculator",
-     "u": "welding.html"
-    },
-    {
-     "he": "קורס קריאת שרטוט: מקטע שרטוטים חדש מתחת לפרקים: גיליון וכותרת, היטל בזווית ראשונה ושלישית, סוגי קווים, חתכים, מבטים, מבט מפורק, שיטות מימוד, ציוני חורים והברגות, קווי תבנית וסמלי מימוד",
-     "en": "Drawing reading course: a new drawings section under the chapters: sheet and title block, first and third angle projection, line types, sections, views, exploded view, dimensioning methods, hole and thread callouts, mold lines and dimensioning symbols",
-     "u": "drawing-course.html"
-    },
-    {
-     "he": "אטמים: לשונית חדשה עם שרטוטים של טבעת ⁦O⁩ בחריץ וטבעת גיבוי, אטם שפה, אטם מכני, אטם מבוך, אטם נוזל מגנטי, אטמי מוט ובוכנה ואטמים נוספים, עם מחשבון לחריץ של טבעת ⁦O⁩",
-     "en": "Seals: a new tab with drawings of an O-ring gland and backup ring, lip seal, mechanical seal, labyrinth seal, ferrofluidic seal, rod and piston seals and more, with an O-ring gland calculator",
-     "u": "seals.html"
-    },
-    {
-     "he": "גלגלי שיניים: לשונית חדשה עם שרטוטים של מידות השן וזווית הלחץ, חופש, אינבולוטה, יחס מגע, חיתוך תחתי והסטת פרופיל, סוגי גלגלים וממסרה פלנטרית, עם מחשבונים לזוג גלגלים, למאמץ כפיפה לפי לואיס וליחס בממסרה פלנטרית",
-     "en": "Gears: a new tab with drawings of tooth dimensions and pressure angle, backlash, the involute, contact ratio, undercut and profile shift, gear types and a planetary set, with gear pair, Lewis bending stress and planetary ratio calculators",
-     "u": "gears.html"
-    },
-    {
-     "he": "קפיצים: לשונית חדשה עם שרטוטים של מידות קפיץ לחיצה, קבוע ומקדם ⁦Wahl⁩, קריסה צידית וסוגי קפיצים, עם מחשבון לקפיץ לחיצה",
-     "en": "Springs: a new tab with drawings of compression spring dimensions, rate and the Wahl factor, buckling and spring types, with a compression spring calculator",
-     "u": "springs.html"
-    },
-    {
-     "he": "חיבורים: שרטוטים לשיטות הידוק, נעילה וסימון, מהדקים מיוחדים, תלישה והתרופפות, סדר הידוק ויישור אוגנים, מפתח מומנט ומותחן, מפתח מקבילי ותותב חרוטי, הדבקה וחורי מעבר, עם מחשבונים למקדם ההידוק, התארכות בורג, כוח לחיצה, חימום מסבים וקוטר מעגל ברגים",
-     "en": "Fasteners: drawings of tightening methods, locking and marking, special fasteners, stripping and loosening, tightening sequence and flange alignment, torque wrench and tensioner, parallel key and taper bush, bonding and clearance holes, with tightening factor, bolt elongation, press force, bearing heating and bolt circle calculators",
-     "u": "fasteners.html"
-    },
-    {
-     "he": "קשיחים: לשונית חדשה עם שרטוטים של ברגים מבריגים, מברז ⁦STI⁩, קשיח ללא לשון, ⁦Spiralock⁩, אום חרוט, מחבר לחיצה וקשיחים לפלסטיק, ומחשבון כוח שליפה",
-     "en": "Inserts: a new tab with drawings of self-tapping screws, the STI tap, tangless inserts, Spiralock, rivet nuts, self-clinching fasteners and plastic inserts, and a pull-out strength calculator",
-     "u": "inserts.html"
-    }
-   ]
-  }
- ]
-},
-{
- "d": "2026-12-20",
- "g": [
-  {
-   "he": "עדכונים באתר",
-   "en": "Site updates",
-   "items": [
-    {
-     "he": "בקרת איכות: לשונית חדשה לשרטוטי מטרולוגיה: מכשירי מדידה ידניים, זריקה, בלוקי מדידה, מד אוויר, אוטוקולימטור, אינטרפרומטר לייזר, בולבר ועקיבות, עם מחשבונים לבלוקי מדידה, ⁦GR&R⁩, אי-ודאות מדידה וטמפרטורת ייחוס",
-     "en": "Inspection: a new metrology drawings tab: hand instruments, runout, gauge blocks, air gauge, autocollimator, laser interferometer, ballbar and traceability, with gauge block, GR&R, measurement uncertainty and reference temperature calculators",
-     "u": "inspection.html"
-    },
-    {
-     "he": "בדיקות לחץ: לשונית חדשה עם בדיקה הידרוסטטית, בדיקות דליפה בהליום ובדעיכת לחץ, שיטות בדיקה לא הורסות, בדיקת שרפי ובדיקת מתיחה, עם מחשבוני ⁦MAWP⁩, קצב דליפה ועובי על-קולי",
-     "en": "Pressure testing: a new tab with the hydrostatic test, helium and pressure decay leak tests, non-destructive test methods, the Charpy test and the tensile test, with MAWP, leak rate and ultrasonic thickness calculators",
-     "u": "pressure.html"
-    },
-    {
-     "he": "איכות: עץ תקלות, דיאגרמת עצם הדג, ⁦5⁩ למה, ⁦RPN⁩, ניתוח פארטו ותכנון ניסויים ⁦2²⁩, עם מחשבונים לפארטו ולאפקטים",
-     "en": "Quality tools: fault tree, fishbone, 5 Whys, RPN, Pareto analysis and a 2² DOE, with Pareto and effects calculators",
-     "u": "fmea.html"
-    },
-    {
-     "he": "בקרת איכות: לשונית חדשה לגרפי בקרה, כללי ⁦Nelson⁩, יכולת תהליך ושש סיגמא, דגימת קבלה ושרטוט בלונים, עם מחשבוני ⁦Cpk⁩, ⁦DPMO⁩ והסתברות קבלה",
-     "en": "Inspection: a new tab for control charts, Nelson rules, process capability and Six Sigma, acceptance sampling and ballooned drawings, with Cpk, DPMO and acceptance calculators",
-     "u": "inspection.html"
-    },
-    {
-     "he": "טיפולים תרמיים: הרפיה והפגת מאמצים, מרטמפרינג ואוסטמפרינג, שיטות הקשיית שטח, עומק שכבה מוקשית (עם מחשבון), ניטרוד, איבוד פחמן והקשיה בהזדקנות",
-     "en": "Heat treatment: tempering and stress relief, martempering and austempering, case hardening methods, case depth (with a calculator), nitriding, decarburization and precipitation hardening",
-     "u": "heat.html"
-    },
-    {
-     "he": "ציפויים: אילגון ואילגון קשה, עובי צבע רטוב ויבש, בדיקות הידבקות, ירי כדוריות, ציפוי גלווני עם מחשבון לפי חוק פאראדיי, ריסוס תרמי, ⁦CVD⁩ ו-⁦PVD⁩, מערכת צבע ומיסוך",
-     "en": "Coatings: anodizing and hard anodizing, wet and dry film thickness, adhesion tests, shot peening, electroplating with a Faraday's law calculator, thermal spray, CVD and PVD, paint systems and masking",
-     "u": "coatings.html"
-    },
-    {
-     "he": "קורוזיה: תא גלווני והסדרה הגלוונית עם בדיקת התאמה בין מתכות, תשע צורות קורוזיה, ⁦PREN⁩, אוטם משטחי מגע, הגנה קתודית, וקצב קורוזיה ותוספת קורוזיה",
-     "en": "Corrosion: galvanic cell and the galvanic series with a metal-pair check, nine forms of corrosion, PREN, faying surface sealant, cathodic protection, and corrosion rate and allowance",
-     "u": "corrosion.html"
-    },
-    {
-     "he": "מסבים: סוגי מסבים בחתך, מרווח ועומס מוקדם, אטמים, התאמות וזחילה, מגע הרץ, משטרי סיכה, ודוגמאות פתורות לבדיקת מסב, לחידוש גריז ולערך PV",
-     "en": "Bearings: bearing types in section, clearance and preload, seals, fits and creep, Hertz contact, lubrication regimes, and worked examples for a bearing check, regreasing and PV",
-     "u": "bearings.html"
-    },
-    {
-     "he": "הידראוליקה ופנאומטיקה: עיקרון פסקל, צילינדר עם ריסון, משאבה וקוויטציה, שסתומים, מצבר, חישת עומס, צינור גמיש, יחידת טיפול באוויר, שסתום 5/2 ומחולל ואקום, עם דוגמאות פתורות",
-     "en": "Hydraulics and pneumatics: Pascal's principle, a cushioned cylinder, pump and cavitation, valves, accumulator, load sensing, hose, air service unit, 5/2 valve and vacuum generator, with worked examples",
-     "u": "hydraulics.html"
-    },
-    {
-     "he": "חוזק חומרים: גוף חופשי, תרשימי גזירה ומומנט, מאמץ כפיפה וגזירה, מעגל מוהר, ריכוז מאמצים, חריץ שחרור, קריסה, מאמץ תרמי, מרכז גזירה, רשת אלמנטים ואופני רטט, עם דוגמאות פתורות",
-     "en": "Strength of materials: free body, shear and moment diagrams, bending and shear stress, Mohr's circle, stress concentration, relief groove, buckling, thermal stress, shear centre, FE mesh and vibration modes, with worked examples",
-     "u": "stress.html"
-    },
-    {
-     "he": "עיבוד שבבי: לשונית גאומטריה וכלים עם פרמטרי חיתוך, כרסום בכיוון ההזנה ונגדו, זוויות הכלי, פעולות חריטה, קוד אינסרט, ודוגמה פתורה לשבב מודלל",
-     "en": "Machining: a geometry and tools tab with cutting parameters, climb and conventional milling, tool angles, turning operations, the insert code, and a worked chip thinning example",
-     "u": "machining.html"
-    },
-    {
-     "he": "ריתוך: סוגי חיבורים, מבנה תפר פינה, הכנות קצה, סמל ריתוך, ודוגמאות פתורות להספק חום ולשווה ערך פחמן",
-     "en": "Welding: joint types, fillet weld anatomy, edge preparations, the welding symbol, and worked heat input and carbon equivalent examples",
-     "u": "welding.html"
-    },
-    {
-     "he": "טכנולוגיות ייצור: תבנית חול בחתך, חישול, כיפוף, משיכה ואקסטרוזיה, ודוגמה פתורה לאורך פרישה בכיפוף",
-     "en": "Manufacturing technologies: sand mould section, forging, bending, drawing and extrusion, and a worked flat-length example",
-     "u": "mfgtech.html"
-    },
-    {
-     "he": "בעיבוד שבבי, בריתוך ובטכנולוגיות ייצור: קישורים מכל תהליך לדגם האינטראקטיבי שלו",
-     "en": "In machining, welding and manufacturing technologies: links from each process to its interactive model",
-     "u": "machines.html"
-    },
-    {
-     "he": "ברגים: שרטוטים של ראשי ברגים, אומים, דסקיות, פינים, קשיחים וניט עיוור, דיאגרמת חיבור מוברג, ודוגמה פתורה לכוח הידוק ולמומנט",
-     "en": "Fasteners: drawings of screw heads, nuts, washers, pins, inserts and a blind rivet, a bolted joint diagram, and a worked preload and torque example",
-     "u": "fasteners.html"
-    },
-    {
-     "he": "סבולות גיאומטריות: כלל 1, מצב וירטואלי ומד פונקציונלי, אזור סבולת מוקרן, יעדי ייחוס, ודוגמה פתורה למיקום חור עם בונוס",
-     "en": "GD&T: rule 1, virtual condition and functional gauge, projected tolerance zone, datum targets, and a worked hole-position example with bonus",
-     "u": "gdt.html"
-    },
-    {
-     "he": "מדידה: קריאת קליבר בנוניוס ומיקרומטר, עקרון אבה, מד עובר-לא עובר, ודוגמאות פתורות לסרגל סינוס ולשיטת שלושת החוטים",
-     "en": "Inspection: reading a vernier caliper and a micrometer, the Abbe principle, go/no-go gauges, and worked sine bar and three-wire examples",
-     "u": "inspection.html"
-    },
-    {
-     "he": "הברגות: שרטוט הפרופיל המטרי, צעד והליכה, שש צורות שן ודרכי ייצור, ודוגמה פתורה לקוטר קידוח להברזה",
-     "en": "Threads: the metric profile drawn, pitch and lead, six thread forms and how threads are made, and a worked tap drill example",
-     "u": "threads.html"
-    },
-    {
-     "he": "סובלנויות: שדות סובלנות בקנה מידה, סוגי התאמה, ודוגמאות פתורות להתאמה H7 בקוטר 40 ולשרשרת סובלנות",
-     "en": "Tolerances: tolerance zones to scale, kinds of fit, and worked examples of an H7 fit at Ø40 and a tolerance stack-up",
-     "u": "tol.html"
-    },
-    {
-     "he": "טיב פני שטח: צורה, גליות וחספוס עם Ra ו-Rz, כיווני עיבוד, סימן טיב השטח, ודוגמה פתורה לחספוס ולגובה גלים",
-     "en": "Surface finish: form, waviness and roughness with Ra and Rz, lay, the texture symbol, and a worked roughness and scallop example",
-     "u": "surface.html"
-    },
-    {
-     "he": "טיפולים תרמיים: לשונית דיאגרמות עם ברזל־פחמן, TTT עם כפתורי קצב קירור, ובדיקת ג׳ומיני",
-     "en": "Heat treatment: a diagrams tab with iron-carbon, TTT with cooling-rate buttons, and the Jominy test",
-     "u": "heat.html"
-    },
-    {
-     "he": "עיבוד שבבי: שרטוטים של יצירת שבב, בלאי כלי ורטט, ודוגמה פתורה מחומר וקוטר עד סל\"ד, הספק וזמן מחזור",
-     "en": "Machining: drawings of chip formation, tool wear and chatter, and a worked example from material and diameter to speed, power and cycle time",
-     "u": "machining.html"
-    },
-    {
-     "he": "דף הבית בסדר חדש: מהשרטוט, דרך החומר והייצור ועד הבדיקה. דגמי המכונות וקורסי הווידאו במשבצת הראשונה",
-     "en": "The home page in a new order: from the drawing, through material and manufacturing, to inspection. Machine models and video courses share the first tile"
-    },
-    {
-     "he": "דף קורסי וידאו: כל 9 הקורסים במקום אחד",
-     "en": "A video courses page: all 9 courses in one place",
-     "u": "courses.html"
-    },
-    {
-     "he": "החיפוש בראש כל עמוד מציע תוך כדי הקלדה חומרים, מונחים, דגמי מכונות ופריטים מהאתר, ואפשר לבחור בחיצים או בנגיעה",
-     "en": "The search box at the top of every page suggests materials, terms, machine models and site items as you type; pick one with the arrow keys or a tap"
-    },
-    {
-     "he": "שדה סינון במסד 500 החומרים: הקלדה של 7075, 316 או טיטניום מצמצמת את הרשימה מיד",
-     "en": "A filter box in the 500-material database: typing 7075, 316 or titanium narrows the list at once",
-     "u": "materials.html"
-    },
-    {
-     "he": "האתר נפתח בבהיר או בכהה לפי הגדרת המכשיר, וכפתור היום/לילה עדיין קובע. תוקנה ניגודיות טקסט במצב הבהיר ובמצב ניגודיות גבוהה",
-     "en": "The site opens light or dark to match your device setting, and the day/night button still decides. Text contrast fixed in light mode and in high-contrast mode"
-    },
-    {
-     "he": "קישור \"מצאת טעות בעמוד הזה? דווח לנו\" בתחתית כל עמוד תוכן, עם מייל מוכן שכולל את שם העמוד",
-     "en": "A \"Found a mistake on this page? Report it\" link at the bottom of every content page, with a ready e-mail that names the page"
-    },
-    {
-     "he": "GD&T לפי ASME Y14.5-2018: 12 מאפיינים, וריכוזיות וסימטריה מסומנות כמאפיינים שהוסרו בתקן",
-     "en": "GD&T per ASME Y14.5-2018: 12 characteristics, with concentricity and symmetry marked as removed from the standard",
-     "u": "gdt.html"
-    }
-   ]
-  },
-  {
-   "he": "דגמי מכונות אינטראקטיביים חדשים",
-   "en": "New interactive machine models",
-   "u": "machines.html",
-   "items": [
-    {
-     "he": "מסור דיסק לחיתוך מוטות (Cold saw) לפי KASTOspeed C 15",
-     "en": "Cold saw (automatic circular saw for bars), after the KASTOspeed C 15",
-     "u": "machine-cold-saw.html"
-    }
-   ]
-  }
- ]
-},
-{
- "d": "2026-12-19",
- "g": [
-  {
-   "he": "דגמי מכונות אינטראקטיביים חדשים",
-   "en": "New interactive machine models",
-   "u": "machines.html",
-   "items": [
-    {
-     "he": "מדפסת SLA (לפי 3D Systems ProX 800): לייזר UV מצייר על פני שרף נוזלי, והחלק נבנה שכבה אחרי שכבה בתוך האמבט. עם הדגמה של עומק ההתקשות מול עובי השכבה",
-     "en": "SLA printer (after the 3D Systems ProX 800): a UV laser draws on the surface of a liquid resin, and the part is built layer by layer in the vat. With a demo of cure depth against layer thickness",
-     "u": "machine-sla-printer.html"
-    },
-    {
-     "he": "מדפסת SLS (לפי EOS FORMIGA P 110 Velocis): לייזר CO₂ ממיס אבקת ניילון מחוממת, ושני חלקים נבנים בתוך האבקה בלי תמיכות. עם חלון התהליך ומה קורה כשהמצע קר מדי",
-     "en": "SLS printer (after the EOS FORMIGA P 110 Velocis): a CO₂ laser melts heated nylon powder, and two parts are built in the powder with no supports. With the processing window and what happens when the bed is too cold",
-     "u": "machine-sls-printer.html"
-    },
-    {
-     "he": "מכונת עיבוד אלקטרוכימי ECM (לפי EMAG ECM PTS): קתודה בצורת להב שוקעת בחלק בלי לגעת בו, והמרווח מתייצב לפי חוק פאראדיי. עם השוואה בין DC ל-PECM",
-     "en": "Electrochemical machining (ECM) machine (after the EMAG ECM PTS): a blade-shaped cathode sinks into the part without touching it, and the gap settles by Faraday's law. With DC against PECM",
-     "u": "machine-ecm.html"
-    },
-    {
-     "he": "מכונת חריצה (לפי CAMS 250 1ACT): הכלי נע למעלה ולמטה בתוך קדח של רכזת וחורץ חריץ שגם של 14 × 3.8 מ\"מ, שכבה בכל מהלך. עם הדגמה של חריצה עם הרחקת כלי ובלי",
-     "en": "Slotting machine (after the CAMS 250 1ACT): the tool moves up and down in the bore of a hub and cuts a 14 × 3.8 mm keyway, one layer per stroke. With a demo of slotting with and without the tool lift",
-     "u": "machine-slotting.html"
-    },
-    {
-     "he": "מכונת יציקה צנטריפוגלית אופקית (לפי CCMCO Model M): ברונזה נשפכת לתבנית שמסתובבת על גלגלי תמיכה ונבנית לתותב בלי ליבה. עם חתך של מקדם G ומה קורה כשהתבנית איטית מדי",
-     "en": "Horizontal centrifugal casting machine (after the CCMCO Model M): bronze is poured into a mold turning on trunnion wheels and builds a sleeve with no core. With a section of the G factor and what happens when the mold turns too slowly",
-     "u": "machine-centrifugal-casting.html"
-    },
-    {
-     "he": "משחזת קואורדינטות (לפי Moore 450 CPZ): גלגל קטן על טורבינת אוויר מקיף את מרכז הקדח ועולה ויורד בו, וארבעה קדחים בלוח מוקשה מושחזים למידה. עם הדגמה של תיקון שחיקת הגלגל בציר U",
-     "en": "Jig grinder (after the Moore 450 CPZ): a small wheel on an air turbine circles the centre of the hole and moves up and down in it, and four holes in a hardened plate are ground to size. With a demo of wheel wear compensation on the U axis",
-     "u": "machine-jig-grinder.html"
-    },
-    {
-     "he": "משחזת פנים (לפי STUDER S131): גלגל קטן על מוט דק משחיז קדח בטבעת מוקשה, וצריח עם ארבעה צירים מביא גם גשש למדידה. עם הדגמה של כיפוף המוט ומחזורי גמר",
-     "en": "Internal grinder (after the STUDER S131): a small wheel on a slender quill grinds a bore in a hardened ring, and a four-spindle turret also brings a probe to measure. With a demo of quill bending and spark-out",
-     "u": "machine-internal-grinder.html"
-    }
-   ]
-  }
- ]
-},
-{
- "d": "2026-12-18",
- "g": [
-  {
-   "he": "METAL HUB כאפליקציה",
-   "en": "METAL HUB as an app",
-   "items": [
-    {
-     "he": "אפשר להתקין את האתר כאפליקציה ישר מהדפדפן, בטלפון ובמחשב, בלי חנות אפליקציות. דפים שכבר נפתחו נשמרים במכשיר ועובדים גם בלי רשת. הסרטונים מתנגנים מהשרת",
-     "en": "The site can be installed as an app straight from the browser, on a phone or a computer, with no app store. Pages already opened are kept on the device and work offline. The videos play from the server",
-     "u": "index.html"
-    }
-   ]
-  },
-  {
-   "he": "4 דגמי מכונות אינטראקטיביים חדשים",
-   "en": "4 new interactive machine models",
-   "u": "machines.html",
-   "items": [
-    {
-     "he": "תא בדיקת לחץ הידרוסטטי ופיצוץ (לפי AirMo TestMaster 30096HT): צינור נירוסטה עובר מילוי, בדיקת הוכחה והחזקה, ועלייה בלחץ עד שהוא נקרע",
-     "en": "Hydrostatic pressure and burst test chamber (after the AirMo TestMaster 30096HT): a stainless pipe is filled, proof tested and held, and pressurised until it splits",
-     "u": "machine-hydrostatic-burst-test.html"
-    },
-    {
-     "he": "מערכת בדיקת דליפות בהליום עם תא ואקום (לפי DILO): בדיקה גסה, שאיבה, מילוי הליום ומדידה בספקטרומטר מסה, חלק תקין מול חלק דולף",
-     "en": "Helium leak testing unit with a vacuum chamber (after DILO): gross check, pump-down, helium fill and a mass spectrometer reading, a sound part against a leaking one",
-     "u": "machine-helium-leak-test.html"
-    },
-    {
-     "he": "מכונת בדיקת דליפה בירידת לחץ עם שתי תחנות (לפי Logitech Automazione): מילוי, ייצוב ובדיקה, חלק אטום מול חלק דולף, וסימון תקין ופסול",
-     "en": "Two-station pressure decay leak testing machine (after Logitech Automazione): fill, stabilise and test, a tight part against a leaking one, and OK/NOK marking",
-     "u": "machine-pressure-decay-leak-test.html"
-    },
-    {
-     "he": "מכונת סימון בלייזר סיב (לפי Trotec SpeedMarker 1600): מראות גלוונומטר ועדשת F-theta כותבות טקסט, מילוי ומספר סידורי על שני פלנג'ים, עם מציאת מוקד והשוואה בין סימון בלי חפיפה ועם חפיפה",
-     "en": "Fiber laser marking machine (after the Trotec SpeedMarker 1600): galvo mirrors and an F-theta lens write text, a fill and a serial number on two flanges, with a focus finder and a mark without and with pulse overlap",
-     "u": "machine-laser-marking.html"
-    }
-   ]
-  },
-  {
-   "he": "קישורי העמקה בכל דפי המכונות",
-   "en": "Further reading on every machine page",
-   "u": "machines.html",
-   "items": [
-    {
-     "he": "בתחתית כל אחד מ-102 דגמי המכונות נוספה שורת \"להעמקה\": הפרק המתאים בקורס הווידאו, הלשונית בדף הנושא, ו-3 עד 5 מונחים שנפתחים ישר במילון",
-     "en": "Each of the 102 machine models now ends with a \"Further reading\" row: the matching video course chapter, the tab on the topic page, and 3 to 5 terms that open straight in the glossary",
-     "u": "machine-cmm.html"
-    }
-   ]
-  },
-  {
-   "he": "תוכן חדש בעיבוד מכני",
-   "en": "New in Machining",
-   "u": "machining.html",
-   "items": [
-    {
-     "he": "לשונית תכנות CNC: קודי G ו-M, תוכנית לדוגמה עם הסבר לכל שורה, G71 במחרטה ואותו מחזור ב-Fanuc, Heidenhain ו-Siemens",
-     "en": "CNC Programming tab: G and M codes, a sample program explained line by line, lathe G71, and the same cycle on Fanuc, Heidenhain and Siemens",
-     "u": "machining.html#sub=cnc"
-    },
-    {
-     "he": "לשונית בטיחות מכונות: ISO 12100, בורר PLr לפי ISO 13849-1, נעילה ותיוג והחקיקה בישראל",
-     "en": "Machine Safety tab: ISO 12100, a PLr selector per ISO 13849-1, lockout/tagout and Israeli law",
-     "u": "machining.html#sub=safety"
-    }
-   ]
-  },
-  {
-   "he": "תוכן חדש בתמחיר",
-   "en": "New in Pricing",
-   "u": "pricing.html",
-   "items": [
-    {
-     "he": "לשונית ייצור רזה: מחשבוני OEE, טאקט וחוק ליטל, SMED ו-5S",
-     "en": "Lean Production tab: OEE, takt and Little's law calculators, SMED and 5S",
-     "u": "pricing.html#sub=lean"
-    },
-    {
-     "he": "לשונית רכש ושרשרת אספקה: בקשה להצעת מחיר, Incoterms 2020, תעודות EN 10204, FAI ובקרת ספקים",
-     "en": "Purchasing & Supply Chain tab: RFQ checklist, Incoterms 2020, EN 10204 certificates, FAI and supplier control",
-     "u": "pricing.html#sub=purchase"
-    }
-   ]
-  },
-  {
-   "he": "4 מחשבונים חדשים ו-ISO 13715",
-   "en": "4 new calculators and ISO 13715",
-   "u": "calc.html",
-   "items": [
-    {
-     "he": "זמן מחזור מתוך מאפייני החלק והסטת כלי בולט",
-     "en": "Cycle time from part features and overhanging tool deflection",
-     "u": "machining.html#sub=formulas"
-    },
-    {
-     "he": "חוזק ריתוך מילוי (EN 1993-1-8, AWS D1.1)",
-     "en": "Fillet weld strength (EN 1993-1-8, AWS D1.1)",
-     "u": "welding.html#sub=prep"
-    },
-    {
-     "he": "אורך הברגה מינימלי בחור מוברג",
-     "en": "Minimum thread engagement in a tapped hole",
-     "u": "threads.html#sub=tapping"
-    },
-    {
-     "he": "סימון שוליים לא מוגדרים לפי ISO 13715",
-     "en": "Undefined edge indication per ISO 13715",
-     "u": "standards.html"
-    },
-    {
-     "he": "11 מונחים חדשים במילון",
-     "en": "11 new glossary terms",
-     "u": "glossary.html"
-    }
-   ]
-  }
- ]
-},
+ {
+  "d": "2026-12-23",
+  "g": [
+   {
+    "he": "דגם מכונה אינטראקטיבי חדש",
+    "en": "New interactive machine model",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "מכונת איזון דינמי לרוטורים: מדידה בשני מישורים, תיקון במשקולות ובדיקה מול הסבולת",
+      "en": "Dynamic balancing machine for rotors: measuring in two planes, correcting with weights and checking against the tolerance",
+      "u": "machine-balancing-machine.html"
+     }
+    ],
+    "k": "models"
+   },
+   {
+    "he": "חלון הגדלה חי ב-8 דגמי הבדיקות",
+    "en": "A live magnifier in the 8 testing models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "מתיחה: האטומים מתרחקים, מישור מחליק, צוואר נפתח והדגימה נשברת",
+      "en": "Tensile test: atoms move apart, a plane slips, a neck opens and the specimen breaks",
+      "u": "machine-tensile-testing-machine.html"
+     },
+     {
+      "he": "קשיות Rockwell: החודר שוקע במתכת, והעומק שנשאר הוא התוצאה",
+      "en": "Rockwell hardness: the indenter sinks into the metal, and the depth left is the result",
+      "u": "machine-rockwell-hardness-tester.html"
+     },
+     {
+      "he": "חלקיקים מגנטיים: איזה סדק מתגלה בכל כיוון מגנוט, ולמה צריך שניים",
+      "en": "Magnetic particles: which crack shows in each direction of magnetization, and why two are needed",
+      "u": "machine-magnetic-particle-bench.html"
+     },
+     {
+      "he": "אולטרסאונד בטבילה: ההד מהפגם בתוך השער, ומפת סריקת C שנבנית",
+      "en": "Immersion ultrasound: the echo from the flaw inside the gate, and the C-scan map being built",
+      "u": "machine-ultrasonic-immersion-tank.html"
+     },
+     {
+      "he": "CT תעשייתי: מהצל על הגלאי אל חתך שמראה את הנקבוביות",
+      "en": "Industrial CT: from the shadow on the detector to a slice that shows the pores",
+      "u": "machine-industrial-ct.html"
+     },
+     {
+      "he": "דליפת הליום: מולקולות עוברות דרך הסדק אל הוואקום",
+      "en": "Helium leak: molecules pass through the crack into the vacuum",
+      "u": "machine-helium-leak-test.html"
+     },
+     {
+      "he": "ירידת לחץ: מה בא מהתקררות האוויר ומה בא מהדליפה",
+      "en": "Pressure decay: what comes from the air cooling and what comes from the leak",
+      "u": "machine-pressure-decay-leak-test.html"
+     },
+     {
+      "he": "לחץ ופיצוץ: הדופן נמתחת, מתנפחת ונקרעת, ולמה מים ולא אוויר",
+      "en": "Pressure and burst: the wall stretches, bulges and splits, and why water and not air",
+      "u": "machine-hydrostatic-burst-test.html"
+     }
+    ]
+   },
+   {
+    "he": "חלון הגדלה חי ב-7 דגמי החיבור המכני והמדידה",
+    "en": "A live magnifier in the 7 mechanical joining and measuring models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "מכבש clinching: איך שני פחים ננעלים זה בזה, ומה קורה כשהלחץ נמוך",
+      "en": "Clinching press: how two sheets lock together, and what happens when the pressure is low",
+      "u": "machine-clinching-press.html"
+     },
+     {
+      "he": "ריווט רדיאלי: הכלי מתגלגל על המסמרת והראש נוצר, מול לחיצה ישרה",
+      "en": "Radial riveting: the tool rolls on the rivet and the head is formed, against a straight press",
+      "u": "machine-radial-riveting.html"
+     },
+     {
+      "he": "כבישת מיסב: הלחץ בין הקדח למיסב, ועקומת הכוח מול החלונות",
+      "en": "Bearing press-fit: the pressure between bore and bearing, and the force curve against its windows",
+      "u": "machine-servo-press-fit.html"
+     },
+     {
+      "he": "מכונת מדידה CMM: הכדור נוגע, ולמה מוסיפים את הרדיוס שלו",
+      "en": "CMM: the ball touches the part, and why its radius is added",
+      "u": "machine-cmm.html"
+     },
+     {
+      "he": "זרוע מדידה: ארבע נגיעות בקדח, עיגול מותאם, ומרחק ממרכז למרכז",
+      "en": "Measuring arm: four touches in a hole, a fitted circle, and the distance from centre to centre",
+      "u": "machine-measuring-arm.html"
+     },
+     {
+      "he": "פרופיל פרויקטור: קצה הצל על הצלב, פוקוס, רוחב וזווית",
+      "en": "Profile projector: the edge of the shadow on the cross-hair, focus, width and angle",
+      "u": "machine-profile-projector.html"
+     },
+     {
+      "he": "מד קונטור וחספוס: החרט על המשטח, ומה המסנן עושה לפני חישוב Ra",
+      "en": "Contour and roughness tester: the stylus on the surface, and what the filter does before Ra is worked out",
+      "u": "machine-contour-roughness-tester.html"
+     }
+    ]
+   },
+   {
+    "he": "חלון הגדלה חי ב-9 דגמי גלגלי השיניים, השגמים והניסור",
+    "en": "A live magnifier in the 9 gear, broaching, slotting and sawing models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "עיבוד גלגלי שיניים ב-hobbing: כל שן של הכלי מורידה פס דק, וכך נוצרת הצלע המעוקלת",
+      "en": "Gear hobbing: every tooth of the tool takes a thin strip, and so the curved flank is made",
+      "u": "machine-gear-hobbing.html"
+     },
+     {
+      "he": "עיבוד גלגלי שיניים ב-shaping: מהלך אחרי מהלך, ומה קורה כשההזנה גסה",
+      "en": "Gear shaping: stroke after stroke, and what happens with a coarse feed",
+      "u": "machine-gear-shaper.html"
+     },
+     {
+      "he": "משחזת גלגלי שיניים: האבן במרווח השן, המרכוז, ויישור האבן",
+      "en": "Gear grinder: the wheel in the tooth space, centring, and dressing the wheel",
+      "u": "machine-gear-grinder.html"
+     },
+     {
+      "he": "מרכז מדידה לגלגלי שיניים: הכדור נע על הצלע, וסטיות הפרופיל, קו השן והפסיעה",
+      "en": "Gear measuring centre: the ball moves on the flank, and the profile, lead and pitch deviations",
+      "u": "machine-gear-measuring-center.html"
+     },
+     {
+      "he": "משיכה (broaching): כל שן בולטת יותר מקודמתה, והשבב מחכה בחלל",
+      "en": "Broaching: every tooth stands out more than the last, and the chip waits in the gullet",
+      "u": "machine-broaching.html"
+     },
+     {
+      "he": "חריצת שגמים (slotting): חיתוך למטה, הרחקה למעלה, ומה קורה בלי הרחקה",
+      "en": "Slotting: cutting on the way down, relief on the way up, and what happens without it",
+      "u": "machine-slotting.html"
+     },
+     {
+      "he": "מסור סרט אופקי: כמה שיניים נמצאות בחתך, ומה קורה כשהלהב עדין מדי",
+      "en": "Horizontal band saw: how many teeth are in the cut, and what happens when the blade is too fine",
+      "u": "machine-band-saw.html"
+     },
+     {
+      "he": "מסור סרט אנכי: שיני הסרט במוט, ולמה מוביל גבוה גורם ללהב לסטות",
+      "en": "Vertical band saw: the band teeth in the bar, and why a high guide lets the band drift",
+      "u": "machine-vertical-band-saw.html"
+     },
+     {
+      "he": "מסור דיסק: שיני הקרביד במוט, והזנה איטית בכניסה וביציאה",
+      "en": "Circular cold saw: carbide teeth in the bar, and a slow feed at the entry and the exit",
+      "u": "machine-cold-saw.html"
+     }
+    ]
+   },
+   {
+    "he": "חלון הגדלה חי ב-10 דגמי החריטה והקידוח",
+    "en": "A live magnifier in the 10 turning and drilling models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "מחרטת CNC: הפרופיל נחרט מעבר אחרי מעבר, ההברגה מעמיקה, והחלק מנותק מהמוט. תוקן גם ציור החלק ב-4 דגמי חריטה: מדרגות וחריצים נראים עכשיו כמדרגות, ולא כקונוס",
+      "en": "CNC lathe: the profile is turned pass after pass, the thread gets deeper, and the part is cut off. The drawing of the part was corrected too in 4 turning models: steps and grooves now look like steps, not like a cone",
+      "u": "machine-lathe.html"
+     },
+     {
+      "he": "מחרטה שוויצרית: החיתוך צמוד לתותב ההנחיה, ולכן מוט דק לא מתכופף",
+      "en": "Swiss lathe: the cut is right next to the guide bushing, so a thin bar does not bend",
+      "u": "machine-swiss.html"
+     },
+     {
+      "he": "מחרטה אנכית: פנים, קוטר חיצוני וקדח, ואיך הראם מתכופף כשהקורה גבוהה",
+      "en": "Vertical lathe: face, outside diameter and bore, and how the ram bends when the rail is high",
+      "u": "machine-vtl.html"
+     },
+     {
+      "he": "מחרטה רב-צירית: מלווים מוט אחד בשש התחנות",
+      "en": "Multi-spindle lathe: following one bar through the six stations",
+      "u": "machine-multispindle-lathe.html"
+     },
+     {
+      "he": "מחרטה קונבנציונלית: השבב, הפאזה והניתוק, וסימני ההזנה ב-⁦0.1⁩ מול ⁦0.3⁩ מ״מ לסיבוב",
+      "en": "Conventional lathe: the chip, the chamfer and parting off, and the feed marks at 0.1 against 0.3 mm per turn",
+      "u": "machine-conventional-lathe.html"
+     },
+     {
+      "he": "חריטה-כרסום: משושה בצירי C ו-Y, והעברת החלק מפוטר לפוטר",
+      "en": "Mill-turn: a hexagon with the C and Y axes, and the part passing from chuck to chuck",
+      "u": "machine-millturn.html"
+     },
+     {
+      "he": "רב-משימתית ב-9 צירים: שני כלים חותכים זה מול זה והכוחות מתאזנים",
+      "en": "9-axis multitasking: two tools cut opposite each other and the forces balance out",
+      "u": "machine-multitask-9axis.html"
+     },
+     {
+      "he": "שני צריחים: שני שטחים נכרסמים בבת אחת, ואיך החלק עובר ספינדל לפני הקיטוע",
+      "en": "Twin turret: two flats are milled at once, and how the part changes spindles before the cut-off",
+      "u": "machine-twin-turret-9axis.html"
+     },
+     {
+      "he": "קידוח עמוק: הנוזל שוטף את השבבים החוצה, ומה קורה כשהלחץ נמוך",
+      "en": "Gun drilling: the coolant flushes the chips out, and what happens when the pressure is low",
+      "u": "machine-gun-drilling.html"
+     },
+     {
+      "he": "מקדחה עמודית: מרכוז, חור מוקדם, הרחבה והברזה, ואיך המפלט מוציא את הקונוס",
+      "en": "Pillar drill: centring, a pilot hole, opening it up and tapping, and how the ejector frees the taper",
+      "u": "machine-pillar-drill.html"
+     }
+    ]
+   },
+   {
+    "he": "חלון הגדלה חי ב-8 דגמי הכרסום",
+    "en": "A live magnifier in the 8 milling models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "כרסומת 3 צירים: השבב נקלף, נוגס, עולה בחריצי המקדח ונחתך בהברזה, ואיך מוט המשיכה אוחז בכלי",
+      "en": "3-axis mill: the chip is peeled, bitten, lifted by the drill flutes and cut by the tap, and how the drawbar holds the tool",
+      "u": "machine-vmc-3axis.html"
+     },
+     {
+      "he": "כרסומת 5 צירים: למה מטים כרסום כדורי, ואיך קצה הכלי נשאר על הנקודה ב-⁦RTCP⁩",
+      "en": "5-axis mill: why a ball mill is tilted, and how the tool tip stays on the point with RTCP",
+      "u": "machine-cnc-5axis.html"
+     },
+     {
+      "he": "בורינג אופקי: חתך לאורך הקדח, האינסרט הופך דופן גולמית לחלקה בהזנת הקנה",
+      "en": "Horizontal boring: a section along the bore, where the insert turns a rough wall smooth as the quill feeds",
+      "u": "machine-hbm-7axis.html"
+     },
+     {
+      "he": "מרכז אופקי עם פאלטים: השבבים נופלים מהקדח, והפאלט משתחרר וננעל על קונוס המיקום",
+      "en": "Horizontal centre with pallets: the chips fall out of the hole, and the pallet is released and locked on its cone",
+      "u": "machine-hmc-pallet.html"
+     },
+     {
+      "he": "תא רובוטי: מודול ⁦zero-point⁩ בחתך – האוויר משחרר והקפיצים נועלים",
+      "en": "Robot cell: a zero-point module in section – air releases it and springs lock it",
+      "u": "machine-5axis-robot-cell.html"
+     },
+     {
+      "he": "מערכת פאלטים: הידוק הפאלט, ואחריו כל שן של הכרסום נוגסת פרוסה",
+      "en": "Pallet system: the pallet is clamped, and then every tooth of the cutter bites a slice",
+      "u": "machine-pallet-system.html"
+     },
+     {
+      "he": "כרסומת גשר: שבב עבה בחספוס ודק בגימור, ומה קורה כששני צדי הגשר לא מסונכרנים. תוקן גם כיוון הגימור בכיסים: הכלי נע בכיוון ההזנה (climb)",
+      "en": "Gantry mill: a thick chip in roughing and a thin one in finishing, and what happens when the two sides of the gantry are not coupled. The finishing direction in the pockets was corrected too: the tool now climb mills",
+      "u": "machine-gantry-mill.html"
+     },
+     {
+      "he": "כרסומת ברך: נגד כיוון ההזנה השן מתחילה דק, ובכיוון ההזנה (climb) היא מתחילה עבה והשולחן עלול לקפוץ",
+      "en": "Knee mill: in conventional milling the tooth starts thin, and in climb milling it starts thick and the table may jump",
+      "u": "machine-knee-mill.html"
+     }
+    ]
+   },
+   {
+    "he": "חלון הגדלה חי ב-8 דגמי ההשחזה",
+    "en": "A live magnifier in the 8 grinding models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "השחזה עגולה: כל גרגר חותך שבב, והשבבים נעשים דקים מהזנה גסה ועד ⁦spark-out⁩. ביישור היהלום חושף גרגרים חדים",
+      "en": "Cylindrical grinding: every grain cuts a chip, and the chips get thinner from rough infeed to spark-out. In dressing the diamond exposes sharp grains",
+      "u": "machine-cyl-grinder.html"
+     },
+     {
+      "he": "השחזה שטוחה: שכבה אחרי שכבה, ומה קורה לחלק עקום על שולחן מגנטי. תוקן גם כיוון הניצוצות: הם תמיד עפים לאותו צד",
+      "en": "Surface grinding: layer after layer, and what happens to a bowed part on a magnetic chuck. The sparks were corrected too: they always fly to the same side",
+      "u": "machine-surface-grinder.html"
+     },
+     {
+      "he": "הונינג: קווי ההצלבה נוצרים, והשיאים נחתכים בגמר",
+      "en": "Honing: the crosshatch appears, and the peaks are cut in the finish",
+      "u": "machine-honing.html"
+     },
+     {
+      "he": "לפינג: גרגרים חופשיים מתגלגלים בין החלק לפלטה, ופסי האור מראים את המישוריות",
+      "en": "Lapping: loose grains roll between the part and the plate, and the light bands show the flatness",
+      "u": "machine-lapping.html"
+     },
+     {
+      "he": "השחזה ללא מרכזים: החלק מתעגל כשהוא מעל קו המרכזים, ונשאר עם בליטות כשהוא עליו",
+      "en": "Centerless grinding: the part gets round above the line of centres, and keeps its lobes on the line",
+      "u": "machine-centerless-grinder.html"
+     },
+     {
+      "he": "השחזת כלים: החריץ, השחרור וחריץ הקצה נוצרים בחתך הכלי",
+      "en": "Tool grinding: the flute, the relief and the end gash appear in a section of the tool",
+      "u": "machine-tool-grinder.html"
+     },
+     {
+      "he": "משחזת קואורדינטות: הגלגל מקיף את הקדח וציר ⁦U⁩ מגדיל אותו עד המידה",
+      "en": "Jig grinding: the wheel circles the hole, and the U axis brings it to size",
+      "u": "machine-jig-grinder.html"
+     },
+     {
+      "he": "השחזה פנימית: המוט מתכופף, והדופן מגיעה למידה רק במחזורי הגמר",
+      "en": "Internal grinding: the quill bends, and the wall reaches size only in the spark-out strokes",
+      "u": "machine-internal-grinder.html"
+     }
+    ]
+   },
+   {
+    "he": "חלון הגדלה חי ב-5 דגמי גימור פני השטח",
+    "en": "A live magnifier in the 5 surface finishing models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "גימור ויברציה: המדיה מורידה את הגרד, מעגלת את הקצה ומחליקה את המשטח, ובהפרדה היא נופלת דרך הנפה",
+      "en": "Vibratory finishing: the media take the burr off, round the edge and smooth the surface, and fall through the screen in the separation step",
+      "u": "machine-vibratory-finishing.html"
+     },
+     {
+      "he": "ירי כדוריות (⁦Shot Peening⁩): כל פגיעה משאירה גומה, והשכבה הלחוצה נבנית מתחתיה. רואים גם את רצועת ⁦Almen⁩ מתקמרת אחרי השחרור",
+      "en": "Shot peening: every hit leaves a dimple, and the compressed layer builds up under it. The Almen strip is also seen curving after its release",
+      "u": "machine-shot-peening.html"
+     },
+     {
+      "he": "אלקטרופוליש: הפסגות מתמוססות קודם, ובזרם נמוך מדי המשטח נאכל",
+      "en": "Electropolishing: the peaks dissolve first, and when the current is too low the surface is etched",
+      "u": "machine-electropolishing.html"
+     },
+     {
+      "he": "ארון התזה: חרוזי הזכוכית שוברים את החלודה עד למתכת נקייה ומט",
+      "en": "Blast cabinet: the glass beads break the rust until clean, matt metal is left",
+      "u": "machine-blast-cabinet.html"
+     },
+     {
+      "he": "סימון בלייזר: קו שבנוי מפולסים, עם חפיפה או עם רווחים, ומה קורה לנקודה מחוץ למוקד",
+      "en": "Laser marking: a line made of pulses, overlapping or with gaps, and what happens to the spot out of focus",
+      "u": "machine-laser-marking.html"
+     }
+    ]
+   },
+   {
+    "he": "תיקון: מערכות צירים ימניות ב-22 דגמי מכונות",
+    "en": "Correction: right-handed axes in 22 machine models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "הצירים בדגמים צוירו במערכת שמאלית. עכשיו הם מערכת ימנית, כמו בתקן ⁦ISO 841⁩, והתצוגה והשליטה הידנית תואמות",
+      "en": "The axes in the models were drawn as a left-handed system. They are now right-handed, as in ISO 841, and the readout and manual control match",
+      "u": "machine-vmc-3axis.html"
+     },
+     {
+      "he": "כרסומת 3 צירים: קו המתאר נחתך עם כיוון השעון ודפנות הכיס נגדו: כרסום בכיוון ההזנה (⁦climb⁩) עם ⁦G41⁩ ו-⁦M03⁩",
+      "en": "3-axis mill: the outline is cut clockwise and the pocket walls counter-clockwise, climb milling with G41 and M03",
+      "u": "machine-vmc-3axis.html"
+     },
+     {
+      "he": "5 צירים ובורינג אופקי: סימני ציר ההטיה והקוד של המישור המוטה תוקנו",
+      "en": "5-axis mill and horizontal boring mill: the signs of the tilt axis and the tilted-plane code were corrected",
+      "u": "machine-cnc-5axis.html"
+     },
+     {
+      "he": "כרסומת ברך: כיווני השולחן בכרסום בכיוון ההזנה ובכרסום נגד כיוון ההזנה היו הפוכים, ותוקנו",
+      "en": "Knee mill: the table directions for climb and conventional milling were swapped, and are now correct",
+      "u": "machine-knee-mill.html"
+     },
+     {
+      "he": "ריתוך חיכוך סיבובי (⁦FSW⁩): תוקנו כיוון הסיבוב בחלון ההגדלה והצד המתקדם והצד הנסוג בחתך",
+      "en": "Friction stir welding: the rotation in the magnifier, and the advancing and retreating sides in the section, were corrected",
+      "u": "machine-friction-stir-welding.html"
+     },
+     {
+      "he": "חריצי הכלים מצוירים עכשיו כסליל ימני, גם במשחזת הכלים ובמחרטה",
+      "en": "Tool flutes are now drawn as a right-hand helix, also in the tool grinder and the lathe",
+      "u": "machine-tool-grinder.html"
+     }
+    ]
+   },
+   {
+    "he": "חלון הגדלה חי ב-11 דגמי עיבוד הפחים",
+    "en": "A live magnifier in the 11 sheet-metal models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "חיתוך בלייזר: הקרן ממיסה את חזית החריץ והגז נושף את המתכת. תוקן גם הדגם: קווים פנימיים נחתכים נגד כיוון השעון וקווי מתאר עם כיוון השעון, כמו שכתוב בתוכנית, ו-Y נמדד מהפינה הקדמית",
+      "en": "Laser cutting: the beam melts the front of the kerf and the gas blows the metal out. The model was corrected too: inside lines are cut counter-clockwise and outlines clockwise, as the program says, and Y is measured from the front corner",
+      "u": "machine-laser-cutter.html"
+     },
+     {
+      "he": "פלזמה: הקשת בחריץ, השיפוע בדופן והקשת שמתארכת כשהפח מתרחק. תוקנו גם כיווני החיתוך ומערכת הצירים",
+      "en": "Plasma: the arc in the kerf, the bevel of the wall, and the arc that gets longer when the plate moves away. The cutting directions and the axes were corrected too",
+      "u": "machine-plasma-cutter.html"
+     },
+     {
+      "he": "סילון מים: גרגרי האברזיב שוחקים את הפח, והפסים שנשארים בתחתית הדופן. תוקנו הצירים וקוד הקשתות של קו המתאר",
+      "en": "Waterjet: the abrasive grains wear the plate away, and the striations that remain low on the wall. The axes and the arc code of the outline were corrected",
+      "u": "machine-waterjet.html"
+     },
+     {
+      "he": "כיפוף: הצד החיצוני נמתח, הפנימי נלחץ, והפח קופץ מעט חזרה",
+      "en": "Press brake: the outside is stretched, the inside compressed, and the sheet springs back",
+      "u": "machine-press-brake.html"
+     },
+     {
+      "he": "ניקוב: שפת החור בהילוך איטי, והגלים שנשארים בכרסום-ניקוב",
+      "en": "Punching: the edge of the hole in slow motion, and the ridges left by nibbling",
+      "u": "machine-turret-punch.html"
+     },
+     {
+      "he": "גיליוטינה: כיפוף, חדירה, סדק וגרד בשפה הגזורה",
+      "en": "Guillotine: bending, penetration, crack and burr at the sheared edge",
+      "u": "machine-guillotine-shear.html"
+     },
+     {
+      "he": "מערגלת: מתיחה ולחיצה בפח שמתעגל. תוקנה שליפת הגליל, שהופיע ליד הגליל העליון במקום סביבו",
+      "en": "Plate roll: stretch and compression in the plate as it curves. The unloading was repaired: the cylinder had appeared beside the top roll instead of around it",
+      "u": "machine-plate-roll.html"
+     },
+     {
+      "he": "משיכה עמוקה: הפח זורם על רדיוס התבנית, ומתי הוא מתקמט או נקרע",
+      "en": "Deep drawing: the sheet flows over the die radius, and when it wrinkles or tears",
+      "u": "machine-deep-drawing-press.html"
+     },
+     {
+      "he": "סטמפה מתקדמת: חמש התחנות עובדות באותה מכה",
+      "en": "Progressive die: five stations working in the same stroke",
+      "u": "machine-progressive-die-press.html"
+     },
+     {
+      "he": "לייזר לצינורות: הראש עולה עם פינת הצינור כדי לשמור על המרווח",
+      "en": "Tube laser: the head rises with the corner of the tube to keep the gap",
+      "u": "machine-laser-tube-cutter.html"
+     },
+     {
+      "he": "ספינינג: הגלגלת מקפלת את הדופן ממעבר למעבר. תוקן כיוון ציר Z",
+      "en": "Metal spinning: the roller folds the wall pass after pass. The direction of the Z axis was corrected",
+      "u": "machine-metal-spinning.html"
+     }
+    ]
+   },
+   {
+    "he": "חלון הגדלה חי ב-12 דגמי היציקה והעיצוב",
+    "en": "A live magnifier in the 12 casting and forming models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "יציקת חול: גרגרי החול נדחסים והמתכת מתמצקת. גם הדגם עצמו תוקן: התבנית נשארת בתא עד שדוחפים אותה, הלוח המתרומם לא נוגע בשרשרת, והתבנית מתפרקת על הסבכה",
+      "en": "Sand casting: the sand is packed and the metal freezes. The model itself was repaired too: the mould stays in the chamber until it is pushed out, the swing plate clears the string, and the mould breaks up on the grate",
+      "u": "machine-sand-casting-line.html"
+     },
+     {
+      "he": "יציקת לחץ: סילון המתכת דרך השער וההתמצקות תחת לחץ",
+      "en": "Die casting: the jet of metal through the gate, and freezing under pressure",
+      "u": "machine-die-casting.html"
+     },
+     {
+      "he": "הזרקת פלסטיק: מילוי החלל, קיפאון השער ושקיעה מול צלע",
+      "en": "Injection molding: filling the cavity, the gate freezing and a sink mark at a rib",
+      "u": "machine-injection-molding.html"
+     },
+     {
+      "he": "חישול: סיבי החומר מתעקמים לפי צורת התבנית",
+      "en": "Forging: the grain flow bends with the shape of the die",
+      "u": "machine-forging-press.html"
+     },
+     {
+      "he": "כיפוף צינורות: הדופן נמתחת בחוץ ומתעבה בפנים",
+      "en": "Tube bending: the wall stretches on the outside and thickens on the inside",
+      "u": "machine-tube-bender.html"
+     },
+     {
+      "he": "גלגול הברגה: החומר עולה מהשורש אל הקודקוד",
+      "en": "Thread rolling: the metal rises from the root to the crest",
+      "u": "machine-thread-rolling.html"
+     },
+     {
+      "he": "אקסטרוזיה: הזרימה אל פתח התבנית והאזור המת",
+      "en": "Extrusion: the flow into the die and the dead zone",
+      "u": "machine-extrusion-press.html"
+     },
+     {
+      "he": "יציקה רציפה: הקליפה שמתעבה בתבנית הנחושת",
+      "en": "Continuous casting: the shell that thickens in the copper mould",
+      "u": "machine-continuous-casting.html"
+     },
+     {
+      "he": "יציקה בשעווה נעלמת: שכבות הקליפה הקרמית",
+      "en": "Investment casting: the layers of the ceramic shell",
+      "u": "machine-investment-casting.html"
+     },
+     {
+      "he": "⁦MIM⁩: מגרגירי אבקה במקשר למתכת צפופה",
+      "en": "MIM: from powder grains in a binder to dense metal",
+      "u": "machine-mim.html"
+     },
+     {
+      "he": "⁦Flow forming⁩: הדופן מתחת לגלגלת והגרגירים הנמתחים",
+      "en": "Flow forming: the wall under the roller and the stretched grains",
+      "u": "machine-flow-forming.html"
+     },
+     {
+      "he": "יציקה צנטריפוגלית: התמצקות מבחוץ פנימה תחת סיבוב",
+      "en": "Centrifugal casting: freezing from the outside in, under spin",
+      "u": "machine-centrifugal-casting.html"
+     }
+    ]
+   },
+   {
+    "he": "חלון הגדלה חי בדגמי העיבוד בניצוץ (⁦EDM⁩)",
+    "en": "A live magnifier in the spark erosion (EDM) models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "חיתוך חוט: החוט בתוך החריץ, הניצוצות, המכתשים והפינה הפנימית המעוגלת",
+      "en": "Wire EDM: the wire in its kerf, the sparks, the craters and the rounded inside corner",
+      "u": "machine-wire-edm.html"
+     },
+     {
+      "he": "שיקוע: מרווח הניצוץ בשמן, קפיצות השטיפה וגימור באורביט",
+      "en": "Sinker EDM: the spark gap in oil, the flushing jumps and the orbiting finish",
+      "u": "machine-sinker-edm.html"
+     },
+     {
+      "he": "קידוח בניצוץ: קצה הצינור בתוך הקרביד, עד הפריצה בצד השני",
+      "en": "EDM hole drilling: the tip of the tube inside the carbide, up to the breakthrough on the other side",
+      "u": "machine-edm-hole-drilling.html"
+     },
+     {
+      "he": "⁦ECM⁩: החלק מתמוסס ליונים, והמרווח מתייצב",
+      "en": "ECM: the part dissolves into ions, and the gap settles",
+      "u": "machine-ecm.html"
+     }
+    ]
+   },
+   {
+    "he": "חלון הגדלה חי בדגמי הייצור התוספתי",
+    "en": "A live magnifier in the additive manufacturing models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "מדפסת מתכת בלייזר: האבקה נמסה לאמבט שחודר לשכבות שמתחת, ובאנרגיה נמוכה נשארות נקבוביות",
+      "en": "Laser powder bed: the powder melts into a pool that reaches the layers below, and at low energy pores stay",
+      "u": "machine-metal-3d-printer.html"
+     },
+     {
+      "he": "קרן אלקטרונים: חימום מוקדם שמדביק את הגרגירים, ואחריו ההתכה",
+      "en": "Electron beam: a preheat that sticks the grains together, and then the melting",
+      "u": "machine-ebm-powder-bed.html"
+     },
+     {
+      "he": "⁦Binder Jetting⁩: טיפות מקשר נספגות בין הגרגירים ומתייבשות",
+      "en": "Binder jetting: drops of binder soak in between the grains and dry",
+      "u": "machine-metal-binder-jetting.html"
+     },
+     {
+      "he": "היברידית ⁦DED⁩: האבקה נושפת לאמבט, ואז הכרסום מחליק את הדופן",
+      "en": "Hybrid DED: powder is blown into the pool, and then milling smooths the wall",
+      "u": "machine-ded-hybrid.html"
+     },
+     {
+      "he": "קשת וחוט: תפר על תפר, וההמתנה לקירור בין השכבות",
+      "en": "Wire and arc: bead on bead, and the wait for cooling between layers",
+      "u": "machine-wire-arc-additive.html"
+     },
+     {
+      "he": "⁦FDM⁩: הפסים החמים נדבקים לשכנים, והתמיכה מרוחקת",
+      "en": "FDM: the hot roads stick to their neighbours, and the support is spaced apart",
+      "u": "machine-fdm-printer.html"
+     },
+     {
+      "he": "⁦SLA⁩: האור מקשה את השרף, ועומק ההקשיה מול עובי השכבה",
+      "en": "SLA: light hardens the resin, and the cure depth against the layer thickness",
+      "u": "machine-sla-printer.html"
+     },
+     {
+      "he": "⁦SLS⁩: גרגירי הפלסטיק מתאחים, והאבקה מסביב תומכת בחלק",
+      "en": "SLS: the plastic grains fuse, and the powder around supports the part",
+      "u": "machine-sls-printer.html"
+     }
+    ]
+   },
+   {
+    "he": "חלון ההגדלה בדגמי המכונות",
+    "en": "The magnifier in the machine models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "כפתור \"חלון הגדלה\" מעל הציור מכבה ומדליק את החלון. הוא דלוק תמיד כשפותחים את הדף",
+      "en": "A \"Magnifier\" button above the drawing turns the window off and on. It is always on when the page opens",
+      "u": "machine-hvof-spray-cell.html"
+     }
+    ]
+   },
+   {
+    "he": "חלון הגדלה חי בדגמי הריתוך",
+    "en": "A live magnifier in the welding models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "ריתוך רובוטי: החוט נמס לאמבט, התפר מתמצק, ורואים את האזור המושפע מחום",
+      "en": "Robotic welding: the wire melts into the pool, the seam solidifies, and you see the heat-affected zone",
+      "u": "machine-robot-welding.html"
+     },
+     {
+      "he": "ריתוך לייזר: תעלת אדים צרה ועמוקה, או אמבט רחב ורדוד כשהקרן לא ממוקדת",
+      "en": "Laser welding: a narrow, deep keyhole, or a wide, shallow pool when the beam is out of focus",
+      "u": "machine-laser-welding.html"
+     },
+     {
+      "he": "ריתוך נקודתי: העדשה נמסה בין שני הפחים, גדלה ומתמצקת בלחץ",
+      "en": "Spot welding: the nugget melts between the two sheets, grows and solidifies under force",
+      "u": "machine-spot-welder.html"
+     },
+     {
+      "he": "⁦FSW⁩: הפין מערבב את המתכת בלי להמיס אותה, והגרעינים מתעדנים",
+      "en": "FSW: the pin stirs the metal without melting it, and the grains get finer",
+      "u": "machine-friction-stir-welding.html"
+     },
+     {
+      "he": "קרן אלקטרונים: עומק החדירה מול תחתית המפרק",
+      "en": "Electron beam: the depth of the weld against the bottom of the joint",
+      "u": "machine-electron-beam-welding.html"
+     },
+     {
+      "he": "הלחמה בוואקום: המילוי הנוזלי נמשך למרווח ונקשר למתכת",
+      "en": "Vacuum brazing: the liquid filler is drawn into the gap and bonds to the metal",
+      "u": "machine-vacuum-brazing-furnace.html"
+     }
+    ]
+   },
+   {
+    "he": "חלון הגדלה חי בדגמי טיפולי החום",
+    "en": "A live magnifier in the heat treatment models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "תנור טיפול תרמי: פריט ופרליט הופכים לאוסטניט, למרטנזיט ולמרטנזיט מורפה",
+      "en": "Heat treatment furnace: ferrite and pearlite turn to austenite, martensite and tempered martensite",
+      "u": "machine-heat-treat-furnace.html"
+     },
+     {
+      "he": "הקשיה באינדוקציה: חתך בדופן הציר, עם השכבה שמתחממת מול הסליל ומתקשה במים",
+      "en": "Induction hardening: a section of the shaft wall, with the layer heating at the coil and hardening in the water",
+      "u": "machine-induction-hardening.html"
+     },
+     {
+      "he": "תנור ואקום: מבנה פלדת התבנית והגז שמעליה, מוואקום עד זרם החנקן",
+      "en": "Vacuum furnace: the structure of the die steel and the gas above it, from vacuum to the nitrogen stream",
+      "u": "machine-vacuum-hardening-furnace.html"
+     },
+     {
+      "he": "צמנטציה: הפחמן חודר לשכבה, עם עקומת הפחמן והעומק",
+      "en": "Carburizing: carbon goes into the case, with the carbon curve and the depth",
+      "u": "machine-pit-carburizing-furnace.html"
+     },
+     {
+      "he": "ניטרידציה בפלזמה: שכבת התרכובת ואזור הדיפוזיה נבנים",
+      "en": "Plasma nitriding: the compound layer and the diffusion zone build up",
+      "u": "machine-plasma-nitriding-furnace.html"
+     },
+     {
+      "he": "אמבטי מלח: האוסטניט הופך לבייניט",
+      "en": "Salt baths: austenite turns to bainite",
+      "u": "machine-salt-bath-line.html"
+     }
+    ]
+   },
+   {
+    "he": "חלון הגדלה חי בדגמי הציפויים",
+    "en": "A live magnifier in the coating models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "אנודייז: הנקבוביות גדלות, נצבעות ונאטמות",
+      "en": "Anodizing: the pores grow, take up dye and are sealed",
+      "u": "machine-anodizing-line.html"
+     },
+     {
+      "he": "ציפוי גלווני: שכבות הניקל, הכרום והאבץ נבנות מיונים",
+      "en": "Electroplating: the nickel, chromium and zinc layers build up from ions",
+      "u": "machine-electroplating-line.html"
+     },
+     {
+      "he": "⁦PVD⁩: ניקוי ביוני ארגון ובניית הניטריד בעמודות",
+      "en": "PVD: argon ion cleaning and the nitride building up in columns",
+      "u": "machine-pvd-coating.html"
+     },
+     {
+      "he": "צביעה באבקה: גרגירים נצמדים, נמסים ומתקשים",
+      "en": "Powder coating: grains stick, melt and harden",
+      "u": "machine-powder-coating.html"
+     },
+     {
+      "he": "צבע רטוב: הממס יוצא ושני הרכיבים נקשרים",
+      "en": "Wet paint: the solvent leaves and the two components link",
+      "u": "machine-wet-paint-line.html"
+     },
+     {
+      "he": "ציפוי תמורה: שכבת הג'ל נבנית ומתייבשת",
+      "en": "Conversion coating: the gel layer builds up and dries",
+      "u": "machine-conversion-coating-line.html"
+     },
+     {
+      "he": "פסיבציה: הברזל החופשי נמס ושכבת המגן נסגרת",
+      "en": "Passivation: free iron dissolves and the protective film closes",
+      "u": "machine-passivation-line.html"
+     },
+     {
+      "he": "השחרה: גבישי המגנטיט גדלים ומתכסים בחומר איטום",
+      "en": "Black oxide: magnetite crystals grow and are covered with sealant",
+      "u": "machine-black-oxide-line.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "d": "2026-12-22",
+  "g": [
+   {
+    "he": "דגמי מכונות אינטראקטיביים חדשים",
+    "en": "New interactive machine models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "מכבש איזוסטטי חם (⁦HIP⁩): ארגון חם בלחץ גבוה סוגר נקבוביות מיציקה ומהדפסה. המכל חתוך, ורואים את הנקבוביות נעלמות. כולל נקבובית פתוחה מול סגורה וחתך של העול",
+      "en": "Hot isostatic press (HIP): hot argon at high pressure closes pores from casting and printing. The vessel is cut open and you see the pores disappear, with an open vs closed pore and a section of the yoke",
+      "u": "machine-hot-isostatic-press.html"
+     },
+     {
+      "he": "תא ריסוס תרמי HVOF: רובוט מרסס קרביד טונגסטן על מוט הידראולי כתחליף לכרום קשה, עם הגדלה של בניית הציפוי, השוואה בלי ועם אוויר קירור וחתך באקדח",
+      "en": "HVOF thermal spray cell: a robot sprays tungsten carbide on a hydraulic rod as a hard chrome replacement, with a magnified view of the coating build-up, cooling air off vs on and a gun section",
+      "u": "machine-hvof-spray-cell.html"
+     }
+    ]
+   },
+   {
+    "he": "ערכים שנבדקו מול מקורות",
+    "en": "Values checked against sources",
+    "items": [
+     {
+      "he": "אטמים, תיקון בטיחות: אין גומי שמתאים לגז נוזלי. ⁦Viton⁩ סומן בטעות כמתאים ל-⁦LNG⁩ ולחנקן נוזלי",
+      "en": "Seals, safety correction: no rubber suits liquefied gas. A Viton grade was wrongly marked as fit for LNG and liquid nitrogen",
+      "u": "seals.html"
+     },
+     {
+      "he": "מחשבונים, תיקון: בכמה מחשבונים הזנה של ⁦0⁩ חושבה כאילו נכתב שם ערך ברירת המחדל. למשל עומס צירי ⁦0⁩ במסב חושב כ-⁦1000 N⁩, ו\"ללא ביקורת\" בתמחור הוסיף ⁦15₪⁩",
+      "en": "Calculators, correction: in several calculators an input of 0 was computed as the default value. For example a bearing axial load of 0 became 1000 N, and \"no inspection\" in pricing added ₪15",
+      "u": "calc.html"
+     },
+     {
+      "he": "מחשבונים, תיקון: אחוז ה-⁦GR&R⁩ מהסובלנות מחושב עכשיו לפי ⁦6σ⁩, ובלחץ מגע (הרץ) בגליל נוסף אורך המגע. קודם שניהם נתנו תוצאה שגויה",
+      "en": "Calculators, correction: GR&R as a percentage of tolerance now uses 6σ, and Hertz contact for a cylinder now takes the contact length. Both gave wrong results before",
+      "u": "calc.html"
+     },
+     {
+      "he": "מפענח המסבים נכתב מחדש: מזהה גם מסבים קטנים (⁦608⁩), חביות, חרוטיים וגלילים, וקודי קדח ⁦00–03⁩",
+      "en": "The bearing number decoder is rewritten: it now reads small bearings (608), spherical, tapered and cylindrical rollers, and bore codes 00–03",
+      "u": "bearings.html"
+     },
+     {
+      "he": "מחשבונים, תיקונים נוספים: התפשטות אינוואר (הייתה גבוהה פי ⁦4⁩), מקדם ⁦Y⁩ של ⁦Lewis⁩ בגלגלי שיניים, חריץ ⁦O-Ring⁩, גבולות הגריז במסבים, ומצבר הידראולי בפריקה מהירה",
+      "en": "More calculator corrections: Invar expansion (was 4 times too high), the Lewis Y factor for gears, the O-ring groove, bearing grease limits, and a hydraulic accumulator in fast discharge",
+      "u": "calc.html"
+     },
+     {
+      "he": "ברגים ואומים, תיקון: אום מדרגה גבוהה יותר מותרת, ולא אום מדרגה נמוכה יותר. בדף נכתב ההפך",
+      "en": "Bolts and nuts, correction: a higher class nut is allowed, a lower class nut is not. The page said the opposite",
+      "u": "fasteners.html"
+     },
+     {
+      "he": "מסבים, תיקון: מחשבון מרווח חידוש הגריז נתן מרווח קצר פי ⁦10⁩. מקדמי סוג המסב תוקנו לפי ⁦Noria⁩: ⁦10⁩ לכדורים, ⁦5⁩ לגלילים ו-⁦1⁩ לחרוטיים",
+      "en": "Bearings, correction: the regreasing interval calculator gave an interval 10 times too short. The bearing-type factors now follow Noria: 10 for ball, 5 for cylindrical and 1 for tapered",
+      "u": "bearings.html"
+     },
+     {
+      "he": "אטמים, תיקון: טבלת חריצי ה-⁦O-Ring⁩ הוחלפה בערכים של ⁦Parker⁩ ושל ⁦ERIKS⁩. העומק היה שגוי בחוטים דקים ובחוט ⁦6.99⁩",
+      "en": "Seals, correction: the O-Ring groove table was replaced with Parker and ERIKS values. The depth was wrong for thin cords and for the 6.99 cord",
+      "u": "seals.html"
+     },
+     {
+      "he": "תמחור, תיקון: ⁦AWS D1.1⁩ דורש בדיקה חזותית של כל הריתוכים. בדף נכתב בטעות ⁦PT⁩ כמינימום. ליד ⁦8⁩ טבלאות של מחירים וזמנים נוספו נתוני השוואה ממקורות ציבוריים",
+      "en": "Pricing, correction: AWS D1.1 requires visual inspection of all welds. The page wrongly gave PT as the minimum. Comparison figures from public sources were added beside 8 price and lead time tables",
+      "u": "pricing.html"
+     },
+     {
+      "he": "מקורות: נבדקו כל קישורי המקור באתר, ו-⁦158⁩ קישורים שבורים טופלו: רובם הוחלפו בכתובת חדשה, בעותק שמור או במקור אחר",
+      "en": "Sources: every source link on the site was checked, and 158 broken links were handled: most were replaced with a new address, an archived copy or another source"
+     },
+     {
+      "he": "מקורות: ⁦27⁩ קישורים לאתרי העלאת מסמכים הוחלפו במקורות יציבים, כמו ⁦KHK⁩, ⁦DeFelsko⁩, ⁦TWI⁩ ו-⁦Machinery's Handbook⁩",
+      "en": "Sources: 27 links to document-upload sites were replaced with stable sources such as KHK, DeFelsko, TWI and Machinery's Handbook"
+     },
+     {
+      "he": "נוזלי קירור: ריכוז אמולסיה לפי סוג העיבוד, והנחיות לפי חומר",
+      "en": "Coolants: emulsion concentration by operation, and advice by material",
+      "u": "machining.html"
+     },
+     {
+      "he": "ציפויים: טבלת הבחירה המהירה נכתבה מחדש, עם הערה על ⁦RoHS⁩ וכרום שש-ערכי",
+      "en": "Coatings: the quick selection table was rewritten, with a note on RoHS and hexavalent chromium",
+      "u": "coatings.html"
+     },
+     {
+      "he": "ניתוח עומסים: נוסחאות החתך והקורה וארבע הדוגמאות חושבו מחדש, עם קישורים למקורות",
+      "en": "Stress analysis: the section and beam formulas and the four worked examples were recalculated, with links to sources",
+      "u": "stress.html"
+     },
+     {
+      "he": "FMEA, תיקון: טבלת ה-⁦Action Priority⁩ הייתה שגויה בכמה שורות והוחלפה. גם ⁦S=9⁩ ו-⁦S=10⁩ תוקנו: עם אזהרה ובלי אזהרה",
+      "en": "FMEA, correction: the Action Priority table was wrong in several rows and was replaced. S=9 and S=10 were also corrected: with and without warning",
+      "u": "fmea.html"
+     },
+     {
+      "he": "בדיקות לחץ: השוואת מים מול גז נכתבה מחדש, עם גורמי הלחץ לצנרת ולמכלים ועם אזהרות",
+      "en": "Pressure tests: the water and gas comparison was rewritten, with pressure factors for piping and vessels and with warnings",
+      "u": "pressure.html"
+     },
+     {
+      "he": "מטלורגיה: טבלת גודל הגרגיר לפי ⁦ASTM E112⁩ חושבה מחדש, מ-⁦G 1⁩ עד ⁦G 14⁩",
+      "en": "Metallurgy: the ASTM E112 grain size table was recalculated, from G 1 to G 14",
+      "u": "metallurgy.html"
+     },
+     {
+      "he": "הברגות: טבלת השוואה חדשה של ⁦11⁩ סוגים לפי תקן, זווית ושימוש",
+      "en": "Threads: a new comparison table of 11 types by standard, angle and use",
+      "u": "threads.html"
+     },
+     {
+      "he": "ניהול שינויים: שדות כותרת השרטוט ואותיות ה-⁦REV⁩ לפי ⁦ASME Y14.35⁩",
+      "en": "Change management: title block fields and REV letters per ASME Y14.35",
+      "u": "changes.html"
+     },
+     {
+      "he": "שרשראות גלילים, תיקון: ההספק שהיה רשום ל-⁦ANSI 40–120⁩ היה גבוה פי ⁦1.8–3.5⁩ מהדירוג של היצרנים. הערכים הוחלפו",
+      "en": "Roller chains, correction: the power listed for ANSI 40–120 was 1.8 to 3.5 times the manufacturers' rating. The values were replaced",
+      "u": "powertrans.html"
+     },
+     {
+      "he": "שגמים: טבלת ⁦DIN 6885⁩ מלאה לצירים ⁦10–75 mm⁩, כולל עומק החריץ בציר וברכזת",
+      "en": "Keys: a full DIN 6885 table for 10–75 mm shafts, with keyway depth in the shaft and the hub",
+      "u": "powertrans.html"
+     },
+     {
+      "he": "תקנים: טבלאות המקבילות של פלדה, נירוסטה ופלדות כלים נבדקו מול מקורות, וחוזק האלומיניום עודכן",
+      "en": "Standards: the equivalents tables for steel, stainless and tool steel were checked against sources, and aluminum strength was updated",
+      "u": "standards.html"
+     },
+     {
+      "he": "קורוזיה: ערכי ⁦PREN⁩, שיטות הבדיקה והתקנים נכתבו מחדש עם מקורות",
+      "en": "Corrosion: PREN values, test methods and standards were rewritten with sources",
+      "u": "corrosion.html"
+     },
+     {
+      "he": "GD&T, תיקון: פרופיל לא שווה מסומן ב-Ⓤ, והסימן Ⓢ הוסר מהטבלאות כי הוא כבר לא בתקן",
+      "en": "GD&T, correction: an unequal profile is marked with Ⓤ, and Ⓢ was removed from the tables because it is no longer in the standard",
+      "u": "gdt.html"
+     },
+     {
+      "he": "GD&T: טבלאות הסמלים, מסגרת הסובלנות וכלל ⁦3-2-1⁩ נכתבו מחדש עם מקורות",
+      "en": "GD&T: the symbol tables, the feature control frame and the 3-2-1 rule were rewritten with sources",
+      "u": "gdt.html"
+     },
+     {
+      "he": "סובלנויות: נוספו רווחים ב-⁦⌀50⁩ להתאמות ⁦H8, H9, H11⁩, וכל מחלקות ⁦RC1–RC9⁩ ו-⁦FN1–FN5⁩",
+      "en": "Tolerances: clearances at ⌀50 were added for H8, H9 and H11 fits, and all classes RC1–RC9 and FN1–FN5",
+      "u": "tol.html"
+     },
+     {
+      "he": "סובלנויות: דרגות ⁦IT⁩ לפי תהליך עודכנו, מיציקה ועד לפינג",
+      "en": "Tolerances: IT grades by process were updated, from casting to lapping",
+      "u": "tol.html"
+     },
+     {
+      "he": "אטמים: טווחי הטמפרטורה עודכנו לפי ⁦Parker⁩, וטבלת הלחץ המרבי לפי קשיות הוסרה, כי הלחץ תלוי במרווח. נוספו חתכי החוט לפי תקן",
+      "en": "Seals: temperature ranges were updated per Parker, and the maximum pressure by hardness table was removed, because pressure depends on clearance. Cross sections by standard were added",
+      "u": "seals.html"
+     },
+     {
+      "he": "ברגים: סומן אילו ברגים נושאים פחות עומס בראש. בורג כפתור ובורג שקוע: ⁦80%⁩",
+      "en": "Bolts: screws whose head carries less load are now marked. Button head and countersunk: 80%",
+      "u": "fasteners.html"
+     },
+     {
+      "he": "חוזק: מקדמי ⁦Kt⁩ חושבו מחדש מנוסחאות ⁦Roark⁩, ונוספו ערכים לחריץ שגם",
+      "en": "Strength: Kt factors were recalculated from the Roark equations, and keyseat values were added",
+      "u": "stress.html"
+     },
+     {
+      "he": "הידראוליקה: לחצי עבודה, שסתומים, סינון ובחירת שמן לפי טמפרטורה נכתבו מחדש עם מקורות",
+      "en": "Hydraulics: working pressures, valves, filtration and oil choice by temperature were rewritten with sources",
+      "u": "hydraulics.html"
+     },
+     {
+      "he": "מקדמי בטיחות, תיקון: ברצועות טקסטיל להרמה המקדם הוא ⁦7⁩, בכבל פלדה ⁦5⁩ ובשרשרת ⁦4⁩. קודם היה כתוב טווח אחד של ⁦4–6⁩",
+      "en": "Safety factors, correction: for textile lifting slings the factor is 7, for wire rope 5 and for chain 4. Before, one range of 4–6 was given",
+      "u": "stress.html"
+     },
+     {
+      "he": "קריסה: לכל תנאי קצה נוסף מקדם ⁦K⁩ מומלץ לתכן, כי אין ריתום מושלם. המחשבון מזהיר עכשיו מתחת ליחס תמירות ⁦126⁩",
+      "en": "Buckling: a recommended design K factor was added for each end condition, because no end is perfectly fixed. The calculator now warns below a slenderness ratio of 126",
+      "u": "stress.html"
+     },
+     {
+      "he": "עייפות: מקדמי ⁦Marin⁩ נבדקו מול מקורות. תוקן מה שנכתב על טיטניום: יש לו גבול עייפות, אבל הוא לא מובטח במספר מחזורים גבוה מאוד",
+      "en": "Fatigue: the Marin factors were checked against sources. The text on titanium was corrected: it has a fatigue limit, but it is not guaranteed at very high cycle counts",
+      "u": "stress.html"
+     },
+     {
+      "he": "מחברים: טבלאות השייבות, הפינים והניטים נכתבו מחדש עם מקורות. תוקנו דרגות הקשיות של השייבות, קשיות פין הכיוון, ו-⁦E-Clip⁩ שכן דורשת חריץ",
+      "en": "Fasteners: the washer, pin and rivet tables were rewritten with sources. The washer hardness classes, the dowel pin hardness and the E-clip, which does need a groove, were corrected",
+      "u": "fasteners.html"
+     },
+     {
+      "he": "הידראוליקה, בטיחות: אקומולטור ממלאים בחנקן בלבד. חמצן או אוויר עלולים לגרום לשרפה או לפיצוץ, והוא נשאר בלחץ גם כשהמשאבה כבויה",
+      "en": "Hydraulics, safety: fill an accumulator with nitrogen only. Oxygen or air can cause fire or explosion, and it stays under pressure even with the pump off",
+      "u": "hydraulics.html"
+     },
+     {
+      "he": "הידראוליקה ופנאומטיקה: ⁦8⁩ כרטיסים נכתבו מחדש. יעדי הניקיון לשסתומים פרופורציונליים תוקנו, והתקן לאקומולטורים הוא ⁦EN 14359⁩",
+      "en": "Hydraulics and pneumatics: 8 cards were rewritten. The cleanliness targets for proportional valves were corrected, and the accumulator standard is EN 14359",
+      "u": "hydraulics.html"
+     },
+     {
+      "he": "קפיצים: ⁦11⁩ כרטיסים נכתבו מחדש. תוקנו נוסחת התדר העצמי, תנאי הקריסה הצידית, מספר הכריכות הפעילות ושינוי הקוטר בקפיץ פיתול",
+      "en": "Springs: 11 cards were rewritten. The natural frequency formula, the buckling condition, the active coil count and the diameter change of a torsion spring were corrected",
+      "u": "springs.html"
+     },
+     {
+      "he": "GD&T, תיקון: ⁦Rule #1⁩ תקף ב-⁦ASME⁩ בלבד. ב-⁦ISO⁩ ברירת המחדל היא עקרון העצמאות, ומבקשים מעטפת עם ⁦Ⓔ⁩",
+      "en": "GD&T, correction: Rule #1 applies in ASME only. In ISO the default is independency, and the envelope is requested with Ⓔ",
+      "u": "gdt.html"
+     },
+     {
+      "he": "נכתבו מחדש גם צבע נגד אש, מתקן ואקום, ⁦Binder Jetting⁩, ⁦RSS⁩ וחישוב כיסוי של צבע",
+      "en": "Also rewritten: intumescent paint, vacuum fixture, binder jetting, RSS and paint coverage calculation"
+     },
+     {
+      "he": "בדיקת לחץ, תיקון בטיחות: המתכת צריכה להיות לפחות ⁦17°C⁩ מעל ⁦MDMT⁩, ולא ⁦5°C⁩. גם נוזל לא מבטל את הסכנה, כי אוויר לכוד אוגר אנרגיה",
+      "en": "Pressure testing, safety correction: the metal should be at least 17°C above MDMT, not 5°C. Liquid does not remove the danger either, because trapped air stores energy",
+      "u": "pressure.html"
+     },
+     {
+      "he": "בדיקות לחץ, דליפה וואקום: ⁦16⁩ כרטיסים נכתבו מחדש ונבדקו. בין התיקונים: מקדם התכן בפיצוץ, הסף לניתוח עייפות, וקצב הקירור בקו קריוגני",
+      "en": "Pressure, leak and vacuum testing: 16 cards were rewritten and checked. Among the corrections: the burst design margin, the fatigue analysis limit and the cooldown rate of a cryogenic line",
+      "u": "pressure.html"
+     },
+     {
+      "he": "טיב שטח: ⁦8⁩ כרטיסים נכתבו מחדש. תוקנו מיקומי האותיות ⁦a⁩ עד ⁦e⁩ בסימן שבשרטוט ועובי השכבה הלבנה",
+      "en": "Surface finish: 8 cards were rewritten. The positions of letters a to e in the drawing symbol and the white layer thickness were corrected",
+      "u": "surface.html"
+     },
+     {
+      "he": "ביקורת איכות: ⁦9⁩ כרטיסים נכתבו מחדש, בהם ברינל, תרשימי בקרה ובדיקת הסכמה בין בודקים",
+      "en": "Quality inspection: 9 cards were rewritten, among them Brinell, control charts and attribute agreement",
+      "u": "inspection.html"
+     },
+     {
+      "he": "טבעת גיבוי, תיקון בטיחות: הכרטיס אמר להרכיב אותה בצד הלחץ. המקום הנכון הוא צד הלחץ הנמוך, מול המרווח",
+      "en": "Backup ring, safety correction: the card said to fit it on the pressure side. The right place is the low-pressure side, facing the gap",
+      "u": "seals.html"
+     },
+     {
+      "he": "אטמים: ⁦12⁩ כרטיסים נכתבו מחדש ונבדקו. בין התיקונים: קוד הצבעים של אטם ספירלי, הגבולות של ⁦U-cup⁩ ואטם ⁦PTFE⁩, ודליפה מותרת באטם מכני",
+      "en": "Seals: 12 cards were rewritten and checked. Among the corrections: spiral wound gasket colors, the limits of U-cup and PTFE seals, and the leakage allowed in a mechanical seal",
+      "u": "seals.html"
+     },
+     {
+      "he": "קשיחי הברגה: ⁦18⁩ כרטיסים נכתבו מחדש. בין התיקונים: ⁦Time-Sert⁩ צריך מברז מיוחד, ⁦NASM33537⁩ ו-⁦NAS1130⁩ הם תקנים לקשיח סליל, ו-⁦SS⁩ של ⁦PEM⁩ הוא פלדה ולא נירוסטה",
+      "en": "Threaded inserts: 18 cards were rewritten. Among the corrections: Time-Sert needs a special tap, NASM33537 and NAS1130 are coil insert standards, and SS from PEM is steel, not stainless",
+      "u": "inserts.html"
+     },
+     {
+      "he": "מקורות שלא נפתחים: כל הקישורים ל-⁦Scribd⁩ הוסרו מהאתר, ובמקומם יש מקורות פתוחים של גופי תקינה, יצרנים, אוניברסיטאות ואתרי מקצוע",
+      "en": "Sources that do not open: every Scribd link was removed from the site and replaced with open sources from standards bodies, makers, universities and trade sites",
+      "u": "coatings.html"
+     },
+     {
+      "he": "דרגת דיוק לגלגל שיניים לפי מהירות, וערכי ⁦n⁩ במשוואת טיילור לחיי כלי: עודכנו לפי מקורות פתוחים",
+      "en": "Gear accuracy grade by speed, and the n values in the Taylor tool life equation: updated to match open sources",
+      "u": "gears.html"
+     },
+     {
+      "he": "תקני ציפוי ומחברים, תיקון בטיחות: ⁦DEF STAN 03-2⁩ ו-⁦03-5⁩, ⁦MS21250⁩, ⁦AMS 2460⁩ ו-⁦AMS 5662⁩ הופיעו עם תיאור שגוי, והזמנה לפיהם הייתה נותנת מוצר אחר. תוקן גם זמן ההתחלה של אפיית מימן",
+      "en": "Coating and fastener standards, safety correction: DEF STAN 03-2 and 03-5, MS21250, AMS 2460 and AMS 5662 had wrong descriptions, and ordering by them would have given a different product. The start time for a hydrogen bake was corrected too",
+      "u": "standards.html"
+     },
+     {
+      "he": "⁦ISO 2768:2026⁩: המהדורה החדשה לסבולות כלליות נוספה לדף התקנים, עם מה שהיא מחליפה ומה בוטל",
+      "en": "ISO 2768:2026: the new edition for general tolerances was added to the standards page, with what it replaces and what was withdrawn",
+      "u": "standards.html"
+     },
+     {
+      "he": "מסבים: ⁦23⁩ כרטיסים נכתבו מחדש ונבדקו. בין התיקונים: קידוד מסב זוויתי וחרוטי, גבולות מהירות לגריז (גם במחשבון) וטמפרטורות גריז",
+      "en": "Bearings: 23 cards were rewritten and checked. Among the corrections: angular contact and tapered bearing codes, grease speed limits (also in the calculator) and grease temperatures",
+      "u": "bearings.html"
+     },
+     {
+      "he": "חוזק שן, תיקון בטיחות: בכרטיס של נוסחת לואיס המקדם הדינמי ⁦Kv⁩ חילק במקום להכפיל, והמאמץ יצא נמוך מדי. תוקנה גם נוסחת ⁦AGMA⁩. המחשבון חישב נכון, וקיבל ערכי ⁦Kv⁩ לפי שיטת הייצור והמהירות",
+      "en": "Tooth strength, safety correction: on the Lewis card the dynamic factor Kv divided instead of multiplying, so the stress came out too low. The AGMA formula was corrected too. The calculator was already right, and now has Kv values by manufacturing method and speed",
+      "u": "gears.html"
+     },
+     {
+      "he": "גלגלי שיניים: ⁦37⁩ כרטיסים נכתבו מחדש ונבדקו. בין התיקונים: קשיות ⁦4340⁩ אחרי ניטרוד, החופש בין השיניים, ברונזה לגלגל תולעת ושני סולמות הדיוק של ⁦AGMA⁩",
+      "en": "Gears: 37 cards were rewritten and checked. Among the corrections: 4340 hardness after nitriding, backlash, worm wheel bronze and the two AGMA accuracy scales",
+      "u": "gears.html"
+     },
+     {
+      "he": "הברגות: ⁦31⁩ כרטיסים נכתבו מחדש ונבדקו. בין התיקונים: דיוק בורג כדורים ⁦C3⁩ ו-⁦C5⁩, קידוח למברז מעצב, ואזהרה על מומנט עם ⁦Anti-Seize⁩",
+      "en": "Threads: 31 cards were rewritten and checked. Among the corrections: C3 and C5 ball screw accuracy, the drill for a forming tap, and a warning about torque with anti-seize",
+      "u": "threads.html"
+     },
+     {
+      "he": "ריתוך ⁦4140⁩ ו-⁦4340⁩, תיקון בטיחות: הן לא קלות לריתוך, וצריך חימום מוקדם גבוה יותר ממה שהופיע. נוספו גם ערכי החימום של ⁦AWS D1.1⁩ לפי עובי",
+      "en": "Welding 4140 and 4340, safety correction: they are not easy to weld and need a higher preheat than was listed. The AWS D1.1 preheat values by thickness were also added",
+      "u": "welding.html"
+     },
+     {
+      "he": "טיפול חום אחרי ריתוך ⁦P11⁩, ⁦P22⁩ ו-⁦P91⁩: לכל פלדה טווח משלה, במקום טווח אחד גבוה מדי. תוקן גם הייבוש החוזר של ⁦E7018⁩",
+      "en": "Post-weld heat treatment of P11, P22 and P91: each steel has its own range instead of one that was too high. E7018 redrying was corrected too",
+      "u": "welding.html"
+     },
+     {
+      "he": "כל ⁦30⁩ כרטיסי הריתוך נכתבו מחדש ונבדקו: תהליכים, חומרי מילוי, הכנת קצה, פגמים והסמכה",
+      "en": "All 30 welding cards were rewritten and checked: processes, fillers, edge preparation, defects and qualification",
+      "u": "welding.html"
+     },
+     {
+      "he": "טיפולי חום באלומיניום, תיקון חשוב: זמן המעבר מהתנור למים הוא ⁦5–15⁩ שניות לפי העובי, ולא 30, והמים לא מעל ⁦38°C⁩",
+      "en": "Aluminum heat treatment, important correction: the transfer from furnace to water is 5–15 seconds by thickness, not 30, and the water is not above 38°C",
+      "u": "heat.html"
+     },
+     {
+      "he": "ייצוב נירוסטה ⁦321⁩ ו-⁦347⁩: הטמפרטורה תוקנה לכ-⁦871°C⁩. הטווח הקודם היה בתוך האזור שפוגע בעמידות הקורוזיה",
+      "en": "Stabilizing 321 and 347 stainless: the temperature was corrected to about 871°C. The previous range was inside the zone that harms corrosion resistance",
+      "u": "heat.html"
+     },
+     {
+      "he": "כל ⁦32⁩ כרטיסי טיפולי החום נבדקו מול מקורות: ריכוך, הקשיה, הרפיה, הקשיית שטח, הזדקנות והפגת מאמצים",
+      "en": "All 32 heat treatment cards were checked against sources: annealing, hardening, tempering, case hardening, aging and stress relief",
+      "u": "heat.html"
+     },
+     {
+      "he": "קפיצים, תיקון בטיחות: המאמצים המרביים שהופיעו לחוטי קפיץ היו גבוהים מדי. במקומם מופיע המאמץ המותר ביחס לחוזק החוט בקוטר שלו, והמחשבון מפנה להשוואה הזאת",
+      "en": "Springs, safety correction: the maximum stresses listed for spring wire were too high. They were replaced by the allowable stress relative to the wire strength at its diameter, and the calculator points to that comparison",
+      "u": "springs.html"
+     },
+     {
+      "he": "מסבים: תוקנו דרישות החספוס והעגוליות למושב, הגבולות של ⁦aISO⁩, והטמפרטורות של מסבי נירוסטה וקרמיקה, לפי היצרנים",
+      "en": "Bearings: seat roughness and roundness, the aISO limits, and the temperatures of stainless and ceramic bearings were corrected per the makers",
+      "u": "bearings.html"
+     },
+     {
+      "he": "גלגלי שיניים: בחירת צמיגות השמן לפי ⁦AGMA 9005⁩. מאמצים מותרים, יחסים ויעילויות בלי מקור הוסרו",
+      "en": "Gears: oil viscosity selection per AGMA 9005. Allowable stresses, ratios and efficiencies without a source were removed",
+      "u": "gears.html"
+     },
+     {
+      "he": "אטמי אוגנים, תמחור, קריוגניקה, ציפויי כלים ועוד: ערכים בלי מקור הוסרו או הוחלפו בערכים ממקור",
+      "en": "Flange gaskets, pricing, cryogenics, tool coatings and more: values without a source were removed or replaced with sourced ones",
+      "u": "seals.html"
+     },
+     {
+      "he": "גזים, תיקון בטיחות: צבעי הגלילים בטבלה היו שגויים. בישראל חמצן הוא גוף ירוק עם כתף לבנה, ולא כחול. מזהים גז תמיד לפי התווית",
+      "en": "Gases, safety correction: the cylinder colors in the table were wrong. In Israel oxygen is a green body with a white shoulder, not blue. Always identify a gas by its label",
+      "u": "chem.html"
+     },
+     {
+      "he": "תאימות כימית, תיקון בטיחות: אצטון פוגע ב-⁦Viton⁩ וב-⁦NBR⁩, וחומצת מלח פוגעת ב-⁦SS 316⁩. בטבלה הופיע רק סימן אזהרה",
+      "en": "Chemical compatibility, safety correction: acetone attacks Viton and NBR, and hydrochloric acid attacks SS 316. The table showed only a caution mark",
+      "u": "chem.html"
+     },
+     {
+      "he": "מחשבון עובי הציפוי (פאראדיי) הציג עובי גדול פי ⁦100⁩ מהנכון, ותוקן. גם מחשבון ⁦Loctite⁩ עודכן לפי מדריכי היצרן",
+      "en": "The plating thickness (Faraday) calculator showed a thickness 100 times too large and was corrected. The Loctite calculator was also updated per the maker's guides",
+      "u": "chem.html"
+     },
+     {
+      "he": "כימיה הנדסית: הדף נבדק מול מקורות. נוספו אזהרות על ⁦HF⁩, ניטל, ציאניד וממסים דליקים, וערכים בלי מקור הוסרו",
+      "en": "Engineering chemistry: the page was checked against sources. Warnings on HF, nital, cyanide and flammable solvents were added, and values without a source were removed",
+      "u": "chem.html"
+     },
+     {
+      "he": "חיי עייפות, תיקון בטיחות: סימני עיבוד בניצב לעומס מקצרים את חיי החלק, ולכן מכוונים אותם במקביל לעומס. בדף נכתב ההפך",
+      "en": "Fatigue life, safety correction: machining marks across the load shorten part life, so run them parallel to the load. The page said the opposite",
+      "u": "inspection.html"
+     },
+     {
+      "he": "מחשבון ⁦AQL⁩ תוקן בשני הדפים: מספרי הקבלה היו גבוהים מדי. למנה של ⁦500⁩ ב-⁦AQL 1.0⁩ בודקים ⁦50⁩ ומקבלים עד פגום אחד, ולא חמישה. מי שהשתמש בתוצאה הישנה צריך לבדוק שוב",
+      "en": "The AQL calculator was corrected on both pages: acceptance numbers were too high. For a lot of 500 at AQL 1.0 you check 50 and accept up to one defective, not five. Recheck any plan based on the old result",
+      "u": "inspection.html"
+     },
+     {
+      "he": "בדיקה ואיכות: הדף נבדק מול מקורות. עודכנו ⁦ISO 9001:2026⁩, ⁦IA9100:2026⁩, ⁦AS9102 Rev C⁩ ומספרי ⁦Nadcap⁩, ותוקנו טבלת הקשיות ובחירת ה-⁦cutoff⁩. ערכים בלי מקור הוסרו",
+      "en": "Inspection and quality: the page was checked against sources. ISO 9001:2026, IA9100:2026, AS9102 Rev C and the Nadcap numbers were updated, and the hardness table and cutoff selection were corrected. Values without a source were removed",
+      "u": "inspection.html"
+     },
+     {
+      "he": "תכן לייצור, תיקון בטיחות: הרפיית מאמצים ברעידות (⁦VSR⁩) אינה תחליף ל-⁦PWHT⁩ שהתקן דורש, למשל במכלי לחץ. בדף נכתב שזו חלופה",
+      "en": "Design for manufacturing, safety correction: vibratory stress relief (VSR) does not replace PWHT required by a code, for example in pressure vessels. The page called it an alternative",
+      "u": "dfm.html"
+     },
+     {
+      "he": "תכן לייצור: כל הלשוניות נכתבו מחדש עם מקורות. תוקנו רדיוס הכיפוף של ⁦6061-T6⁩ (לפחות ⁦6t⁩), סוגי החריצים ב-⁦DIN 509⁩ וגודל ריתוך פילה. נוספה טבלה: כמה סובלנות מיקום צריך בורג. מחירים ומקדמי עלות בלי מקור הוסרו",
+      "en": "Design for manufacturing: all tabs rewritten with sources. The bend radius of 6061-T6 (at least 6t), the DIN 509 groove types and the fillet weld size were corrected. New table: how much position tolerance a bolt needs. Prices and cost factors without a source were removed",
+      "u": "dfm.html"
+     },
+     {
+      "he": "עיבוד שבבי בטכנולוגיות ייצור: חריטה, כרסום, קידוח, השחזה, כלים, ⁦G-code⁩, אחיזה, קירור ומדידה נכתבו מחדש עם מקורות. נוספה אזהרה להגביל סל\"ד ב-⁦G50⁩ לפני ⁦G96⁩, ותוקנו נוסחת ההספק בכרסום ודוגמת חיי הכלי",
+      "en": "Machining in manufacturing technologies: turning, milling, drilling, grinding, tools, G-code, workholding, coolant and measurement rewritten with sources. A warning to limit rpm with G50 before G96 was added, and the milling power formula and the tool life example were corrected",
+      "u": "mfgtech.html"
+     },
+     {
+      "he": "ניטים, תיקון בטיחות: מרחק מהקצה הוא לפחות ⁦2D⁩, ולפחות ⁦2.5D⁩ בראש שקוע (היה כתוב ⁦1.5D⁩)",
+      "en": "Rivets, safety correction: edge distance is at least 2D, and at least 2.5D for countersunk heads (the page said 1.5D)",
+      "u": "mfgtech.html"
+     },
+     {
+      "he": "טכנולוגיות ייצור: השחזה, ארוזיה, מתקני אחיזה, הדפסה, הזרקת פלסטיק, כבישה ועבודת יד נכתבו מחדש עם מקורות. תוקנו תקני ההדפסה, נוסחת כוח הסגירה ונוסחת ה-Snap-fit",
+      "en": "Manufacturing technologies: grinding, EDM, fixtures, printing, plastic injection, pressing and bench work rewritten with sources. Printing standards, the clamp force formula and the snap-fit formula were corrected",
+      "u": "mfgtech.html"
+     },
+     {
+      "he": "טכנולוגיות ייצור: חיתוך פחים, כיפוף, ניקוב, יציקה, חישול וגלגול נכתבו מחדש עם מקורות, וכל לשונית מציגה עכשיו את התהליך שלה",
+      "en": "Manufacturing technologies: sheet cutting, bending, punching, casting, forging and rolling rewritten with sources, and each tab now shows its own process",
+      "u": "mfgtech.html"
+     },
+     {
+      "he": "ציפויים, תיקון בטיחות: קדמיום אסור על טיטניום ובמגע איתו, ואחרי קדמיום, ⁦Zn-Ni⁩ וניקל כימי אופים פלדה חזקה נגד פריכות מימן",
+      "en": "Coatings, safety correction: cadmium is forbidden on titanium and in contact with it, and high-strength steel is baked after cadmium, Zn-Ni and electroless nickel against hydrogen embrittlement",
+      "u": "coatings.html"
+     },
+     {
+      "he": "ציפויים: הכרטיסים והטבלאות נכתבו מחדש: עובי, קשיות, טמפרטורה וחיכוך, עם קישור למקור",
+      "en": "Coatings: cards and tables rewritten: thickness, hardness, temperature and friction, with source links",
+      "u": "coatings.html"
+     },
+     {
+      "he": "כרטיסי החומרים: מהירויות חיתוך מעודכנות, ומהירויות בלי מקור הוסרו",
+      "en": "Material cards: updated cutting speeds, and speeds with no source removed",
+      "u": "materials.html"
+     },
+     {
+      "he": "עיבוד שבבי: מהירויות חיתוך, הזנות לשן ולסיבוב ונוסחת דילול השבב",
+      "en": "Machining: cutting speeds, feeds per tooth and per revolution, and the chip thinning formula",
+      "u": "machining.html"
+     },
+     {
+      "he": "טיב פני שטח: חספוס לפי תהליך, חספוס תיאורטי בחריטה ובכרסום כדורי, וחספוס נדרש לפי שימוש",
+      "en": "Surface finish: roughness by process, theoretical roughness in turning and ball milling, and required roughness by application",
+      "u": "surface.html"
+     },
+     {
+      "he": "הברגות: קדחי הברגה",
+      "en": "Threads: tap drills",
+      "u": "threads.html"
+     },
+     {
+      "he": "סובלנויות: טבלאות הסבולות",
+      "en": "Tolerances: the tolerance tables",
+      "u": "tol.html"
+     },
+     {
+      "he": "מחברים: מומנטי הידוק ומקדמי החיכוך בהידוק",
+      "en": "Fasteners: tightening torques and nut factors",
+      "u": "fasteners.html"
+     },
+     {
+      "he": "קפיצים, מסבים וקשיחים: מקורות לכרטיסים, ותיקון קדחים לקשיחים",
+      "en": "Springs, bearings and inserts: sources for the cards, and corrected drill sizes for inserts",
+      "u": "inserts.html"
+     },
+     {
+      "he": "טכנולוגיות ייצור ותכן לייצור: מקורות לכרטיסים, וטבלאות חריטה וכרסום מעודכנות",
+      "en": "Manufacturing technologies and DFM: sources for the cards, and updated turning and milling tables",
+      "u": "mfgtech.html"
+     },
+     {
+      "he": "כימיה: מקורות לכרטיסים, ותיקונים בפסיבציה, בחומרי נגד היתפסות ובצבעי סרט ⁦PTFE⁩",
+      "en": "Chemistry: sources for the cards, and corrections to passivation, anti-seize and PTFE tape colors",
+      "u": "chem.html"
+     },
+     {
+      "he": "מחשבונים: ברירות מחדל וערכים מתוקנים במומנט, בקדחי הברגה ובמהירות חיתוך",
+      "en": "Calculators: corrected defaults and values for torque, tap drills and cutting speed",
+      "u": "calc.html"
+     },
+     {
+      "he": "תמחור: מחירים שאין להם מקור ציבורי מסומנים כהערכה",
+      "en": "Pricing: prices with no public source are marked as estimates",
+      "u": "pricing.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "d": "2026-12-21",
+  "g": [
+   {
+    "he": "עדכונים באתר",
+    "en": "Site updates",
+    "items": [
+     {
+      "he": "אטמים: מחשבון טבעת ⁦O⁩ בודק את הלחיצה לפי סוג ההתקנה: סטטי, פנים, תנועה צירית או סיבוב",
+      "en": "Seals: the O-ring calculator checks the squeeze by installation type: static, face, axial motion or rotary",
+      "u": "calc.html"
+     },
+     {
+      "he": "בדיקה ואיכות: מקורות לכרטיסים, ותיקונים בבלוקי כיול, במשטח גרניט ובטבלת הדגימה ⁦ISO 2859-1⁩",
+      "en": "Inspection and quality: sources for the cards, and corrections to gauge blocks, the granite surface plate and the ISO 2859-1 sampling table",
+      "u": "inspection.html"
+     },
+     {
+      "he": "בכל דפי דגמי המכונות: חיפוש חכם, כפתור נושאים וכפתור נגישות בסרגל העליון",
+      "en": "On every machine model page: smart search, topics menu and accessibility button in the top bar",
+      "u": "machines.html"
+     },
+     {
+      "he": "בחיפוש: מי שמקליד שם של נושא (למשל מסב) מקבל קודם את עמוד הנושא, והכתובת של החיפוש החכם מתעדכנת כדי שאפשר יהיה לשתף או לחזור אחורה",
+      "en": "Search: typing a topic name (for example bearing) shows its topic page first, and the smart search address updates so a search can be shared or undone with Back",
+      "u": "explore.html"
+     },
+     {
+      "he": "בדף דגמי המכונות: סרגל עליון כמו בשאר האתר, עם חיפוש, כפתור נושאים, מצב יום/לילה ונגישות",
+      "en": "Machine models page: the same top bar as the rest of the site, with search, topics, day/night mode and accessibility",
+      "u": "machines.html"
+     },
+     {
+      "he": "מחשבון True Position בלשונית המיקום בדף ה-GD&T: חור או פין, MMC, LMC או בלי סימן, עם בונוס, סבולת מותרת, מיקום בפועל ומצב וירטואלי",
+      "en": "A True Position calculator in the position tab of the GD&T page: hole or pin, MMC, LMC or no modifier, with bonus, allowed tolerance, actual position and virtual condition",
+      "u": "gdt.html"
+     },
+     {
+      "he": "ב-GD&T: גרף של סבולת מיקום ללא תלות בגודל (⁦RFS⁩) מול ⁦MMC⁩, וסובלנות חד-צדדית ודו-צדדית על ציר אחד",
+      "en": "In GD&T: a graph of position tolerance regardless of feature size (RFS) against MMC, and unilateral and bilateral tolerances on one scale",
+      "u": "gdt.html"
+     },
+     {
+      "he": "תעופה בדף התקנים, בלשונית הביטחוני: מחבר ⁦Hi-Lok⁩ לפני ואחרי שבירת המשושה, ניט עיוור ⁦CherryMAX⁩ בשלושה שלבים, ורצועת אלמן עם מד ועקומת רוויה",
+      "en": "Aerospace on the standards page, defence tab: the Hi-Lok fastener before and after the hex shears, the CherryMAX blind rivet in three stages, and the Almen strip with its gauge and saturation curve",
+      "u": "standards.html"
+     },
+     {
+      "he": "ניהול שרטוטים בדף השינויים: עץ שרטוטים עם תתי-מכלולים ורשימת חלקים, ושרטוט טבלאי של משפחת פינים עם טבלת מק\"טים",
+      "en": "Drawing management on the changes page: a drawing tree with sub-assemblies and a parts list, and a tabulated drawing of a pin family with its part number table",
+      "u": "changes.html"
+     },
+     {
+      "he": "רכיבים אלקטרומכניים: רצועת שיניים ומצמדי צירים בדף ההעברות, בורג כדורים ובורג הובלה, מסילה ליניארית ומקודד סיבובי בלשונית ה-⁦CNC⁩, וחיישן ⁦LVDT⁩ בשרטוטי המדידה",
+      "en": "Electromechanical parts: timing belt and shaft couplings on the power transmission page, ball and lead screws, linear guide and rotary encoder in the CNC tab, and the LVDT in the measurement drawings",
+      "u": "powertrans.html"
+     },
+     {
+      "he": "כלי חיתוך בלשונית הגאומטריה והכלים: מקדח לולייני, מרחיב, סוגי כרסומי קצה, אינסרט ⁦Wiper⁩, מוט חריטה פנימית, קונוס ⁦BT⁩ מול ⁦HSK⁩ ומשוואת טיילור עם מחשבון חיי כלי",
+      "en": "Cutting tools in the geometry and tools tab: twist drill, reamer, end mill types, wiper insert, boring bar, BT against HSK tapers and the Taylor equation with a tool life calculator",
+      "u": "machining.html"
+     },
+     {
+      "he": "קריוגניקה וואקום בדף הלחץ: מבנה גבישי ומעבר משיך-שביר, בידוד רב-שכבתי, שסתום עם מכסה מוארך, חיבורי ⁦KF⁩ ו-⁦CF⁩ ומשאבת ואקום, עם מחשבון כיווץ תרמי בקור",
+      "en": "Cryogenics and vacuum on the pressure page: crystal structure and the ductile-brittle transition, multi-layer insulation, the extended bonnet valve, KF and CF fittings and a vacuum pump, with a cryogenic contraction calculator",
+      "u": "pressure.html"
+     },
+     {
+      "he": "טיב פני שטח: שרטוטים חדשים בלשונית השרטוטים: אורך סינון ⁦λc⁩ ואורך מדידה, ⁦Rq⁩ ו-⁦Rt⁩, אסימטריה ויחס חומר (עקומת אבוט), שטח מגע אמיתי, כוויית השחזה וסוגי גרדים",
+      "en": "Surface texture: new drawings in the drawings tab: cutoff λc and evaluation length, Rq and Rt, skewness and material ratio (Abbott curve), real contact area, grinding burn and burr types",
+      "u": "surface.html"
+     },
+     {
+      "he": "סובלנויות והתאמות: שיטת בסיס-ציר מול בסיס-חור, התאמה ⁦H7/f6⁩, מאפיין גודל וגודל בפועל, עקרון העצמאות מול המעטפת והתאמת כיווץ, עם ארבע דוגמאות פתורות: ⁦H7/f6⁩, דרגת ⁦IT⁩ מהנוסחה, ⁦ISO 2768⁩ וטמפרטורת חימום",
+      "en": "Tolerances and fits: shaft basis vs hole basis, the H7/f6 fit, feature of size and actual size, independence vs envelope, and shrink fits, with four worked examples: H7/f6, an IT grade from the formula, ISO 2768 and heating temperature",
+      "u": "tol.html"
+     },
+     {
+      "he": "צנרת בדף ההידראוליקה: צינור מול צנרת וסקדיול, אוגן ואטם, ריתוך שקע מול ריתוך קצה, חיבורי צינורות, דיאגרמת ⁦P&ID⁩, מלכודת קיטור ומכת מים, עם שתי דוגמאות פתורות",
+      "en": "Piping on the hydraulics page: tube vs pipe and schedule, flange and gasket, socket vs butt weld, tube fittings, a P&ID, a steam trap and water hammer, with two worked examples",
+      "u": "hydraulics.html"
+     },
+     {
+      "he": "יציקה וייצור תוספתי: שרטוטים חדשים בדף טכנולוגיות הייצור: ארבע שיטות יציקה, תוספת התכווצות (עם מחשבון מידת דגם), נקבוביות ביציקה, היתוך לייזר במיטת אבקה, זווית תלייה ותמיכות, מבנה סריג, כבישה איזוסטטית חמה וחספוס של חלקים מודפסים",
+      "en": "Casting and additive manufacturing: new drawings on the manufacturing page: four casting methods, shrinkage allowance (with a pattern size calculator), casting porosity, laser powder bed fusion, overhang angle and supports, lattice structures, hot isostatic pressing and as-built roughness",
+      "u": "mfgtech.html"
+     },
+     {
+      "he": "תהליכי ייצור: שרטוטים חדשים בלשונית השרטוטים: חישול חם, קר ומדויק, זרימת גרגר, גלגול טבעות, הידרופורמינג, מטלורגיית אבקה, כרסום כימי, אלקטרופורמינג, והסרת גרדים ושפות בהקפאה",
+      "en": "Manufacturing processes: new drawings in the drawings tab: hot, cold and precision forging, grain flow, ring rolling, hydroforming, powder metallurgy, chemical milling, electroforming, and deburring and cryogenic deflashing",
+      "u": "mfgtech.html"
+     },
+     {
+      "he": "תמחיר: בלשונית נוסחאות ומדדים נוספו שרטוטים של עקומת למידה, מבנה הצעת מחיר, מדרגות מחיר לכמות וייצור עצמי או רכש, ומחשבונים לעקומת למידה, הצעת מחיר, מחירון לפי כמויות, הפחתת עלות כלים, תעריף שעת מכונה, תקורה, שיעור פסולת, ייצור או רכש ומשקל חומר גלם",
+      "en": "Costing: the formulas tab now has drawings of the learning curve, quote breakdown, price breaks and make or buy, and calculators for the learning curve, a quote, a price list by quantity, tooling amortization, machine hour rate, overhead, scrap rate, make or buy and raw material weight",
+      "u": "pricing.html"
+     },
+     {
+      "he": "הברגות: שרטוטים חדשים בלשונית השרטוטים: הברגה פנימית וחיצונית, גסה ועדינה, NPT, הברגה עגולה, חריץ סיום, אורך השקעה, אחוז עומק חוט, גלם לגלגול, מדי עובר ולא-עובר, מד צעדים, בורג דו-צדדי ומחזור הברגה במחרטה, עם מחשבונים לאחוז עומק חוט, לגלם לגלגול ולאורך השקעה",
+      "en": "Threads: new drawings in the drawings tab: internal and external thread, coarse and fine, NPT, round thread, undercut, engagement length, percentage of thread, rolling blank, go and no-go gauges, pitch gauge, stud and the lathe threading cycle, with calculators for percentage of thread, rolling blank and engagement length",
+      "u": "threads.html"
+     },
+     {
+      "he": "תכן לייצור (DFM): לשונית שרטוטים ודוגמאות חדשה: כללי תכן לעיבוד CNC, פינה פנימית והקלת פינה, מאפיין חתור, זווית שחרור, קרוב לצורה סופית, תוספת עיבוד ליציקה, שיפוע או רדיוס בקצוות, מניעת טעויות, מרווחים להרכבה ומקדם K בכיפוף פח, עם מחשבונים ליחס חומר גלם לחלק, לגודל יציקה ולאורך פריסה של פח",
+      "en": "Design for manufacture (DFM): a new drawings and examples tab: CNC design rules, inside corners and corner relief, undercuts, draft angle, near net shape, machining allowance on castings, chamfer or fillet on edges, mistake-proofing, assembly clearance and the K-factor in sheet bending, with calculators for buy-to-fly ratio, raw casting size and sheet flat length",
+      "u": "dfm.html"
+     },
+     {
+      "he": "GD&T: שרטוטים חדשים בלשונית השרטוטים: מידה בסיסית וסמל מאפיין ייחוס, מדמה Datum, גבול חומר מרבי והזזת Datum, מסגרת בקרה מורכבת, דרישה בו-זמנית, הסימונים מסביב, \"בין\", CF, CZ ו-UF, ומצב חופשי, מצב מרוסן ומישור משיק, עם מחשבון הזזת Datum",
+      "en": "GD&T: new drawings in the drawings tab: basic dimension and datum feature symbol, datum feature simulator, maximum material boundary and datum shift, the composite feature control frame, simultaneous requirement, the all-around, between, CF, CZ and UF symbols, and free state, restrained state and tangent plane, with a datum shift calculator",
+      "u": "gdt.html"
+     },
+     {
+      "he": "עיבוד שבבי: שרטוטים ודוגמאות חדשים בלשונית גאומטריה וכלים: קצב הסרת חומר, כפיפת כלי וזריקה, כרסום טרוכואידי, רמפה וכרסום פנים, קידוח מרכוז וקירור דרך הכלי, שובר שבבים, מהירות פני שטח קבועה, עודף לגמר, סופר-פיניש, יישור צירים ואיזון דינמי. בלשונית תכנות CNC: מסלול הכלי ב-G83, אפס מכונה ואפס עבודה, אינטרפולציה וכרסום הברגה, גשש ומכשיר כיוון כלים, אחיזת חלקים, קולט ER ומחזיק כיווץ, כלים מונעים וציר רביעי והתפשטות תרמית. מחשבונים לקצב הסרה, כפיפה, זריקה ו-G83",
+      "en": "Machining: new drawings and examples in the geometry and tools tab: material removal rate, tool deflection and runout, trochoidal milling, ramping and face milling, spot drilling and through-tool coolant, chip breakers, constant surface speed, finishing allowance, superfinishing, shaft straightening and dynamic balancing. In the CNC programming tab: the G83 tool path, machine zero and work offsets, interpolation and thread milling, probes and tool presetters, workholding, ER collets and shrink-fit holders, live tooling and the fourth axis, and thermal growth. Calculators for removal rate, deflection, runout and G83",
+      "u": "machining.html"
+     },
+     {
+      "he": "מטלורגיה: לשונית שרטוטים חדשה: עקומת מאמץ–עיבור, יחס פואסון, שלוש שיטות קשיות, עייפות ועקומת S–N, זחילה, מאמץ שיורי, חומרים מרוכבים, התפשטות ומוליכות תרמית ופריכות מימן, עם מחשבונים לניסוי מתיחה, קשיות, התארכות תרמית ומשקל חלק",
+      "en": "Metallurgy: a new drawings tab: the stress–strain curve, Poisson's ratio, three hardness methods, fatigue and the S–N curve, creep, residual stress, composites, thermal expansion and conductivity and hydrogen embrittlement, with calculators for tensile test results, hardness, thermal expansion and part mass",
+      "u": "metallurgy.html"
+     },
+     {
+      "he": "ריתוך: שרטוטים חדשים בלשונית השרטוטים: ארבעה תהליכי קשת בחתך, בליטת תיל, האזור המושפע מחום, טיפול חום אחרי ריתוך, ריתוך פקק, חריץ ותפר רציף, פגמים וסדק מימן, סטיית קשת, נענוע, מיגון שורש, ריקוע, הלחמה רכה ועיוות, עם מחשבון חימום מוקדם",
+      "en": "Welding: new drawings in the drawings tab: four arc processes in section, stick-out, the heat-affected zone, PWHT, plug, slot and seam welds, defects and hydrogen cracking, arc blow, weaving, back purging, peening, soldering and distortion, with a preheat calculator",
+      "u": "welding.html"
+     },
+     {
+      "he": "קורס קריאת שרטוט: מקטע שרטוטים חדש מתחת לפרקים: גיליון וכותרת, היטל בזווית ראשונה ושלישית, סוגי קווים, חתכים, מבטים, מבט מפורק, שיטות מימוד, ציוני חורים והברגות, קווי תבנית וסמלי מימוד",
+      "en": "Drawing reading course: a new drawings section under the chapters: sheet and title block, first and third angle projection, line types, sections, views, exploded view, dimensioning methods, hole and thread callouts, mold lines and dimensioning symbols",
+      "u": "drawing-course.html"
+     },
+     {
+      "he": "אטמים: לשונית חדשה עם שרטוטים של טבעת ⁦O⁩ בחריץ וטבעת גיבוי, אטם שפה, אטם מכני, אטם מבוך, אטם נוזל מגנטי, אטמי מוט ובוכנה ואטמים נוספים, עם מחשבון לחריץ של טבעת ⁦O⁩",
+      "en": "Seals: a new tab with drawings of an O-ring gland and backup ring, lip seal, mechanical seal, labyrinth seal, ferrofluidic seal, rod and piston seals and more, with an O-ring gland calculator",
+      "u": "seals.html"
+     },
+     {
+      "he": "גלגלי שיניים: לשונית חדשה עם שרטוטים של מידות השן וזווית הלחץ, חופש, אינבולוטה, יחס מגע, חיתוך תחתי והסטת פרופיל, סוגי גלגלים וממסרה פלנטרית, עם מחשבונים לזוג גלגלים, למאמץ כפיפה לפי לואיס וליחס בממסרה פלנטרית",
+      "en": "Gears: a new tab with drawings of tooth dimensions and pressure angle, backlash, the involute, contact ratio, undercut and profile shift, gear types and a planetary set, with gear pair, Lewis bending stress and planetary ratio calculators",
+      "u": "gears.html"
+     },
+     {
+      "he": "קפיצים: לשונית חדשה עם שרטוטים של מידות קפיץ לחיצה, קבוע ומקדם ⁦Wahl⁩, קריסה צידית וסוגי קפיצים, עם מחשבון לקפיץ לחיצה",
+      "en": "Springs: a new tab with drawings of compression spring dimensions, rate and the Wahl factor, buckling and spring types, with a compression spring calculator",
+      "u": "springs.html"
+     },
+     {
+      "he": "חיבורים: שרטוטים לשיטות הידוק, נעילה וסימון, מהדקים מיוחדים, תלישה והתרופפות, סדר הידוק ויישור אוגנים, מפתח מומנט ומותחן, מפתח מקבילי ותותב חרוטי, הדבקה וחורי מעבר, עם מחשבונים למקדם ההידוק, התארכות בורג, כוח לחיצה, חימום מסבים וקוטר מעגל ברגים",
+      "en": "Fasteners: drawings of tightening methods, locking and marking, special fasteners, stripping and loosening, tightening sequence and flange alignment, torque wrench and tensioner, parallel key and taper bush, bonding and clearance holes, with tightening factor, bolt elongation, press force, bearing heating and bolt circle calculators",
+      "u": "fasteners.html"
+     },
+     {
+      "he": "קשיחים: לשונית חדשה עם שרטוטים של ברגים מבריגים, מברז ⁦STI⁩, קשיח ללא לשון, ⁦Spiralock⁩, אום חרוט, מחבר לחיצה וקשיחים לפלסטיק, ומחשבון כוח שליפה",
+      "en": "Inserts: a new tab with drawings of self-tapping screws, the STI tap, tangless inserts, Spiralock, rivet nuts, self-clinching fasteners and plastic inserts, and a pull-out strength calculator",
+      "u": "inserts.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "d": "2026-12-20",
+  "g": [
+   {
+    "he": "עדכונים באתר",
+    "en": "Site updates",
+    "items": [
+     {
+      "he": "בקרת איכות: לשונית חדשה לשרטוטי מטרולוגיה: מכשירי מדידה ידניים, זריקה, בלוקי מדידה, מד אוויר, אוטוקולימטור, אינטרפרומטר לייזר, בולבר ועקיבות, עם מחשבונים לבלוקי מדידה, ⁦GR&R⁩, אי-ודאות מדידה וטמפרטורת ייחוס",
+      "en": "Inspection: a new metrology drawings tab: hand instruments, runout, gauge blocks, air gauge, autocollimator, laser interferometer, ballbar and traceability, with gauge block, GR&R, measurement uncertainty and reference temperature calculators",
+      "u": "inspection.html"
+     },
+     {
+      "he": "בדיקות לחץ: לשונית חדשה עם בדיקה הידרוסטטית, בדיקות דליפה בהליום ובדעיכת לחץ, שיטות בדיקה לא הורסות, בדיקת שרפי ובדיקת מתיחה, עם מחשבוני ⁦MAWP⁩, קצב דליפה ועובי על-קולי",
+      "en": "Pressure testing: a new tab with the hydrostatic test, helium and pressure decay leak tests, non-destructive test methods, the Charpy test and the tensile test, with MAWP, leak rate and ultrasonic thickness calculators",
+      "u": "pressure.html"
+     },
+     {
+      "he": "איכות: עץ תקלות, דיאגרמת עצם הדג, ⁦5⁩ למה, ⁦RPN⁩, ניתוח פארטו ותכנון ניסויים ⁦2²⁩, עם מחשבונים לפארטו ולאפקטים",
+      "en": "Quality tools: fault tree, fishbone, 5 Whys, RPN, Pareto analysis and a 2² DOE, with Pareto and effects calculators",
+      "u": "fmea.html"
+     },
+     {
+      "he": "בקרת איכות: לשונית חדשה לגרפי בקרה, כללי ⁦Nelson⁩, יכולת תהליך ושש סיגמא, דגימת קבלה ושרטוט בלונים, עם מחשבוני ⁦Cpk⁩, ⁦DPMO⁩ והסתברות קבלה",
+      "en": "Inspection: a new tab for control charts, Nelson rules, process capability and Six Sigma, acceptance sampling and ballooned drawings, with Cpk, DPMO and acceptance calculators",
+      "u": "inspection.html"
+     },
+     {
+      "he": "טיפולים תרמיים: הרפיה והפגת מאמצים, מרטמפרינג ואוסטמפרינג, שיטות הקשיית שטח, עומק שכבה מוקשית (עם מחשבון), ניטרוד, איבוד פחמן והקשיה בהזדקנות",
+      "en": "Heat treatment: tempering and stress relief, martempering and austempering, case hardening methods, case depth (with a calculator), nitriding, decarburization and precipitation hardening",
+      "u": "heat.html"
+     },
+     {
+      "he": "ציפויים: אילגון ואילגון קשה, עובי צבע רטוב ויבש, בדיקות הידבקות, ירי כדוריות, ציפוי גלווני עם מחשבון לפי חוק פאראדיי, ריסוס תרמי, ⁦CVD⁩ ו-⁦PVD⁩, מערכת צבע ומיסוך",
+      "en": "Coatings: anodizing and hard anodizing, wet and dry film thickness, adhesion tests, shot peening, electroplating with a Faraday's law calculator, thermal spray, CVD and PVD, paint systems and masking",
+      "u": "coatings.html"
+     },
+     {
+      "he": "קורוזיה: תא גלווני והסדרה הגלוונית עם בדיקת התאמה בין מתכות, תשע צורות קורוזיה, ⁦PREN⁩, אוטם משטחי מגע, הגנה קתודית, וקצב קורוזיה ותוספת קורוזיה",
+      "en": "Corrosion: galvanic cell and the galvanic series with a metal-pair check, nine forms of corrosion, PREN, faying surface sealant, cathodic protection, and corrosion rate and allowance",
+      "u": "corrosion.html"
+     },
+     {
+      "he": "מסבים: סוגי מסבים בחתך, מרווח ועומס מוקדם, אטמים, התאמות וזחילה, מגע הרץ, משטרי סיכה, ודוגמאות פתורות לבדיקת מסב, לחידוש גריז ולערך PV",
+      "en": "Bearings: bearing types in section, clearance and preload, seals, fits and creep, Hertz contact, lubrication regimes, and worked examples for a bearing check, regreasing and PV",
+      "u": "bearings.html"
+     },
+     {
+      "he": "הידראוליקה ופנאומטיקה: עיקרון פסקל, צילינדר עם ריסון, משאבה וקוויטציה, שסתומים, מצבר, חישת עומס, צינור גמיש, יחידת טיפול באוויר, שסתום 5/2 ומחולל ואקום, עם דוגמאות פתורות",
+      "en": "Hydraulics and pneumatics: Pascal's principle, a cushioned cylinder, pump and cavitation, valves, accumulator, load sensing, hose, air service unit, 5/2 valve and vacuum generator, with worked examples",
+      "u": "hydraulics.html"
+     },
+     {
+      "he": "חוזק חומרים: גוף חופשי, תרשימי גזירה ומומנט, מאמץ כפיפה וגזירה, מעגל מוהר, ריכוז מאמצים, חריץ שחרור, קריסה, מאמץ תרמי, מרכז גזירה, רשת אלמנטים ואופני רטט, עם דוגמאות פתורות",
+      "en": "Strength of materials: free body, shear and moment diagrams, bending and shear stress, Mohr's circle, stress concentration, relief groove, buckling, thermal stress, shear centre, FE mesh and vibration modes, with worked examples",
+      "u": "stress.html"
+     },
+     {
+      "he": "עיבוד שבבי: לשונית גאומטריה וכלים עם פרמטרי חיתוך, כרסום בכיוון ההזנה ונגדו, זוויות הכלי, פעולות חריטה, קוד אינסרט, ודוגמה פתורה לשבב מודלל",
+      "en": "Machining: a geometry and tools tab with cutting parameters, climb and conventional milling, tool angles, turning operations, the insert code, and a worked chip thinning example",
+      "u": "machining.html"
+     },
+     {
+      "he": "ריתוך: סוגי חיבורים, מבנה תפר פינה, הכנות קצה, סמל ריתוך, ודוגמאות פתורות להספק חום ולשווה ערך פחמן",
+      "en": "Welding: joint types, fillet weld anatomy, edge preparations, the welding symbol, and worked heat input and carbon equivalent examples",
+      "u": "welding.html"
+     },
+     {
+      "he": "טכנולוגיות ייצור: תבנית חול בחתך, חישול, כיפוף, משיכה ואקסטרוזיה, ודוגמה פתורה לאורך פרישה בכיפוף",
+      "en": "Manufacturing technologies: sand mould section, forging, bending, drawing and extrusion, and a worked flat-length example",
+      "u": "mfgtech.html"
+     },
+     {
+      "he": "בעיבוד שבבי, בריתוך ובטכנולוגיות ייצור: קישורים מכל תהליך לדגם האינטראקטיבי שלו",
+      "en": "In machining, welding and manufacturing technologies: links from each process to its interactive model",
+      "u": "machines.html"
+     },
+     {
+      "he": "ברגים: שרטוטים של ראשי ברגים, אומים, דסקיות, פינים, קשיחים וניט עיוור, דיאגרמת חיבור מוברג, ודוגמה פתורה לכוח הידוק ולמומנט",
+      "en": "Fasteners: drawings of screw heads, nuts, washers, pins, inserts and a blind rivet, a bolted joint diagram, and a worked preload and torque example",
+      "u": "fasteners.html"
+     },
+     {
+      "he": "סבולות גיאומטריות: כלל 1, מצב וירטואלי ומד פונקציונלי, אזור סבולת מוקרן, יעדי ייחוס, ודוגמה פתורה למיקום חור עם בונוס",
+      "en": "GD&T: rule 1, virtual condition and functional gauge, projected tolerance zone, datum targets, and a worked hole-position example with bonus",
+      "u": "gdt.html"
+     },
+     {
+      "he": "מדידה: קריאת קליבר בנוניוס ומיקרומטר, עקרון אבה, מד עובר-לא עובר, ודוגמאות פתורות לסרגל סינוס ולשיטת שלושת החוטים",
+      "en": "Inspection: reading a vernier caliper and a micrometer, the Abbe principle, go/no-go gauges, and worked sine bar and three-wire examples",
+      "u": "inspection.html"
+     },
+     {
+      "he": "הברגות: שרטוט הפרופיל המטרי, צעד והליכה, שש צורות שן ודרכי ייצור, ודוגמה פתורה לקוטר קידוח להברזה",
+      "en": "Threads: the metric profile drawn, pitch and lead, six thread forms and how threads are made, and a worked tap drill example",
+      "u": "threads.html"
+     },
+     {
+      "he": "סובלנויות: שדות סובלנות בקנה מידה, סוגי התאמה, ודוגמאות פתורות להתאמה H7 בקוטר 40 ולשרשרת סובלנות",
+      "en": "Tolerances: tolerance zones to scale, kinds of fit, and worked examples of an H7 fit at Ø40 and a tolerance stack-up",
+      "u": "tol.html"
+     },
+     {
+      "he": "טיב פני שטח: צורה, גליות וחספוס עם Ra ו-Rz, כיווני עיבוד, סימן טיב השטח, ודוגמה פתורה לחספוס ולגובה גלים",
+      "en": "Surface finish: form, waviness and roughness with Ra and Rz, lay, the texture symbol, and a worked roughness and scallop example",
+      "u": "surface.html"
+     },
+     {
+      "he": "טיפולים תרמיים: לשונית דיאגרמות עם ברזל־פחמן, TTT עם כפתורי קצב קירור, ובדיקת ג׳ומיני",
+      "en": "Heat treatment: a diagrams tab with iron-carbon, TTT with cooling-rate buttons, and the Jominy test",
+      "u": "heat.html"
+     },
+     {
+      "he": "עיבוד שבבי: שרטוטים של יצירת שבב, בלאי כלי ורטט, ודוגמה פתורה מחומר וקוטר עד סל\"ד, הספק וזמן מחזור",
+      "en": "Machining: drawings of chip formation, tool wear and chatter, and a worked example from material and diameter to speed, power and cycle time",
+      "u": "machining.html"
+     },
+     {
+      "he": "דף הבית בסדר חדש: מהשרטוט, דרך החומר והייצור ועד הבדיקה. דגמי המכונות וקורסי הווידאו במשבצת הראשונה",
+      "en": "The home page in a new order: from the drawing, through material and manufacturing, to inspection. Machine models and video courses share the first tile"
+     },
+     {
+      "he": "דף קורסי וידאו: כל 9 הקורסים במקום אחד",
+      "en": "A video courses page: all 9 courses in one place",
+      "u": "courses.html"
+     },
+     {
+      "he": "החיפוש בראש כל עמוד מציע תוך כדי הקלדה חומרים, מונחים, דגמי מכונות ופריטים מהאתר, ואפשר לבחור בחיצים או בנגיעה",
+      "en": "The search box at the top of every page suggests materials, terms, machine models and site items as you type; pick one with the arrow keys or a tap"
+     },
+     {
+      "he": "שדה סינון במסד 500 החומרים: הקלדה של 7075, 316 או טיטניום מצמצמת את הרשימה מיד",
+      "en": "A filter box in the 500-material database: typing 7075, 316 or titanium narrows the list at once",
+      "u": "materials.html"
+     },
+     {
+      "he": "האתר נפתח בבהיר או בכהה לפי הגדרת המכשיר, וכפתור היום/לילה עדיין קובע. תוקנה ניגודיות טקסט במצב הבהיר ובמצב ניגודיות גבוהה",
+      "en": "The site opens light or dark to match your device setting, and the day/night button still decides. Text contrast fixed in light mode and in high-contrast mode"
+     },
+     {
+      "he": "קישור \"מצאת טעות בעמוד הזה? דווח לנו\" בתחתית כל עמוד תוכן, עם מייל מוכן שכולל את שם העמוד",
+      "en": "A \"Found a mistake on this page? Report it\" link at the bottom of every content page, with a ready e-mail that names the page"
+     },
+     {
+      "he": "GD&T לפי ASME Y14.5-2018: 12 מאפיינים, וריכוזיות וסימטריה מסומנות כמאפיינים שהוסרו בתקן",
+      "en": "GD&T per ASME Y14.5-2018: 12 characteristics, with concentricity and symmetry marked as removed from the standard",
+      "u": "gdt.html"
+     }
+    ]
+   },
+   {
+    "he": "דגמי מכונות אינטראקטיביים חדשים",
+    "en": "New interactive machine models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "מסור דיסק לחיתוך מוטות (Cold saw) לפי KASTOspeed C 15",
+      "en": "Cold saw (automatic circular saw for bars), after the KASTOspeed C 15",
+      "u": "machine-cold-saw.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "d": "2026-12-19",
+  "g": [
+   {
+    "he": "דגמי מכונות אינטראקטיביים חדשים",
+    "en": "New interactive machine models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "מדפסת SLA (לפי 3D Systems ProX 800): לייזר UV מצייר על פני שרף נוזלי, והחלק נבנה שכבה אחרי שכבה בתוך האמבט. עם הדגמה של עומק ההתקשות מול עובי השכבה",
+      "en": "SLA printer (after the 3D Systems ProX 800): a UV laser draws on the surface of a liquid resin, and the part is built layer by layer in the vat. With a demo of cure depth against layer thickness",
+      "u": "machine-sla-printer.html"
+     },
+     {
+      "he": "מדפסת SLS (לפי EOS FORMIGA P 110 Velocis): לייזר CO₂ ממיס אבקת ניילון מחוממת, ושני חלקים נבנים בתוך האבקה בלי תמיכות. עם חלון התהליך ומה קורה כשהמצע קר מדי",
+      "en": "SLS printer (after the EOS FORMIGA P 110 Velocis): a CO₂ laser melts heated nylon powder, and two parts are built in the powder with no supports. With the processing window and what happens when the bed is too cold",
+      "u": "machine-sls-printer.html"
+     },
+     {
+      "he": "מכונת עיבוד אלקטרוכימי ECM (לפי EMAG ECM PTS): קתודה בצורת להב שוקעת בחלק בלי לגעת בו, והמרווח מתייצב לפי חוק פאראדיי. עם השוואה בין DC ל-PECM",
+      "en": "Electrochemical machining (ECM) machine (after the EMAG ECM PTS): a blade-shaped cathode sinks into the part without touching it, and the gap settles by Faraday's law. With DC against PECM",
+      "u": "machine-ecm.html"
+     },
+     {
+      "he": "מכונת חריצה (לפי CAMS 250 1ACT): הכלי נע למעלה ולמטה בתוך קדח של רכזת וחורץ חריץ שגם של 14 × 3.8 מ\"מ, שכבה בכל מהלך. עם הדגמה של חריצה עם הרחקת כלי ובלי",
+      "en": "Slotting machine (after the CAMS 250 1ACT): the tool moves up and down in the bore of a hub and cuts a 14 × 3.8 mm keyway, one layer per stroke. With a demo of slotting with and without the tool lift",
+      "u": "machine-slotting.html"
+     },
+     {
+      "he": "מכונת יציקה צנטריפוגלית אופקית (לפי CCMCO Model M): ברונזה נשפכת לתבנית שמסתובבת על גלגלי תמיכה ונבנית לתותב בלי ליבה. עם חתך של מקדם G ומה קורה כשהתבנית איטית מדי",
+      "en": "Horizontal centrifugal casting machine (after the CCMCO Model M): bronze is poured into a mold turning on trunnion wheels and builds a sleeve with no core. With a section of the G factor and what happens when the mold turns too slowly",
+      "u": "machine-centrifugal-casting.html"
+     },
+     {
+      "he": "משחזת קואורדינטות (לפי Moore 450 CPZ): גלגל קטן על טורבינת אוויר מקיף את מרכז הקדח ועולה ויורד בו, וארבעה קדחים בלוח מוקשה מושחזים למידה. עם הדגמה של תיקון שחיקת הגלגל בציר U",
+      "en": "Jig grinder (after the Moore 450 CPZ): a small wheel on an air turbine circles the centre of the hole and moves up and down in it, and four holes in a hardened plate are ground to size. With a demo of wheel wear compensation on the U axis",
+      "u": "machine-jig-grinder.html"
+     },
+     {
+      "he": "משחזת פנים (לפי STUDER S131): גלגל קטן על מוט דק משחיז קדח בטבעת מוקשה, וצריח עם ארבעה צירים מביא גם גשש למדידה. עם הדגמה של כיפוף המוט ומחזורי גמר",
+      "en": "Internal grinder (after the STUDER S131): a small wheel on a slender quill grinds a bore in a hardened ring, and a four-spindle turret also brings a probe to measure. With a demo of quill bending and spark-out",
+      "u": "machine-internal-grinder.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "d": "2026-12-18",
+  "g": [
+   {
+    "he": "METAL HUB כאפליקציה",
+    "en": "METAL HUB as an app",
+    "items": [
+     {
+      "he": "אפשר להתקין את האתר כאפליקציה ישר מהדפדפן, בטלפון ובמחשב, בלי חנות אפליקציות. דפים שכבר נפתחו נשמרים במכשיר ועובדים גם בלי רשת. הסרטונים מתנגנים מהשרת",
+      "en": "The site can be installed as an app straight from the browser, on a phone or a computer, with no app store. Pages already opened are kept on the device and work offline. The videos play from the server",
+      "u": "index.html"
+     }
+    ]
+   },
+   {
+    "he": "4 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "4 new interactive machine models",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "תא בדיקת לחץ הידרוסטטי ופיצוץ (לפי AirMo TestMaster 30096HT): צינור נירוסטה עובר מילוי, בדיקת הוכחה והחזקה, ועלייה בלחץ עד שהוא נקרע",
+      "en": "Hydrostatic pressure and burst test chamber (after the AirMo TestMaster 30096HT): a stainless pipe is filled, proof tested and held, and pressurised until it splits",
+      "u": "machine-hydrostatic-burst-test.html"
+     },
+     {
+      "he": "מערכת בדיקת דליפות בהליום עם תא ואקום (לפי DILO): בדיקה גסה, שאיבה, מילוי הליום ומדידה בספקטרומטר מסה, חלק תקין מול חלק דולף",
+      "en": "Helium leak testing unit with a vacuum chamber (after DILO): gross check, pump-down, helium fill and a mass spectrometer reading, a sound part against a leaking one",
+      "u": "machine-helium-leak-test.html"
+     },
+     {
+      "he": "מכונת בדיקת דליפה בירידת לחץ עם שתי תחנות (לפי Logitech Automazione): מילוי, ייצוב ובדיקה, חלק אטום מול חלק דולף, וסימון תקין ופסול",
+      "en": "Two-station pressure decay leak testing machine (after Logitech Automazione): fill, stabilise and test, a tight part against a leaking one, and OK/NOK marking",
+      "u": "machine-pressure-decay-leak-test.html"
+     },
+     {
+      "he": "מכונת סימון בלייזר סיב (לפי Trotec SpeedMarker 1600): מראות גלוונומטר ועדשת F-theta כותבות טקסט, מילוי ומספר סידורי על שני פלנג'ים, עם מציאת מוקד והשוואה בין סימון בלי חפיפה ועם חפיפה",
+      "en": "Fiber laser marking machine (after the Trotec SpeedMarker 1600): galvo mirrors and an F-theta lens write text, a fill and a serial number on two flanges, with a focus finder and a mark without and with pulse overlap",
+      "u": "machine-laser-marking.html"
+     }
+    ]
+   },
+   {
+    "he": "קישורי העמקה בכל דפי המכונות",
+    "en": "Further reading on every machine page",
+    "u": "machines.html",
+    "items": [
+     {
+      "he": "בתחתית כל אחד מ-102 דגמי המכונות נוספה שורת \"להעמקה\": הפרק המתאים בקורס הווידאו, הלשונית בדף הנושא, ו-3 עד 5 מונחים שנפתחים ישר במילון",
+      "en": "Each of the 102 machine models now ends with a \"Further reading\" row: the matching video course chapter, the tab on the topic page, and 3 to 5 terms that open straight in the glossary",
+      "u": "machine-cmm.html"
+     }
+    ]
+   },
+   {
+    "he": "תוכן חדש בעיבוד מכני",
+    "en": "New in Machining",
+    "u": "machining.html",
+    "items": [
+     {
+      "he": "לשונית תכנות CNC: קודי G ו-M, תוכנית לדוגמה עם הסבר לכל שורה, G71 במחרטה ואותו מחזור ב-Fanuc, Heidenhain ו-Siemens",
+      "en": "CNC Programming tab: G and M codes, a sample program explained line by line, lathe G71, and the same cycle on Fanuc, Heidenhain and Siemens",
+      "u": "machining.html#sub=cnc"
+     },
+     {
+      "he": "לשונית בטיחות מכונות: ISO 12100, בורר PLr לפי ISO 13849-1, נעילה ותיוג והחקיקה בישראל",
+      "en": "Machine Safety tab: ISO 12100, a PLr selector per ISO 13849-1, lockout/tagout and Israeli law",
+      "u": "machining.html#sub=safety"
+     }
+    ]
+   },
+   {
+    "he": "תוכן חדש בתמחיר",
+    "en": "New in Pricing",
+    "u": "pricing.html",
+    "items": [
+     {
+      "he": "לשונית ייצור רזה: מחשבוני OEE, טאקט וחוק ליטל, SMED ו-5S",
+      "en": "Lean Production tab: OEE, takt and Little's law calculators, SMED and 5S",
+      "u": "pricing.html#sub=lean"
+     },
+     {
+      "he": "לשונית רכש ושרשרת אספקה: בקשה להצעת מחיר, Incoterms 2020, תעודות EN 10204, FAI ובקרת ספקים",
+      "en": "Purchasing & Supply Chain tab: RFQ checklist, Incoterms 2020, EN 10204 certificates, FAI and supplier control",
+      "u": "pricing.html#sub=purchase"
+     }
+    ]
+   },
+   {
+    "he": "4 מחשבונים חדשים ו-ISO 13715",
+    "en": "4 new calculators and ISO 13715",
+    "u": "calc.html",
+    "items": [
+     {
+      "he": "זמן מחזור מתוך מאפייני החלק והסטת כלי בולט",
+      "en": "Cycle time from part features and overhanging tool deflection",
+      "u": "machining.html#sub=formulas"
+     },
+     {
+      "he": "חוזק ריתוך מילוי (EN 1993-1-8, AWS D1.1)",
+      "en": "Fillet weld strength (EN 1993-1-8, AWS D1.1)",
+      "u": "welding.html#sub=prep"
+     },
+     {
+      "he": "אורך הברגה מינימלי בחור מוברג",
+      "en": "Minimum thread engagement in a tapped hole",
+      "u": "threads.html#sub=tapping"
+     },
+     {
+      "he": "סימון שוליים לא מוגדרים לפי ISO 13715",
+      "en": "Undefined edge indication per ISO 13715",
+      "u": "standards.html"
+     },
+     {
+      "he": "11 מונחים חדשים במילון",
+      "en": "11 new glossary terms",
+      "u": "glossary.html"
+     }
+    ]
+   }
+  ]
+ },
  {
   "d": "2026-12-17",
   "g": [
