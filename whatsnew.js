@@ -8,6 +8,48 @@
  "d": "2026-12-23",
  "g": [
 {
+ "he": "חלון הגדלה חי ב-7 דגמי החיבור המכני והמדידה",
+ "en": "A live magnifier in the 7 mechanical joining and measuring models",
+ "u": "machines.html",
+ "items": [
+  {
+   "he": "מכבש clinching: איך שני פחים ננעלים זה בזה, ומה קורה כשהלחץ נמוך",
+   "en": "Clinching press: how two sheets lock together, and what happens when the pressure is low",
+   "u": "machine-clinching-press.html"
+  },
+  {
+   "he": "ריווט רדיאלי: הכלי מתגלגל על המסמרת והראש נוצר, מול לחיצה ישרה",
+   "en": "Radial riveting: the tool rolls on the rivet and the head is formed, against a straight press",
+   "u": "machine-radial-riveting.html"
+  },
+  {
+   "he": "כבישת מיסב: הלחץ בין הקדח למיסב, ועקומת הכוח מול החלונות",
+   "en": "Bearing press-fit: the pressure between bore and bearing, and the force curve against its windows",
+   "u": "machine-servo-press-fit.html"
+  },
+  {
+   "he": "מכונת מדידה CMM: הכדור נוגע, ולמה מוסיפים את הרדיוס שלו",
+   "en": "CMM: the ball touches the part, and why its radius is added",
+   "u": "machine-cmm.html"
+  },
+  {
+   "he": "זרוע מדידה: ארבע נגיעות בקדח, עיגול מותאם, ומרחק ממרכז למרכז",
+   "en": "Measuring arm: four touches in a hole, a fitted circle, and the distance from centre to centre",
+   "u": "machine-measuring-arm.html"
+  },
+  {
+   "he": "מקרן פרופילים: קצה הצל על הצלב, פוקוס, רוחב וזווית",
+   "en": "Profile projector: the edge of the shadow on the cross-hair, focus, width and angle",
+   "u": "machine-profile-projector.html"
+  },
+  {
+   "he": "מד קונטור וחספוס: החרט על המשטח, ומה המסנן עושה לפני חישוב Ra",
+   "en": "Contour and roughness tester: the stylus on the surface, and what the filter does before Ra is worked out",
+   "u": "machine-contour-roughness-tester.html"
+  }
+ ]
+},
+{
  "he": "חלון הגדלה חי ב-9 דגמי גלגלי השיניים, השגמים והניסור",
  "en": "A live magnifier in the 9 gear, broaching, slotting and sawing models",
  "u": "machines.html",
