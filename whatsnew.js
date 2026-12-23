@@ -8,6 +8,58 @@
  "d": "2026-12-23",
  "g": [
 {
+ "he": "חלון הגדלה חי ב-9 דגמי גלגלי השיניים, השגמים והניסור",
+ "en": "A live magnifier in the 9 gear, broaching, slotting and sawing models",
+ "u": "machines.html",
+ "items": [
+  {
+   "he": "עיבוד גלגלי שיניים ב-hobbing: כל שן של הכלי מורידה פס דק, וכך נוצרת הצלע המעוקלת",
+   "en": "Gear hobbing: every tooth of the tool takes a thin strip, and so the curved flank is made",
+   "u": "machine-gear-hobbing.html"
+  },
+  {
+   "he": "עיבוד גלגלי שיניים ב-shaping: מהלך אחרי מהלך, ומה קורה כשההזנה גסה",
+   "en": "Gear shaping: stroke after stroke, and what happens with a coarse feed",
+   "u": "machine-gear-shaper.html"
+  },
+  {
+   "he": "משחזת גלגלי שיניים: האבן במרווח השן, המרכוז, ויישור האבן",
+   "en": "Gear grinder: the wheel in the tooth space, centring, and dressing the wheel",
+   "u": "machine-gear-grinder.html"
+  },
+  {
+   "he": "מרכז מדידה לגלגלי שיניים: הכדור נע על הצלע, וסטיות הפרופיל, קו השן והפסיעה",
+   "en": "Gear measuring centre: the ball moves on the flank, and the profile, lead and pitch deviations",
+   "u": "machine-gear-measuring-center.html"
+  },
+  {
+   "he": "משיכה (broaching): כל שן בולטת יותר מקודמתה, והשבב מחכה בחלל",
+   "en": "Broaching: every tooth stands out more than the last, and the chip waits in the gullet",
+   "u": "machine-broaching.html"
+  },
+  {
+   "he": "חריצת שגמים (slotting): חיתוך למטה, הרחקה למעלה, ומה קורה בלי הרחקה",
+   "en": "Slotting: cutting on the way down, relief on the way up, and what happens without it",
+   "u": "machine-slotting.html"
+  },
+  {
+   "he": "מסור סרט אופקי: כמה שיניים נמצאות בחתך, ומה קורה כשהלהב עדין מדי",
+   "en": "Horizontal band saw: how many teeth are in the cut, and what happens when the blade is too fine",
+   "u": "machine-band-saw.html"
+  },
+  {
+   "he": "מסור סרט אנכי: שיני הסרט במוט, ולמה מוביל גבוה גורם ללהב לסטות",
+   "en": "Vertical band saw: the band teeth in the bar, and why a high guide lets the band drift",
+   "u": "machine-vertical-band-saw.html"
+  },
+  {
+   "he": "מסור דיסק: שיני הקרביד במוט, והזנה איטית בכניסה וביציאה",
+   "en": "Circular cold saw: carbide teeth in the bar, and a slow feed at the entry and the exit",
+   "u": "machine-cold-saw.html"
+  }
+ ]
+},
+{
  "he": "חלון הגדלה חי ב-10 דגמי החריטה והקידוח",
  "en": "A live magnifier in the 10 turning and drilling models",
  "u": "machines.html",
