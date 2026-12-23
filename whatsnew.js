@@ -8,6 +8,53 @@
  "d": "2026-12-23",
  "g": [
 {
+ "he": "חלון הגדלה חי ב-8 דגמי הבדיקות",
+ "en": "A live magnifier in the 8 testing models",
+ "u": "machines.html",
+ "items": [
+  {
+   "he": "מתיחה: האטומים מתרחקים, מישור מחליק, צוואר נפתח והדגימה נשברת",
+   "en": "Tensile test: atoms move apart, a plane slips, a neck opens and the specimen breaks",
+   "u": "machine-tensile-testing-machine.html"
+  },
+  {
+   "he": "קשיות Rockwell: החודר שוקע במתכת, והעומק שנשאר הוא התוצאה",
+   "en": "Rockwell hardness: the indenter sinks into the metal, and the depth left is the result",
+   "u": "machine-rockwell-hardness-tester.html"
+  },
+  {
+   "he": "חלקיקים מגנטיים: איזה סדק מתגלה בכל כיוון מגנוט, ולמה צריך שניים",
+   "en": "Magnetic particles: which crack shows in each direction of magnetization, and why two are needed",
+   "u": "machine-magnetic-particle-bench.html"
+  },
+  {
+   "he": "אולטרסאונד בטבילה: ההד מהפגם בתוך השער, ומפת סריקת C שנבנית",
+   "en": "Immersion ultrasound: the echo from the flaw inside the gate, and the C-scan map being built",
+   "u": "machine-ultrasonic-immersion-tank.html"
+  },
+  {
+   "he": "CT תעשייתי: מהצל על הגלאי אל חתך שמראה את הנקבוביות",
+   "en": "Industrial CT: from the shadow on the detector to a slice that shows the pores",
+   "u": "machine-industrial-ct.html"
+  },
+  {
+   "he": "דליפת הליום: מולקולות עוברות דרך הסדק אל הוואקום",
+   "en": "Helium leak: molecules pass through the crack into the vacuum",
+   "u": "machine-helium-leak-test.html"
+  },
+  {
+   "he": "ירידת לחץ: מה בא מהתקררות האוויר ומה בא מהדליפה",
+   "en": "Pressure decay: what comes from the air cooling and what comes from the leak",
+   "u": "machine-pressure-decay-leak-test.html"
+  },
+  {
+   "he": "לחץ ופיצוץ: הדופן נמתחת, מתנפחת ונקרעת, ולמה מים ולא אוויר",
+   "en": "Pressure and burst: the wall stretches, bulges and splits, and why water and not air",
+   "u": "machine-hydrostatic-burst-test.html"
+  }
+ ]
+},
+{
  "he": "חלון הגדלה חי ב-7 דגמי החיבור המכני והמדידה",
  "en": "A live magnifier in the 7 mechanical joining and measuring models",
  "u": "machines.html",
