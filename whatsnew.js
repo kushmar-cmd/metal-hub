@@ -38,7 +38,7 @@
    "u": "machine-measuring-arm.html"
   },
   {
-   "he": "מקרן פרופילים: קצה הצל על הצלב, פוקוס, רוחב וזווית",
+   "he": "פרופיל פרויקטור: קצה הצל על הצלב, פוקוס, רוחב וזווית",
    "en": "Profile projector: the edge of the shadow on the cross-hair, focus, width and angle",
    "u": "machine-profile-projector.html"
   },
