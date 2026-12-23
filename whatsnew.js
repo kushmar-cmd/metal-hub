@@ -8,6 +8,53 @@
  "d": "2026-12-23",
  "g": [
 {
+ "he": "חלון הגדלה חי ב-8 דגמי הכרסום",
+ "en": "A live magnifier in the 8 milling models",
+ "u": "machines.html",
+ "items": [
+  {
+   "he": "כרסומת 3 צירים: השבב נקלף, נוגס, עולה בחריצי המקדח ונחתך בהברזה, ואיך מוט המשיכה אוחז בכלי",
+   "en": "3-axis mill: the chip is peeled, bitten, lifted by the drill flutes and cut by the tap, and how the drawbar holds the tool",
+   "u": "machine-vmc-3axis.html"
+  },
+  {
+   "he": "כרסומת 5 צירים: למה מטים כרסום כדורי, ואיך קצה הכלי נשאר על הנקודה ב-⁦RTCP⁩",
+   "en": "5-axis mill: why a ball mill is tilted, and how the tool tip stays on the point with RTCP",
+   "u": "machine-cnc-5axis.html"
+  },
+  {
+   "he": "בורינג אופקי: חתך לאורך הקדח, הלהבית הופכת דופן גולמית לחלקה בהזנת הקנה",
+   "en": "Horizontal boring: a section along the bore, where the insert turns a rough wall smooth as the quill feeds",
+   "u": "machine-hbm-7axis.html"
+  },
+  {
+   "he": "מרכז אופקי עם פאלטים: השבבים נופלים מהקדח, והפאלט משתחרר וננעל על קונוס המיקום",
+   "en": "Horizontal centre with pallets: the chips fall out of the hole, and the pallet is released and locked on its cone",
+   "u": "machine-hmc-pallet.html"
+  },
+  {
+   "he": "תא רובוטי: מודול ⁦zero-point⁩ בחתך – האוויר משחרר והקפיצים נועלים",
+   "en": "Robot cell: a zero-point module in section – air releases it and springs lock it",
+   "u": "machine-5axis-robot-cell.html"
+  },
+  {
+   "he": "מערכת פאלטים: הידוק הפאלט, ואחריו כל שן של הכרסום נוגסת פרוסה",
+   "en": "Pallet system: the pallet is clamped, and then every tooth of the cutter bites a slice",
+   "u": "machine-pallet-system.html"
+  },
+  {
+   "he": "כרסומת גשר: שבב עבה בחספוס ודק בגימור, ומה קורה כששני צדי הגשר לא מסונכרנים. תוקן גם כיוון הגימור בכיסים: הכלי נע בכיוון ההזנה (climb)",
+   "en": "Gantry mill: a thick chip in roughing and a thin one in finishing, and what happens when the two sides of the gantry are not coupled. The finishing direction in the pockets was corrected too: the tool now climb mills",
+   "u": "machine-gantry-mill.html"
+  },
+  {
+   "he": "כרסומת ברך: נגד כיוון ההזנה השן מתחילה דק, ובכיוון ההזנה (climb) היא מתחילה עבה והשולחן עלול לקפוץ",
+   "en": "Knee mill: in conventional milling the tooth starts thin, and in climb milling it starts thick and the table may jump",
+   "u": "machine-knee-mill.html"
+  }
+ ]
+},
+{
  "he": "חלון הגדלה חי ב-8 דגמי ההשחזה",
  "en": "A live magnifier in the 8 grinding models",
  "u": "machines.html",
