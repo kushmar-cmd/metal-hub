@@ -8,6 +8,53 @@
  "d": "2026-12-23",
  "g": [
 {
+ "he": "חלון הגדלה חי בדגמי הייצור התוספתי",
+ "en": "A live magnifier in the additive manufacturing models",
+ "u": "machines.html",
+ "items": [
+  {
+   "he": "מדפסת מתכת בלייזר: האבקה נמסה לאמבט שחודר לשכבות שמתחת, ובאנרגיה נמוכה נשארות נקבוביות",
+   "en": "Laser powder bed: the powder melts into a pool that reaches the layers below, and at low energy pores stay",
+   "u": "machine-metal-3d-printer.html"
+  },
+  {
+   "he": "קרן אלקטרונים: חימום מוקדם שמדביק את הגרגירים, ואחריו ההתכה",
+   "en": "Electron beam: a preheat that sticks the grains together, and then the melting",
+   "u": "machine-ebm-powder-bed.html"
+  },
+  {
+   "he": "⁦Binder Jetting⁩: טיפות מקשר נספגות בין הגרגירים ומתייבשות",
+   "en": "Binder jetting: drops of binder soak in between the grains and dry",
+   "u": "machine-metal-binder-jetting.html"
+  },
+  {
+   "he": "היברידית ⁦DED⁩: האבקה נושפת לאמבט, ואז הכרסום מחליק את הדופן",
+   "en": "Hybrid DED: powder is blown into the pool, and then milling smooths the wall",
+   "u": "machine-ded-hybrid.html"
+  },
+  {
+   "he": "קשת וחוט: תפר על תפר, וההמתנה לקירור בין השכבות",
+   "en": "Wire and arc: bead on bead, and the wait for cooling between layers",
+   "u": "machine-wire-arc-additive.html"
+  },
+  {
+   "he": "⁦FDM⁩: הפסים החמים נדבקים לשכנים, והתמיכה מרוחקת",
+   "en": "FDM: the hot roads stick to their neighbours, and the support is spaced apart",
+   "u": "machine-fdm-printer.html"
+  },
+  {
+   "he": "⁦SLA⁩: האור מקשה את השרף, ועומק ההקשיה מול עובי השכבה",
+   "en": "SLA: light hardens the resin, and the cure depth against the layer thickness",
+   "u": "machine-sla-printer.html"
+  },
+  {
+   "he": "⁦SLS⁩: גרגירי הפלסטיק מתאחים, והאבקה מסביב תומכת בחלק",
+   "en": "SLS: the plastic grains fuse, and the powder around supports the part",
+   "u": "machine-sls-printer.html"
+  }
+ ]
+},
+{
  "he": "חלון ההגדלה בדגמי המכונות",
  "en": "The magnifier in the machine models",
  "u": "machines.html",
