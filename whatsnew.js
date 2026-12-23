@@ -8,14 +8,19 @@
   "d": "2026-12-23",
   "g": [
    {
-    "he": "דגם מכונה אינטראקטיבי חדש",
-    "en": "New interactive machine model",
+    "he": "2 דגמי מכונות אינטראקטיביים חדשים",
+    "en": "2 new interactive machine models",
     "u": "machines.html",
     "items": [
      {
       "he": "מכונת איזון דינמי לרוטורים: מדידה בשני מישורים, תיקון במשקולות ובדיקה מול הסבולת",
       "en": "Dynamic balancing machine for rotors: measuring in two planes, correcting with weights and checking against the tolerance",
       "u": "machine-balancing-machine.html"
+     },
+     {
+      "he": "מרכז עיבוד 5 צירים עם ראש בקינמטיקה מקבילית: שלושה הינעים מזיזים ומטים את הספינדל, כיסים וצלעות דקות בחלק מטוס",
+      "en": "5-axis machining centre with a parallel-kinematic head: three drives move and tilt the spindle, pockets and thin ribs in an aircraft part",
+      "u": "machine-ecospeed-parallel-head.html"
      }
     ],
     "k": "models"
