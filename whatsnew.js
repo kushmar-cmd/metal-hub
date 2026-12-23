@@ -8,6 +8,18 @@
  "d": "2026-12-23",
  "g": [
 {
+ "he": "חלון ההגדלה בדגמי המכונות",
+ "en": "The magnifier in the machine models",
+ "u": "machines.html",
+ "items": [
+  {
+   "he": "כפתור \"חלון הגדלה\" מעל הציור מכבה ומדליק את החלון. הוא דלוק תמיד כשפותחים את הדף",
+   "en": "A \"Magnifier\" button above the drawing turns the window off and on. It is always on when the page opens",
+   "u": "machine-hvof-spray-cell.html"
+  }
+ ]
+},
+{
  "he": "חלון הגדלה חי בדגמי הריתוך",
  "en": "A live magnifier in the welding models",
  "u": "machines.html",
