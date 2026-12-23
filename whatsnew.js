@@ -8,6 +8,73 @@
  "d": "2026-12-23",
  "g": [
 {
+ "he": "חלון הגדלה חי ב-12 דגמי היציקה והעיצוב",
+ "en": "A live magnifier in the 12 casting and forming models",
+ "u": "machines.html",
+ "items": [
+  {
+   "he": "יציקת חול: גרגרי החול נדחסים והמתכת מתמצקת. גם הדגם עצמו תוקן: התבנית נשארת בתא עד שדוחפים אותה, הלוח המתרומם לא נוגע בשרשרת, והתבנית מתפרקת על הסבכה",
+   "en": "Sand casting: the sand is packed and the metal freezes. The model itself was repaired too: the mould stays in the chamber until it is pushed out, the swing plate clears the string, and the mould breaks up on the grate",
+   "u": "machine-sand-casting-line.html"
+  },
+  {
+   "he": "יציקת לחץ: סילון המתכת דרך השער וההתמצקות תחת לחץ",
+   "en": "Die casting: the jet of metal through the gate, and freezing under pressure",
+   "u": "machine-die-casting.html"
+  },
+  {
+   "he": "הזרקת פלסטיק: מילוי החלל, קיפאון השער ושקיעה מול צלע",
+   "en": "Injection molding: filling the cavity, the gate freezing and a sink mark at a rib",
+   "u": "machine-injection-molding.html"
+  },
+  {
+   "he": "חישול: סיבי החומר מתעקמים לפי צורת התבנית",
+   "en": "Forging: the grain flow bends with the shape of the die",
+   "u": "machine-forging-press.html"
+  },
+  {
+   "he": "כיפוף צינורות: הדופן נמתחת בחוץ ומתעבה בפנים",
+   "en": "Tube bending: the wall stretches on the outside and thickens on the inside",
+   "u": "machine-tube-bender.html"
+  },
+  {
+   "he": "גלגול הברגה: החומר עולה מהשורש אל הקודקוד",
+   "en": "Thread rolling: the metal rises from the root to the crest",
+   "u": "machine-thread-rolling.html"
+  },
+  {
+   "he": "אקסטרוזיה: הזרימה אל פתח התבנית והאזור המת",
+   "en": "Extrusion: the flow into the die and the dead zone",
+   "u": "machine-extrusion-press.html"
+  },
+  {
+   "he": "יציקה רציפה: הקליפה שמתעבה בתבנית הנחושת",
+   "en": "Continuous casting: the shell that thickens in the copper mould",
+   "u": "machine-continuous-casting.html"
+  },
+  {
+   "he": "יציקה בשעווה נעלמת: שכבות הקליפה הקרמית",
+   "en": "Investment casting: the layers of the ceramic shell",
+   "u": "machine-investment-casting.html"
+  },
+  {
+   "he": "⁦MIM⁩: מגרגירי אבקה במקשר למתכת צפופה",
+   "en": "MIM: from powder grains in a binder to dense metal",
+   "u": "machine-mim.html"
+  },
+  {
+   "he": "⁦Flow forming⁩: הדופן מתחת לגלגלת והגרגירים הנמתחים",
+   "en": "Flow forming: the wall under the roller and the stretched grains",
+   "u": "machine-flow-forming.html"
+  },
+  {
+   "he": "יציקה צנטריפוגלית: התמצקות מבחוץ פנימה תחת סיבוב",
+   "en": "Centrifugal casting: freezing from the outside in, under spin",
+   "u": "machine-centrifugal-casting.html"
+  }
+ ]
+},
+{
  "he": "חלון הגדלה חי בדגמי העיבוד בניצוץ (⁦EDM⁩)",
  "en": "A live magnifier in the spark erosion (EDM) models",
  "u": "machines.html",
