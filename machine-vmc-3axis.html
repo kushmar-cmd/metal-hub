@@ -2494,7 +2494,7 @@ function makeParts(k, G, P, D) {
     }
     const [cl, cr] = spec.cut;
     let cutter;
-    const ribs = (count, twist, r, s0, s1) => k.fadedSvg(G.ribsOf(F, s0, s1, r, count, P, { phase: spin, twist, fade: [0.02, 0.35] }), { tone: "lo" });
+    const ribs = (count, twist, r, s0, s1) => k.fadedSvg(G.ribsOf(F, s0, s1, r, count, P, { phase: -spin, twist: -twist, fade: [0.02, 0.35] }), { tone: "lo" });
     if (spec.tip === "probe") {
       const tipAt = G.add3(F.o, G.mul3(F.a, s + cl - 0.3));
       cutter = S(G.disc(s, s + cl - 0.45, cr, F, P, { steps: 10 }), { tone: "hi" }) + S(G.sphereOf(tipAt, 0.3, P, { steps: 16 }), { tone: "hi", lit });
@@ -2655,7 +2655,7 @@ function makeWork(k, G, P, D) {
       else if (n === 1) { const p = lim(ct.p, x0, x1); poly = [[x0, y0], [x1, y0], [x1, hy - a], [p, hy - a], [p, hy - c], [x0, hy - c]]; }
       else if (n === 2) { const p = lim(ct.p, y0, y1); poly = [[x0, y0], [hx - a, y0], [hx - a, p], [hx - c, p], [hx - c, y1], [x0, y1]]; }
       else if (n === 3) { const p = lim(ct.p, x0, x1); poly = [[x0, -hy + a], [p, -hy + a], [p, -hy + c], [x1, -hy + c], [x1, y1], [x0, y1]]; }
-      poly = poly.filter((q, i) => { const r = poly[(i + poly.length - 1) % poly.length]; return Math.abs(q[0] - r[0]) + Math.abs(q[1] - r[1]) > 1e-6; }).map(([x, y]) => [x, B.cy + y]);
+      poly = poly.filter((q, i) => { const r = poly[(i + poly.length - 1) % poly.length]; return Math.abs(q[0] - r[0]) + Math.abs(q[1] - r[1]) > 1e-6; }).map(([x, y]) => [-x, B.cy + y]).reverse();
       if (ct.d - ct.d0 > 1e-6 && poly.length > 2) svg += S(k.extrude(poly, B.top - ct.d, ct.d - ct.d0, P), { tone: "hi", lit });
       if (ct.d0 > 1e-6) svg += S(k.extrude([[-hx + c, B.cy - hy + c], [hx - c, B.cy - hy + c], [hx - c, B.cy + hy - c], [-hx + c, B.cy + hy - c]], B.top - ct.d0, ct.d0, P), { tone: "hi", lit });
     }
@@ -2920,7 +2920,7 @@ const DATA = {"PROGTEXT":{"N05":["N05 · T09 · probe","גשש: קביעת אפ�
   const measured = {};
   const resetWork = () => { w = JSON.parse(JSON.stringify(WORK0)); wv++; g54 = false; };
   resetWork();
-  const MX = () => (-q.x + D.travel.x[0]) * 10;
+  const MX = () => (q.x - D.travel.x[1]) * 10;
   const MY = () => (-q.y + D.travel.y[0]) * 10;
   const MZ = () => q.z * 10;
   const G0 = D.gauge;
@@ -2982,13 +2982,13 @@ const DATA = {"PROGTEXT":{"N05":["N05 · T09 · probe","גשש: קביעת אפ�
     if (showAxes && !apart) {
       // the arrows show which way the tool moves over the table when each axis counts up
       const O = [64, 96.6, 40.6];
-      s += arrow(O, [O[0] - 30, O[1], O[2]], "x", "X+") + arrow(O, [O[0], O[1] - 30, O[2]], "y", "Y+") + arrow(O, [O[0], O[1], O[2] + 30], "z", "Z+") + dot(O, "n");
+      s += arrow(O, [O[0] + 30, O[1], O[2]], "x", "X+") + arrow(O, [O[0], O[1] - 30, O[2]], "y", "Y+") + arrow(O, [O[0], O[1], O[2] + 30], "z", "Z+") + dot(O, "n");
       const M = [G0[0], G0[1], G0[2]];
       const ms = k.iso(M, P);
       s += dot(M, "n", 2.6) + label(ms[0] + 30, ms[1] - 6, STR.axM, "n");
       if (g54) {
         const W0 = [-q.x, B.cy - q.y, B.top];
-        s += arrow(W0, [W0[0] - 13, W0[1], W0[2]], "x", "") + arrow(W0, [W0[0], W0[1] - 13, W0[2]], "y", "") + arrow(W0, [W0[0], W0[1], W0[2] + 13], "z", "") + dot(W0, "n");
+        s += arrow(W0, [W0[0] + 13, W0[1], W0[2]], "x", "") + arrow(W0, [W0[0], W0[1] - 13, W0[2]], "y", "") + arrow(W0, [W0[0], W0[1], W0[2] + 13], "z", "") + dot(W0, "n");
         const ws = k.iso([W0[0], W0[1], W0[2] + 13], P);
         s += label(ws[0] + 16, ws[1] + 2, STR.axW, "n");
       }
@@ -3166,17 +3166,17 @@ const DATA = {"PROGTEXT":{"N05":["N05 · T09 · probe","גשש: קביעת אפ�
   const CTD = CT.levels[CT.levels.length - 1];
   function* contour(id, c0, c, d0, d, code) {
     const tr = TOOLS[id].D / 20, X = B.hx - c + tr, Y = B.hy - c + tr, off = B.hy + 2.4;
-    yield* rapid({ x: -X, y: -off }, 0.2);
+    yield* rapid({ x: X, y: -off }, 0.2);
     gc("plungeC", { d: (d * 10).toFixed(1) });
     yield* move({ z: zFor(top - d, id) }, 0.3);
     gc(code === "contour" ? "g41c" : "g41f");
-    const legs = [["y", Y], ["x", X], ["y", -Y], ["x", -(X + 2.4)]];
+    const legs = [["y", Y], ["x", -X], ["y", -Y], ["x", X + 2.4]];
     for (let n = 0; n < 4; n++) {
       const [axis, to] = legs[n];
       gc(code, { a: axis.toUpperCase() });
       yield* move({ [axis]: to }, 0.3 + Math.abs(to - q[axis]) / 11, { linear: true, on: () => {
-        w.ct = { c0, c, d0, d, n, p: q[axis] }; wv++;
-        chipAt(n === 0 ? tr : n === 2 ? -tr : 0, n === 1 ? -tr : n === 3 ? tr : 0, [n < 2 ? -40 : 40, 50, 60]);
+        w.ct = { c0, c, d0, d, n, p: axis === "x" ? -q.x : q.y }; wv++; // x mirrored: the block is drawn from its left side
+        chipAt(n === 0 ? -tr : n === 2 ? tr : 0, n === 1 ? -tr : n === 3 ? tr : 0, [n < 2 ? 40 : -40, 50, 60]);
       } });
     }
     cut = null;
@@ -3186,7 +3186,7 @@ const DATA = {"PROGTEXT":{"N05":["N05 · T09 · probe","גשש: קביעת אפ�
   }
   function* op25() {
     setOp("N25", 1500);
-    yield* rapid({ x: -(B.hx - CT.rough + 0.8), y: -(B.hy + 2.4) });
+    yield* rapid({ x: B.hx - CT.rough + 0.8, y: -(B.hy + 2.4) });
     yield* spindleOn(10000, "T2");
     yield* rapid({ z: zFor(top + 2, "T2") });
     let d0 = 0;
@@ -3196,7 +3196,7 @@ const DATA = {"PROGTEXT":{"N05":["N05 · T09 · probe","גשש: קביעת אפ�
   }
   function* op35() {
     setOp("N35", 1200);
-    yield* rapid({ x: -(B.hx - CT.fin + 0.5), y: -(B.hy + 2.4) });
+    yield* rapid({ x: B.hx - CT.fin + 0.5, y: -(B.hy + 2.4) });
     yield* spindleOn(12000, "T7");
     yield* rapid({ z: zFor(top + 2, "T7") });
     yield* contour("T7", CT.rough, CT.fin, 0, CTD, "contourF");
@@ -3215,7 +3215,7 @@ const DATA = {"PROGTEXT":{"N05":["N05 · T09 · probe","גשש: קביעת אפ�
     gc("g41");
     yield* move({ y: -ty }, 0.35, { linear: true });
     r.y0 = -FIN.y; wv++;
-    const legs = [["x", tx, "x1", FIN.x], ["y", ty, "y1", FIN.y], ["x", -tx, "x0", -FIN.x], ["y", -ty, null, 0], ["x", 0, null, 0]];
+    const legs = [["x", -tx, "x0", -FIN.x], ["y", ty, "y1", FIN.y], ["x", tx, "x1", FIN.x], ["y", -ty, null, 0], ["x", 0, null, 0]];
     for (const [axis, to, edge, value] of legs) {
       gc("wall", { a: axis.toUpperCase() });
       yield* move({ [axis]: to }, 0.25 + Math.abs(to - q[axis]) / 9, { linear: true, on: () => chipAt(0, 0, [30, 40, 60]) });
@@ -3395,8 +3395,8 @@ const DATA = {"PROGTEXT":{"N05":["N05 · T09 · probe","גשש: קביעת אפ�
     run();
   }
   document.querySelector(".cn-bar").addEventListener("click", (event) => { const b = event.target.closest("[data-act]"); if (b && !b.disabled) act(b.dataset.act); });
-  const toSlider = { x: (v) => (-v + D.travel.x[0]) * 10, y: (v) => (-v + D.travel.y[0]) * 10, z: (v) => v * 10 };
-  const fromSlider = { x: (v) => -(v / 10) + D.travel.x[0], y: (v) => -(v / 10) + D.travel.y[0], z: (v) => v / 10 };
+  const toSlider = { x: (v) => (v - D.travel.x[1]) * 10, y: (v) => (-v + D.travel.y[0]) * 10, z: (v) => v * 10 };
+  const fromSlider = { x: (v) => v / 10 + D.travel.x[1], y: (v) => -(v / 10) + D.travel.y[0], z: (v) => v / 10 };
   function showJog() { for (const key of KEYS) jogBox.querySelector('[data-out="' + key + '"]').textContent = sign(toSlider[key](jogT[key]), 0) + " mm"; }
   function syncSliders() { jogBox.querySelectorAll("input").forEach((input) => { input.value = toSlider[input.dataset.axis](jogT[input.dataset.axis]); }); showJog(); }
   jogBox.addEventListener("input", (event) => {

@@ -2317,7 +2317,7 @@ function makeParts(k, G, P, D) {
   }
   function millTool(o, spin) {
     const [x, y, z] = o;
-    const fl = [0, 1, 2].map((j) => { const b = spin + (j * 2 * Math.PI) / 3; return k.pathOf([at([x + 1.6 * Math.cos(b), y + 1.6 * Math.sin(b), z + 0.2]), at([x + 1.6 * Math.cos(b + 1.2), y + 1.6 * Math.sin(b + 1.2), z + 10])], false); }).join("");
+    const fl = [0, 1, 2].map((j) => { const b = spin + (j * 2 * Math.PI) / 3; return k.pathOf([at([x + 1.6 * Math.cos(b), y + 1.6 * Math.sin(b), z + 0.2]), at([x + 1.6 * Math.cos(b - 1.2), y + 1.6 * Math.sin(b - 1.2), z + 10])], false); }).join("");
     return it("tool", cyl([x, y, z], Z, 0, 11, 1.6, "hi", 14, 0, Ln(fl, { tone: "lo" })) + cyl([x, y, z], Z, 11, 18, 3.4, "mid", 16) + cyl([x, y, z], Z, 18, D.LT, 5.2, "lo", 20));
   }
   const hanging = (wk) => (wk.atDock ? "" : wk.head === "ded" ? dedHead([0, 0, 0], wk.on) : wk.head === "mill" ? millTool([0, 0, 0], wk.spin) : "");

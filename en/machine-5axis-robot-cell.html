@@ -2710,7 +2710,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · LOAD MC1","The robot brings a pallet wi
     if (showAxes && !apart) {
       // machine 1: three linear axes in the tool, two rotary axes in the workpiece
       const m = mpose(0), T = [m.tip[0], m.tip[1], m.tip[2] + 62];
-      s += arrow(T, [T[0] + 30, T[1], T[2]], "x", "X") + arrow(T, [T[0], T[1] + 30, T[2]], "y", "Y") + arrow(T, [T[0], T[1], T[2] + 26], "z", "Z") + dot(T, "n");
+      s += arrow(T, [T[0] + 30, T[1], T[2]], "x", "X") + arrow(T, [T[0], T[1] - 30, T[2]], "y", "Y") + arrow(T, [T[0], T[1], T[2] + 26], "z", "Z") + dot(T, "n");
       const A0 = [MC[0] + 48, D.py, D.pz];
       s += arrow(A0, [A0[0] + 24, A0[1], A0[2]], "x", "A") + dot(A0, "n");
       const C0 = L.tablePt(0, m.a, -13, 0, -2), C1 = L.tablePt(0, m.a, -13, 0, 22);

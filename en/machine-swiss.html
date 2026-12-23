@@ -2474,7 +2474,7 @@ function makeParts(k, G, P, D) {
       add("lower", s + len / 2, S(G.solidOf([[s, r0], [s + len, r1 ?? r0]], F, P, { steps: 24 }), { tone: "mid" }));
       s += len;
     }
-    const ribs = (count, twist, r, s0, s1) => k.fadedSvg(G.ribsOf(F, s0, s1, r, count, P, { phase: spin, twist, fade: [0.02, 0.35] }), { tone: "lo" });
+    const ribs = (count, twist, r, s0, s1) => k.fadedSvg(G.ribsOf(F, s0, s1, r, count, P, { phase: -spin, twist: -twist, fade: [0.02, 0.35] }), { tone: "lo" });
     if (spec.tip === "turn" || spec.tip === "thread") {
       const gl = spec.gl;
       const J = G.frameOf(F.o, T.v, F.a, T.u); // polygons in (along the tool, sideways)
@@ -2910,7 +2910,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · T06 · G83","Front drilling Ø6"],"N20"
     if (!showAxes || apart) return "";
     let s = "";
     const O = [-150, 32, 50.6];
-    s += arrow(O, [O[0] + 30, O[1], O[2]], "z", "Z1+") + arrow(O, [O[0], O[1] - 28, O[2]], "y", "Y1+") + arrow(O, [O[0], O[1], O[2] + 30], "x", "X1+") + dot(O, "n");
+    s += arrow(O, [O[0] + 30, O[1], O[2]], "z", "Z1+") + arrow(O, [O[0], O[1] + 28, O[2]], "y", "Y1+") + arrow(O, [O[0], O[1], O[2] + 30], "x", "X1+") + dot(O, "n");
     s += dashed([hz() - 70, 0, CZ], [q.w + 70, 0, CZ], "a");
     s += arrow([q.w + 40, 20, 126], [q.w + 66, 20, 126], "z", "Z2+");
     const B0 = [D.bush.x1, 0, CZ + 8];

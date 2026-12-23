@@ -2470,7 +2470,7 @@ function makeParts(k, G, P, D) {
       add("lower", s + len / 2, S(G.solidOf([[s, r0], [s + len, r1 ?? r0]], F, P, { steps: 24 }), { tone: "mid" }));
       s += len;
     }
-    const ribs = (count, twist, r, s0, s1) => k.fadedSvg(G.ribsOf(F, s0, s1, r, count, P, { phase: spin, twist, fade: [0.02, 0.35] }), { tone: "lo" });
+    const ribs = (count, twist, r, s0, s1) => k.fadedSvg(G.ribsOf(F, s0, s1, r, count, P, { phase: -spin, twist: -twist, fade: [0.02, 0.35] }), { tone: "lo" });
     if (spec.tip === "turn" || spec.tip === "thread") {
       const gl = spec.gl;
       const J = G.frameOf(F.o, T.v, F.a, T.u); // polygons in (along the tool, sideways)

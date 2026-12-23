@@ -2646,7 +2646,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · LOAD","A housing is taken from the tray
     if (showAxes && !apart) {
       const o = [-12, 12, 96];
       s += arrow(o, [o[0] + 14, o[1], o[2]], "x", "X");
-      s += arrow(o, [o[0], o[1] + 14, o[2]], "y", "Y");
+      s += arrow(o, [o[0], o[1] - 14, o[2]], "y", "Y");
       s += arrow(o, [o[0], o[1], o[2] + 14], "z", "Z");
     }
     return s;

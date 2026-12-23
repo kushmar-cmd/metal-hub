@@ -2533,8 +2533,8 @@ const DATA = {"PROGTEXT":{"N10":["N10 · PLANE · 3 POINTS","שלוש נקודו
   function overlay() {
     let s = "";
     if (showAxes && !apart) {
-      const J = L.solve(q), o = [D.part.x0, D.part.y0, TOP + 0.2];
-      s += arrow(o, [o[0] + 16, o[1], o[2]], "x", "X") + arrow(o, [o[0], o[1] + 16, o[2]], "y", "Y") + arrow(o, [o[0], o[1], o[2] + 14], "z", "Z");
+      const J = L.solve(q), o = [D.part.x0, D.part.y1, TOP + 0.2];
+      s += arrow(o, [o[0] + 16, o[1], o[2]], "x", "X") + arrow(o, [o[0], o[1] - 16, o[2]], "y", "Y") + arrow(o, [o[0], o[1], o[2] + 14], "z", "Z");
       const ring = (c, r) => Array.from({ length: 9 }, (_, i) => { const a = (i * 30) * rad; return [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a), c[2]]; });
       s += arcArrow(ring([J.S[0], J.S[1], J.S[2] - 14], 8), "y", "A") + arcArrow(ring(J.E, 6), "y", "D");
     }
@@ -2560,7 +2560,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · PLANE · 3 POINTS","שלוש נקודו
     say();
   }
   const sign = (v, d = 1) => (v < 0 ? "−" : "+") + Math.abs(v).toFixed(d);
-  const speed = () => (wk.res ? wk.res : "X " + ((q.tx - D.part.x0) * U).toFixed(1) + " · Y " + ((q.ty - D.part.y0) * U).toFixed(1) + " · Z " + ((q.tz - TOP) * U).toFixed(1));
+  const speed = () => (wk.res ? wk.res : "X " + ((q.tx - D.part.x0) * U).toFixed(1) + " · Y " + ((D.part.y1 - q.ty) * U).toFixed(1) + " · Z " + ((q.tz - TOP) * U).toFixed(1));
   function say() {
     let text;
     if (exBusy()) text = apart ? STR.apartGo : STR.apartBack;
@@ -2816,7 +2816,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · PLANE · 3 POINTS","שלוש נקודו
   // sliders show machine coordinates; the model keeps world positions
   const SL = {
     x: { key: "tx", to: (v) => (v - D.part.x0) * U, from: (v) => v / U + D.part.x0, unit: " mm", d: 0 },
-    y: { key: "ty", to: (v) => (v - D.part.y0) * U, from: (v) => v / U + D.part.y0, unit: " mm", d: 0 },
+    y: { key: "ty", to: (v) => (D.part.y1 - v) * U, from: (v) => D.part.y1 - v / U, unit: " mm", d: 0 },
     z: { key: "tz", to: (v) => (v - TOP) * U, from: (v) => v / U + TOP, unit: " mm", d: 0 },
   };
   function syncJog() {
@@ -2897,7 +2897,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · PLANE · 3 POINTS","שלוש נקודו
     const set = (key, text) => { if (droEl[key].textContent !== text) droEl[key].textContent = text; };
     const J = L.solve(q);
     set("x", ((q.tx - D.part.x0) * U).toFixed(1));
-    set("y", ((q.ty - D.part.y0) * U).toFixed(1));
+    set("y", ((D.part.y1 - q.ty) * U).toFixed(1));
     set("z", ((q.tz - TOP) * U).toFixed(1));
     set("t", J.j1.toFixed(1) + "°");
     set("w", J.j2.toFixed(1) + "°");

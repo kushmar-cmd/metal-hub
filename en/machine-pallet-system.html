@@ -2697,7 +2697,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · STORAGE → MACHINE","The handling unit
     let s = "";
     if (showAxes && !apart) {
       const m = mpose(), T = [m.tip[0], m.tip[1], m.tip[2] + 52];
-      s += arrow(T, [T[0] + 30, T[1], T[2]], "x", "X") + arrow(T, [T[0], T[1] + 30, T[2]], "y", "Y") + arrow(T, [T[0], T[1], T[2] + 24], "z", "Z") + dot(T, "n");
+      s += arrow(T, [T[0] + 30, T[1], T[2]], "x", "X") + arrow(T, [T[0], T[1] - 30, T[2]], "y", "Y") + arrow(T, [T[0], T[1], T[2] + 24], "z", "Z") + dot(T, "n");
       const A0 = [MC[0] + 48, D.py, D.pz];
       s += arrow(A0, [A0[0] + 22, A0[1], A0[2]], "x", "A") + dot(A0, "n");
       const C0 = L.tablePt(0, m.a, -13, 0, -2), C1 = L.tablePt(0, m.a, -13, 0, 22);

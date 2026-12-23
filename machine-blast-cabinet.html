@@ -2609,7 +2609,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · LOAD PART","הדלת הצדדית נפ�
     if (showAxes && !apart) {
       const o = [q.gx, q.gy, q.gz];
       s += arrow(o, [o[0] + 12, o[1], o[2]], "x", "X");
-      s += arrow(o, [o[0], o[1] + 12, o[2]], "y", "Y");
+      s += arrow(o, [o[0], o[1] - 12, o[2]], "y", "Y");
       s += arrow(o, [o[0], o[1], o[2] + 12], "z", "Z");
     }
     return s;
@@ -2976,7 +2976,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · LOAD PART","הדלת הצדדית נפ�
     set("y", String(Math.round(q.jet)));
     set("z", cfm().toFixed(0));
     set("t", (cfm() * 0.02832).toFixed(2));
-    set("w", String(q.dist));
+    set("w", q.dist.toFixed(0));
     set("m", coverPct().toFixed(0));
     set("tsf", STR.spec);
   }

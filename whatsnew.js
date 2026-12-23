@@ -8,6 +8,43 @@
  "d": "2026-12-23",
  "g": [
 {
+ "he": "תיקון: מערכות צירים ימניות ב-22 דגמי מכונות",
+ "en": "Correction: right-handed axes in 22 machine models",
+ "u": "machines.html",
+ "items": [
+  {
+   "he": "הצירים בדגמים צוירו במערכת שמאלית. עכשיו הם מערכת ימנית, כמו בתקן ⁦ISO 841⁩, והתצוגה והשליטה הידנית תואמות",
+   "en": "The axes in the models were drawn as a left-handed system. They are now right-handed, as in ISO 841, and the readout and manual control match",
+   "u": "machine-vmc-3axis.html"
+  },
+  {
+   "he": "כרסומת 3 צירים: קו המתאר נחתך עם כיוון השעון ודפנות הכיס נגדו: כרסום בכיוון ההזנה (⁦climb⁩) עם ⁦G41⁩ ו-⁦M03⁩",
+   "en": "3-axis mill: the outline is cut clockwise and the pocket walls counter-clockwise, climb milling with G41 and M03",
+   "u": "machine-vmc-3axis.html"
+  },
+  {
+   "he": "5 צירים ובורינג אופקי: סימני ציר ההטיה והקוד של המישור המוטה תוקנו",
+   "en": "5-axis mill and horizontal boring mill: the signs of the tilt axis and the tilted-plane code were corrected",
+   "u": "machine-cnc-5axis.html"
+  },
+  {
+   "he": "כרסומת ברך: כיווני השולחן בכרסום בכיוון ההזנה ובכרסום נגד כיוון ההזנה היו הפוכים, ותוקנו",
+   "en": "Knee mill: the table directions for climb and conventional milling were swapped, and are now correct",
+   "u": "machine-knee-mill.html"
+  },
+  {
+   "he": "ריתוך חיכוך סיבובי (⁦FSW⁩): תוקנו כיוון הסיבוב בחלון ההגדלה והצד המתקדם והצד הנסוג בחתך",
+   "en": "Friction stir welding: the rotation in the magnifier, and the advancing and retreating sides in the section, were corrected",
+   "u": "machine-friction-stir-welding.html"
+  },
+  {
+   "he": "חריצי הכלים מצוירים עכשיו כסליל ימני, גם במשחזת הכלים ובמחרטה",
+   "en": "Tool flutes are now drawn as a right-hand helix, also in the tool grinder and the lathe",
+   "u": "machine-tool-grinder.html"
+  }
+ ]
+},
+{
  "he": "חלון הגדלה חי ב-11 דגמי עיבוד הפחים",
  "en": "A live magnifier in the 11 sheet-metal models",
  "u": "machines.html",

@@ -2411,7 +2411,7 @@ function makeParts(k, G, P, D) {
       if (e > s + 0.05) add("lower", s + len / 2, S(G.solidOf([[s, r0], [e, r0 + ((r1 ?? r0) - r0) * ((e - s) / len)]], F, P, { steps: 24 }), { tone: "mid" }));
       s += len;
     }
-    const ribs = (count, twist, r, s0, s1) => k.fadedSvg(G.ribsOf(F, s0, s1, r, count, P, { phase: spin, twist, fade: [0.02, 0.35] }), { tone: "lo" });
+    const ribs = (count, twist, r, s0, s1) => k.fadedSvg(G.ribsOf(F, s0, s1, r, count, P, { phase: -spin, twist: -twist, fade: [0.02, 0.35] }), { tone: "lo" });
     const [cl, cr] = spec.cut;
     const e = Math.min(s + cl, end);
     if (e > s + 0.05) {
@@ -2764,7 +2764,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · P1 · T01 · G54","פאלט 1 – כר�
   const wkM = () => pal[inM].wk;
   const touch = () => { pal[inM].wv++; };
   // machine coordinates in mm: zero at the positive end of each travel
-  const MX = () => (q.cy - TR.cy[1]) * U;
+  const MX = () => (TR.cy[0] - q.cy) * U;
   const MY = () => (q.hz - TR.hz[1]) * U;
   const MZ = () => (TR.tz[0] - q.tz) * U;
   const mod = (v) => ((v % 360) + 360) % 360;
@@ -2855,7 +2855,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · P1 · T01 · G54","פאלט 1 – כר�
     if (showAxes && !apart) {
       // direction triad on the corner of the column bed: X along the column travel, Y up, Z along the spindle and away from the part
       const O = [50, 42, 14.6];
-      s += arrow(O, [O[0], O[1] + 30, O[2]], "x", "X+") + arrow(O, [O[0], O[1], O[2] + 30], "y", "Y+") + arrow(O, [O[0] + 30, O[1], O[2]], "z", "Z+") + dot(O, "n");
+      s += arrow(O, [O[0], O[1] - 30, O[2]], "x", "X+") + arrow(O, [O[0], O[1], O[2] + 30], "y", "Y+") + arrow(O, [O[0] + 30, O[1], O[2]], "z", "Z+") + dot(O, "n");
       // spindle axis
       s += dashed([q.tz - 22, q.cy, q.hz], [44, q.cy, q.hz], "a");
       const pm = poseM(), ps = poseS();
@@ -2868,7 +2868,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · P1 · T01 · G54","פאלט 1 – כר�
         // work zero on the front face of the part, on the bore axis
         if (Math.abs(half(q.b)) < 1 && !wkM().gone) {
           const W0 = [pm.x + W.hx, 0, W.boreZ];
-          s += arrow(W0, [W0[0] + 14, W0[1], W0[2]], "z", "") + arrow(W0, [W0[0], W0[1] + 14, W0[2]], "x", "") + arrow(W0, [W0[0], W0[1], W0[2] + 14], "y", "") + dot(W0, "n");
+          s += arrow(W0, [W0[0] + 14, W0[1], W0[2]], "z", "") + arrow(W0, [W0[0], W0[1] - 14, W0[2]], "x", "") + arrow(W0, [W0[0], W0[1], W0[2] + 14], "y", "") + dot(W0, "n");
           const ws = k.iso([W0[0], W0[1] + 14, W0[2]], P);
           s += label(ws[0] - 22, ws[1] + 14, inM ? "G55" : "G54", "n");
         }
@@ -3344,7 +3344,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · P1 · T01 · G54","פאלט 1 – כר�
   });
   // sliders show machine coordinates; the model keeps world positions
   const SL = {
-    x: { key: "cy", to: (v) => (v - TR.cy[1]) * U, from: (v) => v / U + TR.cy[1], unit: " mm", d: 0 },
+    x: { key: "cy", to: (v) => (TR.cy[0] - v) * U, from: (v) => TR.cy[0] - v / U, unit: " mm", d: 0 },
     y: { key: "hz", to: (v) => (v - TR.hz[1]) * U, from: (v) => v / U + TR.hz[1], unit: " mm", d: 0 },
     z: { key: "tz", to: (v) => (TR.tz[0] - v) * U, from: (v) => TR.tz[0] - v / U, unit: " mm", d: 0 },
     b: { key: "b", to: (v) => v, from: (v) => v, unit: "°", d: 1 },

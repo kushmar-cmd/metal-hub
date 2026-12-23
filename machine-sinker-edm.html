@@ -2608,7 +2608,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · G31 · Z0","מגע חשמלי וקבי�
   const tip = () => E.z0 + q.z;
   const zFor = (tipZ) => tipZ - E.z0;
   // readouts follow the machine's own sign convention: X+ and Y+ are drawn by the arrows of the axis overlay
-  const MX = () => -q.x * 10, MY = () => -q.y * 10, MZ = () => (tip() - B.top) * 10;
+  const MX = () => q.x * 10, MY = () => -q.y * 10, MZ = () => (tip() - B.top) * 10;
   const level = () => Math.round(((q.L - T.floor) / (T.full - T.floor)) * 100);
 
   /*ORDER ["head", "toolB", "toolA", "tableC", "tableB", "tableA", "saddle", "column", "tank", "pendant", "cab"]*/
@@ -2667,9 +2667,9 @@ const DATA = {"PROGTEXT":{"N10":["N10 · G31 · Z0","מגע חשמלי וקבי�
     if (showAxes && !apart) {
       // the arrows show which way the electrode moves over the part when each axis counts up
       const O = [64, 96.6, 40.6];
-      s += arrow(O, [O[0] - 30, O[1], O[2]], "x", "X+") + arrow(O, [O[0], O[1] - 30, O[2]], "y", "Y+") + arrow(O, [O[0], O[1], O[2] + 30], "z", "Z+") + dot(O, "n");
+      s += arrow(O, [O[0] + 30, O[1], O[2]], "x", "X+") + arrow(O, [O[0], O[1] - 30, O[2]], "y", "Y+") + arrow(O, [O[0], O[1], O[2] + 30], "z", "Z+") + dot(O, "n");
       const W0 = [-q.x, B.cy - q.y, B.top];
-      s += arrow(W0, [W0[0] - 12, W0[1], W0[2]], "x", "") + arrow(W0, [W0[0], W0[1] - 9, W0[2]], "y", "") + dot(W0, "n");
+      s += arrow(W0, [W0[0] + 12, W0[1], W0[2]], "x", "") + arrow(W0, [W0[0], W0[1] - 9, W0[2]], "y", "") + dot(W0, "n");
       const ws = k.iso([W0[0] - 46, W0[1] + 30, W0[2] + 2], P);
       const w0 = k.iso(W0, P);
       s += '<path class="cn-ax cn-ax-n" d="M' + f1(w0[0]) + " " + f1(w0[1]) + "L" + f1(ws[0]) + " " + f1(ws[1] - 5) + '"/>' + label(ws[0], ws[1] + 4, STR.axW, "n");

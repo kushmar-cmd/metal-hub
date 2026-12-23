@@ -2636,7 +2636,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · ELECTRODE · GUIDE DOWN","צינור ה
   }
   function* toHole(h) {
     const [hx, hy] = D.HOLES[h];
-    gc("pos", { h: h + 1, x: (-hx * 10).toFixed(0), y: (-hy * 10).toFixed(0) });
+    gc("pos", { h: h + 1, x: (hx * 10).toFixed(0), y: (-hy * 10).toFixed(0) });
     yield* rapid({ z: Math.max(q.z, plateTop() + wk.elec / 10 + 4) });
     yield* rapid({ tx: -hx, ty: -hy });
   }
@@ -2720,7 +2720,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · ELECTRODE · GUIDE DOWN","צינור ה
     if (showAxes && !apart) {
       const o = [D.ZX - 20, 10, D.TT + 2];
       s += arrow(o, [o[0] + 24, o[1], o[2]], "x", "X");
-      s += arrow(o, [o[0], o[1] + 24, o[2]], "y", "Y");
+      s += arrow(o, [o[0], o[1] - 24, o[2]], "y", "Y");
       s += arrow(o, [o[0], o[1], o[2] + 24], "z", "Z");
     }
     return s;

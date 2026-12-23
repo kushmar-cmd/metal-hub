@@ -2543,7 +2543,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · CALIB / SENSOR","Probe qualification: s
   const resetWork = () => { wk = JSON.parse(JSON.stringify(WORK0)); result = ""; wv++; };
   resetWork();
   const MX = () => (q.px + 40) * U;
-  const MY = () => (q.py + 70) * U;
+  const MY = () => (50 - q.py) * U;
   const MZ = () => (q.pz - D.top) * U;
 
   // ---- explode springs ---------------------------------------------------------------
@@ -2622,12 +2622,12 @@ const DATA = {"PROGTEXT":{"N10":["N10 · CALIB / SENSOR","Probe qualification: s
     let s = "";
     if (showAxes && !apart) {
       // machine axes at the corner of the table
-      const O = [-64, -84, D.top + 0.4];
-      s += arrow(O, [O[0] + 30, O[1], O[2]], "x", "X+") + arrow(O, [O[0], O[1] + 30, O[2]], "y", "Y+") + arrow(O, [O[0], O[1], O[2] + 30], "z", "Z+") + dot(O, "n");
+      const O = [-64, 84, D.top + 0.4];
+      s += arrow(O, [O[0] + 30, O[1], O[2]], "x", "X+") + arrow(O, [O[0], O[1] - 30, O[2]], "y", "Y+") + arrow(O, [O[0], O[1], O[2] + 30], "z", "Z+") + dot(O, "n");
       // part coordinate system, built from the alignment: plane, line and point
       if (!wk.gone) {
         const W0 = [PT.x1, PT.y1, PT.z1];
-        s += arrow(W0, [W0[0] - 14, W0[1], W0[2]], "x", "") + arrow(W0, [W0[0], W0[1] - 12, W0[2]], "y", "") + arrow(W0, [W0[0], W0[1], W0[2] + 12], "z", "") + dot(W0, "n");
+        s += arrow(W0, [W0[0] + 14, W0[1], W0[2]], "x", "") + arrow(W0, [W0[0], W0[1] - 12, W0[2]], "y", "") + arrow(W0, [W0[0], W0[1], W0[2] + 12], "z", "") + dot(W0, "n");
         const ws = k.iso([W0[0], W0[1], W0[2] + 16], P); s += label(ws[0] + 30, ws[1], STR.axW, "n");
       }
       // the probe: the reported point is the centre of the ball
@@ -2991,7 +2991,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · CALIB / SENSOR","Probe qualification: s
   // sliders show machine coordinates; the model keeps world positions
   const SL = {
     x: { key: "px", to: (v) => (v + 40) * U, from: (v) => v / U - 40, unit: " mm", d: 0 },
-    y: { key: "py", to: (v) => (v + 70) * U, from: (v) => v / U - 70, unit: " mm", d: 0 },
+    y: { key: "py", to: (v) => (50 - v) * U, from: (v) => 50 - v / U, unit: " mm", d: 0 },
     z: { key: "pz", to: (v) => (v - D.top) * U, from: (v) => D.top + v / U, unit: " mm", d: 0 },
   };
   function syncJog() {
