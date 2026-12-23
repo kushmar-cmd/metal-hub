@@ -7,6 +7,43 @@
 {
  "d": "2026-12-23",
  "g": [
+{
+ "he": "חלון הגדלה חי בדגמי הריתוך",
+ "en": "A live magnifier in the welding models",
+ "u": "machines.html",
+ "items": [
+  {
+   "he": "ריתוך רובוטי: החוט נמס לאמבט, התפר מתמצק, ורואים את האזור המושפע מחום",
+   "en": "Robotic welding: the wire melts into the pool, the seam solidifies, and you see the heat-affected zone",
+   "u": "machine-robot-welding.html"
+  },
+  {
+   "he": "ריתוך לייזר: תעלת אדים צרה ועמוקה, או אמבט רחב ורדוד כשהקרן לא ממוקדת",
+   "en": "Laser welding: a narrow, deep keyhole, or a wide, shallow pool when the beam is out of focus",
+   "u": "machine-laser-welding.html"
+  },
+  {
+   "he": "ריתוך נקודתי: העדשה נמסה בין שני הפחים, גדלה ומתמצקת בלחץ",
+   "en": "Spot welding: the nugget melts between the two sheets, grows and solidifies under force",
+   "u": "machine-spot-welder.html"
+  },
+  {
+   "he": "⁦FSW⁩: הפין מערבב את המתכת בלי להמיס אותה, והגרעינים מתעדנים",
+   "en": "FSW: the pin stirs the metal without melting it, and the grains get finer",
+   "u": "machine-friction-stir-welding.html"
+  },
+  {
+   "he": "קרן אלקטרונים: עומק החדירה מול תחתית המפרק",
+   "en": "Electron beam: the depth of the weld against the bottom of the joint",
+   "u": "machine-electron-beam-welding.html"
+  },
+  {
+   "he": "הלחמה בוואקום: המילוי הנוזלי נמשך למרווח ונקשר למתכת",
+   "en": "Vacuum brazing: the liquid filler is drawn into the gap and bonds to the metal",
+   "u": "machine-vacuum-brazing-furnace.html"
+  }
+ ]
+},
   {
    "he": "חלון הגדלה חי בדגמי טיפולי החום",
    "en": "A live magnifier in the heat treatment models",
