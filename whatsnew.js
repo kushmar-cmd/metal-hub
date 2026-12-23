@@ -8,6 +8,38 @@
  "d": "2026-12-23",
  "g": [
 {
+ "he": "חלון הגדלה חי ב-5 דגמי גימור פני השטח",
+ "en": "A live magnifier in the 5 surface finishing models",
+ "u": "machines.html",
+ "items": [
+  {
+   "he": "גימור ויברציה: המדיה מורידה את הגרד, מעגלת את הקצה ומחליקה את המשטח, ובהפרדה היא נופלת דרך הנפה",
+   "en": "Vibratory finishing: the media take the burr off, round the edge and smooth the surface, and fall through the screen in the separation step",
+   "u": "machine-vibratory-finishing.html"
+  },
+  {
+   "he": "ירי כדוריות (⁦Shot Peening⁩): כל פגיעה משאירה גומה, והשכבה הלחוצה נבנית מתחתיה. רואים גם את רצועת ⁦Almen⁩ מתקמרת אחרי השחרור",
+   "en": "Shot peening: every hit leaves a dimple, and the compressed layer builds up under it. The Almen strip is also seen curving after its release",
+   "u": "machine-shot-peening.html"
+  },
+  {
+   "he": "אלקטרופוליש: הפסגות מתמוססות קודם, ובזרם נמוך מדי המשטח נאכל",
+   "en": "Electropolishing: the peaks dissolve first, and when the current is too low the surface is etched",
+   "u": "machine-electropolishing.html"
+  },
+  {
+   "he": "ארון התזה: חרוזי הזכוכית שוברים את החלודה עד למתכת נקייה ומט",
+   "en": "Blast cabinet: the glass beads break the rust until clean, matt metal is left",
+   "u": "machine-blast-cabinet.html"
+  },
+  {
+   "he": "סימון בלייזר: קו שבנוי מפולסים, עם חפיפה או עם רווחים, ומה קורה לנקודה מחוץ למוקד",
+   "en": "Laser marking: a line made of pulses, overlapping or with gaps, and what happens to the spot out of focus",
+   "u": "machine-laser-marking.html"
+  }
+ ]
+},
+{
  "he": "תיקון: מערכות צירים ימניות ב-22 דגמי מכונות",
  "en": "Correction: right-handed axes in 22 machine models",
  "u": "machines.html",
@@ -1670,7 +1702,7 @@
       "u": "machine-vibratory-finishing.html"
      },
      {
-      "he": "תא Shot Peening רובוטי (ירי כדורים), בקטגוריית גימור פני שטח",
+      "he": "תא Shot Peening רובוטי (ירי כדוריות), בקטגוריית גימור פני שטח",
       "en": "Robotic shot peening cell, in the surface finishing category",
       "u": "machine-shot-peening.html"
      },
