@@ -2786,7 +2786,7 @@ const DATA = {"PROGTEXT":{"N05":["N05 · T09 · probe","Probe: setting work zero
   let coolant = false;
   let sel = null;
   let g54 = false;
-  let atcOn = false;
+  let atcOn = false, measOn = false; // measOn: the new tool is on its way to the tool setter
   let trig = 0;
   let showAxes = false;
   const AXO = [-30, 34, 100]; // place of the machine axes in the drawing
@@ -3367,6 +3367,7 @@ const DATA = {"PROGTEXT":{"N05":["N05 · T09 · probe","Probe: setting work zero
   function* measure(id) {
     if (measured[id] || id === "T9") return;
     const t = TOOLS[id];
+    measOn = true;
     yield* rapid({ x: D.setter.x + (t.tip === "face" ? t.cut[1] - 0.6 : 0), y: D.setter.y });
     yield* rapid({ z: zFor(D.setter.top + 3, id) });
     gc("g37", { t: t.t });
@@ -3384,7 +3385,7 @@ const DATA = {"PROGTEXT":{"N05":["N05 · T09 · probe","Probe: setting work zero
     const j = pockets.indexOf(id);
     if (j < 0 || id === spindleId) return;
     setOp("M06");
-    atcOn = true;
+    atcOn = true; measOn = false;
     yield* open9();
     yield* spindleOff();
     gc("m19");
@@ -3575,7 +3576,7 @@ const DATA = {"PROGTEXT":{"N05":["N05 · T09 · probe","Probe: setting work zero
     if (sel) return NEAR[sel] ? DATA.VIEWS.work : ATCP[sel] ? DATA.VIEWS.atc : sel === "enclosure" ? DATA.VIEWS.machine : selView();
     if (showAxes) return axView();
     if (jog) return jogView();
-    return atcOn && !/G37/.test(gLog.length ? gLog[gLog.length - 1].code : "") ? DATA.VIEWS.atc : DATA.VIEWS.work;
+    return atcOn && !measOn ? DATA.VIEWS.atc : DATA.VIEWS.work;
   }
   let camKey = "";
   function stepCam(dt, calm) {
@@ -3583,6 +3584,8 @@ const DATA = {"PROGTEXT":{"N05":["N05 · T09 · probe","Probe: setting work zero
     const f = calm || !dt ? 1 : 1 - Math.exp(-dt / 0.5);
     let moving = false;
     for (let i = 0; i < 4; i++) { cam[i] += (t[i] - cam[i]) * f; if (Math.abs(t[i] - cam[i]) < 0.05) cam[i] = t[i]; else moving = true; }
+    const a9 = f2(Math.max(0, Math.min(1, (cam[2] / DATA.VIEWS.machine[2] - 0.8) / 0.15)));
+    if (changed("gho", a9)) { liveEl.skG.style.opacity = a9; liveEl.skG.style.display = +a9 ? "" : "none"; }
     const key = cam.map((v) => v.toFixed(1)).join(" ");
     camKey = key;
     const lm = lensView(f);
