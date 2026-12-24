@@ -12,8 +12,8 @@
     "en": "2 rebuilt models",
     "items": [
      {
-      "he": "מחרטת CNC: הדגם נבנה מחדש לפי Haas ST-20, עם מעטה שנפתח, צריח של 12 כלים, הנעת רצועה, מדיד כלים, מסוע שבבים, מצלמה קרובה וחתך ספינדל מעודכן",
-      "en": "CNC lathe: the model is rebuilt after the Haas ST-20, with an enclosure that opens, a 12-station turret, a belt drive, a tool presetter, a chip conveyor, a close camera and an updated spindle section",
+      "he": "מחרטת CNC: דגם תלת-ממדי חדש לפי Haas ST-20. אפשר לסובב את המכונה בגרירה, לראות את החלק נחרט ומתברג מתחת לסכין, להחליף כלים בצריח של 12 עמדות ולהזיז כל ציר ביד עד מגע",
+      "en": "CNC lathe: a new 3D model after the Haas ST-20. Turn the machine by dragging, watch the part being turned and threaded under the tool, change tools on a 12-station turret and jog every axis by hand until it touches",
       "u": "machine-lathe.html"
      },
      {
