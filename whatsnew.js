@@ -24,9 +24,14 @@
     ]
    },
    {
-    "he": "9 דגמים שנבנו מחדש",
-    "en": "9 rebuilt models",
+    "he": "10 דגמים שנבנו מחדש",
+    "en": "10 rebuilt models",
     "items": [
+     {
+      "he": "מערכת פאלטים אוטומטית: דגם תלת-ממדי חדש לפי Hermle HS flex heavy מול מכונת C 32, עם 18 מקומות במחסן. יחידת השינוע נוסעת על מיטה, מסתובבת ומושיטה זרוע שתופסת את הפאלט, ובזמן העיבוד פאלט אחר מקבל גוש חדש בתחנת ההכנה. אפשר להזיז את היחידה ביד. יש גם גרסה קלה",
+      "en": "Automatic pallet system: a new 3D model after the Hermle HS flex heavy in front of a C 32 machine, with 18 storage places. The handling unit travels on a bed, turns, and reaches out an arm that grips the pallet; while the machine cuts, another pallet gets a new block at the setup station. The unit can be moved by hand. A light version is available too",
+      "u": "machine-pallet-system.html"
+     },
      {
       "he": "תא אוטומציה עם רובוט: דגם תלת-ממדי חדש לפי Hermle RS 1 GEN2 עם שתי מכונות C 32. רובוט אחד לוקח פאלטים מהמחסן, טוען מכונה אחת בזמן שהשנייה מעבדת, ומוציא חלקים מוגמרים לתחנת ההכנה. אפשר לראות החלפת תפסנית ולהזיז את הרובוט ביד. יש גם גרסה קלה",
       "en": "Automation cell with a robot: a new 3D model after the Hermle RS 1 GEN2 with two C 32 machines. One robot takes pallets from the rack, loads one machine while the other one cuts, and brings finished parts to the setup station. See a gripper change and move the robot by hand. A light version is available too",
