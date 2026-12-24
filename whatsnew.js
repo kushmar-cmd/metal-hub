@@ -24,9 +24,14 @@
     ]
    },
    {
-    "he": "4 דגמים שנבנו מחדש",
-    "en": "4 rebuilt models",
+    "he": "5 דגמים שנבנו מחדש",
+    "en": "5 rebuilt models",
     "items": [
+     {
+      "he": "כרסומת בורינג אופקית ב-7 צירים: דגם תלת-ממדי חדש לפי Fermat WFT 13. רואים את הקנה נשלף ומעבד קדח משני צדי החלק, את המכונה לוקחת לבד ראש אוניברסלי מתחנת איסוף ומעבדת בזווית, ואפשר להזיז כל ציר ביד עד מגע. יש גם גרסה קלה",
+      "en": "7-axis horizontal boring mill: a new 3D model after the Fermat WFT 13. Watch the quill extend and bore from both sides of the part, and the machine fetch a universal head from a pick-up station and work at an angle, and jog every axis by hand until it touches. A light version is available too",
+      "u": "machine-hbm-7axis.html"
+     },
      {
       "he": "מרכז עיבוד אופקי עם מחליף פאלטים: דגם תלת-ממדי חדש לפי Haas EC-400. רואים את המסגרת מרימה ומסובבת את שני הפאלטים עם הדלת שביניהם, את החלק מוחלף בעמדת הטעינה, ובורינג, קידוח והברזה באותה העמדה. יש גם גרסה קלה",
       "en": "Horizontal machining centre with a pallet changer: a new 3D model after the Haas EC-400. Watch the frame lift and turn both pallets with the door between them, the part being changed at the loading station, and boring, drilling and tapping in one setup. A light version is available too",
