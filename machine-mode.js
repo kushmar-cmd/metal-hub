@@ -48,7 +48,7 @@
     bar.insertBefore(box, bar.firstChild);
     if (cur === 'lite' && /[?&]auto=1/.test(location.search)) {
       var n = document.createElement('p');
-      n.style.cssText = 'margin:4px 0;font-size:13px;opacity:.8;flex-basis:100%';
+      n.style.cssText = 'margin:4px 0;font-size:13px;opacity:.8';
       n.textContent = he ? 'הדפדפן מצייר בלי כרטיס מסך, ולכן מוצגת הגרסה הקלה. אפשר לעבור לתלת-ממד בכפתור.'
                          : 'This browser draws without a graphics card, so the light version is shown. You can switch to 3D.';
       bar.parentNode.insertBefore(n, bar.nextSibling);
