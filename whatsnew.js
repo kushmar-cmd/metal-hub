@@ -24,9 +24,14 @@
     ]
    },
    {
-    "he": "6 דגמים שנבנו מחדש",
-    "en": "6 rebuilt models",
+    "he": "7 דגמים שנבנו מחדש",
+    "en": "7 rebuilt models",
     "items": [
+     {
+      "he": "כרסומת ברך ידנית: דגם תלת-ממדי חדש לפי Bridgeport Series I, עם מפעיל שעובד ליד המכונה. רואים אותו מסובב את הידיות, קובע אפס, מכרסם, קודח בידית השרוול ומחליף כלי במוט המשיכה. אפשר להזיז כל ציר ביד עד מגע ולהטות את הראש. יש גם גרסה קלה",
+      "en": "Manual knee mill: a new 3D model after the Bridgeport Series I, with an operator at work. Watch him turn the cranks, set zero, mill, drill with the quill lever and change the tool with the drawbar. Jog every axis by hand until it touches, and tilt the head. A light version is available too",
+      "u": "machine-knee-mill.html"
+     },
      {
       "he": "כרסומת גשר (גנטרי): דגם תלת-ממדי חדש לפי Zimmermann FZ33 compact, בחמישה צירים. רואים את הפורטל נע מעל שולחן קבוע, את הראש נוטה לכרסום דופן בזווית, לקידוח בקצה ולפאזה, ואת הקירור עובד. אפשר להזיז כל ציר ביד עד מגע. יש גם גרסה קלה",
       "en": "Gantry mill: a new 5-axis 3D model after the Zimmermann FZ33 compact. Watch the portal travel over a fixed table, the head tilt to mill a bevelled wall, drill the end face and cut a chamfer, and the coolant at work. Jog every axis by hand until it touches. A light version is available too",
