@@ -24,9 +24,14 @@
     ]
    },
    {
-    "he": "3 דגמים שנבנו מחדש",
-    "en": "3 rebuilt models",
+    "he": "4 דגמים שנבנו מחדש",
+    "en": "4 rebuilt models",
     "items": [
+     {
+      "he": "מרכז עיבוד אופקי עם מחליף פאלטים: דגם תלת-ממדי חדש לפי Haas EC-400. רואים את המסגרת מרימה ומסובבת את שני הפאלטים עם הדלת שביניהם, את החלק מוחלף בעמדת הטעינה, ובורינג, קידוח והברזה באותה העמדה. יש גם גרסה קלה",
+      "en": "Horizontal machining centre with a pallet changer: a new 3D model after the Haas EC-400. Watch the frame lift and turn both pallets with the door between them, the part being changed at the loading station, and boring, drilling and tapping in one setup. A light version is available too",
+      "u": "machine-hmc-pallet.html"
+     },
      {
       "he": "מרכז עיבוד בחמישה צירים: דגם תלת-ממדי חדש לפי Haas UMC-750, עם עריסה בציר B ופלטה בציר C. רואים את הכיפה נוצרת בחמישה צירים, את החלק פונה לשישה משטחים, ואפשר להזיז כל ציר ביד עד מגע. יש גם גרסה קלה",
       "en": "5-axis machining centre: a new 3D model after the Haas UMC-750, with a B-axis trunnion and a C-axis platter. Watch the dome being cut in five axes and the part turning to six flats, and jog every axis by hand until it touches. A light version is available too",
