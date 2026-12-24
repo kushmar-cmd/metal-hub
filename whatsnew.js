@@ -24,9 +24,14 @@
     ]
    },
    {
-    "he": "10 דגמים שנבנו מחדש",
-    "en": "10 rebuilt models",
+    "he": "11 דגמים שנבנו מחדש",
+    "en": "11 rebuilt models",
     "items": [
+     {
+      "he": "מכונת חריטה-כרסום רב-משימתית: דגם תלת-ממדי חדש לפי Mazak INTEGREX i-200S, עם ראש כרסום על ציר B, שני ספינדלים ומחסנית שרשרת של 36 כלים. החלק נחרט, מוברג, מכורסם ונקדח בזווית, עובר לספינדל השני ונגמר משני הצדדים. אפשר להזיז כל ציר ביד. יש גם גרסה קלה",
+      "en": "Multi-tasking mill-turn machine: a new 3D model after the Mazak INTEGREX i-200S, with a B-axis milling head, two spindles and a 36-tool chain magazine. The part is turned, threaded, milled and drilled at an angle, moves to the second spindle and is finished on both sides. Each axis can be moved by hand. A light version is available too",
+      "u": "machine-millturn.html"
+     },
      {
       "he": "מערכת פאלטים אוטומטית: דגם תלת-ממדי חדש לפי Hermle HS flex heavy מול מכונת C 32, עם 18 מקומות במחסן. יחידת השינוע נוסעת על מיטה, מסתובבת ומושיטה זרוע שתופסת את הפאלט, ובזמן העיבוד פאלט אחר מקבל גוש חדש בתחנת ההכנה. אפשר להזיז את היחידה ביד. יש גם גרסה קלה",
       "en": "Automatic pallet system: a new 3D model after the Hermle HS flex heavy in front of a C 32 machine, with 18 storage places. The handling unit travels on a bed, turns, and reaches out an arm that grips the pallet; while the machine cuts, another pallet gets a new block at the setup station. The unit can be moved by hand. A light version is available too",
