@@ -8,13 +8,18 @@
   "d": "2026-12-24",
   "g": [
    {
-    "he": "דגם שנבנה מחדש",
-    "en": "A rebuilt model",
+    "he": "2 דגמים שנבנו מחדש",
+    "en": "2 rebuilt models",
     "items": [
      {
       "he": "מחרטת CNC: הדגם נבנה מחדש לפי Haas ST-20, עם מעטה שנפתח, צריח של 12 כלים, הנעת רצועה, מדיד כלים, מסוע שבבים, מצלמה קרובה וחתך ספינדל מעודכן",
       "en": "CNC lathe: the model is rebuilt after the Haas ST-20, with an enclosure that opens, a 12-station turret, a belt drive, a tool presetter, a chip conveyor, a close camera and an updated spindle section",
       "u": "machine-lathe.html"
+     },
+     {
+      "he": "כרסומת 3 צירים: דגם תלת-ממדי חדש לפי Haas VF-2SS. אפשר לסובב את המכונה בגרירה, לראות את הכלי נכנס לחומר ואת החלק נוצר, להחליף כלים ממחסנית של 30 כיסים ולהזיז כל ציר ביד",
+      "en": "3-axis mill: a new 3D model after the Haas VF-2SS. Turn the machine by dragging, watch the tool enter the material and the part take shape, change tools from a 30-pocket magazine and jog every axis by hand",
+      "u": "machine-vmc-3axis.html"
      }
     ],
     "u": "machines.html"
