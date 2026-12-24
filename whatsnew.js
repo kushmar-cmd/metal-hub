@@ -8,13 +8,18 @@
   "d": "2026-12-24",
   "g": [
    {
-    "he": "גרסה קלה לדגם המחרטה",
-    "en": "A light version of the lathe model",
+    "he": "גרסה קלה לדגמי המחרטה והכרסומת",
+    "en": "A light version of the lathe and mill models",
     "items": [
      {
       "he": "מחרטת CNC: אפשר לבחור בין תלת-ממד לגרסה קלה (ציור איזומטרי). דפדפן שמצייר בלי כרטיס מסך נפתח ישר בגרסה הקלה",
       "en": "CNC lathe: choose between 3D and a light version (isometric drawing). A browser that draws without a graphics card opens the light version",
       "u": "machine-lathe.html"
+     },
+     {
+      "he": "כרסומת 3 צירים: אותה בחירה בין תלת-ממד לגרסה קלה",
+      "en": "3-axis mill: the same choice between 3D and a light version",
+      "u": "machine-vmc-3axis.html"
      }
     ]
    },
