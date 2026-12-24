@@ -24,9 +24,14 @@
     ]
    },
    {
-    "he": "8 דגמים שנבנו מחדש",
-    "en": "8 rebuilt models",
+    "he": "9 דגמים שנבנו מחדש",
+    "en": "9 rebuilt models",
     "items": [
+     {
+      "he": "תא אוטומציה עם רובוט: דגם תלת-ממדי חדש לפי Hermle RS 1 GEN2 עם שתי מכונות C 32. רובוט אחד לוקח פאלטים מהמחסן, טוען מכונה אחת בזמן שהשנייה מעבדת, ומוציא חלקים מוגמרים לתחנת ההכנה. אפשר לראות החלפת תפסנית ולהזיז את הרובוט ביד. יש גם גרסה קלה",
+      "en": "Automation cell with a robot: a new 3D model after the Hermle RS 1 GEN2 with two C 32 machines. One robot takes pallets from the rack, loads one machine while the other one cuts, and brings finished parts to the setup station. See a gripper change and move the robot by hand. A light version is available too",
+      "u": "machine-5axis-robot-cell.html"
+     },
      {
       "he": "מרכז עיבוד 5 צירים עם ראש בקינמטיקה מקבילית: דגם תלת-ממדי חדש לפי Starrag Ecospeed F 1540. רואים איך שלושה הינעים בתוך התוף מזיזים ומטים את הספינדל, איך הפאלט מסתובב לאנכי, ואיך נפתחים כיסים וקיר נטוי בלוח אלומיניום. אפשר להטות את הראש ביד. יש גם גרסה קלה",
       "en": "5-axis machining centre with a parallel-kinematic head: a new 3D model after the Starrag Ecospeed F 1540. See how three drives inside the barrel move and tilt the spindle, how the pallet turns upright, and how pockets and a sloped wall are milled in an aluminium plate. The head can be tilted by hand. A light version is available too",
