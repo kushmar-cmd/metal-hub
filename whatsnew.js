@@ -24,9 +24,14 @@
     ]
    },
    {
-    "he": "11 דגמים שנבנו מחדש",
-    "en": "11 rebuilt models",
+    "he": "12 דגמים שנבנו מחדש",
+    "en": "12 rebuilt models",
     "items": [
+     {
+      "he": "מרכז חריטה-כרסום ב-9 צירים: דגם תלת-ממדי חדש לפי Mazak INTEGREX i-200H ST. ראש כרסום מלמעלה וצריח תחתון מלמטה מחספסים יחד את אותו חלק, ואחרי ההעברה לספינדל השני הצריח גומר את הצד השני. מעבורת מביאה כלים ממחסנית של 38 כיסים. אפשר להזיז כל ציר ביד. יש גם גרסה קלה",
+      "en": "9-axis turn-mill centre: a new 3D model after the Mazak INTEGREX i-200H ST. A milling head above and a lower turret below rough the same part together, and after the transfer to the second spindle the turret finishes the back. A shuttle brings tools from a 38-pocket magazine. Each axis can be moved by hand. A light version is available too",
+      "u": "machine-multitask-9axis.html"
+     },
      {
       "he": "מכונת חריטה-כרסום רב-משימתית: דגם תלת-ממדי חדש לפי Mazak INTEGREX i-200S, עם ראש כרסום על ציר B, שני ספינדלים ומחסנית שרשרת של 36 כלים. החלק נחרט, מוברג, מכורסם ונקדח בזווית, עובר לספינדל השני ונגמר משני הצדדים. אפשר להזיז כל ציר ביד. יש גם גרסה קלה",
       "en": "Multi-tasking mill-turn machine: a new 3D model after the Mazak INTEGREX i-200S, with a B-axis milling head, two spindles and a 36-tool chain magazine. The part is turned, threaded, milled and drilled at an angle, moves to the second spindle and is finished on both sides. Each axis can be moved by hand. A light version is available too",
