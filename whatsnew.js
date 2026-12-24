@@ -5,6 +5,23 @@
 (function () {
   var WN = [
  {
+  "d": "2026-12-24",
+  "g": [
+   {
+    "he": "דגם שנבנה מחדש",
+    "en": "A rebuilt model",
+    "items": [
+     {
+      "he": "מחרטת CNC: הדגם נבנה מחדש לפי Haas ST-20, עם מעטה שנפתח, צריח של 12 כלים, הנעת רצועה, מדיד כלים, מסוע שבבים, מצלמה קרובה וחתך ספינדל מעודכן",
+      "en": "CNC lathe: the model is rebuilt after the Haas ST-20, with an enclosure that opens, a 12-station turret, a belt drive, a tool presetter, a chip conveyor, a close camera and an updated spindle section",
+      "u": "machine-lathe.html"
+     }
+    ],
+    "u": "machines.html"
+   }
+  ]
+ },
+ {
   "d": "2026-12-23",
   "g": [
    {
