@@ -5,6 +5,22 @@
 (function () {
   var WN = [
  {
+  "d": "2026-12-25",
+  "g": [
+   {
+    "he": "דגם שנבנה מחדש",
+    "en": "A rebuilt model",
+    "items": [
+     {
+      "he": "מחרטה עם שני ספינדלים ושני צריחים ב-9 צירים: דגם תלת-ממדי חדש לפי Nakamura-Tome WY-150. שני הצריחים חורטים יחד ומכרסמים שני שטחים בבת אחת, הספינדל השני לוקח את החלק, והצד האחורי נגמר בזמן שהמוט מתקדם. אפשר להזיז את הצריח העליון ביד. יש גם גרסה קלה",
+      "en": "9-axis lathe with two spindles and two turrets: a new 3D model after the Nakamura-Tome WY-150. Both turrets turn together and mill two flats at once, the second spindle takes the part, and its back is finished while the bar is fed. The upper turret can be moved by hand. A light version is available too",
+      "u": "machine-twin-turret-9axis.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "d": "2026-12-24",
   "g": [
    {
