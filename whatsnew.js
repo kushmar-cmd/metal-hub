@@ -24,9 +24,14 @@
     ]
    },
    {
-    "he": "7 דגמים שנבנו מחדש",
-    "en": "7 rebuilt models",
+    "he": "8 דגמים שנבנו מחדש",
+    "en": "8 rebuilt models",
     "items": [
+     {
+      "he": "מרכז עיבוד 5 צירים עם ראש בקינמטיקה מקבילית: דגם תלת-ממדי חדש לפי Starrag Ecospeed F 1540. רואים איך שלושה הינעים בתוך התוף מזיזים ומטים את הספינדל, איך הפאלט מסתובב לאנכי, ואיך נפתחים כיסים וקיר נטוי בלוח אלומיניום. אפשר להטות את הראש ביד. יש גם גרסה קלה",
+      "en": "5-axis machining centre with a parallel-kinematic head: a new 3D model after the Starrag Ecospeed F 1540. See how three drives inside the barrel move and tilt the spindle, how the pallet turns upright, and how pockets and a sloped wall are milled in an aluminium plate. The head can be tilted by hand. A light version is available too",
+      "u": "machine-ecospeed-parallel-head.html"
+     },
      {
       "he": "כרסומת ברך ידנית: דגם תלת-ממדי חדש לפי Bridgeport Series I, עם מפעיל שעובד ליד המכונה. רואים אותו מסובב את הידיות, קובע אפס, מכרסם, קודח בידית השרוול ומחליף כלי במוט המשיכה. אפשר להזיז כל ציר ביד עד מגע ולהטות את הראש. יש גם גרסה קלה",
       "en": "Manual knee mill: a new 3D model after the Bridgeport Series I, with an operator at work. Watch him turn the cranks, set zero, mill, drill with the quill lever and change the tool with the drawbar. Jog every axis by hand until it touches, and tilt the head. A light version is available too",
