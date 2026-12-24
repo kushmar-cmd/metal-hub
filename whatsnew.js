@@ -24,9 +24,14 @@
     ]
    },
    {
-    "he": "2 דגמים שנבנו מחדש",
-    "en": "2 rebuilt models",
+    "he": "3 דגמים שנבנו מחדש",
+    "en": "3 rebuilt models",
     "items": [
+     {
+      "he": "מרכז עיבוד בחמישה צירים: דגם תלת-ממדי חדש לפי Haas UMC-750, עם עריסה בציר B ופלטה בציר C. רואים את הכיפה נוצרת בחמישה צירים, את החלק פונה לשישה משטחים, ואפשר להזיז כל ציר ביד עד מגע. יש גם גרסה קלה",
+      "en": "5-axis machining centre: a new 3D model after the Haas UMC-750, with a B-axis trunnion and a C-axis platter. Watch the dome being cut in five axes and the part turning to six flats, and jog every axis by hand until it touches. A light version is available too",
+      "u": "machine-cnc-5axis.html"
+     },
      {
       "he": "מחרטת CNC: דגם תלת-ממדי חדש לפי Haas ST-20. אפשר לסובב את המכונה בגרירה, לראות את החלק נחרט ומתברג מתחת לסכין, להחליף כלים בצריח של 12 עמדות ולהזיז כל ציר ביד עד מגע",
       "en": "CNC lathe: a new 3D model after the Haas ST-20. Turn the machine by dragging, watch the part being turned and threaded under the tool, change tools on a 12-station turret and jog every axis by hand until it touches",
