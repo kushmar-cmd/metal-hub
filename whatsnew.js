@@ -24,9 +24,14 @@
     ]
    },
    {
-    "he": "5 דגמים שנבנו מחדש",
-    "en": "5 rebuilt models",
+    "he": "6 דגמים שנבנו מחדש",
+    "en": "6 rebuilt models",
     "items": [
+     {
+      "he": "כרסומת גשר (גנטרי): דגם תלת-ממדי חדש לפי Zimmermann FZ33 compact, בחמישה צירים. רואים את הפורטל נע מעל שולחן קבוע, את הראש נוטה לכרסום דופן בזווית, לקידוח בקצה ולפאזה, ואת הקירור עובד. אפשר להזיז כל ציר ביד עד מגע. יש גם גרסה קלה",
+      "en": "Gantry mill: a new 5-axis 3D model after the Zimmermann FZ33 compact. Watch the portal travel over a fixed table, the head tilt to mill a bevelled wall, drill the end face and cut a chamfer, and the coolant at work. Jog every axis by hand until it touches. A light version is available too",
+      "u": "machine-gantry-mill.html"
+     },
      {
       "he": "כרסומת בורינג אופקית ב-7 צירים: דגם תלת-ממדי חדש לפי Fermat WFT 13. רואים את הקנה נשלף ומעבד קדח משני צדי החלק, את המכונה לוקחת לבד ראש אוניברסלי מתחנת איסוף ומעבדת בזווית, ואפשר להזיז כל ציר ביד עד מגע. יש גם גרסה קלה",
       "en": "7-axis horizontal boring mill: a new 3D model after the Fermat WFT 13. Watch the quill extend and bore from both sides of the part, and the machine fetch a universal head from a pick-up station and work at an angle, and jog every axis by hand until it touches. A light version is available too",
