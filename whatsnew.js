@@ -8,9 +8,10 @@
   "d": "2026-12-25",
   "g": [
    {
-    "he": "7 דגמים שנבנו מחדש",
-    "en": "7 rebuilt models",
+    "he": "8 דגמים שנבנו מחדש",
+    "en": "8 rebuilt models",
     "items": [
+     {"he": "מכונת הונינג אנכית: דגם תלת-ממדי חדש לפי ⁦Sunnen SV-35⁩, עם קווי שתי וערב שנבנים בתוך הקדח, החלפת אבנים והחלפת שרוול.", "en": "Vertical honing machine: a new 3D model after the Sunnen SV-35, with crosshatch lines building up inside the bore, a stone change and a sleeve change.", "u": "machine-honing.html"},
      {"he": "משחזת עגולה חיצונית: דגם תלת-ממדי חדש לפי ⁦STUDER S33⁩, עם יישור האבן ביהלום, השחזות צלילה והשחזה אורכית, ניצוצות ונוזל קירור, והחלפת חלק בין המרכזים", "en": "External cylindrical grinder: a new 3D model after the STUDER S33, with diamond dressing, plunge and traverse grinding, sparks and coolant, and a part change between centres", "u": "machine-cyl-grinder.html"},
      {"he": "משחזת שטוחה CNC: דגם תלת-ממדי חדש לפי Okamoto ACC-63DX, עם ניצוצות ונוזל קירור, יישור האבן ביהלום והחלפת חלק על השולחן המגנטי.", "en": "CNC surface grinder: a new 3D model after the Okamoto ACC-63DX, with sparks and coolant, diamond dressing of the wheel and a part change on the magnetic chuck.", "u": "machine-surface-grinder.html"},
      {
