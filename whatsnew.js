@@ -8,9 +8,10 @@
   "d": "2026-12-25",
   "g": [
    {
-    "he": "10 דגמים שנבנו מחדש",
-    "en": "10 rebuilt models",
+    "he": "11 דגמים שנבנו מחדש",
+    "en": "11 rebuilt models",
     "items": [
+     {"he": "משחזת כלים: דגם תלת-ממדי חדש לפי ⁦ANCA MX7 Linear⁩, עם טעינת מוט קרביד, מדידה בגשוש, השחזת חריצים ושחרור והחלפת חבילת אבנים מהתוף.", "en": "Tool grinder: a new 3D model after the ANCA MX7 Linear, with blank loading, probing, flute and relief grinding and a wheel pack change from the drum.", "u": "machine-tool-grinder.html"},
      {"he": "משחזת ללא מרכזים: דגם תלת-ממדי חדש לפי ⁦Palmary PC-12S⁩, עם חלקים בהזנה רציפה בין שתי האבנים, יישור אבן והדגמה של גובה המרכז.", "en": "Centerless grinder: a new 3D model after the Palmary PC-12S, with through-feed parts between the two wheels, wheel dressing and a center height demo.", "u": "machine-centerless-grinder.html"},
      {"he": "מכונת לפינג שטוח: דגם תלת-ממדי חדש לפי ⁦Kemet 24⁩, עם שלוש טבעות, טעינה ופריקה של חלקים, בדיקת פסי אור ותיקון מישוריות הפלטה.", "en": "Flat lapping machine: a new 3D model after the Kemet 24, with three rings, part loading and unloading, a light band check and plate flatness correction.", "u": "machine-lapping.html"},
      {"he": "מכונת הונינג אנכית: דגם תלת-ממדי חדש לפי ⁦Sunnen SV-35⁩, עם קווי שתי וערב שנבנים בתוך הקדח, החלפת אבנים והחלפת שרוול.", "en": "Vertical honing machine: a new 3D model after the Sunnen SV-35, with crosshatch lines building up inside the bore, a stone change and a sleeve change.", "u": "machine-honing.html"},
