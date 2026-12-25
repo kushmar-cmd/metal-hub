@@ -5,6 +5,18 @@
 (function () {
   var WN = [
  {
+  "d": "2026-12-26",
+  "g": [
+   {
+    "he": "דגמי מכונות שנבנו מחדש",
+    "en": "Rebuilt machine models",
+    "items": [
+     {"he": "מכונת משיכה אנכית (broaching): דגם תלת-ממדי חדש לפי ⁦BMS Mini-Mate⁩, עם משיכת המשחל בזמן אמת, שולחן נוסע, מחזיר עליון וחלון הגדלה.", "en": "Vertical broaching machine: a new 3D model after the BMS Mini-Mate, with the broach pulled in real time, a shuttle table, an upper retriever and a magnifier.", "u": "machine-broaching.html"}
+    ]
+   }
+  ]
+ },
+ {
   "d": "2026-12-25",
   "g": [
    {
