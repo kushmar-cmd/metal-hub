@@ -11,6 +11,7 @@
     "he": "דגמי מכונות שנבנו מחדש",
     "en": "Rebuilt machine models",
     "items": [
+     {"he": "מכונת Gear Shaping: דגם תלת-ממדי חדש לפי ⁦Liebherr LS 80–280 F/E⁩, עם חיתוך שיניים פנימיות, ringloader, מסוע וחלון הגדלה.", "en": "Gear shaper: a new 3D model after the Liebherr LS 80-280 F/E, cutting internal teeth, with a ringloader, a conveyor and a magnifier.", "u": "machine-gear-shaper.html"},
      {"he": "משחזת גלגלי שיניים: דגם תלת-ממדי חדש לפי ⁦KAPP NILES KNG 5P expert⁩, עם השחזת מרווחי השן בזמן אמת, גשוש מדידה, יישור האבן וחלון הגדלה.", "en": "Gear grinding machine: a new 3D model after the KAPP NILES KNG 5P expert, with the tooth spaces ground in real time, probing, wheel dressing and a magnifier.", "u": "machine-gear-grinder.html"},
      {"he": "מכונת משיכה אנכית (broaching): דגם תלת-ממדי חדש לפי ⁦BMS Mini-Mate⁩, עם משיכת המשחל בזמן אמת, שולחן נוסע, מחזיר עליון וחלון הגדלה.", "en": "Vertical broaching machine: a new 3D model after the BMS Mini-Mate, with the broach pulled in real time, a shuttle table, an upper retriever and a magnifier.", "u": "machine-broaching.html"}
     ]
