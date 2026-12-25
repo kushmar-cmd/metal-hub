@@ -8,9 +8,10 @@
   "d": "2026-12-25",
   "g": [
    {
-    "he": "5 דגמים שנבנו מחדש",
-    "en": "5 rebuilt models",
+    "he": "6 דגמים שנבנו מחדש",
+    "en": "6 rebuilt models",
     "items": [
+     {"he": "משחזת שטוחה CNC: דגם תלת-ממדי חדש לפי Okamoto ACC-63DX, עם ניצוצות ונוזל קירור, יישור האבן ביהלום והחלפת חלק על השולחן המגנטי.", "en": "CNC surface grinder: a new 3D model after the Okamoto ACC-63DX, with sparks and coolant, diamond dressing of the wheel and a part change on the magnetic chuck.", "u": "machine-surface-grinder.html"},
      {
       "he": "מחרטה אוטומטית רב-צירית: דגם תלת-ממדי חדש לפי INDEX MS52-6, עם אחד עשר תומכי כלים בצורת V סביב שישה מוטות. נוספו קידוח רוחבי בציר C וספינדל נגדי מתנדנד שמעבד את הצד השני של החלק. אפשר להזיז ביד תומך כלים ואת הספינדל המתנדנד. יש גם גרסה קלה",
       "en": "Multi-spindle automatic lathe: a new 3D model after the INDEX MS52-6, with eleven tool carriers in a V around six bars. A cross hole on the C axis was added, and a swivelling counter spindle that works on the other end of the part. A tool carrier and the swivelling spindle can be moved by hand. A light version is available too",
