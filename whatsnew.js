@@ -8,9 +8,14 @@
   "d": "2026-12-25",
   "g": [
    {
-    "he": "3 דגמים שנבנו מחדש",
-    "en": "3 rebuilt models",
+    "he": "4 דגמים שנבנו מחדש",
+    "en": "4 rebuilt models",
     "items": [
+     {
+      "he": "מחרטה אוטומטית רב-צירית: דגם תלת-ממדי חדש לפי INDEX MS52-6, עם אחד עשר תומכי כלים בצורת V סביב שישה מוטות. נוספו קידוח רוחבי בציר C וספינדל נגדי מתנדנד שמעבד את הצד השני של החלק. אפשר להזיז ביד תומך כלים ואת הספינדל המתנדנד. יש גם גרסה קלה",
+      "en": "Multi-spindle automatic lathe: a new 3D model after the INDEX MS52-6, with eleven tool carriers in a V around six bars. A cross hole on the C axis was added, and a swivelling counter spindle that works on the other end of the part. A tool carrier and the swivelling spindle can be moved by hand. A light version is available too",
+      "u": "machine-multispindle-lathe.html"
+     },
      {
       "he": "מחרטה אנכית: דגם תלת-ממדי חדש לפי You Ji VTL-2500ATC+C, עם ראם אחד ומחסנית כלים. נוספו שמונה קדחים בציר C והחלפת הטבעת במנוף דרך הדלתות. אפשר להזיז ביד את הראם ואת הקורה. יש גם גרסה קלה",
       "en": "Vertical turning lathe: a new 3D model after the You Ji VTL-2500ATC+C, with one ram and a tool magazine. Eight holes on the C axis were added, and a crane changes the ring through the doors. The ram and the cross-rail can be moved by hand. A light version is available too",
