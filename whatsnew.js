@@ -8,9 +8,10 @@
   "d": "2026-12-25",
   "g": [
    {
-    "he": "9 דגמים שנבנו מחדש",
-    "en": "9 rebuilt models",
+    "he": "10 דגמים שנבנו מחדש",
+    "en": "10 rebuilt models",
     "items": [
+     {"he": "משחזת ללא מרכזים: דגם תלת-ממדי חדש לפי ⁦Palmary PC-12S⁩, עם חלקים בהזנה רציפה בין שתי האבנים, יישור אבן והדגמה של גובה המרכז.", "en": "Centerless grinder: a new 3D model after the Palmary PC-12S, with through-feed parts between the two wheels, wheel dressing and a center height demo.", "u": "machine-centerless-grinder.html"},
      {"he": "מכונת לפינג שטוח: דגם תלת-ממדי חדש לפי ⁦Kemet 24⁩, עם שלוש טבעות, טעינה ופריקה של חלקים, בדיקת פסי אור ותיקון מישוריות הפלטה.", "en": "Flat lapping machine: a new 3D model after the Kemet 24, with three rings, part loading and unloading, a light band check and plate flatness correction.", "u": "machine-lapping.html"},
      {"he": "מכונת הונינג אנכית: דגם תלת-ממדי חדש לפי ⁦Sunnen SV-35⁩, עם קווי שתי וערב שנבנים בתוך הקדח, החלפת אבנים והחלפת שרוול.", "en": "Vertical honing machine: a new 3D model after the Sunnen SV-35, with crosshatch lines building up inside the bore, a stone change and a sleeve change.", "u": "machine-honing.html"},
      {"he": "משחזת עגולה חיצונית: דגם תלת-ממדי חדש לפי ⁦STUDER S33⁩, עם יישור האבן ביהלום, השחזות צלילה והשחזה אורכית, ניצוצות ונוזל קירור, והחלפת חלק בין המרכזים", "en": "External cylindrical grinder: a new 3D model after the STUDER S33, with diamond dressing, plunge and traverse grinding, sparks and coolant, and a part change between centres", "u": "machine-cyl-grinder.html"},
