@@ -8,9 +8,10 @@
   "d": "2026-12-25",
   "g": [
    {
-    "he": "13 דגמים שנבנו מחדש",
-    "en": "13 rebuilt models",
+    "he": "14 דגמים שנבנו מחדש",
+    "en": "14 rebuilt models",
     "items": [
+     {"he": "מכונת EDM חוט: דגם תלת-ממדי חדש לפי ⁦FANUC ROBOCUT α-C400iC⁩, עם חיתוך פתח מלבני ופתח בזווית, השחלה אוטומטית והוצאת הליבות.", "en": "Wire EDM: a new 3D model after the FANUC ROBOCUT α-C400iC, cutting a rectangular and a tapered opening, with automatic threading and core removal.", "u": "machine-wire-edm.html"},
      {"he": "משחזת פנים: דגם תלת-ממדי חדש לפי ⁦STUDER S131⁩, עם השחזת קדח בטבעת מוקשה, יישור גלגל ביהלום ומדידה בגשש.", "en": "Internal grinder: a new 3D model after the STUDER S131, grinding the bore of a hardened ring, with diamond dressing and probe measuring.", "u": "machine-internal-grinder.html"},
      {"he": "משחזת קואורדינטות: דגם תלת-ממדי חדש לפי ⁦Moore 450⁩, עם השחזת קדחים בלוח תבנית מוקשה, איתור מרכז במחוון והשוואה עם ובלי תיקון שחיקה.", "en": "Jig grinder: a new 3D model after the Moore 450, grinding the holes of a hardened die plate, with indicator centring and a wear compensation comparison.", "u": "machine-jig-grinder.html"},
      {"he": "משחזת כלים: דגם תלת-ממדי חדש לפי ⁦ANCA MX7 Linear⁩, עם טעינת מוט קרביד, מדידה בגשוש, השחזת חריצים ושחרור והחלפת חבילת אבנים מהתוף.", "en": "Tool grinder: a new 3D model after the ANCA MX7 Linear, with blank loading, probing, flute and relief grinding and a wheel pack change from the drum.", "u": "machine-tool-grinder.html"},
