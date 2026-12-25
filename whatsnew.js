@@ -8,9 +8,10 @@
   "d": "2026-12-25",
   "g": [
    {
-    "he": "17 דגמים שנבנו מחדש",
-    "en": "17 rebuilt models",
+    "he": "18 דגמים שנבנו מחדש",
+    "en": "18 rebuilt models",
     "items": [
+     {"he": "מכונת חיתוך גלגלי שיניים (hobbing): דגם תלת-ממדי חדש לפי ⁦Liebherr LC 180/280⁩, עם חיתוך השיניים בזמן אמת, הזזת hob וחלון הגדלה.", "en": "Gear hobbing machine: a new 3D model after the Liebherr LC 180/280, with the teeth cut in real time, hob shift and a magnifier.", "u": "machine-gear-hobbing.html"},
      {"he": "מכונת ECM: דגם תלת-ממדי חדש לפי ⁦EMAG ECM PTS 2500⁩, עם קתודה שוקעת, השוואת DC מול PECM ובדיקת אלקטרוליט.", "en": "ECM machine: a new 3D model after the EMAG ECM PTS 2500, with a sinking cathode, DC against PECM and an electrolyte check.", "u": "machine-ecm.html"},
      {"he": "מכונת חירור בניצוץ: דגם תלת-ממדי חדש לפי ⁦Sodick K1C⁩, עם קידוח ארבעה חורים, זיהוי פריצה והחלפת אלקטרודה.", "en": "Small hole drilling EDM: a new 3D model after the Sodick K1C, with four holes, breakthrough detection and electrode change.", "u": "machine-edm-hole-drilling.html"},
      {"he": "מכונת EDM שיקוע: דגם תלת-ממדי חדש לפי ⁦CHMER CM 323C⁩, עם מילוי שמן, חספוס בקפיצות שטיפה וגימור באורביט.", "en": "Sinker EDM: a new 3D model after the CHMER CM 323C, with oil filling, roughing with flushing jumps and orbit finishing.", "u": "machine-sinker-edm.html"},
