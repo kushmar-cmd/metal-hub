@@ -8,8 +8,8 @@
   "d": "2026-12-25",
   "g": [
    {
-    "he": "4 דגמים שנבנו מחדש",
-    "en": "4 rebuilt models",
+    "he": "5 דגמים שנבנו מחדש",
+    "en": "5 rebuilt models",
     "items": [
      {
       "he": "מחרטה אוטומטית רב-צירית: דגם תלת-ממדי חדש לפי INDEX MS52-6, עם אחד עשר תומכי כלים בצורת V סביב שישה מוטות. נוספו קידוח רוחבי בציר C וספינדל נגדי מתנדנד שמעבד את הצד השני של החלק. אפשר להזיז ביד תומך כלים ואת הספינדל המתנדנד. יש גם גרסה קלה",
@@ -30,6 +30,11 @@
       "he": "מחרטה עם שני ספינדלים ושני צריחים ב-9 צירים: דגם תלת-ממדי חדש לפי Nakamura-Tome WY-150. שני הצריחים חורטים יחד ומכרסמים שני שטחים בבת אחת, הספינדל השני לוקח את החלק, והצד האחורי נגמר בזמן שהמוט מתקדם. אפשר להזיז את הצריח העליון ביד. יש גם גרסה קלה",
       "en": "9-axis lathe with two spindles and two turrets: a new 3D model after the Nakamura-Tome WY-150. Both turrets turn together and mill two flats at once, the second spindle takes the part, and its back is finished while the bar is fed. The upper turret can be moved by hand. A light version is available too",
       "u": "machine-twin-turret-9axis.html"
+     },
+     {
+      "he": "מחרטה קונבנציונלית: דגם תלת-ממדי חדש לפי Colchester Student 2500 / Harrison M300. המפעיל מסובב את גלגלי היד, ונוספו חריץ יציאה והברגה ⁦M30×3.5⁩. אפשר גם לחרוט לבד. יש גם גרסה קלה",
+      "en": "Conventional lathe: a new 3D model after the Colchester Student 2500 / Harrison M300. The operator turns the hand wheels, and a run-out groove and M30×3.5 threading were added. You can also turn a part yourself. A light version is available too",
+      "u": "machine-conventional-lathe.html"
      }
     ]
    }
