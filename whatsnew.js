@@ -8,9 +8,14 @@
   "d": "2026-12-25",
   "g": [
    {
-    "he": "2 דגמים שנבנו מחדש",
-    "en": "2 rebuilt models",
+    "he": "3 דגמים שנבנו מחדש",
+    "en": "3 rebuilt models",
     "items": [
+     {
+      "he": "מחרטה אנכית: דגם תלת-ממדי חדש לפי You Ji VTL-2500ATC+C, עם ראם אחד ומחסנית כלים. נוספו שמונה קדחים בציר C והחלפת הטבעת במנוף דרך הדלתות. אפשר להזיז ביד את הראם ואת הקורה. יש גם גרסה קלה",
+      "en": "Vertical turning lathe: a new 3D model after the You Ji VTL-2500ATC+C, with one ram and a tool magazine. Eight holes on the C axis were added, and a crane changes the ring through the doors. The ram and the cross-rail can be moved by hand. A light version is available too",
+      "u": "machine-vtl.html"
+     },
      {
       "he": "מחרטת שוויץ: דגם תלת-ממדי חדש לפי Star SR-20RIV, עם שער הכלים שסביב תותב ההנחיה. נוספו שני שלבים: קדח בזווית ביחידה שעל ציר B, ועיבוד הצד האחורי ביחידה של 8 כלים. אפשר להזיז את שער הכלים ואת ראש הציר ביד. יש גם גרסה קלה",
       "en": "Swiss-type lathe: a new 3D model after the Star SR-20RIV, with the gantry of tools around the guide bushing. Two stages were added: a hole at an angle with the B-axis unit, and work on the back side at the 8-spindle unit. The gantry and the headstock can be moved by hand. A light version is available too",
