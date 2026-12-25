@@ -8,9 +8,10 @@
   "d": "2026-12-25",
   "g": [
    {
-    "he": "15 דגמים שנבנו מחדש",
-    "en": "15 rebuilt models",
+    "he": "16 דגמים שנבנו מחדש",
+    "en": "16 rebuilt models",
     "items": [
+     {"he": "מכונת חירור בניצוץ: דגם תלת-ממדי חדש לפי ⁦Sodick K1C⁩, עם קידוח ארבעה חורים, זיהוי פריצה והחלפת אלקטרודה.", "en": "Small hole drilling EDM: a new 3D model after the Sodick K1C, with four holes, breakthrough detection and electrode change.", "u": "machine-edm-hole-drilling.html"},
      {"he": "מכונת EDM שיקוע: דגם תלת-ממדי חדש לפי ⁦CHMER CM 323C⁩, עם מילוי שמן, חספוס בקפיצות שטיפה וגימור באורביט.", "en": "Sinker EDM: a new 3D model after the CHMER CM 323C, with oil filling, roughing with flushing jumps and orbit finishing.", "u": "machine-sinker-edm.html"},
      {"he": "מכונת EDM חוט: דגם תלת-ממדי חדש לפי ⁦FANUC ROBOCUT α-C400iC⁩, עם חיתוך פתח מלבני ופתח בזווית, השחלה אוטומטית והוצאת הליבות.", "en": "Wire EDM: a new 3D model after the FANUC ROBOCUT α-C400iC, cutting a rectangular and a tapered opening, with automatic threading and core removal.", "u": "machine-wire-edm.html"},
      {"he": "משחזת פנים: דגם תלת-ממדי חדש לפי ⁦STUDER S131⁩, עם השחזת קדח בטבעת מוקשה, יישור גלגל ביהלום ומדידה בגשש.", "en": "Internal grinder: a new 3D model after the STUDER S131, grinding the bore of a hardened ring, with diamond dressing and probe measuring.", "u": "machine-internal-grinder.html"},
