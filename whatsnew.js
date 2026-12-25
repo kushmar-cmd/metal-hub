@@ -8,9 +8,10 @@
   "d": "2026-12-25",
   "g": [
    {
-    "he": "6 דגמים שנבנו מחדש",
-    "en": "6 rebuilt models",
+    "he": "7 דגמים שנבנו מחדש",
+    "en": "7 rebuilt models",
     "items": [
+     {"he": "משחזת עגולה חיצונית: דגם תלת-ממדי חדש לפי ⁦STUDER S33⁩, עם יישור האבן ביהלום, השחזות צלילה והשחזה אורכית, ניצוצות ונוזל קירור, והחלפת חלק בין המרכזים", "en": "External cylindrical grinder: a new 3D model after the STUDER S33, with diamond dressing, plunge and traverse grinding, sparks and coolant, and a part change between centres", "u": "machine-cyl-grinder.html"},
      {"he": "משחזת שטוחה CNC: דגם תלת-ממדי חדש לפי Okamoto ACC-63DX, עם ניצוצות ונוזל קירור, יישור האבן ביהלום והחלפת חלק על השולחן המגנטי.", "en": "CNC surface grinder: a new 3D model after the Okamoto ACC-63DX, with sparks and coolant, diamond dressing of the wheel and a part change on the magnetic chuck.", "u": "machine-surface-grinder.html"},
      {
       "he": "מחרטה אוטומטית רב-צירית: דגם תלת-ממדי חדש לפי INDEX MS52-6, עם אחד עשר תומכי כלים בצורת V סביב שישה מוטות. נוספו קידוח רוחבי בציר C וספינדל נגדי מתנדנד שמעבד את הצד השני של החלק. אפשר להזיז ביד תומך כלים ואת הספינדל המתנדנד. יש גם גרסה קלה",
