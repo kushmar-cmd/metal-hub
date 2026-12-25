@@ -8,9 +8,14 @@
   "d": "2026-12-25",
   "g": [
    {
-    "he": "דגם שנבנה מחדש",
-    "en": "A rebuilt model",
+    "he": "2 דגמים שנבנו מחדש",
+    "en": "2 rebuilt models",
     "items": [
+     {
+      "he": "מחרטת שוויץ: דגם תלת-ממדי חדש לפי Star SR-20RIV, עם שער הכלים שסביב תותב ההנחיה. נוספו שני שלבים: קדח בזווית ביחידה שעל ציר B, ועיבוד הצד האחורי ביחידה של 8 כלים. אפשר להזיז את שער הכלים ואת ראש הציר ביד. יש גם גרסה קלה",
+      "en": "Swiss-type lathe: a new 3D model after the Star SR-20RIV, with the gantry of tools around the guide bushing. Two stages were added: a hole at an angle with the B-axis unit, and work on the back side at the 8-spindle unit. The gantry and the headstock can be moved by hand. A light version is available too",
+      "u": "machine-swiss.html"
+     },
      {
       "he": "מחרטה עם שני ספינדלים ושני צריחים ב-9 צירים: דגם תלת-ממדי חדש לפי Nakamura-Tome WY-150. שני הצריחים חורטים יחד ומכרסמים שני שטחים בבת אחת, הספינדל השני לוקח את החלק, והצד האחורי נגמר בזמן שהמוט מתקדם. אפשר להזיז את הצריח העליון ביד. יש גם גרסה קלה",
       "en": "9-axis lathe with two spindles and two turrets: a new 3D model after the Nakamura-Tome WY-150. Both turrets turn together and mill two flats at once, the second spindle takes the part, and its back is finished while the bar is fed. The upper turret can be moved by hand. A light version is available too",
