@@ -8,9 +8,10 @@
   "d": "2026-12-25",
   "g": [
    {
-    "he": "14 דגמים שנבנו מחדש",
-    "en": "14 rebuilt models",
+    "he": "15 דגמים שנבנו מחדש",
+    "en": "15 rebuilt models",
     "items": [
+     {"he": "מכונת EDM שיקוע: דגם תלת-ממדי חדש לפי ⁦CHMER CM 323C⁩, עם מילוי שמן, חספוס בקפיצות שטיפה וגימור באורביט.", "en": "Sinker EDM: a new 3D model after the CHMER CM 323C, with oil filling, roughing with flushing jumps and orbit finishing.", "u": "machine-sinker-edm.html"},
      {"he": "מכונת EDM חוט: דגם תלת-ממדי חדש לפי ⁦FANUC ROBOCUT α-C400iC⁩, עם חיתוך פתח מלבני ופתח בזווית, השחלה אוטומטית והוצאת הליבות.", "en": "Wire EDM: a new 3D model after the FANUC ROBOCUT α-C400iC, cutting a rectangular and a tapered opening, with automatic threading and core removal.", "u": "machine-wire-edm.html"},
      {"he": "משחזת פנים: דגם תלת-ממדי חדש לפי ⁦STUDER S131⁩, עם השחזת קדח בטבעת מוקשה, יישור גלגל ביהלום ומדידה בגשש.", "en": "Internal grinder: a new 3D model after the STUDER S131, grinding the bore of a hardened ring, with diamond dressing and probe measuring.", "u": "machine-internal-grinder.html"},
      {"he": "משחזת קואורדינטות: דגם תלת-ממדי חדש לפי ⁦Moore 450⁩, עם השחזת קדחים בלוח תבנית מוקשה, איתור מרכז במחוון והשוואה עם ובלי תיקון שחיקה.", "en": "Jig grinder: a new 3D model after the Moore 450, grinding the holes of a hardened die plate, with indicator centring and a wear compensation comparison.", "u": "machine-jig-grinder.html"},
