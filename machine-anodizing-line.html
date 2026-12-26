@@ -3166,7 +3166,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · PRETREAT","ניקוי, איכול, שט
     const camMoving = stepCam(all, calm);
     draw();
     const jogMoving = jog && JKEYS.some((key) => q[key] !== jogT[key]);
-    const busy = Boolean(oneShot) || (running && !jog && !apart) || (jog && JOGRUN && !apart) || jogMoving || exBusy() || camMoving || camMoves;
+    const busy = Boolean(oneShot) || (running && !jog && !apart) || jogMoving || exBusy() || camMoving || camMoves;
     if (busy) settle9 = 40; else settle9--;
     frame = visible && (busy || settle9 > 0) ? requestAnimationFrame(tick) : 0;
     if (!frame) SND.quiet();
