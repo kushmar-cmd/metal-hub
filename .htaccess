@@ -1,17 +1,22 @@
 # ============================================
-# 301 Redirect: kushmar.com/metal/* -> metal.kushmar.com/*
-# Place this file as .htaccess INSIDE the /metal/ folder
-# (the one accessible via kushmar.com/metal/)
+# The main address is https://metal-hub.net/ (this folder; public_html/.htaccess on the server maps the domain here).
+# Old addresses (metal.kushmar.com, kushmar.com/metal/) and www are redirected page by page.
+# Keep these rules: without them old links and search results break.
 # ============================================
 RewriteEngine On
 
-# Only redirect when accessed via the MAIN domain (kushmar.com / www.kushmar.com)
-# This condition is critical: without it, if metal.kushmar.com shares the
-# SAME physical folder, this rule would also fire for metal.kushmar.com itself
-# and cause an infinite redirect loop.
-RewriteCond %{HTTP_HOST} ^kushmar\.com$ [NC,OR]
-RewriteCond %{HTTP_HOST} ^www\.kushmar\.com$ [NC]
-RewriteRule ^(.*)$ https://metal.kushmar.com/$1 [R=301,L]
+# Old addresses and www -> the same page on metal-hub.net.
+# /mcp and /.well-known/ stay: clients may POST to /mcp, and SSL renewal uses /.well-known/.
+RewriteCond %{HTTP_HOST} ^(www\.)?kushmar\.com$ [NC,OR]
+RewriteCond %{HTTP_HOST} ^metal\.kushmar\.com$ [NC,OR]
+RewriteCond %{HTTP_HOST} ^www\.metal-hub\.net$ [NC]
+RewriteCond %{REQUEST_URI} !^/(mcp/?$|\.well-known/)
+RewriteRule ^(.*)$ https://metal-hub.net/$1 [R=302,L]
+
+# metal-hub.net/metal/... -> metal-hub.net/... (one address per page)
+RewriteCond %{HTTP_HOST} ^metal-hub\.net$ [NC]
+RewriteCond %{THE_REQUEST} \s/metal[/?\s]
+RewriteRule ^(.*)$ https://metal-hub.net/$1 [R=302,L]
 
 # ============================================
 # Agent readiness (llms.txt, Markdown, MCP)
