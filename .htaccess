@@ -11,12 +11,12 @@ RewriteCond %{HTTP_HOST} ^(www\.)?kushmar\.com$ [NC,OR]
 RewriteCond %{HTTP_HOST} ^metal\.kushmar\.com$ [NC,OR]
 RewriteCond %{HTTP_HOST} ^www\.metal-hub\.net$ [NC]
 RewriteCond %{REQUEST_URI} !^/(mcp/?$|\.well-known/)
-RewriteRule ^(.*)$ https://metal-hub.net/$1 [R=302,L]
+RewriteRule ^(.*)$ https://metal-hub.net/$1 [R=301,L]
 
 # metal-hub.net/metal/... -> metal-hub.net/... (one address per page)
 RewriteCond %{HTTP_HOST} ^metal-hub\.net$ [NC]
 RewriteCond %{THE_REQUEST} \s/metal[/?\s]
-RewriteRule ^(.*)$ https://metal-hub.net/$1 [R=302,L]
+RewriteRule ^(.*)$ https://metal-hub.net/$1 [R=301,L]
 
 # ============================================
 # Agent readiness (llms.txt, Markdown, MCP)
