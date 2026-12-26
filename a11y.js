@@ -1,4 +1,4 @@
-/*! METAL HUB - Accessibility toolbar (a11y.js) v1.0 - metal.kushmar.com
+/*! METAL HUB - Accessibility toolbar (a11y.js) v1.0 - metal-hub.net
  *  Self-contained (no dependencies). Every mode is opt-in: until a visitor turns
  *  something on, the page looks and behaves exactly as before. The only default
  *  additions are the floating button, a statement link in the footer, and

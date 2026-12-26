@@ -64,10 +64,10 @@ gh workflow run link-check.yml --ref main
 
 ## עבודה במקביל ודומיינים (metal-hub.net)
 
-האתר מוגש גם מ-`metal.kushmar.com` וגם מ-`metal-hub.net`, וכמה שיחות עובדות על המאגר במקביל.
+הדומיין הראשי הוא `metal-hub.net`, והכתובת הישנה `metal.kushmar.com` רק מפנה אליו, וכמה שיחות עובדות על המאגר במקביל.
 
 - **לפני שמתחילים, וגם רגע לפני ה-push:** `git pull` מ-`main`. אסור `push --force`. בהתנגשות לא דורסים: לוקחים את הגרסה החדשה ומבצעים עליה את השינוי מחדש. תבניות מעתיקים רק מדפים עדכניים שבמאגר.
 - **קישורים לדפים באתר:** תמיד יחסיים לשורש (`/machines.html`, `/en/glossary.html`). לא כותבים `https://metal.kushmar.com/...` או `https://metal-hub.net/...` בתוך `<a href>` או ב-`location.href`.
-- **תגיות SEO** (canonical, hreflang, og:url, og:image, JSON-LD) ו-`sitemap.xml`: כתובת מלאה, עם אותו דומיין שמופיע כרגע ב-canonical של `index.html`. לא מחליפים דומיין בלי בקשה מפורשת.
+- **תגיות SEO** (canonical, hreflang, og:url, og:image, JSON-LD) ו-`sitemap.xml`: כתובת מלאה, תמיד `https://metal-hub.net`.
 - **`.htaccess` והגדרות הדומיין:** לא משנים ולא יוצרים בלי בקשה מפורשת.
 - **אחרי ההעלאה:** מוודאים שהפריסה ב-GitHub Actions הצליחה, ובודקים את הדף ב-`metal-hub.net` בעברית ובאנגלית: הלוגו, מעבר השפה והקישורים נשארים ב-`metal-hub.net`.

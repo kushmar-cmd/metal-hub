@@ -6590,7 +6590,7 @@ function exportBomPDF(){
     <div class="s-box"><div class="s-label">Average per Item</div><div class="s-val">${(total/fullBomItems.length).toFixed(0)} ₪</div></div>
     ${totalW?`<div class="s-box"><div class="s-label">Total Weight</div><div class="s-val">${(totalW/1000).toFixed(3)} kg</div></div>`:''}
   </div>
-  <div class="footer">METAL HUB | metal.kushmar.com | generated ${new Date().toLocaleString('en-US')}</div>
+  <div class="footer">METAL HUB | metal-hub.net | generated ${new Date().toLocaleString('en-US')}</div>
   <scr'+'ipt>window.onload=()=>setTimeout(()=>window.print(),300)</scr'+'ipt>
   </body></html>`);
   w.document.close();

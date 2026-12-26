@@ -1,7 +1,7 @@
 <?php
 /*
  * METAL HUB - read-only MCP server (Streamable HTTP transport, stateless, JSON responses).
- * Endpoint: https://metal.kushmar.com/mcp  (rewritten to this file in .htaccess)
+ * Endpoint: https://metal-hub.net/mcp  (rewritten to this file in .htaccess)
  * Described by /.well-known/mcp/server-card.json
  *
  * Tools:
@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 const SERVER_NAME    = 'metal-hub';
 const SERVER_VERSION = '1.0.0';
-const BASE_URL       = 'https://metal.kushmar.com';
+const BASE_URL       = 'https://metal-hub.net';
 const PROTOCOLS      = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 
 header('Access-Control-Allow-Origin: *');

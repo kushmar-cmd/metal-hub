@@ -92,7 +92,7 @@ jobs:
           FAIL=0
           for f in "${PRE}videos/$FOLDER"/*.mp4; do
             n="$(basename "$f")"; size="$(stat -c %s "$f")"
-            live="$(curl -sI --max-time 60 "https://metal.kushmar.com/${PRE}videos/$FOLDER/$n" | tr -d '\r' | awk 'tolower($1)=="content-length:"{print $2}' | tail -1)"
+            live="$(curl -sI --max-time 60 "https://metal-hub.net/${PRE}videos/$FOLDER/$n" | tr -d '\r' | awk 'tolower($1)=="content-length:"{print $2}' | tail -1)"
             if [ "$live" = "$size" ]; then echo "ok    $n"; else echo "::error::Live file differs or is missing: $n (repo $size, live ${live:-none})"; FAIL=1; fi
           done
           exit $FAIL

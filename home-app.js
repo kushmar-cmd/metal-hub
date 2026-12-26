@@ -6585,7 +6585,7 @@ function exportBomPDF(){
     <div class="s-box"><div class="s-label">ממוצע לפריט</div><div class="s-val">${(total/fullBomItems.length).toFixed(0)} ₪</div></div>
     ${totalW?`<div class="s-box"><div class="s-label">משקל כולל</div><div class="s-val">${(totalW/1000).toFixed(3)} ק"ג</div></div>`:''}
   </div>
-  <div class="footer">METAL HUB | metal.kushmar.com | נוצר ${new Date().toLocaleString('he-IL')}</div>
+  <div class="footer">METAL HUB | metal-hub.net | נוצר ${new Date().toLocaleString('he-IL')}</div>
   <scr'+'ipt>window.onload=()=>setTimeout(()=>window.print(),300)</scr'+'ipt>
   </body></html>`);
   w.document.close();

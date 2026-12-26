@@ -18,7 +18,7 @@
 import collections, glob, html, json, os, re, socket, ssl, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 SKIP = re.compile(r'youtube\.com|youtu\.be|kushmar\.com|fonts\.g|wa\.me')
-UA = 'Mozilla/5.0 (compatible; METAL HUB source link check; +https://metal.kushmar.com)'
+UA = 'Mozilla/5.0 (compatible; METAL HUB source link check; +https://metal-hub.net)'
 GAP, LIMIT, START = 1.0, 40 * 60, time.time()
 
 def links():

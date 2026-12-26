@@ -10,16 +10,16 @@
     "version": "1.0.0"
   },
   "description": "Read-only search over METAL HUB, a Hebrew/English mechanical engineering knowledge portal: engineering materials, glossary, GD&T, tolerances, threads, welding, heat treatment and machining.",
-  "websiteUrl": "https://metal.kushmar.com/",
-  "documentationUrl": "https://metal.kushmar.com/llms.txt",
-  "iconUrl": "https://metal.kushmar.com/favicon-192.png",
-  "endpoint": "https://metal.kushmar.com/mcp",
+  "websiteUrl": "https://metal-hub.net/",
+  "documentationUrl": "https://metal-hub.net/llms.txt",
+  "iconUrl": "https://metal-hub.net/favicon-192.png",
+  "endpoint": "https://metal-hub.net/mcp",
   "transport": {
     "type": "streamable-http",
-    "endpoint": "https://metal.kushmar.com/mcp"
+    "endpoint": "https://metal-hub.net/mcp"
   },
   "remotes": [
-    { "type": "streamable-http", "url": "https://metal.kushmar.com/mcp" }
+    { "type": "streamable-http", "url": "https://metal-hub.net/mcp" }
   ],
   "capabilities": {
     "tools": { "listChanged": false }

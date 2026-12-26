@@ -24,8 +24,11 @@ def topics():
     return [json.loads(l.strip().rstrip(',').replace("'", '"'))[0] for l in s[i:j].strip().splitlines() if l.strip()]
 
 
+ORIGIN = re.compile(r'https://(metal\.kushmar\.com|metal-hub\.net)')   # a domain change is not a content change
+
+
 def clean(line):
-    return SPAN.sub('', VER.sub('?v=', line))
+    return ORIGIN.sub('', SPAN.sub('', VER.sub('?v=', line)))
 
 
 def meaningful(diff):
