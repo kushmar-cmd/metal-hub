@@ -11,6 +11,7 @@
     "he": "דגמי מכונות שנבנו מחדש",
     "en": "Rebuilt machine models",
     "items": [
+     {"he": "יציקה צנטריפוגלית: דגם תלת-ממדי במקום הציור האיזומטרי, עם תבנית על גלגלים, עגלת יציקה, מצקת ושליפת היציקה.", "en": "Centrifugal casting: a 3D model replaces the isometric drawing, with a mold on wheels, a pouring cart, a ladle and extraction of the casting.", "u": "machine-centrifugal-casting.html"},
      {"he": "ארון התזה: דגם תלת-ממדי במקום הציור האיזומטרי, עם אקדח על זרוע מתכווננת, שולחן מסתובב וקולט אבק.", "en": "Blast cabinet: a 3D model replaces the isometric drawing, with a gun on an adjustable bracket, a turntable and a dust collector.", "u": "machine-blast-cabinet.html"},
      {"he": "קו השחרה: דגם תלת-ממדי במקום הציור האיזומטרי, של קו אוטומטי עם מנוף מתוכנת שטובל מתלה עם חלקים בשבעה מכלים.", "en": "Black oxide line: a 3D model replaces the isometric drawing, an automatic line where a programmable hoist dips a rack of parts into seven tanks.", "u": "machine-black-oxide-line.html"},
      {"he": "מסור סרט אוטומטי: דגם תלת-ממדי במקום הציור האיזומטרי, עם ראש מסור על שני עמודים, מלחצי הזנה, מגלש לחלקים וארון בקרה.", "en": "Automatic band saw: a 3D model replaces the isometric drawing, with the saw head on two columns, the shuttle vise, the chute for the pieces and the control cabinet.", "u": "machine-band-saw.html"},
