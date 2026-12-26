@@ -11,6 +11,7 @@
     "he": "דגמי מכונות שנבנו מחדש",
     "en": "Rebuilt machine models",
     "items": [
+     {"he": "מכונת בדיקת מתיחה: דגם תלת-ממדי חדש לפי ⁦ZwickRoell AllroundLine⁩, עם דגימה שנמתחת עד שבר, מד התארכות, עקומת מאמץ-עיבור ומדידת מודול אלסטיות.", "en": "Tensile testing machine: a new 3D model after the ZwickRoell AllroundLine, with a specimen pulled to fracture, an extensometer, the stress-strain curve and the modulus of elasticity.", "u": "machine-tensile-testing-machine.html"},
      {"he": "מכונת מדידה (CMM): דגם תלת-ממדי חדש לפי ⁦ZEISS CONTURA⁩, עם כיול גשוש על כדור ייחוס, מדידת קדח וגובה, החלפת גשוש וקיזוז רדיוס הכדור.", "en": "Coordinate measuring machine (CMM): a new 3D model after the ZEISS CONTURA, with probe qualification on a reference sphere, bore and height measurement, a stylus change and ball radius compensation.", "u": "machine-cmm.html"},
      {"he": "מרכז מדידת גלגלי שיניים: דגם תלת-ממדי חדש לפי ⁦Klingelnberg P 26⁩, עם גשוש שנוגע בפני השן, מדידת פרופיל, קו שן ופסיעה, והחלפת חרט.", "en": "Gear measuring center: a new 3D model after the Klingelnberg P 26, with a tracer touching the flank, profile, lead and pitch measurement, and a stylus change.", "u": "machine-gear-measuring-center.html"},
      {"he": "מכונת חריצה (Slotting): דגם תלת-ממדי חדש לפי ⁦CAMS 250 1ACT⁩, עם חריץ שנחתך בקדח, רכזת שקופה כשהכלי בתוכה וחלון הגדלה.", "en": "Slotting machine: a new 3D model after the CAMS 250 1ACT, cutting a keyway in a bore, with a see-through hub while the tool is inside and a magnifier.", "u": "machine-slotting.html"},
