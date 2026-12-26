@@ -11,6 +11,7 @@
     "he": "דגמי מכונות שנבנו מחדש",
     "en": "Rebuilt machine models",
     "items": [
+     {"he": "קו ציפוי אבקה: דגם תלת-ממדי במקום הציור האיזומטרי, עם תא ריסוס, אקדחים, תנור מנהרה ומסוע עילי.", "en": "Powder coating line: a 3D model replaces the isometric drawing, with the spray booth, the guns, the tunnel oven and the overhead conveyor.", "u": "machine-powder-coating.html"},
      {"he": "תא ציפוי PVD: דגם תלת-ממדי במקום הציור האיזומטרי, עם קתודות בדלת, קרוסלת כלים וחלון הגדלה על הציפוי.", "en": "PVD coating unit: a 3D model replaces the isometric drawing, with cathodes in the door, a tool carousel and a magnifier on the coating.", "u": "machine-pvd-coating.html"},
      {"he": "קו ציפוי גלווני (ניקל, כרום, אבץ): דגם תלת-ממדי במקום הציור האיזומטרי, עם אמבטים, אנודות, מנוף וחלון הגדלה על השכבה.", "en": "Electroplating line (nickel, chromium, zinc): a 3D model replaces the isometric drawing, with tanks, anodes, a hoist and a magnifier on the deposit.", "u": "machine-electroplating-line.html"},
      {"he": "יציקה צנטריפוגלית: דגם תלת-ממדי במקום הציור האיזומטרי, עם תבנית על גלגלים, עגלת יציקה, מצקת ושליפת היציקה.", "en": "Centrifugal casting: a 3D model replaces the isometric drawing, with a mold on wheels, a pouring cart, a ladle and extraction of the casting.", "u": "machine-centrifugal-casting.html"},
