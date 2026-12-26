@@ -3362,7 +3362,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · T01","Roughing two pockets: in on a ram
     return jog || !status.op ? "jog" : status.op === "N30" ? "front" : status.op === "N40" ? "side" : status.op === "N50" && q.a < -20 && q.c > -135 ? (q.c > -45 ? "side" : "front") : "work";
   }
   let camKey = "";
-  function fit3() { const r = stage.getBoundingClientRect(), W9 = Math.round(r.width), H9 = Math.round(r.height); if (W9 < 2 || H9 < 2 || (W9 === cam[2] && H9 === cam[3])) return; cam[2] = W9; cam[3] = H9; if (M3) M3.size(W9, H9); }
+  function fit3() { const r = stage.getBoundingClientRect(), W9 = Math.round(r.width), H9 = Math.round(r.height); if (W9 < 2 || H9 < 2 || (W9 === cam[2] && H9 === cam[3])) return; cam[2] = W9; cam[3] = H9; lensSize(); if (M3) M3.size(W9, H9); }
   function stepCam(dt, calm) {
     const f = calm || !dt ? 1 : 1 - Math.exp(-dt / 0.5);
     fit3(); frameDt += dt; const moving = camMoves;
