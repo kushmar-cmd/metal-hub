@@ -11,6 +11,7 @@
     "he": "דגמי מכונות שנבנו מחדש",
     "en": "Rebuilt machine models",
     "items": [
+     {"he": "קו פסיבציה לנירוסטה: דגם תלת-ממדי במקום הציור האיזומטרי, עם שבעה מכלים, טרנספורטר שמעביר סל חלקים, מסועים וחלון הגדלה על פני המתכת.", "en": "Stainless steel passivation line: a 3D model replaces the isometric drawing, with seven tanks, a transporter carrying a basket of parts, conveyors and a magnifier on the metal surface.", "u": "machine-passivation-line.html"},
      {"he": "קו ציפוי המרה: דגם תלת-ממדי במקום הציור האיזומטרי, עם שלושה מכלים, משטחי גלילים שיורדים לאמבט, מסועים וסל חלקים.", "en": "Chromate conversion line: a 3D model replaces the isometric drawing, with three tanks, roller platforms that lower into the bath, conveyors and a basket of parts.", "u": "machine-conversion-coating-line.html"},
      {"he": "קו צביעה רטובה: דגם תלת-ממדי במקום הציור האיזומטרי, עם תא ריסוס עם וילון מים, תא אידוי, תנור ייבוש ומסוע עילי.", "en": "Wet paint line: a 3D model replaces the isometric drawing, with the water-curtain spray booth, the flash-off booth, the curing oven and the overhead conveyor.", "u": "machine-wet-paint-line.html"},
      {"he": "קו ציפוי אבקה: דגם תלת-ממדי במקום הציור האיזומטרי, עם תא ריסוס, אקדחים, תנור מנהרה ומסוע עילי.", "en": "Powder coating line: a 3D model replaces the isometric drawing, with the spray booth, the guns, the tunnel oven and the overhead conveyor.", "u": "machine-powder-coating.html"},
