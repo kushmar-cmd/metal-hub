@@ -11,6 +11,7 @@
     "he": "דגמי מכונות שנבנו מחדש",
     "en": "Rebuilt machine models",
     "items": [
+     {"he": "מדפסת מתכת בקרן אלקטרונים (EBM): דגם תלת-ממדי במקום הציור האיזומטרי, לפי Spectra L, עם תא ואקום, מגרפה, מגן חום, מכל בנייה חתוך, פירוק להרכבות וחלון הגדלה", "en": "Electron beam metal printer (EBM): a 3D model replaces the isometric drawing, after the Spectra L, with the vacuum chamber, rake, heat shield, cut-open build tank, exploded view and magnifier", "u": "machine-ebm-powder-bed.html"},
      {"he": "מכונה היברידית (DED וכרסום): דגם תלת-ממדי במקום הציור האיזומטרי, עם ארון המכונה ומזין האבקה, שולחן נוטה ומסתובב, החלפה בין ראש הלייזר לכלי כרסום, פירוק להרכבות וחלון הגדלה", "en": "Hybrid machine (DED and milling): a 3D model replaces the isometric drawing, with the machine and powder feeder, a swivel rotary table, the swap between laser head and milling tool, an exploded view and a magnifier", "u": "machine-ded-hybrid.html"},
      {"he": "מדפסת מתכת (L-PBF): דגם תלת-ממדי במקום הציור האיזומטרי, עם ארון המכונה והמסנן, תא תהליך חתוך, מורח ולייזר, חלק שגדל שכבה אחר שכבה, פירוק להרכבות וחלון הגדלה של אמבט ההתכה", "en": "Metal 3D printer (L-PBF): a 3D model replaces the isometric drawing, with the machine and filter cabinets, a cut-away process chamber, recoater and laser, a part growing layer by layer, an exploded view and a magnifier on the melt pool", "u": "machine-metal-3d-printer.html"}
     ]
