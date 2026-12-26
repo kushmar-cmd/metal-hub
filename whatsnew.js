@@ -11,6 +11,7 @@
     "he": "דגמי מכונות שנבנו מחדש",
     "en": "Rebuilt machine models",
     "items": [
+     {"he": "מסור סרט אוטומטי: דגם תלת-ממדי במקום הציור האיזומטרי, עם ראש מסור על שני עמודים, מלחצי הזנה, מגלש לחלקים וארון בקרה.", "en": "Automatic band saw: a 3D model replaces the isometric drawing, with the saw head on two columns, the shuttle vise, the chute for the pieces and the control cabinet.", "u": "machine-band-saw.html"},
      {"he": "מכונת איזון דינמי לרוטורים: דגם תלת-ממדי במקום הציור האיזומטרי, עם מגן נפתח, רוטור, הינע רצועה, משקולות תיקון וארון בקרה.", "en": "Dynamic balancing machine: a 3D model replaces the isometric drawing, with a sliding guard, the rotor, the belt drive, correction weights and the control cabinet.", "u": "machine-balancing-machine.html"},
      {"he": "קו אנודייז אוטומטי: דגם תלת-ממדי במקום הציור האיזומטרי, עם אמבטים, מנוף ומתלה פרופילים, וחלון הגדלה על השכבה.", "en": "Automatic anodizing line: a 3D model replaces the isometric drawing, with tanks, a hoist, a rack of profiles and a magnifier on the coating.", "u": "machine-anodizing-line.html"},
      {"he": "זרוע מדידה ניידת: דגם תלת-ממדי חדש לפי ⁦Hexagon Absolute Arm⁩, עם מדידת מישור וקדחים, החלפת גשוש וקיזוז רדיוס הכדור.", "en": "Portable measuring arm: a new 3D model after the Hexagon Absolute Arm, with plane and hole measurement, a probe change and ball radius compensation.", "u": "machine-measuring-arm.html"},
