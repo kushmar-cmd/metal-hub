@@ -11,6 +11,7 @@
     "he": "דגמי מכונות שנבנו מחדש",
     "en": "Rebuilt machine models",
     "items": [
+     {"he": "זרוע מדידה ניידת: דגם תלת-ממדי חדש לפי ⁦Hexagon Absolute Arm⁩, עם מדידת מישור וקדחים, החלפת גשוש וקיזוז רדיוס הכדור.", "en": "Portable measuring arm: a new 3D model after the Hexagon Absolute Arm, with plane and hole measurement, a probe change and ball radius compensation.", "u": "machine-measuring-arm.html"},
      {"he": "מד חספוס וקונטור: דגם תלת-ממדי חדש לפי ⁦Mitutoyo FORMTRACER Avant⁩, עם מדידת קונטור בחרט, החלפת גלאי ומדידת חספוס.", "en": "Contour and roughness tester: a new 3D model after the Mitutoyo FORMTRACER Avant, with contour tracing, a detector change and roughness measurement.", "u": "machine-contour-roughness-tester.html"},
      {"he": "מקרן פרופילים: דגם תלת-ממדי חדש לפי ⁦Mitutoyo PJ-A3010F-100⁩, עם צל החלק על המסך, מיקוד, מדידת קצוות וזווית והחלפת עדשה.", "en": "Profile projector: a new 3D model after the Mitutoyo PJ-A3010F-100, with the part shadow on the screen, focusing, edge and angle measurement and a lens change.", "u": "machine-profile-projector.html"},
      {"he": "בודק קשיות Rockwell: דגם תלת-ממדי חדש לפי ⁦Mitutoyo HR-530⁩, עם כוח מקדים וכוח מלא, קריאת HRC מתוך עומק החדירה, החלפת חודר והשוואת חלק רך לחלק קשה.", "en": "Rockwell hardness tester: a new 3D model after the Mitutoyo HR-530, with the preliminary and total forces, the HRC reading from the depth, an indenter change and a soft piece against a hardened one.", "u": "machine-rockwell-hardness-tester.html"},
