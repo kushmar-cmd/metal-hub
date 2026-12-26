@@ -1,4 +1,4 @@
-# METAL HUB: daily check that the live site matches the repo, and that the deploy state file is in place.
+# METAL HUB: gentle daily check (about 2 requests a second; a fast run triggered a Hostinger traffic restriction) that the live site matches the repo, and that the deploy state file is in place.
 # Fails (and GitHub reports the failure) when any file differs, is missing, or the state file is gone.
 name: Live site check
 
@@ -14,7 +14,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout (without videos)
         uses: actions/checkout@v4
@@ -31,7 +31,7 @@ jobs:
           import hashlib, os, re, subprocess, sys, time, urllib.parse, urllib.request, urllib.error
           from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as FutTimeout
           START = time.time()
-          TOTAL_LIMIT = 15 * 60     # stop waiting after 15 minutes and report what did not answer
+          TOTAL_LIMIT = 35 * 60     # stop waiting after 35 minutes and report what did not answer
           REQ_LIMIT = 90            # wall-clock limit for one download (urlopen's timeout is per read, so a slow trickle never trips it)
           def log(msg):
               print(f'[{int(time.time() - START):4d}s] {msg}', flush=True)
@@ -62,6 +62,7 @@ jobs:
                       err = str(e); time.sleep(5)
               return 'ERR ' + err, b''
           def check(path):
+              time.sleep(1)   # keep the load on the hosting low
               status, body = get(path)
               if path in FORBIDDEN:
                   return None if status == 403 else f'{path}: expected 403, got {status}'
@@ -72,7 +73,7 @@ jobs:
           st, _ = get('.ftp-deploy-sync-state.json')
           log(f'Deploy state file: {st}. Checking {len(files)} files against {BASE}')
           problems = []
-          ex = ThreadPoolExecutor(12)
+          ex = ThreadPoolExecutor(2)
           futs = {ex.submit(check, f): f for f in files}
           done = 0
           try:
