@@ -5,6 +5,18 @@
 (function () {
   var WN = [
  {
+  "d": "2026-12-28",
+  "g": [
+   {
+    "he": "דגמי מכונות שנבנו מחדש",
+    "en": "Rebuilt machine models",
+    "items": [
+     {"he": "מסור סרט אנכי בתלת־ממד: הלהב רץ על שני גלגלים וחותך מוט לשניים, הדלתות נפתחות להחלפת להב, ורואים מה קורה כשהמוביל גבוה מדי", "en": "Vertical band saw in 3D: the band runs over two wheels and cuts a bar in two, the doors open for a band change, and you see what happens when the guide is too high", "u": "machine-vertical-band-saw.html"}
+    ]
+   }
+  ]
+ },
+ {
   "d": "2026-12-27",
   "g": [
    {
@@ -12,10 +24,6 @@
     "en": "Search understands more words",
     "u": "explore.html",
     "items": [
-     {"he": "מסור דיסק קר בתלת־ממד: מוט יורד מהמחסן, נתפס ונחתך לחלקים, והשארית נופלת לקופסה נפרדת", "en": "Cold saw in 3D: a bar comes off the magazine, is clamped and cut into pieces, and the remnant drops into its own box", "u": "machine-cold-saw.html"},
-     {"he": "מקדחת עמוד בתלת־ממד: מרכוז, קידוח והברזת M24, ורואים את הכלי בתוך בלוק שקוף", "en": "Pillar drill in 3D: centring, drilling and tapping M24, with the tool seen inside a see-through block", "u": "machine-pillar-drill.html"},
-     {"he": "מכונת קידוח עמוק בתלת־ממד: מקדח תותח קודח 360 מ\"מ בפלטה שקופה, עם תותב הובלה ותומכים", "en": "Gun drilling machine in 3D: a gun drill goes 360 mm deep into a see-through plate, with a guide bushing and whip guides", "u": "machine-gun-drilling.html"},
-     {"he": "מכונת סימון בלייזר בתלת־ממד: הקרן כותבת טקסט ומספר סידורי, ובחלון ההגדלה רואים איך הפולסים חופפים", "en": "Laser marking machine in 3D: the beam writes text and a serial number, and the magnifier shows how the pulses overlap", "u": "machine-laser-marking.html"},
      {"he": "אפשר לחפש במילים של הסדנה, בתעתיק ובאנגלית: אנודייז מוביל לאילגון, רימר למרחיב, אורינג לטבעת O, וכך גם מאות מילים נוספות. זה עובד בחיפוש החכם, בהצעות שמתחת לשורת החיפוש ובמילון", "en": "Search with workshop words and other names: circlip leads to Retaining Ring, viton to Fluoroelastomer, alodine to Chromate Conversion Coating, and hundreds more. It works in the smart search, in the suggestions under the search box and in the glossary", "u": "explore.html"},
      {"he": "פרקים מקורסי הווידאו מופיעים עכשיו בתוצאות החיפוש, וכל אחד נפתח ישר בפרק הנכון", "en": "Video course chapters now show up in the search results, and each one opens at the right chapter", "u": "explore.html"}
     ]
@@ -24,6 +32,17 @@
     "he": "כתובת חדשה לאתר",
     "en": "A new address for the site",
     "items": [
+     {"he": "METAL HUB עבר לכתובת ⁦metal-hub.net⁩. קישורים לכתובת הקודמת ⁦metal.kushmar.com⁩ מובילים לכאן אוטומטית. אם התקנתם את האפליקציה, התקינו אותה מחדש מהכתובת החדשה", "en": "METAL HUB has moved to metal-hub.net. Links to the previous address, metal.kushmar.com, lead here automatically. If you installed the app, install it again from the new address"}
+    ]
+   },
+   {
+    "he": "דגמי מכונות שנבנו מחדש",
+    "en": "Rebuilt machine models",
+    "items": [
+     {"he": "מסור דיסק קר בתלת־ממד: מוט יורד מהמחסן, נתפס ונחתך לחלקים, והשארית נופלת לקופסה נפרדת", "en": "Cold saw in 3D: a bar comes off the magazine, is clamped and cut into pieces, and the remnant drops into its own box", "u": "machine-cold-saw.html"},
+     {"he": "מקדחת עמוד בתלת־ממד: מרכוז, קידוח והברזת M24, ורואים את הכלי בתוך בלוק שקוף", "en": "Pillar drill in 3D: centring, drilling and tapping M24, with the tool seen inside a see-through block", "u": "machine-pillar-drill.html"},
+     {"he": "מכונת קידוח עמוק בתלת־ממד: מקדח תותח קודח 360 מ\"מ בפלטה שקופה, עם תותב הובלה ותומכים", "en": "Gun drilling machine in 3D: a gun drill goes 360 mm deep into a see-through plate, with a guide bushing and whip guides", "u": "machine-gun-drilling.html"},
+     {"he": "מכונת סימון בלייזר בתלת־ממד: הקרן כותבת טקסט ומספר סידורי, ובחלון ההגדלה רואים איך הפולסים חופפים", "en": "Laser marking machine in 3D: the beam writes text and a serial number, and the magnifier shows how the pulses overlap", "u": "machine-laser-marking.html"},
      {"he": "עמדת אלקטרופוליש בתלת־ממד: פלטה יורדת לאמבט, הפסגות מתמוססות והמשטח נעשה חלק ומבריק", "en": "Electropolishing station in 3D: a plate goes into the tank, the peaks dissolve and the surface turns smooth and bright", "u": "machine-electropolishing.html"},
      {"he": "תא Shot Peening רובוטי בתלת־ממד: ירי כדוריות על חלקים מסתובבים, רצועת Almen ומערכת החזרת הכדורים", "en": "Robotic shot peening cell in 3D: peening rotating parts, Almen strip and shot recovery", "u": "machine-shot-peening.html"},
      {"he": "מכונת גימור ויברציה בתלת־ממד: קערה טבעתית על קפיצים, המדיה משחיקה את החלקים, והפרדה בנפה", "en": "Vibratory finishing machine in 3D: ring bowl on springs, media working the parts, and screen separation", "u": "machine-vibratory-finishing.html"},
@@ -41,13 +60,6 @@
      {"he": "מכבש אקסטרוזיה: דגם תלת-ממדי במקום הציור האיזומטרי, לפי קו ⁦1000⁩ טון של Jinrong, עם טעינת הבילט, שיחול הפרופיל, חיתוך השארית וקונטיינר שקוף כשהוא מלא", "en": "Extrusion press: a 3D model replaces the isometric drawing, after a Jinrong 1000-ton line, with billet loading, extrusion, butt shearing and a container that turns see-through when full", "u": "machine-extrusion-press.html"},
      {"he": "מגלגלת הברגות: דגם תלת-ממדי במקום הציור האיזומטרי, לפי ⁦Zhongyu Z28-80B⁩, עם הזנה מהמחסנית, שתי גלגלות, ההברגה שנוצרת והמוט שנופל לארגז", "en": "Thread rolling machine: a 3D model replaces the isometric drawing, after the Zhongyu Z28-80B, with feeding from the hopper, two dies, the thread forming and the rod dropping into the bin", "u": "machine-thread-rolling.html"},
      {"he": "מכופפת צינורות: דגם תלת-ממדי במקום הציור האיזומטרי, לפי ⁦Cansa CNC38 R3⁩, עם טעינה מהמחסנית, שלושה כיפופים והחלק שיוצא אל הארגז", "en": "Tube bender: a 3D model replaces the isometric drawing, after the Cansa CNC38 R3, with loading from the magazine, three bends and the part leaving into the bin", "u": "machine-tube-bender.html"},
-     {"he": "METAL HUB עבר לכתובת ⁦metal-hub.net⁩. קישורים לכתובת הקודמת ⁦metal.kushmar.com⁩ מובילים לכאן אוטומטית. אם התקנתם את האפליקציה, התקינו אותה מחדש מהכתובת החדשה", "en": "METAL HUB has moved to metal-hub.net. Links to the previous address, metal.kushmar.com, lead here automatically. If you installed the app, install it again from the new address"}
-    ]
-   },
-   {
-    "he": "דגמי מכונות שנבנו מחדש",
-    "en": "Rebuilt machine models",
-    "items": [
      {"he": "מכבש חישול: דגם תלת-ממדי במקום הציור האיזומטרי, לפי ⁦Zhengxi Yz14S⁩, עם מתכת שממלאת את התבנית ותבניות שקופות בזמן המכה", "en": "Forging press: a 3D model replaces the isometric drawing, after the Zhengxi Yz14S, with metal filling the die and dies that turn transparent during the blow", "u": "machine-forging-press.html"},
      {"he": "מכונת הזרקת פלסטיק: דגם תלת-ממדי במקום הציור האיזומטרי, לפי ⁦Haitian Mars⁩, עם צילינדר חתוך ובורג שמסתובב ונסוג, חלק שנוצר בתבנית שקופה, פירוק להרכבות וחלון הגדלה", "en": "Injection moulding machine: a 3D model replaces the isometric drawing, after the Haitian Mars series, with a cut barrel and a screw that turns and retracts, a part forming in a see-through mould, an exploded view and a magnifier", "u": "machine-injection-molding.html"},
      {"he": "מכונת יציקת לחץ: דגם תלת-ממדי במקום הציור האיזומטרי, לפי ⁦YIZUMI HII⁩, עם זרועות toggle, שרוול הזרקה חתוך, מתכת שנראית דרך התבנית, פירוק להרכבות וחלון הגדלה", "en": "Die casting machine: a 3D model replaces the isometric drawing, after the YIZUMI HII series, with toggle links, a cut shot sleeve, metal seen through the die, an exploded view and a magnifier", "u": "machine-die-casting.html"},
