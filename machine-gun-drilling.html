@@ -3023,7 +3023,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · POSITION X","המגלשה נעה בצי
 
   const lensPs = () => D.hx0 - 2 - q.hx, lensPk = () => { const r = L.resultOf(q.rpm, q.f, q.p), d = Math.max(0, lensPs()) * U; if (sm.ph === "retract") return 0; if (wk.v === "CHIP PACK") return 1; return r.v === "CHIP PACK" ? Math.max(0, Math.min(1, (d / r.depth - 0.35) / 0.65)) : 0; };
   const LENS = {
-    get corner() { return lensW < 600 ? "tr" : "tl"; }, lead: () => [Math.min(6, q.hx - D.drill.len), q.uy, ZA],
+    corner: "tl", lead: () => [Math.min(6, q.hx - D.drill.len), q.uy, ZA],
     key: () => [sm.ph, sm.msg, q.hx.toFixed(2), q.cb.toFixed(2), wk.on, wk.v, q.p.toFixed(0), wk.swap || 0, wk.on ? (clock * 30).toFixed(0) : 0].join(),
     cap: () => {
       const dp = Math.max(0, lensPs()) * U, d = "\u2066" + dp.toFixed(0) + " mm · " + q.p.toFixed(0) + " bar\u2069", pk = lensPk();
