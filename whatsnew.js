@@ -11,6 +11,7 @@
     "he": "כתובת חדשה לאתר",
     "en": "A new address for the site",
     "items": [
+     {"he": "יחידת בדיקת דליפות בהליום בתלת־ממד: טעינה, שאיבת התא, מילוי הליום ומדידה", "en": "Helium leak testing unit in 3D: loading, pump-down, helium filling and measurement", "u": "machine-helium-leak-test.html"},
      {"he": "תא מבחן לחץ הידרוסטטי בתלת־ממד: טעינת צינור, מילוי, לחץ הוכחה וקריעה", "en": "Hydrostatic burst test chamber in 3D: loading a pipe, filling, proof pressure and rupture", "u": "machine-hydrostatic-burst-test.html"},
      {"he": "סורק CT תעשייתי בתלת־ממד: טעינה דרך הדלת, סריקה בסיבוב ושחזור חתך עם נקבוביות", "en": "Industrial CT in 3D: loading through the door, a rotating scan and a reconstructed slice with pores", "u": "machine-industrial-ct.html"},
      {"he": "ספסל בדיקה בחלקיקים מגנטיים בתלת־ממד: טעינת הציר, שני מגנוטים וסדקים שזוהרים באור UV-A", "en": "Magnetic particle bench in 3D: loading the shaft, two shots and cracks glowing under UV-A", "u": "machine-magnetic-particle-bench.html"},
