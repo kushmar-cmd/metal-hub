@@ -11,6 +11,7 @@
     "he": "כתובת חדשה לאתר",
     "en": "A new address for the site",
     "items": [
+     {"he": "מכונת flow forming: דגם תלת-ממדי שרואים בו את הדופן מידקקת והצינור מתארך", "en": "Flow forming machine: a 3D model where the wall thins and the tube grows", "u": "machine-flow-forming.html"},
      {"he": "תא MIM: דגם תלת-ממדי של הוצאת מקשר וסינטור, שרואים בו את החלק מתכווץ", "en": "MIM cell: a 3D model of debinding and sintering, where you watch the part shrink", "u": "machine-mim.html"},
      {"he": "קו יציקת חול: דגם תלת-ממדי של מכונת תבניות אנכית, שרשרת התבניות, המזיגה והניעור", "en": "Sand casting line: a 3D model of a vertical moulding machine, the mould string, pouring and shake-out", "u": "machine-sand-casting-line.html"},
      {"he": "יציקה בשעווה נעלמת: דגם תלת-ממדי של תא ציפוי עם רובוט, מכל תרחיף, חול וקרוסלת ייבוש", "en": "Investment casting: a 3D model of a shell-coating cell with a robot, slurry tank, stucco and drying carousel", "u": "machine-investment-casting.html"},
