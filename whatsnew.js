@@ -11,6 +11,7 @@
     "he": "כתובת חדשה לאתר",
     "en": "A new address for the site",
     "items": [
+     {"he": "קו יציקת חול: דגם תלת-ממדי של מכונת תבניות אנכית, שרשרת התבניות, המזיגה והניעור", "en": "Sand casting line: a 3D model of a vertical moulding machine, the mould string, pouring and shake-out", "u": "machine-sand-casting-line.html"},
      {"he": "יציקה בשעווה נעלמת: דגם תלת-ממדי של תא ציפוי עם רובוט, מכל תרחיף, חול וקרוסלת ייבוש", "en": "Investment casting: a 3D model of a shell-coating cell with a robot, slurry tank, stucco and drying carousel", "u": "machine-investment-casting.html"},
      {"he": "מכונת יציקה רציפה: דגם תלת-ממדי עם צריח מצקות, תבנית, קשת קירור וחיתוך בילטים", "en": "Continuous caster: a 3D model with a ladle turret, mould, cooling arc and billet cutting", "u": "machine-continuous-casting.html"},
      {"he": "מכבש אקסטרוזיה: דגם תלת-ממדי במקום הציור האיזומטרי, לפי קו ⁦1000⁩ טון של Jinrong, עם טעינת הבילט, שיחול הפרופיל, חיתוך השארית וקונטיינר שקוף כשהוא מלא", "en": "Extrusion press: a 3D model replaces the isometric drawing, after a Jinrong 1000-ton line, with billet loading, extrusion, butt shearing and a container that turns see-through when full", "u": "machine-extrusion-press.html"},
