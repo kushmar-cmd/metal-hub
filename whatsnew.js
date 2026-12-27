@@ -12,6 +12,7 @@
     "en": "Search understands more words",
     "u": "explore.html",
     "items": [
+     {"he": "מקדחת עמוד בתלת־ממד: מרכוז, קידוח והברזת M24, ורואים את הכלי בתוך בלוק שקוף", "en": "Pillar drill in 3D: centring, drilling and tapping M24, with the tool seen inside a see-through block", "u": "machine-pillar-drill.html"},
      {"he": "מכונת קידוח עמוק בתלת־ממד: מקדח תותח קודח 360 מ\"מ בפלטה שקופה, עם תותב הובלה ותומכים", "en": "Gun drilling machine in 3D: a gun drill goes 360 mm deep into a see-through plate, with a guide bushing and whip guides", "u": "machine-gun-drilling.html"},
      {"he": "מכונת סימון בלייזר בתלת־ממד: הקרן כותבת טקסט ומספר סידורי, ובחלון ההגדלה רואים איך הפולסים חופפים", "en": "Laser marking machine in 3D: the beam writes text and a serial number, and the magnifier shows how the pulses overlap", "u": "machine-laser-marking.html"},
      {"he": "אפשר לחפש במילים של הסדנה, בתעתיק ובאנגלית: אנודייז מוביל לאילגון, רימר למרחיב, אורינג לטבעת O, וכך גם מאות מילים נוספות. זה עובד בחיפוש החכם, בהצעות שמתחת לשורת החיפוש ובמילון", "en": "Search with workshop words and other names: circlip leads to Retaining Ring, viton to Fluoroelastomer, alodine to Chromate Conversion Coating, and hundreds more. It works in the smart search, in the suggestions under the search box and in the glossary", "u": "explore.html"},
