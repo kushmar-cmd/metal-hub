@@ -11,6 +11,7 @@
     "he": "כתובת חדשה לאתר",
     "en": "A new address for the site",
     "items": [
+     {"he": "מגלגלת הברגות: דגם תלת-ממדי במקום הציור האיזומטרי, לפי ⁦Zhongyu Z28-80B⁩, עם הזנה מהמחסנית, שתי גלגלות, ההברגה שנוצרת והמוט שנופל לארגז", "en": "Thread rolling machine: a 3D model replaces the isometric drawing, after the Zhongyu Z28-80B, with feeding from the hopper, two dies, the thread forming and the rod dropping into the bin", "u": "machine-thread-rolling.html"},
      {"he": "מכופפת צינורות: דגם תלת-ממדי במקום הציור האיזומטרי, לפי ⁦Cansa CNC38 R3⁩, עם טעינה מהמחסנית, שלושה כיפופים והחלק שיוצא אל הארגז", "en": "Tube bender: a 3D model replaces the isometric drawing, after the Cansa CNC38 R3, with loading from the magazine, three bends and the part leaving into the bin", "u": "machine-tube-bender.html"},
      {"he": "METAL HUB עבר לכתובת ⁦metal-hub.net⁩. קישורים לכתובת הקודמת ⁦metal.kushmar.com⁩ מובילים לכאן אוטומטית. אם התקנתם את האפליקציה, התקינו אותה מחדש מהכתובת החדשה", "en": "METAL HUB has moved to metal-hub.net. Links to the previous address, metal.kushmar.com, lead here automatically. If you installed the app, install it again from the new address"}
     ]
