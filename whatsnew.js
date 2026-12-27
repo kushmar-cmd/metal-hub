@@ -8,6 +8,13 @@
   "d": "2026-12-27",
   "g": [
    {
+    "he": "כתובת חדשה לאתר",
+    "en": "A new address for the site",
+    "items": [
+     {"he": "METAL HUB עבר לכתובת ⁦metal-hub.net⁩. קישורים לכתובת הקודמת ⁦metal.kushmar.com⁩ מובילים לכאן אוטומטית. אם התקנתם את האפליקציה, התקינו אותה מחדש מהכתובת החדשה", "en": "METAL HUB has moved to metal-hub.net. Links to the previous address, metal.kushmar.com, lead here automatically. If you installed the app, install it again from the new address"}
+    ]
+   },
+   {
     "he": "דגמי מכונות שנבנו מחדש",
     "en": "Rebuilt machine models",
     "items": [
