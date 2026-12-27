@@ -3224,7 +3224,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · הנחת מוט","מוט עובר מש�
   }
   // N20 · the upper guide comes down to 10 mm above the bar; the band speed is set; start
   function* opSet() {
-    gc("guide", { g: (q.g * 10).toFixed(0) });
+    gc("guide", { g: ((jog ? q.g : START.g) * 10).toFixed(0) });
     if (q.g > START.g + 0.01 && !jog) yield* move({ g: START.g }, 0.8);
     yield* wait(0.4);
     gc("speed", { v: q.v.toFixed(0), f: fpm() });
