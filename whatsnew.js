@@ -11,6 +11,7 @@
     "he": "כתובת חדשה לאתר",
     "en": "A new address for the site",
     "items": [
+     {"he": "מערכת בדיקה אולטרסונית בטבילה: דגם תלת-ממדי שרואים בו את הגשש סורק במים ואת מפת הפגמים נבנית", "en": "Ultrasonic immersion tank: a 3D model where the probe scans in water and the flaw map builds up", "u": "machine-ultrasonic-immersion-tank.html"},
      {"he": "מכונת flow forming: דגם תלת-ממדי שרואים בו את הדופן מידקקת והצינור מתארך", "en": "Flow forming machine: a 3D model where the wall thins and the tube grows", "u": "machine-flow-forming.html"},
      {"he": "תא MIM: דגם תלת-ממדי של הוצאת מקשר וסינטור, שרואים בו את החלק מתכווץ", "en": "MIM cell: a 3D model of debinding and sintering, where you watch the part shrink", "u": "machine-mim.html"},
      {"he": "קו יציקת חול: דגם תלת-ממדי של מכונת תבניות אנכית, שרשרת התבניות, המזיגה והניעור", "en": "Sand casting line: a 3D model of a vertical moulding machine, the mould string, pouring and shake-out", "u": "machine-sand-casting-line.html"},
