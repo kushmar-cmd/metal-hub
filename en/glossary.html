@@ -190,6 +190,23 @@ fetch('glossary_en.json?v=17').then(r=>r.json()).then(d=>{
   filterG();
 }).catch(e=>console.error('glossary load failed',e));
 
+// other names of the same thing (search-syn.js): hardcoat finds Hard Anodizing
+function synNames(q){
+  var out=[];
+  q=q.trim();
+  if(q.length<2)return out;
+  (window.MH_SYN||[]).forEach(function(g){
+    var L=g.map(function(w){return w.toLowerCase()});
+    if(L.some(function(w){return w===q||(q.length>=4&&w.indexOf(q)===0)}))out=out.concat(L);
+  });
+  return out;
+}
+function nameHit(t,q,syn){
+  var n=[t.he||'',t.en||'',t.abbr||''].join(' | ').toLowerCase();
+  if(n.indexOf(q)>=0)return true;
+  n=' '+n.replace(/[^a-z0-9\u05d0-\u05ea"'\/-]+/g,' ')+' ';
+  return syn.some(function(w){return n.indexOf(' '+w+' ')>=0});
+}
 function filterG(){
   var gcDiv0=document.getElementById('gcats');
   if(gcDiv0) gcDiv0.style.display='';
@@ -212,7 +229,11 @@ function filterG(){
   }
   var items=GLOSSARY;
   if(gActiveCat!=='All')items=items.filter(function(t){return t.cat===gActiveCat});
-  if(q)items=items.filter(function(t){return t.en.toLowerCase().indexOf(q)>=0||(t.abbr&&t.abbr.toLowerCase().indexOf(q)>=0)||t.def.toLowerCase().indexOf(q)>=0});
+  if(q){
+    var syn=synNames(q),qt=q.trim(),same=[],byName=[],byText=[];
+    items.forEach(function(t){if([t.he,t.en,t.abbr].some(function(x){x=(x||'').toLowerCase();return x&&(x===qt||syn.indexOf(x)>=0)}))same.push(t);else if(nameHit(t,q,syn))byName.push(t);else if(t.def.toLowerCase().indexOf(q)>=0)byText.push(t);});
+    items=same.concat(byName,byText);
+  }
   var gc=document.getElementById('gcount');
   if(gc)gc.textContent=items.length+' of '+GLOSSARY.length+' terms';
   if(!items.length){gl.innerHTML='<div style="color:var(--muted);padding:16px">No terms found</div>';return;}
@@ -306,8 +327,9 @@ function toggleTheme(){
 })();
 
 </script>
+<script src="/search-syn.js?v=1" defer></script>
 <script src="/analytics.js" defer></script>
-<script src="/menu.js?v=13" defer></script><script src="/gsearch.js?v=4" defer></script>
+<script src="/menu.js?v=13" defer></script><script src="/gsearch.js?v=5" defer></script>
 <script src="/en/search.js?v=42" defer></script>
 <script src="/a11y.js?v=6" defer></script>
 <script src="/a11y-fix.js?v=8" defer></script>

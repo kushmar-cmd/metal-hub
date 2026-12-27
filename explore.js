@@ -43,13 +43,13 @@
       pl: { RM: 'Tensile strength', Rp0: 'Yield strength', HB: 'Hardness HB', E: 'Modulus E', A: 'Elongation', rho: 'Density', '\u03c1': 'Density' }
     };
     var L2 = HE ? {
-      gItem: 'בעמודי האתר', openDos: 'פתח תיק נושא', inGloss: 'פתח במילון', expandAll: 'הצג את כל ההרחבות', collapseAll: 'סגור את כל ההרחבות',
+      gCh: 'פרקים בקורסי הווידאו', chSub: function (c, n) { return 'קורס ' + c + ' · פרק ' + n + ' (נפתח בלשונית חדשה)'; }, gItem: 'בעמודי האתר', openDos: 'פתח תיק נושא', inGloss: 'פתח במילון', expandAll: 'הצג את כל ההרחבות', collapseAll: 'סגור את כל ההרחבות',
       dPre: 'כדאי להכיר קודם', dPreS: 'מושגים שההגדרה נשענת עליהם', dSim: 'מושגים קשורים', dSimS: 'לחץ על מושג כדי לקרוא עליו כאן',
       dNext: 'הצעד הבא', dNextS: 'מושגים שנשענים על המושג הזה', dItems: 'בעמודי האתר', dItemsS: 'טבלאות, ערכים ופרטים מהעמודים המקצועיים',
       dMats: 'חומרים קשורים', dMatsS: '', dTools: 'כלים, עמודים וסרטונים', dCat: 'עוד בקטגוריה: ', dCatS: function (n) { return '(' + n + ' מושגים)'; },
       dTerms: 'מושגים מהמילון', dTermsS: 'ההגדרות שמסבירות את הפריט', dSame: 'עוד באותו נושא', openPage: 'פתח בעמוד באתר', quick: 'תשובה מהירה'
     } : {
-      gItem: 'On the site pages', openDos: 'Open topic file', inGloss: 'Open in glossary', expandAll: 'Show all expansions', collapseAll: 'Hide all expansions',
+      gCh: 'Video course chapters', chSub: function (c, n) { return c + ' course · chapter ' + n + ' (opens in a new tab)'; }, gItem: 'On the site pages', openDos: 'Open topic file', inGloss: 'Open in glossary', expandAll: 'Show all expansions', collapseAll: 'Hide all expansions',
       dPre: 'Good to know first', dPreS: 'concepts the definition relies on', dSim: 'Related concepts', dSimS: 'click a concept to read about it here',
       dNext: 'Next step', dNextS: 'concepts that build on this one', dItems: 'On the site pages', dItemsS: 'tables, values and details from the topic pages',
       dMats: 'Related materials', dMatsS: '', dTools: 'Tools, pages and videos', dCat: 'More in category: ', dCatS: function (n) { return '(' + n + ' concepts)'; },
@@ -162,6 +162,29 @@
 
     /* ---------- index ---------- */
     var DOCS = [];
+    /* names that mean the same thing (search-syn.js): a doc whose name holds one of a group's words is found by the others too.
+       sf = other names of the doc's whole name, sp = other names of a part of it, s1 / s2 = their words (from one-word / longer names) */
+    var SYNG = (window.MH_SYN || []).map(function (g) { var o = []; g.forEach(function (x) { var n = norm(x); if (n && o.indexOf(n) < 0) { o.push(n); } }); return o; });
+    var SYNI = {};   /* first word of each name -> [group number, name], so a doc is compared only with names that can match it */
+    SYNG.forEach(function (g, gi) { g.forEach(function (w) { var f = w.split(' ')[0]; (SYNI.hasOwnProperty(f) ? SYNI[f] : (SYNI[f] = [])).push([gi, w]); }); });
+    function addSyn(d, names) {
+      var hit = {};   /* group number -> 2 whole name, 1 part of it */
+      d.sf = []; d.sp = []; d.s1 = []; d.s2 = [];
+      names.forEach(function (a) {
+        var pa = ' ' + a + ' ';
+        a.split(' ').forEach(function (t) {
+          if (SYNI.hasOwnProperty(t)) { SYNI[t].forEach(function (e) { if (a === e[1]) { hit[e[0]] = 2; } else if (!hit[e[0]] && pa.indexOf(' ' + e[1] + ' ') >= 0) { hit[e[0]] = 1; } }); }
+        });
+      });
+      Object.keys(hit).forEach(function (gi) {
+        var g = SYNG[gi], full = hit[gi] === 2;
+        g.forEach(function (w) {
+          var t = w.split(' '); (full ? d.sf : d.sp).push(w);
+          if (t.length === 1) { if (d.s1.indexOf(w) < 0) { d.s1.push(w); } }
+          else { t.forEach(function (x) { if (x.length > 1 && d.s2.indexOf(x) < 0) { d.s2.push(x); } }); }
+        });
+      });
+    }
     function useOf(det) { var m = /<b>(?:\u05e9\u05d9\u05de\u05d5\u05e9|Use|Uses|Applications?)[^<]*:<\/b>\s*([^<]*)/i.exec(det || ''); return m ? m[1] : ''; }
     function addDoc(d) {
       d.an = d.aliases.map(norm).filter(Boolean);
@@ -169,6 +192,7 @@
       d.st = norm(d.secondary || '').split(' ').filter(Boolean);
       d.tx = ' ' + norm(d.text || '') + ' ';
       d.us = d.use ? ' ' + norm(d.use) + ' ' : '';
+      if (d.type !== 'cat' && d.type !== 'vid') { addSyn(d, d.type === 'mat' ? d.an.concat(norm(d.secondary)) : d.an); }
       DOCS.push(d);
     }
     MATS.forEach(function (m, i) {
@@ -183,6 +207,22 @@
     ITEMS.forEach(function (it, i) { addDoc({ type: 'item', ref: i, aliases: [it.he, it.en].concat(it.al ? String(it.al).split(' ') : []), secondary: it.cat, text: (it.def || '') + ' ' + (it.kw || ''), boost: it.al ? 25 : 0, nt: norm(HE ? it.he : it.en).split(' ').filter(Boolean) }); });
     CALCS.forEach(function (c, i) { addDoc({ type: 'calc', ref: i, aliases: [c.t], secondary: CTABS[c.s] || '', text: c.d || '' }); });
     VIDS.forEach(function (v, i) { if (v.heOnly && !HE) { return; } addDoc({ type: 'vid', ref: i, aliases: [v.he, v.en].concat(v.kw.split(' ')), secondary: '', text: '' }); });
+
+    /* every course chapter is a result of its own: found by its titles, its keywords (VCH) and their other names, and opens the course at that chapter */
+    var CHS = [];
+    VK.forEach(function (k, vi) {
+      var v = VIDS[vi]; if (!v || (v.heOnly && !HE)) { return; }
+      VCH[k].forEach(function (c) {
+        CHS.push({ v: vi, n: c[0], t: HE ? c[1] : c[2], u: v.u[HE ? 0 : 1] + (k === 'gdt' ? '#' : '#ch=') + c[0] });
+        addDoc({ type: 'ch', ref: CHS.length - 1, key: k + ':' + c[0], aliases: [c[1], c[2]], secondary: '', text: '' });
+        var d = DOCS[DOCS.length - 1], kws = c[3].map(function (x) { return norm(x.replace(/\*$/, '')); }).filter(Boolean);
+        addSyn(d, d.an.concat(kws));
+        kws.forEach(function (w) {
+          d.sf.push(w); if (w.indexOf(' ') < 0) { d.s1.push(w); } else { w.split(' ').forEach(function (x) { if (x.length > 1) { d.s2.push(x); } }); }
+        });
+        d.kw = kws; d.cw = norm(v.he + ' ' + v.en + ' ' + v.kw).split(' ');
+      });
+    });
 
     /* bilingual expansion learned from the glossary itself (Hebrew <-> English <-> abbreviation) */
     var EXP = {}, EXPP = {};
@@ -233,7 +273,7 @@
     function setOf(map, words, val) { words.split(' ').forEach(function (w) { var n = norm(w); if (n) { map[n] = val === undefined ? 1 : val; } }); }
     var STOP = {}, HINT = {}, EQW = {}, DESIG = {}, CMPSEP = {}, MORE = {}, LESS = {}, PROPW = {};
     setOf(STOP, '\u05de\u05d4 \u05de\u05d9 \u05d0\u05d9\u05da \u05dc\u05de\u05d4 \u05d0\u05d9\u05d6\u05d4 \u05d0\u05d9\u05d6\u05d5 \u05d0\u05d9\u05e4\u05d4 \u05db\u05de\u05d4 \u05e9\u05dc \u05e2\u05dc \u05e2\u05dd \u05d1\u05d9\u05df \u05d0\u05ea \u05d6\u05d4 \u05d6\u05d5 \u05d6\u05d0\u05ea \u05d4\u05d5\u05d0 \u05d4\u05d9\u05d0 \u05d4\u05dd \u05dc\u05d9 \u05d0\u05e0\u05d9 \u05d9\u05e9 \u05d4\u05d0\u05dd \u05d0\u05d5 \u05d2\u05dd \u05db\u05dc \u05dc\u05e4\u05d9 \u05d0\u05dd \u05d0\u05d1\u05dc \u05db\u05d9 \u05e6\u05e8\u05d9\u05da \u05d0\u05e4\u05e9\u05e8 \u05d1\u05d5\u05d7\u05e8\u05d9\u05dd \u05d1\u05d5\u05d7\u05e8 \u05dc\u05d1\u05d7\u05d5\u05e8 \u05d4\u05d1\u05d3\u05dc \u05d4\u05d4\u05d1\u05d3\u05dc \u05d4\u05e9\u05d5\u05d5\u05d4 what whats how is are the of for a an to and or in on which between difference best can do does i my with be compare');
-    setOf(HINT, '\u05d7\u05d5\u05de\u05e8 \u05d7\u05d5\u05de\u05e8\u05d9\u05dd material materials', 'mat'); setOf(HINT, '\u05de\u05d5\u05e0\u05d7 \u05de\u05d5\u05e0\u05d7\u05d9\u05dd term terms', 'term'); setOf(HINT, '\u05de\u05d7\u05e9\u05d1\u05d5\u05df \u05de\u05d7\u05e9\u05d1\u05d5\u05e0\u05d9\u05dd calculator calculators calc \u05d7\u05d9\u05e9\u05d5\u05d1 \u05d7\u05e9\u05d1 calculate calculation compute', 'calc'); setOf(HINT, '\u05e1\u05e8\u05d8\u05d5\u05df \u05e1\u05e8\u05d8\u05d5\u05e0\u05d9\u05dd video videos \u05e7\u05d5\u05e8\u05e1 course', 'vid');
+    setOf(HINT, '\u05d7\u05d5\u05de\u05e8 \u05d7\u05d5\u05de\u05e8\u05d9\u05dd material materials', 'mat'); setOf(HINT, '\u05de\u05d5\u05e0\u05d7 \u05de\u05d5\u05e0\u05d7\u05d9\u05dd term terms', 'term'); setOf(HINT, '\u05de\u05d7\u05e9\u05d1\u05d5\u05df \u05de\u05d7\u05e9\u05d1\u05d5\u05e0\u05d9\u05dd calculator calculators calc \u05d7\u05d9\u05e9\u05d5\u05d1 \u05d7\u05e9\u05d1 calculate calculation compute', 'calc'); setOf(HINT, '\u05e1\u05e8\u05d8\u05d5\u05df \u05e1\u05e8\u05d8\u05d5\u05e0\u05d9\u05dd video videos \u05e7\u05d5\u05e8\u05e1 course \u05e4\u05e8\u05e7 \u05e4\u05e8\u05e7\u05d9\u05dd chapter chapters', 'vid');
     setOf(EQW, '\u05e9\u05e7\u05d5\u05dc \u05e9\u05e7\u05d5\u05dc\u05d9\u05dd \u05e9\u05e7\u05d9\u05dc\u05d5\u05ea \u05e9\u05e7\u05d5\u05dc\u05d4 equivalent equivalents equal equals equivalence');
     setOf(DESIG, 'din en jis bs astm ams sae aisi iso mil gb uns gost');
     setOf(CMPSEP, '\u05de\u05d5\u05dc vs versus \u05dc\u05e2\u05d5\u05de\u05ea against');
@@ -292,7 +332,20 @@
     }
 
     /* ---------- search ---------- */
-    function tokScore(d, t) {
+    function synScore(d, t) {
+      var b = 0, i, a;
+      if (!d.s1) { return 0; }
+      for (i = 0; i < d.s1.length; i++) {
+        a = d.s1[i]; if (a === t) { return 92; }
+        if (t.length >= 3 && a.indexOf(t) === 0) { b = Math.max(b, 62); }
+        else if (t.length >= 5 && b < 40 && a.charAt(0) === t.charAt(0) && lev(t, a, 1) <= 1) { b = 40; }
+      }
+      for (i = 0; b < 55 && i < d.s2.length; i++) { a = d.s2[i]; if (a === t) { b = 55; } }
+      if (!b && d.cw && d.cw.indexOf(t) >= 0) { b = 20; }   /* the course a chapter belongs to */
+      return b;
+    }
+    function tokScore(d, t) { var s = nameScore(d, t); return s >= 92 ? s : Math.max(s, synScore(d, t)); }
+    function nameScore(d, t) {
       var best = 0, i, a, isNum = /^[0-9.]+$/.test(t);
       for (i = 0; i < d.at.length; i++) {
         a = d.at[i];
@@ -317,15 +370,16 @@
     var WEAK = false;
     function cutResults(out) {
       out.sort(function (a, b) { return b.s - a.s; });
-      if (!WEAK && out.length && out[0].s >= 70) { var cut = Math.max(15, out[0].s * 0.25), kept = out.filter(function (r) { return r.s >= cut; }); kept.hidden = out.length - kept.length; return kept; }
+      var top = 0; out.forEach(function (r) { if (r.d.type !== 'ch') { top = Math.max(top, r.s - (r.sy || 0)); } });   /* chapters and other names do not raise the bar for the rest */
+      if (!WEAK && out.length && out[0].s >= 70) { var cut = Math.max(15, top * 0.25), kept = out.filter(function (r) { return r.s >= cut; }); kept.hidden = out.length - kept.length; return kept; }
       out.hidden = 0; return out;
     }
     function runGroups(groups, soft, hint, onlyType, nq, relaxed) {
-      var softG = soft.map(function (t) { return { alts: alts(t) }; }), out = [], i, d, gi, b, tot, matched, need = relaxed ? Math.max(1, Math.ceil(groups.length * 0.5)) : groups.length, seen = [];
+      var softG = soft.map(function (t) { return { alts: alts(t) }; }), out = [], i, d, gi, b, tot, sy, matched, need = relaxed ? Math.max(1, Math.ceil(groups.length * 0.5)) : groups.length, seen = [];
       for (gi = 0; gi < groups.length; gi++) { seen[gi] = false; }
       for (i = 0; i < DOCS.length; i++) {
         d = DOCS[i]; if (onlyType && d.type !== onlyType) { continue; }
-        tot = 0; matched = 0;
+        tot = 0; matched = 0; sy = 0;
         for (gi = 0; gi < groups.length; gi++) { b = groupBest(d, groups[gi]); if (b > 0) { matched++; tot += b; seen[gi] = true; } else if (!relaxed) { break; } }
         if (matched < need) { continue; }
         if (relaxed) { tot = tot * matched / groups.length; }
@@ -335,7 +389,10 @@
         if (d.nt && d.boost && groups.length && groups.every(function (g) { return g.alts.some(function (a) { return a.length >= 3 && d.nt.some(function (t) { return t.indexOf(a) === 0; }); }); })) { tot += 20; }
         if (hint && d.type === hint) { tot += 150; }
         if (nq && d.an.indexOf(nq) >= 0) { tot += 60; }
-        if (tot > 0) { out.push({ d: d, s: tot }); }
+        else if (nq && d.sf && d.sf.indexOf(nq) >= 0) { tot += 55; sy = 55; }
+        else if (nq && d.sp && d.sp.indexOf(nq) >= 0) { tot += 25; sy = 25; }
+        if (d.type === 'ch') { if (hint === 'vid') { tot += 150; } else if (tot < 40 * groups.length) { continue; } var ki = nq ? d.kw.indexOf(nq) : -1; if (ki >= 0) { tot += Math.max(0, 10 - ki); } }   /* a chapter's first keywords are its main ones */
+        if (tot > 0) { out.push({ d: d, s: tot, sy: sy }); }
       }
       out = relaxed ? (function (o) { o.sort(function (a, b2) { return b2.s - a.s; }); return o.length ? o.filter(function (r) { return r.s >= o[0].s * 0.4; }) : o; })(out) : cutResults(out);
       /* machine models that match by name or search word move up, three at most, after the cut so nothing else is dropped */
@@ -348,7 +405,7 @@
       var res = runGroups(pp.hard.map(function (t) { return { alts: alts(t), t: t }; }), pp.soft, null, 'mat', null, false); return res.length ? res[0].d : null;
     }
     var VOCAB = null;
-    function vocab() { if (VOCAB) { return VOCAB; } VOCAB = {}; DOCS.forEach(function (d) { d.at.forEach(function (t) { if (t.length >= 4 && /^[a-z\u05D0-\u05EA]+$/.test(t)) { VOCAB[t] = (VOCAB[t] || 0) + 1; } }); }); return VOCAB; }
+    function vocab() { if (VOCAB) { return VOCAB; } VOCAB = {}; DOCS.forEach(function (d) { d.at.concat(d.s1 || []).forEach(function (t) { if (t.length >= 4 && /^[a-z\u05D0-\u05EA]+$/.test(t)) { VOCAB[t] = (VOCAB[t] || 0) + 1; } }); }); return VOCAB; }
     function nearest(t) {
       var V = vocab(), best = null, bd = 99, k, d, lim = t.length >= 6 ? 2 : 1;
       for (k in V) { if (V.hasOwnProperty(k) && Math.abs(k.length - t.length) <= lim) { d = lev(t, k, lim); if (d < bd || (d === bd && best && V[k] > V[best])) { bd = d; best = k; } } }
@@ -561,9 +618,9 @@
       h += sect('🧰 ' + L.dTools, '', '<div class="xchips">' + tools + '</div>');
       return h + '</div>';
     }
-    function quickAnswer(i) {
+    function quickAnswer(i, as) {   /* as = the word that was typed, when the glossary uses another name for it */
       var t = GLOS[i];
-      return '<div class="xans"><div class="xnote">' + L.quick + '</div><h3 class="xcmph">📖 ' + esc(HE ? t.he : t.en) + ' <span class="xalt">· ' + esc(HE ? t.en : t.he) + '</span></h3><div class="xansl">' + esc(t.def) + '</div>' +
+      return '<div class="xans"><div class="xnote">' + L.quick + (as ? ' \u00b7 <b>' + esc(as) + '</b> = <b>' + esc(HE ? t.he : t.en) + '</b>' : '') + '</div><h3 class="xcmph">📖 ' + esc(HE ? t.he : t.en) + ' <span class="xalt">· ' + esc(HE ? t.en : t.he) + '</span></h3><div class="xansl">' + esc(t.def) + '</div>' +
         '<div class="xchips" style="margin-top:8px"><button type="button" class="xchip term" data-act="open" data-type="term" data-ref="' + i + '">📚 ' + L.openDos + '</button></div></div>';
     }
     function renderTerm(i) {
@@ -682,17 +739,18 @@
       WEAK = showWeak;
       var R = searchFull(q), box = $('xresults'), st = $('xstatus');
       if (R === null) { box.innerHTML = ''; st.textContent = ''; return; }
-      var html = '', idx = 0, by = { mat: [], term: [], item: [], cat: [], calc: [], vid: [] };
+      var html = '', idx = 0, by = { mat: [], term: [], item: [], cat: [], calc: [], vid: [], ch: [] };
       if (R.answer) { html += R.answer; }
       if (R.mode === 'compare') { html += renderCompare(R.compare.a, R.compare.b); }
       else if (R.mode === 'filter') { html += renderFilter(R.filter); }
       else {
         R.results.forEach(function (r) { (by[r.d.type] || (by[r.d.type] = [])).push(r); });
-        var nq = norm(q).trim(), qa = -1;
+        var nq = norm(q).trim(), qa = -1, qs = '';
         by.term.forEach(function (r) { var g = GLOS[r.d.ref]; if (qa < 0 && nq && [g.he, g.en, g.abbr].some(function (x) { return x && norm(x).trim() === nq; })) { qa = r.d.ref; } });
+        if (qa < 0 && nq) { by.term.forEach(function (r) { if (qa < 0 && r.d.sf.indexOf(nq) >= 0) { qa = r.d.ref; qs = q.trim(); } }); }
         var tops = topicHits(q), topSet = {};
         if (tops.length) { html += '<div class="xgrp"><h3>' + L.gCat + '</h3>'; tops.forEach(function (ci) { topSet[ci] = 1; html += catRow({ ref: ci }, idx++, false); }); html += '</div>'; }
-        if (qa >= 0) { html += quickAnswer(qa); }
+        if (qa >= 0) { html += quickAnswer(qa, qs); }
         var section = function (title, arr, lim, render) {
           if (!arr.length) { return; }
           html += '<div class="xgrp"><h3>' + title + ' <span class="xnote">(' + arr.length + ')</span></h3>';
@@ -702,6 +760,7 @@
         };
         section(L.gMat, by.mat, 6, function (d, ix, hid) { var m = MATS[d.ref]; return '<button type="button" class="xrow' + (hid ? ' xhid' : '') + '" data-act="open" data-type="mat" data-ref="' + d.ref + '" data-idx="' + ix + '"><span class="xic" style="color:' + esc(m.color || '#adb5bd') + '">\u25cf</span><span><span class="xt">' + hl(m.name, q) + '</span><br><span class="xs">' + esc(m.group) + ' \u00b7 <bdi>' + esc((m.props && m.props.RM) || '') + '</bdi></span></span></button>'; });
         section(L.gTerm, by.term, 6, function (d, ix, hid) { var g = GLOS[d.ref], a = HE ? g.he : g.en, b = HE ? g.en : g.he; return '<button type="button" class="xrow' + (hid ? ' xhid' : '') + '" data-act="open" data-type="term" data-ref="' + d.ref + '" data-idx="' + ix + '"><span class="xic">\ud83d\udcd6</span><span><span class="xt">' + hl(a, q) + (learnOf(d.ref) ? ' \ud83d\udca1' : '') + ' <span class="xalt">\u00b7 ' + hl(b, q) + (g.abbr ? ' (' + hl(g.abbr, q) + ')' : '') + '</span></span><br><span class="xs">' + esc(g.cat) + ' \u00b7 ' + esc((g.def || '').slice(0, 70)) + '\u2026</span></span></button>'; });
+        section(L.gCh, by.ch, 3, function (d, ix, hid) { var c = CHS[d.ref], v = VIDS[c.v]; return '<a class="xrow' + (hid ? ' xhid' : '') + '" data-idx="' + ix + '" href="' + c.u + '" target="_blank" rel="noopener"><span class="xic">\ud83c\udfac</span><span><span class="xt">' + hl(c.t, q) + '</span><br><span class="xs">' + L.chSub(esc(HE ? v.he : v.en), c.n) + '</span></span></a>'; });
         section(L.gItem, by.item, 6, function (d, ix, hid) { var it = ITEMS[d.ref]; return '<button type="button" class="xrow' + (hid ? ' xhid' : '') + '" data-act="open" data-type="item" data-ref="' + d.ref + '" data-idx="' + ix + '"><span class="xic">' + esc(it.icon || '\ud83d\udcc4') + '</span><span><span class="xt">' + hl(itemTitle(it), q) + '</span><br><span class="xs">' + pageLabel(it.tab) + (it.def ? ' \u00b7 ' + esc(it.def.slice(0, 90)) : '') + '</span></span></button>'; });
         section(L.gCalc, by.calc, 4, function (d, ix, hid) { var c = CALCS[d.ref]; return '<a class="xrow' + (hid ? ' xhid' : '') + '" data-idx="' + ix + '" href="' + calcUrl(c) + '" target="_blank" rel="noopener"><span class="xic">\ud83e\uddee</span><span><span class="xt">' + hl(c.t, q) + '</span><br><span class="xs">' + esc(CTABS[c.s] || '') + (c.d ? ' \u00b7 ' + esc(c.d) : '') + '</span></span></a>'; });
         section(L.gVid, by.vid, 3, function (d, ix, hid) { var v = VIDS[d.ref]; return '<a class="xrow' + (hid ? ' xhid' : '') + '" data-idx="' + ix + '" href="' + v.u[HE ? 0 : 1] + '" target="_blank" rel="noopener"><span class="xic">\ud83c\udfac</span><span><span class="xt">' + esc(HE ? v.he : v.en) + '</span><br><span class="xs">' + L.vidSub + '</span></span></a>'; });
@@ -767,6 +826,6 @@
       exEl.parentNode.insertBefore(bar, exEl.nextSibling); bar.addEventListener('click', onAct);
     }
     setTimeout(build, 50);
-    window.__mhExploreApi = { chOf: chOf, VCH: VCH, termCtx: termCtx, itemCtx: itemCtx, matCtx: matCtx, ITEMS: ITEMS, REL: REL, learnOf: learnOf, renderItem: renderItem, LEARN: LEARN, learnIds: learnIds, CALCS: CALCS, VIDS: VIDS, CATS: CATS, search: search, searchFull: searchFull, parseQuery: parseQuery, openItem: openItem, build: build, MATS: MATS, GLOS: GLOS, mentionsOf: mentionsOf, isGeneric: isGeneric, similar: similar, vcOf: vcOf };
+    window.__mhExploreApi = { chOf: chOf, VCH: VCH, termCtx: termCtx, itemCtx: itemCtx, matCtx: matCtx, ITEMS: ITEMS, REL: REL, learnOf: learnOf, renderItem: renderItem, LEARN: LEARN, learnIds: learnIds, CALCS: CALCS, VIDS: VIDS, CHS: CHS, DOCS: DOCS, CATS: CATS, search: search, searchFull: searchFull, parseQuery: parseQuery, openItem: openItem, build: build, MATS: MATS, GLOS: GLOS, mentionsOf: mentionsOf, isGeneric: isGeneric, similar: similar, vcOf: vcOf };
   }
 })();
