@@ -12,6 +12,7 @@
     "en": "Search understands more words",
     "u": "explore.html",
     "items": [
+     {"he": "מכונת קידוח עמוק בתלת־ממד: מקדח תותח קודח 360 מ\"מ בפלטה שקופה, עם תותב הובלה ותומכים", "en": "Gun drilling machine in 3D: a gun drill goes 360 mm deep into a see-through plate, with a guide bushing and whip guides", "u": "machine-gun-drilling.html"},
      {"he": "מכונת סימון בלייזר בתלת־ממד: הקרן כותבת טקסט ומספר סידורי, ובחלון ההגדלה רואים איך הפולסים חופפים", "en": "Laser marking machine in 3D: the beam writes text and a serial number, and the magnifier shows how the pulses overlap", "u": "machine-laser-marking.html"},
      {"he": "אפשר לחפש במילים של הסדנה, בתעתיק ובאנגלית: אנודייז מוביל לאילגון, רימר למרחיב, אורינג לטבעת O, וכך גם מאות מילים נוספות. זה עובד בחיפוש החכם, בהצעות שמתחת לשורת החיפוש ובמילון", "en": "Search with workshop words and other names: circlip leads to Retaining Ring, viton to Fluoroelastomer, alodine to Chromate Conversion Coating, and hundreds more. It works in the smart search, in the suggestions under the search box and in the glossary", "u": "explore.html"},
      {"he": "פרקים מקורסי הווידאו מופיעים עכשיו בתוצאות החיפוש, וכל אחד נפתח ישר בפרק הנכון", "en": "Video course chapters now show up in the search results, and each one opens at the right chapter", "u": "explore.html"}
