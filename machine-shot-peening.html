@@ -2647,7 +2647,9 @@ const DATA = {"PROGTEXT":{"N10":["N10 · LOAD","החלקים עולים על ה�
   function tipTo(goal, dt, speed = 150) {
     const d = [goal[0] - q.tx, goal[1] - q.ty, goal[2] - q.tz], n = Math.hypot(d[0], d[1], d[2]);
     if (n < 0.05) { q.tx = goal[0]; q.ty = goal[1]; q.tz = goal[2]; return true; }
-    const s = Math.min(n, speed * dt); q.tx += (d[0] / n) * s; q.ty += (d[1] / n) * s; q.tz += (d[2] / n) * s;
+    const s = Math.min(n, speed * dt); { const bx = D.RB[0], by = D.RB[1], r0 = Math.hypot(q.tx - bx, q.ty - by), r1 = Math.hypot(goal[0] - bx, goal[1] - by), a0 = Math.atan2(q.ty - by, q.tx - bx), a1 = Math.atan2(goal[1] - by, goal[0] - bx);
+      const da = Math.atan2(Math.sin(a1 - a0), Math.cos(a1 - a0)), len = Math.hypot(r1 - r0, (da * (r0 + r1)) / 2, d[2]), k = Math.min(1, (speed * dt) / len), r = r0 + (r1 - r0) * k, a = a0 + da * k;
+      q.tx = bx + r * Math.cos(a); q.ty = by + r * Math.sin(a); q.tz += d[2] * k; }
     return false;
   }
   // the table only turns one way
