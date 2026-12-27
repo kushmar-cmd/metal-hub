@@ -11,6 +11,7 @@
     "he": "כתובת חדשה לאתר",
     "en": "A new address for the site",
     "items": [
+     {"he": "עמדת אלקטרופוליש בתלת־ממד: פלטה יורדת לאמבט, הפסגות מתמוססות והמשטח נעשה חלק ומבריק", "en": "Electropolishing station in 3D: a plate goes into the tank, the peaks dissolve and the surface turns smooth and bright", "u": "machine-electropolishing.html"},
      {"he": "תא Shot Peening רובוטי בתלת־ממד: ירי כדוריות על חלקים מסתובבים, רצועת Almen ומערכת החזרת הכדורים", "en": "Robotic shot peening cell in 3D: peening rotating parts, Almen strip and shot recovery", "u": "machine-shot-peening.html"},
      {"he": "מכונת גימור ויברציה בתלת־ממד: קערה טבעתית על קפיצים, המדיה משחיקה את החלקים, והפרדה בנפה", "en": "Vibratory finishing machine in 3D: ring bowl on springs, media working the parts, and screen separation", "u": "machine-vibratory-finishing.html"},
      {"he": "עמדת בדיקת דליפה בירידת לחץ בתלת־ממד: שתי תחנות, הידוק ואטימה, מדידת ירידת הלחץ וסימון", "en": "Pressure decay leak test stand in 3D: two stations, clamping and sealing, pressure drop measurement and marking", "u": "machine-pressure-decay-leak-test.html"},
