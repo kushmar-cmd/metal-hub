@@ -11,6 +11,7 @@
     "he": "כתובת חדשה לאתר",
     "en": "A new address for the site",
     "items": [
+     {"he": "מכונת גימור ויברציה בתלת־ממד: קערה טבעתית על קפיצים, המדיה משחיקה את החלקים, והפרדה בנפה", "en": "Vibratory finishing machine in 3D: ring bowl on springs, media working the parts, and screen separation", "u": "machine-vibratory-finishing.html"},
      {"he": "עמדת בדיקת דליפה בירידת לחץ בתלת־ממד: שתי תחנות, הידוק ואטימה, מדידת ירידת הלחץ וסימון", "en": "Pressure decay leak test stand in 3D: two stations, clamping and sealing, pressure drop measurement and marking", "u": "machine-pressure-decay-leak-test.html"},
      {"he": "יחידת בדיקת דליפות בהליום בתלת־ממד: טעינה, שאיבת התא, מילוי הליום ומדידה", "en": "Helium leak testing unit in 3D: loading, pump-down, helium filling and measurement", "u": "machine-helium-leak-test.html"},
      {"he": "תא מבחן לחץ הידרוסטטי בתלת־ממד: טעינת צינור, מילוי, לחץ הוכחה וקריעה", "en": "Hydrostatic burst test chamber in 3D: loading a pipe, filling, proof pressure and rupture", "u": "machine-hydrostatic-burst-test.html"},
