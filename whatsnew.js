@@ -11,6 +11,7 @@
     "he": "דגמי מכונות שנבנו מחדש",
     "en": "Rebuilt machine models",
     "items": [
+     {"he": "מסמררת רדיאלית בתלת־ממד: כלי נוטה מתגלגל על קצה המסמרת ומעצב ראש סוגר, והחלק השקוף מראה את המסמרת בפנים", "en": "Radial riveting machine in 3D: a leaning tool rolls on the end of the rivet and forms the closing head, and the see-through part shows the rivet inside", "u": "machine-radial-riveting.html"},
      {"he": "מכבש סרוו להרכבה בלחץ בתלת־ממד: מיסב נלחץ לבית פלדה, ועקומת הכוח על המסך קובעת תקין או פסול", "en": "Servo press-fit station in 3D: a bearing is pressed into a steel housing, and the force curve on the screen decides OK or NOK", "u": "machine-servo-press-fit.html"},
      {"he": "מכבש קלינצ'ינג בתלת־ממד: פונץ' דוחף שני פחים למטריצה והם ננעלים זה בזה, ומחוגה מודדת את עובי התחתית", "en": "Clinching press in 3D: a punch pushes two sheets into a die and they lock together, and a caliper measures the bottom thickness", "u": "machine-clinching-press.html"},
      {"he": "מסור סרט אנכי בתלת־ממד: הלהב רץ על שני גלגלים וחותך מוט לשניים, הדלתות נפתחות להחלפת להב, ורואים מה קורה כשהמוביל גבוה מדי", "en": "Vertical band saw in 3D: the band runs over two wheels and cuts a bar in two, the doors open for a band change, and you see what happens when the guide is too high", "u": "machine-vertical-band-saw.html"}
