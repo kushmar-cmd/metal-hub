@@ -11,6 +11,7 @@
     "he": "כתובת חדשה לאתר",
     "en": "A new address for the site",
     "items": [
+     {"he": "ספסל בדיקה בחלקיקים מגנטיים בתלת־ממד: טעינת הציר, שני מגנוטים וסדקים שזוהרים באור UV-A", "en": "Magnetic particle bench in 3D: loading the shaft, two shots and cracks glowing under UV-A", "u": "machine-magnetic-particle-bench.html"},
      {"he": "מערכת בדיקה אולטרסונית בטבילה: דגם תלת-ממדי שרואים בו את הגשש סורק במים ואת מפת הפגמים נבנית", "en": "Ultrasonic immersion tank: a 3D model where the probe scans in water and the flaw map builds up", "u": "machine-ultrasonic-immersion-tank.html"},
      {"he": "מכונת flow forming: דגם תלת-ממדי שרואים בו את הדופן מידקקת והצינור מתארך", "en": "Flow forming machine: a 3D model where the wall thins and the tube grows", "u": "machine-flow-forming.html"},
      {"he": "תא MIM: דגם תלת-ממדי של הוצאת מקשר וסינטור, שרואים בו את החלק מתכווץ", "en": "MIM cell: a 3D model of debinding and sintering, where you watch the part shrink", "u": "machine-mim.html"},
