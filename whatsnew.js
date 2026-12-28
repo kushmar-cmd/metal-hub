@@ -11,6 +11,7 @@
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [
+     {"he": "מכונת בדיקת עייפות: מוט מסתובב כפוף עד שנוצר סדק, עם פני השבר ודיאגרמת \\u2066S-N\\u2069, בתלת-ממד ובגרסה קלה", "en": "Fatigue tester: a bent bar turns until a crack forms, with the broken face and the S-N diagram, in 3D and in a light version", "u": "machine-fatigue-tester.html"},
      {"he": "מכשיר הלם Charpy בתלת-ממד ובגרסה קלה: פטיש שובר דגימה עם חריץ, והמד מראה כמה אנרגיה נבלעה", "en": "Charpy impact tester in 3D and in a light version: a hammer breaks a notched specimen, and the dial shows the absorbed energy", "u": "machine-charpy-tester.html"},
      {"he": "משחזת הברגות בתלת-ממד ובגרסה קלה: אבן נוטה לזווית הסליל ומשחיזה חלזון של שלוש התחלות", "en": "Thread grinder in 3D and in a light version: a wheel tilts to the helix angle and grinds a worm with three starts", "u": "machine-thread-grinder.html"},
      {"he": "מכונת Power Skiving בתלת-ממד ובגרסה קלה: כלי נטוי מסתובב עם הטבעת וחותך שיניים פנימיות ברצף", "en": "Power skiving machine in 3D and in a light version: a tilted cutter turns with the ring and cuts internal teeth in one continuous motion", "u": "machine-power-skiving.html"},
