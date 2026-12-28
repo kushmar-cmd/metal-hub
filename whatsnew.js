@@ -11,6 +11,7 @@
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [
+     {"he": "מכונת עיבוד בזרימה שוחקת (AFM) בתלת-ממד ובגרסה קלה: משחה שוחקת עוברת דרך קדחים מצטלבים, מורידה גרדים ומחליקה את הדופן", "en": "Abrasive flow machine (AFM) in 3D and in a light version: abrasive media passes through crossing bores, removes burrs and smooths the walls", "u": "machine-abrasive-flow.html"},
      {"he": "מכשיר כיוון כלים (Tool Presetter): מצלמה מודדת אורך, קוטר וזריקה, והשוואה בין קולט שחוק למחזיק כיווץ", "en": "Tool presetter: a camera measures length, diameter and runout, with a comparison of a worn collet and a shrink fit holder", "u": "machine-tool-presetter.html"},
      {"he": "מכשיר מדידת עגוליות ומירכוזיות: מירכוז אוטומטי, סריקת שני קטרים, והשוואה בין זריקה למירכוזיות על שני חלקים", "en": "Roundness and concentricity tester: automatic centering, scanning two diameters, and a comparison of runout and concentricity on two parts", "u": "machine-roundness-tester.html"},
      {"he": "מכונת חיתוך גלגלי שיניים קוניים: ראש חיתוך עם מוטות קרביד, גלגול יוצר, חלוקה משן לשן והשוואה בין חריץ בלי גלגול ועם גלגול", "en": "Bevel gear cutting machine: a cutter head with carbide sticks, the generating roll, indexing from tooth to tooth, and a comparison of a slot without and with the roll", "u": "machine-bevel-gear-cutter.html"},
