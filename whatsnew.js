@@ -11,6 +11,7 @@
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [
+     {"he": "קו בדיקה בנוזל חודר פלואורסצנטי (FPI): שבע תחנות, מהטבילה ועד הסדק שמאיר באור UV-A. תלת־ממד וגרסה קלה", "en": "Fluorescent penetrant inspection line (FPI): seven stations, from the dip to a crack that shines under UV-A light. In 3D, with a light version", "u": "machine-penetrant-inspection.html"},
      {"he": "מכונת ריתוך TIG היקפי: קשת טונגסטן מחברת שני צינורות נירוסטה בסיבוב אחד, עם חוט, ארגון מבפנים ובקרת אורך קשת. תלת־ממד וגרסה קלה", "en": "Circumferential TIG welding machine: a tungsten arc joins two stainless tubes in one turn, with wire, argon inside and arc length control. In 3D, with a light version", "u": "machine-tig-welding.html"}
     ]
    },
