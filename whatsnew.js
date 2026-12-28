@@ -8,6 +8,13 @@
   "d": "2026-12-28",
   "g": [
    {
+    "he": "דגמי מכונות אינטראקטיביים חדשים",
+    "en": "New interactive machine models",
+    "items": [
+     {"he": "מכונת ריתוך TIG היקפי: קשת טונגסטן מחברת שני צינורות נירוסטה בסיבוב אחד, עם חוט, ארגון מבפנים ובקרת אורך קשת. תלת־ממד וגרסה קלה", "en": "Circumferential TIG welding machine: a tungsten arc joins two stainless tubes in one turn, with wire, argon inside and arc length control. In 3D, with a light version", "u": "machine-tig-welding.html"}
+    ]
+   },
+   {
     "he": "דגמי מכונות שנבנו מחדש",
     "en": "Rebuilt machine models",
     "items": [
