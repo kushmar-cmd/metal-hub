@@ -11,6 +11,7 @@
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [
+     {"he": "ספקטרומטר ניצוץ (OES): מגלים ממה המתכת עשויה. שש מתכות להשוואה, ומוט אחד שסומן לא נכון. בתלת-ממד ובגרסה קלה", "en": "Spark OES spectrometer: find out what a metal is made of. Six metals to compare, and one bar that was marked wrong. In 3D and in a light version", "u": "machine-oes-spectrometer.html"},
      {"he": "מערגולת לגלגול פלדה חם: סלאב לוהט עובר הלוך ושוב בין גלילים ויורד מ־\\u2066249\\u2069 ל־\\u206628.6\\u2069 מ\"מ, בתלת-ממד ובגרסה קלה", "en": "Hot rolling mill: a glowing slab moves back and forth between rolls, from 249 down to 28.6 mm, in 3D and in a light version", "u": "machine-hot-rolling-mill.html"},
      {"he": "קו ניקוי אולטרסוני: סל חלקים עובר בין מכלים, ורואים איך בועות מוציאות שמן ושבבים מקדח עיוור, בתלת-ממד ובגרסה קלה", "en": "Ultrasonic cleaning line: a basket of parts moves between tanks, and you see how bubbles get oil and chips out of a blind hole, in 3D and in a light version", "u": "machine-ultrasonic-cleaning-line.html"},
      {"he": "מכונת בדיקת עייפות: מוט מסתובב כפוף עד שנוצר סדק, עם פני השבר ודיאגרמת \\u2066S-N\\u2069, בתלת-ממד ובגרסה קלה", "en": "Fatigue tester: a bent bar turns until a crack forms, with the broken face and the S-N diagram, in 3D and in a light version", "u": "machine-fatigue-tester.html"},
