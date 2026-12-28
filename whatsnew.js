@@ -11,6 +11,7 @@
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [
+     {"he": "מרכז חריטה-כרסום עם מניעת התנגשות: גל עם גלגל שיניים, מעבר לציר הנגדי ובקר שעוצר לפני המגע. אפשר לנסות להתנגש בשליטה ידנית", "en": "Turn-mill center with collision avoidance: a shaft with a gear, a transfer to the opposing spindle, and a control that stops before contact. Try to crash it in manual mode", "u": "machine-millturn-collision.html"},
      {"he": "מכונת העברה סיבובית (Rotary Transfer): 12 תחנות שעובדות בבת אחת, היפוך החלק והדגמה של צוואר בקבוק. בתלת-ממד ובגרסה קלה", "en": "Rotary transfer machine: 12 stations that work at once, inverting the part and a bottleneck demonstration. In 3D and in a light version", "u": "machine-rotary-transfer.html"},
      {"he": "מקצעה (Shaper): כלי שחותך בהליכה ומתרומם בחזרה. רואים מבפנים את מנגנון החזרה המהירה, ומכוונים מהלך, מהירות והזנה", "en": "Metal shaper: a tool that cuts on the way out and lifts on the way back. See the quick return mechanism inside, and set the stroke, speed and feed", "u": "machine-shaper.html"},
      {"he": "מחרטת יהלום אולטרה-מדויקת: דיסק אלומיניום הופך למראה בלי ליטוש. מכוונים את גובה הכלי, משנים הזנה ורואים את הסימנים בננומטרים", "en": "Ultra-precision diamond turning lathe: an aluminum disc becomes a mirror with no polishing. Set the tool height, change the feed and see the marks in nanometers", "u": "machine-diamond-turning-lathe.html"},
