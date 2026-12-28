@@ -11,6 +11,7 @@
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [
+     {"he": "מכונת גלגול טבעות: גולם לוהט נדקק בין גליל למנדרל וגדל לטבעת בלי ריתוך. תלת־ממד וגרסה קלה", "en": "Ring rolling machine: a glowing blank is thinned between a roll and a mandrel and grows into a ring with no weld. In 3D, with a light version", "u": "machine-ring-rolling.html"},
      {"he": "בודק קשיות Vickers: לחיצת פירמידת יהלום, מדידת האלכסונים ופרופיל קשיות שמגלה את עומק השכבה המוקשית. תלת־ממד וגרסה קלה", "en": "Vickers hardness tester: pressing a diamond pyramid, measuring the diagonals, and a hardness profile that finds the case depth. In 3D, with a light version", "u": "machine-vickers-hardness-tester.html"},
      {"he": "קו בדיקה בנוזל חודר פלואורסצנטי (FPI): שבע תחנות, מהטבילה ועד הסדק שמאיר באור UV-A. תלת־ממד וגרסה קלה", "en": "Fluorescent penetrant inspection line (FPI): seven stations, from the dip to a crack that shines under UV-A light. In 3D, with a light version", "u": "machine-penetrant-inspection.html"},
      {"he": "מכונת ריתוך TIG היקפי: קשת טונגסטן מחברת שני צינורות נירוסטה בסיבוב אחד, עם חוט, ארגון מבפנים ובקרת אורך קשת. תלת־ממד וגרסה קלה", "en": "Circumferential TIG welding machine: a tungsten arc joins two stainless tubes in one turn, with wire, argon inside and arc length control. In 3D, with a light version", "u": "machine-tig-welding.html"}
