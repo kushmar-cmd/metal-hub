@@ -2974,8 +2974,8 @@ const DATA = {"PROGTEXT":{"N10":["N10 · LOAD · VACUUM ON","ואקום מחזי
     if (i < 0 || apart || oneShot) return;
     jog = false;
     setTab("prog");
-    oneShot = (function* () { yield* finishChange(); yield* stopAll(); rt = null; pressReq = null; })();
-    after = () => { program = cycle(i); running = true; };
+    oneShot = (function* () { yield* finishChange(); yield* stopAll(); rt = null; })();
+    after = () => { resume = false; if (!i) { const m = wk.made; resetWork(); if (m) wk.made = m; } program = cycle(i); running = true; };
     syncButtons();
     run();
   }
