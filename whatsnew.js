@@ -11,6 +11,7 @@
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [
+     {"he": "קו עיצוב בגלילים (Roll Forming): פח שטוח עובר 13 זוגות גלילים והופך לפרופיל אומגה. עם תרשים פרח והשוואה בין 6 ל-13 תחנות. בתלת-ממד ובגרסה קלה", "en": "Roll forming line: flat sheet passes 13 pairs of rolls and becomes an omega profile. With a flower pattern and a comparison of 6 and 13 stations. In 3D and in a light version", "u": "machine-roll-forming.html"},
      {"he": "ספקטרומטר ניצוץ (OES): מגלים ממה המתכת עשויה. שש מתכות להשוואה, ומוט אחד שסומן לא נכון. בתלת-ממד ובגרסה קלה", "en": "Spark OES spectrometer: find out what a metal is made of. Six metals to compare, and one bar that was marked wrong. In 3D and in a light version", "u": "machine-oes-spectrometer.html"},
      {"he": "מערגולת לגלגול פלדה חם: סלאב לוהט עובר הלוך ושוב בין גלילים ויורד מ־\\u2066249\\u2069 ל־\\u206628.6\\u2069 מ\"מ, בתלת-ממד ובגרסה קלה", "en": "Hot rolling mill: a glowing slab moves back and forth between rolls, from 249 down to 28.6 mm, in 3D and in a light version", "u": "machine-hot-rolling-mill.html"},
      {"he": "קו ניקוי אולטרסוני: סל חלקים עובר בין מכלים, ורואים איך בועות מוציאות שמן ושבבים מקדח עיוור, בתלת-ממד ובגרסה קלה", "en": "Ultrasonic cleaning line: a basket of parts moves between tanks, and you see how bubbles get oil and chips out of a blind hole, in 3D and in a light version", "u": "machine-ultrasonic-cleaning-line.html"},
