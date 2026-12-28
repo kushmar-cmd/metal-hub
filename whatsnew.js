@@ -11,6 +11,7 @@
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [
+     {"he": "עיבוד אולטרסוני לזכוכית ולקרמיקה: קידוח בזכוכית קוורץ במקדח יהלום רועד, והשוואה של אותו קדח בלי ועם אולטרסאונד", "en": "Ultrasonic machining of glass and ceramics: drilling fused silica with a vibrating diamond drill, and the same hole without and with ultrasound", "u": "machine-ultrasonic-machining.html"},
      {"he": "מרכז חריטה-כרסום עם מניעת התנגשות: גל עם גלגל שיניים, מעבר לציר הנגדי ובקר שעוצר לפני המגע. אפשר לנסות להתנגש בשליטה ידנית", "en": "Turn-mill center with collision avoidance: a shaft with a gear, a transfer to the opposing spindle, and a control that stops before contact. Try to crash it in manual mode", "u": "machine-millturn-collision.html"},
      {"he": "מכונת העברה סיבובית (Rotary Transfer): 12 תחנות שעובדות בבת אחת, היפוך החלק והדגמה של צוואר בקבוק. בתלת-ממד ובגרסה קלה", "en": "Rotary transfer machine: 12 stations that work at once, inverting the part and a bottleneck demonstration. In 3D and in a light version", "u": "machine-rotary-transfer.html"},
      {"he": "מקצעה (Shaper): כלי שחותך בהליכה ומתרומם בחזרה. רואים מבפנים את מנגנון החזרה המהירה, ומכוונים מהלך, מהירות והזנה", "en": "Metal shaper: a tool that cuts on the way out and lifts on the way back. See the quick return mechanism inside, and set the stroke, speed and feed", "u": "machine-shaper.html"},
