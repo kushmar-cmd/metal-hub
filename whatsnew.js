@@ -11,6 +11,7 @@
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [
+     {"he": "מקצעה (Shaper): כלי שחותך בהליכה ומתרומם בחזרה. רואים מבפנים את מנגנון החזרה המהירה, ומכוונים מהלך, מהירות והזנה", "en": "Metal shaper: a tool that cuts on the way out and lifts on the way back. See the quick return mechanism inside, and set the stroke, speed and feed", "u": "machine-shaper.html"},
      {"he": "מחרטת יהלום אולטרה-מדויקת: דיסק אלומיניום הופך למראה בלי ליטוש. מכוונים את גובה הכלי, משנים הזנה ורואים את הסימנים בננומטרים", "en": "Ultra-precision diamond turning lathe: an aluminum disc becomes a mirror with no polishing. Set the tool height, change the feed and see the marks in nanometers", "u": "machine-diamond-turning-lathe.html"},
      {"he": "קו עיצוב בגלילים (Roll Forming): פח שטוח עובר 13 זוגות גלילים והופך לפרופיל אומגה. עם תרשים פרח והשוואה בין 6 ל-13 תחנות. בתלת-ממד ובגרסה קלה", "en": "Roll forming line: flat sheet passes 13 pairs of rolls and becomes an omega profile. With a flower pattern and a comparison of 6 and 13 stations. In 3D and in a light version", "u": "machine-roll-forming.html"},
      {"he": "ספקטרומטר ניצוץ (OES): מגלים ממה המתכת עשויה. שש מתכות להשוואה, ומוט אחד שסומן לא נכון. בתלת-ממד ובגרסה קלה", "en": "Spark OES spectrometer: find out what a metal is made of. Six metals to compare, and one bar that was marked wrong. In 3D and in a light version", "u": "machine-oes-spectrometer.html"},
