@@ -11,6 +11,7 @@
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [
+     {"he": "משחזת הברגות בתלת-ממד ובגרסה קלה: אבן נוטה לזווית הסליל ומשחיזה חלזון של שלוש התחלות", "en": "Thread grinder in 3D and in a light version: a wheel tilts to the helix angle and grinds a worm with three starts", "u": "machine-thread-grinder.html"},
      {"he": "מכונת Power Skiving בתלת-ממד ובגרסה קלה: כלי נטוי מסתובב עם הטבעת וחותך שיניים פנימיות ברצף", "en": "Power skiving machine in 3D and in a light version: a tilted cutter turns with the ring and cuts internal teeth in one continuous motion", "u": "machine-power-skiving.html"},
      {"he": "מכונת עיבוד בזרימה שוחקת (AFM) בתלת-ממד ובגרסה קלה: משחה שוחקת עוברת דרך קדחים מצטלבים, מורידה גרדים ומחליקה את הדופן", "en": "Abrasive flow machine (AFM) in 3D and in a light version: abrasive media passes through crossing bores, removes burrs and smooths the walls", "u": "machine-abrasive-flow.html"},
      {"he": "מכשיר כיוון כלים (Tool Presetter): מצלמה מודדת אורך, קוטר וזריקה, והשוואה בין קולט שחוק למחזיק כיווץ", "en": "Tool presetter: a camera measures length, diameter and runout, with a comparison of a worn collet and a shrink fit holder", "u": "machine-tool-presetter.html"},
