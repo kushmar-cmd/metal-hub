@@ -11,6 +11,7 @@
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [
+     {"he": "מכונת העברה סיבובית (Rotary Transfer): 12 תחנות שעובדות בבת אחת, היפוך החלק והדגמה של צוואר בקבוק. בתלת-ממד ובגרסה קלה", "en": "Rotary transfer machine: 12 stations that work at once, inverting the part and a bottleneck demonstration. In 3D and in a light version", "u": "machine-rotary-transfer.html"},
      {"he": "מקצעה (Shaper): כלי שחותך בהליכה ומתרומם בחזרה. רואים מבפנים את מנגנון החזרה המהירה, ומכוונים מהלך, מהירות והזנה", "en": "Metal shaper: a tool that cuts on the way out and lifts on the way back. See the quick return mechanism inside, and set the stroke, speed and feed", "u": "machine-shaper.html"},
      {"he": "מחרטת יהלום אולטרה-מדויקת: דיסק אלומיניום הופך למראה בלי ליטוש. מכוונים את גובה הכלי, משנים הזנה ורואים את הסימנים בננומטרים", "en": "Ultra-precision diamond turning lathe: an aluminum disc becomes a mirror with no polishing. Set the tool height, change the feed and see the marks in nanometers", "u": "machine-diamond-turning-lathe.html"},
      {"he": "קו עיצוב בגלילים (Roll Forming): פח שטוח עובר 13 זוגות גלילים והופך לפרופיל אומגה. עם תרשים פרח והשוואה בין 6 ל-13 תחנות. בתלת-ממד ובגרסה קלה", "en": "Roll forming line: flat sheet passes 13 pairs of rolls and becomes an omega profile. With a flower pattern and a comparison of 6 and 13 stations. In 3D and in a light version", "u": "machine-roll-forming.html"},
