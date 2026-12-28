@@ -2521,13 +2521,13 @@ const DATA = {"PROGTEXT":{"N10":["N10 · LOAD · CLAMP","הפנים המושחז
   function seqTick() {
     const dt = Math.max(0, Math.min(0.05, clock - lastC)); lastC = clock; wk.tm += dt; if (wk.li > 0.02 || wk.pre > 0.02) wk.fl = 0.5 + 0.5 * Math.sin(wk.tm * 61) * Math.sin(wk.tm * 23 + 1);
     // by hand: the chosen metal stays under the spark, and the pointer walks along its spectrum
-    if (jog) { if (!wk.jg) { fresh9(); to9("load"); demo9 = 0; rt = null; nextReq = false; } setCur(Math.max(0, Math.min(5, Math.round(q.mt) - 1))); Object.assign(q, { u: 1, c: 1 }); Object.assign(wk, { jg: 1, see: 1, li: 1, ar: 1, fl: 0.7, ft: q.ar, read: L.read(wk.cur, q.ar), res: 1, verdict: L.judge(wk.cur, wk.cur, q.ar) }); runSM = false; return; }
+    if (jog && !demo9 && !nextReq) { if (!wk.jg) { fresh9(); to9("load"); demo9 = 0; rt = null; nextReq = false; } setCur(Math.max(0, Math.min(5, Math.round(q.mt) - 1))); Object.assign(q, { u: 1, c: 1 }); Object.assign(wk, { jg: 1, see: 1, li: 1, ar: 1, fl: 0.7, ft: q.ar, read: L.read(wk.cur, q.ar), res: 1, verdict: L.judge(wk.cur, wk.cur, q.ar) }); runSM = false; return; }
     if (wk.jg) { fresh9(); to9("load"); q.mt = Math.round(q.mt); }
     if (dt <= 0 || (sm.go === 0 && !runSM)) return;
     sm.t += dt; const M = STR.m, g = sm.go, K = demo9 ? 1.35 : 1;
     if (nextReq && sm.ph !== "swap") to9("swap");
     if (sm.ph === "load") {
-      if (g === 0) { status.msg = M.pick; if (demo9) { wk.cur = demo9; wk.cert = 2; } else setCur(Math.round(q.mt) - 1); wk.res = 0; wk.verdict = ""; if (sm.t > 0.5) nxt(); }
+      if (g === 0) { status.msg = M.pick; if (demo9 > 0) { wk.cur = demo9; wk.cert = 2; } else setCur(Math.round(q.mt) - 1); wk.res = 0; wk.verdict = ""; if (sm.t > 0.5) nxt(); }
       else if (g === 1) { status.msg = M.load; if (go({ u: 1 }, dt, K)) { SND.hit("click"); nxt(); } }
       else { status.msg = M.clamp; if (go({ c: 1 }, dt, K)) { SND.hit("clamp"); to9("flush"); } }
     } else if (sm.ph === "flush") {
@@ -2806,7 +2806,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · LOAD · CLAMP","הפנים המושחז
   function* finishChange() {}
   function* home() { while (sm.go !== 0) { runSM = true; yield; } runSM = false; }
   function* rtcpDemo() {
-    setOp(""); stepCode.textContent = "304 / 316L"; stepText.textContent = STR.bRtcp; runSM = true;
+    setOp(""); stepCode.textContent = "304 / 316L"; stepText.textContent = STR.bRtcp; runSM = true; demo9 = -1;
     yield* schedule();
     while (!(sm.ph === "load" && sm.go === 0)) yield;
     demo9 = 1; rt = { on: false, err: null }; gc("rtoff");

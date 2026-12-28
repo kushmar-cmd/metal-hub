@@ -2519,10 +2519,10 @@ const DATA = {"PROGTEXT":{"N10":["N10 · FEED · PUNCH · CUT","המכבש מנ�
   const pace = () => (q.v * 100 / 60) * 0.5 * (demo9 ? 1.35 : 1);
   function seqTick() {
     const dt = Math.max(0, Math.min(0.05, clock - lastC)); lastC = clock; wk.tm += dt;
-    if (jog) setN();
+    const man9 = jog && !demo9 && !swapReq; if (man9) setN();
     // by hand: the sheet stays in the line, and the shape follows the settings at once
-    if (jog && !wk.jg) { fresh9(); demo9 = 0; rt = null; swapReq = false; wk.jg = 1; }
-    if (jog) { wk.xt = -172; wk.xf = 226; wk.see = 1; wk.wv = L.wave(wk.n); wk.k = 13; wk.verdict = L.judge(wk.n, q.g); runSM = false; sm = { ph: "form", t: 0, go: 0 }; return; }
+    if (man9 && !wk.jg) { fresh9(); demo9 = 0; rt = null; swapReq = false; wk.jg = 1; }
+    if (man9) { wk.xt = -172; wk.xf = 226; wk.see = 1; wk.wv = L.wave(wk.n); wk.k = 13; wk.verdict = L.judge(wk.n, q.g); runSM = false; sm = { ph: "form", t: 0, go: 0 }; return; }
     if (wk.jg) { wk.jg = 0; fresh9(); setN(); to9("load"); }
     if (dt <= 0 || (sm.go === 0 && !runSM && sm.ph === "load")) return; if (!runSM && sm.go === 0) return;
     sm.t += dt; const M = STR.m, g = sm.go, K = demo9 ? 1.4 : 1, p9 = pace(); wk.k = Math.max(0, Math.min(13, Math.floor((wk.xf + 156) / 26) + 1)); if (wk.xf < -156) wk.k = 0;
@@ -2787,7 +2787,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · FEED · PUNCH · CUT","המכבש מנ�
   function* finishChange() {}
   function* home() { runSM = false; }
   function* rtcpDemo() {
-    setOp(""); stepCode.textContent = "6 / 13 STATIONS"; stepText.textContent = STR.bRtcp; runSM = true;
+    setOp(""); stepCode.textContent = "6 / 13 STATIONS"; stepText.textContent = STR.bRtcp; runSM = true; demo9 = -1;
     yield* schedule();
     while (!(sm.ph === "load" && sm.go === 0)) yield;
     demo9 = 1; rt = { on: false, err: null }; gc("rtoff");

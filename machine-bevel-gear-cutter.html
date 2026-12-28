@@ -2565,8 +2565,8 @@ const DATA = {"PROGTEXT":{"N10":["N10 · LOAD BLANK","גולם קוני מושח
       status.msg = M.chg;
       if (g === 0) { if (go({ be: 0, rx: 30, ry: 24 }, dt)) nxt(); }
       else if (g === 1) { if (sm.t > 0.4) { SND.hit("click"); nxt(); } }
-      else if (g === 2) { if (go({ ca: 1 }, dt)) nxt(); }
-      else if (g === 3) { q.cb = 0.0001; if (go({ cb: 1 }, dt)) { SND.hit("click"); wk.head = !wk.head; q.ca = q.cb = 0; nxt(); } }
+      else if (g === 2) { if (go({ ca: 1 }, dt)) { q.cb = 0.0001; nxt(); } }
+      else if (g === 3) { if (go({ cb: 1 }, dt)) { SND.hit("click"); wk.head = !wk.head; q.ca = q.cb = 0; nxt(); } }
       else if (go({ be: SW, rx: 26, ry: 20 }, dt)) { chgReq = false; to9("load"); }
     }
   }
