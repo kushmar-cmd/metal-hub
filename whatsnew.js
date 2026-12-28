@@ -11,6 +11,7 @@
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [
+     {"he": "מכונת Power Skiving בתלת-ממד ובגרסה קלה: כלי נטוי מסתובב עם הטבעת וחותך שיניים פנימיות ברצף", "en": "Power skiving machine in 3D and in a light version: a tilted cutter turns with the ring and cuts internal teeth in one continuous motion", "u": "machine-power-skiving.html"},
      {"he": "מכונת עיבוד בזרימה שוחקת (AFM) בתלת-ממד ובגרסה קלה: משחה שוחקת עוברת דרך קדחים מצטלבים, מורידה גרדים ומחליקה את הדופן", "en": "Abrasive flow machine (AFM) in 3D and in a light version: abrasive media passes through crossing bores, removes burrs and smooths the walls", "u": "machine-abrasive-flow.html"},
      {"he": "מכשיר כיוון כלים (Tool Presetter): מצלמה מודדת אורך, קוטר וזריקה, והשוואה בין קולט שחוק למחזיק כיווץ", "en": "Tool presetter: a camera measures length, diameter and runout, with a comparison of a worn collet and a shrink fit holder", "u": "machine-tool-presetter.html"},
      {"he": "מכשיר מדידת עגוליות ומירכוזיות: מירכוז אוטומטי, סריקת שני קטרים, והשוואה בין זריקה למירכוזיות על שני חלקים", "en": "Roundness and concentricity tester: automatic centering, scanning two diameters, and a comparison of runout and concentricity on two parts", "u": "machine-roundness-tester.html"},
