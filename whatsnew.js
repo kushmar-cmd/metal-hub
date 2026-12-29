@@ -11,6 +11,7 @@
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [
+     {"he": "סופר-פיניש ללא מרכזים: מוטות בוכנה עוברים ברצף מתחת לעשר אבנים רוטטות, והחספוס יורד מ־\\\\u2066Ra 0.30\\\\u2069 לפחות מ־\\\\u20660.05 µm\\\\u2069. עם הדגמה של השחזה חלקה מדי. בתלת-ממד ובגרסה קלה", "en": "Centerless superfinishing: piston rods pass without a break under ten oscillating stones, and the roughness drops from Ra 0.30 to less than 0.05 µm. With a demonstration of a surface ground too smooth. In 3D and in a light version", "u": "machine-superfinishing.html"},
      {"he": "קידוח עמוק BTA עם קילוף וגלגול: קדח של 735 מ\"מ במעבר אחד, השבבים יוצאים דרך הצינור, ואז סכינים וגלגלות מחליקות את הדופן. בתלת-ממד ובגרסה קלה", "en": "BTA deep hole drilling with skiving and roller burnishing: a 735 mm bore in one pass, chips leave through the tube, then knives and rollers smooth the wall. In 3D and in a light version", "u": "machine-bta-deep-hole-drilling.html"}
     ]
    }
