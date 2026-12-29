@@ -2701,7 +2701,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · INFEED","הגלילים מסובבים 
       if (wk.jg) { const f = feed9(), bad = f < 0.4 || f > 10; return [wk.am < 0.05 ? T.no : bad ? (f < 0.4 ? T.slow : T.fast) : T.hatch, n(L.HAT(wk.V, wk.am).toFixed(0) + "° · " + f.toFixed(1) + " m/min"), wk.am < 0.05 || bad ? BAD : undefined]; }
       if (wk.ch) return [T.atc, n("GRIT 500")];
       if (sm.ph === "demo") { const g = demo9 > 1; if (wk.msg === "d2") return [T.r2, n("− 0.25 µm"), BAD]; if (wk.msg === "d3") return [T.r3, n("Ra 0.025 µm")]; return [g ? T.r1 : T.r0, n(g ? "Ra 0.20 µm" : "Ra 0.10 µm")]; }
-      if (sm.ph === "load") return [T.gr, n("Ra 0.30 µm")]; if (sm.ph === "rough") return [T.s0, at()]; if (sm.ph === "fin") return [T.s1, at()]; if (sm.ph === "pol") return [T.s2, at()]; if (sm.ph === "back") return [T.back, ""]; return [T.done, n("Ra < 0.05 µm")];
+      if (sm.ph === "load") return [T.gr, n("Ra 0.30 µm")]; if (["rough", "fin", "pol"].includes(sm.ph)) return [[T.s0, T.s1, T.s2][L.SK(Math.max(0, s - 1))], at()]; if (sm.ph === "back") return [T.back, ""]; return [T.done, n("Ra < 0.05 µm")];
     },
     art: () => {
       const F = LK.f, bg = (c) => LK.rect(-104, -104, 208, 208, "fill:" + c), O = ";stroke:#2b3138;stroke-width:1.8px", pg = (P, st) => LK.path("M" + P.map((p) => F(p[0]) + "," + F(p[1])).join("L") + "Z", st), pl = (P, st) => LK.path("M" + P.map((p) => F(p[0]) + "," + F(p[1])).join("L"), "fill:none;" + st), T = wk.tm, run = wk.V > 1;
