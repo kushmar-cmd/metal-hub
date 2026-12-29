@@ -5,6 +5,18 @@
 (function () {
   var WN = [
  {
+  "d": "2026-12-29",
+  "g": [
+   {
+    "he": "דגמי מכונות אינטראקטיביים חדשים",
+    "en": "New interactive machine models",
+    "items": [
+     {"he": "קידוח עמוק BTA עם קילוף וגלגול: קדח של 735 מ\"מ במעבר אחד, השבבים יוצאים דרך הצינור, ואז סכינים וגלגלות מחליקות את הדופן. בתלת-ממד ובגרסה קלה", "en": "BTA deep hole drilling with skiving and roller burnishing: a 735 mm bore in one pass, chips leave through the tube, then knives and rollers smooth the wall. In 3D and in a light version", "u": "machine-bta-deep-hole-drilling.html"}
+    ]
+   }
+  ]
+ },
+ {
   "d": "2026-12-28",
   "g": [
    {
