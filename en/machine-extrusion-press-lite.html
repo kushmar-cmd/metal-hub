@@ -3144,7 +3144,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · LOAD","A hot billet rolls off the rack 
     jog = false;
     setTab("prog");
     oneShot = (function* () { yield* finishChange(); yield* stopAll(); rt = null; })();
-    after = () => { program = cycle(i); running = true; };
+    after = () => { const to = ["load", "upset", "extrude", "shear"][i]; runSM = true; for (let n = 0; sm.ph !== to && n < 30000; n++) { clock += 1 / 60; seqTick(); } program = cycle(i); running = true; };
     syncButtons();
     run();
   }

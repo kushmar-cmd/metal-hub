@@ -3112,7 +3112,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · FEED · CLAMP","הקו מתקדם: הל
     jog = false;
     setTab("prog");
     oneShot = (function* () { yield* finishChange(); yield* stopAll(); rt = null; })();
-    after = () => { program = cycle(i); running = true; };
+    after = () => { const to = ["feed", "plunge", "dwell", "weld", "retract"][i]; runSM = true; for (let n = 0; sm.ph !== to && n < 30000; n++) { clock += 1 / 60; seqTick(); } program = cycle(i); running = true; };
     syncButtons();
     run();
   }

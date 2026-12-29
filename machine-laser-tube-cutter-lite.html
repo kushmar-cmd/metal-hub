@@ -3299,7 +3299,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · LOAD BAR","המעמיס מרים צינ
     jog = false;
     setTab("prog");
     oneShot = (function* () { yield* stopAll(); rt = null; cutAt = null; })();
-    after = () => { program = cycle(i); running = true; };
+    after = () => { if (!i) clean = false; program = cycle(i); running = true; };
     syncButtons();
     run();
   }

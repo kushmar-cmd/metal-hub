@@ -3278,7 +3278,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · DOOR UP · LOAD · DOOR DOWN","הדלת
     jog = false;
     setTab("prog");
     oneShot = (function* () { yield* stopAll(); rt = null; })();
-    after = () => { program = cycle(i); running = true; };
+    after = () => { if (!i) clean = false; program = cycle(i); running = true; };
     syncButtons();
     run();
   }

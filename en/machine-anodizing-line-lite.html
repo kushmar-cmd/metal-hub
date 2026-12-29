@@ -3058,7 +3058,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · PRETREAT","Cleaning, etching, rinsing a
     jog = false;
     setTab("prog");
     oneShot = (function* () { yield* finishChange(); yield* stopAll(); rt = null; ovr = null; })();
-    after = () => { program = cycle(i); running = true; };
+    after = () => { if (!i) { resume = false; resetWork(); } program = cycle(i); running = true; };
     syncButtons();
     run();
   }

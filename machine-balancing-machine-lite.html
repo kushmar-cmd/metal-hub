@@ -3503,7 +3503,7 @@ const DATA = {"PROGTEXT":{"N10":["N10 · LOAD ROTOR · BELT ON","המגן נפת
     jog = false;
     setTab("prog");
     oneShot = (function* () { yield* stopAll(); rt = null; })();
-    after = () => { program = cycle(i); running = true; };
+    after = () => { if (!i) clean = false; program = cycle(i); running = true; };
     syncButtons();
     run();
   }
