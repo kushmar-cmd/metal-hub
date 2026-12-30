@@ -5,6 +5,18 @@
 (function () {
   var WN = [
  {
+  "d": "2026-12-30",
+  "g": [
+   {
+    "he": "דגמי מכונות אינטראקטיביים חדשים",
+    "en": "New interactive machine models",
+    "items": [
+     {"he": "מכונת קפיצים: חוט ישר נדחף אל שתי אצבעות והופך לקפיץ. עם קפיץ חרוטי, השוואה בין קצוות פתוחים לסגורים, ושליטה ידנית בקוטר, בפסיעה ובעובי החוט. בתלת-ממד ובגרסה קלה", "en": "Spring coiling machine: a straight wire is pushed against two fingers and turns into a spring. With a conical spring, open ends against closed ends, and manual control of diameter, pitch and wire. In 3D and in a light version", "u": "machine-spring-coiling.html"}
+    ]
+   }
+  ]
+ },
+ {
   "d": "2026-12-29",
   "g": [
    {
