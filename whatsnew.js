@@ -11,6 +11,7 @@
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [
+     {"he": "דגם 152: מכונה להחדרת אינסרטים לפלסטיק בחום, לפי Model HP של SPIROL: המסת הפלסטיק סביב האינסרט, קצה קר מדי, אינסרט שנשלף בהידוק וגרף חוזק", "en": "Model 152: heat insert press for plastic, after the SPIROL Model HP: plastic melting around the insert, a tip that is too cold, an insert pulled out by its screw and a strength chart", "u": "machine-heat-insert-press.html"},
      {"he": "דגם 151: תא להחדרת אומי מסמרה, עם ראש חשמלי לפי RIVKLE Automation E של Böllhoff: הזנה, משיכה, אום שמסתובבת, הידוק לפי כוח ולפי מהלך וגרף כוחות", "en": "Model 151: blind rivet nut setting cell, with an electric head after the RIVKLE Automation E by Böllhoff: feeding, pulling, a nut that spins, setting by force and by stroke and a chart of forces", "u": "machine-rivet-nut-setting-cell.html"}
     ]
    }
