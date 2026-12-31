@@ -18,6 +18,7 @@
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [
+     {"he": "דגם 141: תא ריסוס קר (Cold Spray) לפי Impact EvoCSII, תלת-ממד וגרסה קלה. אקדח על רובוט ממלא שקעים בבית תמסורת ממגנזיום", "en": "Model 141: cold spray cell after the Impact EvoCSII, 3D and light. A robot gun fills pockets in a magnesium gearbox housing", "u": "machine-cold-spray-cell.html"},
      {"he": "קו צביעה קתודית KTL (Therma-Tron-X): הזרם מצמיד צבע לחלק, גם בתוך פרופיל חלול, עם הדגמה של חור אוורור", "en": "Cathodic electrocoat (KTL) line (Therma-Tron-X): current puts paint on the part, inside a hollow profile too, with a vent hole demo", "u": "machine-ktl-ecoat-line.html"},
      {"he": "תנור בור לקיטור (Lindberg/MPH): סל של פלדת Maraging מתקשה, ושכבת תחמוצת כהה נוצרת עליו", "en": "Steam atmosphere pit furnace (Lindberg/MPH): a basket of maraging steel hardens while a dark oxide layer forms on it", "u": "machine-steam-pit-furnace.html"}
     ]
