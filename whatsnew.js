@@ -8,6 +8,13 @@
   "d": "2026-12-31",
   "g": [
    {
+    "he": "ציפויים: תהליכים חדשים",
+    "en": "Coatings: new processes",
+    "items": [
+     {"he": "חמישה כרטיסים: ריסוס קר, אלומיניום בוואקום (IVD), ציפוי במברשת, אנודייז טיטניום וניקל כימי עם טפלון, עם מקורות", "en": "Five cards: cold spray, IVD aluminum, brush plating, titanium anodize and electroless nickel with PTFE, with sources", "u": "coatings.html"}
+    ]
+   },
+   {
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [
