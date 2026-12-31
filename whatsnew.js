@@ -5,6 +5,21 @@
 (function () {
   var WN = [
  {
+  "d": "2026-12-31",
+  "g": [
+   {
+    "he": "איזה תהליך מתאים לחלק שלי? גרסה מורחבת",
+    "en": "Which process suits my part? Extended version",
+    "u": "explore.html#part",
+    "items": [
+     {"he": "העלאת שרטוט: PDF, DXF או תמונה. הכלי מוצא מידות, סובלנויות, הברגות, חספוס וחומר, מסמן אותם בבלונים, ומציג מה חסר, מה מייקר ומה לשאול את המתכנן. הקובץ נשאר במכשיר שלך", "en": "Pick a drawing: PDF, DXF or a picture. The tool finds sizes, tolerances, threads, roughness and material, marks them with balloons, and shows what is missing, what adds cost and what to ask the designer. The file stays on your device", "u": "explore.html#part"},
+     {"he": "תמחיר לחלק: חומר, זמן מכונה, הכנה, השחזה, ציפוי ובדיקה, מחיר לפי כמות, וכמה חוסכת כל הקלה בסובלנות. אפשר להכניס את התעריפים של המפעל", "en": "Cost estimate for the part: material, machine time, set-up, grinding, coating and inspection, price by quantity, and what each relaxed tolerance saves. You can enter the rates of your own shop", "u": "explore.html#part"},
+     {"he": "התאמה מדויקת יותר: דרישה נפרדת לקדח, לקוטר ולמשטח, בחירה מתוך 500 חומרים, 60 תהליכים ומסלול ייצור מלא עם קישורים לדגמי המכונות", "en": "A more precise match: a separate requirement for a hole, a diameter and a face, a choice of 500 materials, 60 processes and a full route with links to the machine models", "u": "explore.html#part"}
+    ]
+   }
+  ]
+ },
+ {
   "d": "2026-12-30",
   "g": [
    {

@@ -1,257 +1,327 @@
 /*! METAL HUB - process finder ("איזה תהליך מתאים לחלק שלי?"), a mode of the smart search page (part-finder.js).
- *  The user picks the material, the shape, the size, the quantity, the tightest tolerance and the roughness; the page suggests processes, with the finishing
- *  step a process needs, and links to the interactive machine models, the course chapter, the technologies page and the glossary.
- *  The data and its sources are in the file (generated). Hebrew (RTL) and English (LTR) pages, detected from <html lang>. */
+ *  The visitor describes the part (alloy, shape, size, quantity, and a separate requirement for every precise feature) or picks a drawing; the page suggests processes,
+ *  the operation each feature needs, a full route, and a cost estimate. Data and sources: part-data.js. Alloys: part-mats.json. Drawing report and cost: part-cost.js (loaded when needed).
+ *  Hebrew (RTL) and English (LTR) pages, detected from <html lang>. */
 (function () {
   'use strict';
   if (window.__mhPart) { return; }
   window.__mhPart = true;
-  var D = {"P":[{"id":"turn","fam":"mach","he":"חריטה CNC","en":"CNC turning","shapes":["rot","tube"],"mats":["steel","stain","alu","ti","ni","cu","ci","plas","hard"],"q":[2,2,2,1],"it":[7,13],"ra":[0.8,6.3,0.05],"m":["machine-lathe","machine-conventional-lathe","machine-vtl","machine-millturn"],"ch":4,"sub":"machining","t":["חריטה","turning"],"why":{"he":"גוף סיבובי נוצר בחריטה ישירות ממוט או מחלק יצוק. בפלדה מוקשית: חריטה קשה בכלי CBN או קרמי.","en":"A rotational part is turned straight from bar or from a casting. In hardened steel: hard turning with CBN or ceramic tools."}},{"id":"swiss","fam":"mach","he":"מחרטה שוויצרית (Swiss-type)","en":"Swiss-type turning","shapes":["rot"],"mats":["steel","stain","alu","ti","cu","plas"],"size":["s"],"q":[0,1,2,2],"it":[7,13],"ra":[0.8,6.3,0.05],"m":["machine-swiss"],"ch":22,"sub":"machining","t":["מחרטה שוויצרית","swiss-type"],"why":{"he":"חלקים סיבוביים קטנים וארוכים ממוט, בסדרות, עם כרסום וקידוח באותה מכונה.","en":"Small, long rotational parts from bar, in series, with milling and drilling on the same machine."}},{"id":"multi","fam":"mach","he":"מחרטה אוטומטית רב-צירית","en":"Multi-spindle automatic lathe","shapes":["rot"],"mats":["steel","stain","alu","cu"],"size":["s","m"],"q":[0,0,1,2],"it":[7,13],"ra":[0.8,6.3,0.05],"m":["machine-multispindle-lathe"],"ch":4,"sub":"machining","t":["מחרטה רב-צירית","multi-spindle"],"why":{"he":"כמה צירים עובדים במקביל, ולכן היא מתאימה לכמויות גדולות מאוד של חלקים סיבוביים פשוטים.","en":"Several spindles work at once, so it suits very large quantities of simple rotational parts."}},{"id":"mill3","fam":"mach","he":"כרסום CNC בשלושה צירים","en":"3-axis CNC milling","shapes":["pris","flat"],"mats":["steel","stain","alu","ti","ni","cu","ci","plas","hard"],"q":[2,2,1,1],"it":[10,13],"ra":[1.6,6.3,0.4],"m":["machine-vmc-3axis","machine-knee-mill","machine-hmc-pallet","machine-gantry-mill"],"ch":5,"sub":"machining","t":["כרסום","milling"],"why":{"he":"גופים פריזמטיים, כיסים, משטחים וחורים מבלוק. בכמויות גדולות HMC עם פלטות. בפלדה מוקשית: כרסום קשה בכלים מתאימים.","en":"Prismatic bodies, pockets, faces and holes from a block. For large quantities an HMC with pallets. In hardened steel: hard milling with suitable tools."}},{"id":"mill5","fam":"mach","he":"כרסום בחמישה צירים","en":"5-axis milling","shapes":["c3d","pris","die"],"mats":["steel","stain","alu","ti","ni","cu","ci","plas","hard"],"q":[2,2,1,0],"it":[10,13],"ra":[1.6,6.3,0.4],"m":["machine-cnc-5axis","machine-5axis-robot-cell","machine-hbm-7axis"],"ch":21,"sub":"machining","t":["5 צירים","5-axis"],"why":{"he":"צורות מורכבות ומשטחים חופשיים בהעמדה אחת, בלי להעביר את החלק בין מתקנים.","en":"Complex shapes and free-form surfaces in one setup, without moving the part between fixtures."}},{"id":"millturn","fam":"mach","he":"חריטה-כרסום רב-משימתית","en":"Mill-turn multitasking","shapes":["rot"],"mats":["steel","stain","alu","ti","ni","cu","ci","plas"],"q":[1,2,2,1],"it":[7,13],"ra":[0.8,6.3,0.05],"m":["machine-millturn","machine-multitask-9axis","machine-twin-turret-9axis"],"ch":22,"sub":"machining","t":["חריטה-כרסום","mill-turn"],"why":{"he":"חלק סיבובי עם פאות, חורים צדדיים וכיסים יוצא גמור במכונה אחת.","en":"A rotational part with flats, side holes and pockets comes out finished on one machine."}},{"id":"broach","fam":"mach","he":"ברוצ'ינג (חיטוט)","en":"Broaching","shapes":["gear"],"mats":["steel","stain","alu","cu","ci","ti"],"q":[0,1,2,2],"it":[5,7],"ra":[1.6,3.2,0.8],"m":["machine-broaching"],"ch":9,"sub":"machining","t":["ברוצ'ינג","broaching","spline"],"why":{"he":"חריץ שגם, ספליין או פרופיל פנימי במהלך אחד. המשחל הוא כלי ייעודי, ולכן הוא משתלם בסדרות.","en":"A keyway, spline or inner profile in one stroke. The broach is a dedicated tool, so it pays in series."}},{"id":"hob","fam":"mach","he":"חיתוך גלגלי שיניים (Hobbing)","en":"Gear hobbing","shapes":["gear"],"mats":["steel","stain","alu","cu","ci","plas"],"q":[1,2,2,2],"it":null,"ra":null,"m":["machine-gear-hobbing"],"ch":10,"sub":"machining","t":["hobbing","גלגל שיניים"],"why":{"he":"גלגל שיניים חיצוני: ה-hob והגלגל מסתובבים יחד ויוצרים את השיניים בגלגול.","en":"An external gear: the hob and the gear turn together and generate the teeth."}},{"id":"shape","fam":"mach","he":"Gear Shaping","en":"Gear shaping","shapes":["gear"],"mats":["steel","stain","alu","cu","ci","plas"],"q":[1,2,2,1],"it":null,"ra":null,"m":["machine-gear-shaper"],"ch":10,"sub":"machining","t":["gear shaping","גלגל שיניים"],"why":{"he":"שיניים פנימיות או גלגל צמוד לכתף, שבהם hob לא נכנס.","en":"Internal teeth or a gear next to a shoulder, where a hob cannot reach."}},{"id":"wedm","fam":"edm","he":"EDM חוט","en":"Wire EDM","shapes":["flat","pris","die","gear","prof"],"mats":["steel","stain","alu","ti","ni","cu","ci","hard"],"q":[2,2,1,0],"it":null,"ra":[3.2,6.3,1.6],"m":["machine-wire-edm"],"ch":16,"sub":"edm","t":["wire edm","EDM חוט"],"why":{"he":"פרופיל חתוך לכל עובי החלק, גם בחומר מוקשה, עם פינות פנימיות חדות. צריך חור התחלה לצורה סגורה.","en":"A profile cut through the whole thickness, also in hardened material, with sharp inside corners. A closed shape needs a start hole."}},{"id":"sedm","fam":"edm","he":"EDM שיקוע","en":"Sinker EDM","shapes":["die","c3d"],"mats":["steel","stain","alu","ti","ni","cu","ci","hard"],"q":[2,2,1,0],"it":null,"ra":[3.2,6.3,1.6],"m":["machine-sinker-edm"],"ch":17,"sub":"edm","t":["sinker edm","EDM שיקוע"],"why":{"he":"חלל עיוור, צלעות דקות ופינות חדות בחומר קשה, לפי צורת האלקטרודה. הדרך הנפוצה לתבניות.","en":"A blind cavity, thin ribs and sharp corners in hard material, in the shape of the electrode. The usual route for moulds and dies."}},{"id":"cylg","fam":"fin","fin":true,"he":"השחזה עגולה","en":"Cylindrical grinding","shapes":["rot","tube"],"mats":["steel","stain","alu","ti","ni","cu","ci","hard"],"q":[2,2,2,2],"it":[5,7],"ra":[0.2,1.6,0.05],"m":["machine-cyl-grinder","machine-centerless-grinder"],"ch":8,"sub":"grinding","t":["השחזה","grinding"],"why":{"he":"גמר לקטרים מדויקים ולמושבי מסבים, גם אחרי הקשיה. בכמויות גדולות: השחזה ללא מרכזים.","en":"Finishing of precise diameters and bearing seats, also after hardening. For large quantities: centreless grinding."}},{"id":"surfg","fam":"fin","fin":true,"he":"השחזה שטוחה","en":"Surface grinding","shapes":["pris","flat"],"mats":["steel","stain","alu","ti","ni","cu","ci","hard"],"q":[2,2,2,1],"it":[5,6],"ra":[0.2,1.6,0.05],"m":["machine-surface-grinder"],"ch":8,"sub":"grinding","t":["השחזה שטוחה","surface grinding"],"why":{"he":"גמר למשטחים שטוחים ומקבילים, גם אחרי הקשיה.","en":"Finishing of flat, parallel faces, also after hardening."}},{"id":"hone","fam":"fin","fin":true,"he":"הונינג","en":"Honing","shapes":["tube"],"mats":["steel","stain","alu","ti","ni","cu","ci","hard"],"q":[1,2,2,2],"it":[4,5],"ra":[0.2,0.8,0.05],"m":["machine-honing"],"ch":23,"sub":"grinding","t":["הונינג","honing"],"why":{"he":"גמר לקדחים: קוטר, גליליות וחספוס, עם דפוס שתי וערב.","en":"Finishing of bores: diameter, cylindricity and roughness, with a cross-hatch pattern."}},{"id":"lap","fam":"fin","fin":true,"he":"לאפינג","en":"Lapping","shapes":["flat","pris","rot"],"mats":["steel","stain","alu","ti","ni","cu","ci","hard"],"q":[1,2,2,1],"it":[4,5],"ra":[0.2,0.4,0.025],"m":["machine-lapping"],"ch":23,"sub":"grinding","t":["לאפינג","lapping"],"why":{"he":"השטיחות והחספוס העדינים ביותר, למשטחי אטימה ולמשטחי מדידה.","en":"The finest flatness and roughness, for sealing faces and gauge faces."}},{"id":"gearg","fam":"fin","fin":true,"he":"השחזת גלגלי שיניים","en":"Gear grinding","shapes":["gear"],"mats":["steel","hard"],"q":[1,2,2,2],"it":null,"ra":null,"m":["machine-gear-grinder"],"ch":10,"sub":"grinding","t":["השחזת גלגלי שיניים","gear grinding"],"why":{"he":"גמר לשיניים אחרי הקשיה.","en":"Finishing of the teeth after hardening."}},{"id":"laser","fam":"sheet","he":"חיתוך לייזר","en":"Laser cutting","shapes":["flat","bent","tube"],"mats":["steel","stain","alu","cu","ti"],"q":[2,2,2,1],"it":null,"ra":[1.6,6.3,0.4],"m":["machine-laser-cutter","machine-laser-tube-cutter"],"ch":18,"sub":"cutting","t":["חיתוך לייזר","laser cutting"],"why":{"he":"חיתוך פרופיל וחורים בפח ובלוח בלי כלי ייעודי. גם צינורות ופרופילים במכונת צינורות.","en":"Cutting outlines and holes in sheet and plate with no dedicated tool. Tubes and profiles too, on a tube machine."}},{"id":"wj","fam":"sheet","he":"חיתוך במים (Waterjet)","en":"Waterjet cutting","shapes":["flat"],"mats":["steel","stain","alu","ti","ni","cu","ci","plas","hard"],"q":[2,2,1,0],"it":null,"ra":null,"m":["machine-waterjet"],"ch":19,"sub":"cutting","t":["waterjet","חיתוך במים"],"why":{"he":"חיתוך כמעט כל חומר בלי חום, גם בלוחות עבים ובחומר מוקשה.","en":"Cuts almost any material with no heat, also in thick plate and hardened material."}},{"id":"plasma","fam":"sheet","he":"חיתוך פלזמה","en":"Plasma cutting","shapes":["flat"],"mats":["steel","stain","alu","cu"],"q":[2,2,1,0],"it":null,"ra":null,"m":["machine-plasma-cutter"],"ch":20,"sub":"cutting","t":["פלזמה","plasma"],"why":{"he":"חיתוך מהיר של לוחות מתכת עבים. מתאים כשהקצה ממילא עובר עיבוד או ריתוך.","en":"Fast cutting of thick metal plate. Suits parts whose edge is machined or welded anyway."}},{"id":"punch","fam":"sheet","he":"ניקוב טורט","en":"Turret punching","shapes":["flat","bent"],"mats":["steel","stain","alu","cu"],"q":[1,2,2,1],"it":null,"ra":null,"m":["machine-turret-punch"],"ch":12,"sub":"punching","t":["ניקוב","punching"],"why":{"he":"הרבה חורים, תבליטים ולובוורים בפח בכלים סטנדרטיים מהצריח.","en":"Many holes, embosses and louvres in sheet with standard tools from the turret."}},{"id":"shear","fam":"sheet","he":"גיליוטינה","en":"Guillotine shear","shapes":["flat"],"mats":["steel","stain","alu","cu"],"q":[2,2,2,2],"it":null,"ra":null,"m":["machine-guillotine-shear"],"ch":11,"sub":"cutting","t":["גיליוטינה","shearing"],"why":{"he":"חיתוך ישר של פח לרצועות ולבלנקים.","en":"Straight cuts of sheet into strips and blanks."}},{"id":"brake","fam":"sheet","he":"כיפוף במכבש (Press Brake)","en":"Press brake bending","shapes":["bent"],"mats":["steel","stain","alu","cu","ti"],"q":[2,2,2,1],"it":null,"ra":null,"m":["machine-press-brake"],"ch":13,"sub":"bending","t":["כיפוף","press brake"],"why":{"he":"כיפוף פח חתוך לתעלות, תושבות וקופסאות. בדרך כלל אחרי חיתוך לייזר או ניקוב.","en":"Bending a cut sheet into channels, brackets and boxes. Usually after laser cutting or punching."}},{"id":"prog","fam":"sheet","he":"כלי עוקב (Progressive Die)","en":"Progressive die stamping","shapes":["flat","bent"],"mats":["steel","stain","alu","cu"],"size":["s","m"],"q":[0,0,1,2],"it":null,"ra":null,"m":["machine-progressive-die-press"],"ch":15,"sub":"punching","t":["כלי עוקב","progressive die"],"why":{"he":"חלק פח שלם בכל מהלך של המכבש. הכלי יקר, ולכן הוא משתלם רק בכמויות גדולות.","en":"A complete sheet part on every stroke of the press. The die is expensive, so it pays only in large quantities."}},{"id":"draw","fam":"sheet","he":"משיכה עמוקה","en":"Deep drawing","shapes":["cup"],"mats":["steel","stain","alu","cu"],"q":[0,1,2,2],"it":null,"ra":null,"m":["machine-deep-drawing-press"],"ch":15,"sub":"bending","t":["משיכה עמוקה","deep drawing"],"why":{"he":"כוס או גוף סגור מפח בלי תפר, בכלי ייעודי.","en":"A cup or closed body from sheet with no seam, in a dedicated tool."}},{"id":"spin","fam":"sheet","he":"ספינינג","en":"Metal spinning","shapes":["cup"],"mats":["steel","stain","alu","cu","ti","ni"],"q":[2,2,1,0],"it":null,"ra":null,"m":["machine-metal-spinning"],"ch":11,"sub":"bending","t":["ספינינג","metal spinning"],"why":{"he":"כוס, כיפה או קונוס מדיסק על מנדרל זול, בלי תבנית סגורה. מתאים לכמויות קטנות ובינוניות.","en":"A cup, dome or cone from a disc over a low-cost mandrel, with no closed die. Suits small and medium quantities."}},{"id":"ff","fam":"form","he":"Flow Forming","en":"Flow forming","shapes":["tube","cup"],"mats":["steel","stain","alu","ti","ni"],"q":[1,2,2,1],"it":null,"ra":null,"m":["machine-flow-forming"],"ch":null,"sub":"rolling","t":["flow forming","מנדרל"],"why":{"he":"צינור או כוס עם דופן דקה ומדויקת בלי תפר, מחלק גלם עבה וקצר על מנדרל.","en":"A tube or cup with a thin, precise wall and no seam, from a short thick preform on a mandrel."}},{"id":"roll","fam":"sheet","he":"ערגול לוחות","en":"Plate rolling","shapes":["tube"],"mats":["steel","stain","alu","cu"],"size":["m","l"],"q":[2,2,1,0],"it":null,"ra":null,"m":["machine-plate-roll"],"ch":14,"sub":"bending","t":["ערגול","plate rolling"],"why":{"he":"גליל או חצי גליל גדול מלוח. התפר נסגר בריתוך.","en":"A large cylinder or half-cylinder from plate. The seam is closed by welding."}},{"id":"tbend","fam":"form","he":"כיפוף צינורות","en":"Tube bending","shapes":["bend"],"mats":["steel","stain","alu","cu","ti"],"q":[2,2,2,1],"it":null,"ra":null,"m":["machine-tube-bender"],"ch":13,"sub":"bending","t":["כיפוף צינורות","tube bending"],"why":{"he":"צינור או מוט מכופף בכמה כיפופים, עם מנדרל לרדיוסים קטנים.","en":"A tube or rod with several bends, with a mandrel for small radii."}},{"id":"trol","fam":"form","he":"גלגול הברגות","en":"Thread rolling","shapes":["rot"],"mats":["steel","stain","alu","ti","cu"],"q":[0,1,2,2],"it":null,"ra":null,"feat":"thread","m":["machine-thread-rolling"],"ch":7,"sub":"rolling","t":["גלגול הברגה","thread rolling"],"why":{"he":"הברגה חיצונית בעיצוב ולא בחיתוך: הסיבים לא נחתכים, והתהליך מהיר בסדרות.","en":"An external thread formed rather than cut: the grain is not cut, and it is fast in series."}},{"id":"forge","fam":"form","he":"חישול בתבנית","en":"Closed-die forging","shapes":["rot","pris","c3d"],"mats":["steel","stain","alu","ti","ni","cu"],"q":[0,1,2,2],"it":null,"ra":[3.2,12.5,1.6],"m":["machine-forging-press"],"ch":2,"sub":"forging","t":["חישול","forging"],"why":{"he":"חלק חזק עם זרימת סיבים לפי הצורה. בדרך כלל עובר אחר כך עיבוד שבבי במשטחים המדויקים.","en":"A strong part with grain flow along the shape. Usually machined afterwards on the precise faces."}},{"id":"ext","fam":"form","he":"שיחול (אקסטרוזיה)","en":"Extrusion","shapes":["prof"],"mats":["alu","cu"],"q":[0,1,2,2],"it":null,"ra":[1.6,3.2,0.8],"m":["machine-extrusion-press"],"ch":3,"sub":"forging","t":["שיחול","extrusion"],"why":{"he":"פרופיל ארוך בחתך קבוע, נחתך לאורך. התבנית זולה יחסית.","en":"A long profile of constant section, cut to length. The die is relatively cheap."}},{"id":"die","fam":"cast","he":"יציקת לחץ","en":"Die casting","shapes":["c3d","pris"],"mats":["alu"],"size":["s","m"],"q":[0,0,1,2],"it":[14,14],"ra":[1.6,1.6,0.8],"m":["machine-die-casting"],"ch":1,"sub":"casting","t":["יציקת לחץ","die casting"],"why":{"he":"גוף מורכב עם דפנות דקות מאלומיניום (גם אבץ ומגנזיום), בתבנית פלדה יקרה. משתלם בכמויות גדולות.","en":"A complex thin-walled aluminium body (also zinc and magnesium) in an expensive steel die. Pays in large quantities."}},{"id":"inv","fam":"cast","he":"יציקה בשעווה אבודה","en":"Investment casting","shapes":["c3d","pris"],"mats":["steel","stain","alu","ti","ni","cu"],"size":["s","m"],"q":[0,2,2,1],"it":null,"ra":[3.2,3.2,0.8],"m":["machine-investment-casting"],"ch":1,"sub":"casting","t":["שעווה אבודה","investment casting"],"why":{"he":"צורה מורכבת קרובה למוגמר בכל סגסוגת, גם בנירוסטה, בטיטניום ובסגסוגות ניקל.","en":"A complex near-net shape in almost any alloy, also stainless, titanium and nickel alloys."}},{"id":"sand","fam":"cast","he":"יציקת חול","en":"Sand casting","shapes":["c3d","pris"],"mats":["ci","steel","stain","alu","cu"],"q":[1,2,2,1],"it":[16,16],"ra":[25,25,12.5],"m":["machine-sand-casting-line"],"ch":1,"sub":"casting","t":["יציקת חול","sand casting"],"why":{"he":"גוף יצוק בכל גודל, גם גדול מאוד, בכלי זול. המשטחים המדויקים עוברים עיבוד אחר כך.","en":"A cast body of any size, also very large, with low-cost tooling. The precise faces are machined afterwards."}},{"id":"mim","fam":"cast","he":"הזרקת מתכת (MIM)","en":"Metal injection moulding (MIM)","shapes":["c3d"],"mats":["steel","stain","ti","ni"],"size":["s"],"q":[0,0,1,2],"it":null,"ra":null,"m":["machine-mim"],"ch":null,"sub":"am3d","t":["MIM","metal injection molding"],"why":{"he":"חלק מתכת קטן ומורכב מאבקה בתבנית הזרקה, ואחר כך סינטור. משתלם בכמויות גדולות.","en":"A small complex metal part from powder in an injection mould, then sintered. Pays in large quantities."}},{"id":"dmls","fam":"am","he":"הדפסת מתכת בלייזר (L-PBF)","en":"Laser powder bed fusion (L-PBF)","shapes":["c3d"],"mats":["steel","stain","alu","ti","ni"],"size":["s","m"],"q":[2,2,0,0],"it":null,"ra":null,"m":["machine-metal-3d-printer"],"ch":24,"sub":"am3d","t":["dmls","ייצור תוספתי"],"why":{"he":"צורות שאי אפשר לעבד: תעלות פנימיות, סריגים ומבנים קלים, בלי כלי. המשטחים המדויקים עוברים עיבוד אחר כך.","en":"Shapes that cannot be machined: inner channels, lattices and light structures, with no tooling. The precise faces are machined afterwards."}},{"id":"ebm","fam":"am","he":"הדפסה בקרן אלקטרונים (EB-PBF)","en":"Electron beam powder bed fusion (EB-PBF)","shapes":["c3d"],"mats":["ti","ni"],"size":["s","m"],"q":[2,2,0,0],"it":null,"ra":null,"m":["machine-ebm-powder-bed"],"ch":24,"sub":"am3d","t":["EBM","ייצור תוספתי"],"why":{"he":"הדפסת טיטניום וסגסוגות ניקל בוואקום בטמפרטורה גבוהה.","en":"Printing titanium and nickel alloys in vacuum at high temperature."}},{"id":"bj","fam":"am","he":"הדפסה בקושר (Binder Jetting)","en":"Binder jetting","shapes":["c3d"],"mats":["steel","stain"],"size":["s"],"q":[1,2,1,0],"it":null,"ra":null,"m":["machine-metal-binder-jetting"],"ch":24,"sub":"am3d","t":["binder jetting","ייצור תוספתי"],"why":{"he":"חלקים קטנים מאבקה וקושר, ואחר כך סינטור. החלק מתכווץ בסינטור.","en":"Small parts from powder and binder, then sintered. The part shrinks in sintering."}},{"id":"waam","fam":"am","he":"הדפסה בקשת ריתוך (WAAM)","en":"Wire arc additive (WAAM)","shapes":["c3d"],"mats":["steel","stain","alu","ti","ni"],"size":["m","l"],"q":[2,1,0,0],"it":null,"ra":null,"m":["machine-wire-arc-additive","machine-ded-hybrid"],"ch":24,"sub":"am3d","t":["WAAM","ייצור תוספתי"],"why":{"he":"חלק גדול קרוב לצורה מחוט ריתוך, ואחר כך עיבוד שבבי.","en":"A large near-shape part from welding wire, then machined."}},{"id":"inj","fam":"plas","he":"הזרקת פלסטיק","en":"Injection moulding","shapes":["c3d","pris","cup"],"mats":["plas"],"q":[0,0,1,2],"it":null,"ra":null,"m":["machine-injection-molding"],"ch":null,"sub":"injection","t":["הזרקת פלסטיק","injection molding"],"why":{"he":"חלק פלסטיק מורכב בכל מחזור. התבנית יקרה, ולכן הוא משתלם בכמויות גדולות.","en":"A complex plastic part every cycle. The mould is expensive, so it pays in large quantities."}},{"id":"fdm","fam":"plas","he":"הדפסת פלסטיק (FDM)","en":"Plastic printing (FDM)","shapes":["c3d","pris"],"mats":["plas"],"q":[2,1,0,0],"it":null,"ra":null,"m":["machine-fdm-printer"],"ch":24,"sub":"am3d","t":["FDM","הדפסה תלת-ממדית"],"why":{"he":"אב טיפוס, מתקן או חלק בודד מפלסטיק בלי כלי.","en":"A prototype, a fixture or a single plastic part with no tooling."}}],"FEAT":[{"id":"deep","he":"חור עמוק וצר","en":"Deep, narrow hole","ops":[{"he":"קידוח עמוק (Gun Drilling)","en":"Deep hole drilling (gun drilling)","m":["machine-gun-drilling"],"t":["gun drilling","קידוח עמוק"],"mats":["steel","stain","alu","ti","ni","cu","ci","plas"]},{"he":"קידוח EDM לחורים קטנים","en":"EDM hole drilling","m":["machine-edm-hole-drilling"],"t":["EDM","קידוח"],"mats":["steel","stain","alu","ti","ni","cu","ci","hard"]}]},{"id":"hole","he":"חורים מדויקים","en":"Precise holes","ops":[{"he":"קידוח וריימר","en":"Drilling and reaming","m":["machine-pillar-drill","machine-vmc-3axis"],"t":["ריימר","reaming"],"mats":["steel","stain","alu","ti","ni","cu","ci","plas"],"it":[6,10],"ra":[1.6,3.2,0.8]},{"he":"הונינג לקדח","en":"Honing the bore","m":["machine-honing"],"t":["הונינג","honing"],"mats":["steel","stain","alu","ti","ni","cu","ci","hard"],"it":[4,5],"ra":[0.2,0.8,0.05]}]},{"id":"key","he":"חריץ שגם או ספליין פנימי","en":"Keyway or inner spline","ops":[{"he":"ברוצ'ינג","en":"Broaching","m":["machine-broaching"],"t":["ברוצ'ינג","broaching"],"mats":["steel","stain","alu","cu","ci","ti"]},{"he":"Gear Shaping","en":"Gear shaping","m":["machine-gear-shaper"],"t":["gear shaping"],"mats":["steel","stain","alu","cu","ci","plas"]},{"he":"EDM חוט","en":"Wire EDM","m":["machine-wire-edm"],"t":["wire edm"],"mats":["steel","stain","alu","ti","ni","cu","ci","hard"]}]},{"id":"thread","he":"הברגה חיצונית","en":"External thread","ops":[{"he":"גלגול הברגות","en":"Thread rolling","m":["machine-thread-rolling"],"t":["גלגול הברגה","thread rolling"],"mats":["steel","stain","alu","ti","cu"]},{"he":"חריטת הברגה","en":"Thread turning","m":["machine-lathe"],"t":["הברגה","threading"],"mats":["steel","stain","alu","ti","ni","cu","ci","plas","hard"]}]},{"id":"corner","he":"פינות פנימיות חדות","en":"Sharp inside corners","ops":[{"he":"EDM חוט","en":"Wire EDM","m":["machine-wire-edm"],"t":["wire edm"],"mats":["steel","stain","alu","ti","ni","cu","ci","hard"]},{"he":"EDM שיקוע","en":"Sinker EDM","m":["machine-sinker-edm"],"t":["sinker edm"],"mats":["steel","stain","alu","ti","ni","cu","ci","hard"]}]}],"SRC":{"mh":{"he":"Machinery's Handbook, מהדורה 31 – טבלה 8: קשר בין תהליכי עיבוד לדרגות IT (לפי ANSI/ASME B4.2)","en":"Machinery's Handbook, 31st ed. – Table 8: relation of machining processes to IT grades (after ANSI/ASME B4.2)","u":"https://online.flippingbook.com/view/954192180/755"},"xo":{"he":"Xometry – Limits & Fits: דרגות IT אופייניות לכל פעולת עיבוד (לפי אותה טבלה)","en":"Xometry – Limits & Fits: typical IT grades per machining operation (after the same table)","u":"https://xometry.pro/en/?p=131415"},"ra":{"he":"ASME B46.1 – חספוס שמתקבל בשיטות ייצור נפוצות (הטבלה כפי שמובאת בעזרה של Autodesk Inventor)","en":"ASME B46.1 – surface roughness produced by common production methods (the chart as given in the Autodesk Inventor help)","u":"https://help.autodesk.com/cloudhelp/2016/ENU/Inventor-Help/files/GUID-AB89A817-38AB-4DC0-8594-54847FB0034B.htm"},"iso":{"he":"ISO 286-1 – דרגות סובלנות סטנדרטיות IT (ויקיפדיה: IT Grade)","en":"ISO 286-1 – standard tolerance grades IT (Wikipedia: IT Grade)","u":"https://en.wikipedia.org/wiki/IT_Grade"},"ksu":{"he":"אוניברסיטת המלך סעוד – טבלת דרגות IT לפי שימוש: יציקת לחץ IT14, יציקת חול IT16","en":"King Saud University notes – IT grades by use: die casting IT14, sand casting IT16","u":"https://faculty.ksu.edu.sa/sites/default/files/iso_fit_tables_ams_feb13_16.pdf"},"cam":{"he":"אוניברסיטת קיימברידג' – השוואת עלויות של תהליכים: עלות כלי מול עלות ריצה וגודל סדרה","en":"University of Cambridge – comparing the costs of processing routes: tooling cost against running cost and batch size","u":"https://www-materials.eng.cam.ac.uk/mpsite/tutorial/non_IE/costs.html"}},"NAMES":{"machine-5axis-robot-cell":["תא אוטומציה: שתי כרסומות 5 צירים ורובוט","Automation cell: two 5-axis mills and a robot"],"machine-broaching":["מכונת broaching אנכית (משיכה פנימית)","Vertical broaching machine (internal pull)"],"machine-centerless-grinder":["משחזת centerless בהזנה רציפה","Through-feed centerless grinder"],"machine-cnc-5axis":["מרכז עיבוד CNC בחמישה צירים","5-axis CNC machining centre"],"machine-conventional-lathe":["מחרטה קונבנציונלית","Conventional lathe"],"machine-cyl-grinder":["משחזת עגולה חיצונית CNC","CNC external cylindrical grinder"],"machine-ded-hybrid":["מכונה היברידית: DED וכרסום 5 צירים","Hybrid machine: DED and 5-axis milling"],"machine-deep-drawing-press":["מכבש משיכה עמוקה (Deep Drawing)","Deep drawing press"],"machine-die-casting":["מכונת יציקת לחץ (תא קר)","Die casting machine (cold chamber)"],"machine-ebm-powder-bed":["מדפסת מתכת בקרן אלקטרונים (EB-PBF)","Electron beam metal printer (EB-PBF)"],"machine-edm-hole-drilling":["מכונת חירור בניצוץ","Small hole drilling EDM"],"machine-extrusion-press":["מכבש אקסטרוזיה (שיחול)","Extrusion press"],"machine-fdm-printer":["מדפסת FDM תעשייתית","Industrial FDM printer"],"machine-flow-forming":["מכונת Flow Forming (עיצוב צינורות בגלגלות)","CNC flow forming machine"],"machine-forging-press":["מכבש חישול הידראולי (חישול חם בתבנית)","Hydraulic forging press (hot die forging)"],"machine-gantry-mill":["כרסומת גשר (Gantry)","Gantry milling machine"],"machine-gear-grinder":["משחזת גלגלי שיניים (השחזת פרופיל)","Gear grinding machine (profile grinding)"],"machine-gear-hobbing":["מכונת חיתוך גלגלי שיניים (Hobbing)","Gear hobbing machine"],"machine-gear-shaper":["מכונת Gear Shaping לשיניים פנימיות","Gear shaper for internal teeth"],"machine-guillotine-shear":["מספריים גיליוטינה הידראוליות לפח","Hydraulic guillotine shear"],"machine-gun-drilling":["מכונת קידוח עמוק (Gun Drilling)","Gun drilling machine (deep hole drilling)"],"machine-hbm-7axis":["כרסומת בורינג אופקית ב-7 צירים","7-axis horizontal boring mill"],"machine-hmc-pallet":["מרכז עיבוד אופקי עם מחליף פאלטים","Horizontal machining centre with a pallet changer"],"machine-honing":["מכונת הונינג אנכית","Vertical honing machine"],"machine-injection-molding":["מכונת הזרקת פלסטיק","Injection moulding machine"],"machine-investment-casting":["יציקה בשעווה נעלמת (Investment Casting)","Investment casting (lost wax)"],"machine-knee-mill":["כרסומת קונבנציונלית","Conventional knee mill"],"machine-lapping":["מכונת לפינג שטוח (Lapping)","Flat lapping machine"],"machine-laser-cutter":["מכונת חיתוך בלייזר סיבי","Fibre laser cutting machine"],"machine-laser-tube-cutter":["לייזר לחיתוך צינורות","Laser tube cutter"],"machine-lathe":["מחרטת CNC","CNC lathe"],"machine-metal-3d-printer":["מדפסת מתכת (L-PBF, מצע אבקה ולייזר)","Metal 3D printer (L-PBF, laser powder bed fusion)"],"machine-metal-binder-jetting":["מדפסת מתכת בהתזת חומר מקשר (Binder Jetting)","Metal binder jetting printer"],"machine-metal-spinning":["מכונת ספינינג CNC (Metal Spinning)","CNC metal spinning machine"],"machine-millturn":["מכונת חריטה-כרסום רב-משימתית","Multi-tasking mill-turn machine"],"machine-mim":["הזרקת אבקת מתכת (MIM): הוצאת מקשר וסינטור","Metal injection moulding (MIM): debinding and sintering"],"machine-multispindle-lathe":["מחרטה אוטומטית רב-צירית","Multi-spindle automatic lathe"],"machine-multitask-9axis":["מרכז חריטה-כרסום רב-משימתי ב-9 צירים","9-axis multi-tasking turn-mill centre"],"machine-pillar-drill":["מקדחה עמודית","Pillar drilling machine"],"machine-plasma-cutter":["מכונת חיתוך פלזמה CNC","CNC plasma cutting machine"],"machine-plate-roll":["מערגלת פחים (4 גלילים)","Plate bending machine (4-roll)"],"machine-press-brake":["מכופפת CNC (Press brake)","CNC press brake"],"machine-progressive-die-press":["מכבש עם סטמפה מתקדמת","Progressive die press"],"machine-sand-casting-line":["קו יציקת חול אוטומטי (Sand Casting Line)","Automatic sand casting line"],"machine-sinker-edm":["מכונת EDM שיקוע","Sinker EDM machine"],"machine-surface-grinder":["משחזת שטוחה CNC","CNC surface grinder"],"machine-swiss":["מחרטה שוויצרית (ראש ציר נוסע)","Swiss-type lathe (sliding headstock)"],"machine-thread-rolling":["מכונת גלגול הברגות (Thread Rolling)","Thread rolling machine"],"machine-tube-bender":["מכופפת צינורות CNC","CNC tube bender"],"machine-turret-punch":["מנקבת צריח CNC (Turret punch)","CNC turret punch press"],"machine-twin-turret-9axis":["מרכז חריטה עם שני ספינדלים ושני צריחים (9 צירים)","Twin-spindle, twin-turret turning centre (9 axes)"],"machine-vmc-3axis":["מרכז עיבוד CNC אנכי בשלושה צירים","3-axis vertical CNC machining centre"],"machine-vtl":["מחרטה אנכית VTL","Vertical turning lathe (VTL)"],"machine-waterjet":["מכונת חיתוך בסילון מים (Waterjet)","Waterjet cutting machine"],"machine-wire-arc-additive":["מכונת ייצור תוספתי בקשת וחוט (WAAM)","Wire arc additive manufacturing machine (WAAM)"],"machine-wire-edm":["מכונת EDM חוט (חיתוך חוט)","Wire EDM machine"]}};
-  function run() { try { init(); } catch (e) { if (window.console && console.warn) { console.warn('[part]', e); } } }
-  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', run); } else { run(); }
+  var D = window.MH_PART, VER = '1', MATV = '1';
+  var doc = document, HE = (doc.documentElement.getAttribute('lang') || 'he').toLowerCase().indexOf('he') === 0, BASE = HE ? '/' : '/en/';
+  function t(he, en) { return HE ? he : en; }
+  function L(o) { return HE ? o.he : o.en; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function bdi(s) { return '<bdi' + (/[\u0590-\u05FF]/.test(s) ? '' : ' dir="ltr"') + '>' + esc(s) + '</bdi>'; }
+  function has(a, v) { return !!a && a.indexOf(v) >= 0; }
+  function num(v) { var x = parseFloat(String(v).replace(',', '.')); return isFinite(x) ? x : NaN; }
+  function fmt(x, d) { return (+(+x).toFixed(d == null ? 3 : d)).toLocaleString('en-US', { maximumFractionDigits: 6 }); }
 
-  var doc = document;
-  var HE = (doc.documentElement.getAttribute('lang') || 'he').toLowerCase().indexOf('he') === 0;
-  var BASE = HE ? '/' : '/en/';
-  var L = function (o) { return HE ? o.he : o.en; };
-  var T = HE ? {
-    tabSearch: 'חיפוש לפי מושג', tabPart: 'איזה תהליך מתאים לחלק שלי?',
-    intro: 'בוחרים חומר, צורה, גודל, כמות, דיוק וחספוס, ומקבלים תהליכים מתאימים. לכל תהליך מוצג גם שלב הגמר שהוא צריך, ויש קישורים לדגם המכונה, לפרק בקורס ולמושגים במילון.',
-    mat: 'חומר', shape: 'צורת החלק', size: 'גודל החלק', qty: 'כמות', tol: 'הסובלנות ההדוקה ביותר', ra: 'החספוס הנדרש (Ra)', feat: 'מאפיינים בחלק', flags: 'דרישות נוספות',
-    dim: 'מידה נומינלית (מ״מ)', pm: 'סובלנות ± (מ״מ)', tolNone: 'אין דרישה מיוחדת', raNone: 'לא חשוב',
-    need: 'כדי לקבל המלצות, בוחרים חומר וצורה.', res: 'תהליכים מתאימים', feats: 'פעולות למאפיינים שבחרת', notFit: 'תהליכים שלא מתאימים', src: 'מקורות',
-    req: 'הדרישה', itReq: 'דרגת סובלנות נדרשת', itLoose: 'רופפת מ-IT16', itTight: 'הדוקה מ-IT3',
-    qOk: 'כמות: מתאים', qMid: 'כמות: אפשרי', qBad: 'כמות: לא כלכלי',
-    tOk: 'דיוק: בתנאים רגילים', tTight: 'דיוק: בגבול היכולת', tFin: 'דיוק: צריך שלב גמר', tBeyond: 'דיוק: מעבר ליכולת', tUnk: 'דיוק: לא צוין במקורות',
-    rOk: 'חספוס: בתנאים רגילים', rTight: 'חספוס: אפשרי בתנאים מיוחדים', rFin: 'חספוס: צריך שלב גמר', rBeyond: 'חספוס: מעבר ליכולת', rUnk: 'חספוס: לא צוין במקורות',
-    route: 'מסלול מוצע', models: 'דגם אינטראקטיבי', course: 'פרק בקורס', page: 'בעמוד הטכנולוגיות', terms: 'מושגים', pricing: 'תמחיר', tolPage: 'טבלת IT', raPage: 'חספוס לפי תהליך',
-    data: 'נתונים', itData: 'IT {a}–{b}', raData: 'Ra {a}–{b} µm', share: 'קישור לבחירה הזו', copied: 'הקישור הועתק', reset: 'איפוס',
-    why: { mat: 'החומר לא מתאים לתהליך', shape: 'הצורה לא מתאימה לתהליך', size: 'הגודל לא מתאים לתהליך', seam: 'נשאר תפר ריתוך' },
-    note: 'המלצה ראשונית לפי טבלאות כלליות. לפי המקורות, היכולת בפועל תלויה בגודל, בחומר, בהעמדה ובמצב הכלי. ההתאמה לכמות היא הערכה איכותית של הדף לפי עלות הכלי, ולא נתון מספרי.',
-    more: 'עוד {n}', none: 'לא נמצא תהליך שמתאים לכל הדרישות. אפשר לשנות את הצורה, את החומר או את הכמות.'
-  } : {
-    tabSearch: 'Search by term', tabPart: 'Which process suits my part?',
-    intro: 'Pick the material, the shape, the size, the quantity, the accuracy and the roughness, and get the processes that fit. Each process shows the finishing step it needs, with links to the machine model, the course chapter and the glossary.',
-    mat: 'Material', shape: 'Shape of the part', size: 'Size of the part', qty: 'Quantity', tol: 'Tightest tolerance', ra: 'Required roughness (Ra)', feat: 'Features of the part', flags: 'Other requirements',
-    dim: 'Nominal size (mm)', pm: 'Tolerance ± (mm)', tolNone: 'No special requirement', raNone: 'Not important',
-    need: 'Pick a material and a shape to get suggestions.', res: 'Processes that fit', feats: 'Operations for the features you picked', notFit: 'Processes that do not fit', src: 'Sources',
-    req: 'Requirement', itReq: 'Required tolerance grade', itLoose: 'looser than IT16', itTight: 'tighter than IT3',
-    qOk: 'Quantity: suits', qMid: 'Quantity: possible', qBad: 'Quantity: not economical',
-    tOk: 'Accuracy: under normal conditions', tTight: 'Accuracy: at the limit', tFin: 'Accuracy: needs a finishing step', tBeyond: 'Accuracy: beyond capability', tUnk: 'Accuracy: not given in the sources',
-    rOk: 'Roughness: under normal conditions', rTight: 'Roughness: possible under special conditions', rFin: 'Roughness: needs a finishing step', rBeyond: 'Roughness: beyond capability', rUnk: 'Roughness: not given in the sources',
-    route: 'Suggested route', models: 'Interactive model', course: 'Course chapter', page: 'On the technologies page', terms: 'Terms', pricing: 'Cost estimating', tolPage: 'IT table', raPage: 'Roughness by process',
-    data: 'Data', itData: 'IT {a}–{b}', raData: 'Ra {a}–{b} µm', share: 'Link to this choice', copied: 'Link copied', reset: 'Reset',
-    why: { mat: 'the material does not suit the process', shape: 'the shape does not suit the process', size: 'the size does not suit the process', seam: 'a weld seam remains' },
-    note: 'A first suggestion from general tables. According to the sources, the real capability depends on the size, the material, the workholding and the tool condition. The fit to the quantity is the page\'s qualitative judgement from the cost of the tooling, not a number.',
-    more: '{n} more', none: 'No process fits all the requirements. Try another shape, material or quantity.'
-  };
   var OPT = {
-    mat: [['steel', 'פלדת פחמן וסגסוגת', 'Carbon and alloy steel'], ['stain', 'נירוסטה', 'Stainless steel'], ['alu', 'אלומיניום', 'Aluminium'], ['ti', 'טיטניום', 'Titanium'], ['ni', 'סגסוגות ניקל', 'Nickel alloys'],
-      ['cu', 'נחושת ופליז', 'Copper and brass'], ['ci', 'ברזל יצוק', 'Cast iron'], ['hard', 'פלדה מוקשית', 'Hardened steel'], ['plas', 'פלסטיק', 'Plastic']],
+    mat: [['steel', 'פלדת פחמן וסגסוגת', 'Carbon and alloy steel'], ['stain', 'נירוסטה', 'Stainless steel'], ['alu', 'אלומיניום', 'Aluminium'], ['ti', 'טיטניום', 'Titanium'], ['ni', 'ניקל וקובלט', 'Nickel and cobalt'], ['cu', 'נחושת, פליז וברונזה', 'Copper, brass, bronze'],
+      ['ci', 'ברזל יצוק', 'Cast iron'], ['mg', 'מגנזיום', 'Magnesium'], ['zn', 'אבץ', 'Zinc'], ['hard', 'פלדה מוקשית', 'Hardened steel'], ['plas', 'פלסטיק', 'Plastic'], ['cer', 'קרמיקה וזכוכית', 'Ceramic and glass']],
     shape: [['rot', 'סיבובי', 'Rotational', 'גל, פין, תותב', 'shaft, pin, bush'], ['pris', 'פריזמטי', 'Prismatic', 'בלוק, גוף, תושבת', 'block, housing, bracket'], ['flat', 'פח שטוח', 'Flat sheet part', 'חיתוך מתאר וחורים', 'outline and holes'],
-      ['bent', 'פח מכופף', 'Bent sheet part', 'תעלה, קופסה, תושבת', 'channel, box, bracket'], ['cup', 'כוס מפח', 'Cup from sheet', 'כוס, כיפה, קונוס', 'cup, dome, cone'], ['tube', 'צינור או גוף חלול', 'Tube or hollow body', 'דופן, קדח, תותב ארוך', 'wall, bore, long sleeve'],
-      ['bend', 'צינור מכופף', 'Bent tube or rod', 'קו צנרת, מסגרת', 'pipe run, frame'], ['c3d', 'מורכב תלת-ממדי', 'Complex 3D', 'משטחים חופשיים, חללים פנימיים', 'free-form faces, inner cavities'],
-      ['prof', 'פרופיל ארוך', 'Long profile', 'חתך קבוע לאורך', 'constant section'], ['gear', 'גלגל שיניים או ספליין', 'Gear or spline', 'שיניים חיצוניות או פנימיות', 'external or internal teeth'], ['die', 'חלל בחומר קשה', 'Cavity in hard material', 'תבנית, כלי', 'mould, die']],
-    size: [['s', 'קטן', 'Small', 'עד 50 מ״מ', 'up to 50 mm'], ['m', 'בינוני', 'Medium', '50–500 מ״מ', '50–500 mm'], ['l', 'גדול', 'Large', 'מעל 500 מ״מ', 'over 500 mm']],
-    qty: [['0', '1–10', '1–10'], ['1', '10–1,000', '10–1,000'], ['2', '1,000–10,000', '1,000–10,000'], ['3', 'מעל 10,000', 'over 10,000']],
-    ra: [['12.5', '12.5'], ['6.3', '6.3'], ['3.2', '3.2'], ['1.6', '1.6'], ['0.8', '0.8'], ['0.4', '0.4'], ['0.2', '0.2'], ['0.1', '0.1'], ['0.05', '0.05']],
-    flags: [['seam', 'בלי תפר ריתוך', 'No weld seam'], ['str', 'חוזק ועייפות גבוהים (זרימת סיבים)', 'High strength and fatigue (grain flow)']]
+      ['bent', 'פח מכופף', 'Bent sheet part', 'תעלה, קופסה, תושבת', 'channel, box, bracket'], ['cup', 'כוס מפח', 'Cup from sheet', 'כוס, כיפה, קונוס', 'cup, dome, cone'], ['tube', 'צינור, טבעת או גוף חלול', 'Tube, ring or hollow body', 'דופן, קדח, תותב ארוך', 'wall, bore, long sleeve'],
+      ['bend', 'צינור מכופף', 'Bent tube or rod', 'קו צנרת, מסגרת', 'pipe run, frame'], ['c3d', 'מורכב תלת-ממדי', 'Complex 3D', 'משטחים חופשיים, חללים פנימיים', 'free-form faces, inner cavities'], ['prof', 'פרופיל ארוך', 'Long profile', 'חתך קבוע לאורך', 'constant section'],
+      ['gear', 'גלגל שיניים או ספליין', 'Gear or spline', 'שיניים חיצוניות או פנימיות', 'external or internal teeth'], ['spring', 'קפיץ מחוט', 'Wire spring', 'קפיץ לחיצה', 'compression spring'], ['weld', 'מכלל מרותך או מולחם', 'Welded or brazed assembly', 'כמה חלקים שמחוברים', 'several joined parts'], ['die', 'חלל בחומר קשה', 'Cavity in hard material', 'תבנית, כלי', 'mould, die']],
+    ra: ['12.5', '6.3', '3.2', '1.6', '0.8', '0.4', '0.2', '0.1', '0.05'],
+    kind: [['hole', 'קדח', 'Hole'], ['od', 'קוטר חיצוני', 'Outside diameter'], ['len', 'אורך, עובי או משטח', 'Length, thickness or face'], ['prof', 'מתאר או חריץ', 'Contour or slot']],
+    flags: [['side', 'פאות, חריצים או חורים מהצד', 'Flats, slots or holes from the side'], ['free', 'משטחים בזווית או חופשיים', 'Angled or free-form faces'], ['seam', 'בלי תפר ריתוך', 'No weld seam'], ['str', 'חוזק ועייפות גבוהים (זרימת סיבים)', 'High strength and fatigue (grain flow)']]
   };
-  var FAM = { mach: ['עיבוד שבבי', 'Machining'], edm: ['עיבוד בניצוץ', 'EDM'], fin: ['גמר', 'Finishing'], sheet: ['פח וחיתוך', 'Sheet and cutting'], form: ['עיצוב', 'Forming'], cast: ['יציקה', 'Casting'], am: ['ייצור תוספתי', 'Additive'], plas: ['פלסטיק', 'Plastics'] };
+  var FAM = { mach: ['עיבוד שבבי', 'Machining'], edm: ['עיבוד לא קונבנציונלי', 'Non-conventional'], sheet: ['פח וחיתוך', 'Sheet and cutting'], form: ['עיצוב', 'Forming'], cast: ['יציקה', 'Casting'], am: ['ייצור תוספתי', 'Additive'], plas: ['פלסטיק', 'Plastics'], weld: ['חיבור', 'Joining'], fin: ['גמר', 'Finishing'] };
+  var COAT = {
+    anod2: ['אנודייז Type II', 'Anodizing Type II', ['alu'], 'machine-anodizing-line'], anod3: ['אנודייז קשה Type III', 'Hard anodizing Type III', ['alu'], 'machine-anodizing-line'], chem: ['ציפוי המרה (Alodine)', 'Conversion coating (Alodine)', ['alu', 'mg'], 'machine-conversion-coating-line'], passiv: ['פסיבציה', 'Passivation', ['stain'], 'machine-passivation-line'],
+    epol: ['אלקטרופוליש', 'Electropolishing', ['stain'], 'machine-electropolishing'], zinc: ['אבץ', 'Zinc plating', ['steel', 'ci'], 'machine-electroplating-line'], en: ['ניקל כימי (EN)', 'Electroless nickel (EN)', ['steel', 'stain', 'alu', 'cu', 'ci'], 'machine-electroplating-line'], crom: ['כרום קשה', 'Hard chrome', ['steel', 'stain'], 'machine-electroplating-line'], cad: ['קדמיום', 'Cadmium', ['steel'], 'machine-electroplating-line'],
+    blk: ['השחרה (Black Oxide)', 'Black oxide', ['steel', 'ci'], 'machine-black-oxide-line'], phos: ['פוספט', 'Phosphating', ['steel', 'ci'], ''], powder: ['צביעה באבקה', 'Powder coating', null, 'machine-powder-coating'], paint: ['צבע רטוב', 'Wet paint', null, 'machine-wet-paint-line'], pvd: ['PVD', 'PVD', ['steel', 'stain', 'ti', 'hard'], 'machine-pvd-coating'], hvof: ['HVOF', 'HVOF spray', ['steel', 'stain', 'ni', 'ti'], 'machine-hvof-spray-cell']
+  };
+  var HT = {
+    qt: ['הקשיה והרפיה', 'Harden and temper', 'machine-heat-treat-furnace'], carb: ['קרבוריזציה', 'Carburizing', 'machine-pit-carburizing-furnace'], nitr: ['ניטרוד', 'Nitriding', 'machine-plasma-nitriding-furnace'], ind: ['הקשיה אינדוקטיבית', 'Induction hardening', 'machine-induction-hardening'], vac: ['הקשיה בוואקום', 'Vacuum hardening', 'machine-vacuum-hardening-furnace'],
+    age: ['טיפול המסה או הזדקנות', 'Solution treatment or ageing', 'machine-heat-treat-furnace'], sr: ['הפגת מאמצים', 'Stress relieving', 'machine-heat-treat-furnace']
+  };
+  var NDT = { pt: ['נוזל חודר (PT)', 'Penetrant (PT)', 'machine-penetrant-inspection'], mt: ['חלקיקים מגנטיים (MT)', 'Magnetic particle (MT)', 'machine-magnetic-particle-bench'], ut: ['אולטרסוני (UT)', 'Ultrasonic (UT)', 'machine-ultrasonic-immersion-tank'], rt: ['רדיוגרפיה או CT', 'Radiography or CT', 'machine-industrial-ct'], leak: ['לחץ או דליפה', 'Pressure or leak test', 'machine-helium-leak-test'], fai: ['FAI לפי AS9102', 'FAI to AS9102', 'machine-cmm'] };
 
-  // ---- ISO 286-1: standard tolerance unit and grades (IT5–IT16 from the unit; IT3 and IT4 from the table, up to 500 mm) --------------------------------------
+  // ---- ISO 286-1: standard tolerance unit and grades (IT5–IT16 from the unit; IT3 and IT4 from the table, up to 500 mm); ISO 2768-1; ISO 8062 -------------------------
   var R = [3, 6, 10, 18, 30, 50, 80, 120, 180, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150];
-  var IT3 = [2, 2.5, 2.5, 3, 4, 4, 5, 6, 8, 10, 12, 13, 15], IT4 = [3, 4, 4, 5, 6, 7, 8, 10, 12, 14, 16, 18, 20];
-  var MULT = { 5: 7, 6: 10, 7: 16, 8: 25, 9: 40, 10: 64, 11: 100, 12: 160, 13: 250, 14: 400, 15: 640, 16: 1000 };
+  var IT3 = [2, 2.5, 2.5, 3, 4, 4, 5, 6, 8, 10, 12, 13, 15], IT4 = [3, 4, 4, 5, 6, 7, 8, 10, 12, 14, 16, 18, 20], MULT = { 5: 7, 6: 10, 7: 16, 8: 25, 9: 40, 10: 64, 11: 100, 12: 160, 13: 250, 14: 400, 15: 640, 16: 1000 };
   function rangeOf(d) { for (var k = 0; k < R.length; k++) { if (d <= R[k]) { return k; } } return -1; }
   function itTol(g, d) {   // µm
     var k = rangeOf(d); if (k < 0) { return null; }
-    if (g === 3) { return k < 13 ? IT3[k] : null; } if (g === 4) { return k < 13 ? IT4[k] : null; }
-    var lo = k === 0 ? 1 : R[k - 1], hi = R[k], dg = Math.sqrt(lo * hi), i = d <= 500 ? 0.45 * Math.cbrt(dg) + 0.001 * dg : 0.004 * dg + 2.1;
-    return MULT[g] * i;
+    if (g === 3) { return k < 13 ? IT3[k] : null; } if (g === 4) { return k < 13 ? IT4[k] : null; } if (!MULT[g]) { return null; }
+    var lo = k === 0 ? 1 : R[k - 1], hi = R[k], dg = Math.sqrt(lo * hi), i = d <= 500 ? 0.45 * Math.cbrt(dg) + 0.001 * dg : 0.004 * dg + 2.1; return MULT[g] * i;
   }
-  function reqIT(d, band) {   // the loosest grade whose tolerance still fits inside the band
+  function gradeOf(d, band) {   // band in mm; the loosest grade whose tolerance still fits inside the band
     if (!(d > 0) || !(band > 0) || rangeOf(d) < 0) { return null; }
-    for (var g = 16; g >= 3; g--) { var t = itTol(g, d); if (t != null && t <= band + 1e-9) { return { g: g, t: t }; } }
-    return { g: 2, t: null };
+    for (var g = 16; g >= 3; g--) { var x = itTol(g, d); if (x != null && x <= band * 1000 * 1.02 + 0.05) { return g; } } return 2;
+  }
+  var G2 = { f: [.05, .05, .1, .15, .2, .3, .5], m: [.1, .1, .2, .3, .5, .8, 1.2, 2], c: [.2, .3, .5, .8, 1.2, 2, 3, 4], v: [1, .5, 1, 1.5, 2.5, 4, 6, 8] }, G2R = [3, 6, 30, 120, 400, 1000, 2000, 4000];
+  function gen2768(k, d) { var a = G2[k]; if (!a) { return null; } for (var i = 0; i < G2R.length; i++) { if (d <= G2R[i]) { return a[Math.min(i, a.length - 1)]; } } return a[a.length - 1]; }
+  var CTD = [10, 16, 25, 40, 63, 100, 160, 250, 400, 630, 1000], CT = { 4: [.26, .28, .3, .32, .36, .4, .44, .5, .56, .64, .64], 5: [.36, .38, .42, .46, .5, .56, .62, .7, .78, .9, 1], 6: [.52, .54, .58, .64, .7, .78, .88, 1, 1.1, 1.2, 1.4], 7: [.74, .78, .82, .9, 1, 1.1, 1.2, 1.4, 1.6, 1.8, 2], 9: [1.5, 1.6, 1.7, 1.8, 2, 2.2, 2.5, 2.8, 3.2, 3.6, 4], 13: [6, 6, 6, 7, 8, 9, 10, 11, 12, 14, 16] };
+  function ctTol(g, d) { for (var i = 0; i < CTD.length; i++) { if (d <= CTD[i]) { return CT[g][i]; } } return CT[g][CTD.length - 1]; }
+  // "H7", "±0.01", "0.01" (= ±0.01), "+0.02/-0.01", "0/-0.2" -> total width in mm
+  function bandOf(s, d) {
+    s = String(s || '').replace(/\s/g, '').replace(/,/g, '.').replace(/[−–]/g, '-'); if (!s) { return null; } var m;
+    if ((m = /^([A-Za-z]{1,2})(\d{1,2})$/.exec(s))) { if (/^it$/i.test(m[1]) || /^[A-Za-z]+$/.test(m[1])) { var x = itTol(+m[2], d); return x ? x / 1000 : null; } }
+    if ((m = /^(?:±|\+\/?-)?(\d*\.?\d+)$/.exec(s))) { return 2 * (+m[1]); }
+    if ((m = /^([+-]?\d*\.?\d+)\/([+-]?\d*\.?\d+)$/.exec(s))) { return Math.abs(+m[1] - +m[2]); } return null;
   }
 
   // ---- state ---------------------------------------------------------------------------------------------------------------------------------------------------
-  var S = { mat: '', shape: '', size: '', qty: '', d: '', pm: '', ra: '', feat: {}, flags: {} };
+  function fresh() { return { mat: '', al: '', shape: '', L: '', W: '', H: '', T: '', kg: '', q: '', hrc: '', reqs: [{ k: '', d: '', tol: '', ra: '', n: '1' }], feat: {}, flags: {}, ht: {}, coat: {}, ndt: {}, cp: '' }; }
+  var S = fresh(), MATS = null, DRAW = null;
+  function alloy() { return MATS && S.al ? MATS.filter(function (m) { return m[0] === S.al; })[0] : null; }
+  function aname(m) { return HE ? m[1] : m[2]; }
+  function loadMats() { if (!loadMats.p) { loadMats.p = fetch('/part-mats.json?v=' + MATV).then(function (r) { return r.json(); }).then(function (j) { MATS = j; return j; }).catch(function () { loadMats.p = null; return []; }); } return loadMats.p; }
+  function list(o) { return Object.keys(o).filter(function (k) { return o[k]; }); }
   function readHash() {
     var h = location.hash.replace(/^#/, ''); if (h.indexOf('part') !== 0) { return false; }
-    S = { mat: '', shape: '', size: '', qty: '', d: '', pm: '', ra: '', feat: {}, flags: {} };
-    h.split('&').slice(1).forEach(function (kv) {
-      var p = kv.split('='), k = p[0], v = decodeURIComponent(p[1] || '');
-      if (k === 'f') { v.split(',').forEach(function (x) { if (x) { S.feat[x] = 1; } }); } else if (k === 'x') { v.split(',').forEach(function (x) { if (x) { S.flags[x] = 1; } }); } else if (k in S) { S[k] = v; }
-    });
+    S = fresh(); var o = {}; h.split('&').slice(1).forEach(function (kv) { var p = kv.split('='); try { o[p[0]] = decodeURIComponent(p[1] || ''); } catch (e) { /* a broken link */ } });
+    ['mat', 'al', 'shape', 'L', 'W', 'H', 'T', 'kg', 'q', 'hrc', 'cp'].forEach(function (k) { if (o[k]) { S[k] = o[k]; } });
+    [['f', 'feat'], ['x', 'flags'], ['ht', 'ht'], ['co', 'coat'], ['nd', 'ndt']].forEach(function (p) { (o[p[0]] || '').split(',').forEach(function (x) { if (x) { S[p[1]][x] = 1; } }); });
+    if (o.r) { S.reqs = o.r.split(';').slice(0, 12).map(function (x) { var a = x.split('~'); return { k: a[0] || '', d: a[1] || '', tol: a[2] || '', ra: a[3] || '', n: a[4] || '1' }; }); }
+    else if (o.d || o.pm || o.ra) { S.reqs = [{ k: S.shape === 'rot' ? 'od' : 'len', d: o.d || '', tol: o.pm ? '±' + o.pm : '', ra: o.ra || '', n: '1' }]; }   /* links of the first version */
+    if (o.qty && !S.q) { S.q = { 0: '5', 1: '100', 2: '5000', 3: '20000' }[o.qty] || ''; }
+    if (o.size && !S.L) { S.L = { s: '40', m: '200', l: '800' }[o.size] || ''; }
     return true;
   }
+  function live(r) { return r.d || r.tol || r.ra; }
   function hashOf() {
-    var a = ['part']; ['mat', 'shape', 'size', 'qty', 'd', 'pm', 'ra'].forEach(function (k) { if (S[k]) { a.push(k + '=' + encodeURIComponent(S[k])); } });
-    var f = Object.keys(S.feat).filter(function (k) { return S.feat[k]; }), x = Object.keys(S.flags).filter(function (k) { return S.flags[k]; });
-    if (f.length) { a.push('f=' + f.join(',')); } if (x.length) { a.push('x=' + x.join(',')); }
-    return '#' + a.join('&');
+    var a = ['part']; ['mat', 'al', 'shape', 'L', 'W', 'H', 'T', 'kg', 'q', 'hrc', 'cp'].forEach(function (k) { if (S[k]) { a.push(k + '=' + encodeURIComponent(S[k])); } });
+    var r = S.reqs.filter(live); if (r.length) { a.push('r=' + encodeURIComponent(r.map(function (x) { return [x.k, x.d, x.tol, x.ra, x.n].join('~'); }).join(';'))); }
+    [['f', 'feat'], ['x', 'flags'], ['ht', 'ht'], ['co', 'coat'], ['nd', 'ndt']].forEach(function (p) { var l = list(S[p[1]]); if (l.length) { a.push(p[0] + '=' + l.join(',')); } }); return '#' + a.join('&');
+  }
+  function dims() {   /* D and L of a round part, or L, W, H */
+    var l = num(S.L), w = num(S.W), h = num(S.H), rd = S.shape === 'rot' || S.shape === 'tube' || S.shape === 'gear' || S.shape === 'cup', a = [l, w, h].filter(function (x) { return x > 0; });
+    return { round: rd, L: l, W: w, H: h, D: rd ? w : NaN, T: num(S.T), max: a.length ? Math.max.apply(0, a) : NaN };
+  }
+  function sizeKey() { var m = dims().max; return !(m > 0) ? '' : m <= 50 ? 's' : m <= 500 ? 'm' : 'l'; }
+  function qBand(q) { return !(q > 0) ? null : q <= 10 ? 0 : q <= 1000 ? 1 : q <= 10000 ? 2 : 3; }
+  function reqOf(r) {
+    var d = num(r.d), b = d > 0 ? bandOf(r.tol, d) : null, k = r.k || (dims().round ? 'od' : 'len');
+    return { src: r, k: k, d: d, band: b, it: b ? gradeOf(d, b) : null, ra: r.ra ? num(r.ra) : null, n: Math.max(1, parseInt(r.n, 10) || 1) };
   }
 
   // ---- the logic -----------------------------------------------------------------------------------------------------------------------------------------------
-  function has(a, v) { return a && a.indexOf(v) >= 0; }
-  function termsOf(t) { return HE ? t : t.filter(function (x) { return !/[\u0590-\u05FF]/.test(x); }); }   /* the English smart search indexes English words only */
+  function opFits(o, q, mat) {   // 0 no, 1 at the limit, 2 usual
+    if (!has(o.mats, mat)) { return 0; } if (o.dmax && q.d > o.dmax || o.dmin && q.d < o.dmin) { return 0; }
+    var lv = 2;
+    if (q.band) { if (o.tl) { if (q.band < 2 * o.tl) { return 0; } } else if (q.it < o.it[0]) { return 0; } }
+    if (q.ra) { if (q.ra < o.ra[2] - 1e-9) { return 0; } if (q.ra < o.ra[0] - 1e-9) { lv = 1; } } return lv;
+  }
+  function baseFits(p, q) {   // the process itself, without a further operation
+    var lv = 2, un = false;
+    if (q.band) {
+      if (p.ct) { if (q.band < ctTol(p.ct[0], q.d)) { return 0; } if (q.band < ctTol(p.ct[1], q.d)) { lv = 1; } }
+      else if (p.tl) { if (q.band < 2 * (p.tl[0] + p.tl[1] * q.d)) { return 0; } }
+      else if (p.it) { if (q.it < p.it[0]) { return 0; } }
+      else if (q.it <= 11) { return 0; } else { un = true; }
+    }
+    if (q.ra) { if (p.ra) { if (q.ra < p.ra[2] - 1e-9) { return 0; } if (q.ra < p.ra[0] - 1e-9) { lv = 1; } } else if (q.ra <= 1.6) { return 0; } else { un = true; } }
+    return un ? 3 : lv;
+  }
+  function choose(p, q) {
+    var hd = S.mat === 'hard' || (num(S.hrc) >= 45 && ((q.it && q.it <= 8) || (q.ra && q.ra <= 0.8))), mat = hd ? 'hard' : S.mat, mach = p.fam === 'mach';
+    if (!q.band && !q.ra) { return null; }
+    if (p.spec && p.id === 'diam') { return opFits(p, q, S.mat) ? { op: p, lv: 2, base: 1 } : { op: null }; }
+    if (!mach) { var b = baseFits(p, q); if (b) { return { op: p, lv: b, base: 1 }; } }
+    var A = D.OPS[q.k] || D.OPS.len, best = null;
+    A.forEach(function (o) { var v = opFits(o, q, mat); if (!v) { return; } if (!best || (best.lv === 1 && v === 2 && !o.x && !best.op.x) || (best.lv === 1 && v === 2 && q.ra && q.ra < best.op.ra[0] / 2)) { best = { op: o, lv: v, hd: hd }; } });
+    return best || { op: null };
+  }
   function evaluate() {
-    var req = { it: null, ra: S.ra ? parseFloat(S.ra) : null, band: null };
-    var d = parseFloat(S.d), pm = parseFloat(S.pm);
-    if (d > 0 && pm > 0) { req.band = 2 * pm * 1000; req.itr = reqIT(d, req.band); req.it = req.itr ? req.itr.g : null; }
-    var band = S.qty === '' ? null : +S.qty, out = [], no = [];
-    var FIN = D.P.filter(function (p) { return p.fin; });
+    var qs = S.reqs.map(reqOf), q = num(S.q), band = qBand(q), dm = dims(), sz = sizeKey(), al = alloy(), out = [], no = [], w = weights();
     D.P.forEach(function (p) {
-      if (p.fin) { return; }
-      if (p.feat && !S.feat[p.feat]) { return; }
-      if (!has(p.mats, S.mat)) { no.push([p, T.why.mat]); return; }
-      if (!has(p.shapes, S.shape)) { no.push([p, T.why.shape]); return; }
-      if (S.size && p.size && !has(p.size, S.size)) { no.push([p, T.why.size]); return; }
-      if (S.flags.seam && p.id === 'roll') { no.push([p, T.why.seam]); return; }
-      var r = { p: p, score: 0 };
-      r.q = band == null ? null : p.q[band];
+      if (p.fin) { return; } if (p.feat && !S.feat[p.feat]) { return; }
+      function bad(s) { no.push([p, s]); }
+      if (!has(p.mats, S.mat)) { return bad(t('החומר לא מתאים לתהליך', 'the material does not suit the process')); }
+      if (!has(p.shapes, S.shape)) { return bad(t('הצורה לא מתאימה לתהליך', 'the shape does not suit the process')); }
+      if (sz && p.size && !has(p.size, sz)) { return bad(t('הגודל לא מתאים לתהליך', 'the size does not suit the process')); }
+      if (p.dmax && dm.D > p.dmax) { return bad(t('הקוטר גדול מהתחום הנפוץ של המכונה, עד כ-', 'the diameter is above the common range of the machine, about ') + bdi('Ø' + p.dmax)); }
+      if (p.tmax && dm.T > p.tmax[0]) { return bad(t('העובי מעל ', 'the thickness is over ') + bdi(p.tmax[0] + ' mm')); }
+      if (p.kg && w.part > 0 && (w.part > p.kg[1] || w.part < p.kg[0] * 0.5)) { return bad(t('המשקל מחוץ לתחום ', 'the weight is outside ') + bdi(p.kg[0] + '–' + p.kg[1] + ' kg')); }
+      if (S.flags.seam && (p.id === 'roll' || p.fam === 'weld')) { return bad(t('נשאר תפר ריתוך', 'a weld seam remains')); }
+      if (p.id === 'die' && al && S.mat === 'alu' && !/380|360|413|383|390|Die|AM |ADC|SI1[02]|AlSi/i.test(al[1] + al[6].join(' '))) { return bad(t('הסגסוגת שנבחרה אינה סגסוגת ליציקת לחץ', 'the chosen alloy is not a die casting alloy')); }
+      if (p.spec && p.id === 'diam' && !qs.some(function (x) { return x.ra && x.ra <= 0.1; })) { return bad(t('נחוץ רק לחספוס של מאיות מיקרון', 'needed only for a roughness of hundredths of a micrometre')); }
+      var r = { p: p, score: 0, ops: [], ext: {}, notes: [] };
+      r.q = band == null ? null : p.q[band]; if (r.q != null && p.eq) { if (q < p.eq[0] / 5) { r.q = 0; } else if (q < p.eq[0]) { r.q = Math.min(r.q, 1); } else { r.q = 2; } }
       r.score += r.q == null ? 10 : r.q * 10;
-      r.tol = req.it == null ? 'na' : !p.it ? 'unk' : req.it >= p.it[1] ? 'ok' : req.it >= p.it[0] ? 'tight' : 'fin';
-      r.rr = req.ra == null ? 'na' : !p.ra ? 'unk' : req.ra >= p.ra[0] ? 'ok' : req.ra >= p.ra[2] ? 'tight' : 'fin';
-      if (r.tol === 'fin' || r.rr === 'fin') {
-        var cands = FIN.filter(function (f) {
-          if (!has(f.mats, S.mat) || !has(f.shapes, S.shape)) { return false; }
-          if (r.tol === 'fin' && !(f.it && req.it >= f.it[0])) { return false; }
-          if (req.ra != null && !(f.ra && req.ra >= f.ra[2])) { return false; }
-          return true;
-        });
-        // the least precise finishing step that still reaches the requirement is the cheaper one
-        cands.sort(function (a, b) { return ((b.it ? b.it[0] : 0) - (a.it ? a.it[0] : 0)) || ((b.ra ? b.ra[2] : 0) - (a.ra ? a.ra[2] : 0)); });
-        r.fin = cands[0] || null;
-        if (!r.fin) { if (r.tol === 'fin') { r.tol = 'beyond'; } if (r.rr === 'fin') { r.rr = 'beyond'; } }
-      }
-      var pts = { ok: 6, tight: 4, fin: 2, unk: 3, na: 3, beyond: -8 };
-      r.score += pts[r.tol] + pts[r.rr];
-      if (S.flags.str && (p.id === 'forge' || p.id === 'trol' || p.id === 'ff')) { r.score += 5; }
-      if (S.flags.seam && (p.id === 'draw' || p.id === 'ff' || p.id === 'spin' || p.id === 'ext')) { r.score += 2; }
+      qs.forEach(function (x) { var c = choose(p, x); if (!c) { return; } c.q = x; r.ops.push(c); if (!c.op) { r.beyond = 1; return; } if (c.op.x) { r.ext[c.op.x] = c.op; } else if (!c.base && p.fam !== 'mach') { r.ext.cnc = c.op; } });
+      var n = Object.keys(r.ext).length; r.st = r.beyond ? 'beyond' : n ? 'fin' : r.ops.some(function (o) { return o.lv === 3; }) ? 'unk' : r.ops.some(function (o) { return o.lv === 1; }) ? 'tight' : r.ops.length ? 'ok' : 'na';
+      r.score += { ok: 12, tight: 9, unk: 6, na: 6, fin: 8 - 3 * n, beyond: -20 }[r.st];
+      if (S.flags.side) { r.score += { millturn: 9, turn: -6, multi: -4, swiss: 4 }[p.id] || 0; } else if (p.id === 'millturn') { r.score -= 3; }
+      if (S.flags.free) { r.score += { mill5: 9, mill3: -9 }[p.id] || 0; } else if (p.id === 'mill5' && S.shape === 'pris') { r.score -= 5; }
+      if (p.id === 'swiss') { r.score += dm.D > 0 && dm.L / dm.D > 4 ? 5 : -2; }
+      if (S.shape === 'flat' && p.fam === 'mach' && !(dm.T > 20)) { r.score -= 8; } if (p.id === 'wedm' && S.mat !== 'hard' && S.shape !== 'die' && !r.ops.some(function (o) { return o.q.k === 'prof' && o.q.it && o.q.it <= 8; })) { r.score -= 7; } if (p.id === 'sedm' && S.shape === 'c3d' && S.mat !== 'hard') { r.score -= 8; }
+      if (S.flags.str && has(['forge', 'ff', 'rring'], p.id)) { r.score += 8; } if (S.flags.seam && has(['draw', 'ff', 'spin', 'ext', 'rring'], p.id)) { r.score += 2; }
+      if (dm.round && dm.D > 0 && dm.L / dm.D > 8 && p.host === 'turn' && p.id !== 'swiss') { r.notes.push(t('חלק ארוך ודק: ', 'A long, slender part: ') + bdi('L/D = ' + fmt(dm.L / dm.D, 1)) + t('. צריך תמיכה בצנטר או בלינטה כדי שהחלק לא יתכופף.', '. It needs a tailstock or a steady rest so that it does not bend.')); }
       out.push(r);
     });
     out.sort(function (a, b) { return b.score - a.score; });
-    return { req: req, ok: out, no: no };
+    return { qs: qs, ok: out.filter(function (r) { return !r.beyond; }), bad: out.filter(function (r) { return r.beyond; }), no: no };
+  }
+  // envelope and weight; f = the part of the envelope that stays in the finished part
+  function weights() {
+    var d = dims(), al = alloy(), rho = (al && al[4]) || { steel: 7.85, stain: 7.9, alu: 2.7, ti: 4.43, ni: 8.3, cu: 8.6, ci: 7.2, mg: 1.8, zn: 6.6, hard: 7.85, plas: 1.4, cer: 3.9 }[S.mat] || 0, env = 0, f;
+    if (d.round) { env = Math.PI / 4 * d.D * d.D * d.L; f = S.shape === 'tube' ? .4 : .75; } else if (S.shape === 'flat' || S.shape === 'bent') { env = d.L * d.W * d.T; f = .85; } else { env = d.L * d.W * d.H; f = .5; }
+    env = env > 0 ? env / 1000 : 0;   /* cm³ */ var kg = num(S.kg), full = env * rho / 1000;
+    if (kg > 0) { f = full ? kg / full : f; } return { env: env, rho: rho, f: f, given: kg > 0, part: kg > 0 ? kg : full * f, full: full };
+  }
+
+  // ---- the route: raw material -> process -> operations -> heat treatment -> finishing -> coating -> inspection ------------------------------------------------------
+  function qLabel(q) { return (q.d > 0 ? (q.k === 'hole' || q.k === 'od' ? 'Ø' : '') + fmt(q.d) + (q.src.tol ? ' ' + q.src.tol : '') : '') + (q.ra ? (q.d > 0 ? ' · ' : '') + 'Ra ' + q.ra : ''); }
+  function route(r) {
+    var p = r.p, st = [], rd = dims().round, hrc = num(S.hrc);
+    function add(he, en, d, m) { st.push({ he: he, en: en, d: d || '', m: m || [] }); }
+    if (p.fam === 'mach' || p.fam === 'edm') { add('חומר גלם וניסור', 'Raw material and sawing', rd ? t('מוט, צינור או חישול', 'bar, tube or forging') : t('לוח, בלוק או חישול', 'plate, block or forging'), [rd ? 'machine-cold-saw' : 'machine-vertical-band-saw']); }
+    if (p.id === 'brake') { add('חיתוך הפריסה', 'Cutting the flat blank', t('בלייזר, או בניקוב כשיש הרבה חורים', 'by laser, or by punching when there are many holes'), ['machine-laser-cutter', 'machine-turret-punch']); }
+    add(p.he, p.en, '', p.m);
+    if (p.fam === 'am' && p.id !== 'bj') { add('הפגת מאמצים והורדה מהפלטה', 'Stress relief and removal from the plate', t('ב-EDM חוט או במסור', 'by wire EDM or a saw'), ['machine-wire-edm']); }
+    if (p.id === 'bj' || p.id === 'mim') { add('הסרת קושר וסינטור', 'Debinding and sintering', t('החלק מתכווץ, ולכן המידות מפוצות מראש', 'the part shrinks, so its sizes are compensated in advance'), []); }
+    var inn = r.ops.filter(function (o) { return o.op && !o.op.x && !o.base; }), names = {};
+    if (inn.length) { inn.forEach(function (o) { var n = L(o.op); (names[n] = names[n] || []).push(qLabel(o.q)); }); var dt = Object.keys(names).map(function (n) { return esc(n) + ': ' + names[n].map(bdi).join(', '); }).join('; '); if (p.fam === 'mach') { add('פעולות מדויקות באותה מכונה', 'Precise operations on the same machine', dt, []); } else { add('עיבוד שבבי של המשטחים המדויקים', 'Machining of the precise faces', dt, [rd ? 'machine-lathe' : 'machine-vmc-3axis']); } }
+    D.FEAT.forEach(function (f) { if (!S.feat[f.id] || f.id === 'hole' || f.id === 'corner') { return; } var o = f.ops.filter(function (x) { return has(x.mats, S.mat); }); if (o.length) { add(f.he, f.en, o.map(L).map(esc).join(t(' או ', ' or ')), o[0].m); } });
+    list(S.ht).forEach(function (h) { if (HT[h]) { add(HT[h][0], HT[h][1], hrc ? bdi('HRC ' + S.hrc) : '', [HT[h][2]]); } }); if (!list(S.ht).length && hrc >= 45 && S.mat !== 'hard') { add('הקשיה', 'Hardening', bdi('HRC ' + S.hrc), ['machine-vacuum-hardening-furnace']); }
+    r.ops.filter(function (o) { return o.op && o.op.x; }).forEach(function (o) { var e = st.filter(function (s) { return s.id === o.op.id; })[0]; if (e) { e.d += ', ' + bdi(qLabel(o.q)); } else { add(o.op.he, o.op.en, bdi(qLabel(o.q)), o.op.m); st[st.length - 1].id = o.op.id; } });
+    add('הסרת גרדים וניקוי', 'Deburring and cleaning', '', num(S.q) >= 50 ? ['machine-vibratory-finishing', 'machine-ultrasonic-cleaning-line'] : ['machine-ultrasonic-cleaning-line']);
+    list(S.coat).forEach(function (c) { if (COAT[c]) { add(COAT[c][0], COAT[c][1], COAT[c][2] && !has(COAT[c][2], S.mat) ? '<span class="pf-warn">' + t('לא מתאים בדרך כלל לחומר שנבחר', 'usually not for the chosen material') + '</span>' : /anod3|en|crom|zinc|cad|hvof/.test(c) ? t('הציפוי משנה מידה: מוודאים אם הסובלנות לפני או אחרי הציפוי', 'the coating changes the size: check whether the tolerance is before or after it') : '', COAT[c][3] ? [COAT[c][3]] : []); } });
+    var im = ['machine-cmm']; if (S.reqs.some(function (x) { return x.ra && num(x.ra) <= 1.6; })) { im.push('machine-contour-roughness-tester'); } add('בדיקה', 'Inspection', list(S.ndt).map(function (n) { return NDT[n] ? esc(t(NDT[n][0], NDT[n][1])) : ''; }).join(', '), im.concat(list(S.ndt).map(function (n) { return NDT[n] && NDT[n][2]; }).filter(function (m, i, a) { return m && im.indexOf(m) < 0 && a.indexOf(m) === i; })));
+    return st;
   }
 
   // ---- rendering -----------------------------------------------------------------------------------------------------------------------------------------------
-  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
-  function bdi(s) { return '<bdi>' + esc(s) + '</bdi>'; }
-  function fmt(t, o) { return t.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); }
-  function srcRef(k) { var i = Object.keys(D.SRC).indexOf(k) + 1; return '<a class="pf-ref" href="#pf-src-' + k + '" title="' + esc(L(D.SRC[k])) + '">[' + i + ']</a>'; }
-  function mname(slug) { var n = D.NAMES[slug]; return n ? (HE ? n[0] : n[1]) : slug; }
+  function srcRef(k) { var i = Object.keys(D.SRC).indexOf(k) + 1; return i ? '<a class="pf-ref" href="#pf-src-' + k + '" title="' + esc(L(D.SRC[k])) + '">[' + i + ']</a>' : ''; }
+  function mname(s) { var n = D.NAMES[s]; return n ? (HE ? n[0] : n[1]) : s; }
+  function mlinks(m) { return m.filter(function (s) { return D.NAMES[s]; }).map(function (s) { return '<a href="' + BASE + s + '.html">' + esc(mname(s)) + '</a>'; }).join(' · '); }
+  function termsOf(x) { return HE ? x : x.filter(function (y) { return !/[\u0590-\u05FF]/.test(y); }); }
   function links(p) {
-    var h = '<div class="pf-links">';
-    if (p.m && p.m.length) { h += '<div><b>' + T.models + ':</b> ' + p.m.filter(function (s) { return D.NAMES[s]; }).map(function (s) { return '<a href="' + BASE + s + '.html">' + esc(mname(s)) + '</a>'; }).join(' · ') + '</div>'; }
-    var more = [];
-    if (p.ch != null) { more.push('<a href="' + (HE ? '/manufacturing-course.html' : '/en/manufacturing-course-en.html') + '#ch=' + p.ch + '">🎬 ' + T.course + '</a>'); }
-    if (p.sub) { more.push('<a href="' + BASE + 'mfgtech.html#sub=' + p.sub + '">📖 ' + T.page + '</a>'); }
-    if (p.fam === 'mach' || p.fam === 'fin' || p.fam === 'edm') { more.push('<a href="' + BASE + 'pricing.html#sub=calc">💰 ' + T.pricing + '</a>'); }
+    var h = '<div class="pf-links">', more = [];
+    if (p.m && p.m.length) { h += '<div><b>' + t('דגם אינטראקטיבי', 'Interactive model') + ':</b> ' + mlinks(p.m) + '</div>'; }
+    if (p.ch != null) { more.push('<a href="' + (HE ? '/manufacturing-course.html' : '/en/manufacturing-course-en.html') + '#ch=' + p.ch + '">🎬 ' + t('פרק בקורס', 'Course chapter') + '</a>'); }
+    if (p.sub) { more.push('<a href="' + BASE + 'mfgtech.html#sub=' + p.sub + '">📖 ' + t('בעמוד הטכנולוגיות', 'On the technologies page') + '</a>'); }
     if (more.length) { h += '<div>' + more.join(' · ') + '</div>'; }
-    if (p.t && termsOf(p.t).length) { h += '<div><b>' + T.terms + ':</b> ' + termsOf(p.t).map(function (t) { return '<a href="' + BASE + 'explore.html?q=' + encodeURIComponent(t) + '">' + bdi(t) + '</a>'; }).join(' · ') + '</div>'; }
+    if (p.t && termsOf(p.t).length) { h += '<div><b>' + t('מושגים', 'Terms') + ':</b> ' + termsOf(p.t).map(function (x) { return '<a href="' + BASE + 'explore.html?q=' + encodeURIComponent(x) + '">' + bdi(x) + '</a>'; }).join(' · ') + '</div>'; }
     return h + '</div>';
   }
   function dataLine(p) {
-    var a = [];
-    if (p.it) { a.push(bdi(p.it[0] === p.it[1] ? 'IT' + p.it[0] : fmt(T.itData, { a: p.it[0], b: p.it[1] })) + ' ' + (p.it[0] >= 14 ? srcRef('ksu') : srcRef('mh') + srcRef('xo'))); }
-    if (p.ra) { a.push(bdi(p.ra[0] === p.ra[1] ? 'Ra ' + p.ra[0] + ' µm' : fmt(T.raData, { a: p.ra[0], b: p.ra[1] })) + ' ' + srcRef('ra')); }
-    return a.length ? '<div class="pf-data"><b>' + T.data + ':</b> ' + a.join(' · ') + '</div>' : '';
+    var a = [], ts = p.ts;
+    if (p.ct) { a.push(bdi('ISO 8062 CT' + p.ct[0] + '–CT' + p.ct[1]) + srcRef(ts) + srcRef('ct')); }
+    else if (p.tl) { a.push(bdi('±' + p.tl[0] + (p.tl[1] ? ' + ' + p.tl[1] * 100 + '%' : '') + ' mm') + srcRef(ts)); }
+    else if (p.it) { a.push(bdi('IT' + p.it[0] + '–' + p.it[1]) + srcRef('mh') + srcRef(ts || 'xo')); }
+    if (p.ra) { a.push(bdi('Ra ' + (p.ra[0] === p.ra[1] ? p.ra[0] : p.ra[0] + '–' + p.ra[1]) + ' µm') + srcRef(p.rs || 'ra')); }
+    if (p.eq && D.SRC[p.eq[1]]) { a.push(t('כדאי בערך מ-', 'worthwhile from about ') + bdi(p.eq[0].toLocaleString('en-US')) + srcRef(p.eq[1])); }
+    if (p.tmax) { a.push(t('עובי עד ', 'thickness up to ') + bdi(p.tmax[0] + ' mm') + srcRef(p.tmax[1])); }
+    return a.length ? '<div class="pf-data"><b>' + t('נתונים', 'Data') + ':</b> ' + a.join(' · ') + '</div>' : '';
   }
-  function chip(cls, text) { return '<li class="pf-c-' + cls + '">' + text + '</li>'; }
+  function chip(c, s) { return '<li class="pf-c-' + c + '">' + s + '</li>'; }
+  var LV = { 2: ['ok', t('בתנאים רגילים', 'under normal conditions')], 1: ['mid', t('בגבול היכולת', 'at the limit')], 3: ['unk', t('לא צוין במקורות', 'not given in the sources')] };
+  function costable(p) { return has(['turn', 'swiss', 'millturn', 'mill3', 'mill5', 'laser', 'wj', 'brake'], p.id); }
   function card(r, i) {
-    var p = r.p, h = '<article class="pf-card"><div class="pf-head"><span class="pf-n">' + (i + 1) + '</span><h3>' + esc(L(p)) + '</h3><span class="pf-fam">' + FAM[p.fam][HE ? 0 : 1] + '</span></div>';
-    h += '<p class="pf-why">' + esc(L(p.why)) + '</p><ul class="pf-chips">';
-    if (r.q != null) { h += r.q === 2 ? chip('ok', T.qOk) : r.q === 1 ? chip('mid', T.qMid) : chip('bad', T.qBad); }
-    var TT = { ok: ['ok', T.tOk], tight: ['mid', T.tTight], fin: ['mid', T.tFin], beyond: ['bad', T.tBeyond], unk: ['unk', T.tUnk] }, RR = { ok: ['ok', T.rOk], tight: ['mid', T.rTight], fin: ['mid', T.rFin], beyond: ['bad', T.rBeyond], unk: ['unk', T.rUnk] };
-    if (TT[r.tol]) { h += chip(TT[r.tol][0], TT[r.tol][1]); } if (RR[r.rr]) { h += chip(RR[r.rr][0], RR[r.rr][1]); }
+    var p = r.p, h = '<article class="pf-card" id="pf-p-' + p.id + '"><div class="pf-head"><span class="pf-n">' + (i + 1) + '</span><h3>' + esc(L(p)) + '</h3><span class="pf-fam">' + t(FAM[p.fam][0], FAM[p.fam][1]) + '</span></div><p class="pf-why">' + esc(L(p.why)) + '</p><ul class="pf-chips">';
+    if (r.q != null) { h += r.q === 2 ? chip('ok', t('כמות: מתאים', 'Quantity: suits')) : r.q === 1 ? chip('mid', t('כמות: אפשרי', 'Quantity: possible')) : chip('bad', t('כמות: לא כלכלי', 'Quantity: not economical')); }
+    var x = Object.keys(r.ext).length; if (r.ops.length) { h += r.st === 'ok' ? chip('ok', t('כל הדרישות במכונה אחת', 'All requirements on one machine')) : r.st === 'tight' ? chip('mid', t('במכונה אחת, בגבול היכולת', 'On one machine, at the limit')) : r.st === 'fin' ? chip('mid', x === 1 ? t('צריך עוד מכונה אחת', 'Needs one more machine') : t('צריך עוד ' + x + ' מכונות', 'Needs ' + x + ' more machines')) : chip('unk', t('חלק מהדרישות לא צוינו במקורות', 'Some requirements are not in the sources')); }
     h += '</ul>';
-    if (r.fin) { h += '<p class="pf-route"><b>' + T.route + ':</b> ' + esc(L(p)) + (HE ? ' ← ' : ' → ') + esc(L(r.fin)) + '</p>'; }
-    h += dataLine(p) + (r.fin ? '<div class="pf-data"><b>' + esc(L(r.fin)) + ':</b> ' + dataLine(r.fin).replace(/^<div class="pf-data"><b>[^<]*<\/b> /, '').replace(/<\/div>$/, '') + '</div>' : '') + links(p);
-    if (r.fin) { h += '<details class="pf-finl"><summary>' + esc(L(r.fin)) + '</summary><p class="pf-why">' + esc(L(r.fin.why)) + '</p>' + links(r.fin) + '</details>'; }
+    if (r.ops.length) { h += (i ? '<details class="pf-rt"><summary>' + t('איך מגיעים לכל דרישה', 'How every requirement is reached') + '</summary>' : '') + '<table class="pf-ops"><thead><tr><th>' + t('דרישה', 'Requirement') + '</th><th>' + t('דרגה', 'Grade') + '</th><th>' + t('איך מגיעים אליה', 'How it is reached') + '</th></tr></thead><tbody>' + r.ops.map(function (o) { return '<tr><td>' + esc(t.apply(0, kindName(o.q.k))) + ' ' + bdi(qLabel(o.q)) + '</td><td>' + (o.q.it ? bdi(o.q.it < 3 ? '< IT3' : 'IT' + o.q.it) : '–') + '</td><td>' + (o.base && o.op ? t('בתהליך עצמו', 'in the process itself') : esc(L(o.op))) + ' <small class="pf-c-' + LV[o.lv][0] + '">' + LV[o.lv][1] + '</small></td></tr>'; }).join('') + '</tbody></table>' + (i ? '</details>' : ''); }
+    r.notes.forEach(function (n) { h += '<p class="pf-caut">⚠️ ' + n + '</p>'; });
+    h += '<details class="pf-rt"' + (i === 0 ? ' open' : '') + '><summary>' + t('מסלול ייצור מוצע', 'Suggested route') + '</summary><ol>' + route(r).map(function (s) { return '<li><b>' + esc(L(s)) + '</b>' + (s.d ? ' <span>' + s.d + '</span>' : '') + (s.m.length ? '<small>' + mlinks(s.m) + '</small>' : '') + '</li>'; }).join('') + '</ol></details>';
+    h += dataLine(p) + links(p); if (costable(p)) { h += '<button type="button" class="pf-btn pf-cost" data-cost="' + p.id + '">💰 ' + t('תמחיר לתהליך הזה', 'Cost estimate for this process') + '</button>'; }
     return h + '</article>';
   }
+  function kindName(k) { var o = OPT.kind.filter(function (x) { return x[0] === k; })[0]; return [o[1], o[2]]; }
   function render() {
     var box = doc.getElementById('pf-out'); if (!box) { return; }
-    try { history.replaceState(null, '', location.pathname + location.search + hashOf()); } catch (e) { /* ignore */ }
-    paintForm();
-    var ev = evaluate(), h = '';
-    // the requirement, in words
-    var reqTxt = [];
-    if (ev.req.itr) { var g = ev.req.itr.g; var loose = g === 16 && ev.req.band > (itTol(16, +S.d) || 0) * 1.6; reqTxt.push(T.itReq + ': <b>' + bdi(loose ? T.itLoose : g < 3 ? T.itTight : 'IT' + g) + '</b>' + (!loose && g >= 3 && ev.req.itr.t ? ' (' + bdi('IT' + g + ' = ' + Math.round(ev.req.itr.t) + ' µm · Ø' + S.d + ' mm') + ') ' : ' ') + srcRef('iso') + ' · <a href="' + BASE + 'tol.html#sub=it">' + T.tolPage + '</a>'); }
-    if (ev.req.ra != null) { reqTxt.push(bdi('Ra ' + S.ra + ' µm') + ' · <a href="' + BASE + 'surface.html#sub=process">' + T.raPage + '</a>'); }
-    if (reqTxt.length) { h += '<div class="pf-req"><b>' + T.req + ':</b> ' + reqTxt.join(' · ') + '</div>'; }
-    if (!S.mat || !S.shape) { box.innerHTML = h + '<p class="pf-need">' + T.need + '</p>' + sources(); return; }
-    h += '<h2 class="pf-h">' + T.res + '</h2>';
-    var top = ev.ok.filter(function (r) { return r.tol !== 'beyond' && r.rr !== 'beyond'; });
-    if (!top.length) { h += '<p class="pf-need">' + T.none + '</p>'; }
-    top.slice(0, 6).forEach(function (r, i) { h += card(r, i); });
-    if (top.length > 6) { h += '<details class="pf-more"><summary>' + fmt(T.more, { n: top.length - 6 }) + '</summary>' + top.slice(6).map(function (r, i) { return card(r, i + 6); }).join('') + '</details>'; }
-    // features
+    try { history.replaceState(null, '', location.pathname + location.search + (DRAW ? '#part' : hashOf())); } catch (e) { /* ignore */ }   /* values read from a drawing stay out of the address */
+    paintForm(); var h = '';
+    if (!S.mat || !S.shape) { box.innerHTML = '<p class="pf-need">' + t('כדי לקבל המלצות, בוחרים חומר וצורה.', 'Pick a material and a shape to get suggestions.') + '</p>' + sources(); costBox(null); return; }
+    var ev = evaluate(), top = ev.ok;
+    h += '<h2 class="pf-h">' + t('תהליכים מתאימים', 'Processes that fit') + '</h2>';
+    if (!top.length) { h += '<p class="pf-need">' + t('לא נמצא תהליך שמתאים לכל הדרישות. אפשר לשנות את הצורה, את החומר או את הסובלנות.', 'No process fits all the requirements. Try another shape, material or tolerance.') + '</p>'; }
+    var nt = Math.min(4, Math.max(1, top.filter(function (r) { return r.q !== 0; }).length)); top.slice(0, nt).forEach(function (r, i) { h += card(r, i); });
+    if (top.length > nt) { h += '<details class="pf-more"><summary>' + t('עוד ' + (top.length - nt) + ' תהליכים אפשריים, פחות מתאימים', (top.length - nt) + ' more possible processes, less suitable') + '</summary>' + top.slice(nt).map(function (r, i) { return card(r, i + nt); }).join('') + '</details>'; }
     var fs = D.FEAT.filter(function (f) { return S.feat[f.id]; });
-    if (fs.length) {
-      h += '<h2 class="pf-h">' + T.feats + '</h2>';
-      fs.forEach(function (f) {
-        var ops = f.ops.filter(function (o) { return has(o.mats, S.mat); });
-        h += '<article class="pf-card pf-feat"><div class="pf-head"><h3>' + esc(L(f)) + '</h3></div>' + (ops.length ? ops.map(function (o) { return '<div class="pf-op"><b>' + esc(L(o)) + '</b>' + dataLine(o) + links(o) + '</div>'; }).join('') : '<p class="pf-why">' + T.why.mat + '</p>') + '</article>';
-      });
-    }
-    var bad = ev.ok.filter(function (r) { return r.tol === 'beyond' || r.rr === 'beyond'; }).map(function (r) { return [r.p, r.tol === 'beyond' ? T.tBeyond : T.rBeyond]; }).concat(ev.no);
-    if (bad.length) { h += '<details class="pf-more pf-no"><summary>' + T.notFit + ' (' + bad.length + ')</summary><ul>' + bad.map(function (b) { return '<li><b>' + esc(L(b[0])) + '</b>: ' + esc(b[1]) + '</li>'; }).join('') + '</ul></details>'; }
-    box.innerHTML = h + '<p class="pf-note">' + T.note + ' ' + srcRef('xo') + srcRef('cam') + '</p>' + sources();
+    if (fs.length) { h += '<h2 class="pf-h">' + t('פעולות למאפיינים שבחרת', 'Operations for the features you picked') + '</h2>'; fs.forEach(function (f) { var ops = f.ops.filter(function (o) { return has(o.mats, S.mat); }); h += '<article class="pf-card pf-feat"><div class="pf-head"><h3>' + esc(L(f)) + '</h3></div>' + (ops.length ? ops.map(function (o) { return '<div class="pf-op"><b>' + esc(L(o)) + '</b>' + dataLine(o) + links(o) + '</div>'; }).join('') : '<p class="pf-why">' + t('החומר לא מתאים לתהליך', 'the material does not suit the process') + '</p>') + '</article>'; }); }
+    var bad = ev.bad.map(function (r) { var o = r.ops.filter(function (x) { return !x.op; })[0]; return [r.p, t('לא מגיע לדרישה ', 'does not reach ') + bdi(qLabel(o.q)) + (o.q.it ? ' (' + bdi(o.q.it < 3 ? '< IT3' : 'IT' + o.q.it) + ')' : '')]; }).concat(ev.no);
+    if (bad.length) { h += '<details class="pf-more pf-no"><summary>' + t('תהליכים שלא מתאימים', 'Processes that do not fit') + ' (' + bad.length + ')</summary><ul>' + bad.map(function (b) { return '<li><b>' + esc(L(b[0])) + '</b>: ' + b[1] + '</li>'; }).join('') + '</ul></details>'; }
+    box.innerHTML = h + '<p class="pf-note">' + t('המלצה ראשונית לפי טבלאות כלליות. היכולת בפועל תלויה בגודל, בחומר, בקיבוע ובמצב הכלי. ההתאמה לכמות היא הערכה של הדף לפי עלות הכלי, אלא אם מופיע לידה מקור.', 'A first suggestion from general tables. The real capability depends on the size, the material, the workholding and the tool. The fit to the quantity is the page\'s judgement from the cost of the tooling, unless a source is shown next to it.') + ' ' + srcRef('xo') + srcRef('cam') + '</p>' + sources();
+    costBox(ev);
   }
-  function sources() {
-    return '<details class="pf-src"><summary>' + T.src + '</summary><ol>' + Object.keys(D.SRC).map(function (k) { return '<li id="pf-src-' + k + '"><a href="' + D.SRC[k].u + '" target="_blank" rel="noopener">' + esc(L(D.SRC[k])) + '</a></li>'; }).join('') + '</ol></details>';
+  function sources() { return '<details class="pf-src"><summary>' + t('מקורות', 'Sources') + '</summary><ol>' + Object.keys(D.SRC).map(function (k) { var u = D.SRC[k].u, own = u[0] === '/'; return '<li id="pf-src-' + k + '"><a href="' + (own && !HE ? '/en' + u : u) + '"' + (own ? '' : ' target="_blank" rel="noopener"') + '>' + esc(L(D.SRC[k])) + '</a></li>'; }).join('') + '</ol></details>'; }
+
+  // ---- the cost estimate and the drawing report live in part-cost.js --------------------------------------------------------------------------------------------------
+  var API = { D: D, HE: HE, BASE: BASE, t: t, L: L, esc: esc, bdi: bdi, num: num, fmt: fmt, has: has, list: list, COAT: COAT, HT: HT, NDT: NDT, OPT: OPT, itTol: itTol, gradeOf: gradeOf, bandOf: bandOf, gen2768: gen2768, dims: dims, weights: weights, alloy: alloy, aname: aname, reqOf: reqOf, evaluate: evaluate, qLabel: qLabel, srcRef: srcRef, mlinks: mlinks, costable: costable, loadMats: loadMats, render: function () { render(); }, get S() { return S; }, set S(v) { S = v; }, fresh: fresh, get MATS() { return MATS; }, get DRAW() { return DRAW; }, set DRAW(v) { DRAW = v; }, refill: function () { fill(); render(); } };
+  window.MHPart = API;
+  function script(u) { return new Promise(function (ok, no) { var s = doc.createElement('script'); s.src = u; s.onload = ok; s.onerror = function () { s.remove(); no(new Error(u)); }; doc.head.appendChild(s); }); }
+  function need(k) { need[k] = need[k] || script('/' + k + '.js?v=' + VER).catch(function (e) { need[k] = null; throw e; }); return need[k]; }
+  var lastEv = null;
+  function costBox(ev) { lastEv = ev; var b = doc.getElementById('pf-costbox'); if (!b) { return; } if (!ev) { b.innerHTML = ''; return; } need('part-cost').then(function () { if (lastEv === ev) { window.MHCost.paint(b, ev); } }).catch(function () { b.innerHTML = '<p class="pf-need">' + t('התמחיר לא נטען. בודקים את החיבור ומרעננים.', 'The estimate did not load. Check the connection and refresh.') + '</p>'; }); }
+  function takeFile(f) {
+    var b = doc.getElementById('pf-dwg'); if (!f || !b) { return; }
+    b.hidden = false; b.innerHTML = '<p class="pf-need" role="status">⏳ ' + t('קורא את השרטוט במכשיר שלך…', 'Reading the drawing on your device…') + ' <span id="pf-prog"></span></p>';
+    function prog(k, v) { var e = doc.getElementById('pf-prog'); if (e) { e.innerHTML = t('זיהוי טקסט ', 'reading text ') + bdi(Math.round(v * 100) + '%'); } }
+    Promise.all([need('part-drawing'), need('part-cost'), loadMats()]).then(function () { return window.MHDraw.open(f, { progress: prog }); }).then(function (d) { DRAW = { name: f.name, doc: d, r: window.MHDraw.parse(d) }; window.MHCost.fromDrawing(); fill(); render(); window.MHCost.report(b); b.scrollIntoView({ block: 'start', behavior: 'smooth' }); }).catch(function (e) {
+      var m = String(e && e.message || e), T = { dwg: t('קובץ DWG הוא פורמט סגור שהדפדפן לא יכול לקרוא. שומרים אותו בתוכנת השרטוט כ-PDF או כ-DXF ומעלים שוב.', 'DWG is a closed format that a browser cannot read. Save it from the CAD program as PDF or DXF and try again.'), cad: t('זה קובץ מודל ולא שרטוט. מייצאים ממנו שרטוט כ-PDF או כ-DXF.', 'This is a model file, not a drawing. Export the drawing as PDF or DXF.'), big: t('הקובץ גדול מ-60MB.', 'The file is larger than 60 MB.'), type: t('הכלי קורא PDF, DXF ותמונות (PNG, JPG, WebP).', 'The tool reads PDF, DXF and pictures (PNG, JPG, WebP).') };
+      b.innerHTML = '<p class="pf-need pf-err" role="alert">' + (T[m] || (/password/i.test(m) ? t('הקובץ מוגן בסיסמה.', 'The file is protected by a password.') : t('לא הצלחתי לקרוא את הקובץ. אפשר לנסות PDF שיוצא ישירות מתוכנת השרטוט.', 'The file could not be read. Try a PDF exported directly from the CAD program.'))) + '</p>'; if (window.console && !T[m]) { console.warn('[part]', e); }
+    });
   }
 
   // ---- the form ------------------------------------------------------------------------------------------------------------------------------------------------
-  function group(key, title, opts, cls) {
-    var h = '<fieldset class="pf-f ' + (cls || '') + '"><legend>' + title + '</legend><div class="pf-opts">';
-    opts.forEach(function (o) { h += '<button type="button" class="pf-o" data-k="' + key + '" data-v="' + o[0] + '" aria-pressed="false"><span>' + esc(HE ? o[1] : o[2]) + '</span>' + (o[3] ? '<small>' + esc(HE ? o[3] : o[4]) + '</small>' : '') + '</button>'; });
-    return h + '</div></fieldset>';
-  }
+  function group(key, title, opts, cls) { return '<fieldset class="pf-f ' + (cls || '') + '"><legend>' + title + '</legend><div class="pf-opts">' + opts.map(function (o) { return '<button type="button" class="pf-o" data-k="' + key + '" data-v="' + o[0] + '" aria-pressed="false"><span>' + esc(HE ? o[1] : o[2]) + '</span>' + (o[3] ? '<small>' + esc(HE ? o[3] : o[4]) + '</small>' : '') + '</button>'; }).join('') + '</div></fieldset>'; }
+  function inp(id, lab, ph) { return '<label data-f="' + id + '"><span>' + lab + '</span><input type="text" inputmode="decimal" dir="ltr" autocomplete="off" data-in="' + id + '"' + (ph ? ' placeholder="' + ph + '"' : '') + '></label>'; }
+  function checks(key, o, nm) { return Object.keys(o).map(function (k) { return '<label class="pf-chk"><input type="checkbox" data-set="' + key + '" value="' + k + '"> ' + esc(nm(o[k])) + '</label>'; }).join(''); }
   function form() {
-    var h = '<p class="pf-intro">' + T.intro + '</p><div class="pf-form">';
-    h += group('mat', T.mat, OPT.mat) + group('shape', T.shape, OPT.shape, 'pf-wide') + group('size', T.size, OPT.size) + group('qty', T.qty, OPT.qty.map(function (o) { return [o[0], o[1], o[2]]; }));
-    h += '<fieldset class="pf-f"><legend>' + T.tol + '</legend><div class="pf-tol"><label>' + T.dim + '<input type="number" inputmode="decimal" min="0.1" max="3150" step="any" id="pf-d"></label><label>' + T.pm + '<input type="number" inputmode="decimal" min="0.0005" step="any" id="pf-pm"></label></div><output id="pf-itout" class="pf-itout"></output></fieldset>';
-    h += group('ra', T.ra, OPT.ra.map(function (o) { return [o[0], o[1], o[1]]; }).concat([['', T.raNone, T.raNone]]));
-    h += '<fieldset class="pf-f pf-wide"><legend>' + T.feat + '</legend><div class="pf-opts">' + D.FEAT.map(function (f) { return '<label class="pf-chk"><input type="checkbox" data-feat="' + f.id + '"> ' + esc(L(f)) + '</label>'; }).join('') + '</div></fieldset>';
-    h += '<fieldset class="pf-f pf-wide"><legend>' + T.flags + '</legend><div class="pf-opts">' + OPT.flags.map(function (o) { return '<label class="pf-chk"><input type="checkbox" data-flag="' + o[0] + '"> ' + esc(HE ? o[1] : o[2]) + '</label>'; }).join('') + '</div></fieldset>';
-    h += '</div><div class="pf-bar"><button type="button" class="pf-btn" id="pf-share">🔗 ' + T.share + '</button><button type="button" class="pf-btn" id="pf-reset">' + T.reset + '</button><span id="pf-msg" aria-live="polite"></span></div><div id="pf-out" aria-live="polite"></div>';
+    var two = function (a) { return t(a[0], a[1]); }, h = '<p class="pf-intro">' + t('מתארים את החלק, או מעלים שרטוט, ומקבלים תהליכים מתאימים, מסלול ייצור מלא ותמחיר. כל דרישת דיוק נבדקת לבד: קדח, קוטר חיצוני, משטח או מתאר.', 'Describe the part, or pick a drawing, and get the processes that fit, a full route and a cost estimate. Every precise feature is checked on its own: hole, outside diameter, face or contour.') + '</p>';
+    h += '<div class="pf-drop" id="pf-drop"><div><b>📐 ' + t('יש שרטוט? הכלי יקרא אותו וינתח', 'Have a drawing? The tool reads and analyses it') + '</b><p>' + t('PDF, DXF או תמונה. הקובץ נקרא במכשיר שלך בלבד ולא נשלח לשום שרת.', 'PDF, DXF or a picture. The file is read only on your device and is never sent to a server.') + '</p></div><div class="pf-dropb"><label class="pf-btn pf-main" for="pf-file">' + t('בחירת קובץ', 'Choose a file') + '</label><input type="file" id="pf-file" class="pf-sr" accept=".pdf,.dxf,.dwg,image/*"><button type="button" class="pf-btn" id="pf-demo">' + t('ניסיון עם שרטוט לדוגמה', 'Try a sample drawing') + '</button></div></div><section id="pf-dwg" hidden></section>';
+    h += '<div class="pf-form">' + group('mat', t('חומר', 'Material'), OPT.mat, 'pf-wide');
+    h += '<fieldset class="pf-f"><legend>' + t('סגסוגת (לא חובה)', 'Alloy (optional)') + '</legend><div class="pf-tol"><label><span>' + t('שם או מספר תקן', 'Name or standard number') + '</span><input type="text" id="pf-al" list="pf-als" autocomplete="off" placeholder="4140, 42CrMo4, 6061…"></label></div><datalist id="pf-als"></datalist><output id="pf-alo" class="pf-itout"></output></fieldset>';
+    h += '<fieldset class="pf-f"><legend>' + t('כמות', 'Quantity') + '</legend><div class="pf-tol">' + inp('q', t('יחידות בהזמנה', 'Parts per order')) + '</div><div class="pf-opts pf-mt">' + ['1', '10', '100', '1000', '10000'].map(function (q) { return '<button type="button" class="pf-o" data-k="q" data-v="' + q + '" aria-pressed="false">' + (+q).toLocaleString('en-US') + '</button>'; }).join('') + '</div></fieldset>';
+    h += group('shape', t('צורת החלק', 'Shape of the part'), OPT.shape, 'pf-wide');
+    h += '<fieldset class="pf-f pf-wide"><legend>' + t('מידות כלליות (מ"מ)', 'Overall size (mm)') + '</legend><div class="pf-tol">' + inp('L', t('אורך', 'Length')) + inp('W', '') + inp('H', t('גובה', 'Height')) + inp('T', t('עובי', 'Thickness')) + inp('kg', t('משקל החלק (ק"ג, אם ידוע)', 'Part weight (kg, if known)')) + '</div><output id="pf-wt" class="pf-itout"></output></fieldset>';
+    h += '<fieldset class="pf-f pf-wide"><legend>' + t('דרישות דיוק: שורה לכל מאפיין', 'Accuracy: one line for every feature') + '</legend><p class="pf-hint">' + t('סובלנות: ', 'Tolerance: ') + bdi('H7') + ' · ' + bdi('±0.01') + ' · ' + bdi('+0.02/-0.01') + '</p><div id="pf-reqs"></div><button type="button" class="pf-btn" id="pf-addr">+ ' + t('עוד דרישה', 'Another requirement') + '</button></fieldset>';
+    h += '<fieldset class="pf-f pf-wide"><legend>' + t('מאפיינים ודרישות נוספות', 'Features and other requirements') + '</legend><div class="pf-opts">' + D.FEAT.map(function (f) { return '<label class="pf-chk"><input type="checkbox" data-set="feat" value="' + f.id + '"> ' + esc(L(f)) + '</label>'; }).join('') + OPT.flags.map(function (o) { return '<label class="pf-chk"><input type="checkbox" data-set="flags" value="' + o[0] + '"> ' + esc(HE ? o[1] : o[2]) + '</label>'; }).join('') + '</div></fieldset>';
+    h += '<details class="pf-f pf-wide pf-det" id="pf-post"><summary>' + t('טיפול תרמי, ציפוי ובדיקות', 'Heat treatment, coating and inspection') + '</summary><div class="pf-tol">' + inp('hrc', t('קשיות סופית (HRC)', 'Final hardness (HRC)')) + '</div><div class="pf-opts pf-mt">' + checks('ht', HT, two) + '</div><div class="pf-opts pf-mt">' + checks('coat', COAT, two) + '</div><div class="pf-opts pf-mt">' + checks('ndt', NDT, two) + '</div></details>';
+    h += '</div><div class="pf-bar"><button type="button" class="pf-btn" id="pf-share">🔗 ' + t('קישור לבחירה הזו', 'Link to this choice') + '</button><button type="button" class="pf-btn" id="pf-reset">' + t('איפוס', 'Reset') + '</button><span id="pf-msg" aria-live="polite"></span></div><div id="pf-out" aria-live="polite"></div><section id="pf-costbox"></section>';
     return h;
   }
-  function paintForm() {
-    var root = doc.getElementById('xpart'); if (!root) { return; }
-    root.querySelectorAll('.pf-o').forEach(function (b) { b.setAttribute('aria-pressed', String(S[b.dataset.k] === b.dataset.v && (b.dataset.v !== '' || b.dataset.k === 'ra'))); });
-    root.querySelectorAll('[data-feat]').forEach(function (c) { c.checked = !!S.feat[c.dataset.feat]; });
-    root.querySelectorAll('[data-flag]').forEach(function (c) { c.checked = !!S.flags[c.dataset.flag]; });
-    var o = doc.getElementById('pf-itout'), d = parseFloat(S.d), pm = parseFloat(S.pm);
-    if (o) { var r = d > 0 && pm > 0 ? reqIT(d, 2 * pm * 1000) : null; o.innerHTML = r ? bdi(r.g < 3 ? T.itTight : 'IT' + r.g) : ''; }
+  function reqRow(r, i) {
+    return '<div class="pf-req1" data-i="' + i + '"><label><span>' + t('מאפיין', 'Feature') + '</span><select data-r="k"><option value="">' + t('בחירה', 'Pick') + '</option>' + OPT.kind.map(function (k) { return '<option value="' + k[0] + '"' + (r.k === k[0] ? ' selected' : '') + '>' + t(k[1], k[2]) + '</option>'; }).join('') + '</select></label><label><span>' + t('מידה (מ"מ)', 'Size (mm)') + '</span><input type="text" inputmode="decimal" dir="ltr" data-r="d" value="' + esc(r.d) + '"></label><label><span>' + t('סובלנות', 'Tolerance') + '</span><input type="text" dir="ltr" autocomplete="off" data-r="tol" value="' + esc(r.tol) + '" placeholder="H7 / ±0.05"></label><label><span>Ra (µm)</span><select data-r="ra"><option value="">–</option>' + OPT.ra.map(function (x) { return '<option' + (r.ra === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></label><label class="pf-nn"><span>' + t('כמה', 'Count') + '</span><input type="text" inputmode="numeric" dir="ltr" data-r="n" value="' + esc(r.n) + '"></label><output></output>' + (S.reqs.length > 1 ? '<button type="button" class="pf-x" data-del="' + i + '" aria-label="' + t('מחיקת הדרישה', 'Delete the requirement') + '">✕</button>' : '') + '</div>';
   }
+  function fill() {   /* the state into the inputs */
+    var root = doc.getElementById('xpart'); if (!root || !root.dataset.ready) { return; }
+    root.querySelectorAll('[data-in]').forEach(function (e) { e.value = S[e.dataset.in]; }); doc.getElementById('pf-reqs').innerHTML = S.reqs.map(reqRow).join(''); var a = alloy(); doc.getElementById('pf-al').value = a ? aname(a) : '';
+    if (list(S.ht).length || list(S.coat).length || list(S.ndt).length || S.hrc) { doc.getElementById('pf-post').open = true; }
+  }
+  function paintForm() {
+    var root = doc.getElementById('xpart'); if (!root) { return; } var rd = dims().round, sh = S.shape === 'flat' || S.shape === 'bent';
+    root.querySelectorAll('.pf-o').forEach(function (b) { b.setAttribute('aria-pressed', String(S[b.dataset.k] === b.dataset.v)); });
+    root.querySelectorAll('[data-set]').forEach(function (c) { c.checked = !!S[c.dataset.set][c.value]; });
+    var W = root.querySelector('[data-f="W"]'); W.querySelector('span').textContent = rd ? t('קוטר חיצוני', 'Outside diameter') : t('רוחב', 'Width'); root.querySelector('[data-f="H"]').hidden = rd || sh || S.shape === 'spring'; root.querySelector('[data-f="T"]').hidden = !sh;
+    root.querySelectorAll('.pf-req1').forEach(function (e) { var q = S.reqs[+e.dataset.i]; if (!q) { return; } var z = reqOf(q); e.querySelector('output').innerHTML = z.it ? bdi((z.it < 3 ? '< IT3' : z.band * 1000 > (itTol(16, z.d) || 0) * 1.6 ? '> IT16' : 'IT' + z.it) + ' · ' + fmt(z.band * 1000, 0) + ' µm') : q.tol && q.d ? t('סובלנות לא מובנת', 'tolerance not understood') : ''; });
+    var w = weights(), a = alloy(); doc.getElementById('pf-wt').innerHTML = w.full && S.mat ? t('חומר מלא: ', 'Full stock: ') + bdi(fmt(w.full, w.full < 1 ? 3 : 2) + ' kg') + (w.given ? '' : t(' · הערכה לחלק: ', ' · estimate for the part: ') + bdi(fmt(w.part, w.part < 1 ? 3 : 2) + ' kg')) : '';
+    doc.getElementById('pf-alo').innerHTML = a ? bdi((a[4] ? a[4] + ' g/cm³' : '')) + (a[7] ? ' · <a href="' + BASE + 'materials/' + a[7] + '.html">' + t('דף החומר', 'Material page') + '</a>' : '') : '';
+  }
+  function matchAlloy(s) { s = s.trim().toUpperCase(); if (!s || !MATS) { return null; } var f = function (fn) { return MATS.filter(fn)[0]; }; return f(function (m) { return aname(m).toUpperCase() === s; }) || f(function (m) { return m[6].some(function (x) { return x === s || x.replace(/^(AISI|AL|EN|UNS|ASTM)\s+/, '') === s; }); }) || f(function (m) { return s.length > 2 && (m[1] + ' ' + m[2]).toUpperCase().split(/[\s\/(),]+/).indexOf(s) >= 0; }) || f(function (m) { return s.length > 3 && (m[1] + m[2]).toUpperCase().indexOf(s) >= 0; }); }
+  API.matchAlloy = matchAlloy;
   function wire(root) {
     root.addEventListener('click', function (e) {
-      var b = e.target.closest('.pf-o'); if (!b) { return; }
-      var k = b.dataset.k; S[k] = S[k] === b.dataset.v && k !== 'ra' ? '' : b.dataset.v; render();
+      var b = e.target.closest('.pf-o:not([data-cost])'); if (b) { var k = b.dataset.k; S[k] = S[k] === b.dataset.v ? '' : b.dataset.v; if (k === 'q') { root.querySelector('[data-in="q"]').value = S.q; } if (k === 'mat') { var a = alloy(); if (a && a[3] !== S.mat && !(S.mat === 'hard' && a[3] === 'steel')) { S.al = ''; doc.getElementById('pf-al').value = ''; } alloys(); } render(); return; }
+      b = e.target.closest('[data-del]'); if (b) { S.reqs.splice(+b.dataset.del, 1); doc.getElementById('pf-reqs').innerHTML = S.reqs.map(reqRow).join(''); render(); return; }
+      b = e.target.closest('[data-cost]'); if (b) { S.cp = b.dataset.cost; render(); need('part-cost').then(function () { doc.getElementById('pf-costbox').scrollIntoView({ block: 'start', behavior: 'smooth' }); }, function () { /* shown in the box */ }); }
     });
-    root.addEventListener('change', function (e) {
-      var c = e.target; if (c.dataset.feat) { S.feat[c.dataset.feat] = c.checked ? 1 : 0; render(); } else if (c.dataset.flag) { S.flags[c.dataset.flag] = c.checked ? 1 : 0; render(); }
+    root.addEventListener('change', function (e) { var c = e.target; if (c.dataset.set) { S[c.dataset.set][c.value] = c.checked ? 1 : 0; render(); } else if (c.id === 'pf-file') { takeFile(c.files[0]); c.value = ''; } });
+    root.addEventListener('input', function (e) {
+      var c = e.target; if (c.dataset.in) { S[c.dataset.in] = c.dataset.in === 'q' ? c.value.replace(/[^\d]/g, '') : c.value.trim(); render(); }
+      else if (c.dataset.r) { S.reqs[+c.closest('.pf-req1').dataset.i][c.dataset.r] = c.value.trim(); render(); }
+      else if (c.id === 'pf-al') { var m = matchAlloy(c.value); S.al = m ? m[0] : ''; if (m && m[3] !== 'x' && !(S.mat === 'hard' && m[3] === 'steel')) { S.mat = m[3]; } render(); }
     });
-    var di = doc.getElementById('pf-d'), pi = doc.getElementById('pf-pm');
-    di.value = S.d; pi.value = S.pm;
-    di.addEventListener('input', function () { S.d = di.value; render(); });
-    pi.addEventListener('input', function () { S.pm = pi.value; render(); });
-    doc.getElementById('pf-reset').addEventListener('click', function () { S = { mat: '', shape: '', size: '', qty: '', d: '', pm: '', ra: '', feat: {}, flags: {} }; di.value = ''; pi.value = ''; render(); });
-    doc.getElementById('pf-share').addEventListener('click', function () {
-      var u = location.origin + location.pathname + hashOf(), m = doc.getElementById('pf-msg');
-      var done = function () { m.textContent = T.copied; setTimeout(function () { m.textContent = ''; }, 2500); };
-      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(u).then(done, function () { m.textContent = u; }); } else { m.textContent = u; }
-    });
+    doc.getElementById('pf-al').addEventListener('focus', function () { loadMats().then(alloys); });
+    doc.getElementById('pf-addr').addEventListener('click', function () { S.reqs.push({ k: '', d: '', tol: '', ra: '', n: '1' }); doc.getElementById('pf-reqs').innerHTML = S.reqs.map(reqRow).join(''); render(); var a = root.querySelectorAll('.pf-req1 select[data-r="k"]'); a[a.length - 1].focus(); });
+    doc.getElementById('pf-reset').addEventListener('click', function () { S = fresh(); DRAW = null; if (window.MHCost) { window.MHCost.clear(); } var b = doc.getElementById('pf-dwg'); b.innerHTML = ''; b.hidden = true; doc.getElementById('pf-post').open = false; fill(); render(); });
+    doc.getElementById('pf-demo').addEventListener('click', function () { fetch('/img/part-sample.pdf').then(function (r) { if (!r.ok) { throw new Error('sample'); } return r.blob(); }).then(function (b) { takeFile(new File([b], 'demo-shaft.pdf', { type: 'application/pdf' })); }).catch(function () { takeFile(new File([''], 'demo.pdf')); }); });
+    var dz = doc.getElementById('pf-drop'); ['dragover', 'dragleave', 'drop'].forEach(function (n) { dz.addEventListener(n, function (e) { e.preventDefault(); dz.classList.toggle('pf-over', n === 'dragover'); if (n === 'drop' && e.dataTransfer.files[0]) { takeFile(e.dataTransfer.files[0]); } }); });
+    doc.getElementById('pf-share').addEventListener('click', function () { var u = location.origin + location.pathname + hashOf(), m = doc.getElementById('pf-msg'); var done = function () { m.textContent = t('הקישור הועתק', 'Link copied'); setTimeout(function () { m.textContent = ''; }, 2500); }; if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(u).then(done, function () { m.textContent = u; }); } else { m.textContent = u; } });
   }
+  function alloys() { var d = doc.getElementById('pf-als'); if (!d || !MATS) { return; } d.innerHTML = MATS.filter(function (m) { return m[3] !== 'x' && (!S.mat || m[3] === S.mat || (S.mat === 'hard' && m[3] === 'steel')); }).map(function (m) { return '<option value="' + esc(aname(m)) + '">'; }).join(''); }
 
   // ---- the mode switch on the smart search page ----------------------------------------------------------------------------------------------------------------
   var CSS = [
+
     '.pf-switch{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}',
     '.pf-switch button{flex:1 1 220px;font:inherit;font-size:15px;font-weight:700;padding:12px 14px;border-radius:12px;border:2px solid var(--border);background:var(--card);color:var(--text);cursor:pointer}',
     '.pf-switch button[aria-selected="true"]{border-color:var(--blue);background:var(--surface);box-shadow:inset 0 -3px 0 var(--blue)}',
@@ -285,21 +355,28 @@
     '.pf-more,.pf-src{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:10px 0}', '.pf-more>.pf-card{margin-top:10px}',
     '.pf-no ul,.pf-src ol{margin:8px 0 0;padding-inline-start:20px;font-size:13px;line-height:1.8}', '.pf-op{border-top:1px dashed var(--border);padding-top:8px;margin-top:8px}', '.pf-op:first-of-type{border-top:0;margin-top:4px;padding-top:0}',
     '.pf-note{font-size:12px;color:var(--muted);line-height:1.8;margin:10px 0}',
-    '@media(max-width:520px){.pf-switch button{font-size:14px;padding:10px}.pf-o{font-size:12.5px}}'
+    '@media(max-width:520px){.pf-switch button{font-size:14px;padding:10px}.pf-o{font-size:12.5px}}',
+    '.pf-sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}', '.pf-drop:has(#pf-file:focus-visible){outline:2px solid var(--blue);outline-offset:2px}', '#xpart [hidden]{display:none!important}',
+    '.pf-drop{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px dashed var(--blue);border-radius:14px;padding:14px 16px;margin:0 0 12px;background:var(--card)}', '.pf-drop b{font-size:16px;color:var(--text)}', '.pf-drop p{margin:4px 0 0;font-size:13px;line-height:1.7;color:var(--muted)}', '.pf-dropb{display:flex;gap:8px;flex-wrap:wrap}', '.pf-over{background:var(--surface);border-style:solid}',
+    '#pf-dwg,#pf-costbox,.pf-card{scroll-margin-top:76px}', '.pf-itout a,.pf-facts a{color:var(--blue)}', '.pf-main{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}', '#pf-dwg{margin:0 0 14px}', '.pf-mt{margin-top:8px}', '.pf-hint{font-size:12px;color:var(--muted);margin:0 0 8px}', '.pf-det>summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--text)}', '.pf-det[open]>summary{margin-bottom:10px}',
+    '.pf-req1{display:grid;grid-template-columns:minmax(120px,1.5fr) minmax(74px,1fr) minmax(96px,1.3fr) minmax(74px,.8fr) 58px minmax(96px,auto) 34px;gap:8px;align-items:end;padding:8px 0;border-top:1px dashed var(--border)}', '.pf-req1:first-child{border-top:0;padding-top:0}', '.pf-req1 label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);min-width:0}', '.pf-req1 input,.pf-req1 select,.pf-cst input{font:inherit;font-size:15px;padding:8px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);width:100%;box-sizing:border-box;min-width:0}', '.pf-req1 output{font-weight:800;font-size:13px;color:var(--blue);padding-bottom:9px}', '.pf-x{font:inherit;border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:10px;height:38px;cursor:pointer}',
+    '.pf-ops{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}', '.pf-ops th{text-align:start;font-size:12px;color:var(--muted);font-weight:700;padding:4px 6px;border-bottom:1px solid var(--border)}', '.pf-ops td{padding:6px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top}', '.pf-ops small{display:block;font-size:11.5px;border:0!important}',
+    '.pf-caut{font-size:13px;line-height:1.7;color:var(--text);background:var(--surface);border-inline-start:3px solid var(--orange);border-radius:6px;padding:6px 10px;margin:6px 0}', '.pf-warn{color:var(--orange);font-weight:700}', '.pf-err{color:var(--red)}', '.pf-rt{margin:8px 0;font-size:13px}', '.pf-rt summary{cursor:pointer;font-weight:700;color:var(--text)}', '.pf-rt ol{margin:8px 0 0;padding-inline-start:22px;line-height:1.7}', '.pf-rt li{margin-bottom:6px;color:var(--text)}', '.pf-rt li span{color:var(--muted)}', '.pf-rt small{display:block;font-size:12px}', '.pf-rt a{color:var(--blue);text-decoration:none}', '.pf-cost{margin-top:8px}',
+    '@media(max-width:640px){.pf-req1{grid-template-columns:repeat(6,1fr)}.pf-req1 label:nth-of-type(1){grid-column:1/6}.pf-req1 label:nth-of-type(2),.pf-req1 label:nth-of-type(3){grid-column:span 3}.pf-req1 label:nth-of-type(4),.pf-req1 label:nth-of-type(5){grid-column:span 2}.pf-req1 output{grid-column:span 2;grid-row:auto;align-self:end}.pf-x{grid-column:6;grid-row:1}}'
   ].join('\n');
   function setMode(part, root, sw) {
     sw.querySelectorAll('button').forEach(function (b, i) { b.setAttribute('aria-selected', String(i === (part ? 1 : 0))); b.tabIndex = (i === (part ? 1 : 0)) ? 0 : -1; });
     var xp = doc.getElementById('xpart');
     Array.prototype.forEach.call(root.children, function (n) { if (n !== sw && n !== xp) { if (part) { n.dataset.pfHid = '1'; n.style.setProperty('display', 'none', 'important'); } else if (n.dataset.pfHid) { n.style.removeProperty('display'); delete n.dataset.pfHid; } } });
     xp.hidden = !part;
-    if (part) { if (!xp.dataset.ready) { xp.innerHTML = form(); wire(xp); xp.dataset.ready = '1'; } render(); }
+    if (part) { if (!xp.dataset.ready) { xp.innerHTML = form(); wire(xp); xp.dataset.ready = '1'; } fill(); render(); loadMats().then(function () { alloys(); fill(); render(); }); }
     else { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ } }
   }
   function init() {
     var root = doc.getElementById('xroot'); if (!root || doc.getElementById('xpart')) { return; }
     var st = doc.createElement('style'); st.id = 'pf-css'; st.textContent = CSS; (doc.head || doc.documentElement).appendChild(st);
     var sw = doc.createElement('div'); sw.className = 'pf-switch'; sw.setAttribute('role', 'tablist');
-    sw.innerHTML = '<button type="button" role="tab" id="pf-tab-s" aria-controls="xroot">🔎 ' + T.tabSearch + '</button><button type="button" role="tab" id="pf-tab-p" aria-controls="xpart">🧩 ' + T.tabPart + '</button>';
+    sw.innerHTML = '<button type="button" role="tab" id="pf-tab-s" aria-controls="xroot">🔎 ' + t('חיפוש לפי מושג', 'Search by term') + '</button><button type="button" role="tab" id="pf-tab-p" aria-controls="xpart">🧩 ' + t('איזה תהליך מתאים לחלק שלי?', 'Which process suits my part?') + '</button>';
     root.insertBefore(sw, root.firstChild);
     var xp = doc.createElement('div'); xp.id = 'xpart'; xp.setAttribute('role', 'tabpanel'); xp.setAttribute('aria-labelledby', 'pf-tab-p'); xp.hidden = true;
     root.appendChild(xp);
@@ -312,8 +389,9 @@
     addEventListener('hashchange', function () {
       if (location.hash.indexOf('#part') !== 0 || location.hash === hashOf()) { return; }
       readHash();
-      var di = doc.getElementById('pf-d'), pi = doc.getElementById('pf-pm'); if (di) { di.value = S.d; pi.value = S.pm; }
       setMode(true, root, sw);
     });
   }
+  function run() { try { init(); } catch (e) { if (window.console && console.warn) { console.warn('[part]', e); } } }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', run); } else { run(); }
 })();

@@ -35,6 +35,14 @@ python3 .github/tools/build-rel.py
 - **במונח חדש במילון:** אם אנשים קוראים לו גם בשם אחר (מילה של הסדנה, תעתיק, אנגלית), מוסיפים שורה או מילה לקבוצה, מריצים `python3 .github/tools/build-rel.py` ומעלים את `?v=` של `search-syn.js` בדפי `explore.html` ו-`glossary.html` (בשתי השפות) ואת `?v=` של `suggest.json` בתוך `gsearch.js`.
 - **פרק חדש בקורס:** מוסיפים אותו ל-`VCH` ב-`explore.js` עם מילות מפתח. משם הוא מופיע גם בתוצאות החיפוש וגם בהצעות.
 
+## הכלי "איזה תהליך מתאים לחלק שלי?" (`explore.html#part`)
+
+- `part-finder.js`: הטופס, הלוגיקה והמסלול. `part-data.js`: התהליכים, הפעולות והמקורות. `part-cost.js`: התמחיר ודוח השרטוט. `part-drawing.js`: קריאת PDF, DXF ותמונה. `vendor/`: הספריות pdf.js ו-tesseract.js.
+- **השרטוט לא יוצא מהמכשיר של הגולש.** לא מוסיפים שליחה לשרת, ולא כותבים ערכים מהשרטוט בכתובת הדף.
+- **תעריפים ומחירים** ב-`part-cost.js` (`RATE`, `PRICE`, `CP`, `HP`, `NP`) זהים לטבלאות של `pricing.html`. משנים בשני המקומות.
+- **אחרי הוספה או שינוי של חומרים** מריצים מתוך שורש המאגר `node .github/tools/build-part-mats.mjs` ומעלים את `MATV` ב-`part-finder.js`.
+- אחרי שינוי ב-`part-cost.js` או ב-`part-drawing.js` מעלים את `VER` ב-`part-finder.js`, ואת `?v=` של `part-finder.js` ושל `part-data.js` בשני דפי `explore.html`.
+
 ## "עודכן לאחרונה" בדפי הנושא
 
 בתחתית כל דף נושא (עברית ואנגלית) כתוב תאריך העדכון האחרון של התוכן. אחרי שינוי תוכן בדף נושא, ולפני ה-commit, מריצים מתוך שורש המאגר:
