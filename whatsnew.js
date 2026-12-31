@@ -18,6 +18,7 @@
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [
+     {"he": "דגם 143: עמדת ציפוי במברשת (⁦Brush plating⁩) לפי ההתקנה של ⁦SIFCO⁩, תיקון קדח בציפוי ניקל בלי אמבט, בתלת-ממד ובגרסה קלה", "en": "Model 143: a brush plating station after the SIFCO setup, a bore repaired with nickel without a tank, in 3D and in a light version", "u": "machine-brush-plating-station.html"},
      {"he": "דגם 142: תא IVD לציפוי אלומיניום בוואקום לפי Ivadizer, תלת-ממד וגרסה קלה. ניקוי בפלזמה, סירות אידוי ומגירת חלקים", "en": "Model 142: IVD aluminum chamber after the Ivadizer, 3D and light. Glow cleaning, evaporator boats and a parts drawer", "u": "machine-ivd-aluminum-chamber.html"},
      {"he": "דגם 141: תא ריסוס קר (Cold Spray) לפי Impact EvoCSII, תלת-ממד וגרסה קלה. אקדח על רובוט ממלא שקעים בבית תמסורת ממגנזיום", "en": "Model 141: cold spray cell after the Impact EvoCSII, 3D and light. A robot gun fills pockets in a magnesium gearbox housing", "u": "machine-cold-spray-cell.html"},
      {"he": "קו צביעה קתודית KTL (Therma-Tron-X): הזרם מצמיד צבע לחלק, גם בתוך פרופיל חלול, עם הדגמה של חור אוורור", "en": "Cathodic electrocoat (KTL) line (Therma-Tron-X): current puts paint on the part, inside a hollow profile too, with a vent hole demo", "u": "machine-ktl-ecoat-line.html"},
