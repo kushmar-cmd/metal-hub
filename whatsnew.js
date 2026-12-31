@@ -8,6 +8,13 @@
   "d": "2026-12-31",
   "g": [
    {
+    "he": "דגמי מכונות אינטראקטיביים חדשים",
+    "en": "New interactive machine models",
+    "items": [
+     {"he": "תנור בור לקיטור (Lindberg/MPH): סל של פלדת Maraging מתקשה, ושכבת תחמוצת כהה נוצרת עליו", "en": "Steam atmosphere pit furnace (Lindberg/MPH): a basket of maraging steel hardens while a dark oxide layer forms on it", "u": "machine-steam-pit-furnace.html"}
+    ]
+   },
+   {
     "he": "איזה תהליך מתאים לחלק שלי? גרסה מורחבת",
     "en": "Which process suits my part? Extended version",
     "u": "explore.html#part",
