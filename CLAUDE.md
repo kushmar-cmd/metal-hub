@@ -40,6 +40,7 @@ python3 .github/tools/build-rel.py
 - `part-finder.js`: הטופס, הלוגיקה והמסלול. `part-data.js`: התהליכים, הפעולות והמקורות. `part-cost.js`: התמחיר ודוח השרטוט. `part-drawing.js`: קריאת PDF, DXF ותמונה. `vendor/`: הספריות pdf.js ו-tesseract.js.
 - **השרטוט לא יוצא מהמכשיר של הגולש.** לא מוסיפים שליחה לשרת, ולא כותבים ערכים מהשרטוט בכתובת הדף.
 - **תעריפים ומחירים** ב-`part-cost.js` (`RATE`, `PRICE`, `CP`, `HP`, `NP`) זהים לטבלאות של `pricing.html`. משנים בשני המקומות.
+- **טבלת ההשוואה בתמחיר** מציגה כל תהליך שיש לו מודל (`costable` ב-`part-finder.js`). מהירויות לייזר וסילון מים (`LZS`, `WJS`) וקצב EDM חוט (`WA`, `WQ`) נלקחו מהמקורות `ipg`, `kmt`, `wa`, `wq` ב-`part-data.js`. ליציקה, לחישול ולדומיהם אין מחיר מובנה: רק הצעת ספק שהגולש מזין. לא מוסיפים מחיר תבנית בלי מקור.
 - **אחרי הוספה או שינוי של חומרים** מריצים מתוך שורש המאגר `node .github/tools/build-part-mats.mjs` ומעלים את `MATV` ב-`part-finder.js`.
 - אחרי שינוי ב-`part-cost.js` או ב-`part-drawing.js` מעלים את `VER` ב-`part-finder.js`, ואת `?v=` של `part-finder.js` ושל `part-data.js` בשני דפי `explore.html`.
 

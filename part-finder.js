@@ -6,7 +6,7 @@
   'use strict';
   if (window.__mhPart) { return; }
   window.__mhPart = true;
-  var D = window.MH_PART, VER = '2', MATV = '1';
+  var D = window.MH_PART, VER = '3', MATV = '1';
   var doc = document, HE = (doc.documentElement.getAttribute('lang') || 'he').toLowerCase().indexOf('he') === 0, BASE = HE ? '/' : '/en/';
   function t(he, en) { return HE ? he : en; }
   function L(o) { return HE ? o.he : o.en; }
@@ -152,6 +152,7 @@
       if (S.shape === 'flat' && p.fam === 'mach' && !(dm.T > 20)) { r.score -= 8; } if (p.id === 'wedm' && S.mat !== 'hard' && S.shape !== 'die' && !r.ops.some(function (o) { return o.q.k === 'prof' && o.q.it && o.q.it <= 8; })) { r.score -= 7; } if (p.id === 'sedm' && S.shape === 'c3d' && S.mat !== 'hard') { r.score -= 8; }
       if (S.flags.str && has(['forge', 'ff', 'rring'], p.id)) { r.score += 8; } if (S.flags.seam && has(['draw', 'ff', 'spin', 'ext', 'rring'], p.id)) { r.score += 2; }
       if (dm.round && dm.D > 0 && dm.L / dm.D > 8 && p.host === 'turn' && p.id !== 'swiss') { r.notes.push(t('חלק ארוך ודק: ', 'A long, slender part: ') + bdi('L/D = ' + fmt(dm.L / dm.D, 1)) + t('. צריך תמיכה בצנטר או בלינטה כדי שהחלק לא יתכופף.', '. It needs a tailstock or a steady rest so that it does not bend.')); }
+      if (S.flags.side && p.id === 'turn') { r.notes.push(t('הפאות, החריצים והחורים מהצד דורשים גם כרסומת, או מחרטה עם כלים מסתובבים.', 'The flats, slots and side holes also need a mill, or a lathe with live tools.')); }
       out.push(r);
     });
     out.sort(function (a, b) { return b.score - a.score; });
@@ -212,7 +213,7 @@
   }
   function chip(c, s) { return '<li class="pf-c-' + c + '">' + s + '</li>'; }
   var LV = { 2: ['ok', t('בתנאים רגילים', 'under normal conditions')], 1: ['mid', t('בגבול היכולת', 'at the limit')], 3: ['unk', t('לא צוין במקורות', 'not given in the sources')] };
-  function costable(p) { return has(['turn', 'swiss', 'millturn', 'mill3', 'mill5', 'laser', 'wj', 'brake'], p.id); }
+  function costable(p) { return has(['turn', 'swiss', 'millturn', 'mill3', 'mill5', 'laser', 'wj', 'brake', 'wedm'], p.id) && !(p.id === 'laser' && S.shape !== 'flat'); }
   function card(r, i) {
     var p = r.p, h = '<article class="pf-card" id="pf-p-' + p.id + '"><div class="pf-head"><span class="pf-n">' + (i + 1) + '</span><h3>' + esc(L(p)) + '</h3><span class="pf-fam">' + t(FAM[p.fam][0], FAM[p.fam][1]) + '</span></div><p class="pf-why">' + esc(L(p.why)) + '</p><ul class="pf-chips">';
     if (r.q != null) { h += r.q === 2 ? chip('ok', t('כמות: מתאים', 'Quantity: suits')) : r.q === 1 ? chip('mid', t('כמות: אפשרי', 'Quantity: possible')) : chip('bad', t('כמות: לא כלכלי', 'Quantity: not economical')); }
@@ -234,7 +235,7 @@
     h += '<h2 class="pf-h">' + t('תהליכים מתאימים', 'Processes that fit') + '</h2>';
     if (!top.length) { h += '<p class="pf-need">' + t('לא נמצא תהליך שמתאים לכל הדרישות. אפשר לשנות את הצורה, את החומר או את הסובלנות.', 'No process fits all the requirements. Try another shape, material or tolerance.') + '</p>'; }
     var nt = Math.min(4, Math.max(1, top.filter(function (r) { return r.q !== 0; }).length)); top.slice(0, nt).forEach(function (r, i) { h += card(r, i); });
-    if (top.length > nt) { h += '<details class="pf-more"><summary>' + t('עוד ' + (top.length - nt) + ' תהליכים אפשריים, פחות מתאימים', (top.length - nt) + ' more possible processes, less suitable') + '</summary>' + top.slice(nt).map(function (r, i) { return card(r, i + nt); }).join('') + '</details>'; }
+    if (top.length > nt) { h += '<details class="pf-more"><summary>' + (top.length - nt === 1 ? t('עוד תהליך אפשרי אחד, פחות מתאים', 'One more possible process, less suitable') : t('עוד ' + (top.length - nt) + ' תהליכים אפשריים, פחות מתאימים', (top.length - nt) + ' more possible processes, less suitable')) + '</summary>' + top.slice(nt).map(function (r, i) { return card(r, i + nt); }).join('') + '</details>'; }
     var fs = D.FEAT.filter(function (f) { return S.feat[f.id]; });
     if (fs.length) { h += '<h2 class="pf-h">' + t('פעולות למאפיינים שבחרת', 'Operations for the features you picked') + '</h2>'; fs.forEach(function (f) { var ops = f.ops.filter(function (o) { return has(o.mats, S.mat); }); h += '<article class="pf-card pf-feat"><div class="pf-head"><h3>' + esc(L(f)) + '</h3></div>' + (ops.length ? ops.map(function (o) { return '<div class="pf-op"><b>' + esc(L(o)) + '</b>' + dataLine(o) + links(o) + '</div>'; }).join('') : '<p class="pf-why">' + t('החומר לא מתאים לתהליך', 'the material does not suit the process') + '</p>') + '</article>'; }); }
     var bad = ev.bad.map(function (r) { var o = r.ops.filter(function (x) { return !x.op; })[0]; return [r.p, t('לא מגיע לדרישה ', 'does not reach ') + bdi(qLabel(o.q)) + (o.q.it ? ' (' + bdi(o.q.it < 3 ? '< IT3' : 'IT' + o.q.it) + ')' : '')]; }).concat(ev.no);
@@ -302,7 +303,7 @@
     root.addEventListener('click', function (e) {
       var b = e.target.closest('.pf-o:not([data-cost])'); if (b) { var k = b.dataset.k; S[k] = S[k] === b.dataset.v ? '' : b.dataset.v; if (k === 'q') { root.querySelector('[data-in="q"]').value = S.q; } if (k === 'mat') { var a = alloy(); if (a && a[3] !== S.mat && !(S.mat === 'hard' && a[3] === 'steel')) { S.al = ''; doc.getElementById('pf-al').value = ''; } alloys(); } render(); return; }
       b = e.target.closest('[data-del]'); if (b) { S.reqs.splice(+b.dataset.del, 1); doc.getElementById('pf-reqs').innerHTML = S.reqs.map(reqRow).join(''); render(); return; }
-      b = e.target.closest('[data-cost]'); if (b) { S.cp = b.dataset.cost; render(); need('part-cost').then(function () { doc.getElementById('pf-costbox').scrollIntoView({ block: 'start', behavior: 'smooth' }); }, function () { /* shown in the box */ }); }
+      b = e.target.closest('[data-cost]'); if (b) { var inT = b.closest('#pf-cmp'); S.cp = b.dataset.cost; render(); need('part-cost').then(function () { ((inT && doc.querySelector('.pf-dh')) || doc.getElementById('pf-costbox')).scrollIntoView({ block: 'start', behavior: 'smooth' }); }, function () { /* shown in the box */ }); }
     });
     root.addEventListener('change', function (e) { var c = e.target; if (c.dataset.set) { S[c.dataset.set][c.value] = c.checked ? 1 : 0; render(); } else if (c.id === 'pf-file') { takeFile(c.files[0]); c.value = ''; } });
     root.addEventListener('input', function (e) {
