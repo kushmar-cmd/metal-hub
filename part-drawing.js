@@ -367,7 +367,7 @@
 
     // characteristics
     var used = [];
-    function add(l, o) { o.p = l.p; o.x = l.x; o.y = l.y; o.w = Math.max(18, l.u2 - l.u); o.fs = l.fs; o.ang = l.ang; o.q = l.q || l.s; o.conf = l.conf; R.items.push(o); l.used = 1; }
+    function add(l, o) { if (!l.ang && l.u2 > l.u) { l.x = (l.u + l.u2) / 2; } o.p = l.p; o.x = l.x; o.y = l.y; o.w = Math.max(18, l.u2 - l.u); o.fs = l.fs; o.ang = l.ang; o.q = l.q || l.s; o.conf = l.conf; R.items.push(o); l.used = 1; }
     function near(l, right, dv) { return all.filter(function (q) { return q !== l && !q.used && q.p === l.p && q.ang === l.ang && q.u >= l.u2 - l.fs * 1.3 && q.u > l.u + l.fs * 0.5 && q.u - l.u2 < right && Math.abs(q.v - l.v) < dv; }); }
     if (R.unit === 'in') { all.forEach(function (l) { if (l.conf < 100) { l.s = l.s.replace(/^(\d+\s*[xX]\s*)?0(\d{1,3})(?=\s*[xX]\s*45|$)/, '$1.0$2'); } }); }
     // 1. geometric tolerances
