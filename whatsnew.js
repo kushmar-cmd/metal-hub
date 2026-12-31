@@ -28,6 +28,7 @@
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [
+     {"he": "דגם 149: זרוע הברזה להחדרת קשיחי ENSAT, לפי SNIPER 400 של Volumec: חיתוך ההברגה, היפוך, קדח קטן מדי, קשיח הפוך, גרף מומנטים והזזת הזרוע ביד", "en": "Model 149: tapping arm for ENSAT inserts, after the Volumec SNIPER 400: cutting the thread, reversing, a hole that is too small, an insert upside down, a torque chart and moving the arm by hand", "u": "machine-ensat-tapping-arm.html"},
      {"he": "דגם 148: עמדה להחדרת קינסרטים עם הכלי 3352PT1 של Howmet: הברגה, לחיצת פינים, קשיח שבולט, הוצאה והחלפה, בורג תפוס וגרף חוזק", "en": "Model 148: Keensert installation bench with the Howmet 3352PT1 tool: screwing in, pressing the keys, an insert that stands out, removal and replacement, a seized bolt and a strength chart", "u": "machine-keensert-station.html"},
      {"he": "דגם 147: תחנה להחדרת הליקויל, לפי מערכת של Böllhoff: מזין, הברגה, שבירת לשון, בורג שנתקע בלשון, קשיח בלי לשון וגרף כוח שליפה", "en": "Model 147: Helicoil inserting station, after a system by Böllhoff: feeder, screwing in, tang breaking, a bolt that jams on the tang, a tangless insert and a pull-out chart", "u": "machine-helicoil-station.html"},
      {"he": "דגם 146: קו ציפוי מתכת על פלסטיק, סוג התהליך של פולימרטל מחיפה, תלת-ממד וגרסה קלה", "en": "Model 146: metal plating on plastics line, the type of process of Polymertal, Haifa, 3D and light version", "u": "machine-plating-on-plastics-line.html"},
