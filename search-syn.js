@@ -22,6 +22,7 @@ window.MH_SYN=[
 ["ציפוי קדמיום", "קדמיום", "cadmium plating", "cadmium"],
 ["הכנת שטח בהתזה שוחקת", "ניקוי חול", "התזת חול", "סנדבלסט", "סנדבלסטינג", "סאנדבלאסט", "סנד בלסט", "ביד בלסט", "abrasive blast cleaning", "sandblasting", "sandblast", "sand blasting", "bead blasting", "grit blasting"],
 ["ריסוס תרמי", "תרמל ספריי", "thermal spray", "thermal spraying", "metallizing"],
+["ציפוי על פלסטיק", "ציפוי פלסטיק", "ציפוי מתכת על פלסטיק", "מטליזציה", "plating on plastics", "plastic plating", "metallized plastic"],
 ["ריסוס קר", "קולד ספריי", "קולד ספרי", "cold spray", "cold spraying", "kinetic spray"],
 ["ציפוי במברשת", "ציפוי מברשת", "ציפוי סלקטיבי", "בראש פלייטינג", "brush plating", "selective plating", "stylus plating"],
 ["אנודייז טיטניום", "אילגון טיטניום", "אנודיזציה של טיטניום", "titanium anodize", "titanium anodizing", "tiodize"],

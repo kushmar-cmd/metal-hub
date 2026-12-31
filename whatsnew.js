@@ -11,6 +11,7 @@
     "he": "ציפויים: תהליכים חדשים",
     "en": "Coatings: new processes",
     "items": [
+     {"he": "לשונית חדשה, ציפוי על פלסטיק: התהליך, פולימרטל מחיפה, מיגון EMI, אלומיניום בוואקום, אילו פלסטיקים מתאימים וחלקים מודפסים", "en": "A new tab, plating on plastics: the process, Polymertal of Haifa, EMI shielding, vacuum aluminum, which plastics suit and printed parts", "u": "coatings.html#sub=plas"},
      {"he": "חמישה כרטיסים: ריסוס קר, אלומיניום בוואקום (IVD), ציפוי במברשת, אנודייז טיטניום וניקל כימי עם טפלון, עם מקורות", "en": "Five cards: cold spray, IVD aluminum, brush plating, titanium anodize and electroless nickel with PTFE, with sources", "u": "coatings.html"}
     ]
    },
@@ -19,7 +20,7 @@
     "en": "New interactive machine models",
     "items": [
      {"he": "דגם 145: קו ניקל כימי עם PTFE, תלת-ממד וגרסה קלה", "en": "Model 145: electroless nickel line with PTFE, 3D and light version", "u": "machine-electroless-nickel-ptfe-line.html"},
-     {"he": "דגם 144: קו אנודייז צבעוני לטיטניום לפי הקו של \\u2066Best Technology\\u2069, כל מתח נותן גוון אחר, בתלת-ממד ובגרסה קלה", "en": "Model 144: a titanium color anodizing line after Best Technology, every voltage gives another color, in 3D and in a light version", "u": "machine-titanium-anodizing-line.html"},
+     {"he": "דגם 144: קו אנודייז צבעוני לטיטניום לפי הקו של ⁦Best Technology⁩, כל מתח נותן גוון אחר, בתלת-ממד ובגרסה קלה", "en": "Model 144: a titanium color anodizing line after Best Technology, every voltage gives another color, in 3D and in a light version", "u": "machine-titanium-anodizing-line.html"},
      {"he": "דגם 143: עמדת ציפוי במברשת (⁦Brush plating⁩) לפי ההתקנה של ⁦SIFCO⁩, תיקון קדח בציפוי ניקל בלי אמבט, בתלת-ממד ובגרסה קלה", "en": "Model 143: a brush plating station after the SIFCO setup, a bore repaired with nickel without a tank, in 3D and in a light version", "u": "machine-brush-plating-station.html"},
      {"he": "דגם 142: תא IVD לציפוי אלומיניום בוואקום לפי Ivadizer, תלת-ממד וגרסה קלה. ניקוי בפלזמה, סירות אידוי ומגירת חלקים", "en": "Model 142: IVD aluminum chamber after the Ivadizer, 3D and light. Glow cleaning, evaporator boats and a parts drawer", "u": "machine-ivd-aluminum-chamber.html"},
      {"he": "דגם 141: תא ריסוס קר (Cold Spray) לפי Impact EvoCSII, תלת-ממד וגרסה קלה. אקדח על רובוט ממלא שקעים בבית תמסורת ממגנזיום", "en": "Model 141: cold spray cell after the Impact EvoCSII, 3D and light. A robot gun fills pockets in a magnesium gearbox housing", "u": "machine-cold-spray-cell.html"},
