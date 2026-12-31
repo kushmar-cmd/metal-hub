@@ -28,6 +28,7 @@
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [
+     {"he": "דגם 147: תחנה להחדרת הליקויל, לפי מערכת של Böllhoff: מזין, הברגה, שבירת לשון, בורג שנתקע בלשון, קשיח בלי לשון וגרף כוח שליפה", "en": "Model 147: Helicoil inserting station, after a system by Böllhoff: feeder, screwing in, tang breaking, a bolt that jams on the tang, a tangless insert and a pull-out chart", "u": "machine-helicoil-station.html"},
      {"he": "דגם 146: קו ציפוי מתכת על פלסטיק, סוג התהליך של פולימרטל מחיפה, תלת-ממד וגרסה קלה", "en": "Model 146: metal plating on plastics line, the type of process of Polymertal, Haifa, 3D and light version", "u": "machine-plating-on-plastics-line.html"},
      {"he": "דגם 145: קו ניקל כימי עם PTFE, תלת-ממד וגרסה קלה", "en": "Model 145: electroless nickel line with PTFE, 3D and light version", "u": "machine-electroless-nickel-ptfe-line.html"},
      {"he": "דגם 144: קו אנודייז צבעוני לטיטניום לפי הקו של ⁦Best Technology⁩, כל מתח נותן גוון אחר, בתלת-ממד ובגרסה קלה", "en": "Model 144: a titanium color anodizing line after Best Technology, every voltage gives another color, in 3D and in a light version", "u": "machine-titanium-anodizing-line.html"},
