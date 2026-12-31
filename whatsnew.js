@@ -11,6 +11,7 @@
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [
+     {"he": "דגם 153: תיקון הברגה בבלוק מנוע עם Time-Sert, לפי הוראות ערכה 8313: לוח הובלה, מקדח מדורג, ברז וכלי החדרה, עם חתך שמראה איך תחתית הקשיח מתרחבת וננעלת", "en": "Model 153: engine block thread repair with Time-Sert, by the instructions of kit 8313: drill fixture, step drill, tap and insert driver, with a cut that shows how the bottom of the insert expands and locks", "u": "machine-time-sert-head-bolt-repair.html"},
      {"he": "דגם 152: מכונה להחדרת אינסרטים לפלסטיק בחום, לפי Model HP של SPIROL: המסת הפלסטיק סביב האינסרט, קצה קר מדי, אינסרט שנשלף בהידוק וגרף חוזק", "en": "Model 152: heat insert press for plastic, after the SPIROL Model HP: plastic melting around the insert, a tip that is too cold, an insert pulled out by its screw and a strength chart", "u": "machine-heat-insert-press.html"},
      {"he": "דגם 151: תא להחדרת אומי מסמרה, עם ראש חשמלי לפי RIVKLE Automation E של Böllhoff: הזנה, משיכה, אום שמסתובבת, הידוק לפי כוח ולפי מהלך וגרף כוחות", "en": "Model 151: blind rivet nut setting cell, with an electric head after the RIVKLE Automation E by Böllhoff: feeding, pulling, a nut that spins, setting by force and by stroke and a chart of forces", "u": "machine-rivet-nut-setting-cell.html"}
     ]
