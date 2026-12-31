@@ -5,6 +5,18 @@
 (function () {
   var WN = [
  {
+  "d": "2027-01-01",
+  "g": [
+   {
+    "he": "דגמי מכונות אינטראקטיביים חדשים",
+    "en": "New interactive machine models",
+    "items": [
+     {"he": "דגם 151: תא להחדרת אומי מסמרה, עם ראש חשמלי לפי RIVKLE Automation E של Böllhoff: הזנה, משיכה, אום שמסתובבת, הידוק לפי כוח ולפי מהלך וגרף כוחות", "en": "Model 151: blind rivet nut setting cell, with an electric head after the RIVKLE Automation E by Böllhoff: feeding, pulling, a nut that spins, setting by force and by stroke and a chart of forces", "u": "machine-rivet-nut-setting-cell.html"}
+    ]
+   }
+  ]
+ },
+ {
   "d": "2026-12-31",
   "g": [
    {
