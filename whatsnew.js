@@ -8,6 +8,15 @@
   "d": "2026-12-31",
   "g": [
    {
+    "he": "קשיחים והברגות",
+    "en": "Thread inserts",
+    "u": "inserts.html",
+    "items": [
+     {"he": "לשונית חדשה ל-ENSAT, הקשיח שחותך לעצמו הברגה: התקנה במכונה, מהירויות ומומנטים", "en": "A new tab for ENSAT, the insert that cuts its own thread: machine installation, speeds and torques", "u": "inserts.html"},
+     {"he": "10 מונחים חדשים במילון: קינסרט, קשיח שמתרחב בהתקנה, לשון של קשיח סליל, מומנט סחרור, שליפה בהידוק ועוד", "en": "10 new glossary terms: key-locked insert, expanding insert, insert tang, torque-out, jack-out and more", "u": "glossary.html"}
+    ]
+   },
+   {
     "he": "ציפויים: תהליכים חדשים",
     "en": "Coatings: new processes",
     "items": [

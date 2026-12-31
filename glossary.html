@@ -11,14 +11,14 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>מילון מונחים הנדסי — 1026 מונחים בעברית ואנגלית | METAL HUB</title>
-<meta name="description" content="מילון מונחים הנדסי: 1026 מונחים בעברית ואנגלית מכל תחומי ההנדסה המכנית — GD&amp;T, חומרים, עיבוד שבבי, סובלנויות ואיכות — עם חיפוש וסינון.">
+<title>מילון מונחים הנדסי — 1036 מונחים בעברית ואנגלית | METAL HUB</title>
+<meta name="description" content="מילון מונחים הנדסי: 1036 מונחים בעברית ואנגלית מכל תחומי ההנדסה המכנית — GD&amp;T, חומרים, עיבוד שבבי, סובלנויות ואיכות — עם חיפוש וסינון.">
 <meta name="keywords" content="מילון מונחים הנדסי, מונחים הנדסיים עברית, מילון הנדסת מכונות, מונחי GD&T, מונחי עיבוד שבבי">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://metal-hub.net/glossary.html">
-<meta property="og:title" content="מילון מונחים הנדסי — 1026 מונחים | METAL HUB">
-<meta property="og:description" content="1026 מונחים הנדסיים בעברית ואנגלית — עם חיפוש וסינון לפי קטגוריה.">
+<meta property="og:title" content="מילון מונחים הנדסי — 1036 מונחים | METAL HUB">
+<meta property="og:description" content="1036 מונחים הנדסיים בעברית ואנגלית — עם חיפוש וסינון לפי קטגוריה.">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="METAL HUB">
 <meta property="og:image" content="https://metal-hub.net/og-image.png">
@@ -32,7 +32,7 @@
   "@context": "https://schema.org",
   "@type": "DefinedTermSet",
   "name": "מילון מונחים הנדסי — METAL HUB",
-  "description": "1026 מונחים הנדסיים בעברית ואנגלית מכל תחומי ההנדסה המכנית",
+  "description": "1036 מונחים הנדסיים בעברית ואנגלית מכל תחומי ההנדסה המכנית",
   "url": "https://metal-hub.net/glossary.html",
   "inLanguage": "he-IL",
   "isAccessibleForFree": true,
@@ -166,13 +166,13 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div id="main">
 
 <div class="card">
-<h1 style="font-size:28px;font-weight:800;color:var(--text);margin-bottom:10px">מילון מונחים הנדסי — 1026 מונחים</h1>
+<h1 style="font-size:28px;font-weight:800;color:var(--text);margin-bottom:10px">מילון מונחים הנדסי — 1036 מונחים</h1>
 <p style="font-size:13px;line-height:1.9;color:var(--muted)">
-מילון מונחים הנדסי מקיף: <b>1026 מונחים</b> בעברית ואנגלית מכל תחומי ההנדסה המכנית — GD&T, חומרים, עיבוד שבבי, סובלנויות, איכות ועוד — עם חיפוש וסינון לפי קטגוריה.
+מילון מונחים הנדסי מקיף: <b>1036 מונחים</b> בעברית ואנגלית מכל תחומי ההנדסה המכנית — GD&T, חומרים, עיבוד שבבי, סובלנויות, איכות ועוד — עם חיפוש וסינון לפי קטגוריה.
 </p>
 </div>
 
-<div class="card"><div class="ctitle">📖 מילון הנדסי — 1026 מונחים</div>
+<div class="card"><div class="ctitle">📖 מילון הנדסי — 1036 מונחים</div>
 <div style="margin-bottom:10px"><input id="gs" type="text" placeholder="חיפוש מונח..." oninput="filterG()" style="width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;font-family:inherit"></div>
 <div id="gcats" style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px">
   <button class="cat-chip active" data-cat="הכל" onclick="setGCat(this)">הכל</button>
@@ -183,12 +183,12 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
 </div>
 
-<footer>METAL HUB · פורטל ידע הנדסי מכני · <span class="mh-updated">עודכן לאחרונה: ⁦27.12.2026⁩</span> · <a class="home-link" href="/" style="display:inline">חזרה לעמוד הראשי</a></footer>
+<footer>METAL HUB · פורטל ידע הנדסי מכני · <span class="mh-updated">עודכן לאחרונה: ⁦31.12.2026⁩</span> · <a class="home-link" href="/" style="display:inline">חזרה לעמוד הראשי</a></footer>
 
 <script>
 let gActiveCat='הכל';
 let GLOSSARY=[];
-fetch('glossary.json?v=18').then(r=>r.json()).then(d=>{
+fetch('glossary.json?v=19').then(r=>r.json()).then(d=>{
   GLOSSARY=d;
   GLOSSARY.sort((a,b)=>a.he.localeCompare(b.he,'he'));
   filterG();
@@ -405,7 +405,7 @@ function toggleTheme(){
   }
 })();
 </script>
-<script src="/search-syn.js?v=3" defer></script>
+<script src="/search-syn.js?v=4" defer></script>
 <script src="/analytics.js" defer></script>
 <script src="/menu.js?v=13" defer></script><script src="/gsearch.js?v=5" defer></script>
 <script src="/a11y.js?v=6" defer></script>

@@ -71,7 +71,7 @@
   function load() {
     if (DATA || loading || !window.fetch) { return; }
     loading = true;
-    fetch(en ? "/en/suggest.json?v=6" : "/suggest.json?v=6").then(function (r) { return r.ok ? r.json() : []; }).then(function (L) {
+    fetch(en ? "/en/suggest.json?v=7" : "/suggest.json?v=7").then(function (r) { return r.ok ? r.json() : []; }).then(function (L) {
       DATA = L.map(function (e) {
         var lw = words(e[0]), nm = /[tcx]/.test(e[2]) ? String(e[3] || "").split("||")[0].split("|").map(function (x) { return words(x).join(" "); }).filter(Boolean) : [];   // nm: the other names of the whole name
         return { nm: nm, l: e[0], s: e[1] || "", k: e[2], u: e[4] || "", ic: e[5] || "", nl: norm(e[0]), lw: lw, w: lw.concat(e[2] === "p" ? [] : words(e[1]), words(e[3] || "")) };

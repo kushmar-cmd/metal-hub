@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <!--splash--><script>(function(){try{var a=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;if(!a)return;var n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type||'navigate';var r=document.referrer,inApp=false;try{inApp=!!r&&new URL(r).origin===location.origin}catch(e){}if(inApp||n==='reload'||n==='back_forward')return;var d=document.documentElement;d.classList.add('mh-splash-on');var st=document.createElement('style');st.textContent='html.mh-splash-on{background:#0d1117}html.mh-splash-on body{visibility:hidden}#mh-splash{visibility:visible}';document.head.appendChild(st);var s=document.createElement('script');s.src='/splash.js?v=5';s.onerror=function(){d.classList.remove('mh-splash-on')};document.head.appendChild(s);setTimeout(function(){d.classList.remove('mh-splash-on')},7000)}catch(e){}})();</script><!--/splash-->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Engineering Glossary — 1026 Terms, EN &amp; HE | METAL HUB</title>
-<meta name="description" content="Engineering glossary: 1026 terms in English and Hebrew across mechanical engineering — GD&amp;T, materials, machining, tolerances, quality — searchable.">
+<title>Engineering Glossary — 1036 Terms, EN &amp; HE | METAL HUB</title>
+<meta name="description" content="Engineering glossary: 1036 terms in English and Hebrew across mechanical engineering — GD&amp;T, materials, machining, tolerances, quality — searchable.">
 <meta name="keywords" content="engineering glossary, mechanical engineering terms, GD&T glossary, machining terms, engineering dictionary">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://metal-hub.net/en/glossary.html">
@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="x-default" href="https://metal-hub.net/glossary.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://metal-hub.net/en/glossary.html">
-<meta property="og:title" content="Engineering Glossary — 1026 Terms | METAL HUB">
+<meta property="og:title" content="Engineering Glossary — 1036 Terms | METAL HUB">
 <meta property="og:description" content="1000 engineering terms in English and Hebrew — searchable and filterable by category.">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="METAL HUB">
@@ -162,13 +162,13 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div id="main">
 
 <div class="card">
-<h1 style="font-size:28px;font-weight:800;color:var(--text);margin-bottom:10px">Engineering Glossary — 1026 Terms</h1>
+<h1 style="font-size:28px;font-weight:800;color:var(--text);margin-bottom:10px">Engineering Glossary — 1036 Terms</h1>
 <p style="font-size:13px;line-height:1.9;color:var(--muted)">
-A comprehensive engineering glossary: <b>1026 terms</b> in English and Hebrew covering every field of mechanical engineering — GD&amp;T, materials, machining, tolerances, quality, and more — searchable and filterable by category.
+A comprehensive engineering glossary: <b>1036 terms</b> in English and Hebrew covering every field of mechanical engineering — GD&amp;T, materials, machining, tolerances, quality, and more — searchable and filterable by category.
 </p>
 </div>
 
-<div class="card"><div class="ctitle">📖 Engineering Glossary — 1026 Terms</div>
+<div class="card"><div class="ctitle">📖 Engineering Glossary — 1036 Terms</div>
 <div style="margin-bottom:10px"><input id="gs" type="text" placeholder="Search a term..." oninput="filterG()" style="width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;font-family:inherit"></div>
 <div id="gcats" style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px">
   <button class="cat-chip active" data-cat="All" onclick="setGCat(this)">All</button>
@@ -179,12 +179,12 @@ A comprehensive engineering glossary: <b>1026 terms</b> in English and Hebrew co
 
 </div>
 
-<footer>METAL HUB · Mechanical Engineering Knowledge Portal · <span class="mh-updated">Last updated: 27 December 2026</span> · <a class="home-link" href="/" style="display:inline">Back to main site</a></footer>
+<footer>METAL HUB · Mechanical Engineering Knowledge Portal · <span class="mh-updated">Last updated: 31 December 2026</span> · <a class="home-link" href="/" style="display:inline">Back to main site</a></footer>
 
 <script>
 let gActiveCat='All';
 let GLOSSARY=[];
-fetch('glossary_en.json?v=17').then(r=>r.json()).then(d=>{
+fetch('glossary_en.json?v=18').then(r=>r.json()).then(d=>{
   GLOSSARY=d;
   GLOSSARY.sort((a,b)=>a.en.localeCompare(b.en,'en'));
   filterG();
@@ -327,7 +327,7 @@ function toggleTheme(){
 })();
 
 </script>
-<script src="/search-syn.js?v=3" defer></script>
+<script src="/search-syn.js?v=4" defer></script>
 <script src="/analytics.js" defer></script>
 <script src="/menu.js?v=13" defer></script><script src="/gsearch.js?v=5" defer></script>
 <script src="/en/search.js?v=42" defer></script>
