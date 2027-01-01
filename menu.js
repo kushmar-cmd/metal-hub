@@ -45,6 +45,8 @@
         ['gdt', '\u2295', 'GD&T', 'GD&T'], ['tol', '\ud83d\udccf', '\u05e1\u05d5\u05d1\u05dc\u05e0\u05d5\u05d9\u05d5\u05ea', 'Tolerances & Fits'], ['surface', '\u2726', '\u05d8\u05d9\u05d1 \u05e9\u05d8\u05d7', 'Surface Finish'],
         ['inspection', '\ud83d\udd0d', '\u05d1\u05d3\u05d9\u05e7\u05d4 \u05d5\u05d0\u05d9\u05db\u05d5\u05ea', 'Inspection & Quality'], ['pressure', '\ud83d\udd2c', '\u05d1\u05d3\u05d9\u05e7\u05d5\u05ea \u05dc\u05d7\u05e5', 'Pressure Testing'], ['fmea', '\u26a0\ufe0f', 'FMEA', 'FMEA'],
         ['changes', '\ud83d\udcc4', '\u05e0\u05d9\u05d4\u05d5\u05dc \u05e9\u05d9\u05e0\u05d5\u05d9\u05d9\u05dd', 'Change Management'], ['standards', '\ud83d\udccb', '\u05ea\u05e7\u05e0\u05d9\u05dd', 'Standards']] },
+      { he: '\u05db\u05dc\u05d9 \u05e2\u05d1\u05d5\u05d3\u05d4', en: 'Work Tools', i: [
+        ['gcode-simulator', '\ud83d\udcbb', '\u05e1\u05d9\u05de\u05d5\u05dc\u05d8\u05d5\u05e8 G-code', 'G-code Simulator'], ['fai-as9102', '\ud83d\udccb', '\u05d8\u05d5\u05e4\u05e1 FAI \u05dc\u05e4\u05d9 AS9102', 'FAI Forms (AS9102)'], ['setup-sheet', '\ud83d\uddd2\ufe0f', '\u05d3\u05e3 \u05d4\u05db\u05e0\u05d4 \u05dc\u05de\u05db\u05d5\u05e0\u05d4', 'Setup Sheet'], ['stock-cutting', '\u2702\ufe0f', '\u05e4\u05e8\u05d9\u05e1\u05ea \u05d7\u05d5\u05de\u05e8 \u05d2\u05dc\u05dd', 'Cutting Stock']] },
       { he: '\u05db\u05dc\u05d9\u05dd \u05d5\u05de\u05d9\u05d3\u05e2', en: 'Tools & Reference', i: [
         ['calc', '\ud83e\uddee', '\u05de\u05d7\u05e9\u05d1\u05d5\u05e0\u05d9\u05dd', 'Calculators'], ['pricing', '\ud83d\udcb0', '\u05ea\u05de\u05d7\u05d9\u05e8', 'Pricing & Cost'], ['glossary', '\ud83d\udcd6', '\u05de\u05d9\u05dc\u05d5\u05df \u05de\u05d5\u05e0\u05d7\u05d9\u05dd', 'Glossary']] }
     ];
@@ -86,7 +88,7 @@
       var ic = el('span', { 'class': 'mhm-ic', 'aria-hidden': 'true' }), sym = /-(course|video)$/.test(key) ? 'course' : key === 'index' ? 'home' : key === 'part' ? 'dfm' : key;
       if (!origin && doc.createElementNS) {   /* the same isometric icons as the home page tiles; the emoji stays as the fallback on another origin */
         var NS = 'http://www.w3.org/2000/svg', sv = doc.createElementNS(NS, 'svg'), us = doc.createElementNS(NS, 'use');
-        sv.setAttribute('focusable', 'false'); us.setAttribute('href', '/img/home-icons.svg?v=e45c3ea0#hi-' + sym); sv.appendChild(us); ic.appendChild(sv);
+        sv.setAttribute('focusable', 'false'); us.setAttribute('href', '/img/home-icons.svg?v=293f26a9#hi-' + sym); sv.appendChild(us); ic.appendChild(sv);
       } else { ic.textContent = icon; }
       a.appendChild(ic);
       a.appendChild(el('span', null, label));

@@ -131,7 +131,7 @@ window.MH_SYN=[
 ["מכונת מדידה תלת-ממדית", "מכונת מדידה", "cmm", "coordinate measuring machine"],
 ["כיול", "קליברציה", "calibration"],
 ["מד קדחים", "מד קדח", "bore gauge", "bore gage"],
-["בדיקת פריט ראשון", "חלק ראשון", "ביקורת חלק ראשון", "בדיקת חלק ראשון", "first article inspection", "first article", "fai"],
+["בדיקת פריט ראשון", "חלק ראשון", "ביקורת חלק ראשון", "בדיקת חלק ראשון", "first article inspection", "first article", "fai", "פריט ראשון", "as9102"],
 ["דוח אי-התאמה", "אי התאמה", "אי התאמות", "דוח חריגה", "nonconformance report", "nonconformance", "ncr"],
 ["גורם שורש", "סיבת שורש", "חקר שורש", "שורש הבעיה", "root cause", "root cause analysis", "rca"],
 ["דיאגרמת עצם הדג", "עצם הדג", "אישיקאווה", "ishikawa", "fishbone"],
@@ -201,5 +201,8 @@ window.MH_SYN=[
 ["מקדח לולייני", "מקדח ספירלי", "twist drill", "drill bit"],
 ["עיבוד בחמישה צירים", "חמישה צירים", "5 צירים", "5-axis machining", "5-axis", "five-axis"],
 ["מחרטה שוויצרית", "מחרטת שוויץ", "סוויס", "swiss-type lathe", "swiss lathe", "swiss-type"],
-["gauge", "gage"]
+["gauge", "gage"],
+["סימולטור G-code", "סימולטור", "סימולציה", "באקפלוט", "backplot", "g-code simulator", "gcode simulator", "nc viewer", "cnc simulator", "בדיקת תוכנית cnc"],
+["דף הכנה למכונה", "דף הכנה", "דף סטאפ", "סטאפ שיט", "דף העמדה", "setup sheet", "set-up sheet"],
+["פריסת חומר גלם", "פריסת חלקים", "נסטינג", "פריסת פח", "סידור חלקים על פח", "nesting", "cutting stock", "cut list", "cutting list", "רשימת חיתוך"]
 ];

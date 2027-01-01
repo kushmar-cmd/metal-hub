@@ -8,6 +8,32 @@
   "d": "2027-01-01",
   "g": [
    {
+    "he": "ארבעה כלי עבודה חדשים",
+    "en": "Four new work tools",
+    "items": [
+     {
+      "he": "סימולטור G-code: מדביקים תוכנית לכרסום או לחריטה, רואים את הכלי חותך את הגלם ומקבלים זמן מחזור וטעויות כמו תנועה מהירה בתוך החומר או חוסר ב-G43",
+      "en": "G-code simulator: paste a milling or turning program, watch the tool cut the stock, and get the cycle time and mistakes such as a rapid through the material or a missing G43",
+      "u": "gcode-simulator.html"
+     },
+     {
+      "he": "טופס FAI לפי AS9102: השרטוט הופך לבלונים ולטופס 3 מלא, התוצאות נבדקות מול הגבולות, ושלושת הטפסים יורדים לאקסל. הקובץ לא יוצא מהמכשיר שלך",
+      "en": "AS9102 FAI forms: the drawing becomes balloons and a filled Form 3, results are checked against the limits, and the three forms are saved to Excel. The file never leaves your device",
+      "u": "fai-as9102.html"
+     },
+     {
+      "he": "דף הכנה למכונה: טבלת הכלים נמלאת מתוך התוכנית, מסמנים את מקום האפס על ציור ומדפיסים דף מסודר למפעיל",
+      "en": "Setup sheet: the tool table is filled from the program, the origin is marked on a drawing, and a clean sheet is printed for the operator",
+      "u": "setup-sheet.html"
+     },
+     {
+      "he": "פריסת חומר גלם: כמה חלקים ממוט או מלוח, תוכנית חיתוך למסור, פחת, משקל ומחיר חומר לחלק",
+      "en": "Cutting stock: parts per bar or sheet, a saw cutting plan, scrap, weight and material cost per part",
+      "u": "stock-cutting.html"
+     }
+    ]
+   },
+   {
     "he": "דגמי מכונות אינטראקטיביים חדשים",
     "en": "New interactive machine models",
     "items": [

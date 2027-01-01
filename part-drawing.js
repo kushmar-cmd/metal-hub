@@ -361,7 +361,7 @@
 
     // notes: heat treatment, coatings, inspection
     var seen = {};
-    all.forEach(function (l) { [l.s, l.alt].forEach(function (s) { if (!s || s.length < 3) { return; } KW.forEach(function (k) { if (k[2].test(s)) { if (k[0] === 'anod2' && seen.anod3) { return; } if (k[0] === 'qt' && (seen.carb || seen.nitr || seen.ind)) { return; } if (!seen[k[0]]) { seen[k[0]] = 1; R.kw.push({ id: k[0], k: k[1], q: s.slice(0, 140), p: l.p, x: l.x, y: l.y }); } } }); }); });
+    all.forEach(function (l) { [l.s, l.alt].forEach(function (s) { if (!s || s.length < 3) { return; } KW.forEach(function (k) { if (k[2].test(s)) { if (k[0] === 'anod2' && seen.anod3) { return; } if (k[0] === 'qt' && (seen.carb || seen.nitr || seen.ind)) { return; } if (!seen[k[0]]) { seen[k[0]] = 1; R.kw.push({ id: k[0], k: k[1], q: s.slice(0, 140), p: l.p, x: l.x, y: l.y, w: l.u2 - l.u, ang: l.ang }); } } }); }); });
     var hr = /(?:HRC|RC|ROCKWELL\s*C)\s*(\d{2})(?:\s*(?:-|TO|÷|\/)\s*(\d{2}))?|(\d{2})\s*(?:(?:-|TO|÷|\/)\s*(\d{2})\s*)?(?:HRC|\bRC\b)/i.exec(T); if (hr) { R.hrc = [f(hr[1] || hr[3]), f(hr[2] || hr[4] || hr[1] || hr[3])]; }
     var hb = /(\d{3})\s*(?:-\s*(\d{3})\s*)?(?:HBW?|HB)\b|HB\s*(\d{3})/i.exec(T); if (hb) { R.hb = f(hb[1] || hb[3]); }
 

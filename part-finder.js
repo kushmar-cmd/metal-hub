@@ -6,7 +6,7 @@
   'use strict';
   if (window.__mhPart) { return; }
   window.__mhPart = true;
-  var D = window.MH_PART, VER = '3', MATV = '1';
+  var D = window.MH_PART, VER = '4', MATV = '1';
   var doc = document, HE = (doc.documentElement.getAttribute('lang') || 'he').toLowerCase().indexOf('he') === 0, BASE = HE ? '/' : '/en/';
   function t(he, en) { return HE ? he : en; }
   function L(o) { return HE ? o.he : o.en; }
