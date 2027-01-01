@@ -123,14 +123,14 @@ window.MH_SYN=[
 ["קשיות", "קושי", "hardness"],
 ["קורוזיה נקודתית", "פיטינג", "pitting corrosion", "pitting"],
 ["קליבר", "זחון", "קאליפר", "ורנייה", "caliper", "calipers", "vernier"],
-["שעון מדידה", "שעוני מדידה", "אינדיקטור", "שעון השוואה", "dial indicator", "dial gauge", "dti"],
+["שעון מדידה", "שעוני מדידה", "אינדיקטור", "שעון השוואה", "dial indicator", "dial gauge", "dti", "שעון מנוף", "שעון אצבע", "פופיטס", "test indicator", "lever indicator"],
 ["בלוקי מדידה", "בלוקי ג'והנסון", "ג'והנסון", "gauge blocks", "gauge block", "gage blocks", "slip gauges"],
 ["משטח שיש", "שולחן גרניט", "משטח גרניט", "פלטת שיש", "surface plate", "granite table"],
 ["מקרן פרופיל", "פרופיל פרויקטור", "פרופיל קומפרטור", "מקרן צללים", "מקרן פרופילים", "optical comparator", "profile projector", "shadowgraph"],
 ["מד עובר-לא עובר", "מדיד עובר לא עובר", "גו נו גו", "go/no-go", "go no go", "מדידי go / no go", "קליבר גבול"],
 ["מכונת מדידה תלת-ממדית", "מכונת מדידה", "cmm", "coordinate measuring machine"],
 ["כיול", "קליברציה", "calibration"],
-["מד קדחים", "מד קדח", "bore gauge", "bore gage"],
+["מד קדחים", "מד קדח", "bore gauge", "bore gage", "שעון קדחים", "dial bore gauge"],
 ["בדיקת פריט ראשון", "חלק ראשון", "ביקורת חלק ראשון", "בדיקת חלק ראשון", "first article inspection", "first article", "fai", "פריט ראשון", "as9102"],
 ["דוח אי-התאמה", "אי התאמה", "אי התאמות", "דוח חריגה", "nonconformance report", "nonconformance", "ncr"],
 ["גורם שורש", "סיבת שורש", "חקר שורש", "שורש הבעיה", "root cause", "root cause analysis", "rca"],
@@ -191,7 +191,7 @@ window.MH_SYN=[
 ["מזין", "רייזר", "riser"],
 ["היתוך לייזר במיטת אבקה", "ייצור תוספתי", "הדפסה תלת ממדית", "הדפסת תלת ממד", "הדפסת תלת מימד", "הדפסה בתלת מימד", "הדפסת מתכת", "laser powder bed fusion", "additive manufacturing", "3d printing", "3d print", "dmls"],
 ["העמדה", "סטאפ", "סט אפ", "סט-אפ", "machine setup", "setup", "set-up"],
-["תכנון מתקנים", "ג'יג", "ג'יגים", "מתקן", "מתקנים", "דפינה", "fixture design", "fixture", "fixtures", "jig", "jigs"],
+["תכנון מתקנים", "ג'יג", "ג'יגים", "מתקן", "מתקנים", "דפינה", "fixture design", "fixture", "fixtures", "jig", "jigs", "מתקן 3-2-1", "גיג", "זיווד", "workholding"],
 ["לסתות רכות", "לסתות אלומיניום", "soft jaws"],
 ["איזון דינמי", "באלאנס", "בלאנס", "dynamic balancing", "balancing"],
 ["קריסה של עמוד", "באקלינג", "קריסת עמוד", "column buckling", "buckling"],
@@ -204,5 +204,6 @@ window.MH_SYN=[
 ["gauge", "gage"],
 ["סימולטור G-code", "סימולטור", "סימולציה", "באקפלוט", "backplot", "g-code simulator", "gcode simulator", "nc viewer", "cnc simulator", "בדיקת תוכנית cnc"],
 ["דף הכנה למכונה", "דף הכנה", "דף סטאפ", "סטאפ שיט", "דף העמדה", "setup sheet", "set-up sheet"],
-["פריסת חומר גלם", "פריסת חלקים", "נסטינג", "פריסת פח", "סידור חלקים על פח", "nesting", "cutting stock", "cut list", "cutting list", "רשימת חיתוך"]
+["פריסת חומר גלם", "פריסת חלקים", "נסטינג", "פריסת פח", "סידור חלקים על פח", "nesting", "cutting stock", "cut list", "cutting list", "רשימת חיתוך"],
+["כוח הידוק", "כוח אחיזה", "clamping force", "clamp force"]
 ];

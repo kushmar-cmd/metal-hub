@@ -8,9 +8,24 @@
   "d": "2027-01-01",
   "g": [
    {
-    "he": "ארבעה כלי עבודה חדשים",
-    "en": "Four new work tools",
+    "he": "שבעה כלי עבודה חדשים",
+    "en": "Seven new work tools",
     "items": [
+     {
+      "he": "GD&T בתלת-ממד: מקלקלים בלוק, ציר, קדח או משטח עקום, ורואים על החלק את אזור הסובלנות ואילו דרישות נכשלות",
+      "en": "GD&T in 3D: spoil a block, a shaft, a hole or a curved surface, and see the tolerance zone on the part and which requirements fail",
+      "u": "gdt-3d.html"
+     },
+     {
+      "he": "כלי מדידה וירטואליים: סוגרים קליבר, מיקרומטר, שעון מדידה, שעון מנוף או מד קדחים על חלק, קוראים ומקבלים הסבר שלב אחר שלב",
+      "en": "Virtual measuring tools: close a caliper, a micrometer, a dial or test indicator or a bore gauge on a part, read it and get a step-by-step explanation",
+      "u": "measuring-tools.html"
+     },
+     {
+      "he": "מתכנן מתקן 3-2-1: גוררים תומכים ומהדקים, ומקבלים מקדם ביטחון, כוח הידוק ושגיאת מקום, עם סידור מוצע והורדה לאקסל",
+      "en": "3-2-1 fixture planner: drag supports and clamps, and get a safety factor, the clamping force and the location error, with a suggested layout and a download to Excel",
+      "u": "fixture-planner.html"
+     },
      {
       "he": "סימולטור G-code: מדביקים תוכנית לכרסום או לחריטה, רואים את הכלי חותך את הגלם ומקבלים זמן מחזור וטעויות כמו תנועה מהירה בתוך החומר או חוסר ב-G43",
       "en": "G-code simulator: paste a milling or turning program, watch the tool cut the stock, and get the cycle time and mistakes such as a rapid through the material or a missing G43",
