@@ -721,11 +721,21 @@
     function catRow(d, ix, hid) { var c = CATS[d.ref]; return '<a class="xrow' + (hid ? ' xhid' : '') + '" data-idx="' + ix + '" href="' + pageUrl(c.k) + '" target="_blank" rel="noopener"><span class="xic">' + c.i + '</span><span><span class="xt">' + esc(cname(c)) + '</span><br><span class="xs">' + L.catSub + '</span></span></a>'; }
     /* a query that names a topic page shows that page first: the whole name, or each word as its start
        (מסב → מסבים, gear → Gears, גלגל שיניים → גלגלי שיניים), or without its last letter (סובלנות → סובלנויות). Only the best kind of match is kept, at most two pages. */
+    /* other words that name a tool page */
+    var TALT = {
+      'fixture-planner': ["\u05de\u05ea\u05e7\u05df", "\u05d2'\u05d9\u05d2", "\u05de\u05ea\u05e7\u05df \u05e2\u05d9\u05d1\u05d5\u05d3", "\u05db\u05d5\u05d7 \u05d4\u05d9\u05d3\u05d5\u05e7", "3-2-1", "fixture", "jig", "clamping force", "workholding"],
+      'measuring-tools': ["\u05e7\u05dc\u05d9\u05d1\u05e8", "\u05d6\u05d7\u05d5\u05df", "\u05de\u05d9\u05e7\u05e8\u05d5\u05de\u05d8\u05e8", "\u05e7\u05e8\u05d9\u05d0\u05ea \u05e7\u05dc\u05d9\u05d1\u05e8", "\u05e7\u05e8\u05d9\u05d0\u05ea \u05de\u05d9\u05e7\u05e8\u05d5\u05de\u05d8\u05e8", "\u05e9\u05e2\u05d5\u05df \u05de\u05d3\u05d9\u05d3\u05d4", "\u05de\u05d3 \u05e7\u05d3\u05d7\u05d9\u05dd", "caliper", "micrometer", "dial indicator", "bore gauge"],
+      'gdt-3d': ["\u05d0\u05d6\u05d5\u05e8 \u05e1\u05d5\u05d1\u05dc\u05e0\u05d5\u05ea", "\u05d1\u05d5\u05e0\u05d5\u05e1 \u05e1\u05d5\u05d1\u05dc\u05e0\u05d5\u05ea", "tolerance zone", "bonus tolerance"],
+      'gcode-simulator': ["\u05e1\u05d9\u05de\u05d5\u05dc\u05d8\u05d5\u05e8", "\u05e1\u05d9\u05de\u05d5\u05dc\u05e6\u05d9\u05d4", "simulator", "backplot"],
+      'setup-sheet': ["\u05d3\u05e3 \u05d4\u05db\u05e0\u05d4", "setup sheet"],
+      'stock-cutting': ["\u05e0\u05e1\u05d8\u05d9\u05e0\u05d2", "\u05e8\u05e9\u05d9\u05de\u05ea \u05d7\u05d9\u05ea\u05d5\u05da", "nesting", "cutting list"],
+      'fai-as9102': ["\u05d1\u05d3\u05d9\u05e7\u05ea \u05e4\u05e8\u05d9\u05d8 \u05e8\u05d0\u05e9\u05d5\u05df", "first article inspection", "AS9102"]
+    };
     function topicHits(q) {
       var qw = norm(q).split(' ').filter(Boolean), out = [], best = 9, i, n, k;
       if (!qw.length || qw.join('').length < 3) { return out; }
       for (i = 0; i < CATS.length; i++) {
-        var names = [CATS[i].he, CATS[i].en], top = 9;
+        var names = [CATS[i].he, CATS[i].en].concat(TALT[CATS[i].k] || []), top = 9;
         for (n = 0; n < names.length; n++) {
           var nw = norm(names[n]).split(' ').filter(Boolean), sc = 0, ok = qw.length <= nw.length;
           for (k = 0; ok && k < qw.length; k++) {
