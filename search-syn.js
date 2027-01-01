@@ -76,7 +76,7 @@ window.MH_SYN=[
 ["התאמה חופשית", "קלירנס פיט", "clearance fit"],
 ["התאמת כיווץ", "שרינק פיט", "shrink fit"],
 ["ניתוח שרשרת סובלנויות", "שרשרת סובלנויות", "שרשרת סבולות", "שרשרת סיבולות", "סטאק אפ", "סטאקאפ", "tolerance stack-up", "stack-up", "stackup", "tolerance analysis"],
-["נקודת ייחוס", "משטחי ייחוס", "משטח ייחוס", "דאטום", "דטום", "datum", "datums"],
+["נקודת ייחוס", "משטחי ייחוס", "משטח ייחוס", "דאטום", "דטום", "datum", "datums", "הומינג", "reference return", "homing", "zero return"],
 ["מסגרת בקרת מאפיין", "מסגרת בקרת התכונה", "מסגרת בקרה", "מסגרת סובלנות", "feature control frame", "fcf"],
 ["שטחיות", "שטיחות", "flatness"],
 ["עגוליות", "עיגוליות", "circularity", "roundness"],
@@ -205,5 +205,10 @@ window.MH_SYN=[
 ["סימולטור G-code", "סימולטור", "סימולציה", "באקפלוט", "backplot", "g-code simulator", "gcode simulator", "nc viewer", "cnc simulator", "בדיקת תוכנית cnc"],
 ["דף הכנה למכונה", "דף הכנה", "דף סטאפ", "סטאפ שיט", "דף העמדה", "setup sheet", "set-up sheet"],
 ["פריסת חומר גלם", "פריסת חלקים", "נסטינג", "פריסת פח", "סידור חלקים על פח", "nesting", "cutting stock", "cut list", "cutting list", "רשימת חיתוך"],
-["כוח הידוק", "כוח אחיזה", "clamping force", "clamp force"]
+["כוח הידוק", "כוח אחיזה", "clamping force", "clamp force"],
+["כשל", "תקלה מכנית", "שבר", "failure", "breakage", "fracture"],
+["קווי חוף", "סימני חוף", "beach marks", "clamshell marks"],
+["אזעקה", "אזעקות", "קוד שגיאה", "קוד תקלה", "alarm", "alarms", "error code", "fault code"],
+["דירוג IP", "דרגת הגנה", "דרגת אטימות", "עמיד במים", "ip rating", "ip code", "ingress protection", "waterproof"],
+["חריגה מגבול", "אובר טראבל", "overtravel", "over travel"]
 ];

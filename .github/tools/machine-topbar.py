@@ -23,7 +23,7 @@ CSS = ('<style id="mh-tb-css">'
        'padding:6px 12px;color:var(--text);font-size:13px;font-family:inherit}'
        '#topbar #gsearch:focus{outline:none;border-color:var(--blue)}'
        '</style>')
-SCRIPTS = ('<script src="/menu.js?v=15" defer></script><script src="/gsearch.js?v=7" defer></script>'
+SCRIPTS = ('<script src="/menu.js?v=16" defer></script><script src="/gsearch.js?v=8" defer></script>'
            '<script src="/a11y.js?v=6" defer></script><script src="/a11y-fix.js?v=8" defer></script>')
 PH = {True: '🔍 חיפוש חכם — חומרים, מונחים, מכונות...', False: '🔍 Smart search — materials, terms, machines...'}
 

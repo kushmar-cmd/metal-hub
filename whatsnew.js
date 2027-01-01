@@ -8,9 +8,24 @@
   "d": "2027-01-01",
   "g": [
    {
-    "he": "שבעה כלי עבודה חדשים",
-    "en": "Seven new work tools",
+    "he": "עשרה כלי עבודה חדשים",
+    "en": "Ten new work tools",
     "items": [
+     {
+      "he": "ספריית כשלים: מסמנים מה רואים על חלק שבור ומקבלים את המנגנון הסביר ומה לבדוק, ולצד זה 11 מקרי כשל אמיתיים מדוחות חקירה",
+      "en": "Failure library: tick what you see on a broken part and get the likely mechanism and what to check, with 11 real failures from investigation reports",
+      "u": "failure-cases.html"
+     },
+     {
+      "he": "אזעקות של בקרי CNC: מקלידים מספר של Fanuc, Haas או Siemens ומקבלים פירוש, מה לבדוק קודם ומתי לקרוא לשירות. אפשר להעתיק דיווח מוכן לתחזוקה",
+      "en": "CNC control alarms: type a Fanuc, Haas or Siemens number and get the meaning, what to check first and when to call service, with a ready report for maintenance",
+      "u": "cnc-alarms.html"
+     },
+     {
+      "he": "דירוגי IP: מפענחים קוד כמו IP67, או בוחרים סביבה ומקבלים את הדירוג שצריך, עם אזהרות על שמן ונוזל קירור והשוואה ל-NEMA",
+      "en": "IP ratings: decode a code such as IP67, or pick the surroundings and get the rating you need, with warnings about oil and coolant and a NEMA comparison",
+      "u": "ip-rating.html"
+     },
      {
       "he": "GD&T בתלת-ממד: מקלקלים בלוק, ציר, קדח או משטח עקום, ורואים על החלק את אזור הסובלנות ואילו דרישות נכשלות",
       "en": "GD&T in 3D: spoil a block, a shaft, a hole or a curved surface, and see the tolerance zone on the part and which requirements fail",

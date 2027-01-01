@@ -44,12 +44,16 @@ python3 .github/tools/build-rel.py
 - **אחרי הוספה או שינוי של חומרים** מריצים מתוך שורש המאגר `node .github/tools/build-part-mats.mjs` ומעלים את `MATV` ב-`part-finder.js`.
 - אחרי שינוי ב-`part-cost.js` או ב-`part-drawing.js` מעלים את `VER` ב-`part-finder.js`, ואת `?v=` של `part-finder.js` ושל `part-data.js` בשני דפי `explore.html`.
 
-## כלי העבודה (`gcode-simulator`, `fai-as9102`, `setup-sheet`, `stock-cutting`, `gdt-3d`, `measuring-tools`, `fixture-planner`)
+## כלי העבודה (`gcode-simulator`, `fai-as9102`, `setup-sheet`, `stock-cutting`, `gdt-3d`, `measuring-tools`, `fixture-planner`, `failure-cases`, `cnc-alarms`, `ip-rating`)
 
 - `work-kit.js`: קוד משותף (שתי השפות, כתיבת אקסל, הדפסה, עיצוב). `gcode-engine.js` ו-`stock-engine.js`: החישובים בלי קוד של דף, ורצים גם ב-Node לבדיקה. `gcode-sim.js`, `fai-form.js`, `setup-sheet.js`, `stock-cut.js`: הדפים.
 - **שום קובץ של הגולש לא יוצא מהמכשיר.** לא מוסיפים שליחה לשרת. שמירה במכשיר נעשית רק כשהגולש מסמן "לזכור במכשיר הזה".
 - `fai-form.js` קורא שרטוטים דרך `part-drawing.js`. אחרי שינוי ב-`part-drawing.js` מעלים גם את `?v=` שלו בשני דפי `fai-as9102.html` ובתוך `stock-cut.js`.
 - `mini3d.js`: פותר תכנון לינארי ותצוגת תלת-ממד קטנה, משותף ל-`gdt-3d` ול-`fixture-planner`. `gdt-engine.js` ו-`fixture-engine.js`: החישובים, רצים גם ב-Node. `gdt-3d.js`, `measure-sim.js`, `fixture-plan.js`: הדפים.
+- `alarm-data.js`: רשימת האזעקות (Fanuc, Haas, Siemens). כל שורה: בקר, מספרים, הכותרת שעל המסך, קבוצה, מי מטפל, הסבר ו"מה לבדוק קודם" בשתי השפות. מוסיפים רק אזעקה שנבדקה מול מקור. `cnc-alarms.js`: החיפוש והדף.
+- `failure-cases.js`: סימני השבר, המנגנונים ומקרי הכשל. לכל מקרה מקור רשמי, והמסקנה לסדנה מסומנת כמסקנה שלנו. הציורים סכמטיים.
+- `ip-rating.js`: פענוח ובחירה של דירוג IP. הכללים (`MHIp`) רצים גם ב-Node.
+- בחיפוש החכם, `toolCode` ב-`explore.js` פותח מספר אזעקה (`SV0410`, "אזעקה 410") וקוד `IP67` ישר בכלי המתאים.
 - אחרי שינוי באחד מקובצי ה-JS מעלים את `?v=` שלו בכל הדפים שטוענים אותו, בשתי השפות.
 
 ## "עודכן לאחרונה" בדפי הנושא
