@@ -150,6 +150,7 @@
       .replace(/^MI(?=\d|$)/, 'M1').replace(/(\d)[oO](?=\.?\d)/g, '$10').replace(/(\d)[lI](?=[.\d])/g, '$11').replace(/\bRa\s*[oO]\./, 'Ra 0.').replace(/\bR[eo4]\s*(?=\d?\.\d)/, 'Ra ').replace(/^(Ø?\d+(?:\.\d+)?)\s(0\.\d+)$/, '$1 ±$2').replace(/^\+\s?(\d*\.\d+)$/, '±$1').replace(/(\d)\s*[+=)(.,'"*-]+$/, '$1');
   }
   function ocr(big, o) {
+    if (o && o.noocr) { return Promise.resolve([]); }   /* only the picture is needed */
     var c = clean(big), L = regions(c), out = [], i = 0;
     return tess(o).then(function (w) {
       return w.setParameters({ tessedit_pageseg_mode: '7', user_defined_dpi: '300' }).then(function next() {

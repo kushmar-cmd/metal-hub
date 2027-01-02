@@ -337,6 +337,8 @@ a:active>.c3d{transform:translateY(2px);box-shadow:0 1px 0 var(--e),0 3px 6px rg
 .qc.qc-split{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;padding:0;cursor:default}
 .qc-split>a{display:block;padding:20px 10px;text-decoration:none;color:inherit;border-radius:12px;transition:background .2s}
 .qc-split>a+a{border-inline-start:1px solid var(--border)}
+.qc.qc-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.qc-3>a{padding-inline:6px}
 .qc.qc-stack{display:grid;grid-template-rows:1fr 1fr;padding:0;cursor:default}
 .qc-stack>a{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 10px;text-decoration:none;color:inherit;border-radius:12px;text-align:start;transition:background .2s}
 .qc-stack>a+a{border-top:1px solid var(--border)}

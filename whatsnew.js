@@ -5,6 +5,38 @@
 (function () {
   var WN = [
  {
+ "d": "2027-01-02",
+ "g": [
+  {
+   "he": "כלי עבודה",
+   "en": "Work tools",
+   "u": "tools.html",
+   "items": [
+    {
+     "he": "השוואת שתי מהדורות של שרטוט: מעלים את הישן ואת החדש (PDF, DXF או תמונה) ומקבלים את השינויים מסומנים על הציור וברשימה, עם מה לבדוק בכל אחד",
+     "en": "Drawing revision compare: load the old and the new (PDF, DXF or an image) and get the changes marked on the drawing and in a list, with what to check for each",
+     "u": "drawing-compare.html"
+    },
+    {
+     "he": "בדיקת תעודת חומר: מעלים תעודה או מקלידים, ורואים מה בתוך הגבולות, מה חורג ומה חסר. 25 סגסוגות, ואפשר גם דרישה משלך",
+     "en": "Material certificate check: load a certificate or type it, and see what is inside the limits, what is out and what is missing. 25 alloys, or your own requirement",
+     "u": "material-cert.html"
+    },
+    {
+     "he": "דף חדש מרכז את כל 12 כלי העבודה לפי מתי צריך אותם, ובדף הבית יש להם עכשיו אריח אחד",
+     "en": "A new page gathers all 12 work tools by when you need them, and the home page now has one tile for them",
+     "u": "tools.html"
+    },
+    {
+     "he": "דירוגי IP: טבלת ההשוואה ל-NEMA נבדקה מול מקור חדש, והוסרו ממנה סוגים שלא מופיעים בו",
+     "en": "IP ratings: the NEMA comparison was checked against a new source, and types that it does not list were removed",
+     "u": "ip-rating.html"
+    }
+   ]
+  }
+ ]
+},
+{
   "d": "2027-01-01",
   "g": [
    {

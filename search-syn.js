@@ -140,7 +140,7 @@ window.MH_SYN=[
 ["בדיקה על-קולית", "אולטרסאונד", "אולטראסאונד", "אולטרסוני", "אולטרסוניק", "ultrasonic testing", "ndt"],
 ["בדיקה רדיוגרפית", "רנטגן", "צילום רנטגן", "radiographic testing", "x-ray", "xray", "ndt"],
 ["בדיקת חלקיקים מגנטיים", "חלקיקים מגנטיים", "מגנפלוקס", "magnetic particle testing", "magnaflux", "ndt"],
-["תעודת חומר", "תעודת חומר en 10204", "סרטיפיקט", "תעודת בדיקה", "material certificate", "mill certificate", "mill cert"],
+["תעודת חומר", "תעודת חומר en 10204", "סרטיפיקט", "תעודת בדיקה", "material certificate", "mill certificate", "mill cert", "תעודת איכות לחומר", "תעודת 3.1", "mill test report", "mill test certificate", "mtr", "mtc"],
 ["עקיבות", "נעקבות", "טרייסביליטי", "traceability"],
 ["יכולת תהליך", "כושר תהליך", "process capability"],
 ["צעד הברגה", "פסיעה", "פסיעת הברגה", "פיץ'", "thread pitch"],
@@ -210,5 +210,8 @@ window.MH_SYN=[
 ["קווי חוף", "סימני חוף", "beach marks", "clamshell marks"],
 ["אזעקה", "אזעקות", "קוד שגיאה", "קוד תקלה", "alarm", "alarms", "error code", "fault code"],
 ["דירוג IP", "דרגת הגנה", "דרגת אטימות", "עמיד במים", "ip rating", "ip code", "ingress protection", "waterproof"],
-["חריגה מגבול", "אובר טראבל", "overtravel", "over travel"]
+["חריגה מגבול", "אובר טראבל", "overtravel", "over travel"],
+["מספר היתוך", "מספר יציקה", "מספר התכה", "heat number", "melt number", "cast number"],
+["מהדורה", "גרסת שרטוט", "רוויזיה", "revision", "rev"],
+["השוואת שרטוטים", "הבדלים בין שרטוטים", "drawing compare", "drawing diff", "drawing comparison"]
 ];
